@@ -1,4 +1,83 @@
+import { useState } from "react";
 import { FileInput } from "lucide-react";
-import ComingSoonTool from "@/components/ComingSoonTool";
-const WordToPdf = () => <ComingSoonTool title="Word to PDF" description="Convert Word documents to PDF format" icon={FileInput} colorClass="bg-tool-word-pdf" />;
+import mammoth from "mammoth";
+import { jsPDF } from "jspdf";
+import ToolPageLayout from "@/components/ToolPageLayout";
+import FileUploadZone from "@/components/FileUploadZone";
+import ProcessingView from "@/components/ProcessingView";
+import DownloadResult from "@/components/DownloadResult";
+
+type Stage = "upload" | "processing" | "done";
+
+const WordToPdf = () => {
+  const [file, setFile] = useState<File | null>(null);
+  const [stage, setStage] = useState<Stage>("upload");
+  const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<Uint8Array | null>(null);
+
+  const handleFileSelected = async (files: File[]) => {
+    const f = files[0];
+    if (!f) return;
+    setFile(f);
+    setStage("processing");
+    setProgress(10);
+
+    try {
+      const arrayBuffer = await f.arrayBuffer();
+      setProgress(30);
+
+      // Convert DOCX to plain text using mammoth
+      const { value: text } = await mammoth.extractRawText({ arrayBuffer });
+      setProgress(60);
+
+      // Create PDF from extracted text
+      const doc = new jsPDF({ unit: "pt", format: "a4" });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const margin = 40;
+      const maxWidth = pageWidth - margin * 2;
+      const fontSize = 11;
+      doc.setFontSize(fontSize);
+
+      const lines = doc.splitTextToSize(text, maxWidth);
+      const lineHeight = fontSize * 1.5;
+      const pageHeight = doc.internal.pageSize.getHeight();
+      let y = margin + fontSize;
+
+      for (let i = 0; i < lines.length; i++) {
+        if (y + lineHeight > pageHeight - margin) {
+          doc.addPage();
+          y = margin + fontSize;
+        }
+        doc.text(lines[i], margin, y);
+        y += lineHeight;
+      }
+
+      setProgress(90);
+      const pdfOutput = doc.output("arraybuffer");
+      setResult(new Uint8Array(pdfOutput));
+      setProgress(100);
+      setStage("done");
+    } catch (err) {
+      console.error("Word to PDF failed:", err);
+      setStage("upload");
+    }
+  };
+
+  const handleReset = () => {
+    setFile(null); setResult(null); setStage("upload"); setProgress(0);
+  };
+
+  return (
+    <ToolPageLayout title="Word to PDF" description="Convert Word documents to PDF format" icon={FileInput} colorClass="bg-tool-word-pdf">
+      {stage === "upload" && (
+        <FileUploadZone accept=".docx,.doc" onFilesSelected={handleFileSelected} label="Drop your Word document here" sublabel="Upload a .DOCX file to convert to PDF" />
+      )}
+      {stage === "processing" && <ProcessingView progress={progress} message="Converting Word to PDF..." />}
+      {stage === "done" && result && (
+        <DownloadResult fileData={result} fileName={`${file?.name?.replace(/\.(docx?)/i, "") || "document"}.pdf`} onReset={handleReset} />
+      )}
+    </ToolPageLayout>
+  );
+};
+
 export default WordToPdf;
