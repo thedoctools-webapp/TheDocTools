@@ -49,6 +49,23 @@
     --tool-unlock: 45 93% 47%;
     --tool-ocr: 162 73% 46%;
     --tool-organize: 4 90% 58%;
+    --tool-remove: 0 72% 51%;
+    --tool-extract: 25 95% 53%;
+    --tool-optimize: 142 71% 45%;
+    --tool-repair: 175 80% 40%;
+    --tool-ppt-pdf: 14 89% 55%;
+    --tool-excel-pdf: 142 71% 45%;
+    --tool-html-pdf: 200 89% 48%;
+    --tool-pdf-ppt: 14 89% 55%;
+    --tool-pdf-excel: 142 71% 45%;
+    --tool-pdf-pdfa: 240 60% 55%;
+    --tool-page-numbers: 220 70% 55%;
+    --tool-crop: 38 92% 50%;
+    --tool-edit: 262 83% 58%;
+    --tool-sign: 160 84% 39%;
+    --tool-redact: 215 25% 27%;
+    --tool-compare: 190 90% 50%;
+    --tool-scan: 162 73% 46%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
