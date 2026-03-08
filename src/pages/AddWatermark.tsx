@@ -48,7 +48,7 @@ const AddWatermark = () => {
           font,
           color: rgb(0.5, 0.5, 0.5),
           opacity: opacity / 100,
-          rotate: { type: "degrees" as const, angle: -45 },
+          rotate: degrees(-45),
         });
         setProgress(30 + Math.round(((i + 1) / pages.length) * 60));
       }
