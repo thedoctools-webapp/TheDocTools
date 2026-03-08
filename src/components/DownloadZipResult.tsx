@@ -16,7 +16,7 @@ interface DownloadZipResultProps {
 const DownloadZipResult = ({ files, onReset }: DownloadZipResultProps) => {
   const handleDownloadAll = () => {
     files.forEach((file) => {
-      const blob = new Blob([file.data.buffer], { type: "application/pdf" });
+      const blob = new Blob([file.data as unknown as ArrayBuffer], { type: "application/pdf" });
       saveAs(blob, file.name);
     });
   };
