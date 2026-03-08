@@ -1,0 +1,93 @@
+import { useState, useCallback } from "react";
+import { Combine } from "lucide-react";
+import { PDFDocument } from "pdf-lib";
+import ToolPageLayout from "@/components/ToolPageLayout";
+import FileUploadZone from "@/components/FileUploadZone";
+import SortableFileList from "@/components/SortableFileList";
+import ProcessingView from "@/components/ProcessingView";
+import DownloadResult from "@/components/DownloadResult";
+import { Button } from "@/components/ui/button";
+
+type Stage = "upload" | "processing" | "done";
+
+const MergePdf = () => {
+  const [files, setFiles] = useState<File[]>([]);
+  const [stage, setStage] = useState<Stage>("upload");
+  const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<Uint8Array | null>(null);
+
+  const handleFilesSelected = useCallback((newFiles: File[]) => {
+    setFiles((prev) => [...prev, ...newFiles]);
+  }, []);
+
+  const handleRemove = useCallback((index: number) => {
+    setFiles((prev) => prev.filter((_, i) => i !== index));
+  }, []);
+
+  const handleMerge = async () => {
+    if (files.length < 2) return;
+    setStage("processing");
+    setProgress(0);
+
+    try {
+      const merged = await PDFDocument.create();
+      for (let i = 0; i < files.length; i++) {
+        const bytes = new Uint8Array(await files[i].arrayBuffer());
+        const doc = await PDFDocument.load(bytes);
+        const pages = await merged.copyPages(doc, doc.getPageIndices());
+        pages.forEach((page) => merged.addPage(page));
+        setProgress(Math.round(((i + 1) / files.length) * 100));
+      }
+      const pdfBytes = await merged.save();
+      setResult(pdfBytes);
+      setStage("done");
+    } catch (err) {
+      console.error("Merge failed:", err);
+      setStage("upload");
+    }
+  };
+
+  const handleReset = () => {
+    setFiles([]);
+    setResult(null);
+    setStage("upload");
+    setProgress(0);
+  };
+
+  return (
+    <ToolPageLayout
+      title="Merge PDF"
+      description="Combine multiple PDFs into one document"
+      icon={Combine}
+      colorClass="bg-tool-merge"
+    >
+      {stage === "upload" && (
+        <div className="space-y-6">
+          <FileUploadZone
+            accept=".pdf"
+            multiple
+            onFilesSelected={handleFilesSelected}
+            label="Drop your PDF files here"
+            sublabel="Upload 2 or more PDFs to merge · Drag to reorder"
+          />
+          {files.length > 0 && (
+            <>
+              <SortableFileList files={files} onReorder={setFiles} onRemove={handleRemove} />
+              <div className="flex justify-center">
+                <Button onClick={handleMerge} size="lg" disabled={files.length < 2}>
+                  Merge {files.length} PDFs
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+      {stage === "processing" && <ProcessingView progress={progress} message="Merging your PDFs..." />}
+      {stage === "done" && result && (
+        <DownloadResult fileData={result} fileName="merged.pdf" onReset={handleReset} />
+      )}
+    </ToolPageLayout>
+  );
+};
+
+export default MergePdf;

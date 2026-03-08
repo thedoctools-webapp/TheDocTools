@@ -1,0 +1,53 @@
+import { motion } from "framer-motion";
+import { CheckCircle2, Download, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { saveAs } from "file-saver";
+
+interface DownloadResultProps {
+  fileData: Uint8Array;
+  fileName: string;
+  onReset: () => void;
+}
+
+const DownloadResult = ({ fileData, fileName, onReset }: DownloadResultProps) => {
+  const sizeKB = (fileData.length / 1024).toFixed(0);
+  const sizeMB = (fileData.length / (1024 * 1024)).toFixed(2);
+  const displaySize = fileData.length > 1024 * 1024 ? `${sizeMB} MB` : `${sizeKB} KB`;
+
+  const handleDownload = () => {
+    const blob = new Blob([fileData as unknown as ArrayBuffer], { type: "application/pdf" });
+    saveAs(blob, fileName);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="flex flex-col items-center gap-6 py-12"
+    >
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", stiffness: 200, delay: 0.1 }}
+      >
+        <CheckCircle2 className="h-16 w-16 text-tool-compress" />
+      </motion.div>
+      <div className="text-center">
+        <h3 className="font-display text-xl font-semibold text-foreground">Done!</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {fileName} · {displaySize}
+        </p>
+      </div>
+      <div className="flex items-center gap-3">
+        <Button onClick={handleDownload} size="lg" className="gap-2">
+          <Download className="h-4 w-4" /> Download
+        </Button>
+        <Button onClick={onReset} variant="outline" size="lg" className="gap-2">
+          <RotateCcw className="h-4 w-4" /> Process another
+        </Button>
+      </div>
+    </motion.div>
+  );
+};
+
+export default DownloadResult;
