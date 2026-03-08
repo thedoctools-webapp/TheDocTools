@@ -1,0 +1,127 @@
+import { useState, useRef } from "react";
+import { PenTool } from "lucide-react";
+import { PDFDocument } from "pdf-lib";
+import ToolPageLayout from "@/components/ToolPageLayout";
+import FileUploadZone from "@/components/FileUploadZone";
+import ProcessingView from "@/components/ProcessingView";
+import DownloadResult from "@/components/DownloadResult";
+import { Button } from "@/components/ui/button";
+
+type Stage = "upload" | "sign" | "processing" | "done";
+
+const SignPdf = () => {
+  const [file, setFile] = useState<File | null>(null);
+  const [stage, setStage] = useState<Stage>("upload");
+  const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<Uint8Array | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isDrawing, setIsDrawing] = useState(false);
+
+  const handleFileSelected = (files: File[]) => {
+    if (files[0]) { setFile(files[0]); setStage("sign"); }
+  };
+
+  const startDrawing = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d")!;
+    const rect = canvas.getBoundingClientRect();
+    ctx.beginPath();
+    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    setIsDrawing(true);
+  };
+
+  const draw = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!isDrawing) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d")!;
+    const rect = canvas.getBoundingClientRect();
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#000";
+    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+    ctx.stroke();
+  };
+
+  const stopDrawing = () => setIsDrawing(false);
+
+  const clearCanvas = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d")!;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+
+  const handleApply = async () => {
+    if (!file || !canvasRef.current) return;
+    setStage("processing");
+    setProgress(10);
+    try {
+      const canvas = canvasRef.current;
+      const signatureDataUrl = canvas.toDataURL("image/png");
+      const signatureResponse = await fetch(signatureDataUrl);
+      const signatureBytes = new Uint8Array(await signatureResponse.arrayBuffer());
+
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const doc = await PDFDocument.load(bytes);
+      const signatureImage = await doc.embedPng(signatureBytes);
+      setProgress(50);
+
+      const pages = doc.getPages();
+      const lastPage = pages[pages.length - 1];
+      const { width } = lastPage.getSize();
+      const sigWidth = 150;
+      const sigHeight = (signatureImage.height / signatureImage.width) * sigWidth;
+      lastPage.drawImage(signatureImage, {
+        x: width - sigWidth - 50,
+        y: 50,
+        width: sigWidth,
+        height: sigHeight,
+      });
+
+      setProgress(80);
+      const pdfBytes = await doc.save();
+      setResult(pdfBytes);
+      setStage("done");
+    } catch (err) {
+      console.error("Sign failed:", err);
+      setStage("sign");
+    }
+  };
+
+  const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
+
+  return (
+    <ToolPageLayout title="Sign PDF" description="Draw your signature on a PDF" icon={PenTool} colorClass="bg-tool-sign">
+      {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
+      {stage === "sign" && (
+        <div className="space-y-6">
+          <div className="rounded-xl border bg-card p-6 space-y-4">
+            <p className="text-sm text-muted-foreground"><strong className="text-foreground">{file?.name}</strong> — Draw your signature below</p>
+            <div className="rounded-lg border-2 border-dashed bg-background">
+              <canvas
+                ref={canvasRef}
+                width={500}
+                height={200}
+                className="w-full cursor-crosshair"
+                onMouseDown={startDrawing}
+                onMouseMove={draw}
+                onMouseUp={stopDrawing}
+                onMouseLeave={stopDrawing}
+              />
+            </div>
+            <Button variant="outline" size="sm" onClick={clearCanvas}>Clear</Button>
+          </div>
+          <div className="flex justify-center gap-3">
+            <Button onClick={handleApply} size="lg">Apply Signature</Button>
+          </div>
+        </div>
+      )}
+      {stage === "processing" && <ProcessingView progress={progress} message="Applying signature..." />}
+      {stage === "done" && result && <DownloadResult fileData={result} fileName={`signed_${file?.name}`} onReset={handleReset} />}
+    </ToolPageLayout>
+  );
+};
+
+export default SignPdf;
