@@ -18,6 +18,23 @@ import ProtectPdf from "./pages/ProtectPdf";
 import UnlockPdf from "./pages/UnlockPdf";
 import OcrPdf from "./pages/OcrPdf";
 import OrganizePages from "./pages/OrganizePages";
+import RemovePages from "./pages/RemovePages";
+import ExtractPages from "./pages/ExtractPages";
+import AddPageNumbers from "./pages/AddPageNumbers";
+import CropPdf from "./pages/CropPdf";
+import SignPdf from "./pages/SignPdf";
+import RedactPdf from "./pages/RedactPdf";
+import OptimizePdf from "./pages/OptimizePdf";
+import RepairPdf from "./pages/RepairPdf";
+import PdfToPdfa from "./pages/PdfToPdfa";
+import PptToPdf from "./pages/PptToPdf";
+import ExcelToPdf from "./pages/ExcelToPdf";
+import HtmlToPdf from "./pages/HtmlToPdf";
+import PdfToPpt from "./pages/PdfToPpt";
+import PdfToExcel from "./pages/PdfToExcel";
+import EditPdf from "./pages/EditPdf";
+import ComparePdf from "./pages/ComparePdf";
+import ScanToPdf from "./pages/ScanToPdf";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +59,23 @@ const App = () => (
           <Route path="/unlock-pdf" element={<UnlockPdf />} />
           <Route path="/ocr-pdf" element={<OcrPdf />} />
           <Route path="/organize-pages" element={<OrganizePages />} />
+          <Route path="/remove-pages" element={<RemovePages />} />
+          <Route path="/extract-pages" element={<ExtractPages />} />
+          <Route path="/add-page-numbers" element={<AddPageNumbers />} />
+          <Route path="/crop-pdf" element={<CropPdf />} />
+          <Route path="/sign-pdf" element={<SignPdf />} />
+          <Route path="/redact-pdf" element={<RedactPdf />} />
+          <Route path="/optimize-pdf" element={<OptimizePdf />} />
+          <Route path="/repair-pdf" element={<RepairPdf />} />
+          <Route path="/pdf-to-pdfa" element={<PdfToPdfa />} />
+          <Route path="/ppt-to-pdf" element={<PptToPdf />} />
+          <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
+          <Route path="/html-to-pdf" element={<HtmlToPdf />} />
+          <Route path="/pdf-to-ppt" element={<PdfToPpt />} />
+          <Route path="/pdf-to-excel" element={<PdfToExcel />} />
+          <Route path="/edit-pdf" element={<EditPdf />} />
+          <Route path="/compare-pdf" element={<ComparePdf />} />
+          <Route path="/scan-to-pdf" element={<ScanToPdf />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
