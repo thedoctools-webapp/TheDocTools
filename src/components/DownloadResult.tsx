@@ -15,7 +15,7 @@ const DownloadResult = ({ fileData, fileName, onReset }: DownloadResultProps) =>
   const displaySize = fileData.length > 1024 * 1024 ? `${sizeMB} MB` : `${sizeKB} KB`;
 
   const handleDownload = () => {
-    const blob = new Blob([fileData], { type: "application/pdf" });
+    const blob = new Blob([fileData.buffer], { type: "application/pdf" });
     saveAs(blob, fileName);
   };
 
