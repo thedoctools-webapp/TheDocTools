@@ -1,4 +1,171 @@
+import { useState, useRef, useCallback } from "react";
 import { Camera } from "lucide-react";
-import ComingSoonTool from "@/components/ComingSoonTool";
-const ScanToPdf = () => <ComingSoonTool title="Scan to PDF" description="Scan documents using your camera" icon={Camera} colorClass="bg-tool-scan" />;
+import { PDFDocument } from "pdf-lib";
+import ToolPageLayout from "@/components/ToolPageLayout";
+import ProcessingView from "@/components/ProcessingView";
+import DownloadResult from "@/components/DownloadResult";
+import { Button } from "@/components/ui/button";
+
+type Stage = "capture" | "review" | "processing" | "done";
+
+const ScanToPdf = () => {
+  const [stage, setStage] = useState<Stage>("capture");
+  const [captures, setCaptures] = useState<string[]>([]);
+  const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<Uint8Array | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [streaming, setStreaming] = useState(false);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  const startCamera = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } },
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        videoRef.current.play();
+      }
+      setStreaming(true);
+    } catch (err) {
+      console.error("Camera access denied:", err);
+    }
+  };
+
+  const capturePhoto = () => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!video || !canvas) return;
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d")!;
+    ctx.drawImage(video, 0, 0);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+    setCaptures((prev) => [...prev, dataUrl]);
+  };
+
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    setStreaming(false);
+  };
+
+  const goToReview = () => {
+    stopCamera();
+    setStage("review");
+  };
+
+  const removeCapture = (index: number) => {
+    setCaptures((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const handleConvert = async () => {
+    if (captures.length === 0) return;
+    setStage("processing");
+    setProgress(0);
+
+    try {
+      const pdfDoc = await PDFDocument.create();
+
+      for (let i = 0; i < captures.length; i++) {
+        const response = await fetch(captures[i]);
+        const imgBytes = new Uint8Array(await response.arrayBuffer());
+        const image = await pdfDoc.embedJpg(imgBytes);
+        const page = pdfDoc.addPage([image.width, image.height]);
+        page.drawImage(image, { x: 0, y: 0, width: image.width, height: image.height });
+        setProgress(Math.round(((i + 1) / captures.length) * 100));
+      }
+
+      const pdfBytes = await pdfDoc.save();
+      setResult(pdfBytes);
+      setStage("done");
+    } catch (err) {
+      console.error("Scan to PDF failed:", err);
+      setStage("review");
+    }
+  };
+
+  const handleReset = () => {
+    setCaptures([]);
+    setResult(null);
+    setStage("capture");
+    setProgress(0);
+  };
+
+  return (
+    <ToolPageLayout title="Scan to PDF" description="Scan documents using your camera" icon={Camera} colorClass="bg-tool-scan">
+      {stage === "capture" && (
+        <div className="space-y-6">
+          <div className="rounded-xl border bg-card p-6 space-y-4">
+            {!streaming ? (
+              <div className="flex flex-col items-center gap-4 py-8">
+                <Camera className="h-16 w-16 text-muted-foreground" />
+                <p className="text-muted-foreground">Use your camera to scan document pages</p>
+                <Button onClick={startCamera} size="lg">Open Camera</Button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <video ref={videoRef} className="w-full rounded-lg" autoPlay playsInline muted />
+                <canvas ref={canvasRef} className="hidden" />
+                <div className="flex justify-center gap-3">
+                  <Button onClick={capturePhoto} size="lg">📸 Capture Page</Button>
+                  {captures.length > 0 && (
+                    <Button onClick={goToReview} variant="outline" size="lg">
+                      Review ({captures.length})
+                    </Button>
+                  )}
+                </div>
+              </div>
+            )}
+            {captures.length > 0 && (
+              <div className="grid grid-cols-4 gap-2">
+                {captures.map((cap, i) => (
+                  <div key={i} className="relative">
+                    <img src={cap} alt={`Scan ${i + 1}`} className="rounded border w-full" />
+                    <span className="absolute top-1 left-1 bg-primary text-primary-foreground text-xs px-1.5 rounded">{i + 1}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          {captures.length > 0 && !streaming && (
+            <div className="flex justify-center">
+              <Button onClick={handleConvert} size="lg">Convert {captures.length} scans to PDF</Button>
+            </div>
+          )}
+        </div>
+      )}
+      {stage === "review" && (
+        <div className="space-y-6">
+          <div className="rounded-xl border bg-card p-6 space-y-4">
+            <p className="text-sm text-muted-foreground">{captures.length} pages scanned — click to remove</p>
+            <div className="grid grid-cols-3 gap-3">
+              {captures.map((cap, i) => (
+                <button key={i} onClick={() => removeCapture(i)} className="relative group rounded-lg overflow-hidden border hover:border-destructive transition-colors">
+                  <img src={cap} alt={`Scan ${i + 1}`} className="w-full" />
+                  <div className="absolute inset-0 bg-destructive/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span className="text-destructive-foreground font-bold text-sm">Remove</span>
+                  </div>
+                  <span className="absolute top-1 left-1 bg-primary text-primary-foreground text-xs px-1.5 rounded">{i + 1}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex justify-center gap-3">
+            <Button onClick={() => { setStage("capture"); startCamera(); }} variant="outline" size="lg">Scan More</Button>
+            <Button onClick={handleConvert} size="lg">Convert to PDF</Button>
+          </div>
+        </div>
+      )}
+      {stage === "processing" && <ProcessingView progress={progress} message="Creating PDF from scans..." />}
+      {stage === "done" && result && <DownloadResult fileData={result} fileName="scanned_document.pdf" onReset={handleReset} />}
+    </ToolPageLayout>
+  );
+};
+
 export default ScanToPdf;
