@@ -1,0 +1,111 @@
+import DashboardLayout from "@/components/dashboard/DashboardLayout";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Key, Plus, Copy, Trash2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+
+const apiUsageData = [
+  { day: "Mon", requests: 12 },
+  { day: "Tue", requests: 24 },
+  { day: "Wed", requests: 18 },
+  { day: "Thu", requests: 31 },
+  { day: "Fri", requests: 45 },
+  { day: "Sat", requests: 15 },
+  { day: "Sun", requests: 8 },
+];
+
+const ApiManagement = () => {
+  const { user } = useAuth();
+
+  const { data: keys = [] } = useQuery({
+    queryKey: ["api-keys", user?.id],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("api_keys" as any)
+        .select("*")
+        .order("created_at", { ascending: false });
+      return data || [];
+    },
+    enabled: !!user?.id,
+  });
+
+  return (
+    <DashboardLayout>
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">API Management</h1>
+            <p className="text-muted-foreground">Generate and manage your API keys</p>
+          </div>
+          <Button className="gap-2"><Plus className="h-4 w-4" /> New API Key</Button>
+        </div>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">API Usage (Last 7 Days)</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <LineChart data={apiUsageData}>
+                <XAxis dataKey="day" tick={{ fontSize: 12 }} stroke="hsl(var(--muted-foreground))" />
+                <YAxis tick={{ fontSize: 12 }} stroke="hsl(var(--muted-foreground))" />
+                <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
+                <Line type="monotone" dataKey="requests" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <Key className="h-4 w-4" /> API Keys
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {keys.length === 0 ? (
+              <p className="text-sm text-muted-foreground py-8 text-center">No API keys yet. Create one to get started.</p>
+            ) : (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Name</TableHead>
+                    <TableHead>Key</TableHead>
+                    <TableHead>Rate Limit</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {keys.map((k: any) => (
+                    <TableRow key={k.id}>
+                      <TableCell className="font-medium">{k.name}</TableCell>
+                      <TableCell className="font-mono text-xs">{k.key_hash?.slice(0, 16)}...</TableCell>
+                      <TableCell>{k.rate_limit}/min</TableCell>
+                      <TableCell>
+                        <Badge variant={k.revoked ? "destructive" : "default"}>
+                          {k.revoked ? "Revoked" : "Active"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-right space-x-1">
+                        <Button variant="ghost" size="icon"><Copy className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </DashboardLayout>
+  );
+};
+
+export default ApiManagement;
