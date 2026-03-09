@@ -19,27 +19,31 @@ const Header = () => {
         </Link>
         
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 md:flex">
-          <a href="#tools" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+        <nav className="hidden items-center gap-6 md:flex">
+          <a href="/#tools" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
             PDF TOOLS
           </a>
-          <a href="/compress-pdf" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-            COMPRESS PDF
-          </a>
-          <a href="/merge-pdf" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-            CONVERT PDF
-          </a>
-          <a href="#tools" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-            ALL PDF TOOLS
-          </a>
+          <Link to="/pricing" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            PRICING
+          </Link>
+          <Link to="/docs" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            DOCS
+          </Link>
+          <Link to="/blog" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            BLOG
+          </Link>
         </nav>
         
         {/* Desktop Buttons */}
         <div className="hidden items-center gap-2 md:flex">
           <ThemeSwitcher />
           <DarkModeToggle />
-          <Button variant="ghost" size="sm">Login</Button>
-          <Button size="sm">Register</Button>
+          <Button variant="ghost" size="sm" asChild>
+            <Link to="/login">Login</Link>
+          </Button>
+          <Button size="sm" asChild>
+            <Link to="/register">Register</Link>
+          </Button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -64,36 +68,40 @@ const Header = () => {
         <div className="container py-4">
           <nav className="flex flex-col gap-4">
             <a 
-              href="#tools" 
+              href="/#tools" 
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               onClick={() => setMobileMenuOpen(false)}
             >
               PDF TOOLS
             </a>
-            <a 
-              href="/compress-pdf" 
+            <Link 
+              to="/pricing" 
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               onClick={() => setMobileMenuOpen(false)}
             >
-              COMPRESS PDF
-            </a>
-            <a 
-              href="/merge-pdf" 
+              PRICING
+            </Link>
+            <Link 
+              to="/docs" 
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               onClick={() => setMobileMenuOpen(false)}
             >
-              CONVERT PDF
-            </a>
-            <a 
-              href="#tools" 
+              DOCS
+            </Link>
+            <Link 
+              to="/blog" 
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               onClick={() => setMobileMenuOpen(false)}
             >
-              ALL PDF TOOLS
-            </a>
+              BLOG
+            </Link>
             <div className="flex flex-col gap-2 pt-2 border-t">
-              <Button variant="ghost" size="sm">Login</Button>
-              <Button size="sm">Register</Button>
+              <Button variant="ghost" size="sm" asChild>
+                <Link to="/login" onClick={() => setMobileMenuOpen(false)}>Login</Link>
+              </Button>
+              <Button size="sm" asChild>
+                <Link to="/register" onClick={() => setMobileMenuOpen(false)}>Register</Link>
+              </Button>
             </div>
           </nav>
         </div>
