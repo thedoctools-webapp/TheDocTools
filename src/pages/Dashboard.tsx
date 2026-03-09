@@ -2,11 +2,12 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Clock, Star, Settings, TrendingUp, User } from "lucide-react";
+import { FileText, Clock, Star, Settings, TrendingUp, User, Users, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useWorkspace } from "@/hooks/useWorkspace";
 
 const favoriteTools = [
   { name: "Merge PDF", href: "/merge-pdf", icon: "📎" },
