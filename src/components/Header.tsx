@@ -59,7 +59,7 @@ const Header = () => {
                   ALL TOOLS
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="grid w-[820px] grid-cols-4 gap-x-6 gap-y-5 p-6 xl:w-[1050px] xl:grid-cols-7">
+                  <div className="grid max-h-[80vh] w-[820px] grid-cols-4 gap-x-4 gap-y-5 overflow-y-auto p-6 2xl:w-[1100px] 2xl:grid-cols-7">
                     {categories.map((cat) => (
                       <div key={cat.label}>
                         <h4 className="mb-2.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
