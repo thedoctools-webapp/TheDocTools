@@ -64,6 +64,40 @@ const Analytics = lazy(() => import("./pages/admin/Analytics"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
+// Beginner Tools
+const CounterApp = lazy(() => import("./pages/tools/beginner/CounterApp"));
+const TodoList = lazy(() => import("./pages/tools/beginner/TodoList"));
+const CalculatorTool = lazy(() => import("./pages/tools/beginner/Calculator"));
+const Stopwatch = lazy(() => import("./pages/tools/beginner/Stopwatch"));
+const DigitalClock = lazy(() => import("./pages/tools/beginner/DigitalClock"));
+const QuoteGenerator = lazy(() => import("./pages/tools/beginner/QuoteGenerator"));
+const BmiCalculator = lazy(() => import("./pages/tools/beginner/BmiCalculator"));
+const ExpenseTracker = lazy(() => import("./pages/tools/beginner/ExpenseTracker"));
+const ImageGallery = lazy(() => import("./pages/tools/beginner/ImageGallery"));
+const FormValidator = lazy(() => import("./pages/tools/beginner/FormValidator"));
+const NotesApp = lazy(() => import("./pages/tools/beginner/NotesApp"));
+const QuizTool = lazy(() => import("./pages/tools/beginner/QuizTool"));
+const UnitConverter = lazy(() => import("./pages/tools/beginner/UnitConverter"));
+const PasswordGenerator = lazy(() => import("./pages/tools/beginner/PasswordGenerator"));
+const HabitTracker = lazy(() => import("./pages/tools/beginner/HabitTracker"));
+
+// Intermediate Tools
+const EcommerceCart = lazy(() => import("./pages/tools/intermediate/EcommerceCart"));
+const BlogCms = lazy(() => import("./pages/tools/intermediate/BlogCms"));
+const RecipeManager = lazy(() => import("./pages/tools/intermediate/RecipeManager"));
+const MusicPlayer = lazy(() => import("./pages/tools/intermediate/MusicPlayer"));
+const KanbanBoard = lazy(() => import("./pages/tools/intermediate/KanbanBoard"));
+const PortfolioBuilder = lazy(() => import("./pages/tools/intermediate/PortfolioBuilder"));
+const FitnessTracker = lazy(() => import("./pages/tools/intermediate/FitnessTracker"));
+const JobTracker = lazy(() => import("./pages/tools/intermediate/JobTracker"));
+const PhotoEditor = lazy(() => import("./pages/tools/intermediate/PhotoEditor"));
+const SurveyCreator = lazy(() => import("./pages/tools/intermediate/SurveyCreator"));
+const ElearningDashboard = lazy(() => import("./pages/tools/intermediate/ElearningDashboard"));
+const FileOrganizer = lazy(() => import("./pages/tools/intermediate/FileOrganizer"));
+const KnowledgeBase = lazy(() => import("./pages/tools/intermediate/KnowledgeBase"));
+const BudgetPlanner = lazy(() => import("./pages/tools/intermediate/BudgetPlanner"));
+const PollVoting = lazy(() => import("./pages/tools/intermediate/PollVoting"));
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -112,6 +146,38 @@ const App = () => (
               <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
               <Route path="/photo-collage" element={<PhotoCollage />} />
               <Route path="/instagram-story-maker" element={<InstagramStoryMaker />} />
+              {/* Beginner Tools */}
+              <Route path="/counter" element={<CounterApp />} />
+              <Route path="/todo-list" element={<TodoList />} />
+              <Route path="/calculator" element={<CalculatorTool />} />
+              <Route path="/stopwatch" element={<Stopwatch />} />
+              <Route path="/digital-clock" element={<DigitalClock />} />
+              <Route path="/quote-generator" element={<QuoteGenerator />} />
+              <Route path="/bmi-calculator" element={<BmiCalculator />} />
+              <Route path="/expense-tracker" element={<ExpenseTracker />} />
+              <Route path="/image-gallery" element={<ImageGallery />} />
+              <Route path="/form-validator" element={<FormValidator />} />
+              <Route path="/notes-app" element={<NotesApp />} />
+              <Route path="/quiz-tool" element={<QuizTool />} />
+              <Route path="/unit-converter" element={<UnitConverter />} />
+              <Route path="/password-generator" element={<PasswordGenerator />} />
+              <Route path="/habit-tracker" element={<HabitTracker />} />
+              {/* Intermediate Tools */}
+              <Route path="/ecommerce-cart" element={<EcommerceCart />} />
+              <Route path="/blog-cms" element={<BlogCms />} />
+              <Route path="/recipe-manager" element={<RecipeManager />} />
+              <Route path="/music-player" element={<MusicPlayer />} />
+              <Route path="/kanban-board" element={<KanbanBoard />} />
+              <Route path="/portfolio-builder" element={<PortfolioBuilder />} />
+              <Route path="/fitness-tracker" element={<FitnessTracker />} />
+              <Route path="/job-tracker" element={<JobTracker />} />
+              <Route path="/photo-editor" element={<PhotoEditor />} />
+              <Route path="/survey-creator" element={<SurveyCreator />} />
+              <Route path="/elearning-dashboard" element={<ElearningDashboard />} />
+              <Route path="/file-organizer" element={<FileOrganizer />} />
+              <Route path="/knowledge-base" element={<KnowledgeBase />} />
+              <Route path="/budget-planner" element={<BudgetPlanner />} />
+              <Route path="/poll-voting" element={<PollVoting />} />
               {/* SaaS pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />
