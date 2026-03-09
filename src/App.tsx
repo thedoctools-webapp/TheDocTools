@@ -58,6 +58,9 @@ const Register = lazy(() => import("./pages/Register"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Profile = lazy(() => import("./pages/Profile"));
+const TeamManagement = lazy(() => import("./pages/admin/TeamManagement"));
+const WorkspaceSettings = lazy(() => import("./pages/admin/WorkspaceSettings"));
+const Analytics = lazy(() => import("./pages/admin/Analytics"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
