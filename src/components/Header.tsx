@@ -94,7 +94,6 @@ const Header = () => {
         {/* Mobile Menu Button */}
         <div className="flex items-center gap-2 md:hidden">
           <ThemeSwitcher />
-          <DarkModeToggle />
           <Button
             variant="ghost"
             size="sm"
