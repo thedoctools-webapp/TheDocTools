@@ -2,8 +2,10 @@ import {
   Combine, Scissors, Minimize2, FileOutput, FileInput,
   Image, ImageOff, RotateCw, Droplets, Lock, Unlock, ScanText, LayoutGrid,
   Trash2, FileCheck, Hash, Crop, PenTool, EyeOff, Zap, Wrench,
-  Presentation, Table, Globe, Edit, GitCompare, Camera,
+  Presentation, Table, Globe, Edit, GitCompare, Camera, Search,
 } from "lucide-react";
+import { useState } from "react";
+import { Input } from "@/components/ui/input";
 import ToolCard from "./ToolCard";
 
 interface ToolDef {
@@ -78,7 +80,17 @@ const categories: { label: string; tools: ToolDef[] }[] = [
 ];
 
 const ToolGrid = () => {
+  const [searchQuery, setSearchQuery] = useState("");
   let globalIndex = 0;
+
+  // Filter categories and tools based on search query
+  const filteredCategories = categories.map(category => ({
+    ...category,
+    tools: category.tools.filter(tool =>
+      tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      tool.description.toLowerCase().includes(searchQuery.toLowerCase())
+    )
+  })).filter(category => category.tools.length > 0);
 
   return (
     <section id="tools" className="py-20">
@@ -91,8 +103,22 @@ const ToolGrid = () => {
             Select a tool below to get started — it's free, fast, and secure.
           </p>
         </div>
+        
+        {/* Search Bar */}
+        <div className="mb-12 flex justify-center">
+          <div className="relative w-full max-w-md">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder="Search tools..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-9 bg-background"
+            />
+          </div>
+        </div>
         <div className="space-y-16">
-          {categories.map((category) => (
+          {filteredCategories.map((category) => (
             <div key={category.label}>
               <h3 className="font-display text-xl font-semibold text-foreground mb-6">{category.label}</h3>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
@@ -104,6 +130,13 @@ const ToolGrid = () => {
             </div>
           ))}
         </div>
+        
+        {/* No results message */}
+        {searchQuery && filteredCategories.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">No tools found matching "{searchQuery}"</p>
+          </div>
+        )}
       </div>
     </section>
   );
