@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Download, Trash2, Image, FileImage, Settings2, Sparkles, Archive } from "lucide-react";
+import { Download, Trash2, Image, FileImage, Settings2, Sparkles, Archive, Repeat } from "lucide-react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import ToolPageLayout from "@/components/ToolPageLayout";
