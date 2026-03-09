@@ -183,6 +183,22 @@ const Dashboard = () => {
                   </Button>
                 </CardContent>
               </Card>
+
+              {isAdmin && (
+                <Card className="mt-6 border-primary/30 bg-primary/5">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-primary">
+                      <Shield className="h-5 w-5" />
+                      Admin
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="default" className="w-full" asChild>
+                      <Link to="/admin">Open Admin Panel</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
             </motion.div>
           </div>
         </div>

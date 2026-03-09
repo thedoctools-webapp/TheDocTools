@@ -189,9 +189,10 @@ const App = () => (
               {/* Protected routes */}
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-              <Route path="/team" element={<ProtectedRoute><TeamManagement /></ProtectedRoute>} />
-              <Route path="/workspace-settings" element={<ProtectedRoute><WorkspaceSettings /></ProtectedRoute>} />
-              <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
+              <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
+              <Route path="/team" element={<AdminRoute><TeamManagement /></AdminRoute>} />
+              <Route path="/workspace-settings" element={<AdminRoute><WorkspaceSettings /></AdminRoute>} />
+              <Route path="/analytics" element={<AdminRoute><Analytics /></AdminRoute>} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="*" element={<NotFound />} />
