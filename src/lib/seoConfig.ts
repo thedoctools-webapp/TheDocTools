@@ -153,22 +153,22 @@ export const seoConfig: Record<string, SEOMeta> = {
     description: "Design Instagram stories with templates and custom elements. Free online creator.",
   },
   "/pricing": {
-    title: "Pricing – iLovePDF Plans & Features",
-    description: "Choose the right iLovePDF plan for your needs. Free, Premium, and Business options.",
+    title: "Pricing – DocTools Plans & Features",
+    description: "Choose the right DocTools plan for your needs. Free, Premium, and Business options.",
   },
   "/login": {
-    title: "Sign In – iLovePDF",
-    description: "Sign in to your iLovePDF account to access your dashboard and tools.",
+    title: "Sign In – DocTools",
+    description: "Sign in to your DocTools account to access your dashboard and tools.",
   },
   "/register": {
-    title: "Create Account – iLovePDF",
-    description: "Create a free iLovePDF account to get started with PDF tools.",
+    title: "Create Account – DocTools",
+    description: "Create a free DocTools account to get started with PDF tools.",
   },
 };
 
 export const getPageSEO = (path: string): SEOMeta => {
   return seoConfig[path] || {
-    title: "iLovePDF – Free Online PDF Tools",
+    title: "DocTools – Free Online PDF Tools",
     description: "Edit, convert, compress, merge, and split PDFs online for free.",
   };
 };

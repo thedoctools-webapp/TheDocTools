@@ -46,7 +46,7 @@ const Header = () => {
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-1.5">
           <span className="font-display text-xl font-bold text-foreground">
-            I<span className="text-primary">❤️</span>PDF
+            Doc<span className="text-primary">Tools</span>
           </span>
         </Link>
         

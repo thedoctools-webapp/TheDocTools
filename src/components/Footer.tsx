@@ -50,7 +50,7 @@ const Footer = () => (
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t text-sm text-muted-foreground">
           <div className="mb-4 md:mb-0">
-            © iLovePDF {new Date().getFullYear()} ® - Your PDF Editor
+            © DocTools {new Date().getFullYear()} ® - Your PDF Editor
           </div>
         </div>
       </div>
