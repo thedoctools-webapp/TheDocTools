@@ -48,6 +48,7 @@ const PdfToPpt = () => {
       setStage("done");
     } catch (err) {
       console.error("PDF to PPT failed:", err);
+      toast.error("Failed to convert this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };

@@ -75,6 +75,7 @@ const PptToPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("PPT to PDF failed:", err);
+      toast.error("Failed to convert this PowerPoint file. Ensure it's a valid .pptx file.");
       setStage("upload");
     }
   };

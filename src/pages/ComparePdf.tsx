@@ -65,6 +65,7 @@ const ComparePdf = () => {
       setStage("compare");
     } catch (err) {
       console.error("Compare failed:", err);
+      toast.error("Failed to compare PDFs. One or both files may be corrupted or encrypted.");
       setStage("upload1");
     }
   };

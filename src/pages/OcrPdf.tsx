@@ -111,6 +111,7 @@ const OcrPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("OCR failed:", err);
+      toast.error("OCR processing failed. The PDF may be corrupted or encrypted.");
       setStage("options");
     }
   };

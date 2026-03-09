@@ -48,6 +48,7 @@ const PdfToJpg = () => {
       setStage("done");
     } catch (err) {
       console.error("PDF to JPG failed:", err);
+      toast.error("Failed to convert this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };

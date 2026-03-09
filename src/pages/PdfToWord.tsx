@@ -46,6 +46,7 @@ const PdfToWord = () => {
       setStage("done");
     } catch (err) {
       console.error("PDF to Word failed:", err);
+      toast.error("Failed to convert this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };

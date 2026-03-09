@@ -60,6 +60,7 @@ const WordToPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Word to PDF failed:", err);
+      toast.error("Failed to convert this Word document. Ensure it's a valid .docx file.");
       setStage("upload");
     }
   };

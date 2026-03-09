@@ -60,6 +60,7 @@ const PdfToExcel = () => {
       setStage("done");
     } catch (err) {
       console.error("PDF to Excel failed:", err);
+      toast.error("Failed to extract data from this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };

@@ -59,6 +59,7 @@ const HtmlToPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("HTML to PDF failed:", err);
+      toast.error("Failed to convert HTML. Please check your HTML content.");
       setStage("input");
     }
   };

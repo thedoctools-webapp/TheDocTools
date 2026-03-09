@@ -81,6 +81,7 @@ const ExcelToPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Excel to PDF failed:", err);
+      toast.error("Failed to convert this spreadsheet. Ensure it's a valid Excel file.");
       setStage("upload");
     }
   };
