@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import PageSkeleton from "@/components/PageSkeleton";
+import { AuthProvider } from "@/contexts/AuthContext";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
 // Eager load the main page
 import Index from "./pages/Index";
@@ -53,6 +55,9 @@ const Pricing = lazy(() => import("./pages/Pricing"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const Profile = lazy(() => import("./pages/Profile"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
@@ -64,55 +69,61 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Suspense fallback={<PageSkeleton />}>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/merge-pdf" element={<MergePdf />} />
-            <Route path="/split-pdf" element={<SplitPdf />} />
-            <Route path="/compress-pdf" element={<CompressPdf />} />
-            <Route path="/rotate-pdf" element={<RotatePdf />} />
-            <Route path="/pdf-to-word" element={<PdfToWord />} />
-            <Route path="/word-to-pdf" element={<WordToPdf />} />
-            <Route path="/jpg-to-pdf" element={<JpgToPdf />} />
-            <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
-            <Route path="/add-watermark" element={<AddWatermark />} />
-            <Route path="/protect-pdf" element={<ProtectPdf />} />
-            <Route path="/unlock-pdf" element={<UnlockPdf />} />
-            <Route path="/ocr-pdf" element={<OcrPdf />} />
-            <Route path="/organize-pages" element={<OrganizePages />} />
-            <Route path="/remove-pages" element={<RemovePages />} />
-            <Route path="/extract-pages" element={<ExtractPages />} />
-            <Route path="/add-page-numbers" element={<AddPageNumbers />} />
-            <Route path="/crop-pdf" element={<CropPdf />} />
-            <Route path="/sign-pdf" element={<SignPdf />} />
-            <Route path="/redact-pdf" element={<RedactPdf />} />
-            <Route path="/optimize-pdf" element={<OptimizePdf />} />
-            <Route path="/repair-pdf" element={<RepairPdf />} />
-            <Route path="/pdf-to-pdfa" element={<PdfToPdfa />} />
-            <Route path="/ppt-to-pdf" element={<PptToPdf />} />
-            <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
-            <Route path="/html-to-pdf" element={<HtmlToPdf />} />
-            <Route path="/pdf-to-ppt" element={<PdfToPpt />} />
-            <Route path="/pdf-to-excel" element={<PdfToExcel />} />
-            <Route path="/edit-pdf" element={<EditPdf />} />
-            <Route path="/compare-pdf" element={<ComparePdf />} />
-            <Route path="/scan-to-pdf" element={<ScanToPdf />} />
-            <Route path="/image-converter" element={<ImageConverter />} />
-            <Route path="/image-resizer" element={<ImageResizer />} />
-            <Route path="/remove-background" element={<RemoveBackground />} />
-            <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
-            <Route path="/photo-collage" element={<PhotoCollage />} />
-            <Route path="/instagram-story-maker" element={<InstagramStoryMaker />} />
-            {/* SaaS pages */}
-            <Route path="/pricing" element={<Pricing />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/docs" element={<Docs />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <AuthProvider>
+          <Suspense fallback={<PageSkeleton />}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/merge-pdf" element={<MergePdf />} />
+              <Route path="/split-pdf" element={<SplitPdf />} />
+              <Route path="/compress-pdf" element={<CompressPdf />} />
+              <Route path="/rotate-pdf" element={<RotatePdf />} />
+              <Route path="/pdf-to-word" element={<PdfToWord />} />
+              <Route path="/word-to-pdf" element={<WordToPdf />} />
+              <Route path="/jpg-to-pdf" element={<JpgToPdf />} />
+              <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
+              <Route path="/add-watermark" element={<AddWatermark />} />
+              <Route path="/protect-pdf" element={<ProtectPdf />} />
+              <Route path="/unlock-pdf" element={<UnlockPdf />} />
+              <Route path="/ocr-pdf" element={<OcrPdf />} />
+              <Route path="/organize-pages" element={<OrganizePages />} />
+              <Route path="/remove-pages" element={<RemovePages />} />
+              <Route path="/extract-pages" element={<ExtractPages />} />
+              <Route path="/add-page-numbers" element={<AddPageNumbers />} />
+              <Route path="/crop-pdf" element={<CropPdf />} />
+              <Route path="/sign-pdf" element={<SignPdf />} />
+              <Route path="/redact-pdf" element={<RedactPdf />} />
+              <Route path="/optimize-pdf" element={<OptimizePdf />} />
+              <Route path="/repair-pdf" element={<RepairPdf />} />
+              <Route path="/pdf-to-pdfa" element={<PdfToPdfa />} />
+              <Route path="/ppt-to-pdf" element={<PptToPdf />} />
+              <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
+              <Route path="/html-to-pdf" element={<HtmlToPdf />} />
+              <Route path="/pdf-to-ppt" element={<PdfToPpt />} />
+              <Route path="/pdf-to-excel" element={<PdfToExcel />} />
+              <Route path="/edit-pdf" element={<EditPdf />} />
+              <Route path="/compare-pdf" element={<ComparePdf />} />
+              <Route path="/scan-to-pdf" element={<ScanToPdf />} />
+              <Route path="/image-converter" element={<ImageConverter />} />
+              <Route path="/image-resizer" element={<ImageResizer />} />
+              <Route path="/remove-background" element={<RemoveBackground />} />
+              <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
+              <Route path="/photo-collage" element={<PhotoCollage />} />
+              <Route path="/instagram-story-maker" element={<InstagramStoryMaker />} />
+              {/* SaaS pages */}
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+              {/* Protected routes */}
+              <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+              <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+              <Route path="/docs" element={<Docs />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
