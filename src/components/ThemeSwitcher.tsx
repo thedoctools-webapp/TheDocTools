@@ -1,4 +1,4 @@
-import { Palette } from "lucide-react";
+import { Palette, Sun, Moon, Check } from "lucide-react";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { useAppTheme, ThemePalette } from "@/hooks/useAppTheme";
@@ -6,15 +6,15 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const THEMES = [
-  { id: "default", name: "Red Classic", color: "#F87171" },
-  { id: "ocean", name: "Ocean Blue", color: "#38BDF8" },
-  { id: "purple", name: "Purple AI", color: "#A78BFA" },
-  { id: "sunset", name: "Sunset Orange", color: "#FDBA74" },
-  { id: "dark-tech", name: "Dark Tech", color: "#22C55E" },
+  { id: "default", name: "Red Classic", color: "#F87171", secondary: "#EF4444" },
+  { id: "ocean", name: "Ocean Blue", color: "#38BDF8", secondary: "#2563EB" },
+  { id: "purple", name: "Purple AI", color: "#A78BFA", secondary: "#7C3AED" },
+  { id: "sunset", name: "Sunset Orange", color: "#FDBA74", secondary: "#F97316" },
+  { id: "dark-tech", name: "Dark Tech", color: "#06B6D4", secondary: "#22C55E" },
 ] as const;
 
 export function ThemeSwitcher() {
-  const { palette, setPalette, mounted } = useAppTheme();
+  const { palette, setPalette, isDark, toggleDarkMode, mounted } = useAppTheme();
 
   if (!mounted) {
     return (
@@ -31,36 +31,79 @@ export function ThemeSwitcher() {
           <Palette className="h-5 w-5" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-64 p-4" align="end">
-        <h3 className="font-semibold mb-3 text-foreground">Choose theme</h3>
-        <div className="grid grid-cols-1 gap-2">
-          {THEMES.map((theme) => (
-            <motion.button
-              key={theme.id}
-              onClick={() => setPalette(theme.id as ThemePalette)}
+      <PopoverContent className="w-72 p-5" align="end" sideOffset={8}>
+        {/* Header */}
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-sm font-semibold text-foreground tracking-wide">Appearance</h3>
+          {/* Dark mode pill toggle */}
+          <div className="relative flex items-center rounded-full bg-muted p-0.5 gap-0">
+            <motion.div
+              className="absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full bg-background shadow-sm"
+              animate={{ x: isDark ? "calc(100% + 4px)" : 0 }}
+              transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            />
+            <button
+              onClick={() => isDark && toggleDarkMode()}
               className={cn(
-                "flex items-center gap-3 p-3 rounded-lg border-2 transition-all",
-                palette === theme.id 
-                  ? "border-primary bg-primary/5" 
-                  : "border-transparent hover:bg-accent"
+                "relative z-10 flex items-center justify-center w-8 h-7 rounded-full transition-colors",
+                !isDark ? "text-foreground" : "text-muted-foreground"
               )}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
             >
-              <div 
-                className="w-6 h-6 rounded-full ring-2 ring-offset-2 ring-offset-background ring-border"
-                style={{ backgroundColor: theme.color }}
-              />
-              <span className="font-medium text-foreground">{theme.name}</span>
-              {palette === theme.id && (
-                <motion.div 
-                  layoutId="active-theme"
-                  className="ml-auto w-2 h-2 rounded-full bg-primary"
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                />
+              <Sun className="h-3.5 w-3.5" />
+            </button>
+            <button
+              onClick={() => !isDark && toggleDarkMode()}
+              className={cn(
+                "relative z-10 flex items-center justify-center w-8 h-7 rounded-full transition-colors",
+                isDark ? "text-foreground" : "text-muted-foreground"
               )}
-            </motion.button>
-          ))}
+            >
+              <Moon className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Theme grid */}
+        <div className="grid grid-cols-2 gap-2">
+          {THEMES.map((theme) => {
+            const isActive = palette === theme.id;
+            return (
+              <motion.button
+                key={theme.id}
+                onClick={() => setPalette(theme.id as ThemePalette)}
+                className={cn(
+                  "relative flex flex-col items-start gap-2 rounded-xl p-3 border-2 transition-all text-left",
+                  isActive
+                    ? "border-primary bg-primary/5 shadow-sm"
+                    : "border-transparent bg-muted/50 hover:bg-muted"
+                )}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              >
+                {/* Gradient preview bar */}
+                <div
+                  className="w-full h-5 rounded-md"
+                  style={{
+                    background: `linear-gradient(135deg, ${theme.color}, ${theme.secondary})`,
+                  }}
+                />
+                {/* Name + check */}
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-xs font-medium text-foreground">{theme.name}</span>
+                  {isActive && (
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                    >
+                      <Check className="h-3.5 w-3.5 text-primary" />
+                    </motion.div>
+                  )}
+                </div>
+              </motion.button>
+            );
+          })}
         </div>
       </PopoverContent>
     </Popover>

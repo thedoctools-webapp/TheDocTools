@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { ThemeSwitcher } from "./ThemeSwitcher";
-import { DarkModeToggle } from "./DarkModeToggle";
 import { categories } from "@/lib/toolCategories";
 import {
   NavigationMenu,
