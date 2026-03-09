@@ -9,6 +9,7 @@ import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { toast } from "sonner";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
