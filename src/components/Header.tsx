@@ -59,22 +59,27 @@ const Header = () => {
                   ALL TOOLS
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="grid w-[750px] grid-cols-3 gap-4 p-6 lg:w-[900px] lg:grid-cols-4">
+                  <div className="grid w-[820px] grid-cols-4 gap-x-6 gap-y-5 p-6 xl:w-[1050px] xl:grid-cols-7">
                     {categories.map((cat) => (
                       <div key={cat.label}>
-                        <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        <h4 className="mb-2.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                           {cat.label}
                         </h4>
                         <ul className="space-y-1">
                           {cat.tools.map((tool) => {
                             const Icon = tool.icon;
+                            const cssVar = `--${tool.colorClass.replace("bg-", "")}`;
                             return (
                               <li key={tool.href}>
                                 <Link
                                   to={tool.href}
-                                  className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-foreground/80 transition-colors hover:bg-accent hover:text-foreground"
+                                  className="group/mi flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-foreground/80 transition-colors hover:bg-accent hover:text-foreground"
                                 >
-                                  <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                                  <Icon
+                                    className="h-3.5 w-3.5 shrink-0"
+                                    strokeWidth={1.8}
+                                    style={{ color: `hsl(var(${cssVar}))` }}
+                                  />
                                   <span className="truncate">{tool.title}</span>
                                 </Link>
                               </li>
