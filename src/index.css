@@ -67,6 +67,11 @@
     --tool-compare: 190 90% 50%;
     --tool-scan: 162 73% 46%;
     --tool-image-convert: 280 85% 55%;
+    --tool-image-resize: 199 89% 48%;
+    --tool-remove-bg: 340 82% 52%;
+    --tool-add-text: 25 95% 53%;
+    --tool-collage: 262 83% 58%;
+    --tool-story-maker: 330 80% 60%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;

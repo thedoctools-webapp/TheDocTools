@@ -42,6 +42,11 @@ const EditPdf = lazy(() => import("./pages/EditPdf"));
 const ComparePdf = lazy(() => import("./pages/ComparePdf"));
 const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
+const ImageResizer = lazy(() => import("./pages/ImageResizer"));
+const RemoveBackground = lazy(() => import("./pages/RemoveBackground"));
+const AddTextToPhoto = lazy(() => import("./pages/AddTextToPhoto"));
+const PhotoCollage = lazy(() => import("./pages/PhotoCollage"));
+const InstagramStoryMaker = lazy(() => import("./pages/InstagramStoryMaker"));
 
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -93,6 +98,11 @@ const App = () => (
             <Route path="/compare-pdf" element={<ComparePdf />} />
             <Route path="/scan-to-pdf" element={<ScanToPdf />} />
             <Route path="/image-converter" element={<ImageConverter />} />
+            <Route path="/image-resizer" element={<ImageResizer />} />
+            <Route path="/remove-background" element={<RemoveBackground />} />
+            <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
+            <Route path="/photo-collage" element={<PhotoCollage />} />
+            <Route path="/instagram-story-maker" element={<InstagramStoryMaker />} />
             {/* SaaS pages */}
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/dashboard" element={<Dashboard />} />
