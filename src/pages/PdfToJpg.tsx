@@ -6,6 +6,7 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
+import { toast } from "sonner";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
@@ -38,7 +39,7 @@ const PdfToJpg = () => {
         canvas.width = viewport.width;
         canvas.height = viewport.height;
         const ctx = canvas.getContext("2d")!;
-        await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+        await page.render({ canvasContext: ctx, viewport }).promise;
         results.push({ name: `page_${i}.jpg`, dataUrl: canvas.toDataURL("image/jpeg", 0.92) });
         setProgress(Math.round((i / total) * 100));
       }
@@ -47,6 +48,7 @@ const PdfToJpg = () => {
       setStage("done");
     } catch (err) {
       console.error("PDF to JPG failed:", err);
+      toast.error("Failed to convert this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };

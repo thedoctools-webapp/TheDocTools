@@ -7,6 +7,7 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 type Stage = "upload" | "select" | "processing" | "done";
 
@@ -22,11 +23,16 @@ const RemovePages = () => {
     const f = files[0];
     if (!f) return;
     setFile(f);
-    const bytes = new Uint8Array(await f.arrayBuffer());
-    const doc = await PDFDocument.load(bytes);
-    setPageCount(doc.getPageCount());
-    setSelected(new Set());
-    setStage("select");
+    try {
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const doc = await PDFDocument.load(bytes);
+      setPageCount(doc.getPageCount());
+      setSelected(new Set());
+      setStage("select");
+    } catch (err) {
+      console.error("Failed to load PDF:", err);
+      toast.error("Failed to load this PDF. It may be corrupted or encrypted.");
+    }
   };
 
   const togglePage = (i: number) => {
@@ -54,6 +60,7 @@ const RemovePages = () => {
       setStage("done");
     } catch (err) {
       console.error("Remove pages failed:", err);
+      toast.error("Failed to remove pages. Please try another file.");
       setStage("select");
     }
   };

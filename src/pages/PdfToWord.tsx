@@ -7,6 +7,7 @@ import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { Download, RotateCcw } from "lucide-react";
+import { toast } from "sonner";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
@@ -45,6 +46,7 @@ const PdfToWord = () => {
       setStage("done");
     } catch (err) {
       console.error("PDF to Word failed:", err);
+      toast.error("Failed to convert this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };

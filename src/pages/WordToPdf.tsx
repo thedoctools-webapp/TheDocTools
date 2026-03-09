@@ -6,6 +6,7 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
+import { toast } from "sonner";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -59,6 +60,7 @@ const WordToPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Word to PDF failed:", err);
+      toast.error("Failed to convert this Word document. Ensure it's a valid .docx file.");
       setStage("upload");
     }
   };

@@ -6,6 +6,7 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
+import { toast } from "sonner";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
@@ -59,6 +60,7 @@ const PdfToExcel = () => {
       setStage("done");
     } catch (err) {
       console.error("PDF to Excel failed:", err);
+      toast.error("Failed to extract data from this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };

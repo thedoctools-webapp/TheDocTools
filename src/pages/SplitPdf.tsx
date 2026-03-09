@@ -9,6 +9,7 @@ import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 
 type SplitMode = "all" | "range" | "every";
 type Stage = "upload" | "options" | "processing" | "done";
@@ -34,6 +35,7 @@ const SplitPdf = () => {
       setStage("options");
     } catch (err) {
       console.error("Failed to load PDF:", err);
+      toast.error("Failed to load this PDF. It may be corrupted or encrypted.");
     }
   };
 
@@ -97,6 +99,7 @@ const SplitPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Split failed:", err);
+      toast.error("Failed to split this PDF. Please try different settings.");
       setStage("options");
     }
   };

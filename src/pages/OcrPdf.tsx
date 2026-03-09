@@ -9,6 +9,7 @@ import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { toast } from "sonner";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
@@ -70,7 +71,7 @@ const OcrPdf = () => {
         canvas.width = viewport.width;
         canvas.height = viewport.height;
         const ctx = canvas.getContext("2d")!;
-        await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+        await page.render({ canvasContext: ctx, viewport }).promise;
 
         // OCR the rendered page
         const { data } = await worker.recognize(canvas);
@@ -110,6 +111,7 @@ const OcrPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("OCR failed:", err);
+      toast.error("OCR processing failed. The PDF may be corrupted or encrypted.");
       setStage("options");
     }
   };

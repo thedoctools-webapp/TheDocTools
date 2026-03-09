@@ -6,6 +6,7 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
+import { toast } from "sonner";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -80,6 +81,7 @@ const ExcelToPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Excel to PDF failed:", err);
+      toast.error("Failed to convert this spreadsheet. Ensure it's a valid Excel file.");
       setStage("upload");
     }
   };

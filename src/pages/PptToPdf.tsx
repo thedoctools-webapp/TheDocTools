@@ -5,6 +5,7 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
+import { toast } from "sonner";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -74,6 +75,7 @@ const PptToPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("PPT to PDF failed:", err);
+      toast.error("Failed to convert this PowerPoint file. Ensure it's a valid .pptx file.");
       setStage("upload");
     }
   };

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 
 type Stage = "input" | "processing" | "done";
 
@@ -58,6 +59,7 @@ const HtmlToPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("HTML to PDF failed:", err);
+      toast.error("Failed to convert HTML. Please check your HTML content.");
       setStage("input");
     }
   };

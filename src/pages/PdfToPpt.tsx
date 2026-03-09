@@ -6,6 +6,7 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
+import { toast } from "sonner";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
@@ -37,7 +38,7 @@ const PdfToPpt = () => {
         canvas.width = viewport.width;
         canvas.height = viewport.height;
         const ctx = canvas.getContext("2d")!;
-        await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+        await page.render({ canvasContext: ctx, viewport }).promise;
         results.push(canvas.toDataURL("image/png"));
         setProgress(10 + Math.round((i / pdf.numPages) * 85));
       }
@@ -47,6 +48,7 @@ const PdfToPpt = () => {
       setStage("done");
     } catch (err) {
       console.error("PDF to PPT failed:", err);
+      toast.error("Failed to convert this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };

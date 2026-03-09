@@ -5,6 +5,7 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
 import ProcessingView from "@/components/ProcessingView";
+import { toast } from "sonner";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
@@ -32,7 +33,7 @@ const ComparePdf = () => {
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       const ctx = canvas.getContext("2d")!;
-      await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+      await page.render({ canvasContext: ctx, viewport }).promise;
       results.push(canvas.toDataURL("image/jpeg", 0.85));
     }
     return results;
@@ -64,6 +65,7 @@ const ComparePdf = () => {
       setStage("compare");
     } catch (err) {
       console.error("Compare failed:", err);
+      toast.error("Failed to compare PDFs. One or both files may be corrupted or encrypted.");
       setStage("upload1");
     }
   };

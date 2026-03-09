@@ -6,6 +6,7 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -39,6 +40,7 @@ const OptimizePdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Optimize failed:", err);
+      toast.error("Failed to optimize this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };

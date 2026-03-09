@@ -6,6 +6,7 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 type Stage = "upload" | "options" | "processing" | "done";
 
@@ -30,6 +31,7 @@ const RotatePdf = () => {
       setStage("options");
     } catch (err) {
       console.error("Failed to load PDF:", err);
+      toast.error("Failed to load this PDF. It may be corrupted or encrypted.");
     }
   };
 
@@ -62,6 +64,7 @@ const RotatePdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Rotate failed:", err);
+      toast.error("Failed to rotate PDF pages. Please try another file.");
       setStage("options");
     }
   };
