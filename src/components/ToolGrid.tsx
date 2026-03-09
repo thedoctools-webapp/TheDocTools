@@ -2,7 +2,7 @@ import {
   Combine, Scissors, Minimize2, FileOutput, FileInput,
   Image, ImageOff, RotateCw, Droplets, Lock, Unlock, ScanText, LayoutGrid,
   Trash2, FileCheck, Hash, Crop, PenTool, EyeOff, Zap, Wrench,
-  Presentation, Table, Globe, Edit, GitCompare, Camera, Search,
+  Presentation, Table, Globe, Edit, GitCompare, Camera, Search, Repeat,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
@@ -45,6 +45,12 @@ const categories: { label: string; tools: ToolDef[] }[] = [
       { title: "PowerPoint to PDF", description: "Convert PPTX presentations to PDF", icon: Presentation, colorClass: "bg-tool-ppt-pdf", href: "/ppt-to-pdf" },
       { title: "Excel to PDF", description: "Convert spreadsheets to PDF format", icon: Table, colorClass: "bg-tool-excel-pdf", href: "/excel-to-pdf" },
       { title: "HTML to PDF", description: "Convert web pages to PDF documents", icon: Globe, colorClass: "bg-tool-html-pdf", href: "/html-to-pdf" },
+    ],
+  },
+  {
+    label: "Image Tools",
+    tools: [
+      { title: "Image Converter", description: "Convert between JPG, PNG, WEBP, GIF & more", icon: Repeat, colorClass: "bg-tool-image-convert", href: "/image-converter" },
     ],
   },
   {

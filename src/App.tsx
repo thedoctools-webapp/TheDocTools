@@ -41,6 +41,7 @@ const PdfToExcel = lazy(() => import("./pages/PdfToExcel"));
 const EditPdf = lazy(() => import("./pages/EditPdf"));
 const ComparePdf = lazy(() => import("./pages/ComparePdf"));
 const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
+const ImageConverter = lazy(() => import("./pages/ImageConverter"));
 
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -91,6 +92,7 @@ const App = () => (
             <Route path="/edit-pdf" element={<EditPdf />} />
             <Route path="/compare-pdf" element={<ComparePdf />} />
             <Route path="/scan-to-pdf" element={<ScanToPdf />} />
+            <Route path="/image-converter" element={<ImageConverter />} />
             {/* SaaS pages */}
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/dashboard" element={<Dashboard />} />
