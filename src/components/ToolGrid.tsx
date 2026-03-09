@@ -80,7 +80,17 @@ const categories: { label: string; tools: ToolDef[] }[] = [
 ];
 
 const ToolGrid = () => {
+  const [searchQuery, setSearchQuery] = useState("");
   let globalIndex = 0;
+
+  // Filter categories and tools based on search query
+  const filteredCategories = categories.map(category => ({
+    ...category,
+    tools: category.tools.filter(tool =>
+      tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      tool.description.toLowerCase().includes(searchQuery.toLowerCase())
+    )
+  })).filter(category => category.tools.length > 0);
 
   return (
     <section id="tools" className="py-20">
@@ -92,6 +102,20 @@ const ToolGrid = () => {
           <p className="mt-3 text-muted-foreground">
             Select a tool below to get started — it's free, fast, and secure.
           </p>
+        </div>
+        
+        {/* Search Bar */}
+        <div className="mb-12 flex justify-center">
+          <div className="relative w-full max-w-md">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder="Search tools..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-9 bg-background"
+            />
+          </div>
         </div>
         <div className="space-y-16">
           {categories.map((category) => (
