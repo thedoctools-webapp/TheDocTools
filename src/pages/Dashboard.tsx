@@ -18,6 +18,7 @@ const favoriteTools = [
 
 const Dashboard = () => {
   const { profile, user } = useAuth();
+  const { workspace, members } = useWorkspace();
 
   const initials = profile?.full_name
     ? profile.full_name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
