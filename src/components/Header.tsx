@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { ThemeSwitcher } from "./ThemeSwitcher";
-import { DarkModeToggle } from "./DarkModeToggle";
 import { categories } from "@/lib/toolCategories";
 import {
   NavigationMenu,
@@ -84,7 +83,6 @@ const Header = () => {
         {/* Desktop Buttons */}
         <div className="hidden items-center gap-2 md:flex">
           <ThemeSwitcher />
-          <DarkModeToggle />
           <Button variant="ghost" size="sm" asChild>
             <Link to="/login">Login</Link>
           </Button>
@@ -96,7 +94,6 @@ const Header = () => {
         {/* Mobile Menu Button */}
         <div className="flex items-center gap-2 md:hidden">
           <ThemeSwitcher />
-          <DarkModeToggle />
           <Button
             variant="ghost"
             size="sm"
