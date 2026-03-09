@@ -24,6 +24,7 @@ const HeroSection = () => {
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
             Merge, split, compress, convert, rotate, unlock and watermark PDFs with just a few clicks. 100% free and easy to use.
           </p>
+        </motion.div>
       </div>
     </section>
   );
