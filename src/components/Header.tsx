@@ -83,7 +83,6 @@ const Header = () => {
         {/* Desktop Buttons */}
         <div className="hidden items-center gap-2 md:flex">
           <ThemeSwitcher />
-          <DarkModeToggle />
           <Button variant="ghost" size="sm" asChild>
             <Link to="/login">Login</Link>
           </Button>
