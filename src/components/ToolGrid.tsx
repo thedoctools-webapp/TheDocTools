@@ -4,7 +4,7 @@ import {
   Trash2, FileCheck, Hash, Crop, PenTool, EyeOff, Zap, Wrench,
   Presentation, Table, Globe, Edit, GitCompare, Camera, Search,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import ToolCard from "./ToolCard";
 
