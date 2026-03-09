@@ -9,6 +9,7 @@ import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 
 type SplitMode = "all" | "range" | "every";
 type Stage = "upload" | "options" | "processing" | "done";

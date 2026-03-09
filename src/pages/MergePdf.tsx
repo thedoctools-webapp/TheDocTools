@@ -7,6 +7,7 @@ import SortableFileList from "@/components/SortableFileList";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 type Stage = "upload" | "processing" | "done";
 

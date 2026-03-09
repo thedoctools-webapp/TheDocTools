@@ -6,6 +6,7 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 type Stage = "upload" | "sign" | "processing" | "done";
 
