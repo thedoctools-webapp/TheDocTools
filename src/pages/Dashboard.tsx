@@ -180,6 +180,9 @@ const Dashboard = () => {
                   </Button>
                 </CardContent>
               </Card>
+            </motion.div>
+          </div>
+        </div>
       </main>
       <Footer />
     </div>
