@@ -5,7 +5,7 @@ interface SEOMeta {
 
 export const seoConfig: Record<string, SEOMeta> = {
   "/": {
-    title: "iLovePDF – Free Online PDF & Image Tools",
+    title: "DocTools – Free Online PDF & Image Tools",
     description: "Edit, convert, compress, merge, and split PDFs online for free. Fast, secure, and easy-to-use PDF tools trusted by millions.",
   },
   "/merge-pdf": {
