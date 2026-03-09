@@ -48,6 +48,12 @@ const categories: { label: string; tools: ToolDef[] }[] = [
     ],
   },
   {
+    label: "Image Tools",
+    tools: [
+      { title: "Image Converter", description: "Convert between JPG, PNG, WEBP, GIF & more", icon: Repeat, colorClass: "bg-tool-image-convert", href: "/image-converter" },
+    ],
+  },
+  {
     label: "Convert from PDF",
     tools: [
       { title: "PDF to JPG", description: "Extract images from your PDF files", icon: ImageOff, colorClass: "bg-tool-pdf-jpg", href: "/pdf-to-jpg" },

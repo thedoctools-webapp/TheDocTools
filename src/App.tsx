@@ -92,6 +92,7 @@ const App = () => (
             <Route path="/edit-pdf" element={<EditPdf />} />
             <Route path="/compare-pdf" element={<ComparePdf />} />
             <Route path="/scan-to-pdf" element={<ScanToPdf />} />
+            <Route path="/image-converter" element={<ImageConverter />} />
             {/* SaaS pages */}
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/dashboard" element={<Dashboard />} />
