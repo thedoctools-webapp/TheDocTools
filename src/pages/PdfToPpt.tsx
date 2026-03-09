@@ -37,7 +37,7 @@ const PdfToPpt = () => {
         canvas.width = viewport.width;
         canvas.height = viewport.height;
         const ctx = canvas.getContext("2d")!;
-        await page.render({ canvasContext: ctx, viewport }).promise;
+        await page.render({ canvasContext: ctx, viewport, canvas }).promise;
         results.push(canvas.toDataURL("image/png"));
         setProgress(10 + Math.round((i / pdf.numPages) * 85));
       }
