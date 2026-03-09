@@ -82,6 +82,12 @@ export default {
           redact: "hsl(var(--tool-redact))",
           compare: "hsl(var(--tool-compare))",
           scan: "hsl(var(--tool-scan))",
+          "image-convert": "hsl(var(--tool-image-convert))",
+          "image-resize": "hsl(var(--tool-image-resize))",
+          "remove-bg": "hsl(var(--tool-remove-bg))",
+          "add-text": "hsl(var(--tool-add-text))",
+          collage: "hsl(var(--tool-collage))",
+          "story-maker": "hsl(var(--tool-story-maker))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
