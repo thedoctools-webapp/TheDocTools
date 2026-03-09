@@ -155,9 +155,31 @@ const Dashboard = () => {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
-          </div>
-        </div>
+
+              <Card className="mt-6">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Users className="h-5 w-5" />
+                    Team
+                  </CardTitle>
+                  <CardDescription>
+                    {workspace?.name} · {members.length} member{members.length !== 1 ? "s" : ""}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                  <Button variant="ghost" className="w-full justify-start" asChild>
+                    <Link to="/team">Manage Team</Link>
+                  </Button>
+                  <Button variant="ghost" className="w-full justify-start" asChild>
+                    <Link to="/workspace-settings">Workspace Settings</Link>
+                  </Button>
+                  <Button variant="ghost" className="w-full justify-start" asChild>
+                    <Link to="/analytics">
+                      <BarChart3 className="h-4 w-4 mr-2" /> Analytics
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
       </main>
       <Footer />
     </div>
