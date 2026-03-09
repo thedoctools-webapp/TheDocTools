@@ -20,7 +20,7 @@ const StatCard = ({ title, value, icon: Icon, trend, className }: StatCardProps)
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
             <p className="text-3xl font-bold text-foreground">{value}</p>
             {trend && (
-              <p className={cn("text-xs font-medium", trend.value >= 0 ? "text-emerald-500" : "text-destructive")}>
+              <p className={cn("text-xs font-medium", trend.value >= 0 ? "text-primary" : "text-destructive")}>
                 {trend.value >= 0 ? "+" : ""}{trend.value}% {trend.label}
               </p>
             )}

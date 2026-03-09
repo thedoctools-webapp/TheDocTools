@@ -11,7 +11,7 @@ const ActivityFeed = () => {
     queryKey: ["activity-logs", user?.id],
     queryFn: async () => {
       const { data } = await supabase
-        .from("activity_logs")
+        .from("activity_logs" as any)
         .select("*")
         .order("created_at", { ascending: false })
         .limit(10);

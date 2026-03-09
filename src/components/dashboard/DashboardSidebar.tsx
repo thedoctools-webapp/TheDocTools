@@ -75,7 +75,7 @@ const DashboardSidebar = () => {
         </SidebarGroup>
 
         {isAdmin && (
-          <SidebarGroup defaultOpen>
+          <SidebarGroup>
             <SidebarGroupLabel>Administration</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>{renderItems(adminItems)}</SidebarMenu>
