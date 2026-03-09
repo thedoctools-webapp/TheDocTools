@@ -32,7 +32,7 @@ const ComparePdf = () => {
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       const ctx = canvas.getContext("2d")!;
-      await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+      await page.render({ canvasContext: ctx, viewport }).promise;
       results.push(canvas.toDataURL("image/jpeg", 0.85));
     }
     return results;
