@@ -15,25 +15,20 @@ interface ToolCardProps {
 const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0 }: ToolCardProps) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay }}
-      whileHover={{ y: -6, transition: { duration: 0.2 } }}
-      className="group cursor-pointer"
+      transition={{ duration: 0.3, delay }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      className="group"
     >
-      <Link to={href}>
-        <div className="relative flex flex-col items-center gap-4 rounded-2xl border bg-card p-6 text-center shadow-sm transition-shadow duration-300 hover:shadow-lg">
-          <div
-            className={cn(
-              "flex h-14 w-14 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110",
-              colorClass
-            )}
-          >
-            <Icon className="h-7 w-7 text-white" strokeWidth={1.8} />
+      <Link to={href} className="block h-full">
+        <div className="flex h-full flex-col gap-3 rounded-lg bg-card p-6 border transition-all duration-300 hover:shadow-md">
+          <div className={cn("text-2xl", colorClass.replace("bg-", "text-").replace("-tool-", "-"))}>
+            <Icon className="h-8 w-8 text-current" strokeWidth={1.5} />
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-foreground">{title}</h3>
-            <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{description}</p>
+            <h3 className="font-display text-lg font-bold text-foreground">{title}</h3>
+            <p className="mt-1 text-[13px] text-muted-foreground leading-relaxed">{description}</p>
           </div>
         </div>
       </Link>

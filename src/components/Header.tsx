@@ -10,29 +10,32 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-            <FileText className="h-5 w-5 text-primary-foreground" />
-          </div>
+        <Link to="/" className="flex items-center gap-1.5">
           <span className="font-display text-xl font-bold text-foreground">
-            PDF<span className="text-primary">forge</span>
+            I<span className="text-red-500">❤️</span>PDF
           </span>
         </Link>
         
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           <a href="#tools" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-            Tools
+            PDF TOOLS
           </a>
-          <a href="#pricing" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-            Pricing
+          <a href="/compress-pdf" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            COMPRESS PDF
+          </a>
+          <a href="/merge-pdf" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            CONVERT PDF
+          </a>
+          <a href="#tools" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            ALL PDF TOOLS
           </a>
         </nav>
         
         {/* Desktop Buttons */}
         <div className="hidden items-center gap-3 md:flex">
-          <Button variant="ghost" size="sm">Log in</Button>
-          <Button size="sm">Get Started</Button>
+          <Button variant="ghost" size="sm">Login</Button>
+          <Button size="sm">Register</Button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -58,18 +61,32 @@ const Header = () => {
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Tools
+              PDF TOOLS
             </a>
             <a 
-              href="#pricing" 
+              href="/compress-pdf" 
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Pricing
+              COMPRESS PDF
+            </a>
+            <a 
+              href="/merge-pdf" 
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              CONVERT PDF
+            </a>
+            <a 
+              href="#tools" 
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              ALL PDF TOOLS
             </a>
             <div className="flex flex-col gap-2 pt-2 border-t">
-              <Button variant="ghost" size="sm">Log in</Button>
-              <Button size="sm">Get Started</Button>
+              <Button variant="ghost" size="sm">Login</Button>
+              <Button size="sm">Register</Button>
             </div>
           </nav>
         </div>

@@ -1,6 +1,10 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ToolGrid from "@/components/ToolGrid";
+import WorkYourWaySection from "@/components/WorkYourWaySection";
+import PremiumSection from "@/components/PremiumSection";
+import ILoveIMGSection from "@/components/ILoveIMGSection";
+import TrustSection from "@/components/TrustSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -10,6 +14,10 @@ const Index = () => {
       <main className="flex-1">
         <HeroSection />
         <ToolGrid />
+        <WorkYourWaySection />
+        <PremiumSection />
+        <ILoveIMGSection />
+        <TrustSection />
       </main>
       <Footer />
     </div>

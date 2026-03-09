@@ -79,83 +79,20 @@ const categories: { label: string; tools: ToolDef[] }[] = [
   },
 ];
 
+const allTools = categories.flatMap(category => category.tools);
+
 const ToolGrid = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const searchInputRef = useRef<HTMLInputElement>(null);
   let globalIndex = 0;
-
-  // Add keyboard shortcut listener
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Check for Ctrl+K (Windows/Linux) or Cmd+K (Mac)
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  // Filter categories and tools based on search query
-  const filteredCategories = categories.map(category => ({
-    ...category,
-    tools: category.tools.filter(tool =>
-      tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tool.description.toLowerCase().includes(searchQuery.toLowerCase())
-    )
-  })).filter(category => category.tools.length > 0);
 
   return (
     <section id="tools" className="py-20">
-      <div className="container">
-        <div className="mb-12 text-center">
-          <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
-            All the tools you'll ever need
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            Select a tool below to get started — it's free, fast, and secure.
-          </p>
+      <div className="container max-w-6xl">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {allTools.map((tool) => {
+            const delay = 0.02 * globalIndex++;
+            return <ToolCard key={tool.title} {...tool} delay={delay} />;
+          })}
         </div>
-        
-        {/* Search Bar */}
-        <div className="mb-12 flex justify-center">
-          <div className="relative w-full max-w-md">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              ref={searchInputRef}
-              type="text"
-              placeholder="Search tools..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 pr-16 bg-background"
-            />
-            <kbd className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-              <span className="text-xs">⌘</span>K
-            </kbd>
-          </div>
-        </div>
-        <div className="space-y-16">
-          {filteredCategories.map((category) => (
-            <div key={category.label}>
-              <h3 className="font-display text-xl font-semibold text-foreground mb-6">{category.label}</h3>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                {category.tools.map((tool) => {
-                  const delay = 0.03 * globalIndex++;
-                  return <ToolCard key={tool.title} {...tool} delay={delay} />;
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-        
-        {/* No results message */}
-        {searchQuery && filteredCategories.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground">No tools found matching "{searchQuery}"</p>
-          </div>
-        )}
       </div>
     </section>
   );
