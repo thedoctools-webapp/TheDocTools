@@ -23,11 +23,16 @@ const RemovePages = () => {
     const f = files[0];
     if (!f) return;
     setFile(f);
-    const bytes = new Uint8Array(await f.arrayBuffer());
-    const doc = await PDFDocument.load(bytes);
-    setPageCount(doc.getPageCount());
-    setSelected(new Set());
-    setStage("select");
+    try {
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const doc = await PDFDocument.load(bytes);
+      setPageCount(doc.getPageCount());
+      setSelected(new Set());
+      setStage("select");
+    } catch (err) {
+      console.error("Failed to load PDF:", err);
+      toast.error("Failed to load this PDF. It may be corrupted or encrypted.");
+    }
   };
 
   const togglePage = (i: number) => {
