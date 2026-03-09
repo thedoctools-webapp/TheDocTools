@@ -3,6 +3,7 @@ import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { lovable } from "@/integrations/lovable/index";
 
 interface Profile {
   id: string;
@@ -20,7 +21,7 @@ interface AuthContextType {
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string, fullName: string) => Promise<void>;
   signOut: () => Promise<void>;
-  signInWithOAuth: (provider: "google" | "github") => Promise<void>;
+  signInWithGoogle: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
   updateProfile: (data: Partial<Profile>) => Promise<void>;
@@ -110,12 +111,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     toast.success("Signed out successfully");
   };
 
-  const signInWithOAuth = async (provider: "google" | "github") => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider,
-      options: { redirectTo: window.location.origin + "/dashboard" },
+  const signInWithGoogle = async () => {
+    const result = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: window.location.origin,
     });
-    if (error) throw error;
+    if (result.error) throw result.error;
   };
 
   const resetPassword = async (email: string) => {
@@ -157,7 +157,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         signIn,
         signUp,
         signOut,
-        signInWithOAuth,
+        signInWithGoogle,
         resetPassword,
         updatePassword,
         updateProfile,

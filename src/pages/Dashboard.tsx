@@ -2,11 +2,12 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Clock, Star, Settings, TrendingUp, User } from "lucide-react";
+import { FileText, Clock, Star, Settings, TrendingUp, User, Users, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useWorkspace } from "@/hooks/useWorkspace";
 
 const favoriteTools = [
   { name: "Merge PDF", href: "/merge-pdf", icon: "📎" },
@@ -17,6 +18,7 @@ const favoriteTools = [
 
 const Dashboard = () => {
   const { profile, user } = useAuth();
+  const { workspace, members } = useWorkspace();
 
   const initials = profile?.full_name
     ? profile.full_name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
@@ -151,6 +153,31 @@ const Dashboard = () => {
                       <Link to="/pricing">Billing & Plans</Link>
                     </Button>
                   </div>
+                </CardContent>
+              </Card>
+
+              <Card className="mt-6">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Users className="h-5 w-5" />
+                    Team
+                  </CardTitle>
+                  <CardDescription>
+                    {workspace?.name} · {members.length} member{members.length !== 1 ? "s" : ""}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                  <Button variant="ghost" className="w-full justify-start" asChild>
+                    <Link to="/team">Manage Team</Link>
+                  </Button>
+                  <Button variant="ghost" className="w-full justify-start" asChild>
+                    <Link to="/workspace-settings">Workspace Settings</Link>
+                  </Button>
+                  <Button variant="ghost" className="w-full justify-start" asChild>
+                    <Link to="/analytics">
+                      <BarChart3 className="h-4 w-4 mr-2" /> Analytics
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
             </motion.div>
