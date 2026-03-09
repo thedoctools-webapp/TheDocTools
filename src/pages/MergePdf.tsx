@@ -44,6 +44,7 @@ const MergePdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Merge failed:", err);
+      toast.error("Failed to merge PDFs. One or more files may be corrupted or encrypted.");
       setStage("upload");
     }
   };

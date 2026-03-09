@@ -87,6 +87,7 @@ const SignPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Sign failed:", err);
+      toast.error("Failed to apply signature. Please try again.");
       setStage("sign");
     }
   };

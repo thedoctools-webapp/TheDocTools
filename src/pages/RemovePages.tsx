@@ -60,6 +60,7 @@ const RemovePages = () => {
       setStage("done");
     } catch (err) {
       console.error("Remove pages failed:", err);
+      toast.error("Failed to remove pages. Please try another file.");
       setStage("select");
     }
   };

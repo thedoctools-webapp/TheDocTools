@@ -99,6 +99,7 @@ const SplitPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Split failed:", err);
+      toast.error("Failed to split this PDF. Please try different settings.");
       setStage("options");
     }
   };

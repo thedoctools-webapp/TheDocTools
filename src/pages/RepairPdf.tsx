@@ -38,6 +38,7 @@ const RepairPdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Repair failed:", err);
+      toast.error("Could not repair this PDF. The file may be too severely damaged.");
       setStage("upload");
     }
   };

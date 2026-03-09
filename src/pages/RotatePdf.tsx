@@ -64,6 +64,7 @@ const RotatePdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Rotate failed:", err);
+      toast.error("Failed to rotate PDF pages. Please try another file.");
       setStage("options");
     }
   };

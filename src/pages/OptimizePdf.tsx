@@ -40,6 +40,7 @@ const OptimizePdf = () => {
       setStage("done");
     } catch (err) {
       console.error("Optimize failed:", err);
+      toast.error("Failed to optimize this PDF. It may be corrupted or encrypted.");
       setStage("upload");
     }
   };
