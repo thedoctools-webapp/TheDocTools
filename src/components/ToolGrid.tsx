@@ -118,7 +118,7 @@ const ToolGrid = () => {
           </div>
         </div>
         <div className="space-y-16">
-          {categories.map((category) => (
+          {filteredCategories.map((category) => (
             <div key={category.label}>
               <h3 className="font-display text-xl font-semibold text-foreground mb-6">{category.label}</h3>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
@@ -130,6 +130,13 @@ const ToolGrid = () => {
             </div>
           ))}
         </div>
+        
+        {/* No results message */}
+        {searchQuery && filteredCategories.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">No tools found matching "{searchQuery}"</p>
+          </div>
+        )}
       </div>
     </section>
   );
