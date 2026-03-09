@@ -2,15 +2,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Clock, Star, Settings, TrendingUp } from "lucide-react";
+import { FileText, Clock, Star, Settings, TrendingUp, User } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-
-const recentFiles = [
-  { name: "report-2024.pdf", tool: "Compress PDF", date: "2 hours ago", size: "2.4 MB → 1.1 MB" },
-  { name: "contract.pdf", tool: "Sign PDF", date: "Yesterday", size: "1.2 MB" },
-  { name: "presentation.pdf", tool: "PDF to JPG", date: "2 days ago", size: "5.8 MB" },
-];
+import { useAuth } from "@/contexts/AuthContext";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const favoriteTools = [
   { name: "Merge PDF", href: "/merge-pdf", icon: "📎" },
@@ -19,13 +15,13 @@ const favoriteTools = [
   { name: "Sign PDF", href: "/sign-pdf", icon: "✍️" },
 ];
 
-const stats = [
-  { label: "Files Processed", value: "127", icon: FileText },
-  { label: "This Month", value: "34", icon: TrendingUp },
-  { label: "Favorite Tool", value: "Compress", icon: Star },
-];
-
 const Dashboard = () => {
+  const { profile, user } = useAuth();
+
+  const initials = profile?.full_name
+    ? profile.full_name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
+    : user?.email?.[0]?.toUpperCase() || "?";
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
@@ -34,18 +30,28 @@ const Dashboard = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8"
+            className="mb-8 flex items-center gap-4"
           >
-            <h1 className="font-display text-3xl font-bold text-foreground">
-              Welcome back! 👋
-            </h1>
-            <p className="text-muted-foreground mt-1">
-              Here's what's happening with your PDF tasks
-            </p>
+            <Avatar className="h-14 w-14">
+              <AvatarImage src={profile?.avatar_url || ""} />
+              <AvatarFallback className="text-lg">{initials}</AvatarFallback>
+            </Avatar>
+            <div>
+              <h1 className="font-display text-3xl font-bold text-foreground">
+                Welcome back, {profile?.full_name || user?.email?.split("@")[0] || "User"} 👋
+              </h1>
+              <p className="text-muted-foreground mt-1">
+                Here's what's happening with your PDF tasks
+              </p>
+            </div>
           </motion.div>
 
           <div className="grid gap-6 md:grid-cols-3 mb-8">
-            {stats.map((stat, index) => (
+            {[
+              { label: "Files Processed", value: "0", icon: FileText },
+              { label: "This Month", value: "0", icon: TrendingUp },
+              { label: "Member Since", value: new Date(user?.created_at || Date.now()).toLocaleDateString("en-US", { month: "short", year: "numeric" }), icon: Star },
+            ].map((stat, index) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
@@ -76,43 +82,6 @@ const Dashboard = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Clock className="h-5 w-5" />
-                    Recent Files
-                  </CardTitle>
-                  <CardDescription>Your recently processed documents</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {recentFiles.map((file, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center justify-between rounded-lg border bg-muted/30 p-3"
-                      >
-                        <div className="flex items-center gap-3">
-                          <FileText className="h-8 w-8 text-primary" />
-                          <div>
-                            <p className="font-medium text-foreground">{file.name}</p>
-                            <p className="text-xs text-muted-foreground">
-                              {file.tool} · {file.date}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="text-xs text-muted-foreground">{file.size}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
                     <Star className="h-5 w-5" />
                     Quick Access
                   </CardTitle>
@@ -136,24 +105,50 @@ const Dashboard = () => {
                   </div>
                 </CardContent>
               </Card>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <User className="h-5 w-5" />
+                    Account Info
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Email</span>
+                    <span className="text-foreground">{user?.email}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Name</span>
+                    <span className="text-foreground">{profile?.full_name || "Not set"}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Bio</span>
+                    <span className="text-foreground truncate max-w-[200px]">{profile?.bio || "Not set"}</span>
+                  </div>
+                </CardContent>
+              </Card>
 
               <Card className="mt-6">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Settings className="h-5 w-5" />
-                    Account Settings
+                    Settings
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
-                    <Button variant="ghost" className="w-full justify-start">
-                      Profile Settings
+                    <Button variant="ghost" className="w-full justify-start" asChild>
+                      <Link to="/profile">Profile Settings</Link>
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start">
-                      Billing & Plans
-                    </Button>
-                    <Button variant="ghost" className="w-full justify-start">
-                      API Keys
+                    <Button variant="ghost" className="w-full justify-start" asChild>
+                      <Link to="/pricing">Billing & Plans</Link>
                     </Button>
                   </div>
                 </CardContent>
