@@ -1,0 +1,96 @@
+import {
+  Combine, Scissors, Minimize2, FileOutput, FileInput,
+  Image, ImageOff, RotateCw, Droplets, Lock, Unlock, ScanText, LayoutGrid,
+  Trash2, FileCheck, Hash, Crop, PenTool, EyeOff, Zap, Wrench,
+  Presentation, Table, Globe, Edit, GitCompare, Camera, Repeat,
+  Move, Eraser, Type, Grid3X3, Instagram, LucideIcon,
+} from "lucide-react";
+
+export interface ToolDef {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  colorClass: string;
+  href: string;
+}
+
+export interface ToolCategory {
+  label: string;
+  tools: ToolDef[];
+}
+
+export const categories: ToolCategory[] = [
+  {
+    label: "Organize PDF",
+    tools: [
+      { title: "Merge PDF", description: "Combine multiple PDFs into one document", icon: Combine, colorClass: "bg-tool-merge", href: "/merge-pdf" },
+      { title: "Split PDF", description: "Separate a PDF into individual pages", icon: Scissors, colorClass: "bg-tool-split", href: "/split-pdf" },
+      { title: "Remove Pages", description: "Delete unwanted pages from your PDF", icon: Trash2, colorClass: "bg-tool-remove", href: "/remove-pages" },
+      { title: "Extract Pages", description: "Extract specific pages into a new PDF", icon: FileOutput, colorClass: "bg-tool-extract", href: "/extract-pages" },
+      { title: "Organize Pages", description: "Reorder, delete or insert PDF pages", icon: LayoutGrid, colorClass: "bg-tool-organize", href: "/organize-pages" },
+      { title: "Scan to PDF", description: "Scan documents using your camera", icon: Camera, colorClass: "bg-tool-scan", href: "/scan-to-pdf" },
+    ],
+  },
+  {
+    label: "Optimize PDF",
+    tools: [
+      { title: "Compress PDF", description: "Reduce file size without losing quality", icon: Minimize2, colorClass: "bg-tool-compress", href: "/compress-pdf" },
+      { title: "Optimize PDF", description: "Optimize PDF for fast web viewing", icon: Zap, colorClass: "bg-tool-optimize", href: "/optimize-pdf" },
+      { title: "Repair PDF", description: "Fix broken or corrupted PDF files", icon: Wrench, colorClass: "bg-tool-repair", href: "/repair-pdf" },
+      { title: "OCR PDF", description: "Make scanned PDFs searchable with OCR", icon: ScanText, colorClass: "bg-tool-ocr", href: "/ocr-pdf" },
+    ],
+  },
+  {
+    label: "Convert to PDF",
+    tools: [
+      { title: "JPG to PDF", description: "Transform images into PDF documents", icon: Image, colorClass: "bg-tool-jpg-pdf", href: "/jpg-to-pdf" },
+      { title: "Word to PDF", description: "Convert Word documents to PDF format", icon: FileInput, colorClass: "bg-tool-word-pdf", href: "/word-to-pdf" },
+      { title: "PowerPoint to PDF", description: "Convert PPTX presentations to PDF", icon: Presentation, colorClass: "bg-tool-ppt-pdf", href: "/ppt-to-pdf" },
+      { title: "Excel to PDF", description: "Convert spreadsheets to PDF format", icon: Table, colorClass: "bg-tool-excel-pdf", href: "/excel-to-pdf" },
+      { title: "HTML to PDF", description: "Convert web pages to PDF documents", icon: Globe, colorClass: "bg-tool-html-pdf", href: "/html-to-pdf" },
+    ],
+  },
+  {
+    label: "Convert from PDF",
+    tools: [
+      { title: "PDF to JPG", description: "Extract images from your PDF files", icon: ImageOff, colorClass: "bg-tool-pdf-jpg", href: "/pdf-to-jpg" },
+      { title: "PDF to Word", description: "Convert PDF files to editable DOCX", icon: FileOutput, colorClass: "bg-tool-pdf-word", href: "/pdf-to-word" },
+      { title: "PDF to PowerPoint", description: "Convert PDF to PPTX presentations", icon: Presentation, colorClass: "bg-tool-pdf-ppt", href: "/pdf-to-ppt" },
+      { title: "PDF to Excel", description: "Convert PDF tables to Excel spreadsheets", icon: Table, colorClass: "bg-tool-pdf-excel", href: "/pdf-to-excel" },
+      { title: "PDF to PDF/A", description: "Convert PDF to archival PDF/A format", icon: FileCheck, colorClass: "bg-tool-pdf-pdfa", href: "/pdf-to-pdfa" },
+    ],
+  },
+  {
+    label: "Edit PDF",
+    tools: [
+      { title: "Rotate PDF", description: "Rotate pages to the correct orientation", icon: RotateCw, colorClass: "bg-tool-rotate", href: "/rotate-pdf" },
+      { title: "Add Page Numbers", description: "Number every page of your PDF", icon: Hash, colorClass: "bg-tool-page-numbers", href: "/add-page-numbers" },
+      { title: "Add Watermark", description: "Stamp text or images on your PDFs", icon: Droplets, colorClass: "bg-tool-watermark", href: "/add-watermark" },
+      { title: "Crop PDF", description: "Trim margins from your PDF pages", icon: Crop, colorClass: "bg-tool-crop", href: "/crop-pdf" },
+      { title: "Edit PDF", description: "Edit text and images in your PDF", icon: Edit, colorClass: "bg-tool-edit", href: "/edit-pdf" },
+    ],
+  },
+  {
+    label: "PDF Security",
+    tools: [
+      { title: "Unlock PDF", description: "Remove password protection from PDFs", icon: Unlock, colorClass: "bg-tool-unlock", href: "/unlock-pdf" },
+      { title: "Protect PDF", description: "Encrypt your PDFs with a password", icon: Lock, colorClass: "bg-tool-protect", href: "/protect-pdf" },
+      { title: "Sign PDF", description: "Draw your signature on a PDF", icon: PenTool, colorClass: "bg-tool-sign", href: "/sign-pdf" },
+      { title: "Redact PDF", description: "Black out sensitive information", icon: EyeOff, colorClass: "bg-tool-redact", href: "/redact-pdf" },
+      { title: "Compare PDF", description: "Compare two PDFs side by side", icon: GitCompare, colorClass: "bg-tool-compare", href: "/compare-pdf" },
+    ],
+  },
+  {
+    label: "Image Tools",
+    tools: [
+      { title: "Image Converter", description: "Convert between JPG, PNG, WEBP, GIF & more", icon: Repeat, colorClass: "bg-tool-image-convert", href: "/image-converter" },
+      { title: "Image Resizer", description: "Resize for Instagram, YouTube, Twitter & more", icon: Move, colorClass: "bg-tool-image-resize", href: "/image-resizer" },
+      { title: "Remove Background", description: "Cut out subject from photo instantly", icon: Eraser, colorClass: "bg-tool-remove-bg", href: "/remove-background" },
+      { title: "Add Text to Photo", description: "Add captions, quotes & text overlays", icon: Type, colorClass: "bg-tool-add-text", href: "/add-text-to-photo" },
+      { title: "Photo Collage", description: "Combine photos into grid layouts", icon: Grid3X3, colorClass: "bg-tool-collage", href: "/photo-collage" },
+      { title: "Instagram Story Maker", description: "Design 1080×1920 stories with templates", icon: Instagram, colorClass: "bg-tool-story-maker", href: "/instagram-story-maker" },
+    ],
+  },
+];
+
+export const allTools = categories.flatMap((category) => category.tools);
