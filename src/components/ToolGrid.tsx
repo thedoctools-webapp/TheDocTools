@@ -2,7 +2,7 @@ import {
   Combine, Scissors, Minimize2, FileOutput, FileInput,
   Image, ImageOff, RotateCw, Droplets, Lock, Unlock, ScanText, LayoutGrid,
   Trash2, FileCheck, Hash, Crop, PenTool, EyeOff, Zap, Wrench,
-  Presentation, Table, Globe, Edit, GitCompare, Camera, Search,
+  Presentation, Table, Globe, Edit, GitCompare, Camera, Search, Repeat,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
