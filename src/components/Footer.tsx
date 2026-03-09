@@ -10,7 +10,7 @@ const Footer = () => (
           <div>
             <Link to="/" className="flex items-center gap-1.5 mb-6">
               <span className="font-display text-xl font-bold text-foreground">
-                I<span className="text-primary">❤️</span>PDF
+                Doc<span className="text-primary">Tools</span>
               </span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
@@ -50,7 +50,7 @@ const Footer = () => (
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t text-sm text-muted-foreground">
           <div className="mb-4 md:mb-0">
-            © iLovePDF {new Date().getFullYear()} ® - Your PDF Editor
+            © DocTools {new Date().getFullYear()} ® - Your PDF Editor
           </div>
         </div>
       </div>
