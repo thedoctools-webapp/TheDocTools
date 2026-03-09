@@ -41,6 +41,7 @@ const PdfToExcel = lazy(() => import("./pages/PdfToExcel"));
 const EditPdf = lazy(() => import("./pages/EditPdf"));
 const ComparePdf = lazy(() => import("./pages/ComparePdf"));
 const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
+const ImageConverter = lazy(() => import("./pages/ImageConverter"));
 
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
