@@ -31,6 +31,7 @@ const RotatePdf = () => {
       setStage("options");
     } catch (err) {
       console.error("Failed to load PDF:", err);
+      toast.error("Failed to load this PDF. It may be corrupted or encrypted.");
     }
   };
 
