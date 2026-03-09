@@ -53,18 +53,28 @@ const InstagramStoryMaker = lazy(() => import("./pages/InstagramStoryMaker"));
 
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Profile = lazy(() => import("./pages/Profile"));
-const TeamManagement = lazy(() => import("./pages/admin/TeamManagement"));
-const WorkspaceSettings = lazy(() => import("./pages/admin/WorkspaceSettings"));
-const Analytics = lazy(() => import("./pages/admin/Analytics"));
-const AdminPanel = lazy(() => import("./pages/admin/AdminPanel"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
+
+// Dashboard pages
+const DashboardOverview = lazy(() => import("./pages/dashboard/DashboardOverview"));
+const FilesManagement = lazy(() => import("./pages/dashboard/FilesManagement"));
+const ToolsManagement = lazy(() => import("./pages/dashboard/ToolsManagement"));
+const UsersManagement = lazy(() => import("./pages/dashboard/UsersManagement"));
+const TeamDashboard = lazy(() => import("./pages/dashboard/TeamDashboard"));
+const ApiManagement = lazy(() => import("./pages/dashboard/ApiManagement"));
+const BillingPage = lazy(() => import("./pages/dashboard/BillingPage"));
+const EnhancedAnalytics = lazy(() => import("./pages/dashboard/EnhancedAnalytics"));
+const SystemMonitoring = lazy(() => import("./pages/dashboard/SystemMonitoring"));
+const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings"));
+
+// Legacy admin pages
+const AdminPanel = lazy(() => import("./pages/admin/AdminPanel"));
 
 // Beginner Tools
 const CounterApp = lazy(() => import("./pages/tools/beginner/CounterApp"));
@@ -112,6 +122,7 @@ const App = () => (
           <Suspense fallback={<PageSkeleton />}>
             <Routes>
               <Route path="/" element={<Index />} />
+              {/* PDF Tools */}
               <Route path="/merge-pdf" element={<MergePdf />} />
               <Route path="/split-pdf" element={<SplitPdf />} />
               <Route path="/compress-pdf" element={<CompressPdf />} />
@@ -142,6 +153,7 @@ const App = () => (
               <Route path="/edit-pdf" element={<EditPdf />} />
               <Route path="/compare-pdf" element={<ComparePdf />} />
               <Route path="/scan-to-pdf" element={<ScanToPdf />} />
+              {/* Image Tools */}
               <Route path="/image-converter" element={<ImageConverter />} />
               <Route path="/image-resizer" element={<ImageResizer />} />
               <Route path="/remove-background" element={<RemoveBackground />} />
@@ -180,21 +192,29 @@ const App = () => (
               <Route path="/knowledge-base" element={<KnowledgeBase />} />
               <Route path="/budget-planner" element={<BudgetPlanner />} />
               <Route path="/poll-voting" element={<PollVoting />} />
-              {/* SaaS pages */}
+              {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
-              {/* Protected routes */}
-              <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-              <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-              <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
-              <Route path="/team" element={<AdminRoute><TeamManagement /></AdminRoute>} />
-              <Route path="/workspace-settings" element={<AdminRoute><WorkspaceSettings /></AdminRoute>} />
-              <Route path="/analytics" element={<AdminRoute><Analytics /></AdminRoute>} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/blog" element={<Blog />} />
+              {/* Protected Dashboard routes */}
+              <Route path="/dashboard" element={<ProtectedRoute><DashboardOverview /></ProtectedRoute>} />
+              <Route path="/dashboard/files" element={<ProtectedRoute><FilesManagement /></ProtectedRoute>} />
+              <Route path="/dashboard/analytics" element={<ProtectedRoute><EnhancedAnalytics /></ProtectedRoute>} />
+              <Route path="/dashboard/api" element={<ProtectedRoute><ApiManagement /></ProtectedRoute>} />
+              <Route path="/dashboard/billing" element={<ProtectedRoute><BillingPage /></ProtectedRoute>} />
+              <Route path="/dashboard/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
+              <Route path="/dashboard/team" element={<ProtectedRoute><TeamDashboard /></ProtectedRoute>} />
+              {/* Admin-only dashboard routes */}
+              <Route path="/dashboard/tools" element={<AdminRoute><ToolsManagement /></AdminRoute>} />
+              <Route path="/dashboard/users" element={<AdminRoute><UsersManagement /></AdminRoute>} />
+              <Route path="/dashboard/system" element={<AdminRoute><SystemMonitoring /></AdminRoute>} />
+              {/* Legacy */}
+              <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+              <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
