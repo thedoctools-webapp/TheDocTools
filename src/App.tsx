@@ -42,6 +42,11 @@ const EditPdf = lazy(() => import("./pages/EditPdf"));
 const ComparePdf = lazy(() => import("./pages/ComparePdf"));
 const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
+const ImageResizer = lazy(() => import("./pages/ImageResizer"));
+const RemoveBackground = lazy(() => import("./pages/RemoveBackground"));
+const AddTextToPhoto = lazy(() => import("./pages/AddTextToPhoto"));
+const PhotoCollage = lazy(() => import("./pages/PhotoCollage"));
+const InstagramStoryMaker = lazy(() => import("./pages/InstagramStoryMaker"));
 
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
