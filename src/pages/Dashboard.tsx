@@ -8,6 +8,8 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useWorkspace } from "@/hooks/useWorkspace";
+import { useUserRole } from "@/hooks/useUserRole";
+import { Shield } from "lucide-react";
 
 const favoriteTools = [
   { name: "Merge PDF", href: "/merge-pdf", icon: "📎" },
@@ -19,6 +21,7 @@ const favoriteTools = [
 const Dashboard = () => {
   const { profile, user } = useAuth();
   const { workspace, members } = useWorkspace();
+  const { isAdmin } = useUserRole();
 
   const initials = profile?.full_name
     ? profile.full_name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
@@ -180,6 +183,22 @@ const Dashboard = () => {
                   </Button>
                 </CardContent>
               </Card>
+
+              {isAdmin && (
+                <Card className="mt-6 border-primary/30 bg-primary/5">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-primary">
+                      <Shield className="h-5 w-5" />
+                      Admin
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="default" className="w-full" asChild>
+                      <Link to="/admin">Open Admin Panel</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
             </motion.div>
           </div>
         </div>

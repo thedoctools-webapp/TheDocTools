@@ -7,6 +7,7 @@ import { Suspense, lazy } from "react";
 import PageSkeleton from "@/components/PageSkeleton";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import AdminRoute from "@/components/AdminRoute";
 
 // Eager load the main page
 import Index from "./pages/Index";
@@ -61,6 +62,7 @@ const Profile = lazy(() => import("./pages/Profile"));
 const TeamManagement = lazy(() => import("./pages/admin/TeamManagement"));
 const WorkspaceSettings = lazy(() => import("./pages/admin/WorkspaceSettings"));
 const Analytics = lazy(() => import("./pages/admin/Analytics"));
+const AdminPanel = lazy(() => import("./pages/admin/AdminPanel"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
@@ -187,9 +189,10 @@ const App = () => (
               {/* Protected routes */}
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-              <Route path="/team" element={<ProtectedRoute><TeamManagement /></ProtectedRoute>} />
-              <Route path="/workspace-settings" element={<ProtectedRoute><WorkspaceSettings /></ProtectedRoute>} />
-              <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
+              <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
+              <Route path="/team" element={<AdminRoute><TeamManagement /></AdminRoute>} />
+              <Route path="/workspace-settings" element={<AdminRoute><WorkspaceSettings /></AdminRoute>} />
+              <Route path="/analytics" element={<AdminRoute><Analytics /></AdminRoute>} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="*" element={<NotFound />} />
