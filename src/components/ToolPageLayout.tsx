@@ -1,8 +1,12 @@
+import { useEffect } from "react";
 import { ArrowLeft, LucideIcon } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import Header from "./Header";
 import Footer from "./Footer";
+import SEOHead from "./SEOHead";
+import { getPageSEO } from "@/lib/seoConfig";
+import { trackToolUsage } from "@/lib/trackToolUsage";
 
 interface ToolPageLayoutProps {
   title: string;
@@ -13,8 +17,27 @@ interface ToolPageLayoutProps {
 }
 
 const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }: ToolPageLayoutProps) => {
+  const { pathname } = useLocation();
+  const seo = getPageSEO(pathname);
+
+  useEffect(() => {
+    trackToolUsage(title);
+  }, [title]);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: title,
+    description: seo.description,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    url: `https://ilovepdf.lovable.app${pathname}`,
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <SEOHead title={seo.title} description={seo.description} canonical={`https://ilovepdf.lovable.app${pathname}`} jsonLd={jsonLd} />
       <Header />
       <main className="flex-1">
         <div className="container max-w-3xl py-10">
