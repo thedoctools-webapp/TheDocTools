@@ -157,7 +157,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         signIn,
         signUp,
         signOut,
-        signInWithOAuth,
+        signInWithGoogle,
         resetPassword,
         updatePassword,
         updateProfile,
