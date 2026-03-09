@@ -61,18 +61,32 @@ const Header = () => {
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Tools
+              PDF TOOLS
             </a>
             <a 
-              href="#pricing" 
+              href="/compress-pdf" 
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Pricing
+              COMPRESS PDF
+            </a>
+            <a 
+              href="/merge-pdf" 
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              CONVERT PDF
+            </a>
+            <a 
+              href="#tools" 
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              ALL PDF TOOLS
             </a>
             <div className="flex flex-col gap-2 pt-2 border-t">
-              <Button variant="ghost" size="sm">Log in</Button>
-              <Button size="sm">Get Started</Button>
+              <Button variant="ghost" size="sm">Login</Button>
+              <Button size="sm">Register</Button>
             </div>
           </nav>
         </div>
