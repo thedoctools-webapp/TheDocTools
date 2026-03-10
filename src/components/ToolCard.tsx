@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { LucideIcon } from "lucide-react";
+import { LucideIcon, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 interface ToolCardProps {
   title: string;
@@ -10,16 +10,15 @@ interface ToolCardProps {
   colorClass: string;
   href: string;
   delay?: number;
+  isPopular?: boolean;
+  isNew?: boolean;
+  tags?: string[];
 }
 
-/**
- * Derives the CSS custom-property name from the Tailwind bg class.
- * e.g. "bg-tool-merge" → "--tool-merge"
- */
 const cssVarFromClass = (colorClass: string) =>
   `--${colorClass.replace("bg-", "")}`;
 
-const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0 }: ToolCardProps) => {
+const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0, isPopular, isNew }: ToolCardProps) => {
   const cssVar = cssVarFromClass(colorClass);
 
   return (
@@ -31,13 +30,8 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0 
       className="group"
     >
       <Link to={href} className="block h-full">
-        <div
-          className="relative flex h-full flex-col gap-3 overflow-hidden rounded-lg border bg-card p-6 transition-all duration-300 hover:shadow-lg"
-          style={{
-            // Glow shadow on hover is handled via the pseudo-element below
-          }}
-        >
-          {/* Gradient background overlay — visible on hover */}
+        <div className="relative flex h-full flex-col gap-3 overflow-hidden rounded-lg border bg-card p-6 transition-all duration-300 hover:shadow-lg">
+          {/* Gradient background overlay */}
           <div
             className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             style={{
@@ -45,7 +39,7 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0 
             }}
           />
 
-          {/* Glow border effect on hover */}
+          {/* Glow border effect */}
           <div
             className="pointer-events-none absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             style={{
@@ -61,12 +55,27 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0 
             }}
           />
 
+          {/* Badges */}
+          {(isNew || isPopular) && (
+            <div className="absolute right-3 top-3 z-10 flex gap-1.5">
+              {isNew && (
+                <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-[10px] px-1.5 py-0">
+                  New
+                </Badge>
+              )}
+              {isPopular && (
+                <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/20 text-[10px] px-1.5 py-0">
+                  <Sparkles className="mr-0.5 h-2.5 w-2.5" />
+                  Popular
+                </Badge>
+              )}
+            </div>
+          )}
+
           <div className="relative">
             <div
               className="flex h-10 w-10 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110"
-              style={{
-                background: `hsl(var(${cssVar}) / 0.1)`,
-              }}
+              style={{ background: `hsl(var(${cssVar}) / 0.1)` }}
             >
               <Icon
                 className="h-5 w-5"
