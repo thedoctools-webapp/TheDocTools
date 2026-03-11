@@ -64,7 +64,7 @@ const FilesManagement = () => {
                   {files.map((file: any) => (
                     <TableRow key={file.id}>
                       <TableCell className="font-medium">{file.file_name}</TableCell>
-                      <TableCell>{file.tool_used || "—"}</TableCell>
+                      <TableCell>{file.tool_used || "-"}</TableCell>
                       <TableCell>{(file.file_size / 1024).toFixed(1)} KB</TableCell>
                       <TableCell>
                         <Badge variant={file.status === "completed" ? "default" : "secondary"}>

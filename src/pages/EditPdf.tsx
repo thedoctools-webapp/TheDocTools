@@ -99,7 +99,7 @@ const EditPdf = () => {
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6 space-y-5">
             <p className="text-sm text-muted-foreground">
-              <strong className="text-foreground">{file?.name}</strong> — {pageCount} pages
+              <strong className="text-foreground">{file?.name}</strong> | {pageCount} pages
             </p>
 
             <div className="space-y-3">

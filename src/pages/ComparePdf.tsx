@@ -88,7 +88,7 @@ const ComparePdf = () => {
       {stage === "upload2" && (
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground text-center">
-            First: <strong className="text-foreground">{file1?.name}</strong> ✓ — Now upload the second PDF
+            First: <strong className="text-foreground">{file1?.name}</strong> ✓ | Now upload the second PDF
           </p>
           <FileUploadZone accept=".pdf" onFilesSelected={handleFile2} label="Drop second PDF here" />
         </div>

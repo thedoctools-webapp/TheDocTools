@@ -66,7 +66,7 @@ const ExtractPages = () => {
       {stage === "select" && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6">
-            <p className="text-sm text-muted-foreground mb-4"><strong className="text-foreground">{file?.name}</strong> — Click pages to extract</p>
+            <p className="text-sm text-muted-foreground mb-4"><strong className="text-foreground">{file?.name}</strong> | Click pages to extract</p>
             <div className="grid grid-cols-5 gap-3 sm:grid-cols-6 md:grid-cols-8">
               {Array.from({ length: pageCount }, (_, i) => (
                 <button key={i} onClick={() => togglePage(i)} className={cn("flex h-16 w-full items-center justify-center rounded-lg border text-sm font-bold transition-all", selected.has(i) ? "border-primary bg-primary/10 text-primary" : "bg-muted/50 text-muted-foreground hover:bg-muted")}>

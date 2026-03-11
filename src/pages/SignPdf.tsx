@@ -100,7 +100,7 @@ const SignPdf = () => {
       {stage === "sign" && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6 space-y-4">
-            <p className="text-sm text-muted-foreground"><strong className="text-foreground">{file?.name}</strong> — Draw your signature below</p>
+            <p className="text-sm text-muted-foreground"><strong className="text-foreground">{file?.name}</strong> | Draw your signature below</p>
             <div className="rounded-lg border-2 border-dashed bg-background">
               <canvas
                 ref={canvasRef}

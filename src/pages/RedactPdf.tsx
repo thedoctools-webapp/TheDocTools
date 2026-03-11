@@ -151,7 +151,7 @@ const RedactPdf = () => {
             <div className="space-y-1">
               <p className="text-sm font-medium text-foreground">Visual redaction only</p>
               <p className="text-xs text-muted-foreground">
-                Black rectangles are drawn over matched text items. This works on PDFs with a text layer (not scanned images). The underlying text bytes remain in the file — use a professional tool for forensic-level redaction.
+                Black rectangles are drawn over matched text items. This works on PDFs with a text layer (not scanned images). The underlying text bytes remain in the file. Use a professional tool for forensic-level redaction.
               </p>
             </div>
           </div>
@@ -196,7 +196,7 @@ const RedactPdf = () => {
           <p className="text-center text-sm text-muted-foreground">
             {redactCount > 0
               ? `${redactCount} text occurrence${redactCount !== 1 ? "s" : ""} redacted across all pages`
-              : "Processing complete — no matching occurrences found"}
+              : "Processing complete. No matching occurrences found"}
           </p>
           <DownloadResult fileData={result} fileName={`redacted_${file?.name}`} onReset={handleReset} />
         </div>

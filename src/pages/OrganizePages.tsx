@@ -96,7 +96,7 @@ const OrganizePages = () => {
       {stage === "organize" && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6">
-            <p className="text-sm text-muted-foreground mb-4"><strong className="text-foreground">{file?.name}</strong> — Drag to reorder, click trash to remove</p>
+            <p className="text-sm text-muted-foreground mb-4"><strong className="text-foreground">{file?.name}</strong> | Drag to reorder, click trash to remove</p>
             <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
               <SortableContext items={ids} strategy={rectSortingStrategy}>
                 <div className="grid grid-cols-4 gap-3 sm:grid-cols-5 md:grid-cols-6">

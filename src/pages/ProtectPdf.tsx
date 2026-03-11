@@ -72,7 +72,7 @@ const ProtectPdf = () => {
           <div className="flex gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
             <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500 mt-0.5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium text-foreground">Browser limitation — metadata tagging only</p>
+              <p className="text-sm font-medium text-foreground">Browser limitation: metadata tagging only</p>
               <p className="text-xs text-muted-foreground">
                 Full AES/RC4 PDF encryption requires server-side processing. This tool adds a password reference in the document metadata. For true encryption, use Adobe Acrobat or a server-side tool.
               </p>
