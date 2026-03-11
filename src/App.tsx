@@ -57,6 +57,23 @@ const RemoveBackground = lazy(() => import("./pages/RemoveBackground"));
 const AddTextToPhoto = lazy(() => import("./pages/AddTextToPhoto"));
 const PhotoCollage = lazy(() => import("./pages/PhotoCollage"));
 const InstagramStoryMaker = lazy(() => import("./pages/InstagramStoryMaker"));
+// Word Tools
+const WordToHtml = lazy(() => import("./pages/WordToHtml"));
+const WordToTxt = lazy(() => import("./pages/WordToTxt"));
+// Excel Tools
+const ExcelToCsv = lazy(() => import("./pages/ExcelToCsv"));
+const CsvToExcel = lazy(() => import("./pages/CsvToExcel"));
+const ExcelToJson = lazy(() => import("./pages/ExcelToJson"));
+const JsonToExcel = lazy(() => import("./pages/JsonToExcel"));
+const ExcelSheetSplitter = lazy(() => import("./pages/ExcelSheetSplitter"));
+const ExcelSheetMerger = lazy(() => import("./pages/ExcelSheetMerger"));
+const ExcelFormulaExtractor = lazy(() => import("./pages/ExcelFormulaExtractor"));
+// Text Tools
+const TextToSpeech = lazy(() => import("./pages/TextToSpeech"));
+const SpeechToText = lazy(() => import("./pages/SpeechToText"));
+const WordCounter = lazy(() => import("./pages/WordCounter"));
+const CaseConverter = lazy(() => import("./pages/CaseConverter"));
+const RemoveDuplicateLines = lazy(() => import("./pages/RemoveDuplicateLines"));
 
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
