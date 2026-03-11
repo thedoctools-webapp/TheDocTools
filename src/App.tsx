@@ -51,6 +51,17 @@ const ExtractImagesPdf = lazy(() => import("./pages/ExtractImagesPdf"));
 const FlattenPdf = lazy(() => import("./pages/FlattenPdf"));
 const PdfMetadataEditor = lazy(() => import("./pages/PdfMetadataEditor"));
 const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
+// New PDF tools
+const RemoveWatermarkPdf = lazy(() => import("./pages/RemoveWatermarkPdf"));
+const ReplaceTextPdf = lazy(() => import("./pages/ReplaceTextPdf"));
+const HighlightPdf = lazy(() => import("./pages/HighlightPdf"));
+const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
+const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
+const BulkPdfCompression = lazy(() => import("./pages/BulkPdfCompression"));
+const PdfBookmarkEditor = lazy(() => import("./pages/PdfBookmarkEditor"));
+const AddPdfPermissions = lazy(() => import("./pages/AddPdfPermissions"));
+const DigitalSignatureValidator = lazy(() => import("./pages/DigitalSignatureValidator"));
+// Image Tools
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
 const ImageResizer = lazy(() => import("./pages/ImageResizer"));
 const RemoveBackground = lazy(() => import("./pages/RemoveBackground"));
@@ -60,6 +71,11 @@ const InstagramStoryMaker = lazy(() => import("./pages/InstagramStoryMaker"));
 // Word Tools
 const WordToHtml = lazy(() => import("./pages/WordToHtml"));
 const WordToTxt = lazy(() => import("./pages/WordToTxt"));
+const WordToJpg = lazy(() => import("./pages/WordToJpg"));
+const WordToPng = lazy(() => import("./pages/WordToPng"));
+const WordSplitter = lazy(() => import("./pages/WordSplitter"));
+const WordPageExtractor = lazy(() => import("./pages/WordPageExtractor"));
+const WordCompressor = lazy(() => import("./pages/WordCompressor"));
 // Excel Tools
 const ExcelToCsv = lazy(() => import("./pages/ExcelToCsv"));
 const CsvToExcel = lazy(() => import("./pages/CsvToExcel"));
@@ -74,6 +90,10 @@ const SpeechToText = lazy(() => import("./pages/SpeechToText"));
 const WordCounter = lazy(() => import("./pages/WordCounter"));
 const CaseConverter = lazy(() => import("./pages/CaseConverter"));
 const RemoveDuplicateLines = lazy(() => import("./pages/RemoveDuplicateLines"));
+// PowerPoint Tools
+const PptToImages = lazy(() => import("./pages/PptToImages"));
+const PptSplitter = lazy(() => import("./pages/PptSplitter"));
+const PptCompressor = lazy(() => import("./pages/PptCompressor"));
 
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -150,6 +170,16 @@ const App = () => (
               <Route path="/flatten-pdf" element={<FlattenPdf />} />
               <Route path="/pdf-metadata-editor" element={<PdfMetadataEditor />} />
               <Route path="/annotate-pdf" element={<AnnotatePdf />} />
+              {/* New PDF Tools */}
+              <Route path="/remove-watermark-pdf" element={<RemoveWatermarkPdf />} />
+              <Route path="/replace-text-pdf" element={<ReplaceTextPdf />} />
+              <Route path="/highlight-pdf" element={<HighlightPdf />} />
+              <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
+              <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
+              <Route path="/bulk-pdf-compression" element={<BulkPdfCompression />} />
+              <Route path="/pdf-bookmark-editor" element={<PdfBookmarkEditor />} />
+              <Route path="/add-pdf-permissions" element={<AddPdfPermissions />} />
+              <Route path="/digital-signature-validator" element={<DigitalSignatureValidator />} />
               {/* Image Tools */}
               <Route path="/image-converter" element={<ImageConverter />} />
               <Route path="/image-resizer" element={<ImageResizer />} />
@@ -160,6 +190,11 @@ const App = () => (
               {/* Word Tools */}
               <Route path="/word-to-html" element={<WordToHtml />} />
               <Route path="/word-to-txt" element={<WordToTxt />} />
+              <Route path="/word-to-jpg" element={<WordToJpg />} />
+              <Route path="/word-to-png" element={<WordToPng />} />
+              <Route path="/word-splitter" element={<WordSplitter />} />
+              <Route path="/word-page-extractor" element={<WordPageExtractor />} />
+              <Route path="/word-compressor" element={<WordCompressor />} />
               {/* Excel Tools */}
               <Route path="/excel-to-csv" element={<ExcelToCsv />} />
               <Route path="/csv-to-excel" element={<CsvToExcel />} />
@@ -174,6 +209,10 @@ const App = () => (
               <Route path="/word-counter" element={<WordCounter />} />
               <Route path="/case-converter" element={<CaseConverter />} />
               <Route path="/remove-duplicate-lines" element={<RemoveDuplicateLines />} />
+              {/* PowerPoint Tools */}
+              <Route path="/ppt-to-images" element={<PptToImages />} />
+              <Route path="/ppt-splitter" element={<PptSplitter />} />
+              <Route path="/ppt-compressor" element={<PptCompressor />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />

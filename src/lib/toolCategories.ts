@@ -7,6 +7,7 @@ import {
   Maximize2, BookOpen, Images, Layers, Info, StickyNote, Code,
   FileText, Volume2, Mic, AlignLeft, ArrowUpDown, Copy, ListFilter,
   FileSpreadsheet, Merge, Split,
+  Highlighter, Bookmark, ShieldCheck, BadgeCheck, Files, Replace,
 } from "lucide-react";
 
 export interface ToolDef {
@@ -74,6 +75,9 @@ export const categories: ToolCategory[] = [
       { title: "Add Watermark", description: "Stamp text or images on your PDFs", icon: Droplets, colorClass: "bg-tool-watermark", href: "/add-watermark", tags: ["watermark", "stamp", "text", "pdf"] },
       { title: "Crop PDF", description: "Trim margins from your PDF pages", icon: Crop, colorClass: "bg-tool-crop", href: "/crop-pdf", tags: ["crop", "trim", "margin", "pdf"] },
       { title: "Edit PDF", description: "Edit text and images in your PDF", icon: Edit, colorClass: "bg-tool-edit", href: "/edit-pdf", tags: ["edit", "text", "modify", "pdf"] },
+      { title: "Highlight PDF", description: "Highlight matching text in your PDF", icon: Highlighter, colorClass: "bg-tool-highlight", href: "/highlight-pdf", tags: ["highlight", "marker", "text", "pdf"], isNew: true },
+      { title: "Replace Text in PDF", description: "Search and replace text in PDF pages", icon: Replace, colorClass: "bg-tool-replace-text", href: "/replace-text-pdf", tags: ["replace", "search", "text", "pdf"], isNew: true },
+      { title: "Remove Watermark", description: "Remove watermark overlays from PDFs", icon: Eraser, colorClass: "bg-tool-remove-watermark", href: "/remove-watermark-pdf", tags: ["remove", "watermark", "clean", "pdf"], isNew: true },
     ],
   },
   {
@@ -84,6 +88,8 @@ export const categories: ToolCategory[] = [
       { title: "Sign PDF", description: "Draw your signature on a PDF", icon: PenTool, colorClass: "bg-tool-sign", href: "/sign-pdf", tags: ["sign", "signature", "pdf"] },
       { title: "Redact PDF", description: "Black out sensitive information", icon: EyeOff, colorClass: "bg-tool-redact", href: "/redact-pdf", tags: ["redact", "blackout", "sensitive", "pdf"] },
       { title: "Compare PDF", description: "Compare two PDFs side by side", icon: GitCompare, colorClass: "bg-tool-compare", href: "/compare-pdf", tags: ["compare", "diff", "side", "pdf"] },
+      { title: "Add PDF Permissions", description: "Set print, copy, and edit restrictions", icon: ShieldCheck, colorClass: "bg-tool-permissions", href: "/add-pdf-permissions", tags: ["permissions", "restrict", "print", "copy", "pdf"], isNew: true },
+      { title: "Digital Signature Validator", description: "Verify digital signatures in PDFs", icon: BadgeCheck, colorClass: "bg-tool-sig-validator", href: "/digital-signature-validator", tags: ["signature", "verify", "validate", "digital", "pdf"], isNew: true },
     ],
   },
   {
@@ -95,6 +101,15 @@ export const categories: ToolCategory[] = [
       { title: "Flatten PDF", description: "Flatten form fields and annotations", icon: Layers, colorClass: "bg-tool-flatten", href: "/flatten-pdf", tags: ["flatten", "forms", "annotations", "pdf"] },
       { title: "PDF Metadata Editor", description: "Edit title, author and document properties", icon: Info, colorClass: "bg-tool-metadata", href: "/pdf-metadata-editor", tags: ["metadata", "title", "author", "properties", "pdf"] },
       { title: "Annotate PDF", description: "Add text annotations and notes to PDF", icon: StickyNote, colorClass: "bg-tool-annotate", href: "/annotate-pdf", tags: ["annotate", "notes", "comments", "pdf"] },
+      { title: "Fill PDF Forms", description: "Detect and fill form fields in PDFs", icon: FileInput, colorClass: "bg-tool-fill-forms", href: "/fill-pdf-forms", tags: ["fill", "forms", "fields", "pdf"], isNew: true },
+      { title: "PDF Bookmark Editor", description: "Add and manage PDF bookmarks", icon: Bookmark, colorClass: "bg-tool-bookmark", href: "/pdf-bookmark-editor", tags: ["bookmark", "outline", "navigation", "pdf"], isNew: true },
+    ],
+  },
+  {
+    label: "PDF Batch",
+    tools: [
+      { title: "Batch PDF Converter", description: "Convert multiple PDFs to images at once", icon: Files, colorClass: "bg-tool-batch-convert", href: "/batch-pdf-converter", tags: ["batch", "convert", "multiple", "images", "pdf"], isNew: true },
+      { title: "Bulk PDF Compression", description: "Compress multiple PDFs at once", icon: Minimize2, colorClass: "bg-tool-bulk-compress", href: "/bulk-pdf-compression", tags: ["bulk", "compress", "multiple", "batch", "pdf"], isNew: true },
     ],
   },
   {
@@ -111,8 +126,13 @@ export const categories: ToolCategory[] = [
   {
     label: "Word Tools",
     tools: [
-      { title: "Word to HTML", description: "Convert DOCX documents to clean HTML", icon: Code, colorClass: "bg-tool-word-html", href: "/word-to-html", tags: ["word", "docx", "html", "convert"], isNew: true },
-      { title: "Word to TXT", description: "Extract plain text from Word documents", icon: FileText, colorClass: "bg-tool-word-txt", href: "/word-to-txt", tags: ["word", "docx", "text", "extract", "convert"], isNew: true },
+      { title: "Word to HTML", description: "Convert DOCX documents to clean HTML", icon: Code, colorClass: "bg-tool-word-html", href: "/word-to-html", tags: ["word", "docx", "html", "convert"] },
+      { title: "Word to TXT", description: "Extract plain text from Word documents", icon: FileText, colorClass: "bg-tool-word-txt", href: "/word-to-txt", tags: ["word", "docx", "text", "extract", "convert"] },
+      { title: "Word to JPG", description: "Convert DOCX pages to JPG images", icon: Image, colorClass: "bg-tool-word-jpg", href: "/word-to-jpg", tags: ["word", "docx", "jpg", "image", "convert"], isNew: true },
+      { title: "Word to PNG", description: "Convert DOCX pages to PNG images", icon: Image, colorClass: "bg-tool-word-png", href: "/word-to-png", tags: ["word", "docx", "png", "image", "convert"], isNew: true },
+      { title: "Word Splitter", description: "Split Word documents by headings", icon: Scissors, colorClass: "bg-tool-word-split", href: "/word-splitter", tags: ["word", "split", "sections", "headings"], isNew: true },
+      { title: "Word Page Extractor", description: "Extract specific sections from DOCX", icon: FileOutput, colorClass: "bg-tool-word-extract", href: "/word-page-extractor", tags: ["word", "extract", "sections", "pages"], isNew: true },
+      { title: "Word Compressor", description: "Reduce DOCX file size", icon: Minimize2, colorClass: "bg-tool-word-compress", href: "/word-compressor", tags: ["word", "compress", "reduce", "size"], isNew: true },
     ],
   },
   {
@@ -137,16 +157,25 @@ export const categories: ToolCategory[] = [
       { title: "Remove Duplicate Lines", description: "Remove repeated lines from your text", icon: Copy, colorClass: "bg-tool-dedup", href: "/remove-duplicate-lines", tags: ["duplicate", "remove", "lines", "unique", "deduplicate"] },
     ],
   },
+  {
+    label: "PowerPoint Tools",
+    tools: [
+      { title: "PPT to Images", description: "Extract images from PowerPoint presentations", icon: Image, colorClass: "bg-tool-ppt-images", href: "/ppt-to-images", tags: ["ppt", "pptx", "images", "extract", "convert"], isNew: true },
+      { title: "PPT Splitter", description: "Split presentations into individual slides", icon: Scissors, colorClass: "bg-tool-ppt-split", href: "/ppt-splitter", tags: ["ppt", "split", "slides", "separate"], isNew: true },
+      { title: "PPT Compressor", description: "Reduce PPTX file size", icon: Minimize2, colorClass: "bg-tool-ppt-compress", href: "/ppt-compressor", tags: ["ppt", "compress", "reduce", "size"], isNew: true },
+    ],
+  },
 ];
 
 export const allTools = categories.flatMap((category) => category.tools);
 
 export const filterCategories = [
   { label: "All Tools", value: "all" },
-  { label: "PDF Tools", value: "pdf", match: ["Organize PDF", "Optimize PDF", "Edit PDF", "PDF Security", "Advanced PDF"] },
+  { label: "PDF Tools", value: "pdf", match: ["Organize PDF", "Optimize PDF", "Edit PDF", "PDF Security", "Advanced PDF", "PDF Batch"] },
   { label: "Convert", value: "convert", match: ["Convert to PDF", "Convert from PDF"] },
   { label: "Image Tools", value: "image", match: ["Image Tools"] },
   { label: "Word Tools", value: "word", match: ["Word Tools"] },
   { label: "Excel Tools", value: "excel", match: ["Excel Tools"] },
   { label: "Text Tools", value: "text", match: ["Text Tools"] },
+  { label: "PowerPoint", value: "ppt", match: ["PowerPoint Tools"] },
 ];
