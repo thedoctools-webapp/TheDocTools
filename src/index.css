@@ -93,6 +93,23 @@
     --tool-word-count: 150 60% 45%;
     --tool-case-convert: 38 85% 50%;
     --tool-dedup: 220 60% 50%;
+    --tool-remove-watermark: 15 85% 55%;
+    --tool-replace-text: 270 70% 55%;
+    --tool-highlight: 50 90% 50%;
+    --tool-fill-forms: 190 75% 45%;
+    --tool-batch-convert: 300 65% 55%;
+    --tool-bulk-compress: 155 70% 45%;
+    --tool-bookmark: 35 80% 50%;
+    --tool-permissions: 210 75% 50%;
+    --tool-sig-validator: 145 65% 45%;
+    --tool-word-jpg: 25 85% 50%;
+    --tool-word-png: 200 70% 50%;
+    --tool-word-split: 340 70% 55%;
+    --tool-word-extract: 30 80% 50%;
+    --tool-word-compress: 180 65% 45%;
+    --tool-ppt-images: 280 70% 55%;
+    --tool-ppt-split: 15 80% 55%;
+    --tool-ppt-compress: 45 80% 50%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;

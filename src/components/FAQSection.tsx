@@ -1,11 +1,11 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 interface FAQSectionProps {
-  toolName: string;
+  toolName?: string;
   customFaqs?: { q: string; a: string }[];
 }
 
-const FAQSection = ({ toolName, customFaqs }: FAQSectionProps) => {
+const FAQSection = ({ toolName = "this tool", customFaqs }: FAQSectionProps) => {
   const defaultFaqs = [
     { q: `Is ${toolName} free to use?`, a: `Yes, ${toolName} is completely free. No registration or payment required.` },
     { q: "Are my uploaded files secure?", a: "Absolutely. All files are processed directly in your browser. Nothing is uploaded to any server." },

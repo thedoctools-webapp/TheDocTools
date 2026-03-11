@@ -1,0 +1,100 @@
+import { useState } from "react";
+import { Minimize2 } from "lucide-react";
+import * as pdfjsLib from "pdfjs-dist";
+import { PDFDocument } from "pdf-lib";
+import JSZip from "jszip";
+import { saveAs } from "file-saver";
+import ToolPageLayout from "@/components/ToolPageLayout";
+import FileUploadZone from "@/components/FileUploadZone";
+import ProcessingView from "@/components/ProcessingView";
+import HowToUseSection from "@/components/HowToUseSection";
+import FAQSection from "@/components/FAQSection";
+import DownloadResultFile from "@/components/DownloadResultFile";
+import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
+import { toast } from "sonner";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
+
+type Stage = "upload" | "options" | "processing" | "done";
+
+const BulkPdfCompression = () => {
+  const [files, setFiles] = useState<File[]>([]);
+  const [stage, setStage] = useState<Stage>("upload");
+  const [quality, setQuality] = useState(50);
+  const [progress, setProgress] = useState(0);
+  const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+
+  const handleProcess = async () => {
+    if (files.length === 0) return;
+    setStage("processing"); setProgress(5);
+    try {
+      const zip = new JSZip();
+      const jpegQuality = 0.3 + (quality / 90) * 0.62;
+      const renderScale = 0.8 + (quality / 90) * 0.7;
+
+      for (let fi = 0; fi < files.length; fi++) {
+        const bytes = new Uint8Array(await files[fi].arrayBuffer());
+        const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
+        const newDoc = await PDFDocument.create();
+
+        for (let p = 1; p <= pdfJs.numPages; p++) {
+          const page = await pdfJs.getPage(p);
+          const viewport = page.getViewport({ scale: renderScale });
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext("2d")!;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          const blob: Blob = await new Promise(r => canvas.toBlob(b => r(b!), "image/jpeg", jpegQuality));
+          const imgBytes = new Uint8Array(await blob.arrayBuffer());
+          const jpgImage = await newDoc.embedJpg(imgBytes);
+          const origVP = page.getViewport({ scale: 1 });
+          const newPage = newDoc.addPage([origVP.width, origVP.height]);
+          newPage.drawImage(jpgImage, { x: 0, y: 0, width: origVP.width, height: origVP.height });
+        }
+
+        const pdfBytes = await newDoc.save({ useObjectStreams: true });
+        zip.file(`compressed_${files[fi].name}`, pdfBytes);
+        setProgress(5 + Math.round(((fi + 1) / files.length) * 90));
+      }
+
+      const zipBlob = await zip.generateAsync({ type: "blob" });
+      setResultBlob(zipBlob);
+      setProgress(100);
+      setStage("done");
+    } catch {
+      toast.error("Compression failed");
+      setStage("options");
+    }
+  };
+
+  const handleReset = () => { setFiles([]); setResultBlob(null); setStage("upload"); setProgress(0); };
+
+  return (
+    <ToolPageLayout title="Bulk PDF Compression" description="Compress multiple PDFs at once and download as ZIP" icon={Minimize2} colorClass="bg-tool-bulk-compress">
+      {stage === "upload" && <FileUploadZone accept=".pdf" multiple maxFiles={50} onFilesSelected={f => { setFiles(f); setStage("options"); }} label="Drop multiple PDFs here" />}
+      {stage === "options" && (
+        <div className="space-y-6">
+          <div className="rounded-xl border bg-card p-6 space-y-4">
+            <p className="text-sm text-muted-foreground"><strong className="text-foreground">{files.length} files</strong> selected</p>
+            <div className="space-y-2">
+              <span className="text-sm font-medium text-foreground">Quality</span>
+              <Slider value={[quality]} onValueChange={v => setQuality(v[0])} min={10} max={90} step={10} />
+              <div className="flex justify-between text-xs text-muted-foreground"><span>Smaller file</span><span>Better quality</span></div>
+            </div>
+          </div>
+          <div className="flex justify-center"><Button onClick={handleProcess} size="lg">Compress All</Button></div>
+        </div>
+      )}
+      {stage === "processing" && <ProcessingView progress={progress} message="Compressing PDFs..." />}
+      {stage === "done" && resultBlob && <DownloadResultFile blob={resultBlob} fileName="compressed_pdfs.zip" onReset={handleReset} />}
+      <HowToUseSection steps={["Upload multiple PDF files", "Adjust compression quality", "Click Compress All", "Download the ZIP with compressed PDFs"]} />
+      <FAQSection />
+    </ToolPageLayout>
+  );
+};
+
+export default BulkPdfCompression;
