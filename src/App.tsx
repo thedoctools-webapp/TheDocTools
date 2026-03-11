@@ -44,6 +44,13 @@ const PdfToExcel = lazy(() => import("./pages/PdfToExcel"));
 const EditPdf = lazy(() => import("./pages/EditPdf"));
 const ComparePdf = lazy(() => import("./pages/ComparePdf"));
 const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
+// Advanced PDF
+const PdfPageSizeChanger = lazy(() => import("./pages/PdfPageSizeChanger"));
+const AddHeaderFooter = lazy(() => import("./pages/AddHeaderFooter"));
+const ExtractImagesPdf = lazy(() => import("./pages/ExtractImagesPdf"));
+const FlattenPdf = lazy(() => import("./pages/FlattenPdf"));
+const PdfMetadataEditor = lazy(() => import("./pages/PdfMetadataEditor"));
+const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
 const ImageResizer = lazy(() => import("./pages/ImageResizer"));
 const RemoveBackground = lazy(() => import("./pages/RemoveBackground"));
