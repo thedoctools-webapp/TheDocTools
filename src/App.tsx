@@ -44,12 +44,36 @@ const PdfToExcel = lazy(() => import("./pages/PdfToExcel"));
 const EditPdf = lazy(() => import("./pages/EditPdf"));
 const ComparePdf = lazy(() => import("./pages/ComparePdf"));
 const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
+// Advanced PDF
+const PdfPageSizeChanger = lazy(() => import("./pages/PdfPageSizeChanger"));
+const AddHeaderFooter = lazy(() => import("./pages/AddHeaderFooter"));
+const ExtractImagesPdf = lazy(() => import("./pages/ExtractImagesPdf"));
+const FlattenPdf = lazy(() => import("./pages/FlattenPdf"));
+const PdfMetadataEditor = lazy(() => import("./pages/PdfMetadataEditor"));
+const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
 const ImageResizer = lazy(() => import("./pages/ImageResizer"));
 const RemoveBackground = lazy(() => import("./pages/RemoveBackground"));
 const AddTextToPhoto = lazy(() => import("./pages/AddTextToPhoto"));
 const PhotoCollage = lazy(() => import("./pages/PhotoCollage"));
 const InstagramStoryMaker = lazy(() => import("./pages/InstagramStoryMaker"));
+// Word Tools
+const WordToHtml = lazy(() => import("./pages/WordToHtml"));
+const WordToTxt = lazy(() => import("./pages/WordToTxt"));
+// Excel Tools
+const ExcelToCsv = lazy(() => import("./pages/ExcelToCsv"));
+const CsvToExcel = lazy(() => import("./pages/CsvToExcel"));
+const ExcelToJson = lazy(() => import("./pages/ExcelToJson"));
+const JsonToExcel = lazy(() => import("./pages/JsonToExcel"));
+const ExcelSheetSplitter = lazy(() => import("./pages/ExcelSheetSplitter"));
+const ExcelSheetMerger = lazy(() => import("./pages/ExcelSheetMerger"));
+const ExcelFormulaExtractor = lazy(() => import("./pages/ExcelFormulaExtractor"));
+// Text Tools
+const TextToSpeech = lazy(() => import("./pages/TextToSpeech"));
+const SpeechToText = lazy(() => import("./pages/SpeechToText"));
+const WordCounter = lazy(() => import("./pages/WordCounter"));
+const CaseConverter = lazy(() => import("./pages/CaseConverter"));
+const RemoveDuplicateLines = lazy(() => import("./pages/RemoveDuplicateLines"));
 
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -119,6 +143,13 @@ const App = () => (
               <Route path="/edit-pdf" element={<EditPdf />} />
               <Route path="/compare-pdf" element={<ComparePdf />} />
               <Route path="/scan-to-pdf" element={<ScanToPdf />} />
+              {/* Advanced PDF */}
+              <Route path="/pdf-page-size-changer" element={<PdfPageSizeChanger />} />
+              <Route path="/add-header-footer" element={<AddHeaderFooter />} />
+              <Route path="/extract-images-pdf" element={<ExtractImagesPdf />} />
+              <Route path="/flatten-pdf" element={<FlattenPdf />} />
+              <Route path="/pdf-metadata-editor" element={<PdfMetadataEditor />} />
+              <Route path="/annotate-pdf" element={<AnnotatePdf />} />
               {/* Image Tools */}
               <Route path="/image-converter" element={<ImageConverter />} />
               <Route path="/image-resizer" element={<ImageResizer />} />
@@ -126,6 +157,23 @@ const App = () => (
               <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
               <Route path="/photo-collage" element={<PhotoCollage />} />
               <Route path="/instagram-story-maker" element={<InstagramStoryMaker />} />
+              {/* Word Tools */}
+              <Route path="/word-to-html" element={<WordToHtml />} />
+              <Route path="/word-to-txt" element={<WordToTxt />} />
+              {/* Excel Tools */}
+              <Route path="/excel-to-csv" element={<ExcelToCsv />} />
+              <Route path="/csv-to-excel" element={<CsvToExcel />} />
+              <Route path="/excel-to-json" element={<ExcelToJson />} />
+              <Route path="/json-to-excel" element={<JsonToExcel />} />
+              <Route path="/excel-sheet-splitter" element={<ExcelSheetSplitter />} />
+              <Route path="/excel-sheet-merger" element={<ExcelSheetMerger />} />
+              <Route path="/excel-formula-extractor" element={<ExcelFormulaExtractor />} />
+              {/* Text Tools */}
+              <Route path="/text-to-speech" element={<TextToSpeech />} />
+              <Route path="/speech-to-text" element={<SpeechToText />} />
+              <Route path="/word-counter" element={<WordCounter />} />
+              <Route path="/case-converter" element={<CaseConverter />} />
+              <Route path="/remove-duplicate-lines" element={<RemoveDuplicateLines />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />
