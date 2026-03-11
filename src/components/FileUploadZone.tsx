@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
-import { Upload, FileText, Image } from "lucide-react";
+import { Upload, FileText, Image, AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface FileUploadZoneProps {
   accept: string;
@@ -24,14 +25,20 @@ const FileUploadZone = ({
   colorClass = "text-primary",
 }: FileUploadZoneProps) => {
   const [isDragging, setIsDragging] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFiles = useCallback(
     (fileList: FileList | null) => {
       if (!fileList) return;
+      setError(null);
       const files = Array.from(fileList).slice(0, maxFiles);
-      const valid = files.filter((f) => f.size <= maxSizeMB * 1024 * 1024);
-      if (valid.length > 0) onFilesSelected(valid);
+      const oversized = files.filter((f) => f.size > maxSizeMB * 1024 * 1024);
+      if (oversized.length > 0) {
+        setError(`File size exceeds the maximum allowed limit of ${maxSizeMB}MB.`);
+        return;
+      }
+      if (files.length > 0) onFilesSelected(files);
     },
     [maxFiles, maxSizeMB, onFilesSelected]
   );
@@ -48,48 +55,69 @@ const FileUploadZone = ({
   const isImage = accept.includes("image");
 
   return (
-    <div
-      onDragOver={(e) => {
-        e.preventDefault();
-        setIsDragging(true);
-      }}
-      onDragLeave={() => setIsDragging(false)}
-      onDrop={onDrop}
-      onClick={() => inputRef.current?.click()}
-      className={cn(
-        "group relative flex cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-12 transition-all duration-200",
-        isDragging
-          ? "border-primary bg-primary/5 scale-[1.01]"
-          : "border-border hover:border-primary/50 hover:bg-muted/50"
-      )}
-    >
-      <input
-        ref={inputRef}
-        type="file"
-        accept={accept}
-        multiple={multiple}
-        className="hidden"
-        onChange={(e) => handleFiles(e.target.files)}
-      />
-      <div
+    <div className="space-y-3">
+      <motion.div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragging(true);
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={onDrop}
+        onClick={() => inputRef.current?.click()}
+        whileHover={{ scale: 1.005 }}
+        whileTap={{ scale: 0.995 }}
         className={cn(
-          "flex h-16 w-16 items-center justify-center rounded-2xl bg-muted transition-transform group-hover:scale-110",
+          "group relative flex cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-12 md:p-16 transition-all duration-200",
+          isDragging
+            ? "border-primary bg-primary/5 scale-[1.01]"
+            : "border-border hover:border-primary/50 hover:bg-muted/30"
         )}
       >
-        {isDragging ? (
-          <Upload className={cn("h-8 w-8", colorClass)} />
-        ) : isImage ? (
-          <Image className={cn("h-8 w-8", colorClass)} />
-        ) : (
-          <FileText className={cn("h-8 w-8", colorClass)} />
+        <input
+          ref={inputRef}
+          type="file"
+          accept={accept}
+          multiple={multiple}
+          className="hidden"
+          onChange={(e) => handleFiles(e.target.files)}
+        />
+
+        <motion.div
+          animate={isDragging ? { scale: 1.15, y: -4 } : { scale: 1, y: 0 }}
+          className={cn(
+            "flex h-16 w-16 items-center justify-center rounded-2xl bg-muted transition-colors group-hover:bg-primary/10",
+          )}
+        >
+          {isDragging ? (
+            <Upload className={cn("h-8 w-8", colorClass)} />
+          ) : isImage ? (
+            <Image className={cn("h-8 w-8", colorClass)} />
+          ) : (
+            <FileText className={cn("h-8 w-8", colorClass)} />
+          )}
+        </motion.div>
+
+        <div className="text-center">
+          <p className="text-lg font-semibold text-foreground">{label}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {sublabel || `or click to browse · Max ${maxSizeMB}MB per file`}
+          </p>
+        </div>
+      </motion.div>
+
+      <AnimatePresence>
+        {error && (
+          <motion.div
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            className="flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            {error}
+          </motion.div>
         )}
-      </div>
-      <div className="text-center">
-        <p className="text-lg font-semibold text-foreground">{label}</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {sublabel || `or click to browse · Max ${maxSizeMB}MB per file`}
-        </p>
-      </div>
+      </AnimatePresence>
     </div>
   );
 };
