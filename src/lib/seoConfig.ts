@@ -148,27 +148,44 @@ export const seoConfig: Record<string, SEOMeta> = {
     title: "Photo Collage Maker – Create Collages Online",
     description: "Create beautiful photo collages with customizable layouts. Free online tool.",
   },
-  "/instagram-story-maker": {
-    title: "Instagram Story Maker – Create Stories Online",
-    description: "Design Instagram stories with templates and custom elements. Free online creator.",
-  },
+  "/instagram-story-maker": { title: "Instagram Story Maker - Create Stories Online", description: "Design Instagram stories with templates and custom elements. Free online creator." },
+  "/pdf-page-size-changer": { title: "PDF Page Size Changer - Resize PDF Pages", description: "Resize PDF pages to A4, Letter, Legal and more. Free online tool." },
+  "/add-header-footer": { title: "Add Header/Footer to PDF Online Free", description: "Insert custom headers and footers on every page of your PDF. Free online." },
+  "/extract-images-pdf": { title: "Extract Images from PDF - Download as ZIP", description: "Extract all images from PDF pages and download as a ZIP file. Free online." },
+  "/flatten-pdf": { title: "Flatten PDF - Remove Form Fields Online", description: "Flatten PDF form fields and annotations into static content. Free online." },
+  "/pdf-metadata-editor": { title: "PDF Metadata Editor - Edit Document Properties", description: "Edit PDF title, author, subject and keywords. Free online metadata editor." },
+  "/annotate-pdf": { title: "Annotate PDF - Add Notes to PDF Online", description: "Add text annotations and notes to your PDF documents. Free online tool." },
+  "/word-to-html": { title: "Word to HTML - Convert DOCX to HTML Online", description: "Convert Word documents to clean HTML code. Free online converter." },
+  "/word-to-txt": { title: "Word to TXT - Extract Text from DOCX", description: "Extract plain text from Word documents. Free online text extractor." },
+  "/excel-to-csv": { title: "Excel to CSV - Convert XLSX to CSV Online", description: "Convert Excel spreadsheets to CSV format instantly. Free online converter." },
+  "/csv-to-excel": { title: "CSV to Excel - Convert CSV to XLSX Online", description: "Convert CSV files to Excel spreadsheet format. Free online converter." },
+  "/excel-to-json": { title: "Excel to JSON - Convert Spreadsheet to JSON", description: "Convert Excel data to JSON format. Free online converter." },
+  "/json-to-excel": { title: "JSON to Excel - Convert JSON to Spreadsheet", description: "Convert JSON data into Excel spreadsheets. Free online converter." },
+  "/excel-sheet-splitter": { title: "Excel Sheet Splitter - Split Workbook Sheets", description: "Split multi-sheet Excel workbooks into separate files. Free online." },
+  "/excel-sheet-merger": { title: "Excel Sheet Merger - Combine Excel Files", description: "Merge multiple Excel files into one workbook. Free online tool." },
+  "/excel-formula-extractor": { title: "Excel Formula Extractor - Find All Formulas", description: "Extract and list all formulas from Excel spreadsheets. Free online." },
+  "/text-to-speech": { title: "Text to Speech - Convert Text to Audio Online", description: "Convert text into natural spoken audio using your browser. Free online TTS." },
+  "/speech-to-text": { title: "Speech to Text - Transcribe Voice Online", description: "Transcribe spoken words into text using your microphone. Free online." },
+  "/word-counter": { title: "Word Counter - Count Words and Characters", description: "Count words, characters, sentences and paragraphs in your text. Free online." },
+  "/case-converter": { title: "Case Converter - Change Text Case Online", description: "Convert text between uppercase, lowercase, title case and more. Free online." },
+  "/remove-duplicate-lines": { title: "Remove Duplicate Lines - Deduplicate Text", description: "Remove repeated lines from your text instantly. Free online tool." },
   "/pricing": {
-    title: "Pricing – DocTools Plans & Features",
+    title: "Pricing - DocTools Plans & Features",
     description: "Choose the right DocTools plan for your needs. Free, Premium, and Business options.",
   },
   "/login": {
-    title: "Sign In – DocTools",
+    title: "Sign In - DocTools",
     description: "Sign in to your DocTools account to access your dashboard and tools.",
   },
   "/register": {
-    title: "Create Account – DocTools",
+    title: "Create Account - DocTools",
     description: "Create a free DocTools account to get started with PDF tools.",
   },
 };
 
 export const getPageSEO = (path: string): SEOMeta => {
   return seoConfig[path] || {
-    title: "DocTools – Free Online PDF Tools",
+    title: "DocTools - Free Online PDF Tools",
     description: "Edit, convert, compress, merge, and split PDFs online for free.",
   };
 };
