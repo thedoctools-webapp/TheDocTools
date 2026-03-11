@@ -127,7 +127,7 @@ const CompressPdf = () => {
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6 space-y-6">
             <p className="text-sm text-muted-foreground">
-              <strong className="text-foreground">{file?.name}</strong> — {(originalSize / 1024).toFixed(0)} KB
+              <strong className="text-foreground">{file?.name}</strong> | {(originalSize / 1024).toFixed(0)} KB
             </p>
             <div className="space-y-3">
               <div className="flex items-center justify-between">

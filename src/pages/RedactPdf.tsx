@@ -196,7 +196,7 @@ const RedactPdf = () => {
           <p className="text-center text-sm text-muted-foreground">
             {redactCount > 0
               ? `${redactCount} text occurrence${redactCount !== 1 ? "s" : ""} redacted across all pages`
-              : "Processing complete — no matching occurrences found"}
+              : "Processing complete. No matching occurrences found"}
           </p>
           <DownloadResult fileData={result} fileName={`redacted_${file?.name}`} onReset={handleReset} />
         </div>

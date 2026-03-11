@@ -83,7 +83,7 @@ const PdfToWord = () => {
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6">
             <p className="text-sm text-muted-foreground mb-3">
-              <strong className="text-foreground">{file?.name}</strong> — Text extracted successfully
+              <strong className="text-foreground">{file?.name}</strong> | Text extracted successfully
             </p>
             <div className="max-h-64 overflow-y-auto rounded-lg border bg-muted/50 p-4 text-sm text-foreground whitespace-pre-wrap">
               {extractedText.substring(0, 2000)}{extractedText.length > 2000 ? "..." : ""}
