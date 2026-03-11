@@ -95,7 +95,7 @@ const RotatePdf = () => {
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6">
             <p className="text-sm text-muted-foreground mb-4">
-              <strong className="text-foreground">{file?.name}</strong> — {pageCount} pages
+              <strong className="text-foreground">{file?.name}</strong> | {pageCount} pages
             </p>
             <div className="mb-4 flex gap-2">
               <Button variant="outline" size="sm" onClick={() => rotateAll(90)}>

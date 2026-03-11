@@ -143,7 +143,7 @@ const ScanToPdf = () => {
       {stage === "review" && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6 space-y-4">
-            <p className="text-sm text-muted-foreground">{captures.length} pages scanned — click to remove</p>
+            <p className="text-sm text-muted-foreground">{captures.length} pages scanned. Click to remove</p>
             <div className="grid grid-cols-3 gap-3">
               {captures.map((cap, i) => (
                 <button key={i} onClick={() => removeCapture(i)} className="relative group rounded-lg overflow-hidden border hover:border-destructive transition-colors">

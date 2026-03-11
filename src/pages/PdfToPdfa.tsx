@@ -62,7 +62,7 @@ const PdfToPdfa = () => {
               <p className="text-sm font-medium text-foreground">Best-effort PDF/A preparation</p>
               <p className="text-xs text-muted-foreground">
                 This tool sets archival metadata and disables object streams for compatibility.
-                Full PDF/A certification (ISO 19005) requires embedded fonts, ICC color profiles, and XMP metadata streams — which require server-side processing. Output will not pass a strict PDF/A validator.
+                Full PDF/A certification (ISO 19005) requires embedded fonts, ICC color profiles, and XMP metadata streams, which require server-side processing. Output will not pass a strict PDF/A validator.
               </p>
             </div>
           </div>

@@ -133,7 +133,7 @@ const SplitPdf = () => {
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6">
             <p className="text-sm text-muted-foreground mb-4">
-              <strong className="text-foreground">{file?.name}</strong> — {pageCount} pages
+              <strong className="text-foreground">{file?.name}</strong> | {pageCount} pages
             </p>
             <div className="space-y-4">
               <Label className="text-base font-semibold">Split mode</Label>
