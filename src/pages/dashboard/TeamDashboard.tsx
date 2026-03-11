@@ -30,7 +30,7 @@ const TeamDashboard = () => {
             <CardContent className="space-y-3">
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Name</span>
-                <span className="text-foreground font-medium">{workspace?.name || "—"}</span>
+                <span className="text-foreground font-medium">{workspace?.name || "-"}</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Members</span>

@@ -54,8 +54,8 @@ const UsersManagement = () => {
               <TableBody>
                 {users.map((u: any) => (
                   <TableRow key={u.id}>
-                    <TableCell className="font-medium">{u.full_name || "—"}</TableCell>
-                    <TableCell>{u.email || "—"}</TableCell>
+                     <TableCell className="font-medium">{u.full_name || "-"}</TableCell>
+                     <TableCell>{u.email || "-"}</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         {getRoles(u.id).length > 0
