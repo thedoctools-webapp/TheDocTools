@@ -4,6 +4,9 @@ import {
   Trash2, FileCheck, Hash, Crop, PenTool, EyeOff, Zap, Wrench,
   Presentation, Table, Globe, Edit, GitCompare, Camera, Repeat,
   Move, Eraser, Type, Grid3X3, Instagram, LucideIcon,
+  Maximize2, BookOpen, Images, Layers, Info, StickyNote, Code,
+  FileText, Volume2, Mic, AlignLeft, ArrowUpDown, Copy, ListFilter,
+  FileSpreadsheet, Merge, Split,
 } from "lucide-react";
 
 export interface ToolDef {
@@ -84,6 +87,17 @@ export const categories: ToolCategory[] = [
     ],
   },
   {
+    label: "Advanced PDF",
+    tools: [
+      { title: "PDF Page Size Changer", description: "Resize PDF pages to any standard format", icon: Maximize2, colorClass: "bg-tool-page-size", href: "/pdf-page-size-changer", tags: ["resize", "page", "size", "a4", "letter", "pdf"], isNew: true },
+      { title: "Add Header/Footer", description: "Insert headers and footers on every page", icon: BookOpen, colorClass: "bg-tool-header-footer", href: "/add-header-footer", tags: ["header", "footer", "text", "pdf"], isNew: true },
+      { title: "Extract Images", description: "Pull all images out of a PDF file", icon: Images, colorClass: "bg-tool-extract-images", href: "/extract-images-pdf", tags: ["extract", "images", "pdf", "pictures"], isNew: true },
+      { title: "Flatten PDF", description: "Flatten form fields and annotations", icon: Layers, colorClass: "bg-tool-flatten", href: "/flatten-pdf", tags: ["flatten", "forms", "annotations", "pdf"] },
+      { title: "PDF Metadata Editor", description: "Edit title, author and document properties", icon: Info, colorClass: "bg-tool-metadata", href: "/pdf-metadata-editor", tags: ["metadata", "title", "author", "properties", "pdf"] },
+      { title: "Annotate PDF", description: "Add text annotations and notes to PDF", icon: StickyNote, colorClass: "bg-tool-annotate", href: "/annotate-pdf", tags: ["annotate", "notes", "comments", "pdf"] },
+    ],
+  },
+  {
     label: "Image Tools",
     tools: [
       { title: "Image Converter", description: "Convert between JPG, PNG, WEBP, GIF and more", icon: Repeat, colorClass: "bg-tool-image-convert", href: "/image-converter", tags: ["image", "convert", "jpg", "png", "webp", "gif"], isPopular: true },
@@ -94,13 +108,45 @@ export const categories: ToolCategory[] = [
       { title: "Instagram Story Maker", description: "Design 1080x1920 stories with templates", icon: Instagram, colorClass: "bg-tool-story-maker", href: "/instagram-story-maker", tags: ["instagram", "story", "social", "template", "image"], isNew: true },
     ],
   },
+  {
+    label: "Word Tools",
+    tools: [
+      { title: "Word to HTML", description: "Convert DOCX documents to clean HTML", icon: Code, colorClass: "bg-tool-word-html", href: "/word-to-html", tags: ["word", "docx", "html", "convert"], isNew: true },
+      { title: "Word to TXT", description: "Extract plain text from Word documents", icon: FileText, colorClass: "bg-tool-word-txt", href: "/word-to-txt", tags: ["word", "docx", "text", "extract", "convert"], isNew: true },
+    ],
+  },
+  {
+    label: "Excel Tools",
+    tools: [
+      { title: "Excel to CSV", description: "Convert Excel spreadsheets to CSV format", icon: FileSpreadsheet, colorClass: "bg-tool-excel-csv", href: "/excel-to-csv", tags: ["excel", "csv", "convert", "spreadsheet"], isPopular: true },
+      { title: "CSV to Excel", description: "Convert CSV files to Excel format", icon: FileSpreadsheet, colorClass: "bg-tool-csv-excel", href: "/csv-to-excel", tags: ["csv", "excel", "convert", "spreadsheet"] },
+      { title: "Excel to JSON", description: "Convert spreadsheet data to JSON format", icon: FileText, colorClass: "bg-tool-excel-json", href: "/excel-to-json", tags: ["excel", "json", "convert", "data"] },
+      { title: "JSON to Excel", description: "Convert JSON data into Excel spreadsheets", icon: FileSpreadsheet, colorClass: "bg-tool-json-excel", href: "/json-to-excel", tags: ["json", "excel", "convert", "data"] },
+      { title: "Excel Sheet Splitter", description: "Split multi-sheet workbooks into separate files", icon: Split, colorClass: "bg-tool-sheet-split", href: "/excel-sheet-splitter", tags: ["excel", "split", "sheets", "separate"] },
+      { title: "Excel Sheet Merger", description: "Merge multiple Excel files into one workbook", icon: Merge, colorClass: "bg-tool-sheet-merge", href: "/excel-sheet-merger", tags: ["excel", "merge", "combine", "sheets"] },
+      { title: "Excel Formula Extractor", description: "Find and list all formulas in a spreadsheet", icon: ListFilter, colorClass: "bg-tool-formula", href: "/excel-formula-extractor", tags: ["excel", "formula", "extract", "functions"] },
+    ],
+  },
+  {
+    label: "Text Tools",
+    tools: [
+      { title: "Text to Speech", description: "Convert text into natural spoken audio", icon: Volume2, colorClass: "bg-tool-tts", href: "/text-to-speech", tags: ["text", "speech", "audio", "voice", "tts"] },
+      { title: "Speech to Text", description: "Transcribe spoken words into text", icon: Mic, colorClass: "bg-tool-stt", href: "/speech-to-text", tags: ["speech", "text", "transcribe", "voice", "stt"] },
+      { title: "Word Counter", description: "Count words, characters, sentences and paragraphs", icon: AlignLeft, colorClass: "bg-tool-word-count", href: "/word-counter", tags: ["word", "count", "character", "sentence"] },
+      { title: "Case Converter", description: "Convert text between uppercase, lowercase and more", icon: ArrowUpDown, colorClass: "bg-tool-case-convert", href: "/case-converter", tags: ["case", "uppercase", "lowercase", "title", "convert"] },
+      { title: "Remove Duplicate Lines", description: "Remove repeated lines from your text", icon: Copy, colorClass: "bg-tool-dedup", href: "/remove-duplicate-lines", tags: ["duplicate", "remove", "lines", "unique", "deduplicate"] },
+    ],
+  },
 ];
 
 export const allTools = categories.flatMap((category) => category.tools);
 
 export const filterCategories = [
   { label: "All Tools", value: "all" },
-  { label: "PDF Tools", value: "pdf", match: ["Organize PDF", "Optimize PDF", "Edit PDF", "PDF Security"] },
+  { label: "PDF Tools", value: "pdf", match: ["Organize PDF", "Optimize PDF", "Edit PDF", "PDF Security", "Advanced PDF"] },
   { label: "Convert", value: "convert", match: ["Convert to PDF", "Convert from PDF"] },
   { label: "Image Tools", value: "image", match: ["Image Tools"] },
+  { label: "Word Tools", value: "word", match: ["Word Tools"] },
+  { label: "Excel Tools", value: "excel", match: ["Excel Tools"] },
+  { label: "Text Tools", value: "text", match: ["Text Tools"] },
 ];
