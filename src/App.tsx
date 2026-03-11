@@ -143,6 +143,13 @@ const App = () => (
               <Route path="/edit-pdf" element={<EditPdf />} />
               <Route path="/compare-pdf" element={<ComparePdf />} />
               <Route path="/scan-to-pdf" element={<ScanToPdf />} />
+              {/* Advanced PDF */}
+              <Route path="/pdf-page-size-changer" element={<PdfPageSizeChanger />} />
+              <Route path="/add-header-footer" element={<AddHeaderFooter />} />
+              <Route path="/extract-images-pdf" element={<ExtractImagesPdf />} />
+              <Route path="/flatten-pdf" element={<FlattenPdf />} />
+              <Route path="/pdf-metadata-editor" element={<PdfMetadataEditor />} />
+              <Route path="/annotate-pdf" element={<AnnotatePdf />} />
               {/* Image Tools */}
               <Route path="/image-converter" element={<ImageConverter />} />
               <Route path="/image-resizer" element={<ImageResizer />} />
