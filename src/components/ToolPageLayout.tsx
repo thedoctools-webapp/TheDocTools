@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowLeft, LucideIcon } from "lucide-react";
+import { ArrowLeft, Home, ChevronRight, LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import Header from "./Header";
@@ -16,9 +16,13 @@ interface ToolPageLayoutProps {
   children: React.ReactNode;
 }
 
+const cssVarFromClass = (colorClass: string) =>
+  `--${colorClass.replace("bg-", "")}`;
+
 const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }: ToolPageLayoutProps) => {
   const { pathname } = useLocation();
   const seo = getPageSEO(pathname);
+  const cssVar = cssVarFromClass(colorClass);
 
   useEffect(() => {
     trackToolUsage(title);
@@ -32,24 +36,39 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    url: `https://ilovepdf.lovable.app${pathname}`,
+    url: `https://doctools.lovable.app${pathname}`,
   };
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEOHead title={seo.title} description={seo.description} canonical={`https://ilovepdf.lovable.app${pathname}`} jsonLd={jsonLd} />
+      <SEOHead title={seo.title} description={seo.description} canonical={`https://doctools.lovable.app${pathname}`} jsonLd={jsonLd} />
       <Header />
       <main className="flex-1">
         <div className="container max-w-3xl py-10">
+          {/* Breadcrumb */}
+          <nav className="mb-6 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Link to="/" className="flex items-center gap-1 hover:text-foreground transition-colors">
+              <Home className="h-3 w-3" /> Home
+            </Link>
+            <ChevronRight className="h-3 w-3" />
+            <span className="text-foreground font-medium">{title}</span>
+          </nav>
+
+          {/* Back link */}
           <Link
             to="/"
             className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" /> Back to all tools
           </Link>
+
+          {/* Tool header */}
           <div className="mb-8 flex items-center gap-4">
-            <div className={cn("flex h-14 w-14 shrink-0 items-center justify-center rounded-xl", colorClass)}>
-              <Icon className="h-7 w-7 text-white" strokeWidth={1.8} />
+            <div
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl"
+              style={{ background: `hsl(var(${cssVar}) / 0.12)` }}
+            >
+              <Icon className="h-7 w-7" strokeWidth={1.8} style={{ color: `hsl(var(${cssVar}))` }} />
             </div>
             <div>
               <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">{title}</h1>

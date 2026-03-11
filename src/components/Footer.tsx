@@ -19,17 +19,17 @@ const Footer = () => (
           </div>
 
           <div>
-            <h4 className="font-bold mb-4 text-sm text-muted-foreground">ILOVEPDF</h4>
+            <h4 className="font-bold mb-4 text-xs uppercase tracking-wider text-muted-foreground">Platform</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li><Link to="/" className="hover:text-foreground transition-colors">Home</Link></li>
               <li><Link to="/pricing" className="hover:text-foreground transition-colors">Pricing</Link></li>
-              <li><Link to="/#tools" className="hover:text-foreground transition-colors">Tools</Link></li>
+              <li><Link to="/#tools" className="hover:text-foreground transition-colors">All Tools</Link></li>
               <li><Link to="/docs" className="hover:text-foreground transition-colors">Documentation</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold mb-4 text-sm text-muted-foreground">ACCOUNT</h4>
+            <h4 className="font-bold mb-4 text-xs uppercase tracking-wider text-muted-foreground">Account</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li><Link to="/login" className="hover:text-foreground transition-colors">Login</Link></li>
               <li><Link to="/register" className="hover:text-foreground transition-colors">Register</Link></li>
@@ -38,19 +38,19 @@ const Footer = () => (
           </div>
 
           <div>
-            <h4 className="font-bold mb-4 text-sm text-muted-foreground">COMPANY</h4>
+            <h4 className="font-bold mb-4 text-xs uppercase tracking-wider text-muted-foreground">Company</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li><Link to="/blog" className="hover:text-foreground transition-colors">Blog</Link></li>
               <li><a href="#" className="hover:text-foreground transition-colors">About Us</a></li>
               <li><a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-foreground transition-colors">Contact</a></li>
+              <li><a href="#" className="hover:text-foreground transition-colors">Terms of Service</a></li>
             </ul>
           </div>
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t text-sm text-muted-foreground">
           <div className="mb-4 md:mb-0">
-            © DocTools {new Date().getFullYear()} ® - Your PDF Editor
+            © DocTools {new Date().getFullYear()} — Your PDF & File Tools Platform
           </div>
         </div>
       </div>

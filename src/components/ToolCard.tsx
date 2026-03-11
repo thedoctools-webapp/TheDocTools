@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { LucideIcon, Sparkles } from "lucide-react";
+import { LucideIcon, Sparkles, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 
@@ -30,20 +30,12 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0,
       className="group"
     >
       <Link to={href} className="block h-full">
-        <div className="relative flex h-full flex-col gap-3 overflow-hidden rounded-lg border bg-card p-6 transition-all duration-300 hover:shadow-lg">
+        <div className="relative flex h-full flex-col gap-3 overflow-hidden rounded-xl border bg-card p-5 transition-all duration-300 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/20">
           {/* Gradient background overlay */}
           <div
             className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             style={{
-              background: `linear-gradient(135deg, hsl(var(${cssVar}) / 0.08) 0%, hsl(var(${cssVar}) / 0.03) 60%, transparent 100%)`,
-            }}
-          />
-
-          {/* Glow border effect */}
-          <div
-            className="pointer-events-none absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            style={{
-              boxShadow: `0 0 20px -4px hsl(var(${cssVar}) / 0.25), 0 0 40px -8px hsl(var(${cssVar}) / 0.15)`,
+              background: `linear-gradient(135deg, hsl(var(${cssVar}) / 0.06) 0%, transparent 60%)`,
             }}
           />
 
@@ -51,7 +43,7 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0,
           <div
             className="pointer-events-none absolute left-0 right-0 top-0 h-[2px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
             style={{
-              background: `linear-gradient(90deg, hsl(var(${cssVar})), hsl(var(${cssVar}) / 0.3))`,
+              background: `linear-gradient(90deg, hsl(var(${cssVar})), hsl(var(${cssVar}) / 0.2))`,
             }}
           />
 
@@ -72,10 +64,11 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0,
             </div>
           )}
 
-          <div className="relative">
+          {/* Icon + Arrow row */}
+          <div className="relative flex items-center justify-between">
             <div
               className="flex h-10 w-10 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110"
-              style={{ background: `hsl(var(${cssVar}) / 0.1)` }}
+              style={{ background: `hsl(var(${cssVar}) / 0.12)` }}
             >
               <Icon
                 className="h-5 w-5"
@@ -83,10 +76,16 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0,
                 style={{ color: `hsl(var(${cssVar}))` }}
               />
             </div>
+            <ArrowRight
+              className="h-4 w-4 text-muted-foreground/0 transition-all duration-300 group-hover:text-muted-foreground group-hover:translate-x-0 -translate-x-1"
+              strokeWidth={2}
+            />
           </div>
-          <div className="relative">
-            <h3 className="font-display text-lg font-bold text-foreground">{title}</h3>
-            <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{description}</p>
+
+          {/* Text */}
+          <div className="relative flex-1">
+            <h3 className="font-display text-[15px] font-bold text-foreground leading-tight">{title}</h3>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground line-clamp-2">{description}</p>
           </div>
         </div>
       </Link>
