@@ -157,6 +157,23 @@ const App = () => (
               <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
               <Route path="/photo-collage" element={<PhotoCollage />} />
               <Route path="/instagram-story-maker" element={<InstagramStoryMaker />} />
+              {/* Word Tools */}
+              <Route path="/word-to-html" element={<WordToHtml />} />
+              <Route path="/word-to-txt" element={<WordToTxt />} />
+              {/* Excel Tools */}
+              <Route path="/excel-to-csv" element={<ExcelToCsv />} />
+              <Route path="/csv-to-excel" element={<CsvToExcel />} />
+              <Route path="/excel-to-json" element={<ExcelToJson />} />
+              <Route path="/json-to-excel" element={<JsonToExcel />} />
+              <Route path="/excel-sheet-splitter" element={<ExcelSheetSplitter />} />
+              <Route path="/excel-sheet-merger" element={<ExcelSheetMerger />} />
+              <Route path="/excel-formula-extractor" element={<ExcelFormulaExtractor />} />
+              {/* Text Tools */}
+              <Route path="/text-to-speech" element={<TextToSpeech />} />
+              <Route path="/speech-to-text" element={<SpeechToText />} />
+              <Route path="/word-counter" element={<WordCounter />} />
+              <Route path="/case-converter" element={<CaseConverter />} />
+              <Route path="/remove-duplicate-lines" element={<RemoveDuplicateLines />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />

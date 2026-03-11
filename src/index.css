@@ -73,6 +73,26 @@
     --tool-add-text: 25 95% 53%;
     --tool-collage: 262 83% 58%;
     --tool-story-maker: 330 80% 60%;
+    --tool-page-size: 200 80% 50%;
+    --tool-header-footer: 30 85% 50%;
+    --tool-extract-images: 320 75% 55%;
+    --tool-flatten: 210 70% 50%;
+    --tool-metadata: 180 60% 45%;
+    --tool-annotate: 48 90% 50%;
+    --tool-word-html: 190 80% 45%;
+    --tool-word-txt: 160 60% 45%;
+    --tool-excel-csv: 142 71% 45%;
+    --tool-csv-excel: 142 71% 50%;
+    --tool-excel-json: 200 75% 50%;
+    --tool-json-excel: 25 85% 55%;
+    --tool-sheet-split: 340 75% 55%;
+    --tool-sheet-merge: 262 70% 55%;
+    --tool-formula: 280 65% 55%;
+    --tool-tts: 217 80% 55%;
+    --tool-stt: 0 75% 55%;
+    --tool-word-count: 150 60% 45%;
+    --tool-case-convert: 38 85% 50%;
+    --tool-dedup: 220 60% 50%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
