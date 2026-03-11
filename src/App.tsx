@@ -76,8 +76,56 @@ const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings
 // Legacy admin pages
 const AdminPanel = lazy(() => import("./pages/admin/AdminPanel"));
 
+const queryClient = new QueryClient();
 
-
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <AuthProvider>
+          <Suspense fallback={<PageSkeleton />}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              {/* PDF Tools */}
+              <Route path="/merge-pdf" element={<MergePdf />} />
+              <Route path="/split-pdf" element={<SplitPdf />} />
+              <Route path="/compress-pdf" element={<CompressPdf />} />
+              <Route path="/rotate-pdf" element={<RotatePdf />} />
+              <Route path="/pdf-to-word" element={<PdfToWord />} />
+              <Route path="/word-to-pdf" element={<WordToPdf />} />
+              <Route path="/jpg-to-pdf" element={<JpgToPdf />} />
+              <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
+              <Route path="/add-watermark" element={<AddWatermark />} />
+              <Route path="/protect-pdf" element={<ProtectPdf />} />
+              <Route path="/unlock-pdf" element={<UnlockPdf />} />
+              <Route path="/ocr-pdf" element={<OcrPdf />} />
+              <Route path="/organize-pages" element={<OrganizePages />} />
+              <Route path="/remove-pages" element={<RemovePages />} />
+              <Route path="/extract-pages" element={<ExtractPages />} />
+              <Route path="/add-page-numbers" element={<AddPageNumbers />} />
+              <Route path="/crop-pdf" element={<CropPdf />} />
+              <Route path="/sign-pdf" element={<SignPdf />} />
+              <Route path="/redact-pdf" element={<RedactPdf />} />
+              <Route path="/optimize-pdf" element={<OptimizePdf />} />
+              <Route path="/repair-pdf" element={<RepairPdf />} />
+              <Route path="/pdf-to-pdfa" element={<PdfToPdfa />} />
+              <Route path="/ppt-to-pdf" element={<PptToPdf />} />
+              <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
+              <Route path="/html-to-pdf" element={<HtmlToPdf />} />
+              <Route path="/pdf-to-ppt" element={<PdfToPpt />} />
+              <Route path="/pdf-to-excel" element={<PdfToExcel />} />
+              <Route path="/edit-pdf" element={<EditPdf />} />
+              <Route path="/compare-pdf" element={<ComparePdf />} />
+              <Route path="/scan-to-pdf" element={<ScanToPdf />} />
+              {/* Image Tools */}
+              <Route path="/image-converter" element={<ImageConverter />} />
+              <Route path="/image-resizer" element={<ImageResizer />} />
+              <Route path="/remove-background" element={<RemoveBackground />} />
+              <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
+              <Route path="/photo-collage" element={<PhotoCollage />} />
+              <Route path="/instagram-story-maker" element={<InstagramStoryMaker />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />
