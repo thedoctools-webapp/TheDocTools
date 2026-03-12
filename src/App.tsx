@@ -95,6 +95,33 @@ const PptToImages = lazy(() => import("./pages/PptToImages"));
 const PptSplitter = lazy(() => import("./pages/PptSplitter"));
 const PptCompressor = lazy(() => import("./pages/PptCompressor"));
 
+// Image Conversion Tools
+const PngToJpg = lazy(() => import("./pages/PngToJpg"));
+const JpgToPng = lazy(() => import("./pages/JpgToPng"));
+const WebpToJpg = lazy(() => import("./pages/WebpToJpg"));
+const WebpToPng = lazy(() => import("./pages/WebpToPng"));
+const JpgToWebp = lazy(() => import("./pages/JpgToWebp"));
+const PngToWebp = lazy(() => import("./pages/PngToWebp"));
+const HeicToJpg = lazy(() => import("./pages/HeicToJpg"));
+const HeicToPng = lazy(() => import("./pages/HeicToPng"));
+const GifToJpg = lazy(() => import("./pages/GifToJpg"));
+const SvgToPng = lazy(() => import("./pages/SvgToPng"));
+const SvgToJpg = lazy(() => import("./pages/SvgToJpg"));
+const BmpToPng = lazy(() => import("./pages/BmpToPng"));
+
+// Image Editing Tools
+const ImageCropper = lazy(() => import("./pages/ImageCropper"));
+const ImageRotator = lazy(() => import("./pages/ImageRotator"));
+const ImageFlipper = lazy(() => import("./pages/ImageFlipper"));
+const BlurImage = lazy(() => import("./pages/BlurImage"));
+const SharpenImage = lazy(() => import("./pages/SharpenImage"));
+const AdjustBrightness = lazy(() => import("./pages/AdjustBrightness"));
+const AdjustContrast = lazy(() => import("./pages/AdjustContrast"));
+const ImageSaturation = lazy(() => import("./pages/ImageSaturation"));
+const ImageBorder = lazy(() => import("./pages/ImageBorder"));
+const ImageFilters = lazy(() => import("./pages/ImageFilters"));
+const ImageBackgroundBlur = lazy(() => import("./pages/ImageBackgroundBlur"));
+const ImagePixelate = lazy(() => import("./pages/ImagePixelate"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Login = lazy(() => import("./pages/Login"));
