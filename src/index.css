@@ -111,6 +111,34 @@
     --tool-ppt-split: 15 80% 55%;
     --tool-ppt-compress: 45 80% 50%;
 
+    /* Image Conversion */
+    --tool-png-jpg: 10 85% 55%;
+    --tool-jpg-png: 200 75% 50%;
+    --tool-webp-jpg: 25 80% 55%;
+    --tool-webp-png: 170 70% 48%;
+    --tool-jpg-webp: 260 65% 55%;
+    --tool-png-webp: 145 70% 45%;
+    --tool-heic-jpg: 330 75% 55%;
+    --tool-heic-png: 290 65% 50%;
+    --tool-gif-jpg: 40 85% 50%;
+    --tool-svg-png: 195 80% 50%;
+    --tool-svg-jpg: 215 75% 52%;
+    --tool-bmp-png: 120 60% 45%;
+
+    /* Image Editing */
+    --tool-image-crop: 35 85% 50%;
+    --tool-image-rotate: 340 82% 52%;
+    --tool-image-flip: 220 70% 55%;
+    --tool-image-blur: 240 65% 58%;
+    --tool-image-sharpen: 15 85% 55%;
+    --tool-image-brightness: 45 95% 55%;
+    --tool-image-contrast: 210 70% 50%;
+    --tool-image-saturation: 300 70% 55%;
+    --tool-image-border: 160 60% 45%;
+    --tool-image-filters: 280 75% 58%;
+    --tool-image-bg-blur: 190 70% 48%;
+    --tool-image-pixelate: 0 70% 52%;
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
