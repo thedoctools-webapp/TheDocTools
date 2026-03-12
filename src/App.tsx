@@ -95,6 +95,33 @@ const PptToImages = lazy(() => import("./pages/PptToImages"));
 const PptSplitter = lazy(() => import("./pages/PptSplitter"));
 const PptCompressor = lazy(() => import("./pages/PptCompressor"));
 
+// Image Conversion Tools
+const PngToJpg = lazy(() => import("./pages/PngToJpg"));
+const JpgToPng = lazy(() => import("./pages/JpgToPng"));
+const WebpToJpg = lazy(() => import("./pages/WebpToJpg"));
+const WebpToPng = lazy(() => import("./pages/WebpToPng"));
+const JpgToWebp = lazy(() => import("./pages/JpgToWebp"));
+const PngToWebp = lazy(() => import("./pages/PngToWebp"));
+const HeicToJpg = lazy(() => import("./pages/HeicToJpg"));
+const HeicToPng = lazy(() => import("./pages/HeicToPng"));
+const GifToJpg = lazy(() => import("./pages/GifToJpg"));
+const SvgToPng = lazy(() => import("./pages/SvgToPng"));
+const SvgToJpg = lazy(() => import("./pages/SvgToJpg"));
+const BmpToPng = lazy(() => import("./pages/BmpToPng"));
+
+// Image Editing Tools
+const ImageCropper = lazy(() => import("./pages/ImageCropper"));
+const ImageRotator = lazy(() => import("./pages/ImageRotator"));
+const ImageFlipper = lazy(() => import("./pages/ImageFlipper"));
+const BlurImage = lazy(() => import("./pages/BlurImage"));
+const SharpenImage = lazy(() => import("./pages/SharpenImage"));
+const AdjustBrightness = lazy(() => import("./pages/AdjustBrightness"));
+const AdjustContrast = lazy(() => import("./pages/AdjustContrast"));
+const ImageSaturation = lazy(() => import("./pages/ImageSaturation"));
+const ImageBorder = lazy(() => import("./pages/ImageBorder"));
+const ImageFilters = lazy(() => import("./pages/ImageFilters"));
+const ImageBackgroundBlur = lazy(() => import("./pages/ImageBackgroundBlur"));
+const ImagePixelate = lazy(() => import("./pages/ImagePixelate"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Login = lazy(() => import("./pages/Login"));
@@ -213,6 +240,32 @@ const App = () => (
               <Route path="/ppt-to-images" element={<PptToImages />} />
               <Route path="/ppt-splitter" element={<PptSplitter />} />
               <Route path="/ppt-compressor" element={<PptCompressor />} />
+              {/* Image Conversion */}
+              <Route path="/png-to-jpg" element={<PngToJpg />} />
+              <Route path="/jpg-to-png" element={<JpgToPng />} />
+              <Route path="/webp-to-jpg" element={<WebpToJpg />} />
+              <Route path="/webp-to-png" element={<WebpToPng />} />
+              <Route path="/jpg-to-webp" element={<JpgToWebp />} />
+              <Route path="/png-to-webp" element={<PngToWebp />} />
+              <Route path="/heic-to-jpg" element={<HeicToJpg />} />
+              <Route path="/heic-to-png" element={<HeicToPng />} />
+              <Route path="/gif-to-jpg" element={<GifToJpg />} />
+              <Route path="/svg-to-png" element={<SvgToPng />} />
+              <Route path="/svg-to-jpg" element={<SvgToJpg />} />
+              <Route path="/bmp-to-png" element={<BmpToPng />} />
+              {/* Image Editing */}
+              <Route path="/image-cropper" element={<ImageCropper />} />
+              <Route path="/image-rotator" element={<ImageRotator />} />
+              <Route path="/image-flipper" element={<ImageFlipper />} />
+              <Route path="/blur-image" element={<BlurImage />} />
+              <Route path="/sharpen-image" element={<SharpenImage />} />
+              <Route path="/adjust-brightness" element={<AdjustBrightness />} />
+              <Route path="/adjust-contrast" element={<AdjustContrast />} />
+              <Route path="/image-saturation" element={<ImageSaturation />} />
+              <Route path="/image-border" element={<ImageBorder />} />
+              <Route path="/image-filters" element={<ImageFilters />} />
+              <Route path="/image-background-blur" element={<ImageBackgroundBlur />} />
+              <Route path="/image-pixelate" element={<ImagePixelate />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />

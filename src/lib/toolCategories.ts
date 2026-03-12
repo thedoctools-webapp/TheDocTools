@@ -8,6 +8,7 @@ import {
   FileText, Volume2, Mic, AlignLeft, ArrowUpDown, Copy, ListFilter,
   FileSpreadsheet, Merge, Split,
   Highlighter, Bookmark, ShieldCheck, BadgeCheck, Files, Replace,
+  FlipHorizontal, Sun, Contrast, Palette, Frame, Sparkles, Focus,
 } from "lucide-react";
 
 export interface ToolDef {
@@ -113,14 +114,43 @@ export const categories: ToolCategory[] = [
     ],
   },
   {
-    label: "Image Tools",
+    label: "Image Conversion",
     tools: [
       { title: "Image Converter", description: "Convert between JPG, PNG, WEBP, GIF and more", icon: Repeat, colorClass: "bg-tool-image-convert", href: "/image-converter", tags: ["image", "convert", "jpg", "png", "webp", "gif"], isPopular: true },
+      { title: "PNG to JPG", description: "Convert PNG images to JPG format", icon: Image, colorClass: "bg-tool-png-jpg", href: "/png-to-jpg", tags: ["png", "jpg", "convert", "image"], isNew: true },
+      { title: "JPG to PNG", description: "Convert JPG images to PNG with transparency", icon: Image, colorClass: "bg-tool-jpg-png", href: "/jpg-to-png", tags: ["jpg", "png", "convert", "image"], isNew: true },
+      { title: "WebP to JPG", description: "Convert WebP to widely compatible JPG", icon: Image, colorClass: "bg-tool-webp-jpg", href: "/webp-to-jpg", tags: ["webp", "jpg", "convert", "image"], isNew: true },
+      { title: "WebP to PNG", description: "Convert WebP images to lossless PNG", icon: Image, colorClass: "bg-tool-webp-png", href: "/webp-to-png", tags: ["webp", "png", "convert", "image"], isNew: true },
+      { title: "JPG to WebP", description: "Convert JPG to modern WebP format", icon: Image, colorClass: "bg-tool-jpg-webp", href: "/jpg-to-webp", tags: ["jpg", "webp", "convert", "image"], isNew: true },
+      { title: "PNG to WebP", description: "Convert PNG to WebP for better compression", icon: Image, colorClass: "bg-tool-png-webp", href: "/png-to-webp", tags: ["png", "webp", "convert", "image"], isNew: true },
+      { title: "HEIC to JPG", description: "Convert Apple HEIC photos to JPG", icon: Image, colorClass: "bg-tool-heic-jpg", href: "/heic-to-jpg", tags: ["heic", "jpg", "apple", "convert", "image"], isNew: true },
+      { title: "HEIC to PNG", description: "Convert Apple HEIC photos to PNG", icon: Image, colorClass: "bg-tool-heic-png", href: "/heic-to-png", tags: ["heic", "png", "apple", "convert", "image"], isNew: true },
+      { title: "GIF to JPG", description: "Convert GIF images to JPG format", icon: Image, colorClass: "bg-tool-gif-jpg", href: "/gif-to-jpg", tags: ["gif", "jpg", "convert", "image"], isNew: true },
+      { title: "SVG to PNG", description: "Convert SVG graphics to raster PNG", icon: Image, colorClass: "bg-tool-svg-png", href: "/svg-to-png", tags: ["svg", "png", "convert", "vector", "image"], isNew: true },
+      { title: "SVG to JPG", description: "Convert SVG graphics to JPG images", icon: Image, colorClass: "bg-tool-svg-jpg", href: "/svg-to-jpg", tags: ["svg", "jpg", "convert", "vector", "image"], isNew: true },
+      { title: "BMP to PNG", description: "Convert BMP bitmaps to PNG format", icon: Image, colorClass: "bg-tool-bmp-png", href: "/bmp-to-png", tags: ["bmp", "png", "convert", "bitmap", "image"], isNew: true },
+    ],
+  },
+  {
+    label: "Image Editing",
+    tools: [
       { title: "Image Resizer", description: "Resize for Instagram, YouTube, Twitter and more", icon: Move, colorClass: "bg-tool-image-resize", href: "/image-resizer", tags: ["image", "resize", "instagram", "youtube", "social"] },
       { title: "Remove Background", description: "Cut out subject from photo instantly", icon: Eraser, colorClass: "bg-tool-remove-bg", href: "/remove-background", tags: ["remove", "background", "cutout", "image"], isPopular: true },
       { title: "Add Text to Photo", description: "Add captions, quotes and text overlays", icon: Type, colorClass: "bg-tool-add-text", href: "/add-text-to-photo", tags: ["text", "caption", "overlay", "photo", "image"] },
       { title: "Photo Collage", description: "Combine photos into grid layouts", icon: Grid3X3, colorClass: "bg-tool-collage", href: "/photo-collage", tags: ["collage", "grid", "combine", "photo", "image"] },
       { title: "Instagram Story Maker", description: "Design 1080x1920 stories with templates", icon: Instagram, colorClass: "bg-tool-story-maker", href: "/instagram-story-maker", tags: ["instagram", "story", "social", "template", "image"], isNew: true },
+      { title: "Image Cropper", description: "Crop images with a draggable selection", icon: Crop, colorClass: "bg-tool-image-crop", href: "/image-cropper", tags: ["crop", "trim", "cut", "image"], isNew: true },
+      { title: "Image Rotator", description: "Rotate images by 90°, 180° or 270°", icon: RotateCw, colorClass: "bg-tool-image-rotate", href: "/image-rotator", tags: ["rotate", "turn", "angle", "image"], isNew: true },
+      { title: "Image Flipper", description: "Flip images horizontally or vertically", icon: FlipHorizontal, colorClass: "bg-tool-image-flip", href: "/image-flipper", tags: ["flip", "mirror", "horizontal", "vertical", "image"], isNew: true },
+      { title: "Blur Image", description: "Apply adjustable blur effect", icon: Droplets, colorClass: "bg-tool-image-blur", href: "/blur-image", tags: ["blur", "gaussian", "smooth", "image"], isNew: true },
+      { title: "Sharpen Image", description: "Increase edge sharpness and detail", icon: Zap, colorClass: "bg-tool-image-sharpen", href: "/sharpen-image", tags: ["sharpen", "detail", "edges", "image"], isNew: true },
+      { title: "Adjust Brightness", description: "Control brightness level of images", icon: Sun, colorClass: "bg-tool-image-brightness", href: "/adjust-brightness", tags: ["brightness", "light", "dark", "image"], isNew: true },
+      { title: "Adjust Contrast", description: "Modify image contrast for better detail", icon: Contrast, colorClass: "bg-tool-image-contrast", href: "/adjust-contrast", tags: ["contrast", "detail", "tone", "image"], isNew: true },
+      { title: "Image Saturation", description: "Adjust color saturation from gray to vivid", icon: Palette, colorClass: "bg-tool-image-saturation", href: "/image-saturation", tags: ["saturation", "color", "vivid", "image"], isNew: true },
+      { title: "Image Border", description: "Add borders with custom width and color", icon: Frame, colorClass: "bg-tool-image-border", href: "/image-border", tags: ["border", "frame", "outline", "image"], isNew: true },
+      { title: "Image Filters", description: "Apply grayscale, sepia, vintage and more", icon: Sparkles, colorClass: "bg-tool-image-filters", href: "/image-filters", tags: ["filter", "grayscale", "sepia", "vintage", "image"], isNew: true },
+      { title: "Background Blur", description: "Blur background while keeping center sharp", icon: Focus, colorClass: "bg-tool-image-bg-blur", href: "/image-background-blur", tags: ["background", "blur", "depth", "bokeh", "image"], isNew: true },
+      { title: "Image Pixelate", description: "Apply pixelation effect to images", icon: Grid3X3, colorClass: "bg-tool-image-pixelate", href: "/image-pixelate", tags: ["pixelate", "mosaic", "pixel", "privacy", "image"], isNew: true },
     ],
   },
   {
@@ -172,8 +202,8 @@ export const allTools = categories.flatMap((category) => category.tools);
 export const filterCategories = [
   { label: "All Tools", value: "all" },
   { label: "PDF Tools", value: "pdf", match: ["Organize PDF", "Optimize PDF", "Edit PDF", "PDF Security", "Advanced PDF", "PDF Batch"] },
-  { label: "Convert", value: "convert", match: ["Convert to PDF", "Convert from PDF"] },
-  { label: "Image Tools", value: "image", match: ["Image Tools"] },
+  { label: "Convert", value: "convert", match: ["Convert to PDF", "Convert from PDF", "Image Conversion"] },
+  { label: "Image Tools", value: "image", match: ["Image Conversion", "Image Editing"] },
   { label: "Word Tools", value: "word", match: ["Word Tools"] },
   { label: "Excel Tools", value: "excel", match: ["Excel Tools"] },
   { label: "Text Tools", value: "text", match: ["Text Tools"] },
