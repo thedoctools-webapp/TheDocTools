@@ -122,6 +122,18 @@ const ImageBorder = lazy(() => import("./pages/ImageBorder"));
 const ImageFilters = lazy(() => import("./pages/ImageFilters"));
 const ImageBackgroundBlur = lazy(() => import("./pages/ImageBackgroundBlur"));
 const ImagePixelate = lazy(() => import("./pages/ImagePixelate"));
+// Image Optimization Tools
+const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
+const JpgCompressor = lazy(() => import("./pages/JpgCompressor"));
+const PngCompressor = lazy(() => import("./pages/PngCompressor"));
+const WebpCompressor = lazy(() => import("./pages/WebpCompressor"));
+const ImageMetadataViewer = lazy(() => import("./pages/ImageMetadataViewer"));
+const RemoveImageMetadata = lazy(() => import("./pages/RemoveImageMetadata"));
+// Image Utility Tools
+const ScreenshotToImage = lazy(() => import("./pages/ScreenshotToImage"));
+const ImageColorPalette = lazy(() => import("./pages/ImageColorPalette"));
+const ImageFormatDetector = lazy(() => import("./pages/ImageFormatDetector"));
+const ImageDpiChecker = lazy(() => import("./pages/ImageDpiChecker"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Login = lazy(() => import("./pages/Login"));
