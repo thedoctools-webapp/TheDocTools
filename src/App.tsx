@@ -122,6 +122,18 @@ const ImageBorder = lazy(() => import("./pages/ImageBorder"));
 const ImageFilters = lazy(() => import("./pages/ImageFilters"));
 const ImageBackgroundBlur = lazy(() => import("./pages/ImageBackgroundBlur"));
 const ImagePixelate = lazy(() => import("./pages/ImagePixelate"));
+// Image Optimization Tools
+const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
+const JpgCompressor = lazy(() => import("./pages/JpgCompressor"));
+const PngCompressor = lazy(() => import("./pages/PngCompressor"));
+const WebpCompressor = lazy(() => import("./pages/WebpCompressor"));
+const ImageMetadataViewer = lazy(() => import("./pages/ImageMetadataViewer"));
+const RemoveImageMetadata = lazy(() => import("./pages/RemoveImageMetadata"));
+// Image Utility Tools
+const ScreenshotToImage = lazy(() => import("./pages/ScreenshotToImage"));
+const ImageColorPalette = lazy(() => import("./pages/ImageColorPalette"));
+const ImageFormatDetector = lazy(() => import("./pages/ImageFormatDetector"));
+const ImageDpiChecker = lazy(() => import("./pages/ImageDpiChecker"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Login = lazy(() => import("./pages/Login"));
@@ -266,6 +278,18 @@ const App = () => (
               <Route path="/image-filters" element={<ImageFilters />} />
               <Route path="/image-background-blur" element={<ImageBackgroundBlur />} />
               <Route path="/image-pixelate" element={<ImagePixelate />} />
+              {/* Image Optimization */}
+              <Route path="/image-compressor" element={<ImageCompressor />} />
+              <Route path="/jpg-compressor" element={<JpgCompressor />} />
+              <Route path="/png-compressor" element={<PngCompressor />} />
+              <Route path="/webp-compressor" element={<WebpCompressor />} />
+              <Route path="/image-metadata-viewer" element={<ImageMetadataViewer />} />
+              <Route path="/remove-image-metadata" element={<RemoveImageMetadata />} />
+              {/* Image Utilities */}
+              <Route path="/screenshot-to-image" element={<ScreenshotToImage />} />
+              <Route path="/image-color-palette" element={<ImageColorPalette />} />
+              <Route path="/image-format-detector" element={<ImageFormatDetector />} />
+              <Route path="/image-dpi-checker" element={<ImageDpiChecker />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />

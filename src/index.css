@@ -139,6 +139,20 @@
     --tool-image-bg-blur: 190 70% 48%;
     --tool-image-pixelate: 0 70% 52%;
 
+    /* Image Optimization */
+    --tool-image-compress: 142 65% 45%;
+    --tool-jpg-compress: 25 80% 50%;
+    --tool-png-compress: 200 70% 48%;
+    --tool-webp-compress: 260 60% 52%;
+    --tool-metadata-viewer: 180 55% 45%;
+    --tool-remove-metadata: 340 70% 52%;
+
+    /* Image Utilities */
+    --tool-screenshot: 220 75% 55%;
+    --tool-color-palette: 300 70% 55%;
+    --tool-format-detect: 170 65% 45%;
+    --tool-dpi-checker: 45 80% 50%;
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
