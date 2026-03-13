@@ -9,6 +9,7 @@ import {
   FileSpreadsheet, Merge, Split,
   Highlighter, Bookmark, ShieldCheck, BadgeCheck, Files, Replace,
   FlipHorizontal, Sun, Contrast, Palette, Frame, Sparkles, Focus,
+  Search, Ruler,
 } from "lucide-react";
 
 export interface ToolDef {
