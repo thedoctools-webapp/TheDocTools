@@ -278,6 +278,18 @@ const App = () => (
               <Route path="/image-filters" element={<ImageFilters />} />
               <Route path="/image-background-blur" element={<ImageBackgroundBlur />} />
               <Route path="/image-pixelate" element={<ImagePixelate />} />
+              {/* Image Optimization */}
+              <Route path="/image-compressor" element={<ImageCompressor />} />
+              <Route path="/jpg-compressor" element={<JpgCompressor />} />
+              <Route path="/png-compressor" element={<PngCompressor />} />
+              <Route path="/webp-compressor" element={<WebpCompressor />} />
+              <Route path="/image-metadata-viewer" element={<ImageMetadataViewer />} />
+              <Route path="/remove-image-metadata" element={<RemoveImageMetadata />} />
+              {/* Image Utilities */}
+              <Route path="/screenshot-to-image" element={<ScreenshotToImage />} />
+              <Route path="/image-color-palette" element={<ImageColorPalette />} />
+              <Route path="/image-format-detector" element={<ImageFormatDetector />} />
+              <Route path="/image-dpi-checker" element={<ImageDpiChecker />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />

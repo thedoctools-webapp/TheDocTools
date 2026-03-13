@@ -104,6 +104,18 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/image-filters": { title: "Image Filters - Apply Photo Filters Online", description: "Apply grayscale, sepia, vintage, and black & white filters. Free online tool." },
   "/image-background-blur": { title: "Background Blur - Blur Image Background", description: "Blur the background while keeping the center area sharp. Free online tool." },
   "/image-pixelate": { title: "Image Pixelate - Pixelate Images Online", description: "Apply pixelation effect to images for privacy or art. Free online tool." },
+  // Image Optimization
+  "/image-compressor": { title: "Image Compressor - Reduce Image Size Online", description: "Compress images to reduce file size while maintaining quality. Free online compressor." },
+  "/jpg-compressor": { title: "JPG Compressor - Compress JPG Images Online", description: "Compress JPG images with adjustable quality control. Free online tool." },
+  "/png-compressor": { title: "PNG Compressor - Compress PNG Images Online", description: "Compress PNG images by reducing dimensions. Free online PNG compressor." },
+  "/webp-compressor": { title: "WebP Compressor - Compress to WebP Online", description: "Compress images to WebP format with quality control. Free online tool." },
+  "/image-metadata-viewer": { title: "Image Metadata Viewer - View EXIF Data", description: "View detailed metadata, dimensions and properties of any image. Free online." },
+  "/remove-image-metadata": { title: "Remove Image Metadata - Strip EXIF Data", description: "Remove EXIF, GPS and camera metadata from images for privacy. Free online." },
+  // Image Utilities
+  "/screenshot-to-image": { title: "Screenshot to Image - Convert Screenshots", description: "Convert screenshots to downloadable PNG or JPG images. Free online tool." },
+  "/image-color-palette": { title: "Image Color Palette - Extract Colors", description: "Extract dominant colors from any image and copy hex codes. Free online tool." },
+  "/image-format-detector": { title: "Image Format Detector - Identify Format", description: "Detect the true format of any image by reading file headers. Free online tool." },
+  "/image-dpi-checker": { title: "Image DPI Checker - Check Resolution", description: "Check the DPI and print quality of JPG and PNG images. Free online tool." },
   // SaaS pages
   "/pricing": { title: "Pricing - DocTools Plans & Features", description: "Choose the right DocTools plan for your needs. Free, Premium, and Business options." },
   "/login": { title: "Sign In - DocTools", description: "Sign in to your DocTools account to access your dashboard and tools." },

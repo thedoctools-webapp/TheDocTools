@@ -224,7 +224,7 @@ export const filterCategories = [
   { label: "All Tools", value: "all" },
   { label: "PDF Tools", value: "pdf", match: ["Organize PDF", "Optimize PDF", "Edit PDF", "PDF Security", "Advanced PDF", "PDF Batch"] },
   { label: "Convert", value: "convert", match: ["Convert to PDF", "Convert from PDF", "Image Conversion"] },
-  { label: "Image Tools", value: "image", match: ["Image Conversion", "Image Editing"] },
+  { label: "Image Tools", value: "image", match: ["Image Conversion", "Image Editing", "Image Optimization", "Image Utilities"] },
   { label: "Word Tools", value: "word", match: ["Word Tools"] },
   { label: "Excel Tools", value: "excel", match: ["Excel Tools"] },
   { label: "Text Tools", value: "text", match: ["Text Tools"] },
