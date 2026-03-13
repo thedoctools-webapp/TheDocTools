@@ -196,6 +196,26 @@ export const categories: ToolCategory[] = [
       { title: "PPT Compressor", description: "Reduce PPTX file size", icon: Minimize2, colorClass: "bg-tool-ppt-compress", href: "/ppt-compressor", tags: ["ppt", "compress", "reduce", "size"], isNew: true },
     ],
   },
+  {
+    label: "Image Optimization",
+    tools: [
+      { title: "Image Compressor", description: "Compress images to reduce file size", icon: Minimize2, colorClass: "bg-tool-image-compress", href: "/image-compressor", tags: ["compress", "reduce", "size", "image"], isNew: true },
+      { title: "JPG Compressor", description: "Compress JPG images with quality control", icon: Minimize2, colorClass: "bg-tool-jpg-compress", href: "/jpg-compressor", tags: ["jpg", "compress", "quality", "image"], isNew: true },
+      { title: "PNG Compressor", description: "Compress PNG images by reducing dimensions", icon: Minimize2, colorClass: "bg-tool-png-compress", href: "/png-compressor", tags: ["png", "compress", "scale", "image"], isNew: true },
+      { title: "WebP Compressor", description: "Compress images to WebP with adjustable quality", icon: Minimize2, colorClass: "bg-tool-webp-compress", href: "/webp-compressor", tags: ["webp", "compress", "quality", "image"], isNew: true },
+      { title: "Image Metadata Viewer", description: "View detailed metadata and properties of images", icon: Info, colorClass: "bg-tool-metadata-viewer", href: "/image-metadata-viewer", tags: ["metadata", "exif", "properties", "image"], isNew: true },
+      { title: "Remove Image Metadata", description: "Strip EXIF and metadata for privacy", icon: Eraser, colorClass: "bg-tool-remove-metadata", href: "/remove-image-metadata", tags: ["metadata", "remove", "exif", "privacy", "image"], isNew: true },
+    ],
+  },
+  {
+    label: "Image Utilities",
+    tools: [
+      { title: "Screenshot to Image", description: "Convert screenshots to downloadable images", icon: Camera, colorClass: "bg-tool-screenshot", href: "/screenshot-to-image", tags: ["screenshot", "convert", "download", "image"], isNew: true },
+      { title: "Image Color Palette", description: "Extract dominant colors from any image", icon: Palette, colorClass: "bg-tool-color-palette", href: "/image-color-palette", tags: ["color", "palette", "extract", "image"], isNew: true },
+      { title: "Image Format Detector", description: "Detect the true format of any image file", icon: Search, colorClass: "bg-tool-format-detect", href: "/image-format-detector", tags: ["format", "detect", "identify", "image"], isNew: true },
+      { title: "Image DPI Checker", description: "Check DPI and print quality of images", icon: Ruler, colorClass: "bg-tool-dpi-checker", href: "/image-dpi-checker", tags: ["dpi", "resolution", "print", "quality", "image"], isNew: true },
+    ],
+  },
 ];
 
 export const allTools = categories.flatMap((category) => category.tools);
