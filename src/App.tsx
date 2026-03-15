@@ -349,9 +349,9 @@ const App = () => (
               <Route path="/css-minifier" element={<CssMinifier />} />
               <Route path="/js-minifier" element={<JsMinifier />} />
               <Route path="/md5-generator" element={<Md5Generator />} />
-              <Route path="/sha1-generator" element={<Sha1Generator />} />
-              <Route path="/sha256-generator" element={<Sha256Generator />} />
-              <Route path="/sha512-generator" element={<Sha512Generator />} />
+              <Route path="/sha1-generator" element={<Sha1GeneratorPage />} />
+              <Route path="/sha256-generator" element={<Sha256GeneratorPage />} />
+              <Route path="/sha512-generator" element={<Sha512GeneratorPage />} />
               <Route path="/password-generator" element={<PasswordGenerator />} />
               <Route path="/uuid-generator" element={<UuidGenerator />} />
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />
