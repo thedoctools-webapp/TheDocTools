@@ -216,6 +216,73 @@ export const categories: ToolCategory[] = [
       { title: "Image DPI Checker", description: "Check DPI and print quality of images", icon: Ruler, colorClass: "bg-tool-dpi-checker", href: "/image-dpi-checker", tags: ["dpi", "resolution", "print", "quality", "image"], isNew: true },
     ],
   },
+  {
+    label: "JSON Tools",
+    tools: [
+      { title: "JSON Formatter", description: "Format and beautify JSON data", icon: Code, colorClass: "bg-tool-dev-json", href: "/json-formatter", tags: ["json", "format", "beautify", "developer"], isNew: true },
+      { title: "JSON Validator", description: "Validate JSON syntax instantly", icon: Code, colorClass: "bg-tool-dev-json", href: "/json-validator", tags: ["json", "validate", "syntax", "developer"], isNew: true },
+      { title: "JSON Minifier", description: "Minify JSON by removing whitespace", icon: Minimize2, colorClass: "bg-tool-dev-json", href: "/json-minifier", tags: ["json", "minify", "compact", "developer"], isNew: true },
+      { title: "JSON to CSV", description: "Convert JSON arrays to CSV format", icon: FileSpreadsheet, colorClass: "bg-tool-dev-json", href: "/json-to-csv", tags: ["json", "csv", "convert", "developer"], isNew: true },
+      { title: "JSON to XML", description: "Convert JSON data to XML format", icon: Code, colorClass: "bg-tool-dev-json", href: "/json-to-xml", tags: ["json", "xml", "convert", "developer"], isNew: true },
+      { title: "JSON to YAML", description: "Convert JSON to YAML format", icon: Code, colorClass: "bg-tool-dev-json", href: "/json-to-yaml", tags: ["json", "yaml", "convert", "developer"], isNew: true },
+      { title: "JSON to Base64", description: "Encode JSON as Base64 string", icon: Lock, colorClass: "bg-tool-dev-json", href: "/json-to-base64", tags: ["json", "base64", "encode", "developer"], isNew: true },
+    ],
+  },
+  {
+    label: "Encoding Tools",
+    tools: [
+      { title: "Base64 Encoder", description: "Encode text to Base64 format", icon: Lock, colorClass: "bg-tool-dev-encoding", href: "/base64-encoder", tags: ["base64", "encode", "developer"], isNew: true },
+      { title: "Base64 Decoder", description: "Decode Base64 strings to text", icon: Unlock, colorClass: "bg-tool-dev-encoding", href: "/base64-decoder", tags: ["base64", "decode", "developer"], isNew: true },
+      { title: "URL Encoder", description: "Encode text for safe use in URLs", icon: Globe, colorClass: "bg-tool-dev-encoding", href: "/url-encoder", tags: ["url", "encode", "percent", "developer"], isNew: true },
+      { title: "URL Decoder", description: "Decode URL-encoded strings", icon: Globe, colorClass: "bg-tool-dev-encoding", href: "/url-decoder", tags: ["url", "decode", "developer"], isNew: true },
+      { title: "HTML Encoder", description: "Encode special characters to HTML entities", icon: Code, colorClass: "bg-tool-dev-encoding", href: "/html-encoder", tags: ["html", "encode", "entities", "developer"], isNew: true },
+      { title: "HTML Decoder", description: "Decode HTML entities to plain text", icon: Code, colorClass: "bg-tool-dev-encoding", href: "/html-decoder", tags: ["html", "decode", "entities", "developer"], isNew: true },
+    ],
+  },
+  {
+    label: "Code Formatters",
+    tools: [
+      { title: "HTML Beautifier", description: "Format and indent HTML code", icon: Code, colorClass: "bg-tool-dev-formatter", href: "/html-beautifier", tags: ["html", "beautify", "format", "developer"], isNew: true },
+      { title: "CSS Beautifier", description: "Format and indent CSS code", icon: Code, colorClass: "bg-tool-dev-formatter", href: "/css-beautifier", tags: ["css", "beautify", "format", "developer"], isNew: true },
+      { title: "JavaScript Beautifier", description: "Format and indent JavaScript code", icon: Code, colorClass: "bg-tool-dev-formatter", href: "/js-beautifier", tags: ["javascript", "beautify", "format", "developer"], isNew: true },
+      { title: "HTML Minifier", description: "Minify HTML by removing whitespace", icon: Minimize2, colorClass: "bg-tool-dev-formatter", href: "/html-minifier", tags: ["html", "minify", "compress", "developer"], isNew: true },
+      { title: "CSS Minifier", description: "Minify CSS by removing whitespace", icon: Minimize2, colorClass: "bg-tool-dev-formatter", href: "/css-minifier", tags: ["css", "minify", "compress", "developer"], isNew: true },
+      { title: "JavaScript Minifier", description: "Minify JavaScript code", icon: Minimize2, colorClass: "bg-tool-dev-formatter", href: "/js-minifier", tags: ["javascript", "minify", "compress", "developer"], isNew: true },
+    ],
+  },
+  {
+    label: "Hash & Security",
+    tools: [
+      { title: "MD5 Hash Generator", description: "Generate MD5 hash from text", icon: Fingerprint, colorClass: "bg-tool-dev-hash", href: "/md5-generator", tags: ["md5", "hash", "checksum", "developer"], isNew: true },
+      { title: "SHA1 Hash Generator", description: "Generate SHA-1 hash from text", icon: Fingerprint, colorClass: "bg-tool-dev-hash", href: "/sha1-generator", tags: ["sha1", "hash", "developer"], isNew: true },
+      { title: "SHA256 Hash Generator", description: "Generate SHA-256 hash from text", icon: Fingerprint, colorClass: "bg-tool-dev-hash", href: "/sha256-generator", tags: ["sha256", "hash", "developer"], isNew: true },
+      { title: "SHA512 Hash Generator", description: "Generate SHA-512 hash from text", icon: Fingerprint, colorClass: "bg-tool-dev-hash", href: "/sha512-generator", tags: ["sha512", "hash", "developer"], isNew: true },
+      { title: "Password Generator", description: "Generate secure random passwords", icon: KeyRound, colorClass: "bg-tool-dev-hash", href: "/password-generator", tags: ["password", "generate", "secure", "developer"], isNew: true },
+      { title: "UUID Generator", description: "Generate random UUID v4 identifiers", icon: Hash, colorClass: "bg-tool-dev-hash", href: "/uuid-generator", tags: ["uuid", "guid", "generate", "developer"], isNew: true },
+    ],
+  },
+  {
+    label: "Text Processing",
+    tools: [
+      { title: "Text Diff Checker", description: "Compare two texts and highlight differences", icon: GitCompare, colorClass: "bg-tool-dev-text", href: "/text-diff-checker", tags: ["diff", "compare", "text", "developer"], isNew: true },
+      { title: "Line Sorter", description: "Sort lines of text alphabetically", icon: ArrowUpDown, colorClass: "bg-tool-dev-text", href: "/line-sorter", tags: ["sort", "lines", "alphabetical", "developer"], isNew: true },
+      { title: "Text Reverser", description: "Reverse text by characters, words or lines", icon: Repeat, colorClass: "bg-tool-dev-text", href: "/text-reverser", tags: ["reverse", "text", "developer"], isNew: true },
+    ],
+  },
+  {
+    label: "Web Utilities",
+    tools: [
+      { title: "Regex Tester", description: "Test regular expressions with live matching", icon: Code, colorClass: "bg-tool-dev-web", href: "/regex-tester", tags: ["regex", "test", "pattern", "developer"], isNew: true },
+      { title: "Timestamp Converter", description: "Convert between Unix timestamps and dates", icon: Clock, colorClass: "bg-tool-dev-web", href: "/timestamp-converter", tags: ["timestamp", "unix", "date", "convert", "developer"], isNew: true },
+      { title: "Unix Time Converter", description: "View live Unix timestamp and conversions", icon: Clock, colorClass: "bg-tool-dev-web", href: "/unix-time-converter", tags: ["unix", "time", "live", "clock", "developer"], isNew: true },
+      { title: "URL Parser", description: "Parse and analyze URL components", icon: Globe, colorClass: "bg-tool-dev-web", href: "/url-parser", tags: ["url", "parse", "query", "developer"], isNew: true },
+      { title: "User Agent Parser", description: "Parse browser user agent strings", icon: Globe, colorClass: "bg-tool-dev-web", href: "/user-agent-parser", tags: ["user agent", "browser", "parse", "developer"], isNew: true },
+      { title: "HTTP Header Parser", description: "Parse HTTP response headers", icon: Globe, colorClass: "bg-tool-dev-web", href: "/http-header-parser", tags: ["http", "headers", "parse", "developer"], isNew: true },
+      { title: "Color Code Converter", description: "Convert between HEX, RGB, and HSL", icon: Palette, colorClass: "bg-tool-dev-web", href: "/color-code-converter", tags: ["color", "hex", "rgb", "hsl", "convert", "developer"], isNew: true },
+      { title: "Lorem Ipsum Generator", description: "Generate placeholder text", icon: FileText, colorClass: "bg-tool-dev-web", href: "/lorem-ipsum-generator", tags: ["lorem", "ipsum", "placeholder", "text", "developer"], isNew: true },
+      { title: "Random String Generator", description: "Generate cryptographically random strings", icon: Hash, colorClass: "bg-tool-dev-web", href: "/random-string-generator", tags: ["random", "string", "generate", "developer"], isNew: true },
+    ],
+  },
 ];
 
 export const allTools = categories.flatMap((category) => category.tools);
@@ -229,4 +296,5 @@ export const filterCategories = [
   { label: "Excel Tools", value: "excel", match: ["Excel Tools"] },
   { label: "Text Tools", value: "text", match: ["Text Tools"] },
   { label: "PowerPoint", value: "ppt", match: ["PowerPoint Tools"] },
+  { label: "Developer", value: "dev", match: ["JSON Tools", "Encoding Tools", "Code Formatters", "Hash & Security", "Text Processing", "Web Utilities"] },
 ];

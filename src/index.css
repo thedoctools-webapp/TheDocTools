@@ -153,6 +153,14 @@
     --tool-format-detect: 170 65% 45%;
     --tool-dpi-checker: 45 80% 50%;
 
+    /* Developer Tools */
+    --tool-dev-json: 210 80% 52%;
+    --tool-dev-encoding: 155 70% 45%;
+    --tool-dev-formatter: 270 65% 55%;
+    --tool-dev-hash: 340 75% 52%;
+    --tool-dev-text: 25 85% 50%;
+    --tool-dev-web: 195 80% 48%;
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;

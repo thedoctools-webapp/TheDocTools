@@ -4,7 +4,7 @@ import { Users, Wrench, Globe } from "lucide-react";
 
 const stats = [
   { label: "Users worldwide", value: 250, suffix: "M+", icon: Users },
-  { label: "Online tools", value: 107, suffix: "+", icon: Wrench },
+  { label: "Online tools", value: 144, suffix: "+", icon: Wrench },
   { label: "Countries", value: 200, suffix: "+", icon: Globe },
 ];
 
