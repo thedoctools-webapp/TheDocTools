@@ -88,6 +88,12 @@ export default {
           "add-text": "hsl(var(--tool-add-text))",
           collage: "hsl(var(--tool-collage))",
           "story-maker": "hsl(var(--tool-story-maker))",
+          "dev-json": "hsl(var(--tool-dev-json))",
+          "dev-encoding": "hsl(var(--tool-dev-encoding))",
+          "dev-formatter": "hsl(var(--tool-dev-formatter))",
+          "dev-hash": "hsl(var(--tool-dev-hash))",
+          "dev-text": "hsl(var(--tool-dev-text))",
+          "dev-web": "hsl(var(--tool-dev-web))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

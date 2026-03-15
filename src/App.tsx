@@ -134,6 +134,44 @@ const ScreenshotToImage = lazy(() => import("./pages/ScreenshotToImage"));
 const ImageColorPalette = lazy(() => import("./pages/ImageColorPalette"));
 const ImageFormatDetector = lazy(() => import("./pages/ImageFormatDetector"));
 const ImageDpiChecker = lazy(() => import("./pages/ImageDpiChecker"));
+// Developer Tools
+const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
+const JsonValidator = lazy(() => import("./pages/developer/JsonValidator"));
+const JsonMinifier = lazy(() => import("./pages/developer/JsonMinifier"));
+const JsonToCsvDev = lazy(() => import("./pages/developer/JsonToCsv"));
+const JsonToXml = lazy(() => import("./pages/developer/JsonToXml"));
+const JsonToYaml = lazy(() => import("./pages/developer/JsonToYaml"));
+const JsonToBase64Dev = lazy(() => import("./pages/developer/JsonToBase64"));
+const Base64Encoder = lazy(() => import("./pages/developer/Base64Encoder"));
+const Base64Decoder = lazy(() => import("./pages/developer/Base64Decoder"));
+const UrlEncoderPage = lazy(() => import("./pages/developer/UrlEncoder"));
+const UrlDecoderPage = lazy(() => import("./pages/developer/UrlDecoder"));
+const HtmlEncoderPage = lazy(() => import("./pages/developer/HtmlEncoder"));
+const HtmlDecoderPage = lazy(() => import("./pages/developer/HtmlDecoder"));
+const HtmlBeautifier = lazy(() => import("./pages/developer/HtmlBeautifier"));
+const CssBeautifier = lazy(() => import("./pages/developer/CssBeautifier"));
+const JsBeautifier = lazy(() => import("./pages/developer/JsBeautifier"));
+const HtmlMinifier = lazy(() => import("./pages/developer/HtmlMinifier"));
+const CssMinifier = lazy(() => import("./pages/developer/CssMinifier"));
+const JsMinifier = lazy(() => import("./pages/developer/JsMinifier"));
+const Md5Generator = lazy(() => import("./pages/developer/Md5Generator"));
+const Sha1GeneratorPage = lazy(() => import("./pages/developer/ShaGenerator").then(m => ({ default: m.Sha1Generator })));
+const Sha256GeneratorPage = lazy(() => import("./pages/developer/ShaGenerator").then(m => ({ default: m.Sha256Generator })));
+const Sha512GeneratorPage = lazy(() => import("./pages/developer/ShaGenerator").then(m => ({ default: m.Sha512Generator })));
+const PasswordGenerator = lazy(() => import("./pages/developer/PasswordGenerator"));
+const UuidGenerator = lazy(() => import("./pages/developer/UuidGenerator"));
+const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
+const LineSorter = lazy(() => import("./pages/developer/LineSorter"));
+const TextReverser = lazy(() => import("./pages/developer/TextReverser"));
+const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
+const TimestampConverter = lazy(() => import("./pages/developer/TimestampConverter"));
+const UnixTimeConverter = lazy(() => import("./pages/developer/UnixTimeConverter"));
+const UrlParser = lazy(() => import("./pages/developer/UrlParser"));
+const UserAgentParser = lazy(() => import("./pages/developer/UserAgentParser"));
+const HttpHeaderParser = lazy(() => import("./pages/developer/HttpHeaderParser"));
+const ColorCodeConverter = lazy(() => import("./pages/developer/ColorCodeConverter"));
+const LoremIpsumGenerator = lazy(() => import("./pages/developer/LoremIpsumGenerator"));
+const RandomStringGenerator = lazy(() => import("./pages/developer/RandomStringGenerator"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Login = lazy(() => import("./pages/Login"));
@@ -290,6 +328,44 @@ const App = () => (
               <Route path="/image-color-palette" element={<ImageColorPalette />} />
               <Route path="/image-format-detector" element={<ImageFormatDetector />} />
               <Route path="/image-dpi-checker" element={<ImageDpiChecker />} />
+              {/* Developer Tools */}
+              <Route path="/json-formatter" element={<JsonFormatter />} />
+              <Route path="/json-validator" element={<JsonValidator />} />
+              <Route path="/json-minifier" element={<JsonMinifier />} />
+              <Route path="/json-to-csv" element={<JsonToCsvDev />} />
+              <Route path="/json-to-xml" element={<JsonToXml />} />
+              <Route path="/json-to-yaml" element={<JsonToYaml />} />
+              <Route path="/json-to-base64" element={<JsonToBase64Dev />} />
+              <Route path="/base64-encoder" element={<Base64Encoder />} />
+              <Route path="/base64-decoder" element={<Base64Decoder />} />
+              <Route path="/url-encoder" element={<UrlEncoderPage />} />
+              <Route path="/url-decoder" element={<UrlDecoderPage />} />
+              <Route path="/html-encoder" element={<HtmlEncoderPage />} />
+              <Route path="/html-decoder" element={<HtmlDecoderPage />} />
+              <Route path="/html-beautifier" element={<HtmlBeautifier />} />
+              <Route path="/css-beautifier" element={<CssBeautifier />} />
+              <Route path="/js-beautifier" element={<JsBeautifier />} />
+              <Route path="/html-minifier" element={<HtmlMinifier />} />
+              <Route path="/css-minifier" element={<CssMinifier />} />
+              <Route path="/js-minifier" element={<JsMinifier />} />
+              <Route path="/md5-generator" element={<Md5Generator />} />
+              <Route path="/sha1-generator" element={<Sha1GeneratorPage />} />
+              <Route path="/sha256-generator" element={<Sha256GeneratorPage />} />
+              <Route path="/sha512-generator" element={<Sha512GeneratorPage />} />
+              <Route path="/password-generator" element={<PasswordGenerator />} />
+              <Route path="/uuid-generator" element={<UuidGenerator />} />
+              <Route path="/text-diff-checker" element={<TextDiffChecker />} />
+              <Route path="/line-sorter" element={<LineSorter />} />
+              <Route path="/text-reverser" element={<TextReverser />} />
+              <Route path="/regex-tester" element={<RegexTester />} />
+              <Route path="/timestamp-converter" element={<TimestampConverter />} />
+              <Route path="/unix-time-converter" element={<UnixTimeConverter />} />
+              <Route path="/url-parser" element={<UrlParser />} />
+              <Route path="/user-agent-parser" element={<UserAgentParser />} />
+              <Route path="/http-header-parser" element={<HttpHeaderParser />} />
+              <Route path="/color-code-converter" element={<ColorCodeConverter />} />
+              <Route path="/lorem-ipsum-generator" element={<LoremIpsumGenerator />} />
+              <Route path="/random-string-generator" element={<RandomStringGenerator />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />
