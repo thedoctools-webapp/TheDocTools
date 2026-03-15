@@ -328,6 +328,44 @@ const App = () => (
               <Route path="/image-color-palette" element={<ImageColorPalette />} />
               <Route path="/image-format-detector" element={<ImageFormatDetector />} />
               <Route path="/image-dpi-checker" element={<ImageDpiChecker />} />
+              {/* Developer Tools */}
+              <Route path="/json-formatter" element={<JsonFormatter />} />
+              <Route path="/json-validator" element={<JsonValidator />} />
+              <Route path="/json-minifier" element={<JsonMinifier />} />
+              <Route path="/json-to-csv" element={<JsonToCsvDev />} />
+              <Route path="/json-to-xml" element={<JsonToXml />} />
+              <Route path="/json-to-yaml" element={<JsonToYaml />} />
+              <Route path="/json-to-base64" element={<JsonToBase64Dev />} />
+              <Route path="/base64-encoder" element={<Base64Encoder />} />
+              <Route path="/base64-decoder" element={<Base64Decoder />} />
+              <Route path="/url-encoder" element={<UrlEncoderPage />} />
+              <Route path="/url-decoder" element={<UrlDecoderPage />} />
+              <Route path="/html-encoder" element={<HtmlEncoderPage />} />
+              <Route path="/html-decoder" element={<HtmlDecoderPage />} />
+              <Route path="/html-beautifier" element={<HtmlBeautifier />} />
+              <Route path="/css-beautifier" element={<CssBeautifier />} />
+              <Route path="/js-beautifier" element={<JsBeautifier />} />
+              <Route path="/html-minifier" element={<HtmlMinifier />} />
+              <Route path="/css-minifier" element={<CssMinifier />} />
+              <Route path="/js-minifier" element={<JsMinifier />} />
+              <Route path="/md5-generator" element={<Md5Generator />} />
+              <Route path="/sha1-generator" element={<Sha1Generator />} />
+              <Route path="/sha256-generator" element={<Sha256Generator />} />
+              <Route path="/sha512-generator" element={<Sha512Generator />} />
+              <Route path="/password-generator" element={<PasswordGenerator />} />
+              <Route path="/uuid-generator" element={<UuidGenerator />} />
+              <Route path="/text-diff-checker" element={<TextDiffChecker />} />
+              <Route path="/line-sorter" element={<LineSorter />} />
+              <Route path="/text-reverser" element={<TextReverser />} />
+              <Route path="/regex-tester" element={<RegexTester />} />
+              <Route path="/timestamp-converter" element={<TimestampConverter />} />
+              <Route path="/unix-time-converter" element={<UnixTimeConverter />} />
+              <Route path="/url-parser" element={<UrlParser />} />
+              <Route path="/user-agent-parser" element={<UserAgentParser />} />
+              <Route path="/http-header-parser" element={<HttpHeaderParser />} />
+              <Route path="/color-code-converter" element={<ColorCodeConverter />} />
+              <Route path="/lorem-ipsum-generator" element={<LoremIpsumGenerator />} />
+              <Route path="/random-string-generator" element={<RandomStringGenerator />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />
