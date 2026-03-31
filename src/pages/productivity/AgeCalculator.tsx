@@ -1,0 +1,5 @@
+import { Clock } from "lucide-react";
+import ProductivityToolPage from "@/components/ProductivityToolPage";
+import { getAllProductivityConfigs } from "@/lib/productivityEngine";
+const cfg = getAllProductivityConfigs().find(c => c.href === "/age-calculator")!;
+export default () => <ProductivityToolPage config={{ ...cfg, icon: Clock, colorClass: "bg-tool-prod-calc" }} />;
