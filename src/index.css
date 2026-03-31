@@ -161,6 +161,13 @@
     --tool-dev-text: 25 85% 50%;
     --tool-dev-web: 195 80% 48%;
 
+    /* Productivity Tools */
+    --tool-prod-gen: 262 75% 58%;
+    --tool-prod-conv: 199 85% 48%;
+    --tool-prod-calc: 142 70% 45%;
+    --tool-prod-text: 25 85% 52%;
+    --tool-prod-misc: 340 75% 55%;
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
