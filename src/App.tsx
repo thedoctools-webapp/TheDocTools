@@ -172,6 +172,50 @@ const HttpHeaderParser = lazy(() => import("./pages/developer/HttpHeaderParser")
 const ColorCodeConverter = lazy(() => import("./pages/developer/ColorCodeConverter"));
 const LoremIpsumGenerator = lazy(() => import("./pages/developer/LoremIpsumGenerator"));
 const RandomStringGenerator = lazy(() => import("./pages/developer/RandomStringGenerator"));
+// Productivity Tools
+const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
+const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
+const RandomNumberGenerator = lazy(() => import("./pages/productivity/RandomNumberGenerator"));
+const RandomNameGenerator = lazy(() => import("./pages/productivity/RandomNameGenerator"));
+const RandomColorGenerator = lazy(() => import("./pages/productivity/RandomColorGenerator"));
+const RandomPasswordList = lazy(() => import("./pages/productivity/RandomPasswordList"));
+const RandomDateGenerator = lazy(() => import("./pages/productivity/RandomDateGenerator"));
+const UnitConverter = lazy(() => import("./pages/productivity/UnitConverter"));
+const LengthConverter = lazy(() => import("./pages/productivity/LengthConverter"));
+const WeightConverter = lazy(() => import("./pages/productivity/WeightConverter"));
+const TemperatureConverter = lazy(() => import("./pages/productivity/TemperatureConverter"));
+const AreaConverter = lazy(() => import("./pages/productivity/AreaConverter"));
+const SpeedConverter = lazy(() => import("./pages/productivity/SpeedConverter"));
+const TimeConverter = lazy(() => import("./pages/productivity/TimeConverter"));
+const DataStorageConverter = lazy(() => import("./pages/productivity/DataStorageConverter"));
+const CurrencyConverter = lazy(() => import("./pages/productivity/CurrencyConverter"));
+const PercentageCalculator = lazy(() => import("./pages/productivity/PercentageCalculator"));
+const AgeCalculator = lazy(() => import("./pages/productivity/AgeCalculator"));
+const DateDifferenceCalculator = lazy(() => import("./pages/productivity/DateDifferenceCalculator"));
+const TimeDurationCalculator = lazy(() => import("./pages/productivity/TimeDurationCalculator"));
+const LoanCalculator = lazy(() => import("./pages/productivity/LoanCalculator"));
+const BmiCalculator = lazy(() => import("./pages/productivity/BmiCalculator"));
+const DiscountCalculator = lazy(() => import("./pages/productivity/DiscountCalculator"));
+const TipCalculator = lazy(() => import("./pages/productivity/TipCalculator"));
+const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificCalculator"));
+const AverageCalculator = lazy(() => import("./pages/productivity/AverageCalculator"));
+const CharacterCounter = lazy(() => import("./pages/productivity/CharacterCounter"));
+const SentenceCounter = lazy(() => import("./pages/productivity/SentenceCounter"));
+const TextSorter = lazy(() => import("./pages/productivity/TextSorter"));
+const RemoveExtraSpaces = lazy(() => import("./pages/productivity/RemoveExtraSpaces"));
+const RemoveDuplicateWords = lazy(() => import("./pages/productivity/RemoveDuplicateWords"));
+const TextRepeater = lazy(() => import("./pages/productivity/TextRepeater"));
+const TextToList = lazy(() => import("./pages/productivity/TextToList"));
+const ListToText = lazy(() => import("./pages/productivity/ListToText"));
+const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
+const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
+const BorderRadiusGenerator = lazy(() => import("./pages/productivity/BorderRadiusGenerator"));
+const MarkdownToHtml = lazy(() => import("./pages/productivity/MarkdownToHtml"));
+const HtmlToMarkdown = lazy(() => import("./pages/productivity/HtmlToMarkdown"));
+const EmojiPicker = lazy(() => import("./pages/productivity/EmojiPicker"));
+const TimeZoneConverter = lazy(() => import("./pages/productivity/TimeZoneConverter"));
+const UuidValidator = lazy(() => import("./pages/productivity/UuidValidator"));
+const ColorPaletteGenerator = lazy(() => import("./pages/productivity/ColorPaletteGenerator"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Login = lazy(() => import("./pages/Login"));
@@ -366,6 +410,50 @@ const App = () => (
               <Route path="/color-code-converter" element={<ColorCodeConverter />} />
               <Route path="/lorem-ipsum-generator" element={<LoremIpsumGenerator />} />
               <Route path="/random-string-generator" element={<RandomStringGenerator />} />
+              {/* Productivity Tools */}
+              <Route path="/qr-code-generator" element={<QrCodeGenerator />} />
+              <Route path="/barcode-generator" element={<BarcodeGenerator />} />
+              <Route path="/random-number-generator" element={<RandomNumberGenerator />} />
+              <Route path="/random-name-generator" element={<RandomNameGenerator />} />
+              <Route path="/random-color-generator" element={<RandomColorGenerator />} />
+              <Route path="/random-password-list" element={<RandomPasswordList />} />
+              <Route path="/random-date-generator" element={<RandomDateGenerator />} />
+              <Route path="/unit-converter" element={<UnitConverter />} />
+              <Route path="/length-converter" element={<LengthConverter />} />
+              <Route path="/weight-converter" element={<WeightConverter />} />
+              <Route path="/temperature-converter" element={<TemperatureConverter />} />
+              <Route path="/area-converter" element={<AreaConverter />} />
+              <Route path="/speed-converter" element={<SpeedConverter />} />
+              <Route path="/time-converter" element={<TimeConverter />} />
+              <Route path="/data-storage-converter" element={<DataStorageConverter />} />
+              <Route path="/currency-converter" element={<CurrencyConverter />} />
+              <Route path="/percentage-calculator" element={<PercentageCalculator />} />
+              <Route path="/age-calculator" element={<AgeCalculator />} />
+              <Route path="/date-difference-calculator" element={<DateDifferenceCalculator />} />
+              <Route path="/time-duration-calculator" element={<TimeDurationCalculator />} />
+              <Route path="/loan-calculator" element={<LoanCalculator />} />
+              <Route path="/bmi-calculator" element={<BmiCalculator />} />
+              <Route path="/discount-calculator" element={<DiscountCalculator />} />
+              <Route path="/tip-calculator" element={<TipCalculator />} />
+              <Route path="/scientific-calculator" element={<ScientificCalculator />} />
+              <Route path="/average-calculator" element={<AverageCalculator />} />
+              <Route path="/character-counter" element={<CharacterCounter />} />
+              <Route path="/sentence-counter" element={<SentenceCounter />} />
+              <Route path="/text-sorter" element={<TextSorter />} />
+              <Route path="/remove-extra-spaces" element={<RemoveExtraSpaces />} />
+              <Route path="/remove-duplicate-words" element={<RemoveDuplicateWords />} />
+              <Route path="/text-repeater" element={<TextRepeater />} />
+              <Route path="/text-to-list" element={<TextToList />} />
+              <Route path="/list-to-text" element={<ListToText />} />
+              <Route path="/gradient-generator" element={<GradientGenerator />} />
+              <Route path="/css-shadow-generator" element={<CssShadowGenerator />} />
+              <Route path="/border-radius-generator" element={<BorderRadiusGenerator />} />
+              <Route path="/markdown-to-html" element={<MarkdownToHtml />} />
+              <Route path="/html-to-markdown" element={<HtmlToMarkdown />} />
+              <Route path="/emoji-picker" element={<EmojiPicker />} />
+              <Route path="/time-zone-converter" element={<TimeZoneConverter />} />
+              <Route path="/uuid-validator" element={<UuidValidator />} />
+              <Route path="/color-palette-generator" element={<ColorPaletteGenerator />} />
               {/* Auth pages */}
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />

@@ -283,6 +283,74 @@ export const categories: ToolCategory[] = [
       { title: "Random String Generator", description: "Generate cryptographically random strings", icon: Hash, colorClass: "bg-tool-dev-web", href: "/random-string-generator", tags: ["random", "string", "generate", "developer"], isNew: true },
     ],
   },
+  {
+    label: "Generators",
+    tools: [
+      { title: "QR Code Generator", description: "Generate QR codes from text or URLs", icon: Zap, colorClass: "bg-tool-prod-gen", href: "/qr-code-generator", tags: ["qr", "code", "generate", "url"], isNew: true },
+      { title: "Barcode Generator", description: "Generate barcodes from text or numbers", icon: Zap, colorClass: "bg-tool-prod-gen", href: "/barcode-generator", tags: ["barcode", "generate", "code128"], isNew: true },
+      { title: "Random Number Generator", description: "Generate random numbers within a range", icon: Hash, colorClass: "bg-tool-prod-gen", href: "/random-number-generator", tags: ["random", "number", "generate"], isNew: true },
+      { title: "Random Name Generator", description: "Generate random full names", icon: Hash, colorClass: "bg-tool-prod-gen", href: "/random-name-generator", tags: ["random", "name", "generate"], isNew: true },
+      { title: "Random Color Generator", description: "Generate random hex colors", icon: Palette, colorClass: "bg-tool-prod-gen", href: "/random-color-generator", tags: ["random", "color", "hex", "generate"], isNew: true },
+      { title: "Random Password List", description: "Generate a list of secure passwords", icon: KeyRound, colorClass: "bg-tool-prod-gen", href: "/random-password-list", tags: ["password", "list", "generate", "secure"], isNew: true },
+      { title: "Random Date Generator", description: "Generate random dates within a range", icon: Clock, colorClass: "bg-tool-prod-gen", href: "/random-date-generator", tags: ["random", "date", "generate"], isNew: true },
+    ],
+  },
+  {
+    label: "Converters",
+    tools: [
+      { title: "Unit Converter", description: "Convert between units of measurement", icon: Repeat, colorClass: "bg-tool-prod-conv", href: "/unit-converter", tags: ["unit", "convert", "measurement"], isNew: true },
+      { title: "Length Converter", description: "Convert between length units", icon: Ruler, colorClass: "bg-tool-prod-conv", href: "/length-converter", tags: ["length", "convert", "meter", "feet"], isNew: true },
+      { title: "Weight Converter", description: "Convert between weight units", icon: Repeat, colorClass: "bg-tool-prod-conv", href: "/weight-converter", tags: ["weight", "convert", "kg", "lb"], isNew: true },
+      { title: "Temperature Converter", description: "Convert Celsius, Fahrenheit, Kelvin", icon: Repeat, colorClass: "bg-tool-prod-conv", href: "/temperature-converter", tags: ["temperature", "celsius", "fahrenheit", "kelvin"], isNew: true },
+      { title: "Area Converter", description: "Convert between area units", icon: Repeat, colorClass: "bg-tool-prod-conv", href: "/area-converter", tags: ["area", "convert", "sqm", "sqft"], isNew: true },
+      { title: "Speed Converter", description: "Convert between speed units", icon: Repeat, colorClass: "bg-tool-prod-conv", href: "/speed-converter", tags: ["speed", "convert", "mph", "kmh"], isNew: true },
+      { title: "Time Converter", description: "Convert between time units", icon: Clock, colorClass: "bg-tool-prod-conv", href: "/time-converter", tags: ["time", "convert", "hours", "minutes"], isNew: true },
+      { title: "Data Storage Converter", description: "Convert B, KB, MB, GB, TB", icon: Repeat, colorClass: "bg-tool-prod-conv", href: "/data-storage-converter", tags: ["data", "storage", "bytes", "convert"], isNew: true },
+      { title: "Currency Converter", description: "Convert between currencies", icon: Repeat, colorClass: "bg-tool-prod-conv", href: "/currency-converter", tags: ["currency", "convert", "usd", "eur"], isNew: true },
+    ],
+  },
+  {
+    label: "Calculators",
+    tools: [
+      { title: "Percentage Calculator", description: "Calculate percentages quickly", icon: Repeat, colorClass: "bg-tool-prod-calc", href: "/percentage-calculator", tags: ["percentage", "calculate", "math"], isNew: true },
+      { title: "Age Calculator", description: "Calculate exact age from birth date", icon: Clock, colorClass: "bg-tool-prod-calc", href: "/age-calculator", tags: ["age", "birthday", "calculate"], isNew: true },
+      { title: "Date Difference Calculator", description: "Days between two dates", icon: Clock, colorClass: "bg-tool-prod-calc", href: "/date-difference-calculator", tags: ["date", "difference", "days", "calculate"], isNew: true },
+      { title: "Time Duration Calculator", description: "Add or subtract time durations", icon: Clock, colorClass: "bg-tool-prod-calc", href: "/time-duration-calculator", tags: ["time", "duration", "add", "calculate"], isNew: true },
+      { title: "Loan Calculator", description: "Calculate monthly loan payments", icon: Repeat, colorClass: "bg-tool-prod-calc", href: "/loan-calculator", tags: ["loan", "mortgage", "payment", "interest"], isNew: true },
+      { title: "BMI Calculator", description: "Calculate Body Mass Index", icon: Repeat, colorClass: "bg-tool-prod-calc", href: "/bmi-calculator", tags: ["bmi", "body", "mass", "health"], isNew: true },
+      { title: "Discount Calculator", description: "Calculate discounted price", icon: Repeat, colorClass: "bg-tool-prod-calc", href: "/discount-calculator", tags: ["discount", "sale", "price", "calculate"], isNew: true },
+      { title: "Tip Calculator", description: "Calculate tip and split bill", icon: Repeat, colorClass: "bg-tool-prod-calc", href: "/tip-calculator", tags: ["tip", "bill", "split", "calculate"], isNew: true },
+      { title: "Scientific Calculator", description: "Evaluate math expressions", icon: Repeat, colorClass: "bg-tool-prod-calc", href: "/scientific-calculator", tags: ["scientific", "math", "expression", "calculator"], isNew: true },
+      { title: "Average Calculator", description: "Calculate mean, median, mode", icon: Repeat, colorClass: "bg-tool-prod-calc", href: "/average-calculator", tags: ["average", "mean", "median", "mode"], isNew: true },
+    ],
+  },
+  {
+    label: "Text Utilities",
+    tools: [
+      { title: "Character Counter", description: "Count characters, words, lines", icon: AlignLeft, colorClass: "bg-tool-prod-text", href: "/character-counter", tags: ["character", "count", "words", "text"], isNew: true },
+      { title: "Sentence Counter", description: "Count sentences in text", icon: AlignLeft, colorClass: "bg-tool-prod-text", href: "/sentence-counter", tags: ["sentence", "count", "text"], isNew: true },
+      { title: "Text Sorter", description: "Sort lines alphabetically", icon: ArrowUpDown, colorClass: "bg-tool-prod-text", href: "/text-sorter", tags: ["sort", "text", "alphabetical"], isNew: true },
+      { title: "Remove Extra Spaces", description: "Clean up extra whitespace", icon: Eraser, colorClass: "bg-tool-prod-text", href: "/remove-extra-spaces", tags: ["spaces", "whitespace", "clean", "text"], isNew: true },
+      { title: "Remove Duplicate Words", description: "Remove duplicate words", icon: Copy, colorClass: "bg-tool-prod-text", href: "/remove-duplicate-words", tags: ["duplicate", "words", "remove", "text"], isNew: true },
+      { title: "Text Repeater", description: "Repeat text multiple times", icon: Repeat, colorClass: "bg-tool-prod-text", href: "/text-repeater", tags: ["repeat", "text", "multiply"], isNew: true },
+      { title: "Text to List", description: "Convert text to numbered list", icon: AlignLeft, colorClass: "bg-tool-prod-text", href: "/text-to-list", tags: ["text", "list", "numbered", "convert"], isNew: true },
+      { title: "List to Text", description: "Convert lists to plain text", icon: AlignLeft, colorClass: "bg-tool-prod-text", href: "/list-to-text", tags: ["list", "text", "plain", "convert"], isNew: true },
+    ],
+  },
+  {
+    label: "Misc Utilities",
+    tools: [
+      { title: "Color Palette Generator", description: "Generate harmonious color palettes", icon: Palette, colorClass: "bg-tool-prod-misc", href: "/color-palette-generator", tags: ["color", "palette", "generate", "design"], isNew: true },
+      { title: "Gradient Generator", description: "Generate CSS gradient code", icon: Palette, colorClass: "bg-tool-prod-misc", href: "/gradient-generator", tags: ["gradient", "css", "generate", "design"], isNew: true },
+      { title: "CSS Shadow Generator", description: "Generate box-shadow CSS code", icon: Palette, colorClass: "bg-tool-prod-misc", href: "/css-shadow-generator", tags: ["shadow", "css", "box-shadow", "generate"], isNew: true },
+      { title: "Border Radius Generator", description: "Generate border-radius CSS", icon: Palette, colorClass: "bg-tool-prod-misc", href: "/border-radius-generator", tags: ["border", "radius", "css", "generate"], isNew: true },
+      { title: "Markdown to HTML", description: "Convert Markdown to HTML", icon: Code, colorClass: "bg-tool-prod-misc", href: "/markdown-to-html", tags: ["markdown", "html", "convert"], isNew: true },
+      { title: "HTML to Markdown", description: "Convert HTML to Markdown", icon: Code, colorClass: "bg-tool-prod-misc", href: "/html-to-markdown", tags: ["html", "markdown", "convert"], isNew: true },
+      { title: "Emoji Picker", description: "Browse and copy emojis", icon: Zap, colorClass: "bg-tool-prod-misc", href: "/emoji-picker", tags: ["emoji", "copy", "browse"], isNew: true },
+      { title: "Time Zone Converter", description: "Convert time between zones", icon: Clock, colorClass: "bg-tool-prod-misc", href: "/time-zone-converter", tags: ["timezone", "convert", "time", "zone"], isNew: true },
+      { title: "UUID Validator", description: "Validate UUID format and version", icon: Hash, colorClass: "bg-tool-prod-misc", href: "/uuid-validator", tags: ["uuid", "validate", "format"], isNew: true },
+    ],
+  },
 ];
 
 export const allTools = categories.flatMap((category) => category.tools);
@@ -297,4 +365,5 @@ export const filterCategories = [
   { label: "Text Tools", value: "text", match: ["Text Tools"] },
   { label: "PowerPoint", value: "ppt", match: ["PowerPoint Tools"] },
   { label: "Developer", value: "dev", match: ["JSON Tools", "Encoding Tools", "Code Formatters", "Hash & Security", "Text Processing", "Web Utilities"] },
+  { label: "Productivity", value: "productivity", match: ["Generators", "Converters", "Calculators", "Text Utilities", "Misc Utilities"] },
 ];
