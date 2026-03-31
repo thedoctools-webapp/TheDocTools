@@ -94,6 +94,11 @@ export default {
           "dev-hash": "hsl(var(--tool-dev-hash))",
           "dev-text": "hsl(var(--tool-dev-text))",
           "dev-web": "hsl(var(--tool-dev-web))",
+          "prod-gen": "hsl(var(--tool-prod-gen))",
+          "prod-conv": "hsl(var(--tool-prod-conv))",
+          "prod-calc": "hsl(var(--tool-prod-calc))",
+          "prod-text": "hsl(var(--tool-prod-text))",
+          "prod-misc": "hsl(var(--tool-prod-misc))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
