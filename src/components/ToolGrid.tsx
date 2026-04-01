@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Search, Sparkles, Star, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ToolCard from "./ToolCard";
-import { allTools, filterCategories } from "@/lib/toolCategories";
+import { allTools, categories, filterCategories } from "@/lib/toolCategories";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useFavoriteTools } from "@/hooks/useFavoriteTools";
