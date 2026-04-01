@@ -89,7 +89,7 @@ const TestimonialsSection = () => {
             Loved by millions worldwide
           </h2>
           <p className="mt-4 text-muted-foreground">
-            See what our users are saying about iLovePDF
+            See what our users are saying about DocTools
           </p>
         </motion.div>
 
