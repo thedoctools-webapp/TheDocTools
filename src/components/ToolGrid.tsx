@@ -34,11 +34,10 @@ const ToolGrid = () => {
     if (activeFilter !== "all") {
       const filterDef = filterCategories.find((f) => f.value === activeFilter);
       if (filterDef?.match) {
-        const { categories } = require("@/lib/toolCategories");
-        const matchingCategories = categories.filter((c: any) =>
+        const matchingCategories = categories.filter((c) =>
           filterDef.match!.includes(c.label)
         );
-        tools = matchingCategories.flatMap((c: any) => c.tools);
+        tools = matchingCategories.flatMap((c) => c.tools);
       }
     }
 
