@@ -30,7 +30,7 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0,
       className="group"
     >
       <Link to={href} className="block h-full">
-        <div className="relative flex h-full flex-col gap-3 overflow-hidden rounded-xl border bg-card p-5 transition-all duration-300 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/20">
+        <div className="relative flex h-full flex-col gap-3 overflow-hidden rounded-xl border bg-card p-5 transition-all duration-[250ms] hover:shadow-xl hover:shadow-primary/5 glow-ring">
           {/* Gradient background overlay */}
           <div
             className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

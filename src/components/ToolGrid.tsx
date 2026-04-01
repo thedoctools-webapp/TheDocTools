@@ -1,21 +1,36 @@
 import { useState, useMemo } from "react";
-import { Search, Sparkles } from "lucide-react";
+import { Search, Sparkles, Star, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ToolCard from "./ToolCard";
 import { allTools, categories, filterCategories } from "@/lib/toolCategories";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useFavoriteTools } from "@/hooks/useFavoriteTools";
+import { useRecentTools } from "@/hooks/useRecentTools";
 
 const ToolGrid = () => {
   const [search, setSearch] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
   const [showPopular, setShowPopular] = useState(false);
+  const [showFavorites, setShowFavorites] = useState(false);
+  const [showRecent, setShowRecent] = useState(false);
+  const { favorites, isFavorite } = useFavoriteTools();
+  const { recentHrefs } = useRecentTools();
 
   const filteredTools = useMemo(() => {
     let tools = allTools;
 
-    // Category filter
+    if (showFavorites) {
+      tools = tools.filter((t) => favorites.includes(t.href));
+      return tools;
+    }
+
+    if (showRecent) {
+      return recentHrefs
+        .map((href) => allTools.find((t) => t.href === href))
+        .filter(Boolean) as typeof allTools;
+    }
+
     if (activeFilter !== "all") {
       const filterDef = filterCategories.find((f) => f.value === activeFilter);
       if (filterDef?.match) {
@@ -26,12 +41,10 @@ const ToolGrid = () => {
       }
     }
 
-    // Popular filter
     if (showPopular) {
       tools = tools.filter((t) => t.isPopular);
     }
 
-    // Search filter
     if (search.trim()) {
       const q = search.toLowerCase().trim();
       tools = tools.filter(
@@ -43,12 +56,27 @@ const ToolGrid = () => {
     }
 
     return tools;
-  }, [search, activeFilter, showPopular]);
+  }, [search, activeFilter, showPopular, showFavorites, showRecent, favorites, recentHrefs]);
+
+  const handleSpecialFilter = (type: "favorites" | "recent" | "popular") => {
+    if (type === "favorites") {
+      setShowFavorites(!showFavorites);
+      setShowRecent(false);
+      setShowPopular(false);
+    } else if (type === "recent") {
+      setShowRecent(!showRecent);
+      setShowFavorites(false);
+      setShowPopular(false);
+    } else {
+      setShowPopular(!showPopular);
+      setShowFavorites(false);
+      setShowRecent(false);
+    }
+  };
 
   return (
     <section id="tools" className="py-20">
       <div className="container max-w-6xl">
-        {/* Section heading */}
         <div className="mb-10 text-center">
           <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
             All Tools
@@ -74,10 +102,14 @@ const ToolGrid = () => {
           {filterCategories.map((filter) => (
             <button
               key={filter.value}
-              onClick={() => setActiveFilter(filter.value)}
+              onClick={() => {
+                setActiveFilter(filter.value);
+                setShowFavorites(false);
+                setShowRecent(false);
+              }}
               className={cn(
                 "rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
-                activeFilter === filter.value
+                activeFilter === filter.value && !showFavorites && !showRecent
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
               )}
@@ -86,10 +118,11 @@ const ToolGrid = () => {
             </button>
           ))}
 
+          {/* Special filters */}
           <button
-            onClick={() => setShowPopular(!showPopular)}
+            onClick={() => handleSpecialFilter("popular")}
             className={cn(
-              "ml-2 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
+              "ml-1 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
               showPopular
                 ? "bg-amber-500/20 text-amber-600 dark:text-amber-400"
                 : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
@@ -98,6 +131,36 @@ const ToolGrid = () => {
             <Sparkles className="h-3.5 w-3.5" />
             Popular
           </button>
+
+          {favorites.length > 0 && (
+            <button
+              onClick={() => handleSpecialFilter("favorites")}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
+                showFavorites
+                  ? "bg-rose-500/20 text-rose-600 dark:text-rose-400"
+                  : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+              )}
+            >
+              <Star className="h-3.5 w-3.5" />
+              Favorites
+            </button>
+          )}
+
+          {recentHrefs.length > 0 && (
+            <button
+              onClick={() => handleSpecialFilter("recent")}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
+                showRecent
+                  ? "bg-blue-500/20 text-blue-600 dark:text-blue-400"
+                  : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+              )}
+            >
+              <Clock className="h-3.5 w-3.5" />
+              Recent
+            </button>
+          )}
         </div>
 
         {/* Tool grid */}
@@ -110,7 +173,7 @@ const ToolGrid = () => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.2, delay: index * 0.015 }}
+                transition={{ duration: 0.2, delay: index * 0.01 }}
               >
                 <ToolCard {...tool} delay={0} />
               </motion.div>
@@ -118,7 +181,6 @@ const ToolGrid = () => {
           </AnimatePresence>
         </div>
 
-        {/* Empty state */}
         {filteredTools.length === 0 && (
           <motion.div
             initial={{ opacity: 0, y: 10 }}

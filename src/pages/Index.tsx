@@ -1,11 +1,11 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
+import CategoryCardsGrid from "@/components/CategoryCardsGrid";
+import PopularToolsRow from "@/components/PopularToolsRow";
+import UseCaseSection from "@/components/UseCaseSection";
 import StatsBar from "@/components/StatsBar";
 import ToolGrid from "@/components/ToolGrid";
-import WorkYourWaySection from "@/components/WorkYourWaySection";
-import PremiumSection from "@/components/PremiumSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import ILoveIMGSection from "@/components/ILoveIMGSection";
 import TrustSection from "@/components/TrustSection";
 import Footer from "@/components/Footer";
 
@@ -15,12 +15,12 @@ const Index = () => {
       <Header />
       <main className="flex-1">
         <HeroSection />
-        <StatsBar />
+        <CategoryCardsGrid />
+        <PopularToolsRow />
+        <UseCaseSection />
         <ToolGrid />
-        <WorkYourWaySection />
-        <PremiumSection />
+        <StatsBar />
         <TestimonialsSection />
-        <ILoveIMGSection />
         <TrustSection />
       </main>
       <Footer />

@@ -14,7 +14,7 @@ const testimonials = [
     company: "TechCorp",
     avatar: "https://i.pravatar.cc/100?img=1",
     content:
-      "iLovePDF has completely transformed our document workflow. We save hours every week on PDF tasks that used to be tedious.",
+      "DocTools has completely transformed our document workflow. We save hours every week on file tasks that used to be tedious.",
     rating: 5,
   },
   {
@@ -89,7 +89,7 @@ const TestimonialsSection = () => {
             Loved by millions worldwide
           </h2>
           <p className="mt-4 text-muted-foreground">
-            See what our users are saying about iLovePDF
+            See what our users are saying about DocTools
           </p>
         </motion.div>
 
