@@ -1,7 +1,8 @@
-import { useCallback, useRef, useState } from "react";
-import { Upload, FileText, Image, AlertCircle } from "lucide-react";
+import { useCallback, useRef, useState, useEffect } from "react";
+import { Upload, FileText, Image, AlertCircle, Clipboard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 
 interface FileUploadZoneProps {
   accept: string;
@@ -52,6 +53,29 @@ const FileUploadZone = ({
     [handleFiles]
   );
 
+  // Paste from clipboard
+  useEffect(() => {
+    const handlePaste = (e: ClipboardEvent) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const files: File[] = [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].kind === "file") {
+          const file = items[i].getAsFile();
+          if (file) files.push(file);
+        }
+      }
+      if (files.length > 0) {
+        e.preventDefault();
+        handleFiles(new DataTransfer().files); // trigger through our handler
+        onFilesSelected(files.slice(0, maxFiles));
+        toast.success("File pasted from clipboard!");
+      }
+    };
+    document.addEventListener("paste", handlePaste);
+    return () => document.removeEventListener("paste", handlePaste);
+  }, [handleFiles, onFilesSelected, maxFiles]);
+
   const isImage = accept.includes("image");
 
   return (
@@ -80,6 +104,7 @@ const FileUploadZone = ({
           multiple={multiple}
           className="hidden"
           onChange={(e) => handleFiles(e.target.files)}
+          capture={isImage ? "environment" : undefined}
         />
 
         <motion.div
@@ -101,6 +126,10 @@ const FileUploadZone = ({
           <p className="text-lg font-semibold text-foreground">{label}</p>
           <p className="mt-1 text-sm text-muted-foreground">
             {sublabel || `or click to browse · Max ${maxSizeMB}MB per file`}
+          </p>
+          <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground/60">
+            <Clipboard className="h-3 w-3" />
+            Paste from clipboard supported
           </p>
         </div>
       </motion.div>
