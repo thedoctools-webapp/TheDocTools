@@ -1,6 +1,6 @@
 import { Crop } from "lucide-react";
-import { useState, useCallback, useRef, useEffect } from "react";
-import { Download, RotateCw } from "lucide-react";
+import { useState, useCallback, useRef } from "react";
+import { Download, RotateCw, Grid3X3 } from "lucide-react";
 import { saveAs } from "file-saver";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -10,6 +10,17 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+
+const ASPECT_RATIOS = [
+  { label: "Free", value: null },
+  { label: "1:1", value: 1 },
+  { label: "16:9", value: 16 / 9 },
+  { label: "4:3", value: 4 / 3 },
+  { label: "3:2", value: 3 / 2 },
+  { label: "9:16", value: 9 / 16 },
+  { label: "2:3", value: 2 / 3 },
+];
 
 const ImageCropper = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -21,6 +32,8 @@ const ImageCropper = () => {
   const [cropH, setCropH] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [aspectRatio, setAspectRatio] = useState<number | null>(null);
+  const [showGrid, setShowGrid] = useState(true);
   const imgDisplayRef = useRef<HTMLImageElement>(null);
   const [processing, setProcessing] = useState(false);
 
@@ -31,11 +44,7 @@ const ImageCropper = () => {
     setFile(f);
     setPreviewUrl(url);
     const img = new window.Image();
-    img.onload = () => {
-      setImgEl(img);
-      setCropX(0); setCropY(0);
-      setCropW(img.width); setCropH(img.height);
-    };
+    img.onload = () => { setImgEl(img); setCropX(0); setCropY(0); setCropW(img.width); setCropH(img.height); };
     img.src = url;
   }, []);
 
@@ -44,9 +53,10 @@ const ImageCropper = () => {
     return imgDisplayRef.current.clientWidth / imgEl.width;
   };
 
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handlePointerDown = (e: React.PointerEvent) => {
     const rect = imgDisplayRef.current?.getBoundingClientRect();
     if (!rect) return;
+    (e.target as HTMLElement).setPointerCapture(e.pointerId);
     const scale = getScale();
     setIsDragging(true);
     const x = (e.clientX - rect.left) / scale;
@@ -56,19 +66,24 @@ const ImageCropper = () => {
     setCropW(0); setCropH(0);
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging || !imgDisplayRef.current) return;
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (!isDragging || !imgDisplayRef.current || !imgEl) return;
     const rect = imgDisplayRef.current.getBoundingClientRect();
     const scale = getScale();
-    const x = (e.clientX - rect.left) / scale;
-    const y = (e.clientY - rect.top) / scale;
-    setCropW(Math.round(Math.abs(x - dragStart.x)));
-    setCropH(Math.round(Math.abs(y - dragStart.y)));
+    const x = Math.max(0, Math.min(imgEl.width, (e.clientX - rect.left) / scale));
+    const y = Math.max(0, Math.min(imgEl.height, (e.clientY - rect.top) / scale));
+    let w = Math.abs(x - dragStart.x);
+    let h = Math.abs(y - dragStart.y);
+    if (aspectRatio) {
+      h = w / aspectRatio;
+    }
+    setCropW(Math.round(w));
+    setCropH(Math.round(h));
     setCropX(Math.round(Math.min(x, dragStart.x)));
     setCropY(Math.round(Math.min(y, dragStart.y)));
   };
 
-  const handleMouseUp = () => setIsDragging(false);
+  const handlePointerUp = () => setIsDragging(false);
 
   const handleDownload = () => {
     if (!imgEl || !file) return;
@@ -88,7 +103,7 @@ const ImageCropper = () => {
   const scale = getScale();
 
   return (
-    <ToolPageLayout title="Image Cropper" description="Crop images with a visual selection tool. Drag to select the area you want to keep." icon={Crop} colorClass="bg-tool-image-crop">
+    <ToolPageLayout title="Image Cropper" description="Crop images with aspect ratio presets, rule-of-thirds grid, and touch support" icon={Crop} colorClass="bg-tool-image-crop">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" />
@@ -96,15 +111,77 @@ const ImageCropper = () => {
           <div className="space-y-6">
             <Card className="border-border/50 bg-card/50 overflow-hidden">
               <CardContent className="p-4">
-                <div className="relative inline-block cursor-crosshair select-none" onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp} onMouseLeave={handleMouseUp}>
+                <div
+                  className="relative inline-block cursor-crosshair select-none"
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  style={{ touchAction: "none" }}
+                >
                   <img ref={imgDisplayRef} src={previewUrl!} alt="Preview" className="max-h-[400px] max-w-full rounded-lg" draggable={false} />
+                  {/* Dark overlay outside crop */}
                   {cropW > 0 && cropH > 0 && (
-                    <div className="absolute border-2 border-primary bg-primary/10 pointer-events-none"
-                      style={{ left: cropX * scale, top: cropY * scale, width: cropW * scale, height: cropH * scale }} />
+                    <>
+                      <div className="absolute inset-0 bg-black/40 pointer-events-none rounded-lg" />
+                      <div
+                        className="absolute border-2 border-primary pointer-events-none"
+                        style={{ left: cropX * scale, top: cropY * scale, width: cropW * scale, height: cropH * scale, boxShadow: "0 0 0 9999px transparent" }}
+                      >
+                        {/* Clear the crop area */}
+                        <div className="absolute inset-0 bg-white mix-blend-destination-out" />
+                      </div>
+                      {/* Clear crop area overlay */}
+                      <div
+                        className="absolute pointer-events-none overflow-hidden rounded-lg"
+                        style={{ left: cropX * scale, top: cropY * scale, width: cropW * scale, height: cropH * scale }}
+                      >
+                        <img
+                          src={previewUrl!}
+                          alt=""
+                          className="max-h-[400px] max-w-full"
+                          style={{ marginLeft: -(cropX * scale), marginTop: -(cropY * scale) }}
+                          draggable={false}
+                        />
+                      </div>
+                      {/* Rule of thirds grid */}
+                      {showGrid && (
+                        <div className="absolute pointer-events-none" style={{ left: cropX * scale, top: cropY * scale, width: cropW * scale, height: cropH * scale }}>
+                          <div className="absolute top-1/3 left-0 right-0 h-px bg-white/40" />
+                          <div className="absolute top-2/3 left-0 right-0 h-px bg-white/40" />
+                          <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/40" />
+                          <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/40" />
+                        </div>
+                      )}
+                      {/* Size indicator */}
+                      <div className="absolute pointer-events-none text-[10px] font-mono text-white bg-black/60 px-1.5 py-0.5 rounded" style={{ left: cropX * scale + 4, top: cropY * scale + 4 }}>
+                        {cropW} x {cropH}
+                      </div>
+                    </>
                   )}
                 </div>
               </CardContent>
             </Card>
+
+            {/* Aspect ratio presets */}
+            <div className="flex flex-wrap gap-2 items-center">
+              <span className="text-sm font-medium text-muted-foreground">Ratio:</span>
+              {ASPECT_RATIOS.map((ar) => (
+                <Button
+                  key={ar.label}
+                  variant="outline"
+                  size="sm"
+                  className={cn("h-8 text-xs", aspectRatio === ar.value && "border-primary bg-primary/10 text-primary")}
+                  onClick={() => setAspectRatio(ar.value)}
+                >
+                  {ar.label}
+                </Button>
+              ))}
+              <Button variant="ghost" size="sm" className="h-8 text-xs ml-2" onClick={() => setShowGrid(!showGrid)}>
+                <Grid3X3 className="h-3 w-3 mr-1" />
+                {showGrid ? "Hide Grid" : "Show Grid"}
+              </Button>
+            </div>
+
             <Card className="border-border/50 bg-card/50">
               <CardContent className="p-4 flex flex-wrap gap-4 items-center">
                 <div className="flex items-center gap-2"><span className="text-sm text-muted-foreground">X:</span><Input type="number" value={cropX} onChange={(e) => setCropX(Number(e.target.value))} className="w-20" /></div>
@@ -113,6 +190,7 @@ const ImageCropper = () => {
                 <div className="flex items-center gap-2"><span className="text-sm text-muted-foreground">H:</span><Input type="number" value={cropH} onChange={(e) => setCropH(Number(e.target.value))} className="w-20" /></div>
               </CardContent>
             </Card>
+
             <div className="flex gap-3 justify-center">
               <Button variant="outline" onClick={reset}>Choose Another</Button>
               <Button onClick={handleDownload} disabled={processing}>
@@ -121,7 +199,7 @@ const ImageCropper = () => {
             </div>
           </div>
         )}
-        <HowToUseSection steps={["Upload your image", "Drag to select crop area or enter dimensions", "Click Download to save the cropped image"]} />
+        <HowToUseSection steps={["Upload your image", "Select aspect ratio preset or drag freely", "Toggle rule-of-thirds grid for composition", "Enter precise dimensions or drag to select", "Download the cropped image"]} />
         <FAQSection toolName="Image Cropper" />
         <RelatedToolsGrid currentToolHref="/image-cropper" />
       </div>
