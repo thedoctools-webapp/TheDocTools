@@ -1,14 +1,16 @@
 import { useState, useCallback, useRef, useEffect } from "react";
-import { Download, RotateCw, LucideIcon } from "lucide-react";
+import { Download, RotateCw, LucideIcon, Undo2, Redo2 } from "lucide-react";
 import { saveAs } from "file-saver";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
+import ImageCompare from "@/components/ImageCompare";
 import HowToUseSection from "@/components/HowToUseSection";
 import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export interface EditControl {
   label: string;
@@ -39,8 +41,33 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
     return v;
   });
   const [processing, setProcessing] = useState(false);
+  const [showCompare, setShowCompare] = useState(false);
+  const [resultUrl, setResultUrl] = useState<string | null>(null);
+  const [outputFormat, setOutputFormat] = useState<"png" | "jpeg" | "webp">("png");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+
+  // Undo/Redo
+  const [history, setHistory] = useState<Record<string, number>[]>([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
+
+  const pushHistory = useCallback((vals: Record<string, number>) => {
+    setHistory(prev => [...prev.slice(0, historyIndex + 1), vals].slice(-10));
+    setHistoryIndex(prev => Math.min(prev + 1, 9));
+  }, [historyIndex]);
+
+  const undo = () => {
+    if (historyIndex > 0) {
+      setHistoryIndex(historyIndex - 1);
+      setValues(history[historyIndex - 1]);
+    }
+  };
+  const redo = () => {
+    if (historyIndex < history.length - 1) {
+      setHistoryIndex(historyIndex + 1);
+      setValues(history[historyIndex + 1]);
+    }
+  };
 
   const handleFile = useCallback((files: File[]) => {
     const f = files[0];
@@ -51,7 +78,11 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
     const img = new window.Image();
     img.onload = () => { imgRef.current = img; };
     img.src = url;
-  }, []);
+    const defaultVals: Record<string, number> = {};
+    controls.forEach((c) => (defaultVals[c.key] = c.defaultValue));
+    setHistory([defaultVals]);
+    setHistoryIndex(0);
+  }, [controls]);
 
   // Live preview
   useEffect(() => {
@@ -64,29 +95,48 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     processImage(ctx, img, canvas, values);
+    // Update result URL for comparison
+    canvas.toBlob((blob) => {
+      if (blob) {
+        if (resultUrl) URL.revokeObjectURL(resultUrl);
+        setResultUrl(URL.createObjectURL(blob));
+      }
+    });
   }, [values, file, processImage]);
 
   const updateValue = (key: string, val: number) => {
-    setValues((prev) => ({ ...prev, [key]: val }));
+    const newValues = { ...values, [key]: val };
+    setValues(newValues);
+  };
+
+  const commitValue = () => {
+    pushHistory(values);
   };
 
   const handleDownload = () => {
     if (!canvasRef.current || !file) return;
     setProcessing(true);
+    const mime = `image/${outputFormat}`;
+    const quality = outputFormat === "png" ? undefined : 0.92;
     canvasRef.current.toBlob((blob) => {
-      if (blob) saveAs(blob, file.name.replace(/\.[^.]+$/, `-edited.png`));
+      const ext = outputFormat === "jpeg" ? "jpg" : outputFormat;
+      if (blob) saveAs(blob, file.name.replace(/\.[^.]+$/, `-edited.${ext}`));
       setProcessing(false);
-    }, "image/png");
+    }, mime, quality);
   };
 
   const reset = () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
     setFile(null);
     setPreviewUrl(null);
+    setResultUrl(null);
     imgRef.current = null;
     const v: Record<string, number> = {};
     controls.forEach((c) => (v[c.key] = c.defaultValue));
     setValues(v);
+    setHistory([]);
+    setHistoryIndex(-1);
   };
 
   return (
@@ -96,21 +146,55 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" sublabel="Supports JPG, PNG, WEBP, GIF, BMP" />
         ) : (
           <div className="space-y-6">
-            <Card className="border-border/50 bg-card/50 overflow-hidden">
-              <CardContent className="p-4 flex justify-center">
-                <canvas ref={canvasRef} className="max-h-[400px] max-w-full rounded-lg object-contain" style={{ imageRendering: "auto" }} />
-              </CardContent>
-            </Card>
+            {/* Canvas / Comparison View */}
+            {showCompare && previewUrl && resultUrl ? (
+              <ImageCompare originalSrc={previewUrl} processedSrc={resultUrl} />
+            ) : (
+              <Card className="border-border/50 bg-card/50 overflow-hidden">
+                <CardContent className="p-4 flex justify-center">
+                  <canvas ref={canvasRef} className="max-h-[400px] max-w-full rounded-lg object-contain" style={{ imageRendering: "auto" }} />
+                </CardContent>
+              </Card>
+            )}
 
+            {/* Toolbar */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <Button variant="ghost" size="sm" onClick={undo} disabled={historyIndex <= 0} className="h-8">
+                <Undo2 className="h-4 w-4" />
+              </Button>
+              <Button variant="ghost" size="sm" onClick={redo} disabled={historyIndex >= history.length - 1} className="h-8">
+                <Redo2 className="h-4 w-4" />
+              </Button>
+              <div className="w-px h-6 bg-border mx-1" />
+              <Button variant={showCompare ? "secondary" : "ghost"} size="sm" className="h-8 text-xs" onClick={() => setShowCompare(!showCompare)}>
+                Compare
+              </Button>
+              <div className="ml-auto flex gap-1 rounded-lg border border-border overflow-hidden">
+                {(["png", "jpeg", "webp"] as const).map((fmt) => (
+                  <button key={fmt} onClick={() => setOutputFormat(fmt)} className={cn("px-2.5 py-1 text-xs font-medium transition-colors", outputFormat === fmt ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-muted")}>
+                    {fmt.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Controls */}
             <Card className="border-border/50 bg-card/50">
               <CardContent className="p-6 space-y-5">
                 {controls.map((c) => (
                   <div key={c.key} className="space-y-2">
                     <div className="flex items-center justify-between">
                       <label className="text-sm font-medium text-foreground">{c.label}</label>
-                      <span className="text-sm text-muted-foreground">{values[c.key]}{c.unit || ""}</span>
+                      <span className="text-sm font-mono text-muted-foreground">{values[c.key]}{c.unit || ""}</span>
                     </div>
-                    <Slider value={[values[c.key]]} onValueChange={([v]) => updateValue(c.key, v)} min={c.min} max={c.max} step={c.step} />
+                    <Slider
+                      value={[values[c.key]]}
+                      onValueChange={([v]) => updateValue(c.key, v)}
+                      onValueCommit={() => commitValue()}
+                      min={c.min}
+                      max={c.max}
+                      step={c.step}
+                    />
                   </div>
                 ))}
               </CardContent>
@@ -125,7 +209,7 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
           </div>
         )}
 
-        <HowToUseSection steps={["Upload your image", "Adjust the settings using the sliders", "Preview the result in real-time", "Download the processed image"]} />
+        <HowToUseSection steps={["Upload your image", "Adjust settings with sliders (undo/redo available)", "Toggle Compare to see before/after", "Select output format and download"]} />
         <FAQSection toolName={title} />
         <RelatedToolsGrid currentToolHref={href} />
       </div>
