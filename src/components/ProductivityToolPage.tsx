@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import FAQSection from "@/components/FAQSection";
@@ -7,9 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Copy, Download, RotateCcw } from "lucide-react";
+import { Copy, Download, RotateCcw, ArrowUpDown, Zap } from "lucide-react";
 import type { ToolConfig, ToolInput } from "@/lib/productivityEngine";
 
 interface ProductivityToolPageProps {
@@ -25,12 +26,13 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
   const [result, setResult] = useState<string | null>(null);
   const [htmlResult, setHtmlResult] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [liveMode, setLiveMode] = useState(false);
 
   const updateInput = useCallback((key: string, value: any) => {
     setInputs(prev => ({ ...prev, [key]: value }));
   }, []);
 
-  const handleProcess = async () => {
+  const runProcess = useCallback(async () => {
     setLoading(true);
     try {
       const output = await config.process(inputs);
@@ -41,13 +43,27 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
         setHtmlResult(output.html);
         setResult(null);
       }
-      toast.success("Done!");
-    } catch (err) {
-      toast.error("Processing failed");
+      if (!liveMode) toast.success("Done!");
+    } catch {
+      if (!liveMode) toast.error("Processing failed");
     } finally {
       setLoading(false);
     }
-  };
+  }, [config, inputs, liveMode]);
+
+  // Live mode: auto-process on input change
+  useEffect(() => {
+    if (!liveMode) return;
+    const hasInput = config.inputs.some(i => {
+      const v = inputs[i.key];
+      return v !== "" && v !== undefined && v !== null;
+    });
+    if (!hasInput) return;
+    const timer = setTimeout(runProcess, 200);
+    return () => clearTimeout(timer);
+  }, [inputs, liveMode, runProcess, config.inputs]);
+
+  const handleProcess = () => runProcess();
 
   const handleCopy = () => {
     if (result) {
@@ -74,6 +90,17 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
     setInputs(defaults);
     setResult(null);
     setHtmlResult(null);
+  };
+
+  // Detect if this is a converter tool (has from/to select inputs)
+  const isConverter = config.inputs.some(i => i.key === "from") && config.inputs.some(i => i.key === "to");
+
+  const handleSwap = () => {
+    if (isConverter) {
+      const from = inputs.from;
+      const to = inputs.to;
+      setInputs(prev => ({ ...prev, from: to, to: from }));
+    }
   };
 
   const renderInput = (input: ToolInput) => {
@@ -130,30 +157,49 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
   return (
     <ToolPageLayout title={config.name} description={config.description} icon={config.icon} colorClass={config.colorClass}>
       <div className="space-y-6 py-6">
+        {/* Live mode toggle */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Zap className="h-4 w-4 text-muted-foreground" />
+            <Label htmlFor="live-mode" className="text-sm text-muted-foreground cursor-pointer">Live preview</Label>
+          </div>
+          <Switch id="live-mode" checked={liveMode} onCheckedChange={setLiveMode} />
+        </div>
+
         {/* Inputs */}
         <div className="grid gap-4">
-          {config.inputs.map(input => (
+          {config.inputs.map((input, idx) => (
             <div key={input.key} className="space-y-1.5">
-              <Label className="text-sm font-medium">{input.label}</Label>
+              <div className="flex items-center justify-between">
+                <Label className="text-sm font-medium">{input.label}</Label>
+                {/* Swap button between from/to */}
+                {isConverter && input.key === "from" && (
+                  <Button variant="ghost" size="sm" className="h-7 px-2" onClick={handleSwap} title="Swap from/to">
+                    <ArrowUpDown className="h-3.5 w-3.5" />
+                  </Button>
+                )}
+              </div>
               {renderInput(input)}
             </div>
           ))}
         </div>
 
         {/* Action buttons */}
-        <div className="flex items-center gap-2">
-          <Button onClick={handleProcess} disabled={loading}>
-            {loading ? "Processing..." : config.processLabel || "Process"}
-          </Button>
-          <Button variant="outline" size="icon" onClick={handleReset} title="Reset">
-            <RotateCcw className="h-4 w-4" />
-          </Button>
-        </div>
+        {!liveMode && (
+          <div className="flex items-center gap-2">
+            <Button onClick={handleProcess} disabled={loading}>
+              {loading ? "Processing..." : config.processLabel || "Process"}
+            </Button>
+            <Button variant="outline" size="icon" onClick={handleReset} title="Reset">
+              <RotateCcw className="h-4 w-4" />
+            </Button>
+          </div>
+        )}
 
         {/* Result */}
         {result && (
           <div className="space-y-3">
-            <div className="rounded-lg border bg-muted/50 p-4">
+            <div className="rounded-xl border bg-muted/30 p-4 backdrop-blur-sm">
               <pre className="whitespace-pre-wrap text-sm font-mono">{result}</pre>
             </div>
             <div className="flex gap-2">
@@ -168,7 +214,7 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
         )}
 
         {htmlResult && (
-          <div className="rounded-lg border bg-muted/50 p-4">
+          <div className="rounded-xl border bg-muted/30 p-4 backdrop-blur-sm">
             <div dangerouslySetInnerHTML={{ __html: htmlResult }} />
           </div>
         )}
@@ -176,7 +222,7 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
 
       <HowToUseSection steps={[
         "Enter your input data in the fields above",
-        "Configure any options or settings",
+        "Toggle live preview for instant results",
         `Click "${config.processLabel || "Process"}" to run the tool`,
         "Copy or download your result",
       ]} />

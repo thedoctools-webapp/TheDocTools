@@ -1,12 +1,5 @@
-import { useState } from "react";
 import { Code } from "lucide-react";
-import ToolPageLayout from "@/components/ToolPageLayout";
-import RelatedToolsGrid from "@/components/RelatedToolsGrid";
-import FAQSection from "@/components/FAQSection";
-import HowToUseSection from "@/components/HowToUseSection";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { toast } from "sonner";
+import DevToolLayout from "@/components/DevToolLayout";
 
 const beautifyHtml = (html: string, indent = "  "): string => {
   let result = "";
@@ -24,36 +17,21 @@ const beautifyHtml = (html: string, indent = "  "): string => {
   return result.trim();
 };
 
-const HtmlBeautifier = () => {
-  const [input, setInput] = useState("");
-  const [output, setOutput] = useState("");
-
-  const handleBeautify = () => {
-    if (!input.trim()) { toast.error("Paste HTML first."); return; }
-    setOutput(beautifyHtml(input));
-    toast.success("HTML beautified!");
-  };
-
-  return (
-    <ToolPageLayout title="HTML Beautifier" description="Format and indent HTML code for readability" icon={Code} colorClass="bg-tool-dev-formatter">
-      <div className="space-y-4 py-6">
-        <Textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="Paste HTML code..." rows={8} className="font-mono text-sm" />
-        <div className="flex gap-2">
-          <Button onClick={handleBeautify}>Beautify HTML</Button>
-          <Button variant="ghost" size="sm" onClick={() => { setInput(""); setOutput(""); }}>Clear</Button>
-        </div>
-        {output && (
-          <div className="space-y-2">
-            <Textarea value={output} readOnly rows={12} className="font-mono text-sm bg-muted/50" />
-            <Button variant="secondary" size="sm" onClick={() => { navigator.clipboard.writeText(output); toast.success("Copied!"); }}>Copy</Button>
-          </div>
-        )}
-      </div>
-      <HowToUseSection steps={["Paste HTML code", "Click Beautify HTML", "Copy the formatted result"]} />
-      <FAQSection toolName="HTML Beautifier" />
-      <RelatedToolsGrid currentToolHref="/html-beautifier" />
-    </ToolPageLayout>
-  );
-};
+const HtmlBeautifier = () => (
+  <DevToolLayout
+    title="HTML Beautifier"
+    description="Format and indent HTML code for readability"
+    icon={Code}
+    colorClass="bg-tool-dev-formatter"
+    href="/html-beautifier"
+    inputLabel="HTML Input"
+    outputLabel="Formatted HTML"
+    inputLanguage="html"
+    inputPlaceholder="Paste HTML code..."
+    actionLabel="Beautify HTML"
+    process={beautifyHtml}
+    liveProcess
+  />
+);
 
 export default HtmlBeautifier;

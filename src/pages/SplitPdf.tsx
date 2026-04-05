@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { Scissors } from "lucide-react";
+import * as pdfjsLib from "pdfjs-dist";
 import { PDFDocument } from "pdf-lib";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
+import PdfThumbnailGrid from "@/components/PdfThumbnailGrid";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadZipResult from "@/components/DownloadZipResult";
 import DownloadResult from "@/components/DownloadResult";
@@ -11,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
-type SplitMode = "all" | "range" | "every";
+type SplitMode = "all" | "range" | "every" | "select";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const SplitPdf = () => {
@@ -21,6 +23,7 @@ const SplitPdf = () => {
   const [splitMode, setSplitMode] = useState<SplitMode>("all");
   const [rangeInput, setRangeInput] = useState("");
   const [everyN, setEveryN] = useState(1);
+  const [selected, setSelected] = useState<Set<number>>(new Set());
   const [progress, setProgress] = useState(0);
   const [resultFiles, setResultFiles] = useState<{ name: string; data: Uint8Array }[]>([]);
 
@@ -33,14 +36,15 @@ const SplitPdf = () => {
       const doc = await PDFDocument.load(bytes);
       setPageCount(doc.getPageCount());
       setStage("options");
-    } catch (err) {
-      console.error("Failed to load PDF:", err);
-      toast.error("Failed to load this PDF. It may be corrupted or encrypted.");
-    }
+    } catch { toast.error("Failed to load this PDF."); }
+  };
+
+  const togglePage = (i: number) => {
+    setSelected(prev => { const next = new Set(prev); next.has(i) ? next.delete(i) : next.add(i); return next; });
   };
 
   const parseRanges = (input: string, max: number): number[][] => {
-    return input.split(",").map((part) => {
+    return input.split(",").map(part => {
       const trimmed = part.trim();
       if (trimmed.includes("-")) {
         const [start, end] = trimmed.split("-").map(Number);
@@ -53,9 +57,7 @@ const SplitPdf = () => {
 
   const handleSplit = async () => {
     if (!file) return;
-    setStage("processing");
-    setProgress(0);
-
+    setStage("processing"); setProgress(0);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const srcDoc = await PDFDocument.load(bytes);
@@ -77,7 +79,7 @@ const SplitPdf = () => {
           if (indices.length === 0) continue;
           const newDoc = await PDFDocument.create();
           const pages = await newDoc.copyPages(srcDoc, indices);
-          pages.forEach((p) => newDoc.addPage(p));
+          pages.forEach(p => newDoc.addPage(p));
           results.push({ name: `split_${g + 1}.pdf`, data: await newDoc.save() });
           setProgress(Math.round(((g + 1) / groups.length) * 100));
         }
@@ -89,96 +91,76 @@ const SplitPdf = () => {
           const indices = Array.from({ length: end - start }, (_, i) => start + i);
           const newDoc = await PDFDocument.create();
           const pages = await newDoc.copyPages(srcDoc, indices);
-          pages.forEach((p) => newDoc.addPage(p));
+          pages.forEach(p => newDoc.addPage(p));
           results.push({ name: `part_${c + 1}.pdf`, data: await newDoc.save() });
           setProgress(Math.round(((c + 1) / chunks) * 100));
         }
+      } else if (splitMode === "select") {
+        const indices = Array.from(selected).sort((a, b) => a - b);
+        if (indices.length > 0) {
+          const newDoc = await PDFDocument.create();
+          const pages = await newDoc.copyPages(srcDoc, indices);
+          pages.forEach(p => newDoc.addPage(p));
+          results.push({ name: `selected_pages.pdf`, data: await newDoc.save() });
+        }
+        setProgress(100);
       }
 
       setResultFiles(results);
       setStage("done");
-    } catch (err) {
-      console.error("Split failed:", err);
-      toast.error("Failed to split this PDF. Please try different settings.");
-      setStage("options");
-    }
+    } catch { toast.error("Failed to split this PDF."); setStage("options"); }
   };
 
   const handleReset = () => {
-    setFile(null);
-    setPageCount(0);
-    setStage("upload");
-    setResultFiles([]);
-    setProgress(0);
-    setRangeInput("");
-    setSplitMode("all");
+    setFile(null); setPageCount(0); setStage("upload"); setResultFiles([]); setProgress(0);
+    setRangeInput(""); setSplitMode("all"); setSelected(new Set());
   };
 
   return (
-    <ToolPageLayout
-      title="Split PDF"
-      description="Separate a PDF into individual pages"
-      icon={Scissors}
-      colorClass="bg-tool-split"
-    >
+    <ToolPageLayout title="Split PDF" description="Separate a PDF into individual pages" icon={Scissors} colorClass="bg-tool-split">
       {stage === "upload" && (
-        <FileUploadZone
-          accept=".pdf"
-          onFilesSelected={handleFileSelected}
-          label="Drop your PDF file here"
-          sublabel="Upload a PDF to split into pages"
-        />
+        <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Upload a PDF to split into pages" />
       )}
-      {stage === "options" && (
+      {stage === "options" && file && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6">
             <p className="text-sm text-muted-foreground mb-4">
-              <strong className="text-foreground">{file?.name}</strong> | {pageCount} pages
+              <strong className="text-foreground">{file.name}</strong> | {pageCount} pages
             </p>
             <div className="space-y-4">
               <Label className="text-base font-semibold">Split mode</Label>
               <div className="flex flex-wrap gap-2">
-                {(["all", "range", "every"] as SplitMode[]).map((mode) => (
-                  <Button
-                    key={mode}
-                    variant={splitMode === mode ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setSplitMode(mode)}
-                  >
+                {(["all", "range", "every", "select"] as SplitMode[]).map(mode => (
+                  <Button key={mode} variant={splitMode === mode ? "default" : "outline"} size="sm" onClick={() => setSplitMode(mode)}>
                     {mode === "all" && "Every page"}
                     {mode === "range" && "Custom ranges"}
                     {mode === "every" && "Every N pages"}
+                    {mode === "select" && "Visual select"}
                   </Button>
                 ))}
               </div>
               {splitMode === "range" && (
                 <div>
                   <Label>Page ranges (e.g. 1-3, 4, 5-7)</Label>
-                  <Input
-                    value={rangeInput}
-                    onChange={(e) => setRangeInput(e.target.value)}
-                    placeholder="1-3, 4, 5-7"
-                    className="mt-1"
-                  />
+                  <Input value={rangeInput} onChange={e => setRangeInput(e.target.value)} placeholder="1-3, 4, 5-7" className="mt-1" />
                 </div>
               )}
               {splitMode === "every" && (
                 <div>
                   <Label>Pages per file</Label>
-                  <Input
-                    type="number"
-                    min={1}
-                    max={pageCount}
-                    value={everyN}
-                    onChange={(e) => setEveryN(Number(e.target.value))}
-                    className="mt-1 w-24"
-                  />
+                  <Input type="number" min={1} max={pageCount} value={everyN} onChange={e => setEveryN(Number(e.target.value))} className="mt-1 w-24" />
+                </div>
+              )}
+              {splitMode === "select" && (
+                <div className="mt-4">
+                  <p className="text-sm text-muted-foreground mb-3">Click pages to include in output ({selected.size} selected)</p>
+                  <PdfThumbnailGrid file={file} pageCount={pageCount} selectedPages={selected} onTogglePage={togglePage} selectionMode="include" />
                 </div>
               )}
             </div>
           </div>
           <div className="flex justify-center">
-            <Button onClick={handleSplit} size="lg">Split PDF</Button>
+            <Button onClick={handleSplit} size="lg" disabled={splitMode === "select" && selected.size === 0}>Split PDF</Button>
           </div>
         </div>
       )}
