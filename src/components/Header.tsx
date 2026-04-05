@@ -314,12 +314,26 @@ const Header = () => {
         </div>
       </div>
 
+      {/* Mobile backdrop */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 top-14 bg-black/20 z-40 lg:hidden" onClick={() => setMobileMenuOpen(false)} />
+      )}
+
       {/* Mobile Menu */}
       <div
         className={cn(
-          "absolute left-0 right-0 top-14 max-h-[80vh] overflow-y-auto bg-background/95 backdrop-blur-md border-b transition-all duration-200 lg:hidden",
-          mobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+          "absolute left-0 right-0 top-14 max-h-[80vh] overflow-y-auto bg-background/98 backdrop-blur-xl border-b shadow-xl transition-all duration-300 ease-out lg:hidden z-50",
+          mobileMenuOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2 pointer-events-none"
         )}
+        onTouchStart={(e) => {
+          const touch = e.touches[0];
+          (e.currentTarget as any)._touchStartY = touch.clientY;
+        }}
+        onTouchEnd={(e) => {
+          const startY = (e.currentTarget as any)._touchStartY;
+          const endY = e.changedTouches[0].clientY;
+          if (startY - endY > 80) setMobileMenuOpen(false);
+        }}
       >
         <div className="container py-4">
           {/* Mobile Search */}
