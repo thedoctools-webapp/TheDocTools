@@ -61,7 +61,7 @@ const DevToolLayout = ({
       const result = await process(text);
       setOutput(result);
       if (!realtime) {
-        addEntry({ input: text.slice(0, 100), output: result.slice(0, 200) });
+        addEntry({ fileName: text.slice(0, 100), resultSize: result.length });
         toast.success("Done!");
       }
     } catch (e: any) {
