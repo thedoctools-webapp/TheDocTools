@@ -64,7 +64,7 @@ const PdfBlankPageRemover = () => {
               <CardContent className="p-6 space-y-2">
                 <p className="text-sm">Total pages: <strong>{results.total}</strong></p>
                 <p className="text-sm">Blank pages found: <strong className="text-destructive">{results.blank.length}</strong> {results.blank.length > 0 && `(pages: ${results.blank.join(", ")})`}</p>
-                <p className="text-sm">Pages kept: <strong className="text-green-500">{results.kept}</strong></p>
+                <p className="text-sm">Pages kept: <strong className="text-primary">{results.kept}</strong></p>
               </CardContent>
             </Card>
             <div className="flex gap-2 justify-center">
