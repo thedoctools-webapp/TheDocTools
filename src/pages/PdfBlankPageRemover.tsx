@@ -41,7 +41,7 @@ const PdfBlankPageRemover = () => {
       const pagesToRemove = blank.map(p => p - 1).sort((a, b) => b - a);
       pagesToRemove.forEach(i => pdfDoc.removePage(i));
       const resultBytes = await pdfDoc.save();
-      resultBlobRef.current = new Blob([resultBytes], { type: "application/pdf" });
+      resultBlobRef.current = new Blob([resultBytes.buffer as ArrayBuffer], { type: "application/pdf" });
       setResults({ total: pdf.numPages, blank, kept: pdf.numPages - blank.length });
       toast.success(`Found ${blank.length} blank page(s)!`);
     } catch (e: any) {
