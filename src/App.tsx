@@ -172,6 +172,59 @@ const HttpHeaderParser = lazy(() => import("./pages/developer/HttpHeaderParser")
 const ColorCodeConverter = lazy(() => import("./pages/developer/ColorCodeConverter"));
 const LoremIpsumGenerator = lazy(() => import("./pages/developer/LoremIpsumGenerator"));
 const RandomStringGenerator = lazy(() => import("./pages/developer/RandomStringGenerator"));
+// New Developer Tools
+const HttpStatusLookup = lazy(() => import("./pages/developer/HttpStatusLookup"));
+const MimeTypeFinder = lazy(() => import("./pages/developer/MimeTypeFinder"));
+const CssUnitConverter = lazy(() => import("./pages/developer/CssUnitConverter"));
+const HtmlEntityLookup = lazy(() => import("./pages/developer/HtmlEntityLookup"));
+const JsObfuscator = lazy(() => import("./pages/developer/JsObfuscator"));
+const JsDeobfuscator = lazy(() => import("./pages/developer/JsDeobfuscator"));
+// Image Effects
+const ImageToAscii = lazy(() => import("./pages/image/ImageToAscii"));
+const ImageColorInverter = lazy(() => import("./pages/image/ImageColorInverter"));
+const ImageEdgeDetector = lazy(() => import("./pages/image/ImageEdgeDetector"));
+const ImageMosaic = lazy(() => import("./pages/image/ImageMosaic"));
+const ImageTiler = lazy(() => import("./pages/image/ImageTiler"));
+const ImageReflection = lazy(() => import("./pages/image/ImageReflection"));
+const ImageNoise = lazy(() => import("./pages/image/ImageNoise"));
+const ImageTransparencyChecker = lazy(() => import("./pages/image/ImageTransparencyChecker"));
+const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkPreviewer"));
+const ImagePerspective = lazy(() => import("./pages/image/ImagePerspective"));
+// CSV & Data Tools
+const CsvDuplicateRemover = lazy(() => import("./pages/data/CsvDuplicateRemover"));
+const CsvColumnSorter = lazy(() => import("./pages/data/CsvColumnSorter"));
+const CsvColumnFilter = lazy(() => import("./pages/data/CsvColumnFilter"));
+const CsvRowCounter = lazy(() => import("./pages/data/CsvRowCounter"));
+const JsonKeyExtractor = lazy(() => import("./pages/data/JsonKeyExtractor"));
+const JsonFlatten = lazy(() => import("./pages/data/JsonFlatten"));
+const JsonToQueryString = lazy(() => import("./pages/data/JsonToQueryString"));
+const XmlToJsonPage = lazy(() => import("./pages/data/XmlToJson"));
+const YamlToJsonPage = lazy(() => import("./pages/data/YamlToJson"));
+const LogFileFormatter = lazy(() => import("./pages/data/LogFileFormatter"));
+// Text Conversion
+const TextToMorse = lazy(() => import("./pages/text/TextToMorse"));
+const MorseToText = lazy(() => import("./pages/text/MorseToText"));
+const TextMirror = lazy(() => import("./pages/text/TextMirror"));
+const RandomCase = lazy(() => import("./pages/text/RandomCase"));
+const TextPrefixSuffix = lazy(() => import("./pages/text/TextPrefixSuffix"));
+const RemovePunctuation = lazy(() => import("./pages/text/RemovePunctuation"));
+const TextToSlug = lazy(() => import("./pages/text/TextToSlug"));
+const TextColumnFormatter = lazy(() => import("./pages/text/TextColumnFormatter"));
+const TextWrap = lazy(() => import("./pages/text/TextWrap"));
+const TextEncodingDetector = lazy(() => import("./pages/text/TextEncodingDetector"));
+// Security Tools
+const HmacGenerator = lazy(() => import("./pages/security/HmacGenerator"));
+const ChecksumValidator = lazy(() => import("./pages/security/ChecksumValidator"));
+const FileIntegrityChecker = lazy(() => import("./pages/security/FileIntegrityChecker"));
+const XorEncrypt = lazy(() => import("./pages/security/XorEncrypt"));
+// Design Tools
+const SvgPathEditor = lazy(() => import("./pages/design/SvgPathEditor"));
+const CssClipPathGenerator = lazy(() => import("./pages/design/CssClipPathGenerator"));
+const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
+// PDF Viewer Tools
+const PdfPageZoom = lazy(() => import("./pages/PdfPageZoom"));
+const PdfReadingMode = lazy(() => import("./pages/PdfReadingMode"));
+const PdfBlankPageRemover = lazy(() => import("./pages/PdfBlankPageRemover"));
 // Productivity Tools
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
