@@ -507,8 +507,59 @@ const App = () => (
               <Route path="/time-zone-converter" element={<TimeZoneConverter />} />
               <Route path="/uuid-validator" element={<UuidValidator />} />
               <Route path="/color-palette-generator" element={<ColorPaletteGenerator />} />
-              {/* Auth pages */}
-              <Route path="/pricing" element={<Pricing />} />
+              {/* New Image Effects */}
+              <Route path="/image-to-ascii" element={<ImageToAscii />} />
+              <Route path="/image-color-inverter" element={<ImageColorInverter />} />
+              <Route path="/image-edge-detector" element={<ImageEdgeDetector />} />
+              <Route path="/image-mosaic" element={<ImageMosaic />} />
+              <Route path="/image-tiler" element={<ImageTiler />} />
+              <Route path="/image-reflection" element={<ImageReflection />} />
+              <Route path="/image-noise" element={<ImageNoise />} />
+              <Route path="/image-transparency-checker" element={<ImageTransparencyChecker />} />
+              <Route path="/image-watermark-previewer" element={<ImageWatermarkPreviewer />} />
+              <Route path="/image-perspective" element={<ImagePerspective />} />
+              {/* CSV & Data */}
+              <Route path="/csv-duplicate-remover" element={<CsvDuplicateRemover />} />
+              <Route path="/csv-column-sorter" element={<CsvColumnSorter />} />
+              <Route path="/csv-column-filter" element={<CsvColumnFilter />} />
+              <Route path="/csv-row-counter" element={<CsvRowCounter />} />
+              <Route path="/json-key-extractor" element={<JsonKeyExtractor />} />
+              <Route path="/json-flatten" element={<JsonFlatten />} />
+              <Route path="/json-to-query-string" element={<JsonToQueryString />} />
+              <Route path="/xml-to-json" element={<XmlToJsonPage />} />
+              <Route path="/yaml-to-json" element={<YamlToJsonPage />} />
+              <Route path="/log-file-formatter" element={<LogFileFormatter />} />
+              {/* Text Conversion */}
+              <Route path="/text-to-morse" element={<TextToMorse />} />
+              <Route path="/morse-to-text" element={<MorseToText />} />
+              <Route path="/text-mirror" element={<TextMirror />} />
+              <Route path="/random-case" element={<RandomCase />} />
+              <Route path="/text-prefix-suffix" element={<TextPrefixSuffix />} />
+              <Route path="/remove-punctuation" element={<RemovePunctuation />} />
+              <Route path="/text-to-slug" element={<TextToSlug />} />
+              <Route path="/text-column-formatter" element={<TextColumnFormatter />} />
+              <Route path="/text-wrap" element={<TextWrap />} />
+              <Route path="/text-encoding-detector" element={<TextEncodingDetector />} />
+              {/* Security */}
+              <Route path="/hmac-generator" element={<HmacGenerator />} />
+              <Route path="/checksum-validator" element={<ChecksumValidator />} />
+              <Route path="/file-integrity-checker" element={<FileIntegrityChecker />} />
+              <Route path="/xor-encrypt" element={<XorEncrypt />} />
+              {/* Developer */}
+              <Route path="/http-status-lookup" element={<HttpStatusLookup />} />
+              <Route path="/mime-type-finder" element={<MimeTypeFinder />} />
+              <Route path="/css-unit-converter" element={<CssUnitConverter />} />
+              <Route path="/html-entity-lookup" element={<HtmlEntityLookup />} />
+              <Route path="/js-obfuscator" element={<JsObfuscator />} />
+              <Route path="/js-deobfuscator" element={<JsDeobfuscator />} />
+              {/* Design */}
+              <Route path="/svg-path-editor" element={<SvgPathEditor />} />
+              <Route path="/css-clip-path-generator" element={<CssClipPathGenerator />} />
+              <Route path="/favicon-preview" element={<FaviconPreview />} />
+              {/* PDF Viewer */}
+              <Route path="/pdf-page-zoom" element={<PdfPageZoom />} />
+              <Route path="/pdf-reading-mode" element={<PdfReadingMode />} />
+              <Route path="/pdf-blank-page-remover" element={<PdfBlankPageRemover />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
