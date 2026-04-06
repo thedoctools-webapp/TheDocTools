@@ -172,6 +172,59 @@ const HttpHeaderParser = lazy(() => import("./pages/developer/HttpHeaderParser")
 const ColorCodeConverter = lazy(() => import("./pages/developer/ColorCodeConverter"));
 const LoremIpsumGenerator = lazy(() => import("./pages/developer/LoremIpsumGenerator"));
 const RandomStringGenerator = lazy(() => import("./pages/developer/RandomStringGenerator"));
+// New Developer Tools
+const HttpStatusLookup = lazy(() => import("./pages/developer/HttpStatusLookup"));
+const MimeTypeFinder = lazy(() => import("./pages/developer/MimeTypeFinder"));
+const CssUnitConverter = lazy(() => import("./pages/developer/CssUnitConverter"));
+const HtmlEntityLookup = lazy(() => import("./pages/developer/HtmlEntityLookup"));
+const JsObfuscator = lazy(() => import("./pages/developer/JsObfuscator"));
+const JsDeobfuscator = lazy(() => import("./pages/developer/JsDeobfuscator"));
+// Image Effects
+const ImageToAscii = lazy(() => import("./pages/image/ImageToAscii"));
+const ImageColorInverter = lazy(() => import("./pages/image/ImageColorInverter"));
+const ImageEdgeDetector = lazy(() => import("./pages/image/ImageEdgeDetector"));
+const ImageMosaic = lazy(() => import("./pages/image/ImageMosaic"));
+const ImageTiler = lazy(() => import("./pages/image/ImageTiler"));
+const ImageReflection = lazy(() => import("./pages/image/ImageReflection"));
+const ImageNoise = lazy(() => import("./pages/image/ImageNoise"));
+const ImageTransparencyChecker = lazy(() => import("./pages/image/ImageTransparencyChecker"));
+const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkPreviewer"));
+const ImagePerspective = lazy(() => import("./pages/image/ImagePerspective"));
+// CSV & Data Tools
+const CsvDuplicateRemover = lazy(() => import("./pages/data/CsvDuplicateRemover"));
+const CsvColumnSorter = lazy(() => import("./pages/data/CsvColumnSorter"));
+const CsvColumnFilter = lazy(() => import("./pages/data/CsvColumnFilter"));
+const CsvRowCounter = lazy(() => import("./pages/data/CsvRowCounter"));
+const JsonKeyExtractor = lazy(() => import("./pages/data/JsonKeyExtractor"));
+const JsonFlatten = lazy(() => import("./pages/data/JsonFlatten"));
+const JsonToQueryString = lazy(() => import("./pages/data/JsonToQueryString"));
+const XmlToJsonPage = lazy(() => import("./pages/data/XmlToJson"));
+const YamlToJsonPage = lazy(() => import("./pages/data/YamlToJson"));
+const LogFileFormatter = lazy(() => import("./pages/data/LogFileFormatter"));
+// Text Conversion
+const TextToMorse = lazy(() => import("./pages/text/TextToMorse"));
+const MorseToText = lazy(() => import("./pages/text/MorseToText"));
+const TextMirror = lazy(() => import("./pages/text/TextMirror"));
+const RandomCase = lazy(() => import("./pages/text/RandomCase"));
+const TextPrefixSuffix = lazy(() => import("./pages/text/TextPrefixSuffix"));
+const RemovePunctuation = lazy(() => import("./pages/text/RemovePunctuation"));
+const TextToSlug = lazy(() => import("./pages/text/TextToSlug"));
+const TextColumnFormatter = lazy(() => import("./pages/text/TextColumnFormatter"));
+const TextWrap = lazy(() => import("./pages/text/TextWrap"));
+const TextEncodingDetector = lazy(() => import("./pages/text/TextEncodingDetector"));
+// Security Tools
+const HmacGenerator = lazy(() => import("./pages/security/HmacGenerator"));
+const ChecksumValidator = lazy(() => import("./pages/security/ChecksumValidator"));
+const FileIntegrityChecker = lazy(() => import("./pages/security/FileIntegrityChecker"));
+const XorEncrypt = lazy(() => import("./pages/security/XorEncrypt"));
+// Design Tools
+const SvgPathEditor = lazy(() => import("./pages/design/SvgPathEditor"));
+const CssClipPathGenerator = lazy(() => import("./pages/design/CssClipPathGenerator"));
+const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
+// PDF Viewer Tools
+const PdfPageZoom = lazy(() => import("./pages/PdfPageZoom"));
+const PdfReadingMode = lazy(() => import("./pages/PdfReadingMode"));
+const PdfBlankPageRemover = lazy(() => import("./pages/PdfBlankPageRemover"));
 // Productivity Tools
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
@@ -454,8 +507,59 @@ const App = () => (
               <Route path="/time-zone-converter" element={<TimeZoneConverter />} />
               <Route path="/uuid-validator" element={<UuidValidator />} />
               <Route path="/color-palette-generator" element={<ColorPaletteGenerator />} />
-              {/* Auth pages */}
-              <Route path="/pricing" element={<Pricing />} />
+              {/* New Image Effects */}
+              <Route path="/image-to-ascii" element={<ImageToAscii />} />
+              <Route path="/image-color-inverter" element={<ImageColorInverter />} />
+              <Route path="/image-edge-detector" element={<ImageEdgeDetector />} />
+              <Route path="/image-mosaic" element={<ImageMosaic />} />
+              <Route path="/image-tiler" element={<ImageTiler />} />
+              <Route path="/image-reflection" element={<ImageReflection />} />
+              <Route path="/image-noise" element={<ImageNoise />} />
+              <Route path="/image-transparency-checker" element={<ImageTransparencyChecker />} />
+              <Route path="/image-watermark-previewer" element={<ImageWatermarkPreviewer />} />
+              <Route path="/image-perspective" element={<ImagePerspective />} />
+              {/* CSV & Data */}
+              <Route path="/csv-duplicate-remover" element={<CsvDuplicateRemover />} />
+              <Route path="/csv-column-sorter" element={<CsvColumnSorter />} />
+              <Route path="/csv-column-filter" element={<CsvColumnFilter />} />
+              <Route path="/csv-row-counter" element={<CsvRowCounter />} />
+              <Route path="/json-key-extractor" element={<JsonKeyExtractor />} />
+              <Route path="/json-flatten" element={<JsonFlatten />} />
+              <Route path="/json-to-query-string" element={<JsonToQueryString />} />
+              <Route path="/xml-to-json" element={<XmlToJsonPage />} />
+              <Route path="/yaml-to-json" element={<YamlToJsonPage />} />
+              <Route path="/log-file-formatter" element={<LogFileFormatter />} />
+              {/* Text Conversion */}
+              <Route path="/text-to-morse" element={<TextToMorse />} />
+              <Route path="/morse-to-text" element={<MorseToText />} />
+              <Route path="/text-mirror" element={<TextMirror />} />
+              <Route path="/random-case" element={<RandomCase />} />
+              <Route path="/text-prefix-suffix" element={<TextPrefixSuffix />} />
+              <Route path="/remove-punctuation" element={<RemovePunctuation />} />
+              <Route path="/text-to-slug" element={<TextToSlug />} />
+              <Route path="/text-column-formatter" element={<TextColumnFormatter />} />
+              <Route path="/text-wrap" element={<TextWrap />} />
+              <Route path="/text-encoding-detector" element={<TextEncodingDetector />} />
+              {/* Security */}
+              <Route path="/hmac-generator" element={<HmacGenerator />} />
+              <Route path="/checksum-validator" element={<ChecksumValidator />} />
+              <Route path="/file-integrity-checker" element={<FileIntegrityChecker />} />
+              <Route path="/xor-encrypt" element={<XorEncrypt />} />
+              {/* Developer */}
+              <Route path="/http-status-lookup" element={<HttpStatusLookup />} />
+              <Route path="/mime-type-finder" element={<MimeTypeFinder />} />
+              <Route path="/css-unit-converter" element={<CssUnitConverter />} />
+              <Route path="/html-entity-lookup" element={<HtmlEntityLookup />} />
+              <Route path="/js-obfuscator" element={<JsObfuscator />} />
+              <Route path="/js-deobfuscator" element={<JsDeobfuscator />} />
+              {/* Design */}
+              <Route path="/svg-path-editor" element={<SvgPathEditor />} />
+              <Route path="/css-clip-path-generator" element={<CssClipPathGenerator />} />
+              <Route path="/favicon-preview" element={<FaviconPreview />} />
+              {/* PDF Viewer */}
+              <Route path="/pdf-page-zoom" element={<PdfPageZoom />} />
+              <Route path="/pdf-reading-mode" element={<PdfReadingMode />} />
+              <Route path="/pdf-blank-page-remover" element={<PdfBlankPageRemover />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />

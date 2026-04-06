@@ -10,6 +10,8 @@ import {
   Highlighter, Bookmark, ShieldCheck, BadgeCheck, Files, Replace,
   FlipHorizontal, Sun, Contrast, Palette, Frame, Sparkles, Focus,
   Search, Ruler, Clock, Regex, Binary, KeyRound, Fingerprint,
+  Terminal, Eye, Box, FlipVertical, Radio, Shuffle, WrapText, Link,
+  Key, FileType, Pentagon, ScanLine, ZoomIn, FileX,
 } from "lucide-react";
 
 export interface ToolDef {
@@ -351,19 +353,103 @@ export const categories: ToolCategory[] = [
       { title: "UUID Validator", description: "Validate UUID format and version", icon: Hash, colorClass: "bg-tool-prod-misc", href: "/uuid-validator", tags: ["uuid", "validate", "format"], isNew: true },
     ],
   },
+  {
+    label: "Image Effects",
+    tools: [
+      { title: "Image to ASCII Art", description: "Convert images to ASCII art characters", icon: Terminal, colorClass: "bg-tool-dev-text", href: "/image-to-ascii", tags: ["ascii", "art", "text", "image"], isNew: true },
+      { title: "Image Color Inverter", description: "Invert colors for a negative effect", icon: Contrast, colorClass: "bg-tool-image-filters", href: "/image-color-inverter", tags: ["invert", "negative", "color", "image"], isNew: true },
+      { title: "Image Edge Detector", description: "Detect edges using Sobel operator", icon: ScanLine, colorClass: "bg-tool-image-filters", href: "/image-edge-detector", tags: ["edge", "detect", "sobel", "image"], isNew: true },
+      { title: "Image Mosaic", description: "Create mosaic block effect", icon: Grid3X3, colorClass: "bg-tool-image-pixelate", href: "/image-mosaic", tags: ["mosaic", "block", "pixel", "image"], isNew: true },
+      { title: "Image Tiler", description: "Repeat image as tile pattern", icon: LayoutGrid, colorClass: "bg-tool-image-filters", href: "/image-tiler", tags: ["tile", "repeat", "pattern", "image"], isNew: true },
+      { title: "Image Reflection", description: "Add mirror reflection below image", icon: FlipVertical, colorClass: "bg-tool-image-flip", href: "/image-reflection", tags: ["reflection", "mirror", "image"], isNew: true },
+      { title: "Image Noise", description: "Add film grain noise effect", icon: Sparkles, colorClass: "bg-tool-image-filters", href: "/image-noise", tags: ["noise", "grain", "film", "image"], isNew: true },
+      { title: "Image Transparency Checker", description: "Check for transparent pixels", icon: Eye, colorClass: "bg-tool-image-filters", href: "/image-transparency-checker", tags: ["transparency", "alpha", "check", "image"], isNew: true },
+      { title: "Image Watermark Previewer", description: "Position watermark text on images", icon: Droplets, colorClass: "bg-tool-watermark", href: "/image-watermark-previewer", tags: ["watermark", "position", "preview", "image"], isNew: true },
+      { title: "Image Perspective", description: "Apply perspective skew transforms", icon: Box, colorClass: "bg-tool-image-filters", href: "/image-perspective", tags: ["perspective", "skew", "transform", "image"], isNew: true },
+    ],
+  },
+  {
+    label: "CSV & Data Tools",
+    tools: [
+      { title: "CSV Duplicate Remover", description: "Remove duplicate rows from CSV", icon: Trash2, colorClass: "bg-tool-dev-text", href: "/csv-duplicate-remover", tags: ["csv", "duplicate", "remove", "data"], isNew: true },
+      { title: "CSV Column Sorter", description: "Sort CSV by column", icon: ArrowUpDown, colorClass: "bg-tool-dev-text", href: "/csv-column-sorter", tags: ["csv", "sort", "column", "data"], isNew: true },
+      { title: "CSV Column Filter", description: "Keep only selected columns", icon: ListFilter, colorClass: "bg-tool-dev-text", href: "/csv-column-filter", tags: ["csv", "filter", "column", "data"], isNew: true },
+      { title: "CSV Row Counter", description: "Count rows and columns in CSV", icon: Hash, colorClass: "bg-tool-dev-text", href: "/csv-row-counter", tags: ["csv", "count", "rows", "data"], isNew: true },
+      { title: "JSON Key Extractor", description: "Extract all keys from JSON", icon: Key, colorClass: "bg-tool-dev-json", href: "/json-key-extractor", tags: ["json", "keys", "extract", "data"], isNew: true },
+      { title: "JSON Flatten", description: "Flatten nested JSON to dot notation", icon: Layers, colorClass: "bg-tool-dev-json", href: "/json-flatten", tags: ["json", "flatten", "dot", "data"], isNew: true },
+      { title: "JSON to Query String", description: "Convert JSON to URL query string", icon: Link, colorClass: "bg-tool-dev-json", href: "/json-to-query-string", tags: ["json", "query", "url", "data"], isNew: true },
+      { title: "XML to JSON", description: "Convert XML to JSON format", icon: Code, colorClass: "bg-tool-dev-json", href: "/xml-to-json", tags: ["xml", "json", "convert", "data"], isNew: true },
+      { title: "YAML to JSON", description: "Convert YAML to JSON format", icon: Code, colorClass: "bg-tool-dev-json", href: "/yaml-to-json", tags: ["yaml", "json", "convert", "data"], isNew: true },
+      { title: "Log File Formatter", description: "Format log entries into readable output", icon: FileText, colorClass: "bg-tool-dev-text", href: "/log-file-formatter", tags: ["log", "format", "parse", "data"], isNew: true },
+    ],
+  },
+  {
+    label: "Text Conversion",
+    tools: [
+      { title: "Text to Morse Code", description: "Convert text to Morse code", icon: Radio, colorClass: "bg-tool-dev-encoding", href: "/text-to-morse", tags: ["morse", "code", "encode", "text"], isNew: true },
+      { title: "Morse to Text", description: "Decode Morse code to text", icon: Radio, colorClass: "bg-tool-dev-encoding", href: "/morse-to-text", tags: ["morse", "decode", "text"], isNew: true },
+      { title: "Text Mirror", description: "Mirror text horizontally", icon: FlipHorizontal, colorClass: "bg-tool-dev-text", href: "/text-mirror", tags: ["mirror", "reverse", "text"], isNew: true },
+      { title: "Random Case", description: "Randomly capitalize letters", icon: Shuffle, colorClass: "bg-tool-dev-text", href: "/random-case", tags: ["random", "case", "text"], isNew: true },
+      { title: "Text Prefix/Suffix", description: "Add prefix/suffix to every line", icon: WrapText, colorClass: "bg-tool-dev-text", href: "/text-prefix-suffix", tags: ["prefix", "suffix", "line", "text"], isNew: true },
+      { title: "Remove Punctuation", description: "Strip all punctuation marks", icon: Eraser, colorClass: "bg-tool-dev-text", href: "/remove-punctuation", tags: ["punctuation", "remove", "clean", "text"], isNew: true },
+      { title: "Text to Slug", description: "Convert text to URL slug", icon: Link, colorClass: "bg-tool-dev-web", href: "/text-to-slug", tags: ["slug", "url", "seo", "text"], isNew: true },
+      { title: "Text Column Formatter", description: "Align text into columns", icon: AlignLeft, colorClass: "bg-tool-dev-text", href: "/text-column-formatter", tags: ["column", "align", "format", "text"], isNew: true },
+      { title: "Text Wrap", description: "Wrap text at specified width", icon: WrapText, colorClass: "bg-tool-dev-text", href: "/text-wrap", tags: ["wrap", "width", "line", "text"], isNew: true },
+      { title: "Text Encoding Detector", description: "Detect text encoding type", icon: Search, colorClass: "bg-tool-dev-encoding", href: "/text-encoding-detector", tags: ["encoding", "detect", "utf8", "text"], isNew: true },
+    ],
+  },
+  {
+    label: "Security Tools",
+    tools: [
+      { title: "HMAC Generator", description: "Generate HMAC authentication codes", icon: Fingerprint, colorClass: "bg-tool-dev-hash", href: "/hmac-generator", tags: ["hmac", "hash", "auth", "security"], isNew: true },
+      { title: "Checksum Validator", description: "Compute SHA checksums for text", icon: ShieldCheck, colorClass: "bg-tool-dev-hash", href: "/checksum-validator", tags: ["checksum", "sha", "validate", "security"], isNew: true },
+      { title: "File Integrity Checker", description: "Compute SHA-256 hash of any file", icon: FileCheck, colorClass: "bg-tool-dev-hash", href: "/file-integrity-checker", tags: ["file", "integrity", "hash", "security"], isNew: true },
+      { title: "XOR Encrypt/Decrypt", description: "XOR cipher encryption and decryption", icon: Lock, colorClass: "bg-tool-dev-hash", href: "/xor-encrypt", tags: ["xor", "encrypt", "cipher", "security"], isNew: true },
+    ],
+  },
+  {
+    label: "Advanced Developer",
+    tools: [
+      { title: "HTTP Status Lookup", description: "Look up HTTP status code meanings", icon: Globe, colorClass: "bg-tool-dev-web", href: "/http-status-lookup", tags: ["http", "status", "code", "developer"], isNew: true },
+      { title: "MIME Type Finder", description: "Find MIME type for file extensions", icon: FileType, colorClass: "bg-tool-dev-web", href: "/mime-type-finder", tags: ["mime", "type", "file", "developer"], isNew: true },
+      { title: "CSS Unit Converter", description: "Convert between px, rem, em, pt", icon: Ruler, colorClass: "bg-tool-dev-web", href: "/css-unit-converter", tags: ["css", "unit", "convert", "px", "rem"], isNew: true },
+      { title: "HTML Entity Lookup", description: "Search HTML entity names", icon: Code, colorClass: "bg-tool-dev-web", href: "/html-entity-lookup", tags: ["html", "entity", "lookup", "developer"], isNew: true },
+      { title: "JS Obfuscator", description: "Basic JavaScript obfuscation", icon: Lock, colorClass: "bg-tool-dev-formatter", href: "/js-obfuscator", tags: ["javascript", "obfuscate", "developer"], isNew: true },
+      { title: "JS Deobfuscator", description: "Deobfuscate JavaScript code", icon: Unlock, colorClass: "bg-tool-dev-formatter", href: "/js-deobfuscator", tags: ["javascript", "deobfuscate", "developer"], isNew: true },
+    ],
+  },
+  {
+    label: "UI / Design Tools",
+    tools: [
+      { title: "SVG Path Editor", description: "Edit and preview SVG path data", icon: PenTool, colorClass: "bg-tool-dev-web", href: "/svg-path-editor", tags: ["svg", "path", "editor", "design"], isNew: true },
+      { title: "CSS Clip Path Generator", description: "Generate clip-path shapes", icon: Pentagon, colorClass: "bg-tool-dev-web", href: "/css-clip-path-generator", tags: ["clip", "path", "css", "shape", "design"], isNew: true },
+      { title: "Favicon Preview", description: "Preview favicon at different sizes", icon: Image, colorClass: "bg-tool-dev-web", href: "/favicon-preview", tags: ["favicon", "preview", "icon", "design"], isNew: true },
+    ],
+  },
+  {
+    label: "PDF Viewer",
+    tools: [
+      { title: "PDF Page Zoom", description: "Zoom and navigate PDF pages", icon: ZoomIn, colorClass: "bg-tool-dev-json", href: "/pdf-page-zoom", tags: ["pdf", "zoom", "viewer"], isNew: true },
+      { title: "PDF Reading Mode", description: "Distraction-free PDF reading", icon: BookOpen, colorClass: "bg-tool-dev-json", href: "/pdf-reading-mode", tags: ["pdf", "reading", "viewer"], isNew: true },
+      { title: "PDF Blank Page Remover", description: "Detect and remove blank pages", icon: FileX, colorClass: "bg-tool-remove", href: "/pdf-blank-page-remover", tags: ["pdf", "blank", "remove", "clean"], isNew: true },
+    ],
+  },
 ];
 
 export const allTools = categories.flatMap((category) => category.tools);
 
 export const filterCategories = [
   { label: "All Tools", value: "all" },
-  { label: "PDF Tools", value: "pdf", match: ["Organize PDF", "Optimize PDF", "Edit PDF", "PDF Security", "Advanced PDF", "PDF Batch"] },
+  { label: "PDF Tools", value: "pdf", match: ["Organize PDF", "Optimize PDF", "Edit PDF", "PDF Security", "Advanced PDF", "PDF Batch", "PDF Viewer"] },
   { label: "Convert", value: "convert", match: ["Convert to PDF", "Convert from PDF", "Image Conversion"] },
-  { label: "Image Tools", value: "image", match: ["Image Conversion", "Image Editing", "Image Optimization", "Image Utilities"] },
+  { label: "Image Tools", value: "image", match: ["Image Conversion", "Image Editing", "Image Optimization", "Image Utilities", "Image Effects"] },
   { label: "Word Tools", value: "word", match: ["Word Tools"] },
   { label: "Excel Tools", value: "excel", match: ["Excel Tools"] },
-  { label: "Text Tools", value: "text", match: ["Text Tools"] },
+  { label: "Text Tools", value: "text", match: ["Text Tools", "Text Conversion"] },
   { label: "PowerPoint", value: "ppt", match: ["PowerPoint Tools"] },
-  { label: "Developer", value: "dev", match: ["JSON Tools", "Encoding Tools", "Code Formatters", "Hash & Security", "Text Processing", "Web Utilities"] },
+  { label: "Developer", value: "dev", match: ["JSON Tools", "Encoding Tools", "Code Formatters", "Hash & Security", "Text Processing", "Web Utilities", "Advanced Developer"] },
   { label: "Productivity", value: "productivity", match: ["Generators", "Converters", "Calculators", "Text Utilities", "Misc Utilities"] },
+  { label: "Data Tools", value: "data", match: ["CSV & Data Tools"] },
+  { label: "Security", value: "security", match: ["Security Tools"] },
+  { label: "Design", value: "design", match: ["UI / Design Tools"] },
 ];
