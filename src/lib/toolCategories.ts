@@ -10,6 +10,8 @@ import {
   Highlighter, Bookmark, ShieldCheck, BadgeCheck, Files, Replace,
   FlipHorizontal, Sun, Contrast, Palette, Frame, Sparkles, Focus,
   Search, Ruler, Clock, Regex, Binary, KeyRound, Fingerprint,
+  Terminal, Eye, Box, FlipVertical, Radio, Shuffle, WrapText, Link,
+  Key, FileType, Pentagon, ScanLine, ZoomIn, FileX,
 } from "lucide-react";
 
 export interface ToolDef {
