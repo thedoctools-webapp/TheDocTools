@@ -83,6 +83,7 @@ export const categories: ToolCategory[] = [
       { title: "PDF to PowerPoint", description: "Convert PDF to PPTX presentations", icon: Presentation, colorClass: "bg-tool-pdf-ppt", href: "/pdf-to-ppt", tags: ["pdf", "powerpoint", "pptx", "convert"] },
       { title: "PDF to Excel", description: "Convert PDF tables to Excel spreadsheets", icon: Table, colorClass: "bg-tool-pdf-excel", href: "/pdf-to-excel", tags: ["pdf", "excel", "xlsx", "table", "convert"] },
       { title: "PDF to PDF/A", description: "Convert PDF to archival PDF/A format", icon: FileCheck, colorClass: "bg-tool-pdf-pdfa", href: "/pdf-to-pdfa", tags: ["pdf", "pdfa", "archive", "convert"] },
+      { title: "PDF to PNG", description: "Convert PDF pages to PNG images", icon: Image, colorClass: "bg-tool-pdf-jpg", href: "/pdf-to-png", tags: ["pdf", "png", "image", "convert"], isNew: true },
     ],
   },
   {
