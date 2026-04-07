@@ -67,10 +67,12 @@ export const categories: ToolCategory[] = [
     label: "Convert to PDF",
     tools: [
       { title: "JPG to PDF", description: "Transform images into PDF documents", icon: Image, colorClass: "bg-tool-jpg-pdf", href: "/jpg-to-pdf", tags: ["jpg", "image", "convert", "pdf"], isPopular: true },
+      { title: "PNG to PDF", description: "Convert PNG images into a PDF document", icon: Image, colorClass: "bg-tool-jpg-pdf", href: "/png-to-pdf", tags: ["png", "image", "convert", "pdf"], isNew: true },
       { title: "Word to PDF", description: "Convert Word documents to PDF format", icon: FileInput, colorClass: "bg-tool-word-pdf", href: "/word-to-pdf", tags: ["word", "docx", "convert", "pdf"], isPopular: true },
       { title: "PowerPoint to PDF", description: "Convert PPTX presentations to PDF", icon: Presentation, colorClass: "bg-tool-ppt-pdf", href: "/ppt-to-pdf", tags: ["powerpoint", "pptx", "presentation", "convert", "pdf"] },
       { title: "Excel to PDF", description: "Convert spreadsheets to PDF format", icon: Table, colorClass: "bg-tool-excel-pdf", href: "/excel-to-pdf", tags: ["excel", "xlsx", "spreadsheet", "convert", "pdf"] },
       { title: "HTML to PDF", description: "Convert web pages to PDF documents", icon: Globe, colorClass: "bg-tool-html-pdf", href: "/html-to-pdf", tags: ["html", "web", "webpage", "convert", "pdf"] },
+      { title: "Email to PDF", description: "Convert email content to formatted PDF", icon: Mail, colorClass: "bg-tool-html-pdf", href: "/email-to-pdf", tags: ["email", "convert", "pdf"], isNew: true },
     ],
   },
   {
