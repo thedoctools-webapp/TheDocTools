@@ -595,6 +595,41 @@ const App = () => (
               <Route path="/pdf-page-zoom" element={<PdfPageZoom />} />
               <Route path="/pdf-reading-mode" element={<PdfReadingMode />} />
               <Route path="/pdf-blank-page-remover" element={<PdfBlankPageRemover />} />
+              {/* New PDF Tools (47-tool expansion) */}
+              <Route path="/pdf-to-png" element={<PdfToPng />} />
+              <Route path="/png-to-pdf" element={<PngToPdf />} />
+              <Route path="/add-image-to-pdf" element={<AddImageToPdf />} />
+              <Route path="/add-background-pdf" element={<AddBackgroundPdf />} />
+              <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
+              <Route path="/add-shapes-pdf" element={<AddShapesToPdf />} />
+              <Route path="/duplicate-pdf-pages" element={<DuplicatePdfPages />} />
+              <Route path="/insert-page-pdf" element={<InsertPagePdf />} />
+              <Route path="/replace-pdf-page" element={<ReplacePdfPage />} />
+              <Route path="/split-pdf-by-size" element={<SplitPdfBySize />} />
+              <Route path="/underline-pdf-text" element={<UnderlinePdfText />} />
+              <Route path="/strikethrough-pdf-text" element={<StrikethroughPdfText />} />
+              <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
+              <Route path="/add-arrows-pdf" element={<AddArrowsPdf />} />
+              <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
+              <Route path="/pdf-page-counter" element={<PdfPageCounter />} />
+              <Route path="/pdf-word-counter" element={<PdfWordCounter />} />
+              <Route path="/pdf-file-size-checker" element={<PdfFileSizeChecker />} />
+              <Route path="/pdf-page-size-checker" element={<PdfPageSizeChecker />} />
+              <Route path="/optimize-pdf-printing" element={<OptimizePdfPrinting />} />
+              <Route path="/remove-unused-objects" element={<RemoveUnusedObjects />} />
+              <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
+              <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
+              <Route path="/clean-pdf" element={<CleanPdf />} />
+              <Route path="/remove-hidden-data" element={<RemoveHiddenData />} />
+              <Route path="/extract-pdf-form-data" element={<ExtractPdfFormData />} />
+              <Route path="/pdf-thumbnail-generator" element={<PdfThumbnailGenerator />} />
+              <Route path="/email-to-pdf" element={<EmailToPdf />} />
+              <Route path="/pdf-booklet-creator" element={<PdfBookletCreator />} />
+              <Route path="/batch-pdf-renamer" element={<BatchPdfRenamer />} />
+              <Route path="/pdf-bookmark-extractor" element={<PdfBookmarkExtractor />} />
+              <Route path="/secure-pdf-sharing" element={<SecurePdfSharing />} />
+              <Route path="/remove-pdf-restrictions" element={<RemovePdfRestrictions />} />
+              <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
