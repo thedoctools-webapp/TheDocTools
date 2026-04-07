@@ -53,8 +53,14 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "Compress PDF", description: "Reduce file size without losing quality", icon: Minimize2, colorClass: "bg-tool-compress", href: "/compress-pdf", tags: ["compress", "reduce", "size", "optimize", "pdf"], isPopular: true },
       { title: "Optimize PDF", description: "Optimize PDF for fast web viewing", icon: Zap, colorClass: "bg-tool-optimize", href: "/optimize-pdf", tags: ["optimize", "web", "fast", "pdf"] },
+      { title: "Optimize for Printing", description: "Optimize PDF for high-quality print", icon: Printer, colorClass: "bg-tool-optimize", href: "/optimize-pdf-printing", tags: ["optimize", "print", "quality", "pdf"], isNew: true },
       { title: "Repair PDF", description: "Fix broken or corrupted PDF files", icon: Wrench, colorClass: "bg-tool-repair", href: "/repair-pdf", tags: ["repair", "fix", "broken", "corrupted", "pdf"] },
       { title: "OCR PDF", description: "Make scanned PDFs searchable with OCR", icon: ScanText, colorClass: "bg-tool-ocr", href: "/ocr-pdf", tags: ["ocr", "scan", "text", "recognize", "searchable", "pdf"] },
+      { title: "Remove Unused Objects", description: "Strip unused objects to reduce size", icon: Trash2, colorClass: "bg-tool-optimize", href: "/remove-unused-objects", tags: ["remove", "unused", "objects", "clean", "pdf"], isNew: true },
+      { title: "Compress Images in PDF", description: "Reduce embedded image sizes", icon: Minimize2, colorClass: "bg-tool-compress", href: "/compress-images-pdf", tags: ["compress", "images", "reduce", "pdf"], isNew: true },
+      { title: "Reduce Resolution", description: "Lower PDF resolution for smaller files", icon: Minimize2, colorClass: "bg-tool-compress", href: "/reduce-pdf-resolution", tags: ["reduce", "resolution", "dpi", "pdf"], isNew: true },
+      { title: "Clean PDF", description: "Strip metadata and rebuild clean PDF", icon: Sparkles, colorClass: "bg-tool-optimize", href: "/clean-pdf", tags: ["clean", "strip", "metadata", "pdf"], isNew: true },
+      { title: "Remove Hidden Data", description: "Remove hidden metadata and layers", icon: EyeOff, colorClass: "bg-tool-redact", href: "/remove-hidden-data", tags: ["hidden", "metadata", "remove", "privacy", "pdf"], isNew: true },
     ],
   },
   {
