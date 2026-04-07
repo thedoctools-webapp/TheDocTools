@@ -12,6 +12,8 @@ import {
   Search, Ruler, Clock, Regex, Binary, KeyRound, Fingerprint,
   Terminal, Eye, Box, FlipVertical, Radio, Shuffle, WrapText, Link,
   Key, FileType, Pentagon, ScanLine, ZoomIn, FileX,
+  ImagePlus, FilePlus, Underline, Strikethrough, Pencil, ArrowRight,
+  Mail, Printer, Shield,
 } from "lucide-react";
 
 export interface ToolDef {
@@ -40,6 +42,10 @@ export const categories: ToolCategory[] = [
       { title: "Extract Pages", description: "Extract specific pages into a new PDF", icon: FileOutput, colorClass: "bg-tool-extract", href: "/extract-pages", tags: ["extract", "pages", "pdf"] },
       { title: "Organize Pages", description: "Reorder, delete or insert PDF pages", icon: LayoutGrid, colorClass: "bg-tool-organize", href: "/organize-pages", tags: ["organize", "reorder", "sort", "pdf"] },
       { title: "Scan to PDF", description: "Scan documents using your camera", icon: Camera, colorClass: "bg-tool-scan", href: "/scan-to-pdf", tags: ["scan", "camera", "document", "pdf"], isNew: true },
+      { title: "Duplicate Pages", description: "Duplicate specific pages within your PDF", icon: Copy, colorClass: "bg-tool-organize", href: "/duplicate-pdf-pages", tags: ["duplicate", "copy", "pages", "pdf"], isNew: true },
+      { title: "Insert Page", description: "Insert pages from another PDF at any position", icon: FilePlus, colorClass: "bg-tool-organize", href: "/insert-page-pdf", tags: ["insert", "add", "page", "pdf"], isNew: true },
+      { title: "Replace Page", description: "Replace a page with another PDF", icon: Replace, colorClass: "bg-tool-organize", href: "/replace-pdf-page", tags: ["replace", "swap", "page", "pdf"], isNew: true },
+      { title: "Split by Size", description: "Split PDF into parts with max file size", icon: Scissors, colorClass: "bg-tool-split", href: "/split-pdf-by-size", tags: ["split", "size", "parts", "pdf"], isNew: true },
     ],
   },
   {
@@ -47,18 +53,26 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "Compress PDF", description: "Reduce file size without losing quality", icon: Minimize2, colorClass: "bg-tool-compress", href: "/compress-pdf", tags: ["compress", "reduce", "size", "optimize", "pdf"], isPopular: true },
       { title: "Optimize PDF", description: "Optimize PDF for fast web viewing", icon: Zap, colorClass: "bg-tool-optimize", href: "/optimize-pdf", tags: ["optimize", "web", "fast", "pdf"] },
+      { title: "Optimize for Printing", description: "Optimize PDF for high-quality print", icon: Printer, colorClass: "bg-tool-optimize", href: "/optimize-pdf-printing", tags: ["optimize", "print", "quality", "pdf"], isNew: true },
       { title: "Repair PDF", description: "Fix broken or corrupted PDF files", icon: Wrench, colorClass: "bg-tool-repair", href: "/repair-pdf", tags: ["repair", "fix", "broken", "corrupted", "pdf"] },
       { title: "OCR PDF", description: "Make scanned PDFs searchable with OCR", icon: ScanText, colorClass: "bg-tool-ocr", href: "/ocr-pdf", tags: ["ocr", "scan", "text", "recognize", "searchable", "pdf"] },
+      { title: "Remove Unused Objects", description: "Strip unused objects to reduce size", icon: Trash2, colorClass: "bg-tool-optimize", href: "/remove-unused-objects", tags: ["remove", "unused", "objects", "clean", "pdf"], isNew: true },
+      { title: "Compress Images in PDF", description: "Reduce embedded image sizes", icon: Minimize2, colorClass: "bg-tool-compress", href: "/compress-images-pdf", tags: ["compress", "images", "reduce", "pdf"], isNew: true },
+      { title: "Reduce Resolution", description: "Lower PDF resolution for smaller files", icon: Minimize2, colorClass: "bg-tool-compress", href: "/reduce-pdf-resolution", tags: ["reduce", "resolution", "dpi", "pdf"], isNew: true },
+      { title: "Clean PDF", description: "Strip metadata and rebuild clean PDF", icon: Sparkles, colorClass: "bg-tool-optimize", href: "/clean-pdf", tags: ["clean", "strip", "metadata", "pdf"], isNew: true },
+      { title: "Remove Hidden Data", description: "Remove hidden metadata and layers", icon: EyeOff, colorClass: "bg-tool-redact", href: "/remove-hidden-data", tags: ["hidden", "metadata", "remove", "privacy", "pdf"], isNew: true },
     ],
   },
   {
     label: "Convert to PDF",
     tools: [
       { title: "JPG to PDF", description: "Transform images into PDF documents", icon: Image, colorClass: "bg-tool-jpg-pdf", href: "/jpg-to-pdf", tags: ["jpg", "image", "convert", "pdf"], isPopular: true },
+      { title: "PNG to PDF", description: "Convert PNG images into a PDF document", icon: Image, colorClass: "bg-tool-jpg-pdf", href: "/png-to-pdf", tags: ["png", "image", "convert", "pdf"], isNew: true },
       { title: "Word to PDF", description: "Convert Word documents to PDF format", icon: FileInput, colorClass: "bg-tool-word-pdf", href: "/word-to-pdf", tags: ["word", "docx", "convert", "pdf"], isPopular: true },
       { title: "PowerPoint to PDF", description: "Convert PPTX presentations to PDF", icon: Presentation, colorClass: "bg-tool-ppt-pdf", href: "/ppt-to-pdf", tags: ["powerpoint", "pptx", "presentation", "convert", "pdf"] },
       { title: "Excel to PDF", description: "Convert spreadsheets to PDF format", icon: Table, colorClass: "bg-tool-excel-pdf", href: "/excel-to-pdf", tags: ["excel", "xlsx", "spreadsheet", "convert", "pdf"] },
       { title: "HTML to PDF", description: "Convert web pages to PDF documents", icon: Globe, colorClass: "bg-tool-html-pdf", href: "/html-to-pdf", tags: ["html", "web", "webpage", "convert", "pdf"] },
+      { title: "Email to PDF", description: "Convert email content to formatted PDF", icon: Mail, colorClass: "bg-tool-html-pdf", href: "/email-to-pdf", tags: ["email", "convert", "pdf"], isNew: true },
     ],
   },
   {
@@ -69,6 +83,7 @@ export const categories: ToolCategory[] = [
       { title: "PDF to PowerPoint", description: "Convert PDF to PPTX presentations", icon: Presentation, colorClass: "bg-tool-pdf-ppt", href: "/pdf-to-ppt", tags: ["pdf", "powerpoint", "pptx", "convert"] },
       { title: "PDF to Excel", description: "Convert PDF tables to Excel spreadsheets", icon: Table, colorClass: "bg-tool-pdf-excel", href: "/pdf-to-excel", tags: ["pdf", "excel", "xlsx", "table", "convert"] },
       { title: "PDF to PDF/A", description: "Convert PDF to archival PDF/A format", icon: FileCheck, colorClass: "bg-tool-pdf-pdfa", href: "/pdf-to-pdfa", tags: ["pdf", "pdfa", "archive", "convert"] },
+      { title: "PDF to PNG", description: "Convert PDF pages to PNG images", icon: Image, colorClass: "bg-tool-pdf-jpg", href: "/pdf-to-png", tags: ["pdf", "png", "image", "convert"], isNew: true },
     ],
   },
   {
@@ -82,6 +97,15 @@ export const categories: ToolCategory[] = [
       { title: "Highlight PDF", description: "Highlight matching text in your PDF", icon: Highlighter, colorClass: "bg-tool-highlight", href: "/highlight-pdf", tags: ["highlight", "marker", "text", "pdf"], isNew: true },
       { title: "Replace Text in PDF", description: "Search and replace text in PDF pages", icon: Replace, colorClass: "bg-tool-replace-text", href: "/replace-text-pdf", tags: ["replace", "search", "text", "pdf"], isNew: true },
       { title: "Remove Watermark", description: "Remove watermark overlays from PDFs", icon: Eraser, colorClass: "bg-tool-remove-watermark", href: "/remove-watermark-pdf", tags: ["remove", "watermark", "clean", "pdf"], isNew: true },
+      { title: "Add Image to PDF", description: "Insert images into PDF pages", icon: ImagePlus, colorClass: "bg-tool-edit", href: "/add-image-to-pdf", tags: ["image", "insert", "add", "pdf"], isNew: true },
+      { title: "Add Background", description: "Add colored background to PDF pages", icon: Layers, colorClass: "bg-tool-edit", href: "/add-background-pdf", tags: ["background", "color", "pdf"], isNew: true },
+      { title: "Remove Background", description: "Strip background from PDF pages", icon: Eraser, colorClass: "bg-tool-edit", href: "/remove-background-pdf", tags: ["remove", "background", "pdf"], isNew: true },
+      { title: "Add Shapes", description: "Draw shapes on PDF pages", icon: Pentagon, colorClass: "bg-tool-edit", href: "/add-shapes-pdf", tags: ["shapes", "rectangle", "circle", "draw", "pdf"], isNew: true },
+      { title: "Underline Text", description: "Add underlined text to PDF", icon: Underline, colorClass: "bg-tool-highlight", href: "/underline-pdf-text", tags: ["underline", "text", "pdf"], isNew: true },
+      { title: "Strikethrough Text", description: "Add strikethrough text to PDF", icon: Strikethrough, colorClass: "bg-tool-highlight", href: "/strikethrough-pdf-text", tags: ["strikethrough", "text", "pdf"], isNew: true },
+      { title: "Draw on PDF", description: "Freehand draw on PDF pages", icon: Pencil, colorClass: "bg-tool-sign", href: "/draw-on-pdf", tags: ["draw", "freehand", "pen", "pdf"], isNew: true },
+      { title: "Add Arrows", description: "Draw arrow annotations on PDF", icon: ArrowRight, colorClass: "bg-tool-annotate", href: "/add-arrows-pdf", tags: ["arrows", "annotate", "pdf"], isNew: true },
+      { title: "PDF Markup", description: "Add markup notes and highlight boxes", icon: Highlighter, colorClass: "bg-tool-annotate", href: "/pdf-markup-tool", tags: ["markup", "notes", "highlight", "pdf"], isNew: true },
     ],
   },
   {
@@ -93,6 +117,8 @@ export const categories: ToolCategory[] = [
       { title: "Redact PDF", description: "Black out sensitive information", icon: EyeOff, colorClass: "bg-tool-redact", href: "/redact-pdf", tags: ["redact", "blackout", "sensitive", "pdf"] },
       { title: "Compare PDF", description: "Compare two PDFs side by side", icon: GitCompare, colorClass: "bg-tool-compare", href: "/compare-pdf", tags: ["compare", "diff", "side", "pdf"] },
       { title: "Add PDF Permissions", description: "Set print, copy, and edit restrictions", icon: ShieldCheck, colorClass: "bg-tool-permissions", href: "/add-pdf-permissions", tags: ["permissions", "restrict", "print", "copy", "pdf"], isNew: true },
+      { title: "Remove Restrictions", description: "Remove editing and printing restrictions", icon: Unlock, colorClass: "bg-tool-unlock", href: "/remove-pdf-restrictions", tags: ["remove", "restrictions", "unlock", "pdf"], isNew: true },
+      { title: "Secure Sharing", description: "Prepare PDF for secure sharing", icon: Shield, colorClass: "bg-tool-protect", href: "/secure-pdf-sharing", tags: ["secure", "sharing", "privacy", "pdf"], isNew: true },
       { title: "Digital Signature Validator", description: "Verify digital signatures in PDFs", icon: BadgeCheck, colorClass: "bg-tool-sig-validator", href: "/digital-signature-validator", tags: ["signature", "verify", "validate", "digital", "pdf"], isNew: true },
     ],
   },
@@ -106,7 +132,16 @@ export const categories: ToolCategory[] = [
       { title: "PDF Metadata Editor", description: "Edit title, author and document properties", icon: Info, colorClass: "bg-tool-metadata", href: "/pdf-metadata-editor", tags: ["metadata", "title", "author", "properties", "pdf"] },
       { title: "Annotate PDF", description: "Add text annotations and notes to PDF", icon: StickyNote, colorClass: "bg-tool-annotate", href: "/annotate-pdf", tags: ["annotate", "notes", "comments", "pdf"] },
       { title: "Fill PDF Forms", description: "Detect and fill form fields in PDFs", icon: FileInput, colorClass: "bg-tool-fill-forms", href: "/fill-pdf-forms", tags: ["fill", "forms", "fields", "pdf"], isNew: true },
+      { title: "Create Fillable PDF", description: "Build a PDF with form fields", icon: FileInput, colorClass: "bg-tool-fill-forms", href: "/create-fillable-pdf", tags: ["create", "fillable", "form", "pdf"], isNew: true },
+      { title: "Extract Form Data", description: "Extract form field values from PDFs", icon: FileOutput, colorClass: "bg-tool-fill-forms", href: "/extract-pdf-form-data", tags: ["extract", "form", "data", "pdf"], isNew: true },
       { title: "PDF Bookmark Editor", description: "Add and manage PDF bookmarks", icon: Bookmark, colorClass: "bg-tool-bookmark", href: "/pdf-bookmark-editor", tags: ["bookmark", "outline", "navigation", "pdf"], isNew: true },
+      { title: "Bookmark Extractor", description: "Extract bookmark structure from PDF", icon: Bookmark, colorClass: "bg-tool-bookmark", href: "/pdf-bookmark-extractor", tags: ["bookmark", "extract", "outline", "pdf"], isNew: true },
+      { title: "PDF Page Counter", description: "Instantly count pages in a PDF", icon: Hash, colorClass: "bg-tool-page-numbers", href: "/pdf-page-counter", tags: ["count", "pages", "info", "pdf"], isNew: true },
+      { title: "PDF Word Counter", description: "Count words and characters in PDF", icon: AlignLeft, colorClass: "bg-tool-page-numbers", href: "/pdf-word-counter", tags: ["word", "count", "text", "pdf"], isNew: true },
+      { title: "File Size Checker", description: "Check file size and info of your PDF", icon: FileCheck, colorClass: "bg-tool-metadata", href: "/pdf-file-size-checker", tags: ["size", "info", "check", "pdf"], isNew: true },
+      { title: "Page Size Checker", description: "Check dimensions of each PDF page", icon: Ruler, colorClass: "bg-tool-metadata", href: "/pdf-page-size-checker", tags: ["page", "size", "dimensions", "pdf"], isNew: true },
+      { title: "PDF Thumbnails", description: "Generate thumbnail images from PDF", icon: Image, colorClass: "bg-tool-pdf-jpg", href: "/pdf-thumbnail-generator", tags: ["thumbnail", "preview", "image", "pdf"], isNew: true },
+      { title: "Booklet Creator", description: "Rearrange pages for booklet printing", icon: BookOpen, colorClass: "bg-tool-organize", href: "/pdf-booklet-creator", tags: ["booklet", "print", "arrange", "pdf"], isNew: true },
     ],
   },
   {
@@ -114,6 +149,7 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "Batch PDF Converter", description: "Convert multiple PDFs to images at once", icon: Files, colorClass: "bg-tool-batch-convert", href: "/batch-pdf-converter", tags: ["batch", "convert", "multiple", "images", "pdf"], isNew: true },
       { title: "Bulk PDF Compression", description: "Compress multiple PDFs at once", icon: Minimize2, colorClass: "bg-tool-bulk-compress", href: "/bulk-pdf-compression", tags: ["bulk", "compress", "multiple", "batch", "pdf"], isNew: true },
+      { title: "Batch PDF Renamer", description: "Rename multiple PDFs with a pattern", icon: Edit, colorClass: "bg-tool-batch-convert", href: "/batch-pdf-renamer", tags: ["batch", "rename", "multiple", "pdf"], isNew: true },
     ],
   },
   {

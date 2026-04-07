@@ -225,6 +225,41 @@ const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 const PdfPageZoom = lazy(() => import("./pages/PdfPageZoom"));
 const PdfReadingMode = lazy(() => import("./pages/PdfReadingMode"));
 const PdfBlankPageRemover = lazy(() => import("./pages/PdfBlankPageRemover"));
+// New PDF Tools (47-tool expansion)
+const PdfToPng = lazy(() => import("./pages/pdf/PdfToPng"));
+const PngToPdf = lazy(() => import("./pages/pdf/PngToPdf"));
+const AddImageToPdf = lazy(() => import("./pages/pdf/AddImageToPdf"));
+const AddBackgroundPdf = lazy(() => import("./pages/pdf/AddBackgroundPdf"));
+const RemoveBackgroundPdf = lazy(() => import("./pages/pdf/RemoveBackgroundPdf"));
+const AddShapesToPdf = lazy(() => import("./pages/pdf/AddShapesToPdf"));
+const DuplicatePdfPages = lazy(() => import("./pages/pdf/DuplicatePdfPages"));
+const InsertPagePdf = lazy(() => import("./pages/pdf/InsertPagePdf"));
+const ReplacePdfPage = lazy(() => import("./pages/pdf/ReplacePdfPage"));
+const SplitPdfBySize = lazy(() => import("./pages/pdf/SplitPdfBySize"));
+const UnderlinePdfText = lazy(() => import("./pages/pdf/UnderlinePdfText"));
+const StrikethroughPdfText = lazy(() => import("./pages/pdf/StrikethroughPdfText"));
+const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
+const AddArrowsPdf = lazy(() => import("./pages/pdf/AddArrowsPdf"));
+const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
+const PdfPageCounter = lazy(() => import("./pages/pdf/PdfPageCounter"));
+const PdfWordCounter = lazy(() => import("./pages/pdf/PdfWordCounter"));
+const PdfFileSizeChecker = lazy(() => import("./pages/pdf/PdfFileSizeChecker"));
+const PdfPageSizeChecker = lazy(() => import("./pages/pdf/PdfPageSizeChecker"));
+const OptimizePdfPrinting = lazy(() => import("./pages/pdf/OptimizePdfPrinting"));
+const RemoveUnusedObjects = lazy(() => import("./pages/pdf/RemoveUnusedObjects"));
+const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
+const ReducePdfResolution = lazy(() => import("./pages/pdf/ReducePdfResolution"));
+const CleanPdf = lazy(() => import("./pages/pdf/CleanPdf"));
+const RemoveHiddenData = lazy(() => import("./pages/pdf/RemoveHiddenData"));
+const ExtractPdfFormData = lazy(() => import("./pages/pdf/ExtractPdfFormData"));
+const PdfThumbnailGenerator = lazy(() => import("./pages/pdf/PdfThumbnailGenerator"));
+const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
+const PdfBookletCreator = lazy(() => import("./pages/pdf/PdfBookletCreator"));
+const BatchPdfRenamer = lazy(() => import("./pages/pdf/BatchPdfRenamer"));
+const PdfBookmarkExtractor = lazy(() => import("./pages/pdf/PdfBookmarkExtractor"));
+const SecurePdfSharing = lazy(() => import("./pages/pdf/SecurePdfSharing"));
+const RemovePdfRestrictions = lazy(() => import("./pages/pdf/RemovePdfRestrictions"));
+const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Productivity Tools
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
@@ -560,6 +595,41 @@ const App = () => (
               <Route path="/pdf-page-zoom" element={<PdfPageZoom />} />
               <Route path="/pdf-reading-mode" element={<PdfReadingMode />} />
               <Route path="/pdf-blank-page-remover" element={<PdfBlankPageRemover />} />
+              {/* New PDF Tools (47-tool expansion) */}
+              <Route path="/pdf-to-png" element={<PdfToPng />} />
+              <Route path="/png-to-pdf" element={<PngToPdf />} />
+              <Route path="/add-image-to-pdf" element={<AddImageToPdf />} />
+              <Route path="/add-background-pdf" element={<AddBackgroundPdf />} />
+              <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
+              <Route path="/add-shapes-pdf" element={<AddShapesToPdf />} />
+              <Route path="/duplicate-pdf-pages" element={<DuplicatePdfPages />} />
+              <Route path="/insert-page-pdf" element={<InsertPagePdf />} />
+              <Route path="/replace-pdf-page" element={<ReplacePdfPage />} />
+              <Route path="/split-pdf-by-size" element={<SplitPdfBySize />} />
+              <Route path="/underline-pdf-text" element={<UnderlinePdfText />} />
+              <Route path="/strikethrough-pdf-text" element={<StrikethroughPdfText />} />
+              <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
+              <Route path="/add-arrows-pdf" element={<AddArrowsPdf />} />
+              <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
+              <Route path="/pdf-page-counter" element={<PdfPageCounter />} />
+              <Route path="/pdf-word-counter" element={<PdfWordCounter />} />
+              <Route path="/pdf-file-size-checker" element={<PdfFileSizeChecker />} />
+              <Route path="/pdf-page-size-checker" element={<PdfPageSizeChecker />} />
+              <Route path="/optimize-pdf-printing" element={<OptimizePdfPrinting />} />
+              <Route path="/remove-unused-objects" element={<RemoveUnusedObjects />} />
+              <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
+              <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
+              <Route path="/clean-pdf" element={<CleanPdf />} />
+              <Route path="/remove-hidden-data" element={<RemoveHiddenData />} />
+              <Route path="/extract-pdf-form-data" element={<ExtractPdfFormData />} />
+              <Route path="/pdf-thumbnail-generator" element={<PdfThumbnailGenerator />} />
+              <Route path="/email-to-pdf" element={<EmailToPdf />} />
+              <Route path="/pdf-booklet-creator" element={<PdfBookletCreator />} />
+              <Route path="/batch-pdf-renamer" element={<BatchPdfRenamer />} />
+              <Route path="/pdf-bookmark-extractor" element={<PdfBookmarkExtractor />} />
+              <Route path="/secure-pdf-sharing" element={<SecurePdfSharing />} />
+              <Route path="/remove-pdf-restrictions" element={<RemovePdfRestrictions />} />
+              <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
