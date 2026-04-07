@@ -149,6 +149,7 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "Batch PDF Converter", description: "Convert multiple PDFs to images at once", icon: Files, colorClass: "bg-tool-batch-convert", href: "/batch-pdf-converter", tags: ["batch", "convert", "multiple", "images", "pdf"], isNew: true },
       { title: "Bulk PDF Compression", description: "Compress multiple PDFs at once", icon: Minimize2, colorClass: "bg-tool-bulk-compress", href: "/bulk-pdf-compression", tags: ["bulk", "compress", "multiple", "batch", "pdf"], isNew: true },
+      { title: "Batch PDF Renamer", description: "Rename multiple PDFs with a pattern", icon: Edit, colorClass: "bg-tool-batch-convert", href: "/batch-pdf-renamer", tags: ["batch", "rename", "multiple", "pdf"], isNew: true },
     ],
   },
   {
