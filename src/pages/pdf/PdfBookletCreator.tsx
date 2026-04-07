@@ -22,32 +22,34 @@ const PdfBookletCreator = () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
       const total = srcDoc.getPageCount();
-      // Pad to multiple of 4
       const padded = Math.ceil(total / 4) * 4;
       const newDoc = await PDFDocument.create();
 
-      for (let sheet = 0; sheet < padded / 2; sheet += 2) {
-        // Front: last, first
-        const frontLeft = padded - 1 - sheet;
-        const frontRight = sheet;
-        // Back: first+1, last-1
-        const backLeft = sheet + 1;
-        const backRight = padded - 2 - sheet;
-
-        for (const [left, right] of [[frontLeft, frontRight], [backLeft, backRight]]) {
-          const page = newDoc.addPage([842, 595]); // Landscape A4
-          if (left < total) {
-            const [emb] = await newDoc.copyPages(srcDoc, [left]);
-            const { width, height } = emb.getSize();
-            page.drawPage(emb, { x: 0, y: 0, width: 421, height: 595 });
-          }
-          if (right < total) {
-            const [emb] = await newDoc.copyPages(srcDoc, [right]);
-            page.drawPage(emb, { x: 421, y: 0, width: 421, height: 595 });
-          }
+      // Booklet ordering: for each sheet, front has [last, first], back has [first+1, last-1]
+      const order: number[] = [];
+      for (let i = 0; i < padded / 2; i++) {
+        const sheet = Math.floor(i / 2);
+        const isFront = i % 2 === 0;
+        if (isFront) {
+          order.push(padded - 1 - sheet * 2, sheet * 2);
+        } else {
+          order.push(sheet * 2 + 1, padded - 2 - sheet * 2);
         }
-        setProgress(20 + Math.round((sheet / (padded / 2)) * 70));
       }
+
+      // Copy valid pages in booklet order
+      for (let i = 0; i < order.length; i++) {
+        const pi = order[i];
+        if (pi < total) {
+          const [page] = await newDoc.copyPages(srcDoc, [pi]);
+          newDoc.addPage(page);
+        } else {
+          // Add blank page for padding
+          newDoc.addPage();
+        }
+        setProgress(20 + Math.round((i / order.length) * 70));
+      }
+
       setResult(await newDoc.save());
       setStage("done");
     } catch (err) {

@@ -59,7 +59,7 @@ const PdfThumbnailGenerator = () => {
               </div>
             ))}
           </div>
-          <DownloadZipResult files={results} zipName={`thumbnails_${file?.name?.replace('.pdf', '')}.zip`} onReset={handleReset} />
+          <DownloadZipResult files={results} onReset={handleReset} />
         </div>
       )}
     </ToolPageLayout>

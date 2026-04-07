@@ -71,7 +71,7 @@ const SplitPdfBySize = () => {
         </div>
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Splitting PDF..." />}
-      {stage === "done" && <DownloadZipResult files={results} zipName={`split_${file?.name?.replace('.pdf', '')}.zip`} onReset={handleReset} />}
+      {stage === "done" && <DownloadZipResult files={results} onReset={handleReset} />}
     </ToolPageLayout>
   );
 };
