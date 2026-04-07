@@ -117,6 +117,8 @@ export const categories: ToolCategory[] = [
       { title: "Redact PDF", description: "Black out sensitive information", icon: EyeOff, colorClass: "bg-tool-redact", href: "/redact-pdf", tags: ["redact", "blackout", "sensitive", "pdf"] },
       { title: "Compare PDF", description: "Compare two PDFs side by side", icon: GitCompare, colorClass: "bg-tool-compare", href: "/compare-pdf", tags: ["compare", "diff", "side", "pdf"] },
       { title: "Add PDF Permissions", description: "Set print, copy, and edit restrictions", icon: ShieldCheck, colorClass: "bg-tool-permissions", href: "/add-pdf-permissions", tags: ["permissions", "restrict", "print", "copy", "pdf"], isNew: true },
+      { title: "Remove Restrictions", description: "Remove editing and printing restrictions", icon: Unlock, colorClass: "bg-tool-unlock", href: "/remove-pdf-restrictions", tags: ["remove", "restrictions", "unlock", "pdf"], isNew: true },
+      { title: "Secure Sharing", description: "Prepare PDF for secure sharing", icon: Shield, colorClass: "bg-tool-protect", href: "/secure-pdf-sharing", tags: ["secure", "sharing", "privacy", "pdf"], isNew: true },
       { title: "Digital Signature Validator", description: "Verify digital signatures in PDFs", icon: BadgeCheck, colorClass: "bg-tool-sig-validator", href: "/digital-signature-validator", tags: ["signature", "verify", "validate", "digital", "pdf"], isNew: true },
     ],
   },
