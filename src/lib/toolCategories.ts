@@ -12,6 +12,8 @@ import {
   Search, Ruler, Clock, Regex, Binary, KeyRound, Fingerprint,
   Terminal, Eye, Box, FlipVertical, Radio, Shuffle, WrapText, Link,
   Key, FileType, Pentagon, ScanLine, ZoomIn, FileX,
+  ImagePlus, FilePlus, Underline, Strikethrough, Pencil, ArrowRight,
+  Mail, Printer, Shield,
 } from "lucide-react";
 
 export interface ToolDef {
