@@ -42,6 +42,10 @@ export const categories: ToolCategory[] = [
       { title: "Extract Pages", description: "Extract specific pages into a new PDF", icon: FileOutput, colorClass: "bg-tool-extract", href: "/extract-pages", tags: ["extract", "pages", "pdf"] },
       { title: "Organize Pages", description: "Reorder, delete or insert PDF pages", icon: LayoutGrid, colorClass: "bg-tool-organize", href: "/organize-pages", tags: ["organize", "reorder", "sort", "pdf"] },
       { title: "Scan to PDF", description: "Scan documents using your camera", icon: Camera, colorClass: "bg-tool-scan", href: "/scan-to-pdf", tags: ["scan", "camera", "document", "pdf"], isNew: true },
+      { title: "Duplicate Pages", description: "Duplicate specific pages within your PDF", icon: Copy, colorClass: "bg-tool-organize", href: "/duplicate-pdf-pages", tags: ["duplicate", "copy", "pages", "pdf"], isNew: true },
+      { title: "Insert Page", description: "Insert pages from another PDF at any position", icon: FilePlus, colorClass: "bg-tool-organize", href: "/insert-page-pdf", tags: ["insert", "add", "page", "pdf"], isNew: true },
+      { title: "Replace Page", description: "Replace a page with another PDF", icon: Replace, colorClass: "bg-tool-organize", href: "/replace-pdf-page", tags: ["replace", "swap", "page", "pdf"], isNew: true },
+      { title: "Split by Size", description: "Split PDF into parts with max file size", icon: Scissors, colorClass: "bg-tool-split", href: "/split-pdf-by-size", tags: ["split", "size", "parts", "pdf"], isNew: true },
     ],
   },
   {
