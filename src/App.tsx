@@ -630,6 +630,59 @@ const App = () => (
               <Route path="/secure-pdf-sharing" element={<SecurePdfSharing />} />
               <Route path="/remove-pdf-restrictions" element={<RemovePdfRestrictions />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
+              {/* New expansion tools */}
+              <Route path="/pdf-font-extractor" element={<PdfFontExtractor />} />
+              <Route path="/pdf-link-extractor" element={<PdfLinkExtractor />} />
+              <Route path="/pdf-accessibility-checker" element={<PdfAccessibilityChecker />} />
+              <Route path="/pdf-structure-viewer" element={<PdfStructureViewer />} />
+              <Route path="/pdf-page-shuffle" element={<PdfPageShuffle />} />
+              <Route path="/image-histogram" element={<ImageHistogram />} />
+              <Route path="/image-channel-splitter" element={<ImageChannelSplitter />} />
+              <Route path="/image-gamma" element={<ImageGamma />} />
+              <Route path="/image-threshold" element={<ImageThreshold />} />
+              <Route path="/image-posterize" element={<ImagePosterize />} />
+              <Route path="/image-color-quantizer" element={<ImageColorQuantizer />} />
+              <Route path="/image-orientation-fixer" element={<ImageOrientationFixer />} />
+              <Route path="/meta-tag-analyzer" element={<MetaTagAnalyzer />} />
+              <Route path="/keyword-density-analyzer" element={<KeywordDensityAnalyzer />} />
+              <Route path="/serp-preview" element={<SerpPreview />} />
+              <Route path="/robots-txt-tester" element={<RobotsTxtTester />} />
+              <Route path="/html-sitemap-generator" element={<HtmlSitemapGenerator />} />
+              <Route path="/css-analyzer" element={<CssAnalyzer />} />
+              <Route path="/js-dependency-analyzer" element={<JsDependencyAnalyzer />} />
+              <Route path="/page-speed-estimator" element={<PageSpeedEstimator />} />
+              <Route path="/base58-encoder" element={<Base58Encoder />} />
+              <Route path="/base58-decoder" element={<Base58Decoder />} />
+              <Route path="/hex-text-converter" element={<HexTextConverter />} />
+              <Route path="/binary-text-converter" element={<BinaryTextConverter />} />
+              <Route path="/jwt-expiry-checker" element={<JwtExpiryChecker />} />
+              <Route path="/salt-generator" element={<SaltGenerator />} />
+              <Route path="/secure-token-generator" element={<SecureTokenGenerator />} />
+              <Route path="/password-strength-analyzer" element={<PasswordStrengthAnalyzer />} />
+              <Route path="/json-to-table" element={<JsonToTable />} />
+              <Route path="/csv-to-xml" element={<CsvToXml />} />
+              <Route path="/xml-to-csv" element={<XmlToCsv />} />
+              <Route path="/yaml-validator" element={<YamlValidator />} />
+              <Route path="/xml-formatter" element={<XmlFormatter />} />
+              <Route path="/xml-minifier" element={<XmlMinifier />} />
+              <Route path="/csv-formatter" element={<CsvFormatter />} />
+              <Route path="/tsv-converter" element={<TsvConverter />} />
+              <Route path="/compound-interest-calculator" element={<CompoundInterestCalc />} />
+              <Route path="/emi-calculator" element={<EmiCalc />} />
+              <Route path="/mortgage-calculator" element={<MortgageCalc />} />
+              <Route path="/roi-calculator" element={<RoiCalc />} />
+              <Route path="/profit-margin-calculator" element={<ProfitMarginCalc />} />
+              <Route path="/break-even-calculator" element={<BreakEvenCalc />} />
+              <Route path="/sales-tax-calculator" element={<SalesTaxCalc />} />
+              <Route path="/fuel-cost-calculator" element={<FuelCostCalc />} />
+              <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
+              <Route path="/css-button-generator" element={<CssButtonGenerator />} />
+              <Route path="/css-loader-generator" element={<CssLoaderGenerator />} />
+              <Route path="/svg-blob-generator" element={<SvgBlobGenerator />} />
+              <Route path="/svg-pattern-generator" element={<SvgPatternGenerator />} />
+              <Route path="/css-tooltip-generator" element={<CssTooltipGenerator />} />
+              <Route path="/css-card-generator" element={<CssCardGenerator />} />
+              <Route path="/shadow-layer-generator" element={<ShadowLayerGenerator />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
