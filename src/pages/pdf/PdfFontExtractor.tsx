@@ -24,16 +24,11 @@ const PdfFontExtractor = () => {
       const fontSet = new Set<string>();
       for (let i = 1; i <= doc.numPages; i++) {
         const page = await doc.getPage(i);
-        const ops = await page.getOperatorList();
-        const styles = (page as any).commonObjs?._objs || {};
         const content = await page.getTextContent();
-        content.items.forEach((item: any) => {
-          if (item.fontName) fontSet.add(item.fontName);
-        });
+        content.items.forEach((item: any) => { if (item.fontName) fontSet.add(item.fontName); });
       }
       setFonts(Array.from(fontSet).sort());
-      if (fontSet.size === 0) toast.info("No fonts detected");
-      else toast.success(`Found ${fontSet.size} fonts`);
+      toast.success(`Found ${fontSet.size} fonts`);
     } catch { toast.error("Failed to extract fonts"); }
     setProcessing(false);
   };
@@ -41,7 +36,7 @@ const PdfFontExtractor = () => {
   return (
     <ToolPageLayout title="PDF Font Extractor" description="Extract all font names used in a PDF" icon={Type} colorClass="bg-tool-dev-text">
       <div className="space-y-6 py-6">
-        <FileUploadZone accept={{ "application/pdf": [".pdf"] }} maxFiles={1} onFilesSelected={(f) => setFile(f[0])} label="Upload PDF" />
+        <FileUploadZone accept=".pdf" maxFiles={1} onFilesSelected={(f) => setFile(f[0])} label="Upload PDF" />
         {file && <Button onClick={handleProcess} disabled={processing}>{processing ? "Extracting..." : "Extract Fonts"}</Button>}
         {fonts.length > 0 && (
           <div className="rounded-xl border bg-muted/30 p-4">
@@ -50,11 +45,10 @@ const PdfFontExtractor = () => {
           </div>
         )}
       </div>
-      <HowToUseSection steps={["Upload a PDF file", "Click Extract Fonts", "View all font names used in the document", "Copy font names for your reference"]} />
+      <HowToUseSection steps={["Upload a PDF file", "Click Extract Fonts", "View all font names", "Copy for reference"]} />
       <FAQSection toolName="PDF Font Extractor" />
       <RelatedToolsGrid currentToolHref="/pdf-font-extractor" />
     </ToolPageLayout>
   );
 };
-
 export default PdfFontExtractor;
