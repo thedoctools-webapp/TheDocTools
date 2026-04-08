@@ -33,11 +33,11 @@ import { Input } from "@/components/ui/input";
 const megaMenuSections = [
   {
     label: "PDF Tools",
-    match: ["Organize PDF", "Optimize PDF", "Convert to PDF", "Convert from PDF", "Edit PDF", "PDF Security", "Advanced PDF", "PDF Batch"],
+    match: ["Organize PDF", "Optimize PDF", "Convert to PDF", "Convert from PDF", "Edit PDF", "PDF Security", "Advanced PDF", "PDF Batch", "PDF Viewer", "PDF Analysis"],
   },
   {
     label: "Image",
-    match: ["Image Conversion", "Image Editing", "Image Optimization", "Image Utilities"],
+    match: ["Image Conversion", "Image Editing", "Image Optimization", "Image Utilities", "Image Effects", "Advanced Image"],
   },
   {
     label: "Office",
@@ -45,15 +45,15 @@ const megaMenuSections = [
   },
   {
     label: "Developer",
-    match: ["JSON Tools", "Encoding Tools", "Code Formatters", "Hash & Security", "Text Processing", "Web Utilities"],
+    match: ["JSON Tools", "Encoding Tools", "Code Formatters", "Hash & Security", "Text Processing", "Web Utilities", "Advanced Developer", "SEO Tools"],
   },
   {
     label: "Generators",
-    match: ["Generators", "Converters"],
+    match: ["Generators", "Converters", "UI / Design Tools", "CSS Generators"],
   },
   {
     label: "Calculators",
-    match: ["Calculators", "Text Utilities", "Misc Utilities"],
+    match: ["Calculators", "Advanced Calculators", "Text Utilities", "Misc Utilities", "Social Tools", "System Tools"],
   },
 ];
 
