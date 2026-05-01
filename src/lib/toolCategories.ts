@@ -557,6 +557,30 @@ export const categories: ToolCategory[] = [
       { title: "Shadow Layer Generator", description: "Multi-layer shadows", icon: Layers, colorClass: "bg-tool-prod-misc", href: "/shadow-layer-generator", tags: ["shadow", "layers"], isNew: true },
     ],
   },
+  {
+    label: "CSS Playground",
+    tools: [
+      { title: "Flexbox Playground", description: "Interactive Flexbox sandbox with live CSS export", icon: LayoutGrid, colorClass: "bg-tool-prod-misc", href: "/flexbox-playground", tags: ["flexbox", "css", "playground", "layout"], isNew: true },
+      { title: "CSS Grid Generator", description: "Visual Grid builder with template areas", icon: Grid3X3, colorClass: "bg-tool-prod-misc", href: "/css-grid-generator", tags: ["grid", "css", "layout"], isNew: true },
+      { title: "Bezier Easing Visualizer", description: "Design cubic-bezier curves with animation preview", icon: Zap, colorClass: "bg-tool-prod-misc", href: "/bezier-easing-visualizer", tags: ["bezier", "easing", "animation"], isNew: true },
+      { title: "Color Blindness Simulator", description: "Simulate 8 color vision deficiencies", icon: Eye, colorClass: "bg-tool-prod-misc", href: "/color-blindness-simulator", tags: ["color", "blindness", "accessibility"], isNew: true },
+      { title: "CSS Triangle Generator", description: "Generate triangles with border or clip-path", icon: Pentagon, colorClass: "bg-tool-prod-misc", href: "/css-triangle-generator", tags: ["triangle", "css", "shape"], isNew: true },
+      { title: "Scrollbar Styler", description: "Design custom CSS scrollbars", icon: Move, colorClass: "bg-tool-prod-misc", href: "/css-scrollbar-styler", tags: ["scrollbar", "css", "style"], isNew: true },
+      { title: "Font Pairing Visualizer", description: "Pair Google Fonts with live preview", icon: Type, colorClass: "bg-tool-prod-misc", href: "/font-pairing-visualizer", tags: ["font", "typography", "pairing"], isNew: true },
+      { title: "CSS Filter Generator", description: "Build filter effects on images", icon: Sparkles, colorClass: "bg-tool-prod-misc", href: "/css-filter-generator", tags: ["filter", "css", "image"], isNew: true },
+      { title: "Tint and Shade Generator", description: "Tailwind-style color scale generator", icon: Palette, colorClass: "bg-tool-prod-misc", href: "/tint-shade-generator", tags: ["tint", "shade", "color", "palette"], isNew: true },
+      { title: "Color Harmony Generator", description: "Generate harmonious color schemes", icon: Palette, colorClass: "bg-tool-prod-misc", href: "/color-harmony-generator", tags: ["harmony", "color", "scheme"], isNew: true },
+      { title: "nth-child Visualizer", description: "Visualize CSS :nth-child selectors", icon: Grid3X3, colorClass: "bg-tool-prod-misc", href: "/nth-child-visualizer", tags: ["nth-child", "css", "selector"], isNew: true },
+      { title: "Keyframe Timeline", description: "Visual @keyframes animation editor", icon: Clock, colorClass: "bg-tool-prod-misc", href: "/css-keyframe-timeline", tags: ["keyframes", "animation", "timeline"], isNew: true },
+      { title: "CSS Reset Generator", description: "Build custom CSS resets by category", icon: Code, colorClass: "bg-tool-prod-misc", href: "/css-reset-generator", tags: ["reset", "css", "normalize"], isNew: true },
+      { title: "WCAG Color Pair", description: "Test contrast for accessibility compliance", icon: ShieldCheck, colorClass: "bg-tool-prod-misc", href: "/wcag-color-pair", tags: ["wcag", "contrast", "accessibility"], isNew: true },
+      { title: "SVG Polygon Generator", description: "Create polygons and stars with SVG output", icon: Pentagon, colorClass: "bg-tool-prod-misc", href: "/svg-polygon-generator", tags: ["svg", "polygon", "star"], isNew: true },
+      { title: "CSS Animation Generator", description: "Pre-built animations with parameters", icon: Sparkles, colorClass: "bg-tool-prod-misc", href: "/css-animation-generator", tags: ["animation", "css", "keyframes"], isNew: true },
+      { title: "Glassmorphism Generator", description: "Frosted glass CSS effects", icon: Sparkles, colorClass: "bg-tool-prod-misc", href: "/glassmorphism-generator", tags: ["glass", "blur", "css"], isNew: true },
+      { title: "Neumorphism Generator", description: "Soft UI shadow generator", icon: Box, colorClass: "bg-tool-prod-misc", href: "/neumorphism-generator", tags: ["neumorphism", "soft-ui", "shadow"], isNew: true },
+      { title: "Color Accessibility Checker", description: "WCAG matrix audit for full palettes", icon: ShieldCheck, colorClass: "bg-tool-prod-misc", href: "/color-accessibility-checker", tags: ["accessibility", "wcag", "palette"], isNew: true },
+    ],
+  },
 ];
 
 export const allTools = categories.flatMap((category) => category.tools);
@@ -574,6 +598,6 @@ export const filterCategories = [
   { label: "Productivity", value: "productivity", match: ["Generators", "Converters", "Calculators", "Advanced Calculators", "Text Utilities", "Misc Utilities"] },
   { label: "Data Tools", value: "data", match: ["CSV & Data Tools", "Advanced Data"] },
   { label: "Security", value: "security", match: ["Security Tools", "Advanced Security"] },
-  { label: "Design", value: "design", match: ["UI / Design Tools", "CSS Generators"] },
+  { label: "Design", value: "design", match: ["UI / Design Tools", "CSS Generators", "CSS Playground"] },
   { label: "Popular", value: "popular" },
 ];

@@ -260,6 +260,26 @@ const PdfBookmarkExtractor = lazy(() => import("./pages/pdf/PdfBookmarkExtractor
 const SecurePdfSharing = lazy(() => import("./pages/pdf/SecurePdfSharing"));
 const RemovePdfRestrictions = lazy(() => import("./pages/pdf/RemovePdfRestrictions"));
 const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
+// Playground (Category 1: CSS & Design)
+const FlexboxPlayground = lazy(() => import("./pages/playground/FlexboxPlayground"));
+const CssGridGenerator = lazy(() => import("./pages/playground/CssGridGenerator"));
+const BezierEasingVisualizer = lazy(() => import("./pages/playground/BezierEasingVisualizer"));
+const ColorBlindnessSimulator = lazy(() => import("./pages/playground/ColorBlindnessSimulator"));
+const CssTriangleGenerator = lazy(() => import("./pages/playground/CssTriangleGenerator"));
+const ScrollbarStyler = lazy(() => import("./pages/playground/ScrollbarStyler"));
+const FontPairingVisualizer = lazy(() => import("./pages/playground/FontPairingVisualizer"));
+const CssFilterGenerator = lazy(() => import("./pages/playground/CssFilterGenerator"));
+const TintShadeGenerator = lazy(() => import("./pages/playground/TintShadeGenerator"));
+const ColorHarmonyGenerator = lazy(() => import("./pages/playground/ColorHarmonyGenerator"));
+const NthChildVisualizer = lazy(() => import("./pages/playground/NthChildVisualizer"));
+const KeyframeTimeline = lazy(() => import("./pages/playground/KeyframeTimeline"));
+const CssResetGenerator = lazy(() => import("./pages/playground/CssResetGenerator"));
+const WcagColorPair = lazy(() => import("./pages/playground/WcagColorPair"));
+const SvgPolygonGenerator = lazy(() => import("./pages/playground/SvgPolygonGenerator"));
+const CssAnimationGenerator = lazy(() => import("./pages/playground/CssAnimationGenerator"));
+const GlassmorphismGenerator = lazy(() => import("./pages/playground/GlassmorphismGenerator"));
+const NeumorphismGenerator = lazy(() => import("./pages/playground/NeumorphismGenerator"));
+const ColorAccessibilityChecker = lazy(() => import("./pages/playground/ColorAccessibilityChecker"));
 // Productivity Tools
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
@@ -737,6 +757,26 @@ const App = () => (
               <Route path="/css-tooltip-generator" element={<CssTooltipGenerator />} />
               <Route path="/css-card-generator" element={<CssCardGenerator />} />
               <Route path="/shadow-layer-generator" element={<ShadowLayerGenerator />} />
+              {/* Playground - CSS & Design */}
+              <Route path="/flexbox-playground" element={<FlexboxPlayground />} />
+              <Route path="/css-grid-generator" element={<CssGridGenerator />} />
+              <Route path="/bezier-easing-visualizer" element={<BezierEasingVisualizer />} />
+              <Route path="/color-blindness-simulator" element={<ColorBlindnessSimulator />} />
+              <Route path="/css-triangle-generator" element={<CssTriangleGenerator />} />
+              <Route path="/css-scrollbar-styler" element={<ScrollbarStyler />} />
+              <Route path="/font-pairing-visualizer" element={<FontPairingVisualizer />} />
+              <Route path="/css-filter-generator" element={<CssFilterGenerator />} />
+              <Route path="/tint-shade-generator" element={<TintShadeGenerator />} />
+              <Route path="/color-harmony-generator" element={<ColorHarmonyGenerator />} />
+              <Route path="/nth-child-visualizer" element={<NthChildVisualizer />} />
+              <Route path="/css-keyframe-timeline" element={<KeyframeTimeline />} />
+              <Route path="/css-reset-generator" element={<CssResetGenerator />} />
+              <Route path="/wcag-color-pair" element={<WcagColorPair />} />
+              <Route path="/svg-polygon-generator" element={<SvgPolygonGenerator />} />
+              <Route path="/css-animation-generator" element={<CssAnimationGenerator />} />
+              <Route path="/glassmorphism-generator" element={<GlassmorphismGenerator />} />
+              <Route path="/neumorphism-generator" element={<NeumorphismGenerator />} />
+              <Route path="/color-accessibility-checker" element={<ColorAccessibilityChecker />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
