@@ -14,7 +14,7 @@ const colors = ["#5B8CFF", "#8B5CF6", "#EC4899", "#F59E0B", "#10B981", "#06B6D4"
 
 type ChildOverride = { grow?: number; shrink?: number; basis?: string; alignSelf?: string; order?: number };
 
-const Seg = <T extends string>({ value, options, onChange }: { value: T; options: readonly T[]; onChange: (v: T) => void }) => (
+const Seg = ({ value, options, onChange }: { value: string; options: readonly string[]; onChange: (v: any) => void }) => (
   <div className="flex flex-wrap gap-1 p-1 bg-muted rounded-lg">
     {options.map((o) => (
       <button key={o} onClick={() => onChange(o)} className={`px-3 py-1.5 text-xs rounded-md transition ${value === o ? "bg-primary text-primary-foreground" : "hover:bg-background/60"}`}>{o}</button>

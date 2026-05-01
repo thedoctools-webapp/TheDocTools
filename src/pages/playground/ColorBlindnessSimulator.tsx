@@ -37,7 +37,7 @@ const ColorBlindnessSimulator = () => {
         </defs>
       </svg>
       <div className="space-y-4 py-6">
-        <FileUploadZone onFilesSelected={onFile} acceptedTypes="image/*" />
+        <FileUploadZone onFilesSelected={onFile} accept="image/*" />
         <Button variant="outline" size="sm" onClick={() => setSrc(sample)}>Reset to sample</Button>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {sims.map((s) => (

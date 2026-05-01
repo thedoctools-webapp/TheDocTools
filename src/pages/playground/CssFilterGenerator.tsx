@@ -47,7 +47,7 @@ const CssFilterGenerator = () => {
           })}
         </div>
         <div className="space-y-4">
-          <FileUploadZone onFilesSelected={onFile} acceptedTypes="image/*" />
+          <FileUploadZone onFilesSelected={onFile} accept="image/*" />
           <div className="border rounded-lg overflow-hidden bg-muted">
             <img src={src} alt="" style={{ filter: filterStr, width: "100%", display: "block" }} crossOrigin="anonymous" />
           </div>
