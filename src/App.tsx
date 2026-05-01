@@ -632,6 +632,7 @@ const App = () => (
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
               <Route path="/pdf-font-extractor" element={<PdfFontExtractor />} />
+              {/* lazy imports below are declared at module scope via const declarations injected before Routes */}
               <Route path="/pdf-link-extractor" element={<PdfLinkExtractor />} />
               <Route path="/pdf-accessibility-checker" element={<PdfAccessibilityChecker />} />
               <Route path="/pdf-structure-viewer" element={<PdfStructureViewer />} />
