@@ -329,6 +329,60 @@ const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings
 // Legacy admin pages
 const AdminPanel = lazy(() => import("./pages/admin/AdminPanel"));
 
+// Expansion tools - lazy imports
+const PdfFontExtractor = lazy(() => import("./pages/pdf/PdfFontExtractor"));
+const PdfLinkExtractor = lazy(() => import("./pages/pdf/PdfLinkExtractor"));
+const PdfAccessibilityChecker = lazy(() => import("./pages/pdf/PdfAccessibilityChecker"));
+const PdfStructureViewer = lazy(() => import("./pages/pdf/PdfStructureViewer"));
+const PdfPageShuffle = lazy(() => import("./pages/pdf/PdfPageShuffle"));
+const ImageHistogram = lazy(() => import("./pages/image/ImageHistogram"));
+const ImageChannelSplitter = lazy(() => import("./pages/image/ImageChannelSplitter"));
+const ImageGamma = lazy(() => import("./pages/image/ImageGamma"));
+const ImageThreshold = lazy(() => import("./pages/image/ImageThreshold"));
+const ImagePosterize = lazy(() => import("./pages/image/ImagePosterize"));
+const ImageColorQuantizer = lazy(() => import("./pages/image/ImageColorQuantizer"));
+const ImageOrientationFixer = lazy(() => import("./pages/image/ImageOrientationFixer"));
+const MetaTagAnalyzer = lazy(() => import("./pages/seo/MetaTagAnalyzer"));
+const KeywordDensityAnalyzer = lazy(() => import("./pages/seo/KeywordDensityAnalyzer"));
+const SerpPreview = lazy(() => import("./pages/seo/SerpPreview"));
+const RobotsTxtTester = lazy(() => import("./pages/seo/RobotsTxtTester"));
+const HtmlSitemapGenerator = lazy(() => import("./pages/seo/HtmlSitemapGenerator"));
+const CssAnalyzer = lazy(() => import("./pages/seo/CssAnalyzer"));
+const JsDependencyAnalyzer = lazy(() => import("./pages/seo/JsDependencyAnalyzer"));
+const PageSpeedEstimator = lazy(() => import("./pages/seo/PageSpeedEstimator"));
+const Base58Encoder = lazy(() => import("./pages/security/Base58Encoder"));
+const Base58Decoder = lazy(() => import("./pages/security/Base58Decoder"));
+const HexTextConverter = lazy(() => import("./pages/security/HexTextConverter"));
+const BinaryTextConverter = lazy(() => import("./pages/security/BinaryTextConverter"));
+const JwtExpiryChecker = lazy(() => import("./pages/security/JwtExpiryChecker"));
+const SaltGenerator = lazy(() => import("./pages/security/SaltGenerator"));
+const SecureTokenGenerator = lazy(() => import("./pages/security/SecureTokenGenerator"));
+const PasswordStrengthAnalyzer = lazy(() => import("./pages/security/PasswordStrengthAnalyzer"));
+const JsonToTable = lazy(() => import("./pages/data/JsonToTable"));
+const CsvToXml = lazy(() => import("./pages/data/CsvToXml"));
+const XmlToCsv = lazy(() => import("./pages/data/XmlToCsv"));
+const YamlValidator = lazy(() => import("./pages/data/YamlValidator"));
+const XmlFormatter = lazy(() => import("./pages/data/XmlFormatter"));
+const XmlMinifier = lazy(() => import("./pages/data/XmlMinifier"));
+const CsvFormatter = lazy(() => import("./pages/data/CsvFormatter"));
+const TsvConverter = lazy(() => import("./pages/data/TsvConverter"));
+const CompoundInterestCalc = lazy(() => import("./pages/productivity/CompoundInterestCalculator"));
+const EmiCalc = lazy(() => import("./pages/productivity/EmiCalculator"));
+const MortgageCalc = lazy(() => import("./pages/productivity/MortgageCalculator"));
+const RoiCalc = lazy(() => import("./pages/productivity/RoiCalculator"));
+const ProfitMarginCalc = lazy(() => import("./pages/productivity/ProfitMarginCalculator"));
+const BreakEvenCalc = lazy(() => import("./pages/productivity/BreakEvenCalculator"));
+const SalesTaxCalc = lazy(() => import("./pages/productivity/SalesTaxCalculator"));
+const FuelCostCalc = lazy(() => import("./pages/productivity/FuelCostCalculator"));
+const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
+const CssButtonGenerator = lazy(() => import("./pages/design/CssButtonGenerator"));
+const CssLoaderGenerator = lazy(() => import("./pages/design/CssLoaderGenerator"));
+const SvgBlobGenerator = lazy(() => import("./pages/design/SvgBlobGenerator"));
+const SvgPatternGenerator = lazy(() => import("./pages/design/SvgPatternGenerator"));
+const CssTooltipGenerator = lazy(() => import("./pages/design/CssTooltipGenerator"));
+const CssCardGenerator = lazy(() => import("./pages/design/CssCardGenerator"));
+const ShadowLayerGenerator = lazy(() => import("./pages/design/ShadowLayerGenerator"));
+
 const queryClient = new QueryClient();
 
 const App = () => (
