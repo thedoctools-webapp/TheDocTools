@@ -403,6 +403,29 @@ const CssTooltipGenerator = lazy(() => import("./pages/design/CssTooltipGenerato
 const CssCardGenerator = lazy(() => import("./pages/design/CssCardGenerator"));
 const ShadowLayerGenerator = lazy(() => import("./pages/design/ShadowLayerGenerator"));
 
+// Advanced Developer (Category 2)
+const JwtDecoder = lazy(() => import("./pages/developer/JwtDecoder"));
+const SqlFormatter = lazy(() => import("./pages/developer/SqlFormatter"));
+const SqlMinifier = lazy(() => import("./pages/developer/SqlMinifier"));
+const GraphqlFormatter = lazy(() => import("./pages/developer/GraphqlFormatter"));
+const CronExpressionParser = lazy(() => import("./pages/developer/CronExpressionParser"));
+const RegexCheatsheet = lazy(() => import("./pages/developer/RegexCheatsheet"));
+const SlugifyText = lazy(() => import("./pages/developer/SlugifyText"));
+const QueryStringParser = lazy(() => import("./pages/developer/QueryStringParser"));
+const QueryStringBuilder = lazy(() => import("./pages/developer/QueryStringBuilder"));
+const EnvFileFormatter = lazy(() => import("./pages/developer/EnvFileFormatter"));
+const EnvToJson = lazy(() => import("./pages/developer/EnvToJson"));
+const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTableGenerator"));
+const AsciiTableGenerator = lazy(() => import("./pages/developer/AsciiTableGenerator"));
+const CurlToFetch = lazy(() => import("./pages/developer/CurlToFetch"));
+const HttpRequestBuilder = lazy(() => import("./pages/developer/HttpRequestBuilder"));
+const UnicodeInspector = lazy(() => import("./pages/developer/UnicodeInspector"));
+const UnicodeEscape = lazy(() => import("./pages/developer/UnicodeEscape"));
+const UnicodeUnescape = lazy(() => import("./pages/developer/UnicodeUnescape"));
+const StringEscape = lazy(() => import("./pages/developer/StringEscape"));
+const StringUnescape = lazy(() => import("./pages/developer/StringUnescape"));
+const IpAddressLookup = lazy(() => import("./pages/developer/IpAddressLookup"));
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -777,6 +800,28 @@ const App = () => (
               <Route path="/glassmorphism-generator" element={<GlassmorphismGenerator />} />
               <Route path="/neumorphism-generator" element={<NeumorphismGenerator />} />
               <Route path="/color-accessibility-checker" element={<ColorAccessibilityChecker />} />
+              {/* Advanced Developer (Category 2) */}
+              <Route path="/jwt-decoder" element={<JwtDecoder />} />
+              <Route path="/sql-formatter" element={<SqlFormatter />} />
+              <Route path="/sql-minifier" element={<SqlMinifier />} />
+              <Route path="/graphql-formatter" element={<GraphqlFormatter />} />
+              <Route path="/cron-expression-parser" element={<CronExpressionParser />} />
+              <Route path="/regex-cheatsheet" element={<RegexCheatsheet />} />
+              <Route path="/slugify-text" element={<SlugifyText />} />
+              <Route path="/query-string-parser" element={<QueryStringParser />} />
+              <Route path="/query-string-builder" element={<QueryStringBuilder />} />
+              <Route path="/env-file-formatter" element={<EnvFileFormatter />} />
+              <Route path="/env-to-json" element={<EnvToJson />} />
+              <Route path="/markdown-table-generator" element={<MarkdownTableGenerator />} />
+              <Route path="/ascii-table-generator" element={<AsciiTableGenerator />} />
+              <Route path="/curl-to-fetch" element={<CurlToFetch />} />
+              <Route path="/http-request-builder" element={<HttpRequestBuilder />} />
+              <Route path="/unicode-inspector" element={<UnicodeInspector />} />
+              <Route path="/unicode-escape" element={<UnicodeEscape />} />
+              <Route path="/unicode-unescape" element={<UnicodeUnescape />} />
+              <Route path="/string-escape" element={<StringEscape />} />
+              <Route path="/string-unescape" element={<StringUnescape />} />
+              <Route path="/ip-address-inspector" element={<IpAddressLookup />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
