@@ -23,9 +23,9 @@ const SentenceComplexity = () => {
     if (!text.trim()) return null;
     const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
     const words = text.match(/\b[\w']+\b/g) || [];
-    const syllables = words.reduce((s, w) => s + countSyllables(w), 0);
+    const syllables = words.reduce<number>((s, w) => s + countSyllables(w), 0);
     const wpsList = sentences.map(s => (s.match(/\b[\w']+\b/g) || []).length);
-    const avgWps = wpsList.reduce((a, b) => a + b, 0) / (wpsList.length || 1);
+    const avgWps = wpsList.reduce<number>((a, b) => a + b, 0) / (wpsList.length || 1);
     const flesch = sentences.length && words.length ? 206.835 - 1.015 * (words.length / sentences.length) - 84.6 * (syllables / words.length) : 0;
     const grade = sentences.length && words.length ? 0.39 * (words.length / sentences.length) + 11.8 * (syllables / words.length) - 15.59 : 0;
     const complex = sentences.map((s, i) => ({ s, len: wpsList[i] })).sort((a, b) => b.len - a.len).slice(0, 5);

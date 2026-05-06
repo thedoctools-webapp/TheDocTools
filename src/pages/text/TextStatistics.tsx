@@ -23,7 +23,7 @@ const TextStatistics = () => {
     const punct = (text.match(/[.,!?;:'"()\-—]/g) || []).length;
     const spaces = (text.match(/ /g) || []).length;
     const avgWordLen = words ? lettersOnly / words : 0;
-    const longestWord = (text.match(/\b[\w']+\b/g) || []).reduce((a, b) => b.length > a.length ? b : a, "");
+    const longestWord = (text.match(/\b[\w']+\b/g) || []).reduce<string>((a, b) => b.length > a.length ? b : a, "");
     return { chars, charsNoSpace, words, sentences, paragraphs, lines, digits, uppercase, lowercase, punct, spaces, avgWordLen, longestWord };
   }, [text]);
 
