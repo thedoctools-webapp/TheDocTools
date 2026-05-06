@@ -425,6 +425,29 @@ const UnicodeUnescape = lazy(() => import("./pages/developer/UnicodeUnescape"));
 const StringEscape = lazy(() => import("./pages/developer/StringEscape"));
 const StringUnescape = lazy(() => import("./pages/developer/StringUnescape"));
 const IpAddressLookup = lazy(() => import("./pages/developer/IpAddressLookup"));
+// Advanced Text & Content (Category 3)
+const ReadingTimeCalculator = lazy(() => import("./pages/text/ReadingTimeCalculator"));
+const KeywordExtractor = lazy(() => import("./pages/text/KeywordExtractor"));
+const WordFrequencyAnalyzer = lazy(() => import("./pages/text/WordFrequencyAnalyzer"));
+const PalindromeChecker = lazy(() => import("./pages/text/PalindromeChecker"));
+const AnagramGenerator = lazy(() => import("./pages/text/AnagramGenerator"));
+const TextSimilarityChecker = lazy(() => import("./pages/text/TextSimilarityChecker"));
+const SentenceComplexity = lazy(() => import("./pages/text/SentenceComplexity"));
+const StopWordsHighlighter = lazy(() => import("./pages/text/StopWordsHighlighter"));
+const TextStatistics = lazy(() => import("./pages/text/TextStatistics"));
+const MarkdownPreview = lazy(() => import("./pages/text/MarkdownPreview"));
+const FindAndReplace = lazy(() => import("./pages/text/FindAndReplace"));
+const ReverseWords = lazy(() => import("./pages/text/ReverseWords"));
+const TitleCaseConverter = lazy(() => import("./pages/text/TitleCaseConverter"));
+const RandomTextGenerator = lazy(() => import("./pages/text/RandomTextGenerator"));
+const LipogramChecker = lazy(() => import("./pages/text/LipogramChecker"));
+const AcronymGenerator = lazy(() => import("./pages/text/AcronymGenerator"));
+const PigLatinTranslator = lazy(() => import("./pages/text/PigLatinTranslator"));
+const CaesarCipher = lazy(() => import("./pages/text/CaesarCipher"));
+const TextToAsciiArt = lazy(() => import("./pages/text/TextToAsciiArt"));
+const TongueTwisterAnalyzer = lazy(() => import("./pages/text/TongueTwisterAnalyzer"));
+const TextToneAnalyzer = lazy(() => import("./pages/text/TextToneAnalyzer"));
+const SyllableCounter = lazy(() => import("./pages/text/SyllableCounter"));
 
 const queryClient = new QueryClient();
 
@@ -822,6 +845,29 @@ const App = () => (
               <Route path="/string-escape" element={<StringEscape />} />
               <Route path="/string-unescape" element={<StringUnescape />} />
               <Route path="/ip-address-inspector" element={<IpAddressLookup />} />
+              {/* Advanced Text & Content (Category 3) */}
+              <Route path="/reading-time-calculator" element={<ReadingTimeCalculator />} />
+              <Route path="/keyword-extractor" element={<KeywordExtractor />} />
+              <Route path="/word-frequency-analyzer" element={<WordFrequencyAnalyzer />} />
+              <Route path="/palindrome-checker" element={<PalindromeChecker />} />
+              <Route path="/anagram-generator" element={<AnagramGenerator />} />
+              <Route path="/text-similarity-checker" element={<TextSimilarityChecker />} />
+              <Route path="/sentence-complexity" element={<SentenceComplexity />} />
+              <Route path="/stop-words-highlighter" element={<StopWordsHighlighter />} />
+              <Route path="/text-statistics" element={<TextStatistics />} />
+              <Route path="/markdown-preview" element={<MarkdownPreview />} />
+              <Route path="/find-and-replace" element={<FindAndReplace />} />
+              <Route path="/reverse-words" element={<ReverseWords />} />
+              <Route path="/title-case-converter" element={<TitleCaseConverter />} />
+              <Route path="/random-text-generator" element={<RandomTextGenerator />} />
+              <Route path="/lipogram-checker" element={<LipogramChecker />} />
+              <Route path="/acronym-generator" element={<AcronymGenerator />} />
+              <Route path="/pig-latin-translator" element={<PigLatinTranslator />} />
+              <Route path="/caesar-cipher" element={<CaesarCipher />} />
+              <Route path="/text-to-ascii-art" element={<TextToAsciiArt />} />
+              <Route path="/tongue-twister-analyzer" element={<TongueTwisterAnalyzer />} />
+              <Route path="/text-tone-analyzer" element={<TextToneAnalyzer />} />
+              <Route path="/syllable-counter" element={<SyllableCounter />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
