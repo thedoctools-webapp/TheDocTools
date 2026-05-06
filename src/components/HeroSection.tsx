@@ -63,7 +63,7 @@ const HeroSection = () => {
           className="flex flex-col items-center"
         >
           <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary mb-5">
-            187+ free online tools - no signup required
+            {Math.floor(allTools.length / 10) * 10}+ free online tools - no signup required
           </span>
           <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl max-w-4xl leading-[1.1]">
             Every tool you need,
@@ -79,7 +79,7 @@ const HeroSection = () => {
             <div className="relative">
               <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search 187+ tools... (e.g. merge PDF, compress image)"
+                placeholder={`Search ${allTools.length}+ tools... (e.g. merge PDF, compress image)`}
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setOpen(true); setIdx(-1); }}
                 onFocus={() => setOpen(true)}

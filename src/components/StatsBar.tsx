@@ -1,10 +1,13 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { Users, Wrench, Globe } from "lucide-react";
+import { allTools } from "@/lib/toolCategories";
+
+const toolCount = Math.floor(allTools.length / 10) * 10;
 
 const stats = [
   { label: "Users worldwide", value: 250, suffix: "M+", icon: Users },
-  { label: "Online tools", value: 340, suffix: "+", icon: Wrench },
+  { label: "Online tools", value: toolCount, suffix: "+", icon: Wrench },
   { label: "Countries", value: 200, suffix: "+", icon: Globe },
 ];
 
