@@ -640,7 +640,7 @@ export const filterCategories = [
   { label: "Image Tools", value: "image", match: ["Image Conversion", "Image Editing", "Image Optimization", "Image Utilities", "Image Effects", "Advanced Image"] },
   { label: "Word Tools", value: "word", match: ["Word Tools"] },
   { label: "Excel Tools", value: "excel", match: ["Excel Tools"] },
-  { label: "Text Tools", value: "text", match: ["Text Tools", "Text Conversion"] },
+  { label: "Text Tools", value: "text", match: ["Text Tools", "Text Conversion", "Advanced Text & Content"] },
   { label: "PowerPoint", value: "ppt", match: ["PowerPoint Tools"] },
   { label: "Developer", value: "dev", match: ["JSON Tools", "Encoding Tools", "Code Formatters", "Hash & Security", "Text Processing", "Web Utilities", "Advanced Developer", "SEO Tools"] },
   { label: "Productivity", value: "productivity", match: ["Generators", "Converters", "Calculators", "Advanced Calculators", "Text Utilities", "Misc Utilities"] },
