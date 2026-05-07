@@ -1,13 +1,12 @@
 import { motion } from "framer-motion";
 import { Search, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { allTools } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
 
-const quickTags = ["PDF", "Image", "JSON", "QR Code", "Converter", "Calculator"];
+const quickTags = ["Merge PDF", "Compress Image", "JSON Formatter", "QR Code", "Word to PDF", "Remove Background"];
 
 const HeroSection = () => {
   const [query, setQuery] = useState("");
@@ -20,11 +19,7 @@ const HeroSection = () => {
     if (!query.trim()) return [];
     const q = query.toLowerCase().trim();
     return allTools
-      .filter(
-        (t) =>
-          t.title.toLowerCase().includes(q) ||
-          t.tags.some((tag) => tag.includes(q))
-      )
+      .filter((t) => t.title.toLowerCase().includes(q) || t.tags.some((tag) => tag.includes(q)))
       .slice(0, 6);
   }, [query]);
 
@@ -43,52 +38,41 @@ const HeroSection = () => {
     else if (e.key === "Escape") setOpen(false);
   };
 
-  const handleTagClick = (tag: string) => {
-    setQuery(tag);
-    setOpen(true);
-    setIdx(-1);
-  };
+  const handleTagClick = (tag: string) => { setQuery(tag); setOpen(true); setIdx(-1); };
 
   return (
     <section className="relative overflow-hidden py-20 md:py-28">
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
+        <div className="absolute left-1/2 top-0 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
       </div>
 
-      <div className="container text-center">
+      <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col items-center"
+          className="mx-auto flex max-w-2xl flex-col items-center text-center"
         >
-          <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary mb-5">
-            {Math.floor(allTools.length / 10) * 10}+ free online tools - no signup required
-          </span>
-          <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl max-w-4xl leading-[1.1]">
+          <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-[44px] leading-[1.15]">
             Every tool you need,
-            <br className="hidden sm:block" />
-            in one place
+            <br className="hidden sm:block" /> in one place
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-            PDF, image, developer and productivity tools. Process files instantly in your browser. 100% free.
-          </p>
 
-          {/* Search Bar */}
-          <div ref={ref} className="relative mt-8 w-full max-w-xl">
+          {/* Search Bar - dominant */}
+          <div ref={ref} className="relative mt-8 w-full">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+              <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder={`Search ${allTools.length}+ tools... (e.g. merge PDF, compress image)`}
+                placeholder="Search tools... (Merge PDF, JSON Formatter)"
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setOpen(true); setIdx(-1); }}
                 onFocus={() => setOpen(true)}
                 onKeyDown={handleKeyDown}
-                className="h-12 pl-12 pr-4 text-sm rounded-xl border-border bg-card shadow-lg focus:shadow-xl focus:border-primary/40 transition-all"
+                className="h-14 rounded-2xl border-border bg-card pl-14 pr-4 text-base shadow-sm focus:border-primary focus-visible:ring-4 focus-visible:ring-primary/20 focus-visible:ring-offset-0 transition-all"
               />
             </div>
             {open && results.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-2 rounded-xl border bg-popover p-2 shadow-2xl animate-fade-in-up z-50">
+              <div className="absolute left-0 right-0 top-full z-50 mt-2 rounded-xl border bg-popover p-2 text-left shadow-xl animate-fade-in-up">
                 {results.map((tool, i) => {
                   const Icon = tool.icon;
                   const cssVar = `--${tool.colorClass.replace("bg-", "")}`;
@@ -102,13 +86,10 @@ const HeroSection = () => {
                         i === idx ? "bg-accent" : "hover:bg-accent/50"
                       )}
                     >
-                      <div
-                        className="flex h-8 w-8 items-center justify-center rounded-lg"
-                        style={{ background: `hsl(var(${cssVar}) / 0.12)` }}
-                      >
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ background: `hsl(var(${cssVar}) / 0.12)` }}>
                         <Icon className="h-4 w-4" style={{ color: `hsl(var(${cssVar}))` }} />
                       </div>
-                      <div className="min-w-0 text-left">
+                      <div className="min-w-0">
                         <div className="truncate text-sm font-medium text-foreground">{tool.title}</div>
                         <div className="truncate text-xs text-muted-foreground">{tool.description}</div>
                       </div>
@@ -120,18 +101,23 @@ const HeroSection = () => {
             )}
           </div>
 
-          {/* Quick Tags */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          {/* Quick action pills */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             {quickTags.map((tag) => (
               <button
                 key={tag}
                 onClick={() => handleTagClick(tag)}
-                className="rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                className="rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-primary/40 hover:bg-accent hover:text-foreground"
               >
                 {tag}
               </button>
             ))}
           </div>
+
+          {/* Subtext + trust signals */}
+          <p className="mt-5 text-sm text-muted-foreground">
+            {allTools.length}+ tools to work with PDFs, images, code and data | Free | No signup | Instant
+          </p>
         </motion.div>
       </div>
     </section>

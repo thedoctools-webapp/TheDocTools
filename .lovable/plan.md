@@ -1,56 +1,91 @@
+## Goal
 
-# Platform Audit & 80+ New Tools Expansion
+Refactor the homepage and global shell to match the new Design System v1.0: cleaner minimal SaaS layout, strict color/spacing tokens, and a guided top-to-bottom flow. Scope is **frontend / presentation only** — no backend, routing, or tool logic changes. All 380+ tool pages keep working.
 
-## Audit Issues Found
+## What changes
 
-| Issue | Fix |
-|---|---|
-| StatsBar shows 187 tools (actual: 267+) | Update to dynamic count |
-| Mega menu missing 7 categories (Advanced Developer, Security, Design, PDF Viewer, Image Effects, Data Tools, Text Conversion) | Add to mega menu sections |
-| Missing SEO entries for ~50 tool routes (all new PDF, image effects, data, text, security, design tools) | Add SEO config entries |
-| `filterCategories` missing "Popular" label (only button, no filter pill) | Already handled via button |
-| Some filter labels inconsistent with category names | Verify all match arrays |
+### 1. Design tokens (`src/index.css`)
+Rewrite the base `:root` (light) and `.dark` token blocks to match the spec exactly, converted to HSL:
+- Light: bg `#F8FAFC`, surface/card `#FFFFFF`, elevated `#F1F5F9`, border `#E5E7EB`, text `#0F172A` / `#64748B` / `#94A3B8`, primary `#3B82F6`.
+- Dark: bg `#0B0F14`, surface `#111827`, card `#1A2332`, elevated `#1F2937`, border `#263244`, text `#E5E7EB` / `#9CA3AF` / `#6B7280`, primary `#3B82F6`, hover `#2563EB`.
+- Add `--surface`, `--elevated`, `--border-subtle`, `--focus-ring` vars (keep existing tool-* color vars untouched so all 380+ tool pages still render).
+- Set body font to Inter (keep Space Grotesk only as optional display fallback per existing memory).
 
-## New Tools to Build (80 tools across 9 categories)
+### 2. Header (`src/components/Header.tsx`)
+Rebuild to the 3-zone control bar:
+- LEFT: DocTools logo only.
+- CENTER (lg+): compact 36–40px rounded search with `⌘K` hint, opens command palette / dropdown results (reuse current `searchResults` logic).
+- RIGHT: ThemeSwitcher + ghost "All Tools" link (`/#tools`) + auth avatar/login (kept).
+- Sticky 60–64px, transparent at top → solid `--surface` + subtle border + backdrop blur on scroll (scroll listener).
+- Remove the heavy mega-menu NavigationMenu (replaced by All Tools page + search). Keep mobile sheet but simplified to: search + All Tools + auth.
 
-### 1. Advanced PDF Utilities (8 tools)
-- PDF Font Extractor, PDF Link Extractor, PDF Accessibility Checker, PDF Structure Viewer, PDF Embedded Files Extractor, PDF Attachment Adder, PDF Page Shuffle, PDF Duplicate Page Finder
+### 3. Command Palette (new, lightweight)
+Add `src/components/CommandPalette.tsx` using existing shadcn `command` primitive:
+- Cmd/Ctrl+K global shortcut (registered in `Header`).
+- Searches `allTools` with keyboard nav, navigates on Enter.
 
-### 2. Advanced Image Tools (8 tools)  
-- Histogram Viewer, RGB Channel Splitter, Gamma Adjuster, Threshold Tool, Posterize Tool, Color Quantizer, Orientation Fixer, EXIF Editor
+### 4. Hero (`src/components/HeroSection.tsx`)
+Reshape to spec:
+- 80–120px vertical padding, max content width 700–800px.
+- Visual order: large 56–64px rounded search (dominant) → headline (40–48px) → quick action pills (max 6) → 1‑line subtext + trust signals (`Free • No signup • Instant`).
+- Subtle radial accent glow only, no heavy illustration.
+- Keep autocomplete dropdown logic.
 
-### 3. SEO & Web Tools (8 tools)
-- Meta Tag Analyzer, Keyword Density Analyzer, SERP Preview, Robots.txt Tester, HTML Sitemap Generator, CSS Analyzer, JS Dependency Analyzer, Page Speed Estimator
+### 5. Popular Tools (`src/components/PopularToolsRow.tsx`)
+- Cap at 8 cards, 3-col desktop / 2 tablet / 1 mobile (or horizontal snap on mobile).
+- Larger 20–24px padding cards: icon → name → 1-line outcome description.
+- Remove "Popular" badge spam (section header already conveys it).
 
-### 4. Security & Encoding (8 tools)
-- Base58 Encoder/Decoder, Hex ↔ Text Converter, Binary ↔ Text Converter, JWT Expiry Checker, Salt Generator, Secure Token Generator, URL Base64 Encoder, Password Strength Analyzer
+### 6. Category Grid (`src/components/CategoryCardsGrid.tsx`)
+- Exactly 6 categories (already has 6) — re-style:
+- Icon (24–32px) → Name → tool count (computed live from `allTools` per filter, not hardcoded `"50+"`) → 1-line description.
+- Equal visual weight, left-aligned content, hover translateY(-4px) + accent border.
 
-### 5. Data & Format Tools (8 tools)
-- JSON to Table, CSV to XML, XML to CSV, YAML Validator, XML Formatter, XML Minifier, CSV Formatter, TSV Converter
+### 7. Featured Category Sections (new component)
+Add `src/components/FeaturedCategorySections.tsx`:
+- 4 blocks: PDF, Image, Developer, Text/Data.
+- Each: header (title + "View All →") + 6–8 tools selected from `allTools` (popular first, then first N).
+- Standard tool cards, 3–4 columns.
 
-### 6. Advanced Calculators (8 tools)
-- Compound Interest, EMI Calculator, Mortgage Calculator, ROI Calculator, Profit Margin, Break-even, Sales Tax, Fuel Cost Calculator
+### 8. Trust / Features (`src/components/TrustSection.tsx`)
+Trim to 4 items in a horizontal row: Fast Processing, Secure & Private, Batch Processing, Smart Utilities — icon + title + 1-line only.
 
-### 7. CSS/Design Generators (8 tools)
-- CSS Gradient Animator, CSS Button Generator, CSS Loader Generator, SVG Blob Generator, SVG Pattern Generator, CSS Tooltip Generator, CSS Card Generator, Shadow Layer Generator
+### 9. Recent & Favorites (new component)
+Add `src/components/RecentFavorites.tsx`:
+- Two columns side-by-side (stack on mobile).
+- Recently Used: reads from existing `useRecentTools` hook (last 4–6).
+- Favorites: reads from existing `useFavoriteTools` hook.
+- Compact 44–56px rows, icon + name, with documented empty states.
 
-### 8. Text Utilities (8 tools)
-- Reading Time Calculator, Keyword Extractor, Word Frequency Analyzer, Palindrome Checker, Anagram Generator, Text Similarity Checker, Sentence Complexity, Stop Words Highlighter
+### 10. Footer (`src/components/Footer.tsx` + remove `FooterToolsMenu`)
+Replace dense 7-column tool dump with the 3-column spec:
+- Col 1 Categories (6 max linking to `/#tools` with filter), Col 2 Popular Tools (6 from `allTools.filter(isPopular)`), Col 3 Company/Legal.
+- Bottom row: small centered copyright + tagline, low opacity.
+- Stop importing `FooterToolsMenu` (file kept on disk but unused).
 
-### 9. Social & System Tools (8 tools)
-- YouTube Tags Extractor, Title Length Checker, Twitter Character Counter, Hashtag Generator, Screen Size Simulator, Viewport Checker, Browser Feature Detector, Clipboard Tester
+### 11. Homepage order (`src/pages/Index.tsx`)
+Reorder strictly to:
+1. Header  2. Hero  3. PopularToolsRow  4. CategoryCardsGrid  5. FeaturedCategorySections  6. TrustSection  7. RecentFavorites  8. Footer.
+Remove `UseCaseSection`, `ToolGrid`, `StatsBar`, `TestimonialsSection` from the homepage (components stay in repo but are removed from the page to match the spec's "no filler" rule).
 
-### 10. File Utilities (6 tools)
-- File Base64 Encoder, File Hex Viewer, File Metadata Extractor, Cookie Parser, Local Storage Viewer, Device Pixel Ratio Checker
+## Out of scope
+- No changes to individual tool pages, routes, auth, dashboard, or Supabase.
+- No removal of `--tool-*` color tokens (still used by tool icons).
+- Memory rule "no em-dashes" respected throughout.
 
-## Implementation Strategy
+## Files to add
+- `src/components/CommandPalette.tsx`
+- `src/components/FeaturedCategorySections.tsx`
+- `src/components/RecentFavorites.tsx`
 
-All new tools will use existing engine patterns:
-- **DevToolLayout** for text-in/text-out tools
-- **ProductivityToolPage + productivityEngine** for calculators/converters  
-- **ImageEditTool** for image tools
-- **ToolPageLayout** for PDF tools
+## Files to edit
+- `src/index.css` (token rewrite)
+- `src/components/Header.tsx`
+- `src/components/HeroSection.tsx`
+- `src/components/PopularToolsRow.tsx`
+- `src/components/CategoryCardsGrid.tsx`
+- `src/components/TrustSection.tsx`
+- `src/components/Footer.tsx`
+- `src/pages/Index.tsx`
 
-### Phase 1: Fix audit issues (StatsBar, filters, SEO, mega menu)
-### Phase 2: Build 80 tools using engine patterns (batch by category)
-### Phase 3: Register all routes in App.tsx + toolCategories.ts + seoConfig.ts
+Reply "approve" to implement, or tell me what to change.
