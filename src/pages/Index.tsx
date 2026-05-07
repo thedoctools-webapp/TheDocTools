@@ -5,6 +5,7 @@ import CategoryCardsGrid from "@/components/CategoryCardsGrid";
 import FeaturedCategorySections from "@/components/FeaturedCategorySections";
 import TrustSection from "@/components/TrustSection";
 import RecentFavorites from "@/components/RecentFavorites";
+import ToolGrid from "@/components/ToolGrid";
 import Footer from "@/components/Footer";
 import CommandPalette from "@/components/CommandPalette";
 
@@ -20,6 +21,7 @@ const Index = () => {
         <FeaturedCategorySections />
         <TrustSection />
         <RecentFavorites />
+        <ToolGrid />
       </main>
       <Footer />
     </div>
