@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ChevronDown, ArrowRight, FileText, Image as ImageIcon, Code, Zap, Repeat, Calculator, LucideIcon } from "lucide-react";
-import { allTools, filterCategories } from "@/lib/toolCategories";
+import { allTools, categories, filterCategories } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
 
 interface CatRow {
@@ -22,14 +22,9 @@ const CATS: CatRow[] = [
 
 const toolsForFilter = (value: string) => {
   const def = filterCategories.find((f) => f.value === value);
-  if (!def?.match) return allTools;
+  if (!def?.match) return allTools.slice(0, 8);
   const labels = new Set(def.match);
-  return allTools.filter((t) => {
-    return def.match!.some((label) => {
-      // categories are flattened; rough match on tag/title containing filter slug
-      return labels.has(label);
-    });
-  });
+  return categories.filter((c) => labels.has(c.label)).flatMap((c) => c.tools);
 };
 
 const MegaMenu = () => {
