@@ -233,144 +233,62 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
-  /* Ocean SaaS Theme */
-  [data-theme="ocean"] {
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 222 47% 25%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 199 89% 92%;
-    --accent-foreground: 217 91% 30%;
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --muted: 217 33% 95%;
-    --muted-foreground: 217 20% 46%;
-    --border: 217 20% 88%;
-    --input: 217 20% 88%;
-    --ring: 217 91% 60%;
+  /* 2026 elevation, motion, shape tokens */
+  :root {
+    --shadow-xs: 0 1px 2px 0 hsl(220 40% 10% / 0.04);
+    --shadow-sm: 0 1px 3px 0 hsl(220 40% 10% / 0.06), 0 1px 2px -1px hsl(220 40% 10% / 0.04);
+    --shadow-md: 0 4px 12px -2px hsl(220 40% 10% / 0.08), 0 2px 4px -2px hsl(220 40% 10% / 0.04);
+    --shadow-lg: 0 12px 32px -8px hsl(220 40% 10% / 0.12), 0 4px 8px -4px hsl(220 40% 10% / 0.06);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.15), 0 8px 28px -6px hsl(var(--primary) / 0.28);
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(221 83% 53%));
+    --gradient-hero: radial-gradient(1200px 500px at 50% -10%, hsl(217 91% 60% / 0.18), transparent 60%);
+    --gradient-mesh: radial-gradient(600px 320px at 15% 0%, hsl(217 91% 60% / 0.10), transparent 60%),
+                     radial-gradient(500px 280px at 85% 20%, hsl(199 89% 48% / 0.08), transparent 60%);
+    --gradient-surface: linear-gradient(180deg, hsl(var(--surface)), hsl(var(--elevated)));
+
+    --duration-fast: 150ms;
+    --duration-base: 220ms;
+    --duration-slow: 320ms;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  [data-theme="ocean"].dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-    --muted: 222 30% 16%;
-    --muted-foreground: 217 20% 60%;
-    --border: 222 30% 18%;
-    --input: 222 30% 18%;
+  .dark {
+    --shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.30);
+    --shadow-sm: 0 1px 3px 0 hsl(0 0% 0% / 0.40), 0 1px 2px -1px hsl(0 0% 0% / 0.30);
+    --shadow-md: 0 4px 14px -2px hsl(0 0% 0% / 0.45), 0 2px 4px -2px hsl(0 0% 0% / 0.30);
+    --shadow-lg: 0 16px 40px -10px hsl(0 0% 0% / 0.60), 0 6px 12px -4px hsl(0 0% 0% / 0.40);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.30), 0 10px 36px -6px hsl(var(--primary) / 0.40);
+    --gradient-hero: radial-gradient(1200px 500px at 50% -10%, hsl(217 91% 60% / 0.22), transparent 60%);
+    --gradient-mesh: radial-gradient(600px 320px at 15% 0%, hsl(217 91% 60% / 0.18), transparent 60%),
+                     radial-gradient(500px 280px at 85% 20%, hsl(199 89% 48% / 0.12), transparent 60%);
   }
+}
 
-  /* Purple AI Theme */
-  [data-theme="purple"] {
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 258 90% 35%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 258 90% 94%;
-    --accent-foreground: 258 90% 30%;
-    --background: 270 100% 98%;
-    --foreground: 258 90% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 258 90% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 258 90% 11%;
-    --muted: 270 67% 95%;
-    --muted-foreground: 258 20% 46%;
-    --border: 270 35% 88%;
-    --input: 270 35% 88%;
-    --ring: 262 83% 58%;
+@layer base {
+  *::selection {
+    background-color: hsl(var(--primary) / 0.20);
+    color: hsl(var(--foreground));
   }
-
-  [data-theme="purple"].dark {
-    --background: 258 50% 6%;
-    --foreground: 270 100% 98%;
-    --card: 258 50% 10%;
-    --card-foreground: 270 100% 98%;
-    --popover: 258 50% 10%;
-    --popover-foreground: 270 100% 98%;
-    --muted: 258 30% 16%;
-    --muted-foreground: 270 20% 60%;
-    --border: 258 30% 18%;
-    --input: 258 30% 18%;
+  html {
+    scroll-behavior: smooth;
   }
-
-  /* Sunset Theme */
-  [data-theme="sunset"] {
-    --primary: 25 95% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 20 89% 48%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 34 100% 92%;
-    --accent-foreground: 20 89% 30%;
-    --background: 33 100% 97%;
-    --foreground: 20 89% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 20 89% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 89% 11%;
-    --muted: 33 67% 92%;
-    --muted-foreground: 20 30% 46%;
-    --border: 33 40% 85%;
-    --input: 33 40% 85%;
-    --ring: 25 95% 53%;
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
   }
-
-  [data-theme="sunset"].dark {
-    --background: 20 50% 6%;
-    --foreground: 33 100% 97%;
-    --card: 20 50% 10%;
-    --card-foreground: 33 100% 97%;
-    --popover: 20 50% 10%;
-    --popover-foreground: 33 100% 97%;
-    --muted: 20 30% 16%;
-    --muted-foreground: 33 30% 60%;
-    --border: 20 30% 18%;
-    --input: 20 30% 18%;
-  }
-
-  /* Dark Tech Theme */
-  [data-theme="dark-tech"] {
-    --primary: 189 94% 43%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 142 76% 36%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 142 76% 90%;
-    --accent-foreground: 142 76% 20%;
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --muted: 210 30% 95%;
-    --muted-foreground: 210 20% 46%;
-    --border: 210 20% 88%;
-    --input: 210 20% 88%;
-    --ring: 189 94% 43%;
-  }
-
-  [data-theme="dark-tech"].dark {
-    --background: 222 47% 7%;
-    --foreground: 210 40% 98%;
-    --card: 215 28% 12%;
-    --card-foreground: 210 40% 98%;
-    --popover: 215 28% 12%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 189 94% 60%;
-    --accent: 142 76% 20%;
-    --accent-foreground: 142 76% 80%;
-    --muted: 215 20% 18%;
-    --muted-foreground: 210 20% 60%;
-    --border: 215 25% 16%;
-    --input: 215 25% 16%;
-    --ring: 189 94% 60%;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
