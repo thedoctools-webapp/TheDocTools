@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { Search, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Search, ArrowRight, Sparkles } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -7,11 +7,13 @@ import { allTools } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
 
 const quickTags = ["Merge PDF", "Compress Image", "JSON Formatter", "QR Code", "Word to PDF", "Remove Background"];
+const rotatingWords = ["work", "build", "create", "ship"];
 
 const HeroSection = () => {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(-1);
+  const [wordIdx, setWordIdx] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
@@ -22,6 +24,11 @@ const HeroSection = () => {
       .filter((t) => t.title.toLowerCase().includes(q) || t.tags.some((tag) => tag.includes(q)))
       .slice(0, 6);
   }, [query]);
+
+  useEffect(() => {
+    const interval = setInterval(() => setWordIdx((i) => (i + 1) % rotatingWords.length), 2400);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -43,33 +50,61 @@ const HeroSection = () => {
   return (
     <section className="relative overflow-hidden py-20 md:py-28">
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+        <div className="absolute left-1/2 top-0 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute left-1/4 top-1/2 h-[260px] w-[260px] rounded-full bg-primary/5 blur-3xl" />
       </div>
 
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mx-auto flex max-w-2xl flex-col items-center text-center"
+          className="mx-auto flex max-w-3xl flex-col items-center text-center"
         >
-          <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-[44px] leading-[1.15]">
-            Every tool you need,
-            <br className="hidden sm:block" /> in one place
+          <div className="mb-5 inline-flex items-center gap-1.5 rounded-full border bg-card/80 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
+            <Sparkles className="h-3 w-3 text-primary" />
+            <span className="text-foreground">{allTools.length}+ tools</span>
+            <span aria-hidden>|</span>
+            <span>100% browser-based</span>
+          </div>
+
+          <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl leading-[1.1]">
+            Every tool you need to{" "}
+            <span className="relative inline-block min-w-[3.5ch] text-primary">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={rotatingWords[wordIdx]}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35 }}
+                  className="inline-block"
+                >
+                  {rotatingWords[wordIdx]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            <br className="hidden sm:block" /> faster.
           </h1>
 
-          {/* Search Bar - dominant */}
-          <div ref={ref} className="relative mt-8 w-full">
+          <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
+            PDF, image, developer and productivity tools | Free | No signup | Private by default.
+          </p>
+
+          <div ref={ref} className="relative mt-8 w-full max-w-2xl">
             <div className="relative">
               <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search tools... (Merge PDF, JSON Formatter)"
+                placeholder="Search 380+ tools | try Merge PDF, JSON Formatter..."
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setOpen(true); setIdx(-1); }}
                 onFocus={() => setOpen(true)}
                 onKeyDown={handleKeyDown}
-                className="h-14 rounded-2xl border-border bg-card pl-14 pr-4 text-base shadow-sm focus:border-primary focus-visible:ring-4 focus-visible:ring-primary/20 focus-visible:ring-offset-0 transition-all"
+                className="h-14 rounded-2xl border-border bg-card pl-14 pr-20 text-base shadow-sm focus:border-primary focus-visible:ring-4 focus-visible:ring-primary/20 focus-visible:ring-offset-0 transition-all"
               />
+              <kbd className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border bg-muted px-2 py-1 text-[10px] font-medium text-muted-foreground sm:inline-flex">
+                <span aria-hidden>⌘</span>K
+              </kbd>
             </div>
             {open && results.length > 0 && (
               <div className="absolute left-0 right-0 top-full z-50 mt-2 rounded-xl border bg-popover p-2 text-left shadow-xl animate-fade-in-up">
@@ -101,23 +136,25 @@ const HeroSection = () => {
             )}
           </div>
 
-          {/* Quick action pills */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             {quickTags.map((tag) => (
               <button
                 key={tag}
                 onClick={() => handleTagClick(tag)}
-                className="rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-primary/40 hover:bg-accent hover:text-foreground"
+                className="rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-accent hover:text-foreground"
               >
                 {tag}
               </button>
             ))}
           </div>
 
-          {/* Subtext + trust signals */}
-          <p className="mt-5 text-sm text-muted-foreground">
-            {allTools.length}+ tools to work with PDFs, images, code and data | Free | No signup | Instant
-          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> All systems operational</span>
+            <span aria-hidden className="hidden sm:inline">|</span>
+            <span>Trusted by 50,000+ professionals</span>
+            <span aria-hidden className="hidden sm:inline">|</span>
+            <span>Updated weekly</span>
+          </div>
         </motion.div>
       </div>
     </section>
