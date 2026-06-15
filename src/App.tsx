@@ -449,6 +449,24 @@ const TongueTwisterAnalyzer = lazy(() => import("./pages/text/TongueTwisterAnaly
 const TextToneAnalyzer = lazy(() => import("./pages/text/TextToneAnalyzer"));
 const SyllableCounter = lazy(() => import("./pages/text/SyllableCounter"));
 
+// Marketing pages
+const About = lazy(() => import("./pages/marketing/About"));
+const Contact = lazy(() => import("./pages/marketing/Contact"));
+const Changelog = lazy(() => import("./pages/marketing/Changelog"));
+const Roadmap = lazy(() => import("./pages/marketing/Roadmap"));
+const Status = lazy(() => import("./pages/marketing/Status"));
+const Help = lazy(() => import("./pages/marketing/Help"));
+const Tutorials = lazy(() => import("./pages/marketing/Tutorials"));
+const Community = lazy(() => import("./pages/marketing/Community"));
+const Careers = lazy(() => import("./pages/marketing/Careers"));
+const Press = lazy(() => import("./pages/marketing/Press"));
+const Brand = lazy(() => import("./pages/marketing/Brand"));
+const Privacy = lazy(() => import("./pages/marketing/Privacy"));
+const Terms = lazy(() => import("./pages/marketing/Terms"));
+const Cookies = lazy(() => import("./pages/marketing/Cookies"));
+const Gdpr = lazy(() => import("./pages/marketing/Gdpr"));
+const Security = lazy(() => import("./pages/marketing/Security"));
+
 const queryClient = new QueryClient();
 
 const App = () => (
