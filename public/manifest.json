@@ -1,0 +1,13 @@
+{
+  "name": "DocTools | Online PDF, Image & Developer Tools",
+  "short_name": "DocTools",
+  "description": "380+ free, browser-based productivity tools. No signup, files processed privately on-device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon" }
+  ]
+}
