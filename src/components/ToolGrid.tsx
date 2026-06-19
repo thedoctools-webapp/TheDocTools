@@ -168,7 +168,7 @@ const ToolGrid = () => {
           <AnimatePresence mode="popLayout">
             {filteredTools.map((tool, index) => (
               <motion.div
-                key={tool.title}
+                key={tool.href}
                 layout
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
