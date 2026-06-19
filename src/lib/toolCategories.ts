@@ -631,7 +631,18 @@ export const categories: ToolCategory[] = [
   },
 ];
 
-export const allTools = categories.flatMap((category) => category.tools);
+export const allTools = (() => {
+  const seen = new Set<string>();
+  const out: ToolDef[] = [];
+  for (const cat of categories) {
+    for (const tool of cat.tools) {
+      if (seen.has(tool.href)) continue;
+      seen.add(tool.href);
+      out.push(tool);
+    }
+  }
+  return out;
+})();
 
 export const filterCategories = [
   { label: "All Tools", value: "all" },
