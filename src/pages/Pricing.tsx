@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Check } from "lucide-react";
+import { Check, Minus, Shield, Zap, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import {
   Accordion,
@@ -10,155 +10,286 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+
+type Billing = "monthly" | "yearly";
 
 const plans = [
   {
     name: "Free",
-    price: "$0",
-    period: "forever",
-    description: "For casual users",
+    description: "For casual everyday tasks",
+    price: { monthly: 0, yearly: 0 },
+    cta: "Get started",
+    href: "/register",
+    popular: false,
     features: [
       "5 tasks per day",
-      "Max 25MB per file",
-      "Basic PDF tools",
-      "Standard processing",
+      "Files up to 25 MB",
+      "All client-side tools",
+      "Browser-only processing",
     ],
-    cta: "Get Started",
-    popular: false,
   },
   {
     name: "Pro",
-    price: "$9",
-    period: "per month",
-    description: "For professionals",
+    description: "For professionals who do this daily",
+    price: { monthly: 9, yearly: 7 },
+    cta: "Start free trial",
+    href: "/register",
+    popular: true,
     features: [
       "Unlimited tasks",
-      "Max 4GB per file",
-      "All PDF tools",
-      "Priority processing",
+      "Files up to 4 GB",
       "Batch processing",
-      "No ads",
+      "Priority compute",
+      "No ads, ever",
+      "Email support",
     ],
-    cta: "Start Free Trial",
-    popular: true,
   },
   {
-    name: "Enterprise",
-    price: "Custom",
-    period: "contact us",
-    description: "For teams & businesses",
+    name: "Business",
+    description: "For teams and organizations",
+    price: { monthly: 29, yearly: 24 },
+    cta: "Contact sales",
+    href: "/contact",
+    popular: false,
     features: [
       "Everything in Pro",
-      "API access",
-      "Custom integrations",
-      "Dedicated support",
-      "SSO authentication",
+      "Up to 25 seats",
+      "SSO (SAML, Google)",
+      "Centralized billing",
       "Usage analytics",
+      "Dedicated support",
     ],
-    cta: "Contact Sales",
-    popular: false,
   },
+];
+
+const compare = [
+  { label: "Daily tasks", values: ["5 / day", "Unlimited", "Unlimited"] },
+  { label: "Max file size", values: ["25 MB", "4 GB", "4 GB"] },
+  { label: "Batch processing", values: [false, true, true] },
+  { label: "Priority compute", values: [false, true, true] },
+  { label: "Team seats", values: ["1", "1", "Up to 25"] },
+  { label: "SSO (SAML/Google)", values: [false, false, true] },
+  { label: "Usage analytics", values: [false, false, true] },
+  { label: "Support", values: ["Community", "Email", "Dedicated"] },
 ];
 
 const faqs = [
   {
-    question: "Can I use iLovePDF for free?",
+    question: "Is there really a free plan?",
     answer:
-      "Yes! Our free plan includes 5 tasks per day with files up to 25MB. Perfect for occasional PDF work.",
+      "Yes. The Free plan includes 5 tasks per day with files up to 25 MB. No credit card required, ever.",
+  },
+  {
+    question: "How does the yearly discount work?",
+    answer:
+      "Switch to yearly billing and save roughly 20% on Pro and Business plans. You're billed once a year and can cancel anytime.",
   },
   {
     question: "What payment methods do you accept?",
     answer:
-      "We accept all major credit cards, PayPal, and bank transfers for Enterprise plans.",
+      "All major credit cards (Visa, Mastercard, Amex) plus Apple Pay and Google Pay. Business plans can also pay by bank transfer.",
   },
   {
-    question: "Can I cancel my subscription anytime?",
+    question: "Can I cancel anytime?",
     answer:
-      "Absolutely. You can cancel your subscription at any time from your dashboard. No questions asked.",
+      "Yes. Cancel from your dashboard in two clicks. You keep Pro access until the end of the current billing period.",
   },
   {
-    question: "Is my data secure?",
+    question: "Is my data really private?",
     answer:
-      "Yes. All files are encrypted in transit and at rest. We automatically delete all uploaded files within 2 hours.",
+      "All processing happens in your browser via WebAssembly. Files are never uploaded to our servers, so we can't see or store them.",
   },
   {
     question: "Do you offer a student discount?",
     answer:
-      "Yes! Students get 50% off Pro plans with a valid .edu email address.",
+      "Yes | students get 50% off Pro plans with a valid .edu email address. Contact support after signing up.",
   },
 ];
 
 const Pricing = () => {
+  const [billing, setBilling] = useState<Billing>("monthly");
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <section className="py-20">
+        {/* Hero */}
+        <section className="pt-20 pb-12">
           <div className="container max-w-6xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-center mb-16"
+              className="text-center"
             >
               <h1 className="font-display text-4xl font-bold text-foreground sm:text-5xl">
                 Simple, transparent pricing
               </h1>
               <p className="mt-4 text-lg text-muted-foreground">
-                Choose the plan that fits your needs. Upgrade or downgrade anytime.
+                Start free. Upgrade when you need more. Cancel anytime.
               </p>
-            </motion.div>
 
-            <div className="grid gap-8 md:grid-cols-3">
-              {plans.map((plan, index) => (
-                <motion.div
-                  key={plan.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className={`relative rounded-2xl border bg-card p-8 ${
-                    plan.popular
-                      ? "border-primary shadow-lg ring-2 ring-primary"
-                      : "border-border"
-                  }`}
-                >
-                  {plan.popular && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-semibold text-primary-foreground">
-                      Most Popular
-                    </span>
-                  )}
-                  <div className="mb-6">
-                    <h3 className="text-xl font-bold text-foreground">{plan.name}</h3>
-                    <p className="text-sm text-muted-foreground">{plan.description}</p>
-                  </div>
-                  <div className="mb-6">
-                    <span className="text-4xl font-bold text-foreground">{plan.price}</span>
-                    <span className="text-muted-foreground">/{plan.period}</span>
-                  </div>
-                  <ul className="mb-8 space-y-3">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-2 text-sm text-foreground">
-                        <Check className="h-4 w-4 text-primary" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button
-                    asChild
-                    className="w-full"
-                    variant={plan.popular ? "default" : "outline"}
+              {/* Billing toggle */}
+              <div className="mt-8 inline-flex items-center rounded-full border bg-card p-1">
+                {(["monthly", "yearly"] as Billing[]).map((opt) => (
+                  <button
+                    key={opt}
+                    onClick={() => setBilling(opt)}
+                    className={cn(
+                      "relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+                      billing === opt
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
                   >
-                    <Link to="/register">{plan.cta}</Link>
-                  </Button>
-                </motion.div>
+                    {opt === "monthly" ? "Monthly" : "Yearly"}
+                    {opt === "yearly" && (
+                      <span className="ml-1.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-500">
+                        -20%
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Plans */}
+        <section className="pb-20">
+          <div className="container max-w-6xl">
+            <div className="grid gap-6 md:grid-cols-3">
+              {plans.map((plan, index) => {
+                const price = plan.price[billing];
+                return (
+                  <motion.div
+                    key={plan.name}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.08 }}
+                    className={cn(
+                      "relative rounded-2xl border bg-card p-8",
+                      plan.popular
+                        ? "border-primary shadow-lg ring-1 ring-primary/40"
+                        : "border-border"
+                    )}
+                  >
+                    {plan.popular && (
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                        Most popular
+                      </span>
+                    )}
+                    <div className="mb-6">
+                      <h3 className="text-xl font-bold text-foreground">{plan.name}</h3>
+                      <p className="mt-1 text-sm text-muted-foreground">{plan.description}</p>
+                    </div>
+                    <div className="mb-6 flex items-baseline gap-1">
+                      <span className="font-display text-4xl font-bold text-foreground">
+                        ${price}
+                      </span>
+                      <span className="text-sm text-muted-foreground">
+                        /{billing === "monthly" ? "mo" : "mo, billed yearly"}
+                      </span>
+                    </div>
+                    <Button
+                      asChild
+                      className="w-full"
+                      variant={plan.popular ? "default" : "outline"}
+                    >
+                      <Link to={plan.href}>{plan.cta}</Link>
+                    </Button>
+                    <ul className="mt-6 space-y-2.5">
+                      {plan.features.map((f) => (
+                        <li
+                          key={f}
+                          className="flex items-start gap-2 text-sm text-foreground"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Trust strip */}
+            <div className="mt-16 grid gap-4 rounded-2xl border bg-card/50 p-6 sm:grid-cols-3">
+              {[
+                { icon: Shield, label: "Browser-only", body: "Files never touch our servers." },
+                { icon: Zap, label: "Instant", body: "WebAssembly compute, zero round-trips." },
+                { icon: Users, label: "Trusted", body: "Used by 50,000+ professionals." },
+              ].map((it) => (
+                <div key={it.label} className="flex items-start gap-3">
+                  <div className="rounded-lg bg-primary/10 p-2">
+                    <it.icon className="h-4 w-4 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">{it.label}</p>
+                    <p className="text-xs text-muted-foreground">{it.body}</p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="py-20 bg-muted/30">
+        {/* Compare table */}
+        <section className="py-16 bg-muted/30">
+          <div className="container max-w-5xl">
+            <h2 className="font-display text-3xl font-bold text-foreground text-center mb-10">
+              Compare plans
+            </h2>
+            <div className="overflow-x-auto rounded-2xl border bg-card">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b">
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">Feature</th>
+                    {plans.map((p) => (
+                      <th
+                        key={p.name}
+                        className={cn(
+                          "px-4 py-3 text-left font-semibold text-foreground",
+                          p.popular && "text-primary"
+                        )}
+                      >
+                        {p.name}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {compare.map((row) => (
+                    <tr key={row.label} className="border-b last:border-b-0">
+                      <td className="px-4 py-3 text-muted-foreground">{row.label}</td>
+                      {row.values.map((v, i) => (
+                        <td key={i} className="px-4 py-3 text-foreground">
+                          {typeof v === "boolean" ? (
+                            v ? (
+                              <Check className="h-4 w-4 text-primary" />
+                            ) : (
+                              <Minus className="h-4 w-4 text-muted-foreground/40" />
+                            )
+                          ) : (
+                            v
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="py-20">
           <div className="container max-w-3xl">
             <h2 className="font-display text-3xl font-bold text-foreground text-center mb-12">
-              Frequently Asked Questions
+              Frequently asked questions
             </h2>
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, index) => (
@@ -172,6 +303,28 @@ const Pricing = () => {
                 </AccordionItem>
               ))}
             </Accordion>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="pb-24">
+          <div className="container max-w-4xl">
+            <div className="rounded-3xl border bg-gradient-to-br from-primary/10 via-card to-card p-10 text-center">
+              <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
+                Ready to get more done?
+              </h2>
+              <p className="mt-3 text-muted-foreground">
+                Join thousands of professionals using DocTools every day.
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <Button asChild size="lg">
+                  <Link to="/register">Start free</Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link to="/contact">Talk to sales</Link>
+                </Button>
+              </div>
+            </div>
           </div>
         </section>
       </main>

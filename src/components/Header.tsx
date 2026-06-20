@@ -1,6 +1,6 @@
 import { LogOut, User, LayoutDashboard, Shield, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { ThemeSwitcher } from "./ThemeSwitcher";
@@ -23,6 +23,8 @@ const Header = () => {
   const { user, profile, signOut } = useAuth();
   const { isAdmin } = useUserRole();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isActive = (path: string) => location.pathname === path;
 
   const initials = profile?.full_name
     ? profile.full_name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
@@ -68,13 +70,19 @@ const Header = () => {
             </div>
             <Link
               to="/pricing"
-              className="hidden h-9 items-center rounded-full px-3 text-sm font-medium text-muted-foreground hover:text-foreground lg:inline-flex"
+              className={cn(
+                "hidden h-9 items-center rounded-full px-3 text-sm font-medium transition-colors lg:inline-flex",
+                isActive("/pricing") ? "text-foreground bg-accent" : "text-muted-foreground hover:text-foreground"
+              )}
             >
               Pricing
             </Link>
             <Link
               to="/docs"
-              className="hidden h-9 items-center rounded-full px-3 text-sm font-medium text-muted-foreground hover:text-foreground lg:inline-flex"
+              className={cn(
+                "hidden h-9 items-center rounded-full px-3 text-sm font-medium transition-colors lg:inline-flex",
+                isActive("/docs") ? "text-foreground bg-accent" : "text-muted-foreground hover:text-foreground"
+              )}
             >
               Docs
             </Link>

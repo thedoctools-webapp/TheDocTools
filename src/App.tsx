@@ -456,11 +456,7 @@ const Changelog = lazy(() => import("./pages/marketing/Changelog"));
 const Roadmap = lazy(() => import("./pages/marketing/Roadmap"));
 const Status = lazy(() => import("./pages/marketing/Status"));
 const Help = lazy(() => import("./pages/marketing/Help"));
-const Tutorials = lazy(() => import("./pages/marketing/Tutorials"));
-const Community = lazy(() => import("./pages/marketing/Community"));
 const Careers = lazy(() => import("./pages/marketing/Careers"));
-const Press = lazy(() => import("./pages/marketing/Press"));
-const Brand = lazy(() => import("./pages/marketing/Brand"));
 const Privacy = lazy(() => import("./pages/marketing/Privacy"));
 const Terms = lazy(() => import("./pages/marketing/Terms"));
 const Cookies = lazy(() => import("./pages/marketing/Cookies"));
@@ -899,11 +895,7 @@ const App = () => (
               <Route path="/roadmap" element={<Roadmap />} />
               <Route path="/status" element={<Status />} />
               <Route path="/help" element={<Help />} />
-              <Route path="/tutorials" element={<Tutorials />} />
-              <Route path="/community" element={<Community />} />
               <Route path="/careers" element={<Careers />} />
-              <Route path="/press" element={<Press />} />
-              <Route path="/brand" element={<Brand />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/cookies" element={<Cookies />} />

@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Sparkles, Github, Twitter, Linkedin, Mail, ChevronDown } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { allTools } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
 
@@ -18,24 +16,11 @@ const columns = [
     ],
   },
   {
-    heading: "Categories",
-    links: [
-      { label: "PDF Tools", href: "/#tools" },
-      { label: "Image Tools", href: "/#tools" },
-      { label: "Developer Tools", href: "/#tools" },
-      { label: "Generators", href: "/#tools" },
-      { label: "Converters", href: "/#tools" },
-      { label: "Calculators", href: "/#tools" },
-    ],
-  },
-  {
     heading: "Resources",
     links: [
       { label: "Docs", href: "/docs" },
-      { label: "Blog", href: "/blog" },
       { label: "Help Center", href: "/help" },
-      { label: "Tutorials", href: "/tutorials" },
-      { label: "Community", href: "/community" },
+      { label: "Blog", href: "/blog" },
     ],
   },
   {
@@ -44,16 +29,14 @@ const columns = [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "Careers", href: "/careers" },
-      { label: "Press Kit", href: "/press" },
-      { label: "Brand", href: "/brand" },
     ],
   },
   {
     heading: "Legal",
     links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Cookie Policy", href: "/cookies" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+      { label: "Cookies", href: "/cookies" },
       { label: "GDPR", href: "/gdpr" },
       { label: "Security", href: "/security" },
     ],
@@ -68,46 +51,14 @@ const socials = [
 ];
 
 const Footer = () => {
-  const [email, setEmail] = useState("");
   const [openCol, setOpenCol] = useState<string | null>(null);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    setEmail("");
-  };
 
   return (
     <footer className="border-t bg-card">
-      {/* Newsletter band */}
-      <div className="border-b bg-muted/30">
-        <div className="container max-w-6xl py-10">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div>
-              <h3 className="font-display text-lg font-semibold text-foreground">Stay in the loop</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Get new tools, tips and product updates. No spam, unsubscribe anytime.
-              </p>
-            </div>
-            <form onSubmit={handleSubscribe} className="flex w-full max-w-sm gap-2">
-              <Input
-                type="email"
-                placeholder="you@company.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="h-10 bg-background"
-              />
-              <Button type="submit" className="shrink-0">Subscribe</Button>
-            </form>
-          </div>
-        </div>
-      </div>
-
-      {/* Main footer */}
       <div className="container max-w-6xl pb-10 pt-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand block */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-4">
             <Link to="/" className="inline-flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
                 <Sparkles className="h-4 w-4 text-primary-foreground" />
@@ -134,7 +85,7 @@ const Footer = () => {
           </div>
 
           {/* Link columns - desktop */}
-          <div className="hidden md:col-span-9 md:grid md:grid-cols-5 md:gap-8">
+          <div className="hidden md:col-span-8 md:grid md:grid-cols-4 md:gap-8">
             {columns.map((col) => (
               <div key={col.heading}>
                 <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">

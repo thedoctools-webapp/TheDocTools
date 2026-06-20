@@ -47,9 +47,9 @@ const MegaMenu = () => {
       </button>
 
       {open && (
-        <div className="absolute left-1/2 top-full z-50 mt-2 w-[720px] -translate-x-1/4 animate-fade-in-up rounded-2xl border bg-popover shadow-floating">
+        <div className="absolute left-1/2 top-full z-50 mt-2 w-[720px] -translate-x-1/4 animate-fade-in-up overflow-hidden rounded-2xl border bg-popover shadow-floating">
           <div className="grid grid-cols-[220px_1fr]">
-            <div className="border-r p-2">
+            <div className="border-r bg-muted/20 p-2">
               {CATS.map((c) => {
                 const Icon = c.icon;
                 const isActive = c.filter === active;
@@ -58,22 +58,25 @@ const MegaMenu = () => {
                     key={c.title}
                     onMouseEnter={() => setActive(c.filter)}
                     className={cn(
-                      "flex w-full items-start gap-2.5 rounded-lg p-2.5 text-left transition-colors",
-                      isActive ? "bg-accent" : "hover:bg-accent/60"
+                      "flex w-full items-center gap-2.5 rounded-lg p-2 text-left transition-colors",
+                      isActive ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                     )}
                   >
-                    <div className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-md bg-primary/10 text-primary">
+                    <div className={cn(
+                      "flex h-7 w-7 items-center justify-center rounded-md transition-colors",
+                      isActive ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
+                    )}>
                       <Icon className="h-3.5 w-3.5" />
                     </div>
-                    <div className="min-w-0">
-                      <div className="text-sm font-medium text-foreground">{c.title}</div>
-                      <div className="truncate text-[11px] text-muted-foreground">{c.desc}</div>
-                    </div>
+                    <span className="text-sm font-medium">{c.title}</span>
                   </button>
                 );
               })}
             </div>
             <div className="p-3">
+              <div className="mb-2 px-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                {CATS.find((c) => c.filter === active)?.title}
+              </div>
               <div className="grid grid-cols-2 gap-1">
                 {tools.map((t) => {
                   const Icon = t.icon;
@@ -84,7 +87,7 @@ const MegaMenu = () => {
                       onClick={() => setOpen(false)}
                       className="group flex items-center gap-2.5 rounded-lg p-2 transition-colors hover:bg-accent"
                     >
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground">
                         <Icon className="h-3.5 w-3.5" />
                       </div>
                       <span className="truncate text-sm text-foreground">{t.title}</span>
@@ -95,7 +98,7 @@ const MegaMenu = () => {
               <Link
                 to="/tools"
                 onClick={() => setOpen(false)}
-                className="mt-2 inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-primary hover:underline"
+                className="mt-3 inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-primary hover:underline"
               >
                 Browse all {allTools.length}+ tools <ArrowRight className="h-3 w-3" />
               </Link>
