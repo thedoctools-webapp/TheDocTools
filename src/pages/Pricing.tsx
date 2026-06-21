@@ -18,31 +18,35 @@ type Billing = "monthly" | "yearly";
 const plans = [
   {
     name: "Free",
-    description: "For casual everyday tasks",
+    description: "Everything, free during beta",
     price: { monthly: 0, yearly: 0 },
-    cta: "Get started",
-    href: "/register",
-    popular: false,
+    cta: "Use all tools now",
+    href: "/tools",
+    popular: true,
+    available: true,
+    badge: "Available now",
     features: [
-      "5 tasks per day",
-      "Files up to 25 MB",
-      "All client-side tools",
-      "Browser-only processing",
+      "Unlimited tasks",
+      "All 380+ tools",
+      "Files up to 100 MB",
+      "100% client-side processing",
+      "No account required",
     ],
   },
   {
     name: "Pro",
     description: "For professionals who do this daily",
     price: { monthly: 9, yearly: 7 },
-    cta: "Start free trial",
-    href: "/register",
-    popular: true,
+    cta: "Coming soon",
+    href: "#",
+    popular: false,
+    available: false,
     features: [
-      "Unlimited tasks",
+      "Everything in Free",
       "Files up to 4 GB",
       "Batch processing",
       "Priority compute",
-      "No ads, ever",
+      "Cloud sync across devices",
       "Email support",
     ],
   },
@@ -50,9 +54,10 @@ const plans = [
     name: "Business",
     description: "For teams and organizations",
     price: { monthly: 29, yearly: 24 },
-    cta: "Contact sales",
+    cta: "Notify me",
     href: "/contact",
     popular: false,
+    available: false,
     features: [
       "Everything in Pro",
       "Up to 25 seats",
@@ -123,11 +128,15 @@ const Pricing = () => {
               animate={{ opacity: 1, y: 0 }}
               className="text-center"
             >
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-500">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                Free during beta | every tool, no limits
+              </div>
               <h1 className="font-display text-4xl font-bold text-foreground sm:text-5xl">
                 Simple, transparent pricing
               </h1>
               <p className="mt-4 text-lg text-muted-foreground">
-                Start free. Upgrade when you need more. Cancel anytime.
+                All 380+ tools are 100% free right now. Paid plans below are a preview of what's coming next.
               </p>
 
               {/* Billing toggle */}
@@ -177,7 +186,12 @@ const Pricing = () => {
                   >
                     {plan.popular && (
                       <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                        Most popular
+                        {plan.badge ?? "Most popular"}
+                      </span>
+                    )}
+                    {!plan.available && (
+                      <span className="absolute -top-3 right-4 rounded-full border bg-card px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Coming soon
                       </span>
                     )}
                     <div className="mb-6">
@@ -192,13 +206,15 @@ const Pricing = () => {
                         /{billing === "monthly" ? "mo" : "mo, billed yearly"}
                       </span>
                     </div>
-                    <Button
-                      asChild
-                      className="w-full"
-                      variant={plan.popular ? "default" : "outline"}
-                    >
-                      <Link to={plan.href}>{plan.cta}</Link>
-                    </Button>
+                    {plan.available ? (
+                      <Button asChild className="w-full" variant="default">
+                        <Link to={plan.href}>{plan.cta}</Link>
+                      </Button>
+                    ) : (
+                      <Button className="w-full" variant="outline" disabled>
+                        {plan.cta}
+                      </Button>
+                    )}
                     <ul className="mt-6 space-y-2.5">
                       {plan.features.map((f) => (
                         <li
