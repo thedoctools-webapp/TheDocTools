@@ -8,9 +8,13 @@ import { cn } from "@/lib/utils";
 import { useFavoriteTools } from "@/hooks/useFavoriteTools";
 import { useRecentTools } from "@/hooks/useRecentTools";
 
-const ToolGrid = () => {
+interface ToolGridProps {
+  initialFilter?: string;
+}
+
+const ToolGrid = ({ initialFilter = "all" }: ToolGridProps) => {
   const [search, setSearch] = useState("");
-  const [activeFilter, setActiveFilter] = useState("all");
+  const [activeFilter, setActiveFilter] = useState(initialFilter);
   const [showPopular, setShowPopular] = useState(false);
   const [showFavorites, setShowFavorites] = useState(false);
   const [showRecent, setShowRecent] = useState(false);
