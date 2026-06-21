@@ -186,7 +186,12 @@ const Pricing = () => {
                   >
                     {plan.popular && (
                       <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                        Most popular
+                        {plan.badge ?? "Most popular"}
+                      </span>
+                    )}
+                    {!plan.available && (
+                      <span className="absolute -top-3 right-4 rounded-full border bg-card px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Coming soon
                       </span>
                     )}
                     <div className="mb-6">
@@ -201,13 +206,15 @@ const Pricing = () => {
                         /{billing === "monthly" ? "mo" : "mo, billed yearly"}
                       </span>
                     </div>
-                    <Button
-                      asChild
-                      className="w-full"
-                      variant={plan.popular ? "default" : "outline"}
-                    >
-                      <Link to={plan.href}>{plan.cta}</Link>
-                    </Button>
+                    {plan.available ? (
+                      <Button asChild className="w-full" variant="default">
+                        <Link to={plan.href}>{plan.cta}</Link>
+                      </Button>
+                    ) : (
+                      <Button className="w-full" variant="outline" disabled>
+                        {plan.cta}
+                      </Button>
+                    )}
                     <ul className="mt-6 space-y-2.5">
                       {plan.features.map((f) => (
                         <li
