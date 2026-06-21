@@ -888,6 +888,8 @@ const App = () => (
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/docs" element={<Docs />} />
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/tools" element={<AllTools />} />
               <Route path="/blog" element={<Blog />} />
               {/* Marketing pages */}
               <Route path="/about" element={<About />} />
