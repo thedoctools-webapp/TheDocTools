@@ -123,11 +123,15 @@ const Pricing = () => {
               animate={{ opacity: 1, y: 0 }}
               className="text-center"
             >
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-500">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                Free during beta | every tool, no limits
+              </div>
               <h1 className="font-display text-4xl font-bold text-foreground sm:text-5xl">
                 Simple, transparent pricing
               </h1>
               <p className="mt-4 text-lg text-muted-foreground">
-                Start free. Upgrade when you need more. Cancel anytime.
+                All 380+ tools are 100% free right now. Paid plans below are a preview of what's coming next.
               </p>
 
               {/* Billing toggle */}
