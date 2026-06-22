@@ -11,7 +11,7 @@ import { useState } from "react";
 import { allTools, filterCategories } from "@/lib/toolCategories";
 
 const PRIMARY_LINKS = [
-  { label: "All Tools", href: "/tools" },
+  { label: "All Tools", href: "/#tools" },
   { label: "Pricing", href: "/pricing" },
   { label: "Docs", href: "/docs" },
   { label: "Blog", href: "/blog" },
@@ -92,7 +92,7 @@ const MobileNavSheet = () => {
                     {cats.map((c) => (
                       <Link
                         key={c.value}
-                        to={`/tools?category=${c.value}`}
+                        to={`/?category=${c.value}#tools`}
                         onClick={close}
                         className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
                       >

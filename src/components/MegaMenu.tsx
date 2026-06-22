@@ -113,7 +113,7 @@ const MegaMenu = () => {
                   })}
                 </div>
                 <Link
-                  to="/tools"
+                  to="/#tools"
                   onClick={() => setOpen(false)}
                   className="mt-3 inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-primary hover:underline"
                 >
