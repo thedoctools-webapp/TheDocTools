@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import StatsStrip from "@/components/landing/StatsStrip";
@@ -15,6 +17,27 @@ import Footer from "@/components/Footer";
 import CommandPalette from "@/components/CommandPalette";
 
 const Index = () => {
+  const [params] = useSearchParams();
+  const categoryParam = params.get("category") ?? "all";
+  const [activeFilter, setActiveFilter] = useState(categoryParam);
+
+  useEffect(() => {
+    setActiveFilter(categoryParam);
+  }, [categoryParam]);
+
+  useEffect(() => {
+    if (params.has("category")) {
+      const id = window.setTimeout(() => {
+        document.getElementById("tools")?.scrollIntoView({ behavior: "smooth" });
+      }, 120);
+      return () => window.clearTimeout(id);
+    }
+  }, []);
+
+  const scrollToTools = () => {
+    document.getElementById("tools")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
@@ -23,13 +46,22 @@ const Index = () => {
         <HeroSection />
         <StatsStrip />
         <PopularToolsRow />
-        <CategoryCardsGrid />
+        <CategoryCardsGrid
+          onFilterChange={(filter) => {
+            setActiveFilter(filter);
+            scrollToTools();
+          }}
+        />
         <FeaturedCategorySections />
         <HowItWorks />
         <WhyDocTools />
         <UseCasesTabs />
         <RecentFavorites />
-        <ToolGrid />
+        <ToolGrid
+          initialFilter={activeFilter}
+          activeFilter={activeFilter}
+          onFilterChange={setActiveFilter}
+        />
         <LandingFAQ />
         <CtaBanner />
       </main>
