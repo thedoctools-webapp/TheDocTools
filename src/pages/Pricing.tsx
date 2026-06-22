@@ -21,7 +21,7 @@ const plans = [
     description: "Everything, free during beta",
     price: { monthly: 0, yearly: 0 },
     cta: "Use all tools now",
-    href: "/tools",
+    href: "/#tools",
     popular: true,
     available: true,
     badge: "Available now",

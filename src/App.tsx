@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import PageSkeleton from "@/components/PageSkeleton";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -326,7 +326,7 @@ const UuidValidator = lazy(() => import("./pages/productivity/UuidValidator"));
 const ColorPaletteGenerator = lazy(() => import("./pages/productivity/ColorPaletteGenerator"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
-const AllTools = lazy(() => import("./pages/AllTools"));
+
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
@@ -889,7 +889,7 @@ const App = () => (
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/pricing" element={<Pricing />} />
-              <Route path="/tools" element={<AllTools />} />
+              <Route path="/tools" element={<Navigate to="/#tools" replace />} />
               <Route path="/blog" element={<Blog />} />
               {/* Marketing pages */}
               <Route path="/about" element={<About />} />
