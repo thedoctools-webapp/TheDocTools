@@ -10,11 +10,26 @@ import { useRecentTools } from "@/hooks/useRecentTools";
 
 interface ToolGridProps {
   initialFilter?: string;
+  activeFilter?: string;
+  onFilterChange?: (filter: string) => void;
 }
 
-const ToolGrid = ({ initialFilter = "all" }: ToolGridProps) => {
+const ToolGrid = ({
+  initialFilter = "all",
+  activeFilter: controlledFilter,
+  onFilterChange,
+}: ToolGridProps) => {
+  const [internalFilter, setInternalFilter] = useState(initialFilter);
+  const activeFilter = controlledFilter ?? internalFilter;
+
+  const setActiveFilter = (filter: string) => {
+    if (controlledFilter === undefined) {
+      setInternalFilter(filter);
+    }
+    onFilterChange?.(filter);
+  };
+
   const [search, setSearch] = useState("");
-  const [activeFilter, setActiveFilter] = useState(initialFilter);
   const [showPopular, setShowPopular] = useState(false);
   const [showFavorites, setShowFavorites] = useState(false);
   const [showRecent, setShowRecent] = useState(false);
