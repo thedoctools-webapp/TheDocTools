@@ -528,6 +528,51 @@ export type Database = {
           },
         ]
       }
+      coupons: {
+        Row: {
+          code: string
+          created_at: string
+          description: string | null
+          discount_type: string
+          discount_value: number
+          id: string
+          is_active: boolean
+          max_redemptions: number | null
+          redemptions_count: number
+          updated_at: string
+          valid_from: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          description?: string | null
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_redemptions?: number | null
+          redemptions_count?: number
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          description?: string | null
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_redemptions?: number | null
+          redemptions_count?: number
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Relationships: []
+      }
       doc_feedback: {
         Row: {
           comment: string | null
@@ -779,6 +824,251 @@ export type Database = {
         }
         Relationships: []
       }
+      events: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          path: string | null
+          properties: Json
+          session_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          path?: string | null
+          properties?: Json
+          session_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          path?: string | null
+          properties?: Json
+          session_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      events_daily: {
+        Row: {
+          count: number
+          day: string
+          id: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          count?: number
+          day: string
+          id?: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          count?: number
+          day?: string
+          id?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      features: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          slug: string
+          unit: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          slug: string
+          unit?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          unit?: string | null
+        }
+        Relationships: []
+      }
+      invoices: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          currency: string
+          hosted_url: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          metadata: Json
+          paid_at: string | null
+          pdf_url: string | null
+          provider: string | null
+          provider_invoice_id: string | null
+          status: string
+          subscription_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_cents?: number
+          created_at?: string
+          currency?: string
+          hosted_url?: string | null
+          id?: string
+          invoice_number?: string | null
+          issued_at?: string | null
+          metadata?: Json
+          paid_at?: string | null
+          pdf_url?: string | null
+          provider?: string | null
+          provider_invoice_id?: string | null
+          status?: string
+          subscription_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          currency?: string
+          hosted_url?: string | null
+          id?: string
+          invoice_number?: string | null
+          issued_at?: string | null
+          metadata?: Json
+          paid_at?: string | null
+          pdf_url?: string | null
+          provider?: string | null
+          provider_invoice_id?: string | null
+          status?: string
+          subscription_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      page_views: {
+        Row: {
+          country: string | null
+          created_at: string
+          id: string
+          path: string
+          referrer: string | null
+          session_id: string | null
+          user_agent_hash: string | null
+          user_id: string | null
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string
+          id?: string
+          path: string
+          referrer?: string | null
+          session_id?: string | null
+          user_agent_hash?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          id?: string
+          path?: string
+          referrer?: string | null
+          session_id?: string | null
+          user_agent_hash?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      page_views_daily: {
+        Row: {
+          day: string
+          id: string
+          path: string
+          unique_sessions: number
+          updated_at: string
+          views: number
+        }
+        Insert: {
+          day: string
+          id?: string
+          path: string
+          unique_sessions?: number
+          updated_at?: string
+          views?: number
+        }
+        Update: {
+          day?: string
+          id?: string
+          path?: string
+          unique_sessions?: number
+          updated_at?: string
+          views?: number
+        }
+        Relationships: []
+      }
+      payment_methods: {
+        Row: {
+          brand: string | null
+          created_at: string
+          exp_month: number | null
+          exp_year: number | null
+          id: string
+          is_default: boolean
+          last4: string | null
+          provider: string
+          provider_payment_method_id: string | null
+          user_id: string
+        }
+        Insert: {
+          brand?: string | null
+          created_at?: string
+          exp_month?: number | null
+          exp_year?: number | null
+          id?: string
+          is_default?: boolean
+          last4?: string | null
+          provider: string
+          provider_payment_method_id?: string | null
+          user_id: string
+        }
+        Update: {
+          brand?: string | null
+          created_at?: string
+          exp_month?: number | null
+          exp_year?: number | null
+          id?: string
+          is_default?: boolean
+          last4?: string | null
+          provider?: string
+          provider_payment_method_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       permissions: {
         Row: {
           created_at: string
@@ -805,6 +1095,102 @@ export type Database = {
           id?: string
           label?: string
           slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      plan_features: {
+        Row: {
+          feature_id: string
+          is_unlimited: boolean
+          limit_value: number | null
+          plan_id: string
+        }
+        Insert: {
+          feature_id: string
+          is_unlimited?: boolean
+          limit_value?: number | null
+          plan_id: string
+        }
+        Update: {
+          feature_id?: string
+          is_unlimited?: boolean
+          limit_value?: number | null
+          plan_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_features_feature_id_fkey"
+            columns: ["feature_id"]
+            isOneToOne: false
+            referencedRelation: "features"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plan_features_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      plans: {
+        Row: {
+          created_at: string
+          currency: string
+          description: string | null
+          id: string
+          is_active: boolean
+          is_public: boolean
+          metadata: Json
+          name: string
+          price_monthly_cents: number
+          price_yearly_cents: number
+          provider: string | null
+          provider_price_monthly_id: string | null
+          provider_price_yearly_id: string | null
+          slug: string
+          sort_order: number
+          trial_days: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          is_public?: boolean
+          metadata?: Json
+          name: string
+          price_monthly_cents?: number
+          price_yearly_cents?: number
+          provider?: string | null
+          provider_price_monthly_id?: string | null
+          provider_price_yearly_id?: string | null
+          slug: string
+          sort_order?: number
+          trial_days?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          is_public?: boolean
+          metadata?: Json
+          name?: string
+          price_monthly_cents?: number
+          price_yearly_cents?: number
+          provider?: string | null
+          provider_price_monthly_id?: string | null
+          provider_price_yearly_id?: string | null
+          slug?: string
+          sort_order?: number
+          trial_days?: number
           updated_at?: string
         }
         Relationships: []
@@ -972,6 +1358,71 @@ export type Database = {
           value?: Json
         }
         Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          billing_cycle: string
+          cancel_at_period_end: boolean
+          canceled_at: string | null
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string
+          id: string
+          metadata: Json
+          plan_id: string
+          provider: string | null
+          provider_customer_id: string | null
+          provider_subscription_id: string | null
+          status: string
+          trial_ends_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          billing_cycle?: string
+          cancel_at_period_end?: boolean
+          canceled_at?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string
+          id?: string
+          metadata?: Json
+          plan_id: string
+          provider?: string | null
+          provider_customer_id?: string | null
+          provider_subscription_id?: string | null
+          status?: string
+          trial_ends_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          billing_cycle?: string
+          cancel_at_period_end?: boolean
+          canceled_at?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string
+          id?: string
+          metadata?: Json
+          plan_id?: string
+          provider?: string | null
+          provider_customer_id?: string | null
+          provider_subscription_id?: string | null
+          status?: string
+          trial_ends_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       tool_faqs: {
         Row: {
@@ -1304,6 +1755,33 @@ export type Database = {
           },
         ]
       }
+      usage_records: {
+        Row: {
+          created_at: string
+          feature_slug: string
+          id: string
+          metadata: Json
+          quantity: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          feature_slug: string
+          id?: string
+          metadata?: Json
+          quantity?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          feature_slug?: string
+          id?: string
+          metadata?: Json
+          quantity?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -1405,6 +1883,11 @@ export type Database = {
           _entity_type?: string
         }
         Returns: string
+      }
+      rollup_events_daily: { Args: { target_day?: string }; Returns: undefined }
+      rollup_page_views_daily: {
+        Args: { target_day?: string }
+        Returns: undefined
       }
     }
     Enums: {
