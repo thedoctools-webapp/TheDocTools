@@ -50,6 +50,59 @@ export type Database = {
         }
         Relationships: []
       }
+      categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          icon: string | null
+          id: string
+          name: string
+          parent_id: string | null
+          seo_description: string | null
+          seo_title: string | null
+          slug: string
+          sort_order: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name: string
+          parent_id?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
+          slug: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name?: string
+          parent_id?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
+          slug?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "categories_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       permissions: {
         Row: {
           created_at: string
@@ -139,6 +192,156 @@ export type Database = {
           },
         ]
       }
+      tool_faqs: {
+        Row: {
+          answer: string
+          created_at: string
+          id: string
+          question: string
+          sort_order: number
+          tool_id: string
+          updated_at: string
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          id?: string
+          question: string
+          sort_order?: number
+          tool_id: string
+          updated_at?: string
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          id?: string
+          question?: string
+          sort_order?: number
+          tool_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_faqs_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_ratings: {
+        Row: {
+          created_at: string
+          id: string
+          rating: number
+          review: string | null
+          tool_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          rating: number
+          review?: string | null
+          tool_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          rating?: number
+          review?: string | null
+          tool_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_ratings_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_related: {
+        Row: {
+          created_at: string
+          id: string
+          related_tool_id: string
+          sort_order: number
+          tool_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          related_tool_id: string
+          sort_order?: number
+          tool_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          related_tool_id?: string
+          sort_order?: number
+          tool_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_related_related_tool_id_fkey"
+            columns: ["related_tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_related_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_screenshots: {
+        Row: {
+          alt: string | null
+          created_at: string
+          id: string
+          sort_order: number
+          tool_id: string
+          url: string
+        }
+        Insert: {
+          alt?: string | null
+          created_at?: string
+          id?: string
+          sort_order?: number
+          tool_id: string
+          url: string
+        }
+        Update: {
+          alt?: string | null
+          created_at?: string
+          id?: string
+          sort_order?: number
+          tool_id?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_screenshots_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tool_usage: {
         Row: {
           created_at: string | null
@@ -159,6 +362,166 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: []
+      }
+      tool_usage_daily: {
+        Row: {
+          day: string
+          id: string
+          tool_name: string
+          unique_users: number
+          updated_at: string
+          usage_count: number
+        }
+        Insert: {
+          day: string
+          id?: string
+          tool_name: string
+          unique_users?: number
+          updated_at?: string
+          usage_count?: number
+        }
+        Update: {
+          day?: string
+          id?: string
+          tool_name?: string
+          unique_users?: number
+          updated_at?: string
+          usage_count?: number
+        }
+        Relationships: []
+      }
+      tool_versions: {
+        Row: {
+          author_id: string | null
+          changelog: string | null
+          created_at: string
+          id: string
+          tool_id: string
+          version: string
+        }
+        Insert: {
+          author_id?: string | null
+          changelog?: string | null
+          created_at?: string
+          id?: string
+          tool_id: string
+          version: string
+        }
+        Update: {
+          author_id?: string | null
+          changelog?: string | null
+          created_at?: string
+          id?: string
+          tool_id?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_versions_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tools: {
+        Row: {
+          author_id: string | null
+          category_id: string | null
+          created_at: string
+          demo_url: string | null
+          description: string | null
+          difficulty: string
+          faqs: Json
+          icon: string | null
+          id: string
+          is_ai: boolean
+          is_featured: boolean
+          is_new: boolean
+          is_popular: boolean
+          is_premium: boolean
+          long_description: string | null
+          name: string
+          og_image: string | null
+          schema_jsonb: Json
+          seo_description: string | null
+          seo_title: string | null
+          slug: string
+          sort_order: number
+          status: string
+          tags: string[]
+          thumbnail: string | null
+          updated_at: string
+          version: string
+        }
+        Insert: {
+          author_id?: string | null
+          category_id?: string | null
+          created_at?: string
+          demo_url?: string | null
+          description?: string | null
+          difficulty?: string
+          faqs?: Json
+          icon?: string | null
+          id?: string
+          is_ai?: boolean
+          is_featured?: boolean
+          is_new?: boolean
+          is_popular?: boolean
+          is_premium?: boolean
+          long_description?: string | null
+          name: string
+          og_image?: string | null
+          schema_jsonb?: Json
+          seo_description?: string | null
+          seo_title?: string | null
+          slug: string
+          sort_order?: number
+          status?: string
+          tags?: string[]
+          thumbnail?: string | null
+          updated_at?: string
+          version?: string
+        }
+        Update: {
+          author_id?: string | null
+          category_id?: string | null
+          created_at?: string
+          demo_url?: string | null
+          description?: string | null
+          difficulty?: string
+          faqs?: Json
+          icon?: string | null
+          id?: string
+          is_ai?: boolean
+          is_featured?: boolean
+          is_new?: boolean
+          is_popular?: boolean
+          is_premium?: boolean
+          long_description?: string | null
+          name?: string
+          og_image?: string | null
+          schema_jsonb?: Json
+          seo_description?: string | null
+          seo_title?: string | null
+          slug?: string
+          sort_order?: number
+          status?: string
+          tags?: string[]
+          thumbnail?: string | null
+          updated_at?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tools_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
