@@ -824,6 +824,93 @@ export type Database = {
         }
         Relationships: []
       }
+      email_logs: {
+        Row: {
+          created_at: string
+          error: string | null
+          from_email: string | null
+          id: string
+          provider: string
+          provider_message_id: string | null
+          sent_at: string | null
+          status: string
+          subject: string | null
+          template_slug: string | null
+          to_email: string
+          user_id: string | null
+          variables: Json
+        }
+        Insert: {
+          created_at?: string
+          error?: string | null
+          from_email?: string | null
+          id?: string
+          provider?: string
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string | null
+          template_slug?: string | null
+          to_email: string
+          user_id?: string | null
+          variables?: Json
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          from_email?: string | null
+          id?: string
+          provider?: string
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string | null
+          template_slug?: string | null
+          to_email?: string
+          user_id?: string | null
+          variables?: Json
+        }
+        Relationships: []
+      }
+      email_templates: {
+        Row: {
+          created_at: string
+          html_body: string
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          subject: string
+          text_body: string | null
+          updated_at: string
+          variables: Json
+        }
+        Insert: {
+          created_at?: string
+          html_body: string
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          subject: string
+          text_body?: string | null
+          updated_at?: string
+          variables?: Json
+        }
+        Update: {
+          created_at?: string
+          html_body?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          subject?: string
+          text_body?: string | null
+          updated_at?: string
+          variables?: Json
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           created_at: string
