@@ -349,6 +349,8 @@ const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings
 
 // Legacy admin pages
 const AdminPanel = lazy(() => import("./pages/admin/AdminPanel"));
+const AdminCms = lazy(() => import("./pages/admin/AdminCms"));
+
 
 // Expansion tools - lazy imports
 const PdfFontExtractor = lazy(() => import("./pages/pdf/PdfFontExtractor"));
