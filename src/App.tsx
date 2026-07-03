@@ -918,9 +918,11 @@ const App = () => (
               <Route path="/dashboard/tools" element={<AdminRoute><ToolsManagement /></AdminRoute>} />
               <Route path="/dashboard/users" element={<AdminRoute><UsersManagement /></AdminRoute>} />
               <Route path="/dashboard/system" element={<AdminRoute><SystemMonitoring /></AdminRoute>} />
+              <Route path="/dashboard/admin/cms" element={<AdminRoute><AdminCms /></AdminRoute>} />
               {/* Legacy */}
               <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
+
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
