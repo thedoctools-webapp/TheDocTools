@@ -349,6 +349,8 @@ const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings
 
 // Legacy admin pages
 const AdminPanel = lazy(() => import("./pages/admin/AdminPanel"));
+const AdminCms = lazy(() => import("./pages/admin/AdminCms"));
+
 
 // Expansion tools - lazy imports
 const PdfFontExtractor = lazy(() => import("./pages/pdf/PdfFontExtractor"));
@@ -916,9 +918,11 @@ const App = () => (
               <Route path="/dashboard/tools" element={<AdminRoute><ToolsManagement /></AdminRoute>} />
               <Route path="/dashboard/users" element={<AdminRoute><UsersManagement /></AdminRoute>} />
               <Route path="/dashboard/system" element={<AdminRoute><SystemMonitoring /></AdminRoute>} />
+              <Route path="/dashboard/admin/cms" element={<AdminRoute><AdminCms /></AdminRoute>} />
               {/* Legacy */}
               <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
+
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
