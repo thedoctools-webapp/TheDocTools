@@ -24,6 +24,14 @@ export default function AdminCms() {
             <TabsTrigger value="settings">Settings</TabsTrigger>
             <TabsTrigger value="email">Email</TabsTrigger>
             <TabsTrigger value="billing">Billing</TabsTrigger>
+            <TabsTrigger value="ai">AI</TabsTrigger>
+            <TabsTrigger value="community">Community</TabsTrigger>
+            <TabsTrigger value="api">API</TabsTrigger>
+            <TabsTrigger value="enterprise">Enterprise</TabsTrigger>
+            <TabsTrigger value="marketplace">Marketplace</TabsTrigger>
+            <TabsTrigger value="tenants">Tenants</TabsTrigger>
+            <TabsTrigger value="flags">Flags</TabsTrigger>
+            <TabsTrigger value="observability">Observability</TabsTrigger>
             <TabsTrigger value="audit">Audit</TabsTrigger>
           </TabsList>
 
@@ -230,6 +238,271 @@ export default function AdminCms() {
             </Panel>
           </TabsContent>
 
+          <TabsContent value="ai">
+            <Panel title="AI models">
+              <CrudPanel
+                table="ai_models"
+                displayColumns={["slug", "provider", "is_active", "updated_at"]}
+                orderBy={{ column: "slug", ascending: true }}
+                template={{ slug: "", provider: "lovable", is_active: true }}
+              />
+            </Panel>
+            <Panel title="AI prompts" className="mt-4">
+              <CrudPanel
+                table="ai_prompts"
+                displayColumns={["slug", "version", "is_active", "updated_at"]}
+                orderBy={{ column: "updated_at" }}
+                template={{ slug: "", version: 1, system: "", user_template: "", is_active: true }}
+              />
+            </Panel>
+            <Panel title="AI runs" className="mt-4">
+              <CrudPanel
+                table="ai_runs"
+                displayColumns={["user_id", "model", "status", "tokens_in", "tokens_out", "created_at"]}
+                creatable={false}
+                editable={false}
+              />
+            </Panel>
+            <Panel title="AI credits" className="mt-4">
+              <CrudPanel
+                table="ai_credits"
+                displayColumns={["user_id", "balance", "lifetime", "updated_at"]}
+                orderBy={{ column: "updated_at" }}
+              />
+            </Panel>
+          </TabsContent>
+
+          <TabsContent value="community">
+            <Panel title="Forum categories">
+              <CrudPanel
+                table="forum_categories"
+                displayColumns={["slug", "name", "sort_order"]}
+                orderBy={{ column: "sort_order", ascending: true }}
+                template={{ slug: "", name: "", sort_order: 0 }}
+              />
+            </Panel>
+            <Panel title="Threads" className="mt-4">
+              <CrudPanel
+                table="forum_threads"
+                displayColumns={["title", "category_id", "status", "created_at"]}
+                creatable={false}
+              />
+            </Panel>
+            <Panel title="Bug reports" className="mt-4">
+              <CrudPanel
+                table="bug_reports"
+                displayColumns={["title", "severity", "status", "created_at"]}
+                creatable={false}
+              />
+            </Panel>
+            <Panel title="Feature requests" className="mt-4">
+              <CrudPanel
+                table="feature_requests"
+                displayColumns={["title", "status", "votes_count", "created_at"]}
+                creatable={false}
+              />
+            </Panel>
+            <Panel title="Roadmap" className="mt-4">
+              <CrudPanel
+                table="roadmap_items"
+                displayColumns={["title", "status", "target_quarter", "sort_order"]}
+                orderBy={{ column: "sort_order", ascending: true }}
+                template={{ title: "", status: "planned", sort_order: 0 }}
+              />
+            </Panel>
+            <Panel title="Badges" className="mt-4">
+              <CrudPanel
+                table="badges"
+                displayColumns={["slug", "name", "tier"]}
+                orderBy={{ column: "slug", ascending: true }}
+                template={{ slug: "", name: "", tier: "bronze" }}
+              />
+            </Panel>
+          </TabsContent>
+
+          <TabsContent value="api">
+            <Panel title="API keys">
+              <CrudPanel
+                table="api_keys"
+                displayColumns={["prefix", "user_id", "scopes", "last_used", "is_active"]}
+                creatable={false}
+              />
+            </Panel>
+            <Panel title="API request logs" className="mt-4">
+              <CrudPanel
+                table="api_request_logs"
+                displayColumns={["api_key_id", "method", "path", "status_code", "created_at"]}
+                creatable={false}
+                editable={false}
+              />
+            </Panel>
+            <Panel title="Developer applications" className="mt-4">
+              <CrudPanel
+                table="developer_applications"
+                displayColumns={["name", "client_id", "status", "updated_at"]}
+                creatable={false}
+              />
+            </Panel>
+            <Panel title="OpenAPI specs" className="mt-4">
+              <CrudPanel
+                table="openapi_specs"
+                displayColumns={["version", "is_current", "updated_at"]}
+                orderBy={{ column: "version", ascending: false }}
+                template={{ version: "1.0.0", spec: {}, is_current: false }}
+              />
+            </Panel>
+            <Panel title="API scopes" className="mt-4">
+              <CrudPanel
+                table="api_scopes"
+                displayColumns={["slug", "description"]}
+                orderBy={{ column: "slug", ascending: true }}
+                template={{ slug: "", description: "" }}
+              />
+            </Panel>
+          </TabsContent>
+
+          <TabsContent value="enterprise">
+            <Panel title="Workspace subscriptions">
+              <CrudPanel
+                table="workspace_subscriptions"
+                displayColumns={["workspace_id", "plan_id", "seat_count", "seats_used", "status"]}
+                creatable={false}
+              />
+            </Panel>
+            <Panel title="SSO configurations" className="mt-4">
+              <CrudPanel
+                table="sso_configurations"
+                displayColumns={["workspace_id", "provider", "domain", "is_active"]}
+                creatable={false}
+              />
+            </Panel>
+            <Panel title="Enterprise quotes" className="mt-4">
+              <CrudPanel
+                table="enterprise_quotes"
+                displayColumns={["company_name", "contact_email", "seats", "status", "created_at"]}
+                template={{ company_name: "", contact_email: "", status: "new" }}
+              />
+            </Panel>
+            <Panel title="Webhooks" className="mt-4">
+              <CrudPanel
+                table="webhooks"
+                displayColumns={["workspace_id", "url", "is_active", "updated_at"]}
+                creatable={false}
+              />
+            </Panel>
+            <Panel title="Webhook deliveries" className="mt-4">
+              <CrudPanel
+                table="webhook_deliveries"
+                displayColumns={["webhook_id", "event", "response_status", "attempts", "created_at"]}
+                creatable={false}
+                editable={false}
+              />
+            </Panel>
+            <Panel title="Audit log archives" className="mt-4">
+              <CrudPanel
+                table="audit_log_archives"
+                displayColumns={["period_start", "period_end", "record_count", "storage_path"]}
+                creatable={false}
+                editable={false}
+              />
+            </Panel>
+          </TabsContent>
+
+          <TabsContent value="marketplace">
+            <Panel title="Listings">
+              <CrudPanel
+                table="marketplace_listings"
+                displayColumns={["slug", "name", "status", "price_cents", "updated_at"]}
+                orderBy={{ column: "updated_at" }}
+                template={{ slug: "", name: "", status: "draft", price_cents: 0, currency: "USD" }}
+              />
+            </Panel>
+            <Panel title="Listing versions" className="mt-4">
+              <CrudPanel
+                table="listing_versions"
+                displayColumns={["listing_id", "version", "status", "created_at"]}
+                template={{ version: "1.0.0", status: "draft", manifest: {} }}
+              />
+            </Panel>
+            <Panel title="Listing reviews" className="mt-4">
+              <CrudPanel
+                table="listing_reviews"
+                displayColumns={["listing_id", "rating", "review", "created_at"]}
+                creatable={false}
+              />
+            </Panel>
+            <Panel title="Developer payouts" className="mt-4">
+              <CrudPanel
+                table="developer_payouts"
+                displayColumns={["developer_id", "amount_cents", "period_end", "status"]}
+                creatable={false}
+                editable={false}
+              />
+            </Panel>
+          </TabsContent>
+
+          <TabsContent value="tenants">
+            <Panel title="Tenants">
+              <CrudPanel
+                table="tenants"
+                displayColumns={["slug", "name", "plan", "status", "updated_at"]}
+                orderBy={{ column: "slug", ascending: true }}
+                template={{ slug: "", name: "", plan: "standard", status: "active" }}
+              />
+            </Panel>
+            <Panel title="Tenant domains" className="mt-4">
+              <CrudPanel
+                table="tenant_domains"
+                displayColumns={["tenant_id", "domain", "is_primary", "is_verified"]}
+                template={{ domain: "", is_primary: false, is_verified: false }}
+              />
+            </Panel>
+            <Panel title="Tenant themes" className="mt-4">
+              <CrudPanel
+                table="tenant_themes"
+                displayColumns={["tenant_id", "primary_color", "accent_color", "font_pair"]}
+                template={{ primary_color: "#5B8CFF", accent_color: "#0B1220" }}
+              />
+            </Panel>
+          </TabsContent>
+
+          <TabsContent value="flags">
+            <Panel title="Feature flags">
+              <CrudPanel
+                table="feature_flags"
+                displayColumns={["slug", "is_enabled", "rollout_percentage", "updated_at"]}
+                orderBy={{ column: "slug", ascending: true }}
+                template={{ slug: "", is_enabled: false, rollout_percentage: 0 }}
+              />
+            </Panel>
+            <Panel title="Flag overrides" className="mt-4">
+              <CrudPanel
+                table="feature_flag_overrides"
+                displayColumns={["flag_slug", "user_id", "is_enabled", "created_at"]}
+                template={{ flag_slug: "", user_id: "", is_enabled: true }}
+              />
+            </Panel>
+          </TabsContent>
+
+          <TabsContent value="observability">
+            <Panel title="Service logs">
+              <CrudPanel
+                table="service_logs"
+                displayColumns={["service", "level", "message", "created_at"]}
+                creatable={false}
+                editable={false}
+                deletable={false}
+              />
+            </Panel>
+            <Panel title="Error reports" className="mt-4">
+              <CrudPanel
+                table="error_reports"
+                displayColumns={["service", "message", "count", "resolved", "last_seen_at"]}
+                creatable={false}
+              />
+            </Panel>
+          </TabsContent>
+
           <TabsContent value="audit">
             <Panel title="Audit log">
               <CrudPanel
@@ -242,6 +515,7 @@ export default function AdminCms() {
             </Panel>
           </TabsContent>
         </Tabs>
+
       </div>
     </DashboardLayout>
   );
