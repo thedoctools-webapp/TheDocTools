@@ -1,6 +1,9 @@
 
 # DocTools Backend Implementation Plan
 
+**Status:** Phases 1-4 backend schemas + admin CRUD shipped. Remaining work is edge-function wiring, provider onboarding, and observability hookups.
+
+
 Backend on **Lovable Cloud (Supabase Postgres + Edge Functions + Storage) + Resend** for email. Delivered in 4 phases. Each phase ships independently, behind feature flags, with zero changes to existing tool pages so nothing breaks and performance stays fast (indexes, RLS via SECURITY DEFINER, caching, lazy loading).
 
 ---
