@@ -318,6 +318,27 @@ export type Database = {
           },
         ]
       }
+      api_scopes: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          slug?: string
+        }
+        Relationships: []
+      }
       audit_log_archives: {
         Row: {
           created_at: string
@@ -976,6 +997,54 @@ export type Database = {
         }
         Relationships: []
       }
+      developer_applications: {
+        Row: {
+          client_id: string
+          client_secret_hash: string
+          created_at: string
+          description: string | null
+          homepage_url: string | null
+          id: string
+          is_confidential: boolean
+          name: string
+          owner_id: string
+          redirect_uris: string[]
+          scopes: string[]
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          client_id: string
+          client_secret_hash: string
+          created_at?: string
+          description?: string | null
+          homepage_url?: string | null
+          id?: string
+          is_confidential?: boolean
+          name: string
+          owner_id: string
+          redirect_uris?: string[]
+          scopes?: string[]
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          client_secret_hash?: string
+          created_at?: string
+          description?: string | null
+          homepage_url?: string | null
+          id?: string
+          is_confidential?: boolean
+          name?: string
+          owner_id?: string
+          redirect_uris?: string[]
+          scopes?: string[]
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       developer_payouts: {
         Row: {
           amount_cents: number
@@ -1404,6 +1473,51 @@ export type Database = {
         }
         Relationships: []
       }
+      error_reports: {
+        Row: {
+          count: number
+          created_at: string
+          fingerprint: string
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          message: string
+          metadata: Json
+          resolved: boolean
+          service: string
+          stack: string | null
+          updated_at: string
+        }
+        Insert: {
+          count?: number
+          created_at?: string
+          fingerprint: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          message: string
+          metadata?: Json
+          resolved?: boolean
+          service: string
+          stack?: string | null
+          updated_at?: string
+        }
+        Update: {
+          count?: number
+          created_at?: string
+          fingerprint?: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          message?: string
+          metadata?: Json
+          resolved?: boolean
+          service?: string
+          stack?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           created_at: string
@@ -1473,6 +1587,71 @@ export type Database = {
           created_at?: string
           tool_slug?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      feature_flag_overrides: {
+        Row: {
+          created_at: string
+          flag_slug: string
+          id: string
+          is_enabled: boolean
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          flag_slug: string
+          id?: string
+          is_enabled: boolean
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          flag_slug?: string
+          id?: string
+          is_enabled?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feature_flag_overrides_flag_slug_fkey"
+            columns: ["flag_slug"]
+            isOneToOne: false
+            referencedRelation: "feature_flags"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      feature_flags: {
+        Row: {
+          audience: Json
+          created_at: string
+          description: string | null
+          id: string
+          is_enabled: boolean
+          rollout_percentage: number
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          audience?: Json
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_enabled?: boolean
+          rollout_percentage?: number
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          audience?: Json
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_enabled?: boolean
+          rollout_percentage?: number
+          slug?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -2052,6 +2231,36 @@ export type Database = {
           title?: string
           type?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      openapi_specs: {
+        Row: {
+          created_at: string
+          id: string
+          is_current: boolean
+          notes: string | null
+          spec: Json
+          updated_at: string
+          version: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_current?: boolean
+          notes?: string | null
+          spec: Json
+          updated_at?: string
+          version: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_current?: boolean
+          notes?: string | null
+          spec?: Json
+          updated_at?: string
+          version?: string
         }
         Relationships: []
       }
@@ -2692,6 +2901,39 @@ export type Database = {
         }
         Relationships: []
       }
+      service_logs: {
+        Row: {
+          context: Json
+          created_at: string
+          id: string
+          level: string
+          message: string
+          request_id: string | null
+          service: string
+          user_id: string | null
+        }
+        Insert: {
+          context?: Json
+          created_at?: string
+          id?: string
+          level?: string
+          message: string
+          request_id?: string | null
+          service: string
+          user_id?: string | null
+        }
+        Update: {
+          context?: Json
+          created_at?: string
+          id?: string
+          level?: string
+          message?: string
+          request_id?: string | null
+          service?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           description: string | null
@@ -2836,6 +3078,136 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      tenant_domains: {
+        Row: {
+          created_at: string
+          domain: string
+          id: string
+          is_primary: boolean
+          is_verified: boolean
+          tenant_id: string
+          updated_at: string
+          verification_token: string | null
+        }
+        Insert: {
+          created_at?: string
+          domain: string
+          id?: string
+          is_primary?: boolean
+          is_verified?: boolean
+          tenant_id: string
+          updated_at?: string
+          verification_token?: string | null
+        }
+        Update: {
+          created_at?: string
+          domain?: string
+          id?: string
+          is_primary?: boolean
+          is_verified?: boolean
+          tenant_id?: string
+          updated_at?: string
+          verification_token?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tenant_domains_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tenant_themes: {
+        Row: {
+          accent_color: string | null
+          background_color: string | null
+          created_at: string
+          css_overrides: string | null
+          favicon_url: string | null
+          font_pair: string | null
+          id: string
+          logo_url: string | null
+          metadata: Json
+          primary_color: string | null
+          tenant_id: string
+          updated_at: string
+        }
+        Insert: {
+          accent_color?: string | null
+          background_color?: string | null
+          created_at?: string
+          css_overrides?: string | null
+          favicon_url?: string | null
+          font_pair?: string | null
+          id?: string
+          logo_url?: string | null
+          metadata?: Json
+          primary_color?: string | null
+          tenant_id: string
+          updated_at?: string
+        }
+        Update: {
+          accent_color?: string | null
+          background_color?: string | null
+          created_at?: string
+          css_overrides?: string | null
+          favicon_url?: string | null
+          font_pair?: string | null
+          id?: string
+          logo_url?: string | null
+          metadata?: Json
+          primary_color?: string | null
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tenant_themes_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tenants: {
+        Row: {
+          contact_email: string | null
+          created_at: string
+          id: string
+          metadata: Json
+          name: string
+          plan: string
+          slug: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          contact_email?: string | null
+          created_at?: string
+          id?: string
+          metadata?: Json
+          name: string
+          plan?: string
+          slug: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          contact_email?: string | null
+          created_at?: string
+          id?: string
+          metadata?: Json
+          name?: string
+          plan?: string
+          slug?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       tool_faqs: {
         Row: {
