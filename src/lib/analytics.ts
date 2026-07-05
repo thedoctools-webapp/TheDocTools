@@ -1,8 +1,17 @@
-// Lightweight analytics client. Fires page_views and events into Supabase.
-// Non-blocking: failures are swallowed so they never impact UX.
+// Lightweight analytics client. Batches events + page_views to the `track` edge function
+// using sendBeacon when available so navigations never block on the network.
 import { supabase } from "@/integrations/supabase/client";
 
 const SESSION_KEY = "dt_session_id";
+const ENDPOINT = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/track`;
+const APIKEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+
+type Queued =
+  | { type: "event"; name: string; path?: string; session_id: string; props?: Record<string, unknown> }
+  | { type: "page_view"; path: string; session_id: string; referrer?: string };
+
+let queue: Queued[] = [];
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
 
 function getSessionId(): string {
   try {
@@ -17,27 +26,57 @@ function getSessionId(): string {
   }
 }
 
-export async function trackPageView(path: string) {
+async function flush() {
+  if (queue.length === 0) return;
+  const batch = queue;
+  queue = [];
+  flushTimer = null;
+
+  const body = JSON.stringify({ events: batch });
   try {
-    await supabase.from("page_views").insert({
-      path,
-      referrer: typeof document !== "undefined" ? document.referrer || null : null,
-      session_id: getSessionId(),
-    });
+    const token = (await supabase.auth.getSession()).data.session?.access_token;
+    const headers: Record<string, string> = {
+      "content-type": "application/json",
+      apikey: APIKEY,
+    };
+    if (token) headers.Authorization = `Bearer ${token}`;
+
+    if (!token && typeof navigator !== "undefined" && "sendBeacon" in navigator) {
+      navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "application/json" }));
+      return;
+    }
+    await fetch(ENDPOINT, { method: "POST", headers, body, keepalive: true });
   } catch {
-    // ignore
+    // swallow
   }
 }
 
-export async function trackEvent(name: string, properties: Record<string, unknown> = {}, path?: string) {
-  try {
-    await supabase.from("events").insert({
-      name,
-      path: path ?? (typeof window !== "undefined" ? window.location.pathname : null),
-      session_id: getSessionId(),
-      properties: properties as never,
-    });
-  } catch {
-    // ignore
-  }
+function enqueue(item: Queued) {
+  queue.push(item);
+  if (queue.length >= 20) return flush();
+  if (!flushTimer) flushTimer = setTimeout(flush, 2000);
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => flush());
+  window.addEventListener("beforeunload", () => flush());
+}
+
+export function trackPageView(path: string) {
+  enqueue({
+    type: "page_view",
+    path,
+    session_id: getSessionId(),
+    referrer: typeof document !== "undefined" ? document.referrer || undefined : undefined,
+  });
+}
+
+export function trackEvent(name: string, props: Record<string, unknown> = {}, path?: string) {
+  enqueue({
+    type: "event",
+    name,
+    path: path ?? (typeof window !== "undefined" ? window.location.pathname : undefined),
+    session_id: getSessionId(),
+    props,
+  });
 }
