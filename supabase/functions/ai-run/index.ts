@@ -5,7 +5,7 @@ import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
 
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
-const DEFAULT_MODEL = "google/gemini-2.5-flash";
+const DEFAULT_MODEL = "google/gemini-3-flash-preview";
 
 interface Body {
   model?: string;
