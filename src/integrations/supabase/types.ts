@@ -3942,6 +3942,10 @@ export type Database = {
       }
     }
     Functions: {
+      archive_old_audit_logs: {
+        Args: { _older_than_days?: number }
+        Returns: number
+      }
       check_rate_limit: {
         Args: { _bucket: string; _limit: number; _window_seconds?: number }
         Returns: boolean

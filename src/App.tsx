@@ -355,6 +355,7 @@ const Marketplace = lazy(() => import("./pages/marketplace/Marketplace"));
 const MarketplaceListing = lazy(() => import("./pages/marketplace/ListingDetail"));
 const ContactSales = lazy(() => import("./pages/marketing/ContactSales"));
 const AdminEnterprise = lazy(() => import("./pages/admin/AdminEnterprise"));
+const Developers = lazy(() => import("./pages/developer/Developers"));
 const ProjectsPage = lazy(() => import("./pages/dashboard/Projects"));
 const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 
@@ -912,6 +913,7 @@ const App = () => (
               <Route path="/marketplace/:slug" element={<MarketplaceListing />} />
               <Route path="/contact-sales" element={<ContactSales />} />
               <Route path="/admin/enterprise" element={<AdminRoute><AdminEnterprise /></AdminRoute>} />
+              <Route path="/developers" element={<Developers />} />
               {/* Marketing pages */}
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
