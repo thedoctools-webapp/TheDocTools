@@ -1,6 +1,8 @@
 // Lightweight analytics beacon. Batches events + page_views into Postgres.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+
 
 interface EventIn {
   type: "event" | "page_view";
@@ -15,11 +17,15 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
+    if (!(await rateLimit(`track:${ipFromRequest(req)}`, 600, 60))) {
+      return json({ ok: false, error: "rate_limited" }, 429);
+    }
     const body = await req.json().catch(() => ({}));
     const events: EventIn[] = Array.isArray(body?.events) ? body.events : [];
     if (events.length === 0 || events.length > 100) {
       return json({ ok: false, error: "invalid batch" }, 400);
     }
+
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,

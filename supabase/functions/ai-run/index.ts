@@ -1,6 +1,8 @@
 // Streams AI completions via Lovable AI Gateway, debits credits, logs run.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const DEFAULT_MODEL = "google/gemini-2.5-flash";
@@ -27,6 +29,11 @@ Deno.serve(async (req) => {
     const { data: userData } = await supabase.auth.getUser(auth.replace("Bearer ", ""));
     const user = userData.user;
     if (!user) return json({ error: "unauthorized" }, 401);
+
+    if (!(await rateLimit(`ai-run:${user.id}`, 30, 60))) {
+      return json({ error: "rate_limited" }, 429);
+    }
+
 
     const body: Body = await req.json();
     if (!Array.isArray(body.messages) || body.messages.length === 0) {

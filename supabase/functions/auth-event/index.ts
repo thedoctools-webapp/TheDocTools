@@ -1,12 +1,18 @@
 // Records login/auth events into audit_logs for security review.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
+    if (!(await rateLimit(`auth-event:${ipFromRequest(req)}`, 60, 60))) {
+      return json({ error: "rate_limited" }, 429);
+    }
     const auth = req.headers.get("Authorization");
     if (!auth) return json({ error: "unauthorized" }, 401);
+
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,

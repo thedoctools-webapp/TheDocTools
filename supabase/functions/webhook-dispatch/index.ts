@@ -1,6 +1,8 @@
 // Dispatch outbound webhook events with HMAC signing + delivery logging.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+
 
 interface Body {
   event: string;
@@ -11,7 +13,11 @@ interface Body {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
+    if (!(await rateLimit(`webhook-dispatch:${ipFromRequest(req)}`, 120, 60))) {
+      return json({ error: "rate_limited" }, 429);
+    }
     const supabase = createClient(
+
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
