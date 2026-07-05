@@ -349,6 +349,8 @@ const SystemMonitoring = lazy(() => import("./pages/dashboard/SystemMonitoring")
 const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings"));
 const ApiKeys = lazy(() => import("./pages/dashboard/ApiKeys"));
 const AiSummarize = lazy(() => import("./pages/ai/AiSummarize"));
+const ProjectsPage = lazy(() => import("./pages/dashboard/Projects"));
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 
 
 // Legacy admin pages
