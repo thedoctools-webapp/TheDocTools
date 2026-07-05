@@ -1,7 +1,7 @@
 
 # DocTools Backend Implementation Plan
 
-**Status:** Phases 1-4 backend schemas + admin CRUD shipped. Edge functions wired: `send-email`, `track` (analytics beacon), `ai-run` (Lovable AI Gateway with credits), `webhook-dispatch` (HMAC-signed outbound), `sitemap` (auto-generated), `auth-event` (audit logger), `stripe-webhook`/`paddle-webhook` (stubs). Rollup cron scheduled. Remaining: Stripe/Paddle provider onboarding + Sentry frontend hook.
+**Status:** Phases 1-4 backend schemas + admin CRUD shipped. Edge functions wired: `send-email`, `track`, `ai-run`, `webhook-dispatch`, `sitemap`, `auth-event`, `stripe-webhook`/`paddle-webhook`. Rollup cron scheduled. **Phase A security hardening COMPLETE:** anon discoverability revoked on ~50 sensitive tables (190 → 149 warnings), internal SECURITY DEFINER helpers locked to service_role, HIBP enabled, rate limiting on every edge function, webhooks require signature verification, send-email gated to admin roles. Next: Phase B (CMS activation).
 
 
 Backend on **Lovable Cloud (Supabase Postgres + Edge Functions + Storage) + Resend** for email. Delivered in 4 phases. Each phase ships independently, behind feature flags, with zero changes to existing tool pages so nothing breaks and performance stays fast (indexes, RLS via SECURITY DEFINER, caching, lazy loading).
