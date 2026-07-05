@@ -10,75 +10,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
+import { usePlansCatalog, formatFeatureValue } from "@/hooks/usePlans";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type Billing = "monthly" | "yearly";
-
-const plans = [
-  {
-    name: "Free",
-    description: "Everything, free during beta",
-    price: { monthly: 0, yearly: 0 },
-    cta: "Use all tools now",
-    href: "/#tools",
-    popular: true,
-    available: true,
-    badge: "Available now",
-    features: [
-      "Unlimited tasks",
-      "All 380+ tools",
-      "Files up to 100 MB",
-      "100% client-side processing",
-      "No account required",
-    ],
-  },
-  {
-    name: "Pro",
-    description: "For professionals who do this daily",
-    price: { monthly: 9, yearly: 7 },
-    cta: "Coming soon",
-    href: "#",
-    popular: false,
-    available: false,
-    features: [
-      "Everything in Free",
-      "Files up to 4 GB",
-      "Batch processing",
-      "Priority compute",
-      "Cloud sync across devices",
-      "Email support",
-    ],
-  },
-  {
-    name: "Business",
-    description: "For teams and organizations",
-    price: { monthly: 29, yearly: 24 },
-    cta: "Notify me",
-    href: "/contact",
-    popular: false,
-    available: false,
-    features: [
-      "Everything in Pro",
-      "Up to 25 seats",
-      "SSO (SAML, Google)",
-      "Centralized billing",
-      "Usage analytics",
-      "Dedicated support",
-    ],
-  },
-];
-
-const compare = [
-  { label: "Daily tasks", values: ["5 / day", "Unlimited", "Unlimited"] },
-  { label: "Max file size", values: ["25 MB", "4 GB", "4 GB"] },
-  { label: "Batch processing", values: [false, true, true] },
-  { label: "Priority compute", values: [false, true, true] },
-  { label: "Team seats", values: ["1", "1", "Up to 25"] },
-  { label: "SSO (SAML/Google)", values: [false, false, true] },
-  { label: "Usage analytics", values: [false, false, true] },
-  { label: "Support", values: ["Community", "Email", "Dedicated"] },
-];
 
 const faqs = [
   {
@@ -115,6 +53,26 @@ const faqs = [
 
 const Pricing = () => {
   const [billing, setBilling] = useState<Billing>("monthly");
+  const { plans, features, planFeatures, loading } = usePlansCatalog();
+  const { get } = useSiteSettings();
+
+  const heroTitle = get("pricing.hero_title", "Simple, transparent pricing");
+  const heroSubtitle = get(
+    "pricing.hero_subtitle",
+    "All 380+ tools are 100% free right now. Paid plans below are a preview of what's coming next."
+  );
+
+  const rows = useMemo(() => {
+    return features.map((f) => ({
+      feature: f,
+      values: plans.map((p) =>
+        formatFeatureValue(
+          f,
+          planFeatures.find((pf) => pf.plan_id === p.id && pf.feature_id === f.id)
+        )
+      ),
+    }));
+  }, [features, plans, planFeatures]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -133,13 +91,10 @@ const Pricing = () => {
                 Free during beta | every tool, no limits
               </div>
               <h1 className="font-display text-4xl font-bold text-foreground sm:text-5xl">
-                Simple, transparent pricing
+                {heroTitle}
               </h1>
-              <p className="mt-4 text-lg text-muted-foreground">
-                All 380+ tools are 100% free right now. Paid plans below are a preview of what's coming next.
-              </p>
+              <p className="mt-4 text-lg text-muted-foreground">{heroSubtitle}</p>
 
-              {/* Billing toggle */}
               <div className="mt-8 inline-flex items-center rounded-full border bg-card p-1">
                 {(["monthly", "yearly"] as Billing[]).map((opt) => (
                   <button
@@ -168,68 +123,97 @@ const Pricing = () => {
         {/* Plans */}
         <section className="pb-20">
           <div className="container max-w-6xl">
-            <div className="grid gap-6 md:grid-cols-3">
-              {plans.map((plan, index) => {
-                const price = plan.price[billing];
-                return (
-                  <motion.div
-                    key={plan.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.08 }}
-                    className={cn(
-                      "relative rounded-2xl border bg-card p-8",
-                      plan.popular
-                        ? "border-primary shadow-lg ring-1 ring-primary/40"
-                        : "border-border"
-                    )}
-                  >
-                    {plan.popular && (
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                        {plan.badge ?? "Most popular"}
-                      </span>
-                    )}
-                    {!plan.available && (
-                      <span className="absolute -top-3 right-4 rounded-full border bg-card px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                        Coming soon
-                      </span>
-                    )}
-                    <div className="mb-6">
-                      <h3 className="text-xl font-bold text-foreground">{plan.name}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground">{plan.description}</p>
-                    </div>
-                    <div className="mb-6 flex items-baseline gap-1">
-                      <span className="font-display text-4xl font-bold text-foreground">
-                        ${price}
-                      </span>
-                      <span className="text-sm text-muted-foreground">
-                        /{billing === "monthly" ? "mo" : "mo, billed yearly"}
-                      </span>
-                    </div>
-                    {plan.available ? (
-                      <Button asChild className="w-full" variant="default">
-                        <Link to={plan.href}>{plan.cta}</Link>
-                      </Button>
-                    ) : (
-                      <Button className="w-full" variant="outline" disabled>
-                        {plan.cta}
-                      </Button>
-                    )}
-                    <ul className="mt-6 space-y-2.5">
-                      {plan.features.map((f) => (
-                        <li
-                          key={f}
-                          className="flex items-start gap-2 text-sm text-foreground"
-                        >
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                );
-              })}
-            </div>
+            {loading ? (
+              <div className="grid gap-6 md:grid-cols-3">
+                {Array.from({ length: 3 }).map((_, i) => (
+                  <Skeleton key={i} className="h-96 w-full" />
+                ))}
+              </div>
+            ) : (
+              <div className="grid gap-6 md:grid-cols-3">
+                {plans.map((plan, index) => {
+                  const cents =
+                    billing === "monthly" ? plan.price_monthly_cents : plan.price_yearly_cents;
+                  const displayPrice = billing === "yearly" ? cents / 12 / 100 : cents / 100;
+                  const isFree = cents === 0;
+                  const isPopular = plan.slug === "free";
+                  const available = plan.slug === "free";
+                  return (
+                    <motion.div
+                      key={plan.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.08 }}
+                      className={cn(
+                        "relative rounded-2xl border bg-card p-8",
+                        isPopular
+                          ? "border-primary shadow-lg ring-1 ring-primary/40"
+                          : "border-border"
+                      )}
+                    >
+                      {isPopular && (
+                        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                          {available ? "Available now" : "Most popular"}
+                        </span>
+                      )}
+                      {!available && (
+                        <span className="absolute -top-3 right-4 rounded-full border bg-card px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          Coming soon
+                        </span>
+                      )}
+                      <div className="mb-6">
+                        <h3 className="text-xl font-bold text-foreground">{plan.name}</h3>
+                        {plan.description && (
+                          <p className="mt-1 text-sm text-muted-foreground">{plan.description}</p>
+                        )}
+                      </div>
+                      <div className="mb-6 flex items-baseline gap-1">
+                        <span className="font-display text-4xl font-bold text-foreground">
+                          ${isFree ? 0 : displayPrice.toFixed(0)}
+                        </span>
+                        <span className="text-sm text-muted-foreground">
+                          /{billing === "monthly" ? "mo" : "mo, billed yearly"}
+                        </span>
+                      </div>
+                      {available ? (
+                        <Button asChild className="w-full">
+                          <Link to="/#tools">Use all tools now</Link>
+                        </Button>
+                      ) : (
+                        <Button className="w-full" variant="outline" disabled>
+                          {plan.slug === "business" ? "Notify me" : "Coming soon"}
+                        </Button>
+                      )}
+                      <ul className="mt-6 space-y-2.5">
+                        {rows.slice(0, 6).map((row, i) => {
+                          const v = row.values[index];
+                          const enabled = typeof v === "boolean" ? v : true;
+                          return (
+                            <li
+                              key={row.feature.id}
+                              className={cn(
+                                "flex items-start gap-2 text-sm",
+                                enabled ? "text-foreground" : "text-muted-foreground/60"
+                              )}
+                            >
+                              {enabled ? (
+                                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                              ) : (
+                                <Minus className="mt-0.5 h-4 w-4 shrink-0" />
+                              )}
+                              <span>
+                                {row.feature.name}
+                                {typeof v !== "boolean" && v ? `: ${v}` : ""}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
 
             {/* Trust strip */}
             <div className="mt-16 grid gap-4 rounded-2xl border bg-card/50 p-6 sm:grid-cols-3">
@@ -253,53 +237,57 @@ const Pricing = () => {
         </section>
 
         {/* Compare table */}
-        <section className="py-16 bg-muted/30">
-          <div className="container max-w-5xl">
-            <h2 className="font-display text-3xl font-bold text-foreground text-center mb-10">
-              Compare plans
-            </h2>
-            <div className="overflow-x-auto rounded-2xl border bg-card">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">Feature</th>
-                    {plans.map((p) => (
-                      <th
-                        key={p.name}
-                        className={cn(
-                          "px-4 py-3 text-left font-semibold text-foreground",
-                          p.popular && "text-primary"
-                        )}
-                      >
-                        {p.name}
+        {!loading && plans.length > 0 && rows.length > 0 && (
+          <section className="py-16 bg-muted/30">
+            <div className="container max-w-5xl">
+              <h2 className="font-display text-3xl font-bold text-foreground text-center mb-10">
+                Compare plans
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border bg-card">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b">
+                      <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                        Feature
                       </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {compare.map((row) => (
-                    <tr key={row.label} className="border-b last:border-b-0">
-                      <td className="px-4 py-3 text-muted-foreground">{row.label}</td>
-                      {row.values.map((v, i) => (
-                        <td key={i} className="px-4 py-3 text-foreground">
-                          {typeof v === "boolean" ? (
-                            v ? (
-                              <Check className="h-4 w-4 text-primary" />
-                            ) : (
-                              <Minus className="h-4 w-4 text-muted-foreground/40" />
-                            )
-                          ) : (
-                            v
+                      {plans.map((p) => (
+                        <th
+                          key={p.id}
+                          className={cn(
+                            "px-4 py-3 text-left font-semibold text-foreground",
+                            p.slug === "free" && "text-primary"
                           )}
-                        </td>
+                        >
+                          {p.name}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {rows.map((row) => (
+                      <tr key={row.feature.id} className="border-b last:border-b-0">
+                        <td className="px-4 py-3 text-muted-foreground">{row.feature.name}</td>
+                        {row.values.map((v, i) => (
+                          <td key={i} className="px-4 py-3 text-foreground">
+                            {typeof v === "boolean" ? (
+                              v ? (
+                                <Check className="h-4 w-4 text-primary" />
+                              ) : (
+                                <Minus className="h-4 w-4 text-muted-foreground/40" />
+                              )
+                            ) : (
+                              v
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* FAQ */}
         <section className="py-20">
