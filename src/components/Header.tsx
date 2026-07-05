@@ -4,6 +4,8 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { ThemeSwitcher } from "./ThemeSwitcher";
+import NotificationsBell from "./NotificationsBell";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserRole } from "@/hooks/useUserRole";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -104,6 +106,8 @@ const Header = () => {
           {/* RIGHT */}
           <div className="hidden items-center gap-2 lg:flex">
             <ThemeSwitcher />
+            {user && <NotificationsBell />}
+
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
