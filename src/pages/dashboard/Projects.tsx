@@ -89,10 +89,18 @@ const ProjectsPage = () => {
       toast.error("No workspace found. Please refresh.");
       return;
     }
+    const slug =
+      name
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 60) || `project-${Date.now()}`;
     const { data, error } = await supabase
       .from("projects")
       .insert({
         name: name.trim(),
+        slug: `${slug}-${Math.random().toString(36).slice(2, 6)}`,
         owner_id: user.id,
         workspace_id: ws.workspace_id,
       })
