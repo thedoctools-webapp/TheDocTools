@@ -1,7 +1,7 @@
 
 # DocTools Backend Implementation Plan
 
-**Status:** Phases 1-4 backend schemas + admin CRUD shipped. Remaining work is edge-function wiring, provider onboarding, and observability hookups.
+**Status:** Phases 1-4 backend schemas + admin CRUD shipped. Edge functions wired: `send-email`, `track` (analytics beacon), `ai-run` (Lovable AI Gateway with credits), `webhook-dispatch` (HMAC-signed outbound), `sitemap` (auto-generated), `auth-event` (audit logger), `stripe-webhook`/`paddle-webhook` (stubs). Rollup cron scheduled. Remaining: Stripe/Paddle provider onboarding + Sentry frontend hook.
 
 
 Backend on **Lovable Cloud (Supabase Postgres + Edge Functions + Storage) + Resend** for email. Delivered in 4 phases. Each phase ships independently, behind feature flags, with zero changes to existing tool pages so nothing breaks and performance stays fast (indexes, RLS via SECURITY DEFINER, caching, lazy loading).

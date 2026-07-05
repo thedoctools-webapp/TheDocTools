@@ -3935,6 +3935,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      increment_ai_credits: {
+        Args: { _delta: number; _user_id: string }
+        Returns: undefined
+      }
       is_workspace_member: {
         Args: { _user_id: string; _workspace_id: string }
         Returns: boolean
