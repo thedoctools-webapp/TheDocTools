@@ -8,6 +8,7 @@ import PageSkeleton from "@/components/PageSkeleton";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminRoute from "@/components/AdminRoute";
+import SeoOverrides from "@/components/SeoOverrides";
 
 // Eager load the main page
 import Index from "./pages/Index";
