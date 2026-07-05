@@ -5,14 +5,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface FlagRow {
-  key: string;
-  enabled: boolean;
+  slug: string;
+  is_enabled: boolean;
   rollout_percentage: number | null;
 }
 
 interface OverrideRow {
-  flag_key: string;
-  enabled: boolean;
+  flag_slug: string;
+  is_enabled: boolean;
 }
 
 function hashUser(userId: string): number {
@@ -28,40 +28,41 @@ export function useFeatureFlags() {
     queryKey: ["feature-flags", user?.id ?? "anon"],
     queryFn: async () => {
       const [flagsRes, overridesRes] = await Promise.all([
-        supabase.from("feature_flags").select("key, enabled, rollout_percentage"),
+        supabase.from("feature_flags").select("slug, is_enabled, rollout_percentage"),
         user
           ? supabase
               .from("feature_flag_overrides")
-              .select("flag_key, enabled")
+              .select("flag_slug, is_enabled")
               .eq("user_id", user.id)
-          : Promise.resolve({ data: [] as OverrideRow[] }),
+          : Promise.resolve({ data: [] as OverrideRow[] } as any),
       ]);
 
-      const flags = (flagsRes.data ?? []) as FlagRow[];
+      const flags = (flagsRes.data ?? []) as unknown as FlagRow[];
       const overrides = new Map<string, boolean>();
       ((overridesRes as any).data ?? []).forEach((o: OverrideRow) =>
-        overrides.set(o.flag_key, o.enabled),
+        overrides.set(o.flag_slug, o.is_enabled),
       );
 
       const bucket = user ? hashUser(user.id) : 0;
       const map = new Map<string, boolean>();
       for (const f of flags) {
-        if (overrides.has(f.key)) {
-          map.set(f.key, overrides.get(f.key)!);
+        if (overrides.has(f.slug)) {
+          map.set(f.slug, overrides.get(f.slug)!);
           continue;
         }
-        if (!f.enabled) {
-          map.set(f.key, false);
+        if (!f.is_enabled) {
+          map.set(f.slug, false);
           continue;
         }
         const rollout = f.rollout_percentage ?? 100;
-        map.set(f.key, bucket < rollout);
+        map.set(f.slug, bucket < rollout);
       }
       return map;
     },
     staleTime: 60_000,
   });
 
-  const isEnabled = (key: string) => data?.get(key) ?? false;
+  const isEnabled = (slug: string) => data?.get(slug) ?? false;
   return { isEnabled, isLoading };
 }
+
