@@ -30,6 +30,11 @@ Deno.serve(async (req) => {
     const user = userData.user;
     if (!user) return json({ error: "unauthorized" }, 401);
 
+    if (!(await rateLimit(`ai-run:${user.id}`, 30, 60))) {
+      return json({ error: "rate_limited" }, 429);
+    }
+
+
     const body: Body = await req.json();
     if (!Array.isArray(body.messages) || body.messages.length === 0) {
       return json({ error: "messages required" }, 400);
