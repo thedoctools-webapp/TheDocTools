@@ -83,16 +83,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-    );
+    const supabase = admin;
 
     const { data: tpl, error: tplErr } = await supabase
       .from("email_templates")
       .select("subject, html_body, text_body, is_active")
       .eq("slug", body.template)
       .maybeSingle();
+
 
     if (tplErr || !tpl || !tpl.is_active) {
       return new Response(JSON.stringify({ error: "template not found or inactive" }), {
