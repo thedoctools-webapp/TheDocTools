@@ -348,6 +348,7 @@ const EnhancedAnalytics = lazy(() => import("./pages/dashboard/EnhancedAnalytics
 const SystemMonitoring = lazy(() => import("./pages/dashboard/SystemMonitoring"));
 const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings"));
 const ApiKeys = lazy(() => import("./pages/dashboard/ApiKeys"));
+const AiSummarize = lazy(() => import("./pages/ai/AiSummarize"));
 
 
 // Legacy admin pages
