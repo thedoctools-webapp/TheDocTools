@@ -18,11 +18,12 @@ interface ApiKey {
   name: string;
   prefix: string;
   scopes: string[] | null;
-  rate_limit: number | null;
+  rate_limit_per_min: number | null;
   last_used_at: string | null;
   created_at: string;
   revoked_at: string | null;
 }
+
 
 function randomKey() {
   const bytes = new Uint8Array(24);
@@ -47,11 +48,12 @@ export default function ApiKeys() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("api_keys")
-        .select("id, name, prefix, scopes, rate_limit, last_used_at, created_at, revoked_at")
+        .select("id, name, prefix, scopes, rate_limit_per_min, last_used_at, created_at, revoked_at")
         .eq("user_id", user!.id)
         .order("created_at", { ascending: false });
       if (error) throw error;
-      return (data ?? []) as ApiKey[];
+      return (data ?? []) as unknown as ApiKey[];
+
     },
   });
 
@@ -65,13 +67,14 @@ export default function ApiKeys() {
         user_id: user!.id,
         name: label,
         prefix,
-        hash,
+        key_hash: hash,
         scopes: ["read", "write"],
-        rate_limit: 60,
+        rate_limit_per_min: 60,
       });
       if (error) throw error;
       return full;
     },
+
     onSuccess: (full) => {
       setNewKey(full);
       setName("");
