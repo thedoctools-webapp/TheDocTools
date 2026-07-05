@@ -1,6 +1,8 @@
 // Streams AI completions via Lovable AI Gateway, debits credits, logs run.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const DEFAULT_MODEL = "google/gemini-2.5-flash";
