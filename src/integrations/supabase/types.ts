@@ -2797,6 +2797,24 @@ export type Database = {
         }
         Relationships: []
       }
+      request_rate_limits: {
+        Row: {
+          bucket_key: string
+          count: number
+          window_start: string
+        }
+        Insert: {
+          bucket_key: string
+          count?: number
+          window_start?: string
+        }
+        Update: {
+          bucket_key?: string
+          count?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
       roadmap_items: {
         Row: {
           created_at: string
@@ -3924,6 +3942,10 @@ export type Database = {
       }
     }
     Functions: {
+      check_rate_limit: {
+        Args: { _bucket: string; _limit: number; _window_seconds?: number }
+        Returns: boolean
+      }
       has_permission: {
         Args: { _slug: string; _user_id: string }
         Returns: boolean
