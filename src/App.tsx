@@ -349,6 +349,8 @@ const SystemMonitoring = lazy(() => import("./pages/dashboard/SystemMonitoring")
 const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings"));
 const ApiKeys = lazy(() => import("./pages/dashboard/ApiKeys"));
 const AiSummarize = lazy(() => import("./pages/ai/AiSummarize"));
+const ProjectsPage = lazy(() => import("./pages/dashboard/Projects"));
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 
 
 // Legacy admin pages
@@ -920,6 +922,8 @@ const App = () => (
               <Route path="/dashboard/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
               <Route path="/dashboard/api-keys" element={<ProtectedRoute><ApiKeys /></ProtectedRoute>} />
               <Route path="/ai/summarize" element={<AiSummarize />} />
+              <Route path="/dashboard/projects" element={<ProtectedRoute><ProjectsPage /></ProtectedRoute>} />
+              <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
               <Route path="/dashboard/team" element={<ProtectedRoute><TeamDashboard /></ProtectedRoute>} />
 
               {/* Admin-only dashboard routes */}
