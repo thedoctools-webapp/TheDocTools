@@ -2954,28 +2954,79 @@ export type Database = {
       }
       site_settings: {
         Row: {
+          category: string
           description: string | null
+          environment: string
           is_public: boolean
+          is_secret: boolean
           key: string
           updated_at: string
           updated_by: string | null
           value: Json
+          value_type: string
+          version: number
         }
         Insert: {
+          category?: string
           description?: string | null
+          environment?: string
           is_public?: boolean
+          is_secret?: boolean
           key: string
           updated_at?: string
           updated_by?: string | null
           value: Json
+          value_type?: string
+          version?: number
         }
         Update: {
+          category?: string
           description?: string | null
+          environment?: string
           is_public?: boolean
+          is_secret?: boolean
           key?: string
           updated_at?: string
           updated_by?: string | null
           value?: Json
+          value_type?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      site_settings_history: {
+        Row: {
+          change_type: string
+          changed_by: string | null
+          created_at: string
+          id: string
+          key: string
+          new_value: Json | null
+          new_version: number | null
+          old_value: Json | null
+          old_version: number | null
+        }
+        Insert: {
+          change_type: string
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          key: string
+          new_value?: Json | null
+          new_version?: number | null
+          old_value?: Json | null
+          old_version?: number | null
+        }
+        Update: {
+          change_type?: string
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          key?: string
+          new_value?: Json | null
+          new_version?: number | null
+          old_value?: Json | null
+          old_version?: number | null
         }
         Relationships: []
       }
@@ -3950,6 +4001,8 @@ export type Database = {
         Args: { _bucket: string; _limit: number; _window_seconds?: number }
         Returns: boolean
       }
+      get_config: { Args: { _key: string }; Returns: Json }
+      get_public_config: { Args: { _key: string }; Returns: Json }
       has_permission: {
         Args: { _slug: string; _user_id: string }
         Returns: boolean
