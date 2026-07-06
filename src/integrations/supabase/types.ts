@@ -1380,6 +1380,98 @@ export type Database = {
         }
         Relationships: []
       }
+      domain_contexts: {
+        Row: {
+          boundary_rule: string | null
+          created_at: string
+          depends_on: string[]
+          id: string
+          lifecycle: string
+          name: string
+          owner_team: string | null
+          purpose: string | null
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          boundary_rule?: string | null
+          created_at?: string
+          depends_on?: string[]
+          id?: string
+          lifecycle?: string
+          name: string
+          owner_team?: string | null
+          purpose?: string | null
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          boundary_rule?: string | null
+          created_at?: string
+          depends_on?: string[]
+          id?: string
+          lifecycle?: string
+          name?: string
+          owner_team?: string | null
+          purpose?: string | null
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      domain_entities: {
+        Row: {
+          context_id: string
+          created_at: string
+          description: string | null
+          id: string
+          invariants: string[]
+          is_aggregate_root: boolean
+          lifecycle: string
+          name: string
+          physical_table: string | null
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          context_id: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          invariants?: string[]
+          is_aggregate_root?: boolean
+          lifecycle?: string
+          name: string
+          physical_table?: string | null
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          context_id?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          invariants?: string[]
+          is_aggregate_root?: boolean
+          lifecycle?: string
+          name?: string
+          physical_table?: string | null
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "domain_entities_context_id_fkey"
+            columns: ["context_id"]
+            isOneToOne: false
+            referencedRelation: "domain_contexts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       email_logs: {
         Row: {
           created_at: string
