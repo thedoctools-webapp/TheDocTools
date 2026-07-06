@@ -2095,6 +2095,45 @@ export type Database = {
           },
         ]
       }
+      idempotency_keys: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          key: string
+          request_hash: string | null
+          response: Json | null
+          scope: string
+          status: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          key: string
+          request_hash?: string | null
+          response?: Json | null
+          scope: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          key?: string
+          request_hash?: string | null
+          response?: Json | null
+          scope?: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       invoices: {
         Row: {
           amount_cents: number
@@ -3125,6 +3164,36 @@ export type Database = {
           robots?: string
           title?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      service_events: {
+        Row: {
+          actor_id: string | null
+          aggregate_id: string | null
+          aggregate_type: string | null
+          created_at: string
+          event_name: string
+          id: string
+          payload: Json
+        }
+        Insert: {
+          actor_id?: string | null
+          aggregate_id?: string | null
+          aggregate_type?: string | null
+          created_at?: string
+          event_name: string
+          id?: string
+          payload?: Json
+        }
+        Update: {
+          actor_id?: string | null
+          aggregate_id?: string | null
+          aggregate_type?: string | null
+          created_at?: string
+          event_name?: string
+          id?: string
+          payload?: Json
         }
         Relationships: []
       }
@@ -4210,6 +4279,20 @@ export type Database = {
         Args: { _bucket: string; _limit: number; _window_seconds?: number }
         Returns: boolean
       }
+      claim_idempotency_key: {
+        Args: {
+          _key: string
+          _request_hash?: string
+          _scope: string
+          _ttl_seconds?: number
+          _user_id?: string
+        }
+        Returns: {
+          claimed: boolean
+          response: Json
+          status: string
+        }[]
+      }
       claim_outbox_batch: {
         Args: { _limit?: number }
         Returns: {
@@ -4234,6 +4317,15 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      complete_idempotency_key: {
+        Args: {
+          _key: string
+          _response: Json
+          _scope: string
+          _status?: string
+        }
+        Returns: undefined
+      }
       db_table_stats: {
         Args: never
         Returns: {
@@ -4242,6 +4334,16 @@ export type Database = {
           total_bytes: number
           total_pretty: string
         }[]
+      }
+      emit_service_event: {
+        Args: {
+          _actor_id?: string
+          _aggregate_id?: string
+          _aggregate_type?: string
+          _event_name: string
+          _payload?: Json
+        }
+        Returns: string
       }
       enqueue_outbox: {
         Args: {
