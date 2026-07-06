@@ -23,3 +23,6 @@ verify_jwt = false
 
 [functions.paddle-webhook]
 verify_jwt = false
+
+[functions.rest-v1]
+verify_jwt = false
