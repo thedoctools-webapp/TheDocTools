@@ -2333,6 +2333,54 @@ export type Database = {
         }
         Relationships: []
       }
+      outbox_events: {
+        Row: {
+          aggregate_id: string | null
+          aggregate_type: string | null
+          attempts: number
+          created_at: string
+          dispatched_at: string | null
+          id: string
+          last_error: string | null
+          max_attempts: number
+          next_attempt_at: string
+          payload: Json
+          status: string
+          topic: string
+          updated_at: string
+        }
+        Insert: {
+          aggregate_id?: string | null
+          aggregate_type?: string | null
+          attempts?: number
+          created_at?: string
+          dispatched_at?: string | null
+          id?: string
+          last_error?: string | null
+          max_attempts?: number
+          next_attempt_at?: string
+          payload?: Json
+          status?: string
+          topic: string
+          updated_at?: string
+        }
+        Update: {
+          aggregate_id?: string | null
+          aggregate_type?: string | null
+          attempts?: number
+          created_at?: string
+          dispatched_at?: string | null
+          id?: string
+          last_error?: string | null
+          max_attempts?: number
+          next_attempt_at?: string
+          payload?: Json
+          status?: string
+          topic?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       page_views: {
         Row: {
           country: string | null
@@ -4070,6 +4118,48 @@ export type Database = {
         Args: { _bucket: string; _limit: number; _window_seconds?: number }
         Returns: boolean
       }
+      claim_outbox_batch: {
+        Args: { _limit?: number }
+        Returns: {
+          aggregate_id: string | null
+          aggregate_type: string | null
+          attempts: number
+          created_at: string
+          dispatched_at: string | null
+          id: string
+          last_error: string | null
+          max_attempts: number
+          next_attempt_at: string
+          payload: Json
+          status: string
+          topic: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "outbox_events"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      db_table_stats: {
+        Args: never
+        Returns: {
+          estimated_rows: number
+          table_name: string
+          total_bytes: number
+          total_pretty: string
+        }[]
+      }
+      enqueue_outbox: {
+        Args: {
+          _aggregate_id?: string
+          _aggregate_type?: string
+          _payload?: Json
+          _topic: string
+        }
+        Returns: string
+      }
       get_config: { Args: { _key: string }; Returns: Json }
       get_env_config: {
         Args: { _environment?: string; _key: string }
@@ -4113,6 +4203,11 @@ export type Database = {
           _entity_type?: string
         }
         Returns: string
+      }
+      mark_outbox_dispatched: { Args: { _id: string }; Returns: undefined }
+      mark_outbox_failed: {
+        Args: { _error: string; _id: string }
+        Returns: undefined
       }
       rollup_events_daily: { Args: { target_day?: string }; Returns: undefined }
       rollup_page_views_daily: {
