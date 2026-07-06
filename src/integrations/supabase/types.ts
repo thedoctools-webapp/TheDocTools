@@ -339,6 +339,45 @@ export type Database = {
         }
         Relationships: []
       }
+      app_environments: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          is_production: boolean
+          label: string
+          slug: string
+          sort_order: number
+          tier: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          is_production?: boolean
+          label: string
+          slug: string
+          sort_order?: number
+          tier?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          is_production?: boolean
+          label?: string
+          slug?: string
+          sort_order?: number
+          tier?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       audit_log_archives: {
         Row: {
           created_at: string
@@ -1470,6 +1509,36 @@ export type Database = {
           seats?: number | null
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      env_config_history: {
+        Row: {
+          created_at: string
+          environment: string
+          id: string
+          key: string
+          resolved_from: string
+          resolver: string | null
+          value: Json | null
+        }
+        Insert: {
+          created_at?: string
+          environment: string
+          id?: string
+          key: string
+          resolved_from: string
+          resolver?: string | null
+          value?: Json | null
+        }
+        Update: {
+          created_at?: string
+          environment?: string
+          id?: string
+          key?: string
+          resolved_from?: string
+          resolver?: string | null
+          value?: Json | null
         }
         Relationships: []
       }
@@ -4002,6 +4071,10 @@ export type Database = {
         Returns: boolean
       }
       get_config: { Args: { _key: string }; Returns: Json }
+      get_env_config: {
+        Args: { _environment?: string; _key: string }
+        Returns: Json
+      }
       get_public_config: { Args: { _key: string }; Returns: Json }
       has_permission: {
         Args: { _slug: string; _user_id: string }
@@ -4021,6 +4094,16 @@ export type Database = {
       is_workspace_member: {
         Args: { _user_id: string; _workspace_id: string }
         Returns: boolean
+      }
+      list_env_configs: {
+        Args: { _environment?: string }
+        Returns: {
+          category: string
+          key: string
+          resolved_from: string
+          value: Json
+          value_type: string
+        }[]
       }
       log_audit: {
         Args: {
