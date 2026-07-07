@@ -14,6 +14,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 type Stage = "input" | "processing" | "done";
 
 const HtmlToPdf = () => {
+  const { run } = useToolRun("html-to-pdf");
   const [stage, setStage] = useState<Stage>("input");
   const [htmlContent, setHtmlContent] = useState("<h1>Hello World</h1>\n<p>This is a sample HTML document.</p>");
   const [title, setTitle] = useState("document");
@@ -24,26 +25,21 @@ const HtmlToPdf = () => {
     if (!htmlContent.trim()) return;
     setStage("processing");
     setProgress(20);
-
-    try {
-      // Strip HTML tags for plain text rendering
+    const out = await run(async () => {
       const tempDiv = document.createElement("div");
       tempDiv.innerHTML = htmlContent;
       const text = tempDiv.textContent || tempDiv.innerText || "";
       setProgress(50);
-
       const doc = new jsPDF({ unit: "pt", format: "a4" });
       const pageWidth = doc.internal.pageSize.getWidth();
       const margin = 40;
       const maxWidth = pageWidth - margin * 2;
       const fontSize = 11;
       doc.setFontSize(fontSize);
-
       const lines = doc.splitTextToSize(text, maxWidth);
       const lineHeight = fontSize * 1.5;
       const pageHeight = doc.internal.pageSize.getHeight();
       let y = margin + fontSize;
-
       for (let i = 0; i < lines.length; i++) {
         if (y + lineHeight > pageHeight - margin) {
           doc.addPage();
@@ -52,17 +48,11 @@ const HtmlToPdf = () => {
         doc.text(lines[i], margin, y);
         y += lineHeight;
       }
-
       setProgress(90);
-      const pdfOutput = doc.output("arraybuffer");
-      setResult(new Uint8Array(pdfOutput));
-      setProgress(100);
-      setStage("done");
-    } catch (err) {
-      console.error("HTML to PDF failed:", err);
-      toast.error("Failed to convert HTML. Please check your HTML content.");
-      setStage("input");
-    }
+      return new Uint8Array(doc.output("arraybuffer"));
+    }, { bytesIn: htmlContent.length, errorToast: "Failed to convert HTML" });
+    if (out) { setResult(out); setProgress(100); setStage("done"); }
+    else { setStage("input"); }
   };
 
   const handleReset = () => {
