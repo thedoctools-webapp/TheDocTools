@@ -7,7 +7,7 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import FAQSection from "@/components/FAQSection";
-import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
