@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 interface ConvertedFile {
   id: string;
@@ -57,6 +59,8 @@ const ImageConversionTool = ({
   quality = 0.92,
   href,
 }: ImageConversionToolProps) => {
+  const toolName = href.replace(/^\//, "") || "image-convert";
+  const { run } = useToolRun(toolName);
   const [files, setFiles] = useState<ConvertedFile[]>([]);
   const [isConverting, setIsConverting] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -112,17 +116,25 @@ const ImageConversionTool = ({
     setIsConverting(true);
     setProgress(0);
     const pending = files.filter((f) => f.status !== "done");
-    for (let i = 0; i < pending.length; i++) {
-      const file = pending[i];
-      setFiles((prev) => prev.map((f) => (f.id === file.id ? { ...f, status: "converting" } : f)));
-      try {
-        const blob = await convertImage(file.originalFile);
-        setFiles((prev) => prev.map((f) => f.id === file.id ? { ...f, convertedBlob: blob, convertedSize: blob.size, status: "done" } : f));
-      } catch (error) {
-        setFiles((prev) => prev.map((f) => f.id === file.id ? { ...f, status: "error", error: (error as Error).message } : f));
+    const bytesIn = pending.reduce((sum, f) => sum + f.originalSize, 0);
+    await run(async () => {
+      let failures = 0;
+      for (let i = 0; i < pending.length; i++) {
+        const file = pending[i];
+        setFiles((prev) => prev.map((f) => (f.id === file.id ? { ...f, status: "converting" } : f)));
+        try {
+          const blob = await convertImage(file.originalFile);
+          setFiles((prev) => prev.map((f) => f.id === file.id ? { ...f, convertedBlob: blob, convertedSize: blob.size, status: "done" } : f));
+        } catch (error) {
+          failures++;
+          setFiles((prev) => prev.map((f) => f.id === file.id ? { ...f, status: "error", error: (error as Error).message } : f));
+        }
+        setProgress(((i + 1) / pending.length) * 100);
       }
-      setProgress(((i + 1) / pending.length) * 100);
-    }
+      if (failures === pending.length && pending.length > 0) throw new Error("All conversions failed");
+      const done = pending.length - failures;
+      if (done > 0) toast.success(`Converted ${done} file${done > 1 ? "s" : ""} to ${outputExt.toUpperCase()}`);
+    }, { bytesIn, errorToast: "Conversion failed" });
     setIsConverting(false);
   };
 
