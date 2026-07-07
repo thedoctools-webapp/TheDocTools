@@ -9,8 +9,11 @@ import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 const ImageRotator = () => {
+  const { run } = useToolRun("image-rotator");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [rotation, setRotation] = useState(0);
@@ -24,22 +27,27 @@ const ImageRotator = () => {
     const img = new window.Image(); img.onload = () => setImgEl(img); img.src = url;
   }, []);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!imgEl || !file) return;
     setProcessing(true);
-    const rad = (rotation * Math.PI) / 180;
-    const sin = Math.abs(Math.sin(rad)), cos = Math.abs(Math.cos(rad));
-    const w = imgEl.width * cos + imgEl.height * sin;
-    const h = imgEl.width * sin + imgEl.height * cos;
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(w); canvas.height = Math.round(h);
-    const ctx = canvas.getContext("2d")!;
-    ctx.translate(w / 2, h / 2); ctx.rotate(rad);
-    ctx.drawImage(imgEl, -imgEl.width / 2, -imgEl.height / 2);
-    canvas.toBlob((blob) => { if (blob) saveAs(blob, file.name.replace(/\.[^.]+$/, `-rotated.png`)); setProcessing(false); }, "image/png");
+    await run(async () => {
+      const rad = (rotation * Math.PI) / 180;
+      const sin = Math.abs(Math.sin(rad)), cos = Math.abs(Math.cos(rad));
+      const w = imgEl.width * cos + imgEl.height * sin;
+      const h = imgEl.width * sin + imgEl.height * cos;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(w); canvas.height = Math.round(h);
+      const ctx = canvas.getContext("2d")!;
+      ctx.translate(w / 2, h / 2); ctx.rotate(rad);
+      ctx.drawImage(imgEl, -imgEl.width / 2, -imgEl.height / 2);
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), "image/png")
+      );
+      saveAs(blob, file.name.replace(/\.[^.]+$/, `-rotated.png`));
+      toast.success("Image rotated");
+    }, { bytesIn: file.size, errorToast: "Could not rotate image" });
+    setProcessing(false);
   };
-
-  const reset = () => { if (previewUrl) URL.revokeObjectURL(previewUrl); setFile(null); setPreviewUrl(null); setImgEl(null); };
 
   return (
     <ToolPageLayout title="Image Rotator" description="Rotate images by 90°, 180°, or 270°. Quick and easy rotation tool." icon={RotateCw} colorClass="bg-tool-image-rotate">
