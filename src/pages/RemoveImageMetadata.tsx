@@ -8,6 +8,8 @@ import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 const formatBytes = (bytes: number) => {
   if (bytes === 0) return "0 B";
@@ -18,6 +20,7 @@ const formatBytes = (bytes: number) => {
 };
 
 const RemoveImageMetadata = () => {
+  const { run } = useToolRun("remove-image-metadata");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
@@ -32,11 +35,13 @@ const RemoveImageMetadata = () => {
     setResultBlob(null);
   }, []);
 
-  const stripMetadata = useCallback(() => {
+  const stripMetadata = useCallback(async () => {
     if (!file) return;
     setProcessing(true);
-    const img = new window.Image();
-    img.onload = () => {
+    await run(async () => {
+      const img = new window.Image();
+      img.src = URL.createObjectURL(file);
+      await img.decode();
       const canvas = canvasRef.current!;
       canvas.width = img.width;
       canvas.height = img.height;
@@ -44,13 +49,14 @@ const RemoveImageMetadata = () => {
       ctx.drawImage(img, 0, 0);
       const isJpg = file.type === "image/jpeg" || file.name.toLowerCase().endsWith(".jpg") || file.name.toLowerCase().endsWith(".jpeg");
       const mime = isJpg ? "image/jpeg" : "image/png";
-      canvas.toBlob((blob) => {
-        setResultBlob(blob);
-        setProcessing(false);
-      }, mime, isJpg ? 0.95 : undefined);
-    };
-    img.src = URL.createObjectURL(file);
-  }, [file]);
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), mime, isJpg ? 0.95 : undefined)
+      );
+      setResultBlob(blob);
+      toast.success("Metadata removed");
+    }, { bytesIn: file.size, errorToast: "Could not remove metadata" });
+    setProcessing(false);
+  }, [file, run]);
 
   const download = () => {
     if (resultBlob && file) {
