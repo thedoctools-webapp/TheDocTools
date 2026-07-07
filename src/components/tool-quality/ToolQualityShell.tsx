@@ -5,7 +5,7 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import { Button } from "@/components/ui/button";
 import { LoadingState, ErrorState } from "@/components/states";
 import { useToolTelemetry } from "@/hooks/useToolTelemetry";
-import { getCorrelationId, newCorrelationId } from "@/lib/correlation";
+import { getCorrelationId, rotateCorrelationId } from "@/lib/correlation";
 import { logger } from "@/lib/logger";
 import type { AnyToolContract, ToolIO } from "@/lib/toolContract";
 
@@ -89,7 +89,7 @@ const ToolQualityShell = ({ contract, children }: ToolQualityShellProps) => {
   const run = useCallback(async <T,>(fn: (signal: AbortSignal) => Promise<T>): Promise<T | undefined> => {
     const controller = new AbortController();
     abortRef.current = controller;
-    const cid = newCorrelationId();
+    const cid = rotateCorrelationId();
     setCorrelationId(cid);
     setErrorMessage(null);
     setProgress(null);
