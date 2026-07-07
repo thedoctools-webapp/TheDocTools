@@ -25,6 +25,7 @@ const PAGE_SIZES: Record<string, [number, number]> = {
 type Stage = "upload" | "options" | "processing" | "done";
 
 const PdfPageSizeChanger = () => {
+  const { run } = useToolRun("pdf-page-size-changer");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
