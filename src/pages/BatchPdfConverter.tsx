@@ -20,6 +20,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs
 type Stage = "upload" | "options" | "processing" | "done";
 
 const BatchPdfConverter = () => {
+  const { run } = useToolRun("batch-pdf-converter");
   const [files, setFiles] = useState<File[]>([]);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -29,7 +30,8 @@ const BatchPdfConverter = () => {
   const handleProcess = async () => {
     if (files.length === 0) return;
     setStage("processing"); setProgress(5);
-    try {
+    const totalBytes = files.reduce((s, f) => s + f.size, 0);
+    const out = await run(async () => {
       const zip = new JSZip();
       const totalFiles = files.length;
 
@@ -58,13 +60,11 @@ const BatchPdfConverter = () => {
       }
 
       const zipBlob = await zip.generateAsync({ type: "blob" });
-      setResultBlob(zipBlob);
       setProgress(100);
-      setStage("done");
-    } catch {
-      toast.error("Conversion failed");
-      setStage("options");
-    }
+      return zipBlob;
+    }, { bytesIn: totalBytes, errorToast: "Conversion failed" });
+
+    if (out) { setResultBlob(out); setStage("done"); } else { setStage("options"); }
   };
 
   const handleReset = () => { setFiles([]); setResultBlob(null); setStage("upload"); setProgress(0); };
