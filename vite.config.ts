@@ -27,6 +27,7 @@ export default defineConfig(({ mode }) => ({
   },
   optimizeDeps: {
     include: ["react", "react-dom", "react/jsx-runtime", "@tanstack/react-query"],
+    exclude: ["tesseract.js"],
     force: true,
   },
   build: {
@@ -46,7 +47,14 @@ export default defineConfig(({ mode }) => ({
           if (id.includes("recharts") || id.includes("d3-")) return "charts";
           if (id.includes("@dnd-kit")) return "dnd";
           if (id.includes("@supabase")) return "supabase";
-          if (id.includes("pdf-lib") || id.includes("pdfjs")) return "pdf";
+          if (id.includes("pdf-lib") || id.includes("pdfjs") || id.includes("jspdf")) return "pdf";
+          if (id.includes("tesseract.js")) return "ocr";
+          if (id.includes("mammoth")) return "docx";
+          if (id.includes("xlsx")) return "xlsx";
+          if (id.includes("jszip")) return "zip";
+          if (id.includes("html2canvas") || id.includes("browser-image-compression")) return "imaging";
+          if (id.includes("framer-motion")) return "motion";
+          if (id.includes("fuse.js")) return "search";
           if (id.includes("zod") || id.includes("react-hook-form")) return "forms";
         },
       },
