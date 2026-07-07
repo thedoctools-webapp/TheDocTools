@@ -15,6 +15,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const PdfMetadataEditor = () => {
+  const { run } = useToolRun("pdf-metadata-editor");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
