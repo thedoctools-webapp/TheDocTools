@@ -7,6 +7,7 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -15,6 +16,7 @@ const JpgToPdf = () => {
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<Uint8Array | null>(null);
+  const { run } = useToolRun("JPG to PDF");
 
   const handleFilesSelected = useCallback((newFiles: File[]) => {
     setFiles((prev) => [...prev, ...newFiles]);
@@ -28,34 +30,21 @@ const JpgToPdf = () => {
     if (files.length === 0) return;
     setStage("processing");
     setProgress(0);
-
-    try {
+    const bytesIn = files.reduce((s, f) => s + f.size, 0);
+    const output = await run(async () => {
       const pdfDoc = await PDFDocument.create();
-
       for (let i = 0; i < files.length; i++) {
         const bytes = new Uint8Array(await files[i].arrayBuffer());
-        const isJpg = files[i].type === "image/jpeg" || files[i].name.toLowerCase().endsWith(".jpg") || files[i].name.toLowerCase().endsWith(".jpeg");
         const isPng = files[i].type === "image/png" || files[i].name.toLowerCase().endsWith(".png");
-
-        let image;
-        if (isPng) {
-          image = await pdfDoc.embedPng(bytes);
-        } else {
-          image = await pdfDoc.embedJpg(bytes);
-        }
-
+        const image = isPng ? await pdfDoc.embedPng(bytes) : await pdfDoc.embedJpg(bytes);
         const page = pdfDoc.addPage([image.width, image.height]);
         page.drawImage(image, { x: 0, y: 0, width: image.width, height: image.height });
         setProgress(Math.round(((i + 1) / files.length) * 100));
       }
-
-      const pdfBytes = await pdfDoc.save();
-      setResult(pdfBytes);
-      setStage("done");
-    } catch (err) {
-      console.error("JPG to PDF failed:", err);
-      setStage("upload");
-    }
+      return await pdfDoc.save();
+    }, { bytesIn, errorToast: "Failed to build the PDF. One or more images may be corrupted." });
+    if (output) { setResult(output); setStage("done"); }
+    else { setStage("upload"); }
   };
 
   const handleReset = () => {
