@@ -8,10 +8,12 @@ import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "options" | "processing" | "done";
 
 const CropPdf = () => {
+  const { run } = useToolRun("crop-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [margins, setMargins] = useState({ top: 20, right: 20, bottom: 20, left: 20 });
@@ -26,11 +28,10 @@ const CropPdf = () => {
     if (!file) return;
     setStage("processing");
     setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const doc = await PDFDocument.load(bytes);
       const pages = doc.getPages();
-
       pages.forEach((page) => {
         const { width, height } = page.getSize();
         page.setCropBox(
@@ -40,13 +41,14 @@ const CropPdf = () => {
           height - margins.top - margins.bottom
         );
       });
-
       setProgress(80);
-      const pdfBytes = await doc.save();
-      setResult(pdfBytes);
+      return await doc.save();
+    }, { bytesIn: file.size, errorToast: "Failed to crop this PDF" });
+
+    if (out) {
+      setResult(out);
       setStage("done");
-    } catch (err) {
-      console.error("Crop failed:", err);
+    } else {
       setStage("options");
     }
   };

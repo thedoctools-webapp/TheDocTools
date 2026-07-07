@@ -5,11 +5,12 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
-import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
 const PdfToPdfa = () => {
+  const { run } = useToolRun("pdf-to-pdfa");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -22,30 +23,26 @@ const PdfToPdfa = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       setProgress(30);
       const srcDoc = await PDFDocument.load(bytes);
       setProgress(50);
-
-      // Set PDF/A-like metadata (best-effort preparation)
-      // Note: True PDF/A compliance requires XMP metadata streams, embedded fonts,
-      // color profiles (ICC), and no encryption — all of which require server-side tooling.
       srcDoc.setTitle(srcDoc.getTitle() || f.name.replace(".pdf", ""));
       srcDoc.setAuthor(srcDoc.getAuthor() || "");
       srcDoc.setCreator("PDF Tools - PDF/A Preparation");
       srcDoc.setProducer("pdf-lib");
       srcDoc.setCreationDate(srcDoc.getCreationDate() || new Date());
       srcDoc.setModificationDate(new Date());
-
       setProgress(80);
-      const pdfBytes = await srcDoc.save({ useObjectStreams: false }); // PDF/A prefers no object streams
-      setResult(pdfBytes);
+      return await srcDoc.save({ useObjectStreams: false });
+    }, { bytesIn: f.size, errorToast: "Failed to process this PDF" });
+
+    if (out) {
+      setResult(out);
       setProgress(100);
       setStage("done");
-    } catch (err) {
-      console.error("PDF/A conversion failed:", err);
-      toast.error("Failed to process this PDF. Please try another file.");
+    } else {
       setStage("upload");
     }
   };
