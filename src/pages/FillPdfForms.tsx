@@ -24,6 +24,7 @@ interface FormFieldDef {
 }
 
 const FillPdfForms = () => {
+  const { run } = useToolRun("fill-pdf-forms");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
