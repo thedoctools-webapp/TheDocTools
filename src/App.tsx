@@ -479,7 +479,16 @@ const Cookies = lazy(() => import("./pages/marketing/Cookies"));
 const Gdpr = lazy(() => import("./pages/marketing/Gdpr"));
 const Security = lazy(() => import("./pages/marketing/Security"));
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      gcTime: 5 * 60_000,
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
