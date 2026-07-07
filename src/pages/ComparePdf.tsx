@@ -6,6 +6,7 @@ import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
 import ProcessingView from "@/components/ProcessingView";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
