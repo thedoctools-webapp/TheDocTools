@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { useProcessingHistory } from "@/hooks/useProcessingHistory";
+import { useToolRun } from "@/hooks/useToolRun";
 
 interface DevToolLayoutProps {
   title: string;
