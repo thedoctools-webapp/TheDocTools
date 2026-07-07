@@ -8,8 +8,8 @@ export function DarkModeToggle() {
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" className="relative overflow-hidden">
-        <Sun className="h-5 w-5" />
+      <Button variant="ghost" size="icon" className="relative overflow-hidden" aria-label="Toggle theme">
+        <Sun className="h-5 w-5" aria-hidden="true" />
       </Button>
     );
   }
@@ -20,6 +20,8 @@ export function DarkModeToggle() {
       size="icon"
       onClick={toggleDarkMode}
       className="relative overflow-hidden"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={isDark}
     >
       <motion.div
         initial={false}
