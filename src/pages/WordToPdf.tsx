@@ -7,10 +7,12 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
 const WordToPdf = () => {
+  const { run } = useToolRun("word-to-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -23,15 +25,13 @@ const WordToPdf = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const arrayBuffer = await f.arrayBuffer();
       setProgress(30);
 
-      // Convert DOCX to plain text using mammoth
       const { value: text } = await mammoth.extractRawText({ arrayBuffer });
       setProgress(60);
 
-      // Create PDF from extracted text
       const doc = new jsPDF({ unit: "pt", format: "a4" });
       const pageWidth = doc.internal.pageSize.getWidth();
       const margin = 40;
@@ -55,12 +55,14 @@ const WordToPdf = () => {
 
       setProgress(90);
       const pdfOutput = doc.output("arraybuffer");
-      setResult(new Uint8Array(pdfOutput));
       setProgress(100);
+      return new Uint8Array(pdfOutput);
+    }, { bytesIn: f.size, errorToast: "Failed to convert this Word document. Ensure it's a valid .docx file." });
+
+    if (out) {
+      setResult(out);
       setStage("done");
-    } catch (err) {
-      console.error("Word to PDF failed:", err);
-      toast.error("Failed to convert this Word document. Ensure it's a valid .docx file.");
+    } else {
       setStage("upload");
     }
   };

@@ -7,12 +7,14 @@ import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 type Stage = "upload" | "processing" | "done";
 
 const PdfToPpt = () => {
+  const { run } = useToolRun("pdf-to-ppt");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -25,7 +27,7 @@ const PdfToPpt = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       const results: string[] = [];
@@ -42,13 +44,14 @@ const PdfToPpt = () => {
         results.push(canvas.toDataURL("image/png"));
         setProgress(10 + Math.round((i / pdf.numPages) * 85));
       }
-
-      setImages(results);
       setProgress(100);
+      return results;
+    }, { bytesIn: f.size, errorToast: "Failed to convert this PDF. It may be corrupted or encrypted." });
+
+    if (out) {
+      setImages(out);
       setStage("done");
-    } catch (err) {
-      console.error("PDF to PPT failed:", err);
-      toast.error("Failed to convert this PDF. It may be corrupted or encrypted.");
+    } else {
       setStage("upload");
     }
   };

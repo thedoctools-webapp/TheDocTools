@@ -7,10 +7,12 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
 const ExcelToPdf = () => {
+  const { run } = useToolRun("excel-to-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -23,7 +25,7 @@ const ExcelToPdf = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const data = new Uint8Array(await f.arrayBuffer());
       const workbook = XLSX.read(data, { type: "array" });
       setProgress(40);
@@ -39,12 +41,10 @@ const ExcelToPdf = () => {
         const sheet = workbook.Sheets[sheetName];
         const jsonData = XLSX.utils.sheet_to_json<string[]>(sheet, { header: 1 });
 
-        // Sheet title
         doc.setFontSize(14);
         doc.setTextColor(0);
         doc.text(sheetName, margin, margin + 14);
 
-        // Table rendering
         doc.setFontSize(8);
         let y = margin + 35;
         const colCount = Math.max(...jsonData.map((row) => (row as any[]).length), 1);
@@ -56,7 +56,6 @@ const ExcelToPdf = () => {
             y = margin + 14;
           }
 
-          // Header row styling
           if (rowIndex === 0) {
             doc.setFillColor(240, 240, 240);
             doc.rect(margin, y - 10, colCount * colWidth, 14, "F");
@@ -76,12 +75,14 @@ const ExcelToPdf = () => {
 
       setProgress(90);
       const pdfOutput = doc.output("arraybuffer");
-      setResult(new Uint8Array(pdfOutput));
       setProgress(100);
+      return new Uint8Array(pdfOutput);
+    }, { bytesIn: f.size, errorToast: "Failed to convert this spreadsheet. Ensure it's a valid Excel file." });
+
+    if (out) {
+      setResult(out);
       setStage("done");
-    } catch (err) {
-      console.error("Excel to PDF failed:", err);
-      toast.error("Failed to convert this spreadsheet. Ensure it's a valid Excel file.");
+    } else {
       setStage("upload");
     }
   };

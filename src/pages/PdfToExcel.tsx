@@ -7,12 +7,14 @@ import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 type Stage = "upload" | "processing" | "done";
 
 const PdfToExcel = () => {
+  const { run } = useToolRun("pdf-to-excel");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -25,7 +27,7 @@ const PdfToExcel = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       const allRows: string[][] = [];
@@ -33,8 +35,6 @@ const PdfToExcel = () => {
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
-
-        // Group text items by Y position to form rows
         const items = content.items as any[];
         const yGroups: Map<number, string[]> = new Map();
 
@@ -44,7 +44,6 @@ const PdfToExcel = () => {
           yGroups.get(y)!.push(item.str);
         });
 
-        // Sort by Y (descending) and create rows
         const sortedYs = Array.from(yGroups.keys()).sort((a, b) => b - a);
         sortedYs.forEach((y) => {
           const row = yGroups.get(y)!.filter((t) => t.trim());
@@ -54,13 +53,14 @@ const PdfToExcel = () => {
         if (i < pdf.numPages) allRows.push([`--- Page ${i + 1} ---`]);
         setProgress(10 + Math.round((i / pdf.numPages) * 85));
       }
-
-      setExtractedData(allRows);
       setProgress(100);
+      return allRows;
+    }, { bytesIn: f.size, errorToast: "Failed to extract data from this PDF. It may be corrupted or encrypted." });
+
+    if (out) {
+      setExtractedData(out);
       setStage("done");
-    } catch (err) {
-      console.error("PDF to Excel failed:", err);
-      toast.error("Failed to extract data from this PDF. It may be corrupted or encrypted.");
+    } else {
       setStage("upload");
     }
   };

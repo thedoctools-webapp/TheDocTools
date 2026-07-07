@@ -8,12 +8,14 @@ import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { Download, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 type Stage = "upload" | "processing" | "done";
 
 const PdfToWord = () => {
+  const { run } = useToolRun("pdf-to-word");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -26,7 +28,7 @@ const PdfToWord = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       let fullText = "";
@@ -34,19 +36,18 @@ const PdfToWord = () => {
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
-        const pageText = content.items
-          .map((item: any) => item.str)
-          .join(" ");
+        const pageText = content.items.map((item: any) => item.str).join(" ");
         fullText += `--- Page ${i} ---\n\n${pageText}\n\n`;
         setProgress(10 + Math.round((i / pdf.numPages) * 85));
       }
-
-      setExtractedText(fullText);
       setProgress(100);
+      return fullText;
+    }, { bytesIn: f.size, errorToast: "Failed to convert this PDF. It may be corrupted or encrypted." });
+
+    if (out !== undefined) {
+      setExtractedText(out);
       setStage("done");
-    } catch (err) {
-      console.error("PDF to Word failed:", err);
-      toast.error("Failed to convert this PDF. It may be corrupted or encrypted.");
+    } else {
       setStage("upload");
     }
   };
