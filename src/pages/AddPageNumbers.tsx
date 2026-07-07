@@ -7,6 +7,7 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Position = "bottom-center" | "bottom-right" | "bottom-left" | "top-center" | "top-right" | "top-left";
 type Stage = "upload" | "options" | "processing" | "done";
@@ -21,6 +22,7 @@ const positions: { value: Position; label: string }[] = [
 ];
 
 const AddPageNumbers = () => {
+  const { run } = useToolRun("add-page-numbers");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [position, setPosition] = useState<Position>("bottom-center");
@@ -35,13 +37,12 @@ const AddPageNumbers = () => {
     if (!file) return;
     setStage("processing");
     setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const doc = await PDFDocument.load(bytes);
       const font = await doc.embedFont(StandardFonts.Helvetica);
       const pages = doc.getPages();
       const fontSize = 10;
-
       pages.forEach((page, i) => {
         const { width, height } = page.getSize();
         const text = `${i + 1}`;
@@ -52,18 +53,12 @@ const AddPageNumbers = () => {
         else x = width - tw - 40;
         if (position.includes("bottom")) y = 30;
         else y = height - 30 - fontSize;
-
         page.drawText(text, { x, y, size: fontSize, font, color: rgb(0.3, 0.3, 0.3) });
       });
-
       setProgress(80);
-      const pdfBytes = await doc.save();
-      setResult(pdfBytes);
-      setStage("done");
-    } catch (err) {
-      console.error("Add page numbers failed:", err);
-      setStage("options");
-    }
+      return await doc.save();
+    }, { bytesIn: file.size, errorToast: "Failed to add page numbers" });
+    if (out) { setResult(out); setStage("done"); } else { setStage("options"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
