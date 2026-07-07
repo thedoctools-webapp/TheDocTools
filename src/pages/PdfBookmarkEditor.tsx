@@ -49,26 +49,26 @@ const PdfBookmarkEditor = () => {
   const handleProcess = async () => {
     if (!file) return;
     setStage("processing"); setProgress(20);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      // pdf-lib doesn't natively support outline/bookmark editing,
-      // so we re-create the PDF and add bookmark metadata as document info
       const pdfDoc = await PDFDocument.load(bytes);
       setProgress(50);
 
-      // Set keywords with bookmark info as metadata workaround
       const bookmarkInfo = bookmarks.map(b => `${b.title} (Page ${b.page})`).join("; ");
       pdfDoc.setSubject(`Bookmarks: ${bookmarkInfo}`);
       pdfDoc.setTitle(pdfDoc.getTitle() || file.name.replace(/\.pdf$/i, ""));
 
       setProgress(80);
       const pdfBytes = await pdfDoc.save();
-      setResult(pdfBytes);
       setProgress(100);
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to edit bookmarks" });
+
+    if (out) {
+      setResult(out);
       setStage("done");
       toast.success(`PDF saved with ${bookmarks.length} bookmark references`);
-    } catch {
-      toast.error("Failed to edit bookmarks");
+    } else {
       setStage("options");
     }
   };
