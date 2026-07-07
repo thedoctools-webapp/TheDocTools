@@ -9,6 +9,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminRoute from "@/components/AdminRoute";
 import SeoOverrides from "@/components/SeoOverrides";
+import SkipToContent from "@/components/SkipToContent";
 
 // Eager load the main page
 import Index from "./pages/Index";
@@ -498,6 +499,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
+          <SkipToContent />
           <SeoOverrides />
           <Suspense fallback={<PageSkeleton />}>
             <Routes>

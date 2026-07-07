@@ -7,11 +7,12 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import FAQSection from "@/components/FAQSection";
-import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
 const FlattenPdf = () => {
+  const { run } = useToolRun("flatten-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -20,7 +21,7 @@ const FlattenPdf = () => {
   const handleFileSelected = async (files: File[]) => {
     const f = files[0]; if (!f) return;
     setFile(f); setStage("processing"); setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       setProgress(30);
       const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
@@ -28,25 +29,12 @@ const FlattenPdf = () => {
       const pages = await newDoc.copyPages(srcDoc, srcDoc.getPageIndices());
       pages.forEach((p) => newDoc.addPage(p));
       setProgress(70);
-      const form = newDoc.getForm();
-      form.flatten();
+      try { newDoc.getForm().flatten(); } catch { /* no form */ }
       setProgress(90);
-      const pdfBytes = await newDoc.save();
-      setResult(pdfBytes); setProgress(100); setStage("done");
-    } catch (err) {
-      console.error(err);
-      // If flatten fails (no form fields), just copy
-      try {
-        const bytes = new Uint8Array(await file!.arrayBuffer());
-        const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-        const newDoc = await PDFDocument.create();
-        const pages = await newDoc.copyPages(srcDoc, srcDoc.getPageIndices());
-        pages.forEach((p) => newDoc.addPage(p));
-        const pdfBytes = await newDoc.save();
-        setResult(pdfBytes); setProgress(100); setStage("done");
-        toast.success("PDF flattened (no interactive forms found).");
-      } catch { toast.error("Failed to flatten PDF."); setStage("upload"); }
-    }
+      return await newDoc.save();
+    }, { bytesIn: f.size, errorToast: "Failed to flatten PDF" });
+    if (out) { setResult(out); setProgress(100); setStage("done"); }
+    else { setStage("upload"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };

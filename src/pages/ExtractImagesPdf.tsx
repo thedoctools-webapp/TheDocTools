@@ -2,20 +2,20 @@ import { useState } from "react";
 import { Images } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import JSZip from "jszip";
-import { saveAs } from "file-saver";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResultFile from "@/components/DownloadResultFile";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import FAQSection from "@/components/FAQSection";
-import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
 
 type Stage = "upload" | "processing" | "done";
 
 const ExtractImagesPdf = () => {
+  const { run } = useToolRun("extract-images-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -24,7 +24,7 @@ const ExtractImagesPdf = () => {
   const handleFileSelected = async (files: File[]) => {
     const f = files[0]; if (!f) return;
     setFile(f); setStage("processing"); setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       setProgress(20);
@@ -43,10 +43,10 @@ const ExtractImagesPdf = () => {
         zip.file(`page_${i}.png`, base64, { base64: true });
         setProgress(20 + Math.round((i / total) * 70));
       }
-      const blob = await zip.generateAsync({ type: "blob" });
-      setResultBlob(blob);
-      setProgress(100); setStage("done");
-    } catch (err) { console.error(err); toast.error("Failed to extract images from PDF."); setStage("upload"); }
+      return await zip.generateAsync({ type: "blob" });
+    }, { bytesIn: f.size, errorToast: "Failed to extract images from PDF" });
+    if (out) { setResultBlob(out); setProgress(100); setStage("done"); }
+    else { setStage("upload"); }
   };
 
   const handleReset = () => { setFile(null); setResultBlob(null); setStage("upload"); };
