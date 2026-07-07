@@ -8,10 +8,12 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import * as pdfjsLib from "pdfjs-dist";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 const PdfReadingMode = () => {
+  const { run } = useToolRun("pdf-reading-mode");
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState("");
   const [pageNum, setPageNum] = useState(1);
@@ -30,13 +32,15 @@ const PdfReadingMode = () => {
     const f = files[0];
     if (!f) return;
     setFile(f);
-    const bytes = new Uint8Array(await f.arrayBuffer());
-    const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
-    pdfRef.current = pdf;
-    setTotalPages(pdf.numPages);
-    setPageNum(1);
-    extractPage(1);
-  }, [extractPage]);
+    await run(async () => {
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      pdfRef.current = pdf;
+      setTotalPages(pdf.numPages);
+      setPageNum(1);
+      await extractPage(1);
+    }, { bytesIn: f.size, errorToast: "Failed to open this PDF." });
+  }, [extractPage, run]);
 
   useEffect(() => { if (pdfRef.current) extractPage(pageNum); }, [pageNum, extractPage]);
 

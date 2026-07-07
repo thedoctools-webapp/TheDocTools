@@ -8,10 +8,12 @@ import DownloadResultFile from "@/components/DownloadResultFile";
 import HowToUseSection from "@/components/HowToUseSection";
 import FAQSection from "@/components/FAQSection";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
 const PptCompressor = () => {
+  const { run } = useToolRun("ppt-compressor");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -24,12 +26,12 @@ const PptCompressor = () => {
     setOriginalSize(f.size);
     setStage("processing");
     setProgress(10);
-    try {
+
+    const out = await run(async () => {
       const arrayBuf = await f.arrayBuffer();
       const zip = await JSZip.loadAsync(arrayBuf);
       setProgress(30);
 
-      // Find and compress media images
       const mediaFiles = Object.keys(zip.files).filter(name =>
         name.startsWith("ppt/media/") && /\.(png|jpg|jpeg|gif|bmp)$/i.test(name)
       );
@@ -57,13 +59,11 @@ const PptCompressor = () => {
 
       setProgress(85);
       const compressedBlob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 9 } });
-      setResultBlob(compressedBlob);
       setProgress(100);
-      setStage("done");
-    } catch {
-      toast.error("Compression failed");
-      setStage("upload");
-    }
+      return compressedBlob;
+    }, { bytesIn: f.size, errorToast: "Compression failed" });
+
+    if (out) { setResultBlob(out); setStage("done"); } else { setStage("upload"); }
   };
 
   const handleReset = () => { setFile(null); setStage("upload"); setResultBlob(null); setProgress(0); setOriginalSize(0); };

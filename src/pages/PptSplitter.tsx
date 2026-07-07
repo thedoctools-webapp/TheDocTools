@@ -8,10 +8,12 @@ import DownloadResultFile from "@/components/DownloadResultFile";
 import HowToUseSection from "@/components/HowToUseSection";
 import FAQSection from "@/components/FAQSection";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
 const PptSplitter = () => {
+  const { run } = useToolRun("ppt-splitter");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -22,12 +24,12 @@ const PptSplitter = () => {
     setFile(f);
     setStage("processing");
     setProgress(10);
-    try {
+
+    const out = await run(async () => {
       const arrayBuf = await f.arrayBuffer();
       const zip = await JSZip.loadAsync(arrayBuf);
       setProgress(30);
 
-      // Find all slides
       const slideFiles = Object.keys(zip.files)
         .filter(name => /^ppt\/slides\/slide\d+\.xml$/.test(name))
         .sort((a, b) => {
@@ -37,20 +39,14 @@ const PptSplitter = () => {
         });
 
       if (slideFiles.length <= 1) {
-        toast.info("Presentation has only one slide, nothing to split");
-        setStage("upload");
-        return;
+        throw new Error("Presentation has only one slide, nothing to split");
       }
 
-      // Extract each slide's XML content as individual files
       const outputZip = new JSZip();
       const baseName = f.name.replace(/\.pptx$/i, "");
 
       for (let i = 0; i < slideFiles.length; i++) {
         const slideXml = await zip.files[slideFiles[i]].async("string");
-
-        // Create a simple HTML representation of the slide
-        // Extract text content from slide XML
         const textMatches = slideXml.match(/<a:t>(.*?)<\/a:t>/g) || [];
         const texts = textMatches.map(m => m.replace(/<\/?a:t>/g, ""));
         const slideHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Slide ${i + 1}</title><style>body{font-family:Arial,sans-serif;padding:40px;background:#fff}.slide{border:1px solid #ddd;padding:60px;min-height:400px;max-width:800px;margin:0 auto;border-radius:8px;background:#fafafa}h1{color:#333;margin-bottom:20px}p{color:#666;line-height:1.8}</style></head><body><div class="slide"><h1>Slide ${i + 1}</h1>${texts.map(t => `<p>${t}</p>`).join("")}</div></body></html>`;
@@ -60,12 +56,15 @@ const PptSplitter = () => {
       }
 
       const result = await outputZip.generateAsync({ type: "blob" });
-      setResultBlob(result);
       setProgress(100);
+      return { blob: result, count: slideFiles.length };
+    }, { bytesIn: f.size, errorToast: "Splitting failed" });
+
+    if (out) {
+      setResultBlob(out.blob);
       setStage("done");
-      toast.success(`Split into ${slideFiles.length} slides`);
-    } catch {
-      toast.error("Splitting failed");
+      toast.success(`Split into ${out.count} slides`);
+    } else {
       setStage("upload");
     }
   };

@@ -9,10 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import * as pdfjsLib from "pdfjs-dist";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 const PdfPageZoom = () => {
+  const { run } = useToolRun("pdf-page-zoom");
   const [file, setFile] = useState<File | null>(null);
   const [zoom, setZoom] = useState(100);
   const [pageNum, setPageNum] = useState(1);
@@ -37,13 +39,15 @@ const PdfPageZoom = () => {
     const f = files[0];
     if (!f) return;
     setFile(f);
-    const bytes = new Uint8Array(await f.arrayBuffer());
-    const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
-    pdfRef.current = pdf;
-    setTotalPages(pdf.numPages);
-    setPageNum(1);
-    renderPage(1, 100);
-  }, [renderPage]);
+    await run(async () => {
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      pdfRef.current = pdf;
+      setTotalPages(pdf.numPages);
+      setPageNum(1);
+      await renderPage(1, 100);
+    }, { bytesIn: f.size, errorToast: "Failed to open this PDF." });
+  }, [renderPage, run]);
 
   useEffect(() => { if (pdfRef.current) renderPage(pageNum, zoom); }, [pageNum, zoom, renderPage]);
 

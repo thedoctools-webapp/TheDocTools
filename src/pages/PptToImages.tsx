@@ -11,10 +11,12 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "options" | "processing" | "done";
 
 const PptToImages = () => {
+  const { run } = useToolRun("ppt-to-images");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -24,20 +26,14 @@ const PptToImages = () => {
   const handleProcess = async () => {
     if (!file) return;
     setStage("processing"); setProgress(10);
-    try {
+    const out = await run(async () => {
       const arrayBuf = await file.arrayBuffer();
       const zip = await JSZip.loadAsync(arrayBuf);
       setProgress(30);
 
-      // Extract embedded images from PPTX media folder
       const outputZip = new JSZip();
       const mediaFiles = Object.keys(zip.files).filter(name =>
         name.startsWith("ppt/media/") && /\.(png|jpg|jpeg|gif|emf|wmf)$/i.test(name)
-      );
-
-      // Also try to extract slide thumbnails
-      const slideFiles = Object.keys(zip.files).filter(name =>
-        name.startsWith("ppt/slides/slide") && name.endsWith(".xml")
       );
 
       if (mediaFiles.length > 0) {
@@ -45,7 +41,6 @@ const PptToImages = () => {
           const data = await zip.files[mediaFiles[i]].async("blob");
           const ext = format === "png" ? "png" : "jpg";
 
-          // Re-encode through canvas for format consistency
           try {
             const bitmap = await createImageBitmap(data);
             const canvas = document.createElement("canvas");
@@ -58,32 +53,31 @@ const PptToImages = () => {
             const blob: Blob = await new Promise(r => canvas.toBlob(b => r(b!), format === "png" ? "image/png" : "image/jpeg", 0.9));
             outputZip.file(`slide_image_${i + 1}.${ext}`, blob);
           } catch {
-            // If can't render (EMF/WMF), keep original
             outputZip.file(`slide_image_${i + 1}.${mediaFiles[i].split('.').pop()}`, data);
           }
           setProgress(30 + Math.round(((i + 1) / mediaFiles.length) * 60));
         }
       }
 
-      // Extract thumbnail if available
       if (zip.files["docProps/thumbnail.jpeg"]) {
         const thumb = await zip.files["docProps/thumbnail.jpeg"].async("blob");
         outputZip.file("thumbnail.jpg", thumb);
       }
 
       if (Object.keys(outputZip.files).length === 0) {
-        toast.error("No extractable images found in presentation");
-        setStage("options");
-        return;
+        throw new Error("No extractable images found in presentation");
       }
 
       const result = await outputZip.generateAsync({ type: "blob" });
-      setResultBlob(result);
       setProgress(100);
+      return { blob: result, count: Object.keys(outputZip.files).length };
+    }, { bytesIn: file.size, errorToast: "Extraction failed" });
+
+    if (out) {
+      setResultBlob(out.blob);
       setStage("done");
-      toast.success(`Extracted ${Object.keys(outputZip.files).length} images`);
-    } catch {
-      toast.error("Extraction failed");
+      toast.success(`Extracted ${out.count} images`);
+    } else {
       setStage("options");
     }
   };

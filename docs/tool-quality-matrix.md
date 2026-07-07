@@ -22,7 +22,7 @@ once it passes every checklist item and runs inside `ToolQualityShell`.
 
 Order of rollout: PDF -> Image -> Video -> Audio -> Text -> Developer -> Productivity.
 
-### PDF (40/47)
+### PDF (47/47) ✓
 
 Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-tagged logs):
 
@@ -66,8 +66,16 @@ Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-
 - [x] PDF Bookmark Editor
 - [x] PDF Page Size Changer
 - [x] Replace Text in PDF
+- [x] Batch PDF Converter
+- [x] PDF Page Zoom
+- [x] PDF Reading Mode
+- [x] PPT Compressor
+- [x] PPT Splitter
+- [x] PPT to Images
+- [x] PowerPoint to PDF
+- [x] Scan to PDF
 
-Remaining PDF tools ship in subsequent slice-3b batches.
+All PDF/PowerPoint tools instrumented. Next phase: Image tools.
 
 ### Image (0/60+)
 _Pending audit._
