@@ -49,6 +49,8 @@ const ImageRotator = () => {
     setProcessing(false);
   };
 
+  const reset = () => { if (previewUrl) URL.revokeObjectURL(previewUrl); setFile(null); setPreviewUrl(null); setImgEl(null); };
+
   return (
     <ToolPageLayout title="Image Rotator" description="Rotate images by 90°, 180°, or 270°. Quick and easy rotation tool." icon={RotateCw} colorClass="bg-tool-image-rotate">
       <div className="mx-auto max-w-4xl space-y-8">

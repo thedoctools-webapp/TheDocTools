@@ -9,8 +9,11 @@ import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 const ImageFlipper = () => {
+  const { run } = useToolRun("image-flipper");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [flipH, setFlipH] = useState(false);
@@ -25,16 +28,23 @@ const ImageFlipper = () => {
     const img = new window.Image(); img.onload = () => setImgEl(img); img.src = url;
   }, []);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!imgEl || !file) return;
     setProcessing(true);
-    const canvas = document.createElement("canvas");
-    canvas.width = imgEl.width; canvas.height = imgEl.height;
-    const ctx = canvas.getContext("2d")!;
-    ctx.translate(flipH ? canvas.width : 0, flipV ? canvas.height : 0);
-    ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
-    ctx.drawImage(imgEl, 0, 0);
-    canvas.toBlob((blob) => { if (blob) saveAs(blob, file.name.replace(/\.[^.]+$/, "-flipped.png")); setProcessing(false); }, "image/png");
+    await run(async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = imgEl.width; canvas.height = imgEl.height;
+      const ctx = canvas.getContext("2d")!;
+      ctx.translate(flipH ? canvas.width : 0, flipV ? canvas.height : 0);
+      ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+      ctx.drawImage(imgEl, 0, 0);
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), "image/png")
+      );
+      saveAs(blob, file.name.replace(/\.[^.]+$/, "-flipped.png"));
+      toast.success("Image flipped");
+    }, { bytesIn: file.size, errorToast: "Could not flip image" });
+    setProcessing(false);
   };
 
   const reset = () => { if (previewUrl) URL.revokeObjectURL(previewUrl); setFile(null); setPreviewUrl(null); };
