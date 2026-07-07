@@ -15,6 +15,7 @@ import Index from "./pages/Index";
 
 // Lazy load all other pages
 const NotFound = lazy(() => import("./pages/NotFound"));
+const SearchResults = lazy(() => import("./pages/SearchResults"));
 const MergePdf = lazy(() => import("./pages/MergePdf"));
 const SplitPdf = lazy(() => import("./pages/SplitPdf"));
 const CompressPdf = lazy(() => import("./pages/CompressPdf"));
@@ -501,6 +502,7 @@ const App = () => (
           <Suspense fallback={<PageSkeleton />}>
             <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/search" element={<SearchResults />} />
               {/* PDF Tools */}
               <Route path="/merge-pdf" element={<MergePdf />} />
               <Route path="/split-pdf" element={<SplitPdf />} />

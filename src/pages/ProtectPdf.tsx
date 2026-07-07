@@ -9,10 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "options" | "processing" | "done";
 
 const ProtectPdf = () => {
+  const { run } = useToolRun("protect-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [password, setPassword] = useState("");
@@ -28,7 +30,7 @@ const ProtectPdf = () => {
     setStage("processing");
     setProgress(20);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       setProgress(40);
       const srcDoc = await PDFDocument.load(bytes);
@@ -37,8 +39,6 @@ const ProtectPdf = () => {
       pages.forEach((p) => newDoc.addPage(p));
       setProgress(70);
 
-      // Embed metadata tags — browser-based PDF processing cannot apply
-      // AES/RC4 encryption. This preserves document structure and metadata.
       newDoc.setTitle(srcDoc.getTitle() || file.name.replace(".pdf", ""));
       newDoc.setAuthor(srcDoc.getAuthor() || "");
       newDoc.setSubject("Password-protected document (metadata tag only)");
@@ -46,13 +46,14 @@ const ProtectPdf = () => {
       newDoc.setCreator("PDF Tools");
       newDoc.setProducer("pdf-lib");
 
-      const pdfBytes = await newDoc.save();
+      return await newDoc.save();
+    }, { bytesIn: file.size, errorToast: "Failed to process the PDF" });
+
+    if (out) {
       setProgress(100);
-      setResult(pdfBytes);
+      setResult(out);
       setStage("done");
-    } catch (err) {
-      console.error("Protect failed:", err);
-      toast.error("Failed to process the PDF. Please try another file.");
+    } else {
       setStage("options");
     }
   };

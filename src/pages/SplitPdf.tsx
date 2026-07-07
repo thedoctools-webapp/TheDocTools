@@ -12,11 +12,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type SplitMode = "all" | "range" | "every" | "select";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const SplitPdf = () => {
+  const { run } = useToolRun("split-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [stage, setStage] = useState<Stage>("upload");
@@ -58,18 +60,18 @@ const SplitPdf = () => {
   const handleSplit = async () => {
     if (!file) return;
     setStage("processing"); setProgress(0);
-    try {
+    const results = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const srcDoc = await PDFDocument.load(bytes);
       const total = srcDoc.getPageCount();
-      const results: { name: string; data: Uint8Array }[] = [];
+      const out: { name: string; data: Uint8Array }[] = [];
 
       if (splitMode === "all") {
         for (let i = 0; i < total; i++) {
           const newDoc = await PDFDocument.create();
           const [page] = await newDoc.copyPages(srcDoc, [i]);
           newDoc.addPage(page);
-          results.push({ name: `page_${i + 1}.pdf`, data: await newDoc.save() });
+          out.push({ name: `page_${i + 1}.pdf`, data: await newDoc.save() });
           setProgress(Math.round(((i + 1) / total) * 100));
         }
       } else if (splitMode === "range") {
@@ -80,7 +82,7 @@ const SplitPdf = () => {
           const newDoc = await PDFDocument.create();
           const pages = await newDoc.copyPages(srcDoc, indices);
           pages.forEach(p => newDoc.addPage(p));
-          results.push({ name: `split_${g + 1}.pdf`, data: await newDoc.save() });
+          out.push({ name: `split_${g + 1}.pdf`, data: await newDoc.save() });
           setProgress(Math.round(((g + 1) / groups.length) * 100));
         }
       } else if (splitMode === "every") {
@@ -92,7 +94,7 @@ const SplitPdf = () => {
           const newDoc = await PDFDocument.create();
           const pages = await newDoc.copyPages(srcDoc, indices);
           pages.forEach(p => newDoc.addPage(p));
-          results.push({ name: `part_${c + 1}.pdf`, data: await newDoc.save() });
+          out.push({ name: `part_${c + 1}.pdf`, data: await newDoc.save() });
           setProgress(Math.round(((c + 1) / chunks) * 100));
         }
       } else if (splitMode === "select") {
@@ -101,14 +103,19 @@ const SplitPdf = () => {
           const newDoc = await PDFDocument.create();
           const pages = await newDoc.copyPages(srcDoc, indices);
           pages.forEach(p => newDoc.addPage(p));
-          results.push({ name: `selected_pages.pdf`, data: await newDoc.save() });
+          out.push({ name: `selected_pages.pdf`, data: await newDoc.save() });
         }
         setProgress(100);
       }
+      return out;
+    }, { bytesIn: file.size, errorToast: "Failed to split this PDF" });
 
+    if (results) {
       setResultFiles(results);
       setStage("done");
-    } catch { toast.error("Failed to split this PDF."); setStage("options"); }
+    } else {
+      setStage("options");
+    }
   };
 
   const handleReset = () => {

@@ -8,10 +8,12 @@ import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "password" | "processing" | "done" | "error";
 
 const UnlockPdf = () => {
+  const { run } = useToolRun("unlock-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [password, setPassword] = useState("");
@@ -32,37 +34,30 @@ const UnlockPdf = () => {
     setProgress(10);
     setErrorMsg("");
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       setProgress(30);
 
-      // Try loading with ignoreEncryption first (removes restrictions without password)
       let doc: any;
       try {
-        doc = await PDFDocument.load(bytes, {
-          ignoreEncryption: true,
-        });
+        doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
       } catch {
-        // If that fails, the PDF may need a real password
-        setErrorMsg("Could not unlock this PDF. The encryption may require a specific password that cannot be bypassed client-side.");
-        setStage("error");
-        return;
+        throw new Error("Could not unlock this PDF. The encryption may require a specific password that cannot be bypassed client-side.");
       }
 
       setProgress(60);
-
-      // Re-save the document without encryption
       const newDoc = await PDFDocument.create();
       const pages = await newDoc.copyPages(doc, doc.getPageIndices());
       pages.forEach((p: any) => newDoc.addPage(p));
-
       setProgress(90);
-      const pdfBytes = await newDoc.save();
-      setResult(pdfBytes);
+      return await newDoc.save();
+    }, { bytesIn: file.size, errorToast: "Failed to unlock the PDF" });
+
+    if (out) {
+      setResult(out);
       setProgress(100);
       setStage("done");
-    } catch (err) {
-      console.error("Unlock failed:", err);
+    } else {
       setErrorMsg("Failed to unlock the PDF. It may use encryption that cannot be removed client-side.");
       setStage("error");
     }
