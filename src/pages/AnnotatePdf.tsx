@@ -16,6 +16,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const AnnotatePdf = () => {
+  const { run } = useToolRun("annotate-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -28,7 +29,7 @@ const AnnotatePdf = () => {
   const handleProcess = async () => {
     if (!file || !annotationText) { toast.error("Enter annotation text."); return; }
     setStage("processing"); setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
       const font = await doc.embedFont(StandardFonts.Helvetica);
@@ -41,15 +42,15 @@ const AnnotatePdf = () => {
       const padding = 20;
       const lineHeight = 14;
       const boxHeight = lines.length * lineHeight + padding * 2;
-      // Draw annotation box
       page.drawRectangle({ x: 20, y: 20, width: width - 40, height: boxHeight, color: rgb(1, 0.98, 0.8), borderColor: rgb(0.9, 0.85, 0.5), borderWidth: 1 });
       lines.forEach((line, i) => {
         page.drawText(line, { x: 20 + padding, y: 20 + boxHeight - padding - i * lineHeight, size: 10, font, color: rgb(0.2, 0.2, 0.2) });
       });
       setProgress(80);
-      const pdfBytes = await doc.save();
-      setResult(pdfBytes); setProgress(100); setStage("done");
-    } catch (err) { console.error(err); toast.error("Failed to annotate PDF."); setStage("upload"); }
+      return await doc.save();
+    }, { bytesIn: file.size, errorToast: "Failed to annotate PDF" });
+    if (out) { setResult(out); setProgress(100); setStage("done"); }
+    else { setStage("options"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setAnnotationText(""); };
