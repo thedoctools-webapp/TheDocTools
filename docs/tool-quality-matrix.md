@@ -22,7 +22,7 @@ once it passes every checklist item and runs inside `ToolQualityShell`.
 
 Order of rollout: PDF -> Image -> Video -> Audio -> Text -> Developer -> Productivity.
 
-### PDF (4/47)
+### PDF (8/47)
 
 Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-tagged logs):
 
@@ -30,6 +30,10 @@ Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-
 - [x] Compress PDF
 - [x] Rotate PDF
 - [x] JPG to PDF
+- [x] Split PDF
+- [x] Add Watermark
+- [x] Protect PDF
+- [x] Unlock PDF
 
 Remaining PDF tools ship in the next slice-3b PR (batch of ~8).
 
