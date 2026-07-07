@@ -22,8 +22,16 @@ once it passes every checklist item and runs inside `ToolQualityShell`.
 
 Order of rollout: PDF -> Image -> Video -> Audio -> Text -> Developer -> Productivity.
 
-### PDF (0/47)
-_Pending audit._
+### PDF (4/47)
+
+Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-tagged logs):
+
+- [x] Merge PDF
+- [x] Compress PDF
+- [x] Rotate PDF
+- [x] JPG to PDF
+
+Remaining PDF tools ship in the next slice-3b PR (batch of ~8).
 
 ### Image (0/60+)
 _Pending audit._

@@ -7,8 +7,9 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+
 import { cn } from "@/lib/utils";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
@@ -29,6 +30,7 @@ const CompressPdf = () => {
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [originalSize, setOriginalSize] = useState(0);
   const [progressMsg, setProgressMsg] = useState("Compressing...");
+  const { run } = useToolRun("Compress PDF");
 
   const handleFileSelected = async (files: File[]) => {
     const f = files[0];
@@ -40,7 +42,7 @@ const CompressPdf = () => {
     if (!file) return;
     setStage("processing"); setProgress(5);
     const { quality, scale } = presets[preset];
-    try {
+    const output = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       setProgressMsg("Loading PDF...");
       const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
@@ -68,8 +70,10 @@ const CompressPdf = () => {
       setProgressMsg("Saving PDF...");
       const pdfBytes = await newDoc.save({ useObjectStreams: true });
       setProgress(100);
-      setResult(pdfBytes); setStage("done");
-    } catch { toast.error("Failed to compress this PDF."); setStage("options"); }
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to compress this PDF." });
+    if (output) { setResult(output); setStage("done"); }
+    else { setStage("options"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setOriginalSize(0); setProgress(0); };

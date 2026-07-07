@@ -7,6 +7,7 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "options" | "processing" | "done";
 
@@ -17,6 +18,7 @@ const RotatePdf = () => {
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<Uint8Array | null>(null);
+  const { run } = useToolRun("Rotate PDF");
 
   const handleFileSelected = async (files: File[]) => {
     const f = files[0];
@@ -47,8 +49,7 @@ const RotatePdf = () => {
     if (!file) return;
     setStage("processing");
     setProgress(10);
-
-    try {
+    const output = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const doc = await PDFDocument.load(bytes);
       const pages = doc.getPages();
@@ -59,14 +60,11 @@ const RotatePdf = () => {
       });
       setProgress(80);
       const pdfBytes = await doc.save();
-      setResult(pdfBytes);
       setProgress(100);
-      setStage("done");
-    } catch (err) {
-      console.error("Rotate failed:", err);
-      toast.error("Failed to rotate PDF pages. Please try another file.");
-      setStage("options");
-    }
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to rotate PDF pages. Please try another file." });
+    if (output) { setResult(output); setStage("done"); }
+    else { setStage("options"); }
   };
 
   const handleReset = () => {
