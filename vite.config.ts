@@ -33,5 +33,23 @@ export default defineConfig(({ mode }) => ({
     cssCodeSplit: true,
     sourcemap: false,
     chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        manualChunks: (id) => {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("react-dom")) return "react-dom";
+          if (id.includes("/react/") || id.includes("react/jsx-runtime") || id.includes("scheduler")) return "react";
+          if (id.includes("react-router")) return "router";
+          if (id.includes("@tanstack/react-query")) return "query";
+          if (id.includes("@radix-ui")) return "radix";
+          if (id.includes("lucide-react")) return "icons";
+          if (id.includes("recharts") || id.includes("d3-")) return "charts";
+          if (id.includes("@dnd-kit")) return "dnd";
+          if (id.includes("@supabase")) return "supabase";
+          if (id.includes("pdf-lib") || id.includes("pdfjs")) return "pdf";
+          if (id.includes("zod") || id.includes("react-hook-form")) return "forms";
+        },
+      },
+    },
   },
 }));
