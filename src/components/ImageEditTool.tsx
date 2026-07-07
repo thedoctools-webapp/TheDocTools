@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 export interface EditControl {
   label: string;
@@ -33,6 +35,8 @@ interface ImageEditToolProps {
 }
 
 const ImageEditTool = ({ title, description, icon, colorClass, href, controls, processImage }: ImageEditToolProps) => {
+  const toolName = href.replace(/^\//, "") || "image-edit";
+  const { run } = useToolRun(toolName);
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, number>>(() => {
@@ -113,16 +117,20 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
     pushHistory(values);
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!canvasRef.current || !file) return;
     setProcessing(true);
-    const mime = `image/${outputFormat}`;
-    const quality = outputFormat === "png" ? undefined : 0.92;
-    canvasRef.current.toBlob((blob) => {
+    await run(async () => {
+      const mime = `image/${outputFormat}`;
+      const quality = outputFormat === "png" ? undefined : 0.92;
+      const blob: Blob = await new Promise((resolve, reject) => {
+        canvasRef.current!.toBlob((b) => b ? resolve(b) : reject(new Error("Failed to export image")), mime, quality);
+      });
       const ext = outputFormat === "jpeg" ? "jpg" : outputFormat;
-      if (blob) saveAs(blob, file.name.replace(/\.[^.]+$/, `-edited.${ext}`));
-      setProcessing(false);
-    }, mime, quality);
+      saveAs(blob, file.name.replace(/\.[^.]+$/, `-edited.${ext}`));
+      toast.success("Image ready");
+    }, { bytesIn: file.size, errorToast: "Could not export image" });
+    setProcessing(false);
   };
 
   const reset = () => {
