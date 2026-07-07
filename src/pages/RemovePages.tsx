@@ -8,10 +8,12 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "select" | "processing" | "done";
 
 const RemovePages = () => {
+  const { run } = useToolRun("remove-pages");
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [selected, setSelected] = useState<Set<number>>(new Set());
@@ -39,7 +41,7 @@ const RemovePages = () => {
   const handleRemove = async () => {
     if (!file) return;
     setStage("processing"); setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const srcDoc = await PDFDocument.load(bytes);
       const newDoc = await PDFDocument.create();
@@ -47,9 +49,9 @@ const RemovePages = () => {
       const pages = await newDoc.copyPages(srcDoc, keep);
       pages.forEach(p => newDoc.addPage(p));
       setProgress(80);
-      setResult(await newDoc.save());
-      setStage("done");
-    } catch { toast.error("Failed to remove pages."); setStage("select"); }
+      return await newDoc.save();
+    }, { bytesIn: file.size, errorToast: "Failed to remove pages" });
+    if (out) { setResult(out); setStage("done"); } else { setStage("select"); }
   };
 
   const handleReset = () => { setFile(null); setSelected(new Set()); setResult(null); setStage("upload"); };
