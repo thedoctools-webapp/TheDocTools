@@ -9,6 +9,8 @@ import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 type FilterName = "none" | "grayscale" | "sepia" | "vintage" | "bw";
 
@@ -21,6 +23,7 @@ const filters: { name: FilterName; label: string; css: string }[] = [
 ];
 
 const ImageFilters = () => {
+  const { run } = useToolRun("image-filters");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
@@ -46,10 +49,17 @@ const ImageFilters = () => {
     ctx.filter = "none";
   }, [imgEl, activeFilter]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!canvasRef.current || !file) return;
     setProcessing(true);
-    canvasRef.current.toBlob((blob) => { if (blob) saveAs(blob, file.name.replace(/\.[^.]+$/, `-${activeFilter}.png`)); setProcessing(false); }, "image/png");
+    await run(async () => {
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvasRef.current!.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), "image/png")
+      );
+      saveAs(blob, file.name.replace(/\.[^.]+$/, `-${activeFilter}.png`));
+      toast.success("Filter applied");
+    }, { bytesIn: file.size, errorToast: "Could not apply filter" });
+    setProcessing(false);
   };
 
   const reset = () => { if (previewUrl) URL.revokeObjectURL(previewUrl); setFile(null); setPreviewUrl(null); setImgEl(null); };

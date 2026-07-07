@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 interface Layout {
   label: string;
@@ -25,6 +27,7 @@ const layouts: Layout[] = [
 ];
 
 const PhotoCollage = () => {
+  const { run } = useToolRun("photo-collage");
   const [images, setImages] = useState<{ file: File; url: string }[]>([]);
   const [layout, setLayout] = useState<Layout>(layouts[2]);
   const [gap, setGap] = useState(8);
@@ -47,55 +50,58 @@ const PhotoCollage = () => {
   const renderCollage = async () => {
     if (images.length < 2) return;
     setProcessing(true);
+    const bytesIn = images.reduce((sum, i) => sum + i.file.size, 0);
+    await run(async () => {
+      const cellSize = 600;
+      const totalWidth = layout.cols * cellSize + (layout.cols + 1) * gap;
+      const totalHeight = layout.rows * cellSize + (layout.rows + 1) * gap;
 
-    const cellSize = 600;
-    const totalWidth = layout.cols * cellSize + (layout.cols + 1) * gap;
-    const totalHeight = layout.rows * cellSize + (layout.rows + 1) * gap;
+      const canvas = document.createElement("canvas");
+      canvas.width = totalWidth;
+      canvas.height = totalHeight;
+      const ctx = canvas.getContext("2d")!;
 
-    const canvas = document.createElement("canvas");
-    canvas.width = totalWidth;
-    canvas.height = totalHeight;
-    const ctx = canvas.getContext("2d")!;
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, totalWidth, totalHeight);
 
-    ctx.fillStyle = bgColor;
-    ctx.fillRect(0, 0, totalWidth, totalHeight);
+      const loadImg = (url: string): Promise<HTMLImageElement> =>
+        new Promise((resolve) => {
+          const img = new window.Image();
+          img.onload = () => resolve(img);
+          img.src = url;
+        });
 
-    const loadImg = (url: string): Promise<HTMLImageElement> =>
-      new Promise((resolve) => {
-        const img = new window.Image();
-        img.onload = () => resolve(img);
-        img.src = url;
-      });
+      const totalCells = layout.cols * layout.rows;
+      const usedImages = images.slice(0, totalCells);
 
-    const totalCells = layout.cols * layout.rows;
-    const usedImages = images.slice(0, totalCells);
+      for (let i = 0; i < usedImages.length; i++) {
+        const img = await loadImg(usedImages[i].url);
+        const col = i % layout.cols;
+        const row = Math.floor(i / layout.cols);
+        const x = gap + col * (cellSize + gap);
+        const y = gap + row * (cellSize + gap);
 
-    for (let i = 0; i < usedImages.length; i++) {
-      const img = await loadImg(usedImages[i].url);
-      const col = i % layout.cols;
-      const row = Math.floor(i / layout.cols);
-      const x = gap + col * (cellSize + gap);
-      const y = gap + row * (cellSize + gap);
+        const scale = Math.max(cellSize / img.width, cellSize / img.height);
+        const sw = cellSize / scale;
+        const sh = cellSize / scale;
+        const sx = (img.width - sw) / 2;
+        const sy = (img.height - sh) / 2;
 
-      // Cover fill
-      const scale = Math.max(cellSize / img.width, cellSize / img.height);
-      const sw = cellSize / scale;
-      const sh = cellSize / scale;
-      const sx = (img.width - sw) / 2;
-      const sy = (img.height - sh) / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(x, y, cellSize, cellSize, 8);
+        ctx.clip();
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, cellSize, cellSize);
+        ctx.restore();
+      }
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(x, y, cellSize, cellSize, 8);
-      ctx.clip();
-      ctx.drawImage(img, sx, sy, sw, sh, x, y, cellSize, cellSize);
-      ctx.restore();
-    }
-
-    canvas.toBlob((blob) => {
-      if (blob) saveAs(blob, "collage.png");
-      setProcessing(false);
-    }, "image/png");
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), "image/png")
+      );
+      saveAs(blob, "collage.png");
+      toast.success("Collage created");
+    }, { bytesIn, errorToast: "Could not create collage" });
+    setProcessing(false);
   };
 
   return (

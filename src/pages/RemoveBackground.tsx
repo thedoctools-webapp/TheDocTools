@@ -7,8 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 const RemoveBackground = () => {
+  const { run } = useToolRun("remove-background");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
@@ -27,66 +30,64 @@ const RemoveBackground = () => {
   const removeBackground = async () => {
     if (!file) return;
     setProcessing(true);
+    await run(async () => {
+      const img = new window.Image();
+      img.src = URL.createObjectURL(file);
+      await img.decode();
 
-    const img = new window.Image();
-    img.src = URL.createObjectURL(file);
-    await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
 
-    const canvas = document.createElement("canvas");
-    canvas.width = img.width;
-    canvas.height = img.height;
-    const ctx = canvas.getContext("2d")!;
-    ctx.drawImage(img, 0, 0);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
 
-    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const data = imageData.data;
+      const corners = [
+        [0, 0],
+        [canvas.width - 1, 0],
+        [0, canvas.height - 1],
+        [canvas.width - 1, canvas.height - 1],
+      ];
 
-    // Sample corners to determine background color
-    const corners = [
-      [0, 0],
-      [canvas.width - 1, 0],
-      [0, canvas.height - 1],
-      [canvas.width - 1, canvas.height - 1],
-    ];
+      let totalR = 0, totalG = 0, totalB = 0;
+      corners.forEach(([x, y]) => {
+        const i = (y * canvas.width + x) * 4;
+        totalR += data[i];
+        totalG += data[i + 1];
+        totalB += data[i + 2];
+      });
 
-    let totalR = 0, totalG = 0, totalB = 0;
-    corners.forEach(([x, y]) => {
-      const i = (y * canvas.width + x) * 4;
-      totalR += data[i];
-      totalG += data[i + 1];
-      totalB += data[i + 2];
-    });
+      const bgR = totalR / 4;
+      const bgG = totalG / 4;
+      const bgB = totalB / 4;
 
-    const bgR = totalR / 4;
-    const bgG = totalG / 4;
-    const bgB = totalB / 4;
+      const tol = tolerance * 2.55;
+      for (let i = 0; i < data.length; i += 4) {
+        const dr = Math.abs(data[i] - bgR);
+        const dg = Math.abs(data[i + 1] - bgG);
+        const db = Math.abs(data[i + 2] - bgB);
+        const distance = Math.sqrt(dr * dr + dg * dg + db * db);
 
-    // Remove pixels similar to background color
-    const tol = tolerance * 2.55; // Convert 0-100 to 0-255 range
-    for (let i = 0; i < data.length; i += 4) {
-      const dr = Math.abs(data[i] - bgR);
-      const dg = Math.abs(data[i + 1] - bgG);
-      const db = Math.abs(data[i + 2] - bgB);
-      const distance = Math.sqrt(dr * dr + dg * dg + db * db);
-
-      if (distance < tol) {
-        data[i + 3] = 0; // Set alpha to 0 (transparent)
-      } else if (distance < tol * 1.5) {
-        // Soft edge — partial transparency
-        const alpha = Math.round(((distance - tol) / (tol * 0.5)) * 255);
-        data[i + 3] = Math.min(data[i + 3], alpha);
+        if (distance < tol) {
+          data[i + 3] = 0;
+        } else if (distance < tol * 1.5) {
+          const alpha = Math.round(((distance - tol) / (tol * 0.5)) * 255);
+          data[i + 3] = Math.min(data[i + 3], alpha);
+        }
       }
-    }
 
-    ctx.putImageData(imageData, 0, 0);
+      ctx.putImageData(imageData, 0, 0);
 
-    canvas.toBlob((blob) => {
-      if (blob) {
-        if (resultUrl) URL.revokeObjectURL(resultUrl);
-        setResultUrl(URL.createObjectURL(blob));
-      }
-      setProcessing(false);
-    }, "image/png");
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), "image/png")
+      );
+      if (resultUrl) URL.revokeObjectURL(resultUrl);
+      setResultUrl(URL.createObjectURL(blob));
+      toast.success("Background removed");
+    }, { bytesIn: file.size, errorToast: "Could not remove background" });
+    setProcessing(false);
   };
 
   const handleDownload = () => {

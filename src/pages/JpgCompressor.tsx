@@ -9,6 +9,8 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 const formatBytes = (bytes: number) => {
   if (bytes === 0) return "0 B";
@@ -19,6 +21,7 @@ const formatBytes = (bytes: number) => {
 };
 
 const JpgCompressor = () => {
+  const { run } = useToolRun("jpg-compressor");
   const [file, setFile] = useState<File | null>(null);
   const [quality, setQuality] = useState(75);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -34,11 +37,13 @@ const JpgCompressor = () => {
     setResultBlob(null);
   }, []);
 
-  const compress = useCallback(() => {
+  const compress = useCallback(async () => {
     if (!file) return;
     setProcessing(true);
-    const img = new window.Image();
-    img.onload = () => {
+    await run(async () => {
+      const img = new window.Image();
+      img.src = URL.createObjectURL(file);
+      await img.decode();
       const canvas = canvasRef.current!;
       canvas.width = img.width;
       canvas.height = img.height;
@@ -46,17 +51,15 @@ const JpgCompressor = () => {
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
-      canvas.toBlob(
-        (blob) => {
-          setResultBlob(blob);
-          setProcessing(false);
-        },
-        "image/jpeg",
-        quality / 100
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), "image/jpeg", quality / 100)
       );
-    };
-    img.src = URL.createObjectURL(file);
-  }, [file, quality]);
+      setResultBlob(blob);
+      const pct = Math.round((1 - blob.size / file.size) * 100);
+      toast.success(pct > 0 ? `Reduced by ${pct}%` : "Compressed");
+    }, { bytesIn: file.size, errorToast: "Could not compress JPG" });
+    setProcessing(false);
+  }, [file, quality, run]);
 
   const download = () => {
     if (resultBlob && file) saveAs(resultBlob, file.name.replace(/\.[^.]+$/, "-compressed.jpg"));

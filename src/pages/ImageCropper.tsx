@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 const ASPECT_RATIOS = [
   { label: "Free", value: null },
@@ -23,6 +25,7 @@ const ASPECT_RATIOS = [
 ];
 
 const ImageCropper = () => {
+  const { run } = useToolRun("image-cropper");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
@@ -85,18 +88,22 @@ const ImageCropper = () => {
 
   const handlePointerUp = () => setIsDragging(false);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!imgEl || !file) return;
     setProcessing(true);
-    const canvas = document.createElement("canvas");
-    canvas.width = cropW || imgEl.width;
-    canvas.height = cropH || imgEl.height;
-    const ctx = canvas.getContext("2d")!;
-    ctx.drawImage(imgEl, cropX, cropY, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
-    canvas.toBlob((blob) => {
-      if (blob) saveAs(blob, file.name.replace(/\.[^.]+$/, "-cropped.png"));
-      setProcessing(false);
-    }, "image/png");
+    await run(async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = cropW || imgEl.width;
+      canvas.height = cropH || imgEl.height;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(imgEl, cropX, cropY, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), "image/png")
+      );
+      saveAs(blob, file.name.replace(/\.[^.]+$/, "-cropped.png"));
+      toast.success("Image cropped");
+    }, { bytesIn: file.size, errorToast: "Could not crop image" });
+    setProcessing(false);
   };
 
   const reset = () => { if (previewUrl) URL.revokeObjectURL(previewUrl); setFile(null); setPreviewUrl(null); setImgEl(null); };
