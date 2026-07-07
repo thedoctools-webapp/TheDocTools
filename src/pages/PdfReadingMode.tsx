@@ -32,13 +32,15 @@ const PdfReadingMode = () => {
     const f = files[0];
     if (!f) return;
     setFile(f);
-    const bytes = new Uint8Array(await f.arrayBuffer());
-    const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
-    pdfRef.current = pdf;
-    setTotalPages(pdf.numPages);
-    setPageNum(1);
-    extractPage(1);
-  }, [extractPage]);
+    await run(async () => {
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      pdfRef.current = pdf;
+      setTotalPages(pdf.numPages);
+      setPageNum(1);
+      await extractPage(1);
+    }, { bytesIn: f.size, errorToast: "Failed to open this PDF." });
+  }, [extractPage, run]);
 
   useEffect(() => { if (pdfRef.current) extractPage(pageNum); }, [pageNum, extractPage]);
 
