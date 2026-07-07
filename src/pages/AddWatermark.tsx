@@ -9,10 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "options" | "processing" | "done";
 
 const AddWatermark = () => {
+  const { run } = useToolRun("add-watermark");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [text, setText] = useState("CONFIDENTIAL");
@@ -30,7 +32,7 @@ const AddWatermark = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const doc = await PDFDocument.load(bytes);
       const font = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -53,12 +55,14 @@ const AddWatermark = () => {
         setProgress(30 + Math.round(((i + 1) / pages.length) * 60));
       }
 
-      const pdfBytes = await doc.save();
-      setResult(pdfBytes);
+      return await doc.save();
+    }, { bytesIn: file.size, errorToast: "Failed to add watermark" });
+
+    if (out) {
+      setResult(out);
       setProgress(100);
       setStage("done");
-    } catch (err) {
-      console.error("Watermark failed:", err);
+    } else {
       setStage("options");
     }
   };
