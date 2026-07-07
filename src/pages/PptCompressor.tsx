@@ -8,6 +8,7 @@ import DownloadResultFile from "@/components/DownloadResultFile";
 import HowToUseSection from "@/components/HowToUseSection";
 import FAQSection from "@/components/FAQSection";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
