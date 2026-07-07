@@ -14,6 +14,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 const PdfPageZoom = () => {
+  const { run } = useToolRun("pdf-page-zoom");
   const [file, setFile] = useState<File | null>(null);
   const [zoom, setZoom] = useState(100);
   const [pageNum, setPageNum] = useState(1);
