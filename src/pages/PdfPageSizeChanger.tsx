@@ -11,6 +11,7 @@ import HowToUseSection from "@/components/HowToUseSection";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 const PAGE_SIZES: Record<string, [number, number]> = {
   A4: [595.28, 841.89],
