@@ -5,6 +5,7 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "capture" | "review" | "processing" | "done";
 
