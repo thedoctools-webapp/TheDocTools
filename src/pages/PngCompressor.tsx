@@ -9,6 +9,8 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 const formatBytes = (bytes: number) => {
   if (bytes === 0) return "0 B";
@@ -19,6 +21,7 @@ const formatBytes = (bytes: number) => {
 };
 
 const PngCompressor = () => {
+  const { run } = useToolRun("png-compressor");
   const [file, setFile] = useState<File | null>(null);
   const [scale, setScale] = useState(100);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -34,24 +37,27 @@ const PngCompressor = () => {
     setResultBlob(null);
   }, []);
 
-  const compress = useCallback(() => {
+  const compress = useCallback(async () => {
     if (!file) return;
     setProcessing(true);
-    const img = new window.Image();
-    img.onload = () => {
+    await run(async () => {
+      const img = new window.Image();
+      img.src = URL.createObjectURL(file);
+      await img.decode();
       const canvas = canvasRef.current!;
       const s = scale / 100;
       canvas.width = Math.round(img.width * s);
       canvas.height = Math.round(img.height * s);
       const ctx = canvas.getContext("2d")!;
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob((blob) => {
-        setResultBlob(blob);
-        setProcessing(false);
-      }, "image/png");
-    };
-    img.src = URL.createObjectURL(file);
-  }, [file, scale]);
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), "image/png")
+      );
+      setResultBlob(blob);
+      toast.success("PNG compressed");
+    }, { bytesIn: file.size, errorToast: "Could not compress PNG" });
+    setProcessing(false);
+  }, [file, scale, run]);
 
   const download = () => {
     if (resultBlob && file) saveAs(resultBlob, file.name.replace(/\.[^.]+$/, "-compressed.png"));

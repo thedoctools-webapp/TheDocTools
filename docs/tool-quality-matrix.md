@@ -77,8 +77,8 @@ Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-
 
 All PDF/PowerPoint tools instrumented. Next phase: Image tools.
 
-### Image (39/60+)
-Shared `ImageEditTool` + `ImageConversionTool` instrumented via `useToolRun` (covers 34 tools). Batch 1 bespoke pages instrumented: Image Rotator, Image Flipper, Image Border, Image Resizer, Image Compressor. Remaining bespoke: Image Cropper, Sharpen, Filters, Color Palette, DPI Checker, Format Detector, Metadata Viewer, Remove Metadata, Add Watermark, JPG/PNG/WebP Compressor, Photo Collage, Remove Background, Screenshot to Image.
+### Image (46/60+)
+Shared `ImageEditTool` + `ImageConversionTool` cover 34 tools. Bespoke instrumented (12): Rotator, Flipper, Border, Resizer, Compressor, Cropper, Filters, JPG Compressor, PNG Compressor, WebP Compressor, Remove Background, Photo Collage. Remaining bespoke: Add Watermark, Color Palette, DPI Checker, Format Detector, Metadata Viewer, Remove Metadata, Screenshot to Image.
 
 ### Video (0/n)
 _Pending audit._
