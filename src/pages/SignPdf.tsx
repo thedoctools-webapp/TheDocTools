@@ -7,10 +7,12 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "sign" | "processing" | "done";
 
 const SignPdf = () => {
+  const { run } = useToolRun("sign-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -58,8 +60,8 @@ const SignPdf = () => {
     if (!file || !canvasRef.current) return;
     setStage("processing");
     setProgress(10);
-    try {
-      const canvas = canvasRef.current;
+    const out = await run(async () => {
+      const canvas = canvasRef.current!;
       const signatureDataUrl = canvas.toDataURL("image/png");
       const signatureResponse = await fetch(signatureDataUrl);
       const signatureBytes = new Uint8Array(await signatureResponse.arrayBuffer());
@@ -82,12 +84,13 @@ const SignPdf = () => {
       });
 
       setProgress(80);
-      const pdfBytes = await doc.save();
-      setResult(pdfBytes);
+      return await doc.save();
+    }, { bytesIn: file.size, errorToast: "Failed to apply signature. Please try again." });
+
+    if (out) {
+      setResult(out);
       setStage("done");
-    } catch (err) {
-      console.error("Sign failed:", err);
-      toast.error("Failed to apply signature. Please try again.");
+    } else {
       setStage("sign");
     }
   };

@@ -7,12 +7,14 @@ import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 type Stage = "upload" | "processing" | "done";
 
 const PdfToJpg = () => {
+  const { run } = useToolRun("pdf-to-jpg");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -25,7 +27,7 @@ const PdfToJpg = () => {
     setStage("processing");
     setProgress(0);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       const total = pdf.numPages;
@@ -43,12 +45,13 @@ const PdfToJpg = () => {
         results.push({ name: `page_${i}.jpg`, dataUrl: canvas.toDataURL("image/jpeg", 0.92) });
         setProgress(Math.round((i / total) * 100));
       }
+      return results;
+    }, { bytesIn: f.size, errorToast: "Failed to convert this PDF. It may be corrupted or encrypted." });
 
-      setImages(results);
+    if (out) {
+      setImages(out);
       setStage("done");
-    } catch (err) {
-      console.error("PDF to JPG failed:", err);
-      toast.error("Failed to convert this PDF. It may be corrupted or encrypted.");
+    } else {
       setStage("upload");
     }
   };
