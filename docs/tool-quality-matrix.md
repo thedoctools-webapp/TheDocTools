@@ -56,6 +56,11 @@ Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-
 - [x] PDF to PowerPoint
 - [x] Word to PDF
 - [x] Excel to PDF
+- [x] Add PDF Permissions
+- [x] Remove Watermark PDF
+- [x] PDF Metadata Editor
+- [x] Compare PDF
+- [x] Fill PDF Forms
 
 Remaining PDF tools ship in subsequent slice-3b batches.
 
