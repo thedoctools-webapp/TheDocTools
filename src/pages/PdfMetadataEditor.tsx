@@ -10,10 +10,12 @@ import FAQSection from "@/components/FAQSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "options" | "processing" | "done";
 
 const PdfMetadataEditor = () => {
+  const { run } = useToolRun("pdf-metadata-editor");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -38,7 +40,7 @@ const PdfMetadataEditor = () => {
 
   const handleProcess = async () => {
     if (!file) return; setStage("processing"); setProgress(20);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
       setProgress(50);
@@ -49,8 +51,10 @@ const PdfMetadataEditor = () => {
       if (meta.creator) doc.setCreator(meta.creator);
       setProgress(80);
       const pdfBytes = await doc.save();
-      setResult(pdfBytes); setProgress(100); setStage("done");
-    } catch (err) { console.error(err); toast.error("Failed to update metadata."); setStage("upload"); }
+      setProgress(100);
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to update metadata." });
+    if (out) { setResult(out); setStage("done"); } else { setStage("upload"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setMeta({ title: "", author: "", subject: "", keywords: "", creator: "" }); };

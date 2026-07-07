@@ -6,12 +6,14 @@ import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
 import ProcessingView from "@/components/ProcessingView";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 type Stage = "upload1" | "upload2" | "processing" | "compare";
 
 const ComparePdf = () => {
+  const { run } = useToolRun("compare-pdf");
   const [file1, setFile1] = useState<File | null>(null);
   const [file2, setFile2] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload1");
@@ -52,20 +54,21 @@ const ComparePdf = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const imgs1 = await renderPdf(file1);
       setProgress(50);
       const imgs2 = await renderPdf(files[0]);
       setProgress(90);
+      return { imgs1, imgs2 };
+    }, { bytesIn: file1.size + files[0].size, errorToast: "Failed to compare PDFs. One or both files may be corrupted or encrypted." });
 
-      setImages1(imgs1);
-      setImages2(imgs2);
+    if (out) {
+      setImages1(out.imgs1);
+      setImages2(out.imgs2);
       setCurrentPage(0);
       setProgress(100);
       setStage("compare");
-    } catch (err) {
-      console.error("Compare failed:", err);
-      toast.error("Failed to compare PDFs. One or both files may be corrupted or encrypted.");
+    } else {
       setStage("upload1");
     }
   };

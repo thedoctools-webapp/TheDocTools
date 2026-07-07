@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "options" | "processing" | "done";
 
@@ -23,6 +24,7 @@ interface FormFieldDef {
 }
 
 const FillPdfForms = () => {
+  const { run } = useToolRun("fill-pdf-forms");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -61,7 +63,7 @@ const FillPdfForms = () => {
   const handleProcess = async () => {
     if (!file) return;
     setStage("processing"); setProgress(20);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
       const form = pdfDoc.getForm();
@@ -82,13 +84,11 @@ const FillPdfForms = () => {
       form.flatten();
       setProgress(80);
       const pdfBytes = await pdfDoc.save();
-      setResult(pdfBytes);
       setProgress(100);
-      setStage("done");
-    } catch {
-      toast.error("Failed to fill form");
-      setStage("options");
-    }
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to fill form" });
+
+    if (out) { setResult(out); setStage("done"); } else { setStage("options"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); setFields([]); };

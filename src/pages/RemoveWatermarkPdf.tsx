@@ -10,12 +10,14 @@ import HowToUseSection from "@/components/HowToUseSection";
 import FAQSection from "@/components/FAQSection";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 type Stage = "upload" | "options" | "processing" | "done";
 
 const RemoveWatermarkPdf = () => {
+  const { run } = useToolRun("remove-watermark-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -25,7 +27,7 @@ const RemoveWatermarkPdf = () => {
     if (!file) return;
     setStage("processing");
     setProgress(5);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
       const totalPages = pdfJs.numPages;
@@ -41,7 +43,6 @@ const RemoveWatermarkPdf = () => {
         const ctx = canvas.getContext("2d")!;
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        // Render without annotations/overlays to strip watermarks
         await page.render({ canvasContext: ctx, viewport, intent: "display" }).promise;
         const blob: Blob = await new Promise(r => canvas.toBlob(b => r(b!), "image/jpeg", 0.92));
         const imgBytes = new Uint8Array(await blob.arrayBuffer());
@@ -52,11 +53,14 @@ const RemoveWatermarkPdf = () => {
       }
 
       const pdfBytes = await newDoc.save();
-      setResult(pdfBytes);
       setProgress(100);
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to process PDF" });
+
+    if (out) {
+      setResult(out);
       setStage("done");
-    } catch {
-      toast.error("Failed to process PDF");
+    } else {
       setStage("options");
     }
   };
