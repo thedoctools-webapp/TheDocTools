@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -14,12 +14,29 @@ import ToolGrid from "@/components/ToolGrid";
 import LandingFAQ from "@/components/landing/LandingFAQ";
 import CtaBanner from "@/components/landing/CtaBanner";
 import Footer from "@/components/Footer";
-import CommandPalette from "@/components/CommandPalette";
+const CommandPalette = lazy(() => import("@/components/CommandPalette"));
 
 const Index = () => {
   const [params] = useSearchParams();
   const categoryParam = params.get("category") ?? "all";
   const [activeFilter, setActiveFilter] = useState(categoryParam);
+  const [paletteReady, setPaletteReady] = useState(false);
+
+  useEffect(() => {
+    const arm = () => setPaletteReady(true);
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") arm();
+    };
+    window.addEventListener("keydown", onKey);
+    const ric = (window as any).requestIdleCallback
+      ? (window as any).requestIdleCallback(arm, { timeout: 2500 })
+      : window.setTimeout(arm, 2000);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if ((window as any).cancelIdleCallback) (window as any).cancelIdleCallback(ric);
+      else clearTimeout(ric);
+    };
+  }, []);
 
   useEffect(() => {
     setActiveFilter(categoryParam);
