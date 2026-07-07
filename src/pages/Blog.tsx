@@ -23,7 +23,7 @@ const Blog = () => {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-background">
       <Header />
       <main className="flex-1 py-12">
         <div className="container max-w-6xl">

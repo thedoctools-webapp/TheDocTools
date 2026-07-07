@@ -40,7 +40,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead title={seo.title} description={seo.description} canonical={`https://doctools.lovable.app${pathname}`} jsonLd={jsonLd} />
       <Header />
       <main className="flex-1">

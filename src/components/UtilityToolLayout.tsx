@@ -30,7 +30,7 @@ const UtilityToolLayout = ({ title, description, icon: Icon, colorClass, childre
           </Link>
           <div className="mb-8 flex items-center gap-4">
             <div className={cn("flex h-14 w-14 shrink-0 items-center justify-center rounded-xl", colorClass)}>
-              <Icon className="h-7 w-7 text-white" strokeWidth={1.8} />
+              <Icon className="h-7 w-7 text-primary-foreground" strokeWidth={1.8} aria-hidden="true" />
             </div>
             <div>
               <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">{title}</h1>

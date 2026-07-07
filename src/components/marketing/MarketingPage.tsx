@@ -23,7 +23,7 @@ export default function MarketingPage({
   canonical,
 }: MarketingPageProps) {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
