@@ -68,7 +68,7 @@ const Index = () => {
           <CommandPalette />
         </Suspense>
       )}
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <HeroSection />
         <StatsStrip />
         <PopularToolsRow />

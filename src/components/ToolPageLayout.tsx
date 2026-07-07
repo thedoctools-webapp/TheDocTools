@@ -43,7 +43,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }
     <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead title={seo.title} description={seo.description} canonical={`https://doctools.lovable.app${pathname}`} jsonLd={jsonLd} />
       <Header />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <div className="container max-w-3xl py-10">
           {/* Breadcrumb */}
           <nav className="mb-6 flex items-center gap-1.5 text-xs text-muted-foreground">
