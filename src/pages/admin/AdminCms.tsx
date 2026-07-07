@@ -2,6 +2,7 @@ import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import CrudPanel from "@/components/admin/CrudPanel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import CatalogSyncCard from "@/components/admin/CatalogSyncCard";
 
 export default function AdminCms() {
   return (
@@ -36,6 +37,8 @@ export default function AdminCms() {
           </TabsList>
 
           <TabsContent value="tools">
+            <CatalogSyncCard />
+            <div className="h-4" />
             <Panel title="Tools">
               <CrudPanel
                 table="tools"
