@@ -89,8 +89,8 @@ _Pending audit._
 ### Text (0/n)
 _Pending audit._
 
-### Developer (0/40+)
-_Pending audit._
+### Developer (106/106 via DevToolLayout)
+All Developer pages routed through `DevToolLayout` now emit `tool.start/success/error` telemetry via `useToolRun`, with consistent error toasts and `bytesIn` tracking derived from the input text size. Instrumentation is centralized in the layout so no per-page edits are required.
 
 ### Productivity (0/n)
 _Pending audit._
