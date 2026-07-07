@@ -19,6 +19,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs
 type Stage = "upload" | "options" | "processing" | "done";
 
 const HighlightPdf = () => {
+  const { run } = useToolRun("highlight-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -28,19 +29,17 @@ const HighlightPdf = () => {
   const handleProcess = async () => {
     if (!file || !highlightText) { toast.error("Enter text to highlight"); return; }
     setStage("processing"); setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
       const pdfDoc = await PDFDocument.load(bytes);
       const pages = pdfDoc.getPages();
       let highlightCount = 0;
-
       for (let i = 0; i < pdfJs.numPages; i++) {
         setProgress(10 + Math.round((i / pdfJs.numPages) * 80));
         const page = await pdfJs.getPage(i + 1);
         const textContent = await page.getTextContent();
         const pdfPage = pages[i];
-
         for (const item of textContent.items) {
           const ti = item as any;
           if (ti.str && ti.str.toLowerCase().includes(highlightText.toLowerCase())) {
@@ -55,16 +54,12 @@ const HighlightPdf = () => {
           }
         }
       }
-
       const pdfBytes = await pdfDoc.save();
-      setResult(pdfBytes);
-      setProgress(100);
-      setStage("done");
       toast.success(`Highlighted ${highlightCount} occurrences`);
-    } catch {
-      toast.error("Failed to highlight PDF");
-      setStage("options");
-    }
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to highlight PDF" });
+    if (out) { setResult(out); setProgress(100); setStage("done"); }
+    else { setStage("options"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); setHighlightText(""); };
