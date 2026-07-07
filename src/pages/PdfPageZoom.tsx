@@ -39,13 +39,15 @@ const PdfPageZoom = () => {
     const f = files[0];
     if (!f) return;
     setFile(f);
-    const bytes = new Uint8Array(await f.arrayBuffer());
-    const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
-    pdfRef.current = pdf;
-    setTotalPages(pdf.numPages);
-    setPageNum(1);
-    renderPage(1, 100);
-  }, [renderPage]);
+    await run(async () => {
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      pdfRef.current = pdf;
+      setTotalPages(pdf.numPages);
+      setPageNum(1);
+      await renderPage(1, 100);
+    }, { bytesIn: f.size, errorToast: "Failed to open this PDF." });
+  }, [renderPage, run]);
 
   useEffect(() => { if (pdfRef.current) renderPage(pageNum, zoom); }, [pageNum, zoom, renderPage]);
 
