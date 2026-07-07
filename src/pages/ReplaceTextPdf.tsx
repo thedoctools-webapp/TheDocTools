@@ -19,6 +19,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs
 type Stage = "upload" | "options" | "processing" | "done";
 
 const ReplaceTextPdf = () => {
+  const { run } = useToolRun("replace-text-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
