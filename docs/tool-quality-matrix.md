@@ -22,7 +22,7 @@ once it passes every checklist item and runs inside `ToolQualityShell`.
 
 Order of rollout: PDF -> Image -> Video -> Audio -> Text -> Developer -> Productivity.
 
-### PDF (35/47)
+### PDF (40/47)
 
 Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-tagged logs):
 
