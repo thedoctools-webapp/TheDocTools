@@ -7,7 +7,7 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+
 import { cn } from "@/lib/utils";
 import { useToolRun } from "@/hooks/useToolRun";
 
