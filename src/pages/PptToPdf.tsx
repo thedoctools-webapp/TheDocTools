@@ -11,6 +11,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 type Stage = "upload" | "processing" | "done";
 
 const PptToPdf = () => {
+  const { run } = useToolRun("ppt-to-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -23,8 +24,7 @@ const PptToPdf = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
-      // For PPTX: extract text from the XML content inside the zip
+    const out = await run(async () => {
       const JSZip = (await import("jszip")).default;
       const zip = await JSZip.loadAsync(await f.arrayBuffer());
       setProgress(30);
@@ -36,7 +36,6 @@ const PptToPdf = () => {
 
       for (const slideFile of slideFiles) {
         const xml = await zip.files[slideFile].async("string");
-        // Extract text from XML tags
         const textMatches = xml.match(/<a:t>([^<]*)<\/a:t>/g) || [];
         const texts = textMatches.map((t) => t.replace(/<\/?a:t>/g, ""));
         slideTexts.push(texts.join("\n"));
@@ -44,7 +43,6 @@ const PptToPdf = () => {
 
       setProgress(60);
 
-      // Generate PDF with slide content
       const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
       const pageWidth = doc.internal.pageSize.getWidth();
       const pageHeight = doc.internal.pageSize.getHeight();
@@ -52,12 +50,10 @@ const PptToPdf = () => {
       slideTexts.forEach((text, i) => {
         if (i > 0) doc.addPage();
 
-        // Slide header
         doc.setFontSize(8);
         doc.setTextColor(150);
         doc.text(`Slide ${i + 1}`, 40, 30);
 
-        // Slide content
         doc.setFontSize(14);
         doc.setTextColor(0);
         const lines = doc.splitTextToSize(text || "(empty slide)", pageWidth - 80);
@@ -71,14 +67,11 @@ const PptToPdf = () => {
 
       setProgress(90);
       const pdfOutput = doc.output("arraybuffer");
-      setResult(new Uint8Array(pdfOutput));
       setProgress(100);
-      setStage("done");
-    } catch (err) {
-      console.error("PPT to PDF failed:", err);
-      toast.error("Failed to convert this PowerPoint file. Ensure it's a valid .pptx file.");
-      setStage("upload");
-    }
+      return new Uint8Array(pdfOutput);
+    }, { bytesIn: f.size, errorToast: "Failed to convert this PowerPoint file. Ensure it's a valid .pptx file." });
+
+    if (out) { setResult(out); setStage("done"); } else { setStage("upload"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
