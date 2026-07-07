@@ -13,6 +13,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 const PdfReadingMode = () => {
+  const { run } = useToolRun("pdf-reading-mode");
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState("");
   const [pageNum, setPageNum] = useState(1);
