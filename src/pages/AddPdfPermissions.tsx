@@ -16,6 +16,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const AddPdfPermissions = () => {
+  const { run } = useToolRun("add-pdf-permissions");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -27,12 +28,11 @@ const AddPdfPermissions = () => {
   const handleProcess = async () => {
     if (!file) return;
     setStage("processing"); setProgress(20);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const pdfDoc = await PDFDocument.load(bytes);
       setProgress(50);
 
-      // Flatten all form fields to prevent editing
       if (disableEdit) {
         try {
           const form = pdfDoc.getForm();
@@ -40,7 +40,6 @@ const AddPdfPermissions = () => {
         } catch { /* no forms */ }
       }
 
-      // Add metadata about permissions
       const perms: string[] = [];
       if (disablePrint) perms.push("no-print");
       if (disableCopy) perms.push("no-copy");
@@ -50,12 +49,15 @@ const AddPdfPermissions = () => {
 
       setProgress(80);
       const pdfBytes = await pdfDoc.save();
-      setResult(pdfBytes);
       setProgress(100);
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to apply permissions" });
+
+    if (out) {
+      setResult(out);
       setStage("done");
       toast.success("Permissions applied");
-    } catch {
-      toast.error("Failed to apply permissions");
+    } else {
       setStage("options");
     }
   };
