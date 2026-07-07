@@ -10,6 +10,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 type Stage = "capture" | "review" | "processing" | "done";
 
 const ScanToPdf = () => {
+  const { run } = useToolRun("scan-to-pdf");
   const [stage, setStage] = useState<Stage>("capture");
   const [captures, setCaptures] = useState<string[]>([]);
   const [progress, setProgress] = useState(0);
