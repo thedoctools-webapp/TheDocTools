@@ -8,6 +8,7 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useToolRun } from "@/hooks/useToolRun";
 
 const formatBytes = (bytes: number) => {
   if (bytes === 0) return "0 B";
@@ -58,6 +59,7 @@ const extractDpi = async (file: File): Promise<{ dpiX: number; dpiY: number } | 
 };
 
 const ImageDpiChecker = () => {
+  const { run } = useToolRun("image-dpi-checker");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [dpi, setDpi] = useState<{ dpiX: number; dpiY: number } | null>(null);
@@ -70,12 +72,16 @@ const ImageDpiChecker = () => {
     setFile(f);
     const url = URL.createObjectURL(f);
     setPreviewUrl(url);
-    const result = await extractDpi(f);
-    setDpi(result);
-    const img = new window.Image();
-    img.onload = () => { setDims({ w: img.width, h: img.height }); setChecked(true); };
-    img.src = url;
-  }, []);
+    await run(async () => {
+      const result = await extractDpi(f);
+      setDpi(result);
+      const img = new window.Image();
+      img.src = url;
+      await img.decode();
+      setDims({ w: img.width, h: img.height });
+      setChecked(true);
+    }, { bytesIn: f.size, errorToast: "Could not read DPI" });
+  }, [run]);
 
   const effectiveDpi = dpi || { dpiX: 72, dpiY: 72 };
   const printW = dims ? (dims.w / effectiveDpi.dpiX).toFixed(2) : "—";

@@ -8,6 +8,7 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
+import { useToolRun } from "@/hooks/useToolRun";
 
 const rgbToHex = (r: number, g: number, b: number) =>
   "#" + [r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("");
@@ -38,6 +39,7 @@ const extractColors = (img: HTMLImageElement, count: number): string[] => {
 };
 
 const ImageColorPalette = () => {
+  const { run } = useToolRun("image-color-palette");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [colors, setColors] = useState<string[]>([]);
@@ -48,10 +50,13 @@ const ImageColorPalette = () => {
     setFile(f);
     const url = URL.createObjectURL(f);
     setPreviewUrl(url);
-    const img = new window.Image();
-    img.onload = () => setColors(extractColors(img, 8));
-    img.src = url;
-  }, []);
+    run(async () => {
+      const img = new window.Image();
+      img.src = url;
+      await img.decode();
+      setColors(extractColors(img, 8));
+    }, { bytesIn: f.size, errorToast: "Could not extract colors" });
+  }, [run]);
 
   const copyColor = (hex: string) => {
     navigator.clipboard.writeText(hex);

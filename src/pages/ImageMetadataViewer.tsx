@@ -7,6 +7,7 @@ import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useToolRun } from "@/hooks/useToolRun";
 
 interface MetaInfo {
   name: string;
@@ -26,6 +27,7 @@ const formatBytes = (bytes: number) => {
 };
 
 const ImageMetadataViewer = () => {
+  const { run } = useToolRun("image-metadata-viewer");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [meta, setMeta] = useState<MetaInfo | null>(null);
@@ -36,8 +38,10 @@ const ImageMetadataViewer = () => {
     setFile(f);
     const url = URL.createObjectURL(f);
     setPreviewUrl(url);
-    const img = new window.Image();
-    img.onload = () => {
+    run(async () => {
+      const img = new window.Image();
+      img.src = url;
+      await img.decode();
       setMeta({
         name: f.name,
         size: formatBytes(f.size),
@@ -46,9 +50,8 @@ const ImageMetadataViewer = () => {
         width: img.width,
         height: img.height,
       });
-    };
-    img.src = url;
-  }, []);
+    }, { bytesIn: f.size, errorToast: "Could not read metadata" });
+  }, [run]);
 
   const rows = meta
     ? [

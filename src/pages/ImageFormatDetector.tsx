@@ -8,6 +8,7 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useToolRun } from "@/hooks/useToolRun";
 
 const formatBytes = (bytes: number) => {
   if (bytes === 0) return "0 B";
@@ -31,6 +32,7 @@ const detectFormat = async (file: File): Promise<string> => {
 };
 
 const ImageFormatDetector = () => {
+  const { run } = useToolRun("image-format-detector");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [format, setFormat] = useState<string | null>(null);
@@ -40,9 +42,11 @@ const ImageFormatDetector = () => {
     if (!f) return;
     setFile(f);
     setPreviewUrl(URL.createObjectURL(f));
-    const detected = await detectFormat(f);
-    setFormat(detected);
-  }, []);
+    await run(async () => {
+      const detected = await detectFormat(f);
+      setFormat(detected);
+    }, { bytesIn: f.size, errorToast: "Could not detect format" });
+  }, [run]);
 
   const rows = file && format
     ? [
