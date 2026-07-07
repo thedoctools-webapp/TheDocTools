@@ -13,12 +13,14 @@ import DownloadResultFile from "@/components/DownloadResultFile";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 type Stage = "upload" | "options" | "processing" | "done";
 
 const BulkPdfCompression = () => {
+  const { run } = useToolRun("bulk-pdf-compression");
   const [files, setFiles] = useState<File[]>([]);
   const [stage, setStage] = useState<Stage>("upload");
   const [quality, setQuality] = useState(50);
@@ -28,7 +30,8 @@ const BulkPdfCompression = () => {
   const handleProcess = async () => {
     if (files.length === 0) return;
     setStage("processing"); setProgress(5);
-    try {
+    const totalBytes = files.reduce((s, f) => s + f.size, 0);
+    const out = await run(async () => {
       const zip = new JSZip();
       const jpegQuality = 0.3 + (quality / 90) * 0.62;
       const renderScale = 0.8 + (quality / 90) * 0.7;
@@ -62,13 +65,11 @@ const BulkPdfCompression = () => {
       }
 
       const zipBlob = await zip.generateAsync({ type: "blob" });
-      setResultBlob(zipBlob);
       setProgress(100);
-      setStage("done");
-    } catch {
-      toast.error("Compression failed");
-      setStage("options");
-    }
+      return zipBlob;
+    }, { bytesIn: totalBytes, errorToast: "Compression failed" });
+
+    if (out) { setResultBlob(out); setStage("done"); } else { setStage("options"); }
   };
 
   const handleReset = () => { setFiles([]); setResultBlob(null); setStage("upload"); setProgress(0); };

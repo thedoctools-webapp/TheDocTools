@@ -11,10 +11,12 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 const PdfBlankPageRemover = () => {
+  const { run } = useToolRun("pdf-blank-page-remover");
   const [file, setFile] = useState<File | null>(null);
   const [results, setResults] = useState<{total: number; blank: number[]; kept: number} | null>(null);
   const [processing, setProcessing] = useState(false);
@@ -25,7 +27,7 @@ const PdfBlankPageRemover = () => {
     if (!f) return;
     setFile(f);
     setProcessing(true);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       const blank: number[] = [];
@@ -41,15 +43,16 @@ const PdfBlankPageRemover = () => {
       const pagesToRemove = blank.map(p => p - 1).sort((a, b) => b - a);
       pagesToRemove.forEach(i => pdfDoc.removePage(i));
       const resultBytes = await pdfDoc.save();
-      resultBlobRef.current = new Blob([resultBytes.buffer as ArrayBuffer], { type: "application/pdf" });
-      setResults({ total: pdf.numPages, blank, kept: pdf.numPages - blank.length });
-      toast.success(`Found ${blank.length} blank page(s)!`);
-    } catch (e: any) {
-      toast.error(e.message || "Failed to process PDF");
-    } finally {
-      setProcessing(false);
+      return { blob: new Blob([resultBytes.buffer as ArrayBuffer], { type: "application/pdf" }), total: pdf.numPages, blank };
+    }, { bytesIn: f.size, errorToast: "Failed to process PDF" });
+
+    if (out) {
+      resultBlobRef.current = out.blob;
+      setResults({ total: out.total, blank: out.blank, kept: out.total - out.blank.length });
+      toast.success(`Found ${out.blank.length} blank page(s)!`);
     }
-  }, []);
+    setProcessing(false);
+  }, [run]);
 
   return (
     <ToolPageLayout title="PDF Blank Page Remover" description="Detect and remove blank or near-empty pages from PDFs" icon={FileX} colorClass="bg-tool-remove">

@@ -11,6 +11,7 @@ import HowToUseSection from "@/components/HowToUseSection";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 const PAGE_SIZES: Record<string, [number, number]> = {
   A4: [595.28, 841.89],
@@ -24,6 +25,7 @@ const PAGE_SIZES: Record<string, [number, number]> = {
 type Stage = "upload" | "options" | "processing" | "done";
 
 const PdfPageSizeChanger = () => {
+  const { run } = useToolRun("pdf-page-size-changer");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -39,7 +41,7 @@ const PdfPageSizeChanger = () => {
     if (!file) return;
     setStage("processing");
     setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       setProgress(30);
       const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
@@ -52,14 +54,10 @@ const PdfPageSizeChanger = () => {
       }
       setProgress(80);
       const pdfBytes = await srcDoc.save();
-      setResult(pdfBytes);
       setProgress(100);
-      setStage("done");
-    } catch (err) {
-      console.error(err);
-      toast.error("Failed to resize PDF pages.");
-      setStage("upload");
-    }
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to resize PDF pages." });
+    if (out) { setResult(out); setStage("done"); } else { setStage("upload"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };

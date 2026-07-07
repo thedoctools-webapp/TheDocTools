@@ -22,7 +22,7 @@ once it passes every checklist item and runs inside `ToolQualityShell`.
 
 Order of rollout: PDF -> Image -> Video -> Audio -> Text -> Developer -> Productivity.
 
-### PDF (35/47)
+### PDF (40/47)
 
 Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-tagged logs):
 
@@ -61,6 +61,11 @@ Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-
 - [x] PDF Metadata Editor
 - [x] Compare PDF
 - [x] Fill PDF Forms
+- [x] Bulk PDF Compression
+- [x] PDF Blank Page Remover
+- [x] PDF Bookmark Editor
+- [x] PDF Page Size Changer
+- [x] Replace Text in PDF
 
 Remaining PDF tools ship in subsequent slice-3b batches.
 

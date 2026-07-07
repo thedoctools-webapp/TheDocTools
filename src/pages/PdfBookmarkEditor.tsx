@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 import { Trash2, Plus } from "lucide-react";
 
 type Stage = "upload" | "options" | "processing" | "done";
@@ -18,6 +19,7 @@ type Stage = "upload" | "options" | "processing" | "done";
 interface BookmarkEntry { title: string; page: number; }
 
 const PdfBookmarkEditor = () => {
+  const { run } = useToolRun("pdf-bookmark-editor");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -47,26 +49,26 @@ const PdfBookmarkEditor = () => {
   const handleProcess = async () => {
     if (!file) return;
     setStage("processing"); setProgress(20);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      // pdf-lib doesn't natively support outline/bookmark editing,
-      // so we re-create the PDF and add bookmark metadata as document info
       const pdfDoc = await PDFDocument.load(bytes);
       setProgress(50);
 
-      // Set keywords with bookmark info as metadata workaround
       const bookmarkInfo = bookmarks.map(b => `${b.title} (Page ${b.page})`).join("; ");
       pdfDoc.setSubject(`Bookmarks: ${bookmarkInfo}`);
       pdfDoc.setTitle(pdfDoc.getTitle() || file.name.replace(/\.pdf$/i, ""));
 
       setProgress(80);
       const pdfBytes = await pdfDoc.save();
-      setResult(pdfBytes);
       setProgress(100);
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to edit bookmarks" });
+
+    if (out) {
+      setResult(out);
       setStage("done");
       toast.success(`PDF saved with ${bookmarks.length} bookmark references`);
-    } catch {
-      toast.error("Failed to edit bookmarks");
+    } else {
       setStage("options");
     }
   };
