@@ -5,7 +5,7 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import { Button } from "@/components/ui/button";
 import { LoadingState, ErrorState } from "@/components/states";
 import { useToolTelemetry } from "@/hooks/useToolTelemetry";
-import { getCorrelationId, rotateCorrelationId } from "@/lib/correlation";
+import { rotateCorrelationId } from "@/lib/correlation";
 import { logger } from "@/lib/logger";
 import type { AnyToolContract, ToolIO } from "@/lib/toolContract";
 
