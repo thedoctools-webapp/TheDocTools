@@ -498,6 +498,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
+          <SkipToContent />
           <SeoOverrides />
           <Suspense fallback={<PageSkeleton />}>
             <Routes>
