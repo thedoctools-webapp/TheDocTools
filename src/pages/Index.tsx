@@ -14,6 +14,7 @@ import ToolGrid from "@/components/ToolGrid";
 import LandingFAQ from "@/components/landing/LandingFAQ";
 import CtaBanner from "@/components/landing/CtaBanner";
 import Footer from "@/components/Footer";
+import { prefetchPopularTools } from "@/lib/prefetch";
 const CommandPalette = lazy(() => import("@/components/CommandPalette"));
 
 const Index = () => {
@@ -41,6 +42,10 @@ const Index = () => {
   useEffect(() => {
     setActiveFilter(categoryParam);
   }, [categoryParam]);
+
+  useEffect(() => {
+    prefetchPopularTools();
+  }, []);
 
   useEffect(() => {
     if (params.has("category")) {
