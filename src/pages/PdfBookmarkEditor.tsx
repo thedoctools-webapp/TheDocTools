@@ -19,6 +19,7 @@ type Stage = "upload" | "options" | "processing" | "done";
 interface BookmarkEntry { title: string; page: number; }
 
 const PdfBookmarkEditor = () => {
+  const { run } = useToolRun("pdf-bookmark-editor");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
