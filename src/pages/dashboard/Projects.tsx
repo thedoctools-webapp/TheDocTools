@@ -169,7 +169,7 @@ const ProjectsPage = () => {
   if (!user) return <Navigate to="/login" replace />;
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-background">
       <Header />
       <main className="flex-1 py-10">
         <div className="container max-w-6xl grid gap-8 lg:grid-cols-[320px_1fr]">

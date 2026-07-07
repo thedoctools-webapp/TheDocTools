@@ -68,7 +68,7 @@ export default function Developers() {
   }, [logs]);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-dvh bg-background flex flex-col">
       <Header />
       <main className="flex-1 container mx-auto px-4 py-10 max-w-5xl">
         <div className="mb-8">
