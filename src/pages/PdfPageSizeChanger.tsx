@@ -41,7 +41,7 @@ const PdfPageSizeChanger = () => {
     if (!file) return;
     setStage("processing");
     setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       setProgress(30);
       const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
@@ -54,14 +54,10 @@ const PdfPageSizeChanger = () => {
       }
       setProgress(80);
       const pdfBytes = await srcDoc.save();
-      setResult(pdfBytes);
       setProgress(100);
-      setStage("done");
-    } catch (err) {
-      console.error(err);
-      toast.error("Failed to resize PDF pages.");
-      setStage("upload");
-    }
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to resize PDF pages." });
+    if (out) { setResult(out); setStage("done"); } else { setStage("upload"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
