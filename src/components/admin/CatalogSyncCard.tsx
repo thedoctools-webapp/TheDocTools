@@ -10,11 +10,13 @@ import { useFeatureFlags } from "@/hooks/useFeatureFlags";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Loader2 } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function CatalogSyncCard() {
   const [running, setRunning] = useState(false);
   const [report, setReport] = useState<SyncReport | null>(null);
-  const { isEnabled, refetch } = useFeatureFlags();
+  const { isEnabled } = useFeatureFlags();
+  const queryClient = useQueryClient();
   const readFromDb = isEnabled("cms.tools.readFromDb");
   const [flipping, setFlipping] = useState(false);
 
@@ -41,10 +43,10 @@ export default function CatalogSyncCard() {
     try {
       const { error } = await supabase
         .from("feature_flags")
-        .update({ enabled: next })
-        .eq("key", "cms.tools.readFromDb");
+        .update({ is_enabled: next })
+        .eq("slug", "cms.tools.readFromDb");
       if (error) throw error;
-      await refetch?.();
+      await queryClient.invalidateQueries({ queryKey: ["feature-flags"] });
       toast.success(next ? "Reading catalog from CMS" : "Reading catalog from static file");
     } catch (e: any) {
       toast.error(e?.message ?? "Failed to update flag");
