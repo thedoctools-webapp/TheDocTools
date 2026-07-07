@@ -10,12 +10,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 type Stage = "upload" | "options" | "processing" | "done";
 
 const RedactPdf = () => {
+  const { run } = useToolRun("redact-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [terms, setTerms] = useState<string[]>([]);
@@ -43,21 +45,16 @@ const RedactPdf = () => {
     setStage("processing");
     setProgress(5);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
-
-      // Step 1: Use pdf.js to extract text positions per page
       const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
       const totalPages = pdfJs.numPages;
       setProgress(15);
 
-      // Collect redaction rectangles per page (in PDF coordinate space)
-      // pdf.js uses a different coord origin (bottom-left), so we need viewport-aware mapping
       const pageRedactions: Array<Array<{ x: number; y: number; w: number; h: number }>> = [];
 
       for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
         const page = await pdfJs.getPage(pageNum);
-        const viewport = page.getViewport({ scale: 1.0 });
         const textContent = await page.getTextContent();
         const rects: Array<{ x: number; y: number; w: number; h: number }> = [];
 
@@ -66,18 +63,11 @@ const RedactPdf = () => {
             const str: string = item.str || "";
             for (const term of terms) {
               if (str.toLowerCase().includes(term.toLowerCase())) {
-                // item.transform = [scaleX, skewX, skewY, scaleY, tx, ty]
                 const tx = item.transform[4];
                 const ty = item.transform[5];
                 const itemWidth = item.width || str.length * 5;
                 const itemHeight = item.height || 10;
-                // Convert from pdf.js viewport coords to pdf-lib coords (flip Y)
-                rects.push({
-                  x: tx - 2,
-                  y: ty - 2,
-                  w: itemWidth + 4,
-                  h: itemHeight + 4,
-                });
+                rects.push({ x: tx - 2, y: ty - 2, w: itemWidth + 4, h: itemHeight + 4 });
               }
             }
           }
@@ -89,7 +79,6 @@ const RedactPdf = () => {
 
       setProgress(60);
 
-      // Step 2: Use pdf-lib to draw black rectangles over matched positions
       const doc = await PDFDocument.load(bytes);
       const pages = doc.getPages();
       let totalRedactions = 0;
@@ -98,41 +87,25 @@ const RedactPdf = () => {
         const rects = pageRedactions[i] || [];
         totalRedactions += rects.length;
         for (const rect of rects) {
-          // Draw solid black fill — permanently covers the text visually
-          page.drawRectangle({
-            x: rect.x,
-            y: rect.y,
-            width: rect.w,
-            height: rect.h,
-            color: rgb(0, 0, 0),
-            opacity: 1,
-          });
-          // Draw a second pass to ensure coverage
-          page.drawRectangle({
-            x: rect.x,
-            y: rect.y,
-            width: rect.w,
-            height: rect.h,
-            color: rgb(0, 0, 0),
-            borderColor: rgb(0, 0, 0),
-            borderWidth: 1,
-          });
+          page.drawRectangle({ x: rect.x, y: rect.y, width: rect.w, height: rect.h, color: rgb(0, 0, 0), opacity: 1 });
+          page.drawRectangle({ x: rect.x, y: rect.y, width: rect.w, height: rect.h, color: rgb(0, 0, 0), borderColor: rgb(0, 0, 0), borderWidth: 1 });
         }
       });
 
       setProgress(90);
       const pdfBytes = await doc.save();
-      setResult(pdfBytes);
-      setRedactCount(totalRedactions);
       setProgress(100);
-      setStage("done");
+      return { pdfBytes, totalRedactions };
+    }, { bytesIn: file.size, errorToast: "Failed to process the PDF. Please try another file." });
 
-      if (totalRedactions === 0 && terms.length > 0) {
+    if (out) {
+      setResult(out.pdfBytes);
+      setRedactCount(out.totalRedactions);
+      setStage("done");
+      if (out.totalRedactions === 0 && terms.length > 0) {
         toast.warning("No matching text found. The search terms may not appear in this PDF's text layer.");
       }
-    } catch (err) {
-      console.error("Redact failed:", err);
-      toast.error("Failed to process the PDF. Please try another file.");
+    } else {
       setStage("options");
     }
   };

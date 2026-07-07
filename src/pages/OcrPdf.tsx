@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
@@ -29,6 +30,7 @@ const languages = [
 ];
 
 const OcrPdf = () => {
+  const { run } = useToolRun("ocr-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [lang, setLang] = useState("eng");
@@ -46,7 +48,7 @@ const OcrPdf = () => {
     setProgress(0);
     setProgressMsg("Loading PDF...");
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       const totalPages = pdf.numPages;
@@ -57,7 +59,6 @@ const OcrPdf = () => {
       const worker = await createWorker(lang);
       setProgress(15);
 
-      // Create output PDF with recognized text
       const outDoc = await PDFDocument.create();
       const font = await outDoc.embedFont(StandardFonts.Helvetica);
 
@@ -73,14 +74,11 @@ const OcrPdf = () => {
         const ctx = canvas.getContext("2d")!;
         await page.render({ canvasContext: ctx, viewport }).promise;
 
-        // OCR the rendered page
         const { data } = await worker.recognize(canvas);
 
-        // Add a page with the OCR text
         const { width, height } = page.getViewport({ scale: 1 });
         const newPage = outDoc.addPage([width, height]);
 
-        // Write OCR text onto the page
         const lines = data.text.split("\n").filter((l) => l.trim());
         const fontSize = 10;
         const lineHeight = fontSize * 1.4;
@@ -106,12 +104,14 @@ const OcrPdf = () => {
       setProgress(95);
 
       const pdfBytes = await outDoc.save();
-      setResult(pdfBytes);
       setProgress(100);
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "OCR processing failed. The PDF may be corrupted or encrypted." });
+
+    if (out) {
+      setResult(out);
       setStage("done");
-    } catch (err) {
-      console.error("OCR failed:", err);
-      toast.error("OCR processing failed. The PDF may be corrupted or encrypted.");
+    } else {
       setStage("options");
     }
   };

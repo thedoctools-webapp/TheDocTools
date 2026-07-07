@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "edit" | "processing" | "done";
 
@@ -21,6 +22,7 @@ interface TextAnnotation {
 }
 
 const EditPdf = () => {
+  const { run } = useToolRun("edit-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [pageCount, setPageCount] = useState(0);
@@ -56,7 +58,7 @@ const EditPdf = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const doc = await PDFDocument.load(bytes);
       const font = await doc.embedFont(StandardFonts.Helvetica);
@@ -77,11 +79,13 @@ const EditPdf = () => {
       });
 
       setProgress(80);
-      const pdfBytes = await doc.save();
-      setResult(pdfBytes);
+      return await doc.save();
+    }, { bytesIn: file.size, errorToast: "Failed to apply edits. Please try again." });
+
+    if (out) {
+      setResult(out);
       setStage("done");
-    } catch (err) {
-      console.error("Edit failed:", err);
+    } else {
       setStage("edit");
     }
   };
