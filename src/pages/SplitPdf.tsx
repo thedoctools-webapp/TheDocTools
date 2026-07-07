@@ -12,11 +12,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type SplitMode = "all" | "range" | "every" | "select";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const SplitPdf = () => {
+  const { run } = useToolRun("split-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [stage, setStage] = useState<Stage>("upload");
