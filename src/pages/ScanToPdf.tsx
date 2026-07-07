@@ -71,7 +71,8 @@ const ScanToPdf = () => {
     setStage("processing");
     setProgress(0);
 
-    try {
+    const totalBytes = captures.reduce((s, c) => s + Math.floor(c.length * 0.75), 0);
+    const out = await run(async () => {
       const pdfDoc = await PDFDocument.create();
 
       for (let i = 0; i < captures.length; i++) {
@@ -83,13 +84,10 @@ const ScanToPdf = () => {
         setProgress(Math.round(((i + 1) / captures.length) * 100));
       }
 
-      const pdfBytes = await pdfDoc.save();
-      setResult(pdfBytes);
-      setStage("done");
-    } catch (err) {
-      console.error("Scan to PDF failed:", err);
-      setStage("review");
-    }
+      return await pdfDoc.save();
+    }, { bytesIn: totalBytes, errorToast: "Failed to build PDF from scans." });
+
+    if (out) { setResult(out); setStage("done"); } else { setStage("review"); }
   };
 
   const handleReset = () => {
