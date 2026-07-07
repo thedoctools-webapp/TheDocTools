@@ -8,6 +8,7 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -16,6 +17,7 @@ const MergePdf = () => {
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<Uint8Array | null>(null);
+  const { run } = useToolRun("Merge PDF");
 
   const handleFilesSelected = useCallback((newFiles: File[]) => {
     setFiles((prev) => [...prev, ...newFiles]);
@@ -30,7 +32,8 @@ const MergePdf = () => {
     setStage("processing");
     setProgress(0);
 
-    try {
+    const bytesIn = files.reduce((s, f) => s + f.size, 0);
+    const output = await run(async () => {
       const merged = await PDFDocument.create();
       for (let i = 0; i < files.length; i++) {
         const bytes = new Uint8Array(await files[i].arrayBuffer());
@@ -39,12 +42,13 @@ const MergePdf = () => {
         pages.forEach((page) => merged.addPage(page));
         setProgress(Math.round(((i + 1) / files.length) * 100));
       }
-      const pdfBytes = await merged.save();
-      setResult(pdfBytes);
+      return await merged.save();
+    }, { bytesIn, errorToast: "Failed to merge PDFs. One or more files may be corrupted or encrypted." });
+
+    if (output) {
+      setResult(output);
       setStage("done");
-    } catch (err) {
-      console.error("Merge failed:", err);
-      toast.error("Failed to merge PDFs. One or more files may be corrupted or encrypted.");
+    } else {
       setStage("upload");
     }
   };
