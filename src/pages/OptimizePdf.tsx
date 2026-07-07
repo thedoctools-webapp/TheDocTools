@@ -6,11 +6,12 @@ import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
 const OptimizePdf = () => {
+  const { run } = useToolRun("optimize-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -25,7 +26,7 @@ const OptimizePdf = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       setProgress(30);
       const srcDoc = await PDFDocument.load(bytes);
@@ -33,14 +34,14 @@ const OptimizePdf = () => {
       const pages = await newDoc.copyPages(srcDoc, srcDoc.getPageIndices());
       pages.forEach((p) => newDoc.addPage(p));
       setProgress(70);
+      return await newDoc.save({ useObjectStreams: true });
+    }, { bytesIn: f.size, errorToast: "Failed to optimize this PDF" });
 
-      const pdfBytes = await newDoc.save({ useObjectStreams: true });
-      setResult(pdfBytes);
+    if (out) {
+      setResult(out);
       setProgress(100);
       setStage("done");
-    } catch (err) {
-      console.error("Optimize failed:", err);
-      toast.error("Failed to optimize this PDF. It may be corrupted or encrypted.");
+    } else {
       setStage("upload");
     }
   };

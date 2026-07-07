@@ -5,11 +5,12 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
-import { toast } from "sonner";
+import { useToolRun } from "@/hooks/useToolRun";
 
 type Stage = "upload" | "processing" | "done";
 
 const RepairPdf = () => {
+  const { run } = useToolRun("repair-pdf");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -22,23 +23,23 @@ const RepairPdf = () => {
     setStage("processing");
     setProgress(10);
 
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
       setProgress(30);
-      // Load with repair attempt - pdf-lib re-parses and rebuilds the PDF structure
       const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
       setProgress(50);
       const newDoc = await PDFDocument.create();
       const pages = await newDoc.copyPages(srcDoc, srcDoc.getPageIndices());
       pages.forEach((p) => newDoc.addPage(p));
       setProgress(80);
-      const pdfBytes = await newDoc.save();
-      setResult(pdfBytes);
+      return await newDoc.save();
+    }, { bytesIn: f.size, errorToast: "Could not repair this PDF" });
+
+    if (out) {
+      setResult(out);
       setProgress(100);
       setStage("done");
-    } catch (err) {
-      console.error("Repair failed:", err);
-      toast.error("Could not repair this PDF. The file may be too severely damaged.");
+    } else {
       setStage("upload");
     }
   };
