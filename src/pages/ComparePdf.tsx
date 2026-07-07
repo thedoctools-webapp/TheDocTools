@@ -13,6 +13,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs
 type Stage = "upload1" | "upload2" | "processing" | "compare";
 
 const ComparePdf = () => {
+  const { run } = useToolRun("compare-pdf");
   const [file1, setFile1] = useState<File | null>(null);
   const [file2, setFile2] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload1");
