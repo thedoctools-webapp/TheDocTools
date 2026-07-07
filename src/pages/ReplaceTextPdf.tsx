@@ -30,7 +30,7 @@ const ReplaceTextPdf = () => {
   const handleProcess = async () => {
     if (!file || !searchText) { toast.error("Enter search text"); return; }
     setStage("processing"); setProgress(10);
-    try {
+    const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
       const pdfDoc = await PDFDocument.load(bytes);
@@ -42,7 +42,6 @@ const ReplaceTextPdf = () => {
         const page = await pdfJs.getPage(i + 1);
         const textContent = await page.getTextContent();
         const pdfPage = pages[i];
-        const { height } = pdfPage.getSize();
 
         for (const item of textContent.items) {
           const ti = item as any;
@@ -51,9 +50,7 @@ const ReplaceTextPdf = () => {
             const x = tx[4];
             const y = tx[5];
             const fontSize = Math.sqrt(tx[0] * tx[0] + tx[1] * tx[1]);
-            // White out old text
             pdfPage.drawRectangle({ x: x - 1, y: y - 2, width: ti.width + 2, height: fontSize + 4, color: rgb(1, 1, 1) });
-            // Draw replacement
             const newStr = ti.str.replaceAll(searchText, replaceText);
             pdfPage.drawText(newStr, { x, y, size: fontSize, font, color: rgb(0, 0, 0) });
           }
@@ -61,13 +58,11 @@ const ReplaceTextPdf = () => {
       }
 
       const pdfBytes = await pdfDoc.save();
-      setResult(pdfBytes);
       setProgress(100);
-      setStage("done");
-    } catch {
-      toast.error("Failed to replace text");
-      setStage("options");
-    }
+      return pdfBytes;
+    }, { bytesIn: file.size, errorToast: "Failed to replace text" });
+
+    if (out) { setResult(out); setStage("done"); } else { setStage("options"); }
   };
 
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); setSearchText(""); setReplaceText(""); };
