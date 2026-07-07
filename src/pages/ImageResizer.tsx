@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 interface Preset {
   label: string;
@@ -31,6 +33,7 @@ const presets: Preset[] = [
 ];
 
 const ImageResizer = () => {
+  const { run } = useToolRun("image-resizer");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [origWidth, setOrigWidth] = useState(0);
@@ -78,23 +81,23 @@ const ImageResizer = () => {
   const handleResize = async () => {
     if (!file) return;
     setProcessing(true);
-    const img = new window.Image();
-    img.src = URL.createObjectURL(file);
-    await img.decode();
-
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d")!;
-    ctx.drawImage(img, 0, 0, width, height);
-
-    canvas.toBlob((blob) => {
-      if (blob) {
-        const ext = file.name.split(".").pop() || "png";
-        saveAs(blob, file.name.replace(/\.[^.]+$/, `-${width}x${height}.${ext}`));
-      }
-      setProcessing(false);
-    }, file.type || "image/png");
+    await run(async () => {
+      const img = new window.Image();
+      img.src = URL.createObjectURL(file);
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(img, 0, 0, width, height);
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), file.type || "image/png")
+      );
+      const ext = file.name.split(".").pop() || "png";
+      saveAs(blob, file.name.replace(/\.[^.]+$/, `-${width}x${height}.${ext}`));
+      toast.success(`Resized to ${width}×${height}`);
+    }, { bytesIn: file.size, errorToast: "Could not resize image" });
+    setProcessing(false);
   };
 
   const reset = () => {

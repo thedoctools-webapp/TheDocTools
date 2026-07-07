@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 const formatBytes = (bytes: number) => {
   if (bytes === 0) return "0 B";
@@ -27,6 +29,7 @@ const PRESETS = [
 ];
 
 const ImageCompressor = () => {
+  const { run } = useToolRun("image-compressor");
   const [file, setFile] = useState<File | null>(null);
   const [quality, setQuality] = useState(75);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -45,11 +48,13 @@ const ImageCompressor = () => {
     setResultUrl(null);
   }, []);
 
-  const compress = useCallback(() => {
+  const compress = useCallback(async () => {
     if (!file) return;
     setProcessing(true);
-    const img = new window.Image();
-    img.onload = () => {
+    await run(async () => {
+      const img = new window.Image();
+      img.src = URL.createObjectURL(file);
+      await img.decode();
       const canvas = canvasRef.current!;
       canvas.width = img.width;
       canvas.height = img.height;
@@ -61,18 +66,16 @@ const ImageCompressor = () => {
       ctx.drawImage(img, 0, 0);
       const mime = `image/${outputFormat}`;
       const q = outputFormat === "png" ? undefined : quality / 100;
-      canvas.toBlob(
-        (blob) => {
-          setResultBlob(blob);
-          if (blob) setResultUrl(URL.createObjectURL(blob));
-          setProcessing(false);
-        },
-        mime,
-        q
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), mime, q)
       );
-    };
-    img.src = URL.createObjectURL(file);
-  }, [file, quality, outputFormat]);
+      setResultBlob(blob);
+      setResultUrl(URL.createObjectURL(blob));
+      const pct = Math.round((1 - blob.size / file.size) * 100);
+      toast.success(pct > 0 ? `Reduced by ${pct}%` : "Compressed");
+    }, { bytesIn: file.size, errorToast: "Could not compress image" });
+    setProcessing(false);
+  }, [file, quality, outputFormat, run]);
 
   const download = () => {
     if (resultBlob && file) {

@@ -77,8 +77,8 @@ Converted (telemetry via `useToolRun`, standardized error toast, correlation-id-
 
 All PDF/PowerPoint tools instrumented. Next phase: Image tools.
 
-### Image (34/60+)
-Instrumented via shared `ImageEditTool` and `ImageConversionTool` components with `useToolRun` (telemetry, correlation ID, standardized error toast, success toast, bytesIn). Covers all brightness/contrast/blur/saturation/pixelate/background-blur edit tools and all format conversion tools (HEIC/BMP/GIF/WEBP/PNG/JPG variants). Remaining: bespoke image pages (resize, crop, rotate, watermark, compressor, background remover, etc.).
+### Image (39/60+)
+Shared `ImageEditTool` + `ImageConversionTool` instrumented via `useToolRun` (covers 34 tools). Batch 1 bespoke pages instrumented: Image Rotator, Image Flipper, Image Border, Image Resizer, Image Compressor. Remaining bespoke: Image Cropper, Sharpen, Filters, Color Palette, DPI Checker, Format Detector, Metadata Viewer, Remove Metadata, Add Watermark, JPG/PNG/WebP Compressor, Photo Collage, Remove Background, Screenshot to Image.
 
 ### Video (0/n)
 _Pending audit._

@@ -11,8 +11,11 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
+import { useToolRun } from "@/hooks/useToolRun";
+import { toast } from "sonner";
 
 const ImageBorder = () => {
+  const { run } = useToolRun("image-border");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
@@ -40,10 +43,17 @@ const ImageBorder = () => {
     ctx.drawImage(imgEl, bw, bw);
   }, [imgEl, borderWidth, borderColor]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!canvasRef.current || !file) return;
     setProcessing(true);
-    canvasRef.current.toBlob((blob) => { if (blob) saveAs(blob, file.name.replace(/\.[^.]+$/, "-bordered.png")); setProcessing(false); }, "image/png");
+    await run(async () => {
+      const blob: Blob = await new Promise((resolve, reject) =>
+        canvasRef.current!.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), "image/png")
+      );
+      saveAs(blob, file.name.replace(/\.[^.]+$/, "-bordered.png"));
+      toast.success("Border added");
+    }, { bytesIn: file.size, errorToast: "Could not add border" });
+    setProcessing(false);
   };
 
   const reset = () => { if (previewUrl) URL.revokeObjectURL(previewUrl); setFile(null); setPreviewUrl(null); setImgEl(null); };
