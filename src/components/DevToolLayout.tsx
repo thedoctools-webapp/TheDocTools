@@ -54,23 +54,25 @@ const DevToolLayout = ({
   const [realtime, setRealtime] = useState(liveProcess);
   const [processing, setProcessing] = useState(false);
   const { addEntry } = useProcessingHistory(href);
+  const toolSlug = href.replace(/^\/+/, "").replace(/\/+$/, "").split("/").pop() || href;
+  const { run } = useToolRun(toolSlug);
 
   const runProcess = useCallback(async (text: string) => {
     if (!text.trim()) { setOutput(""); return; }
-    try {
-      setProcessing(true);
-      const result = await process(text);
+    setProcessing(true);
+    const result = await run(async () => process(text), {
+      bytesIn: new Blob([text]).size,
+      errorToast: "Processing failed",
+    });
+    setProcessing(false);
+    if (result !== undefined) {
       setOutput(result);
       if (!realtime) {
         addEntry({ fileName: text.slice(0, 100), resultSize: result.length });
         toast.success("Done!");
       }
-    } catch (e: any) {
-      toast.error(e?.message || "Processing failed.");
-    } finally {
-      setProcessing(false);
     }
-  }, [process, realtime, addEntry]);
+  }, [process, realtime, addEntry, run]);
 
   useEffect(() => {
     if (realtime && input.trim()) {
