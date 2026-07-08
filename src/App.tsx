@@ -10,6 +10,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminRoute from "@/components/AdminRoute";
 import SeoOverrides from "@/components/SeoOverrides";
 import SkipToContent from "@/components/SkipToContent";
+import ShortcutsOverlay from "@/components/ShortcutsOverlay";
 import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
 const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
@@ -508,6 +509,7 @@ const App = () => (
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AuthProvider>
           <SkipToContent />
+          <ShortcutsOverlay />
           <SeoOverrides />
           <Suspense fallback={<PageSkeleton />}>
             <Routes>
