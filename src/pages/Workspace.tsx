@@ -144,9 +144,32 @@ export default function Workspace() {
               onChange={(e) => e.target.files && openFiles(e.target.files)}
             />
             {tabs.length > 0 && (
-              <Button variant="ghost" size="sm" className="ml-auto text-muted-foreground gap-1" onClick={() => clearAll()}>
-                <Trash2 className="h-4 w-4" /> Clear all
-              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="ghost" size="sm" className="ml-auto text-muted-foreground gap-1">
+                    <Trash2 className="h-4 w-4" /> Clear all
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Close all {tabs.length} document{tabs.length === 1 ? "" : "s"}?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This clears every open tab and removes the stored file blobs from your browser. This action cannot be undone.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={async () => {
+                        await clearAll();
+                        toast.success("Canvas cleared");
+                      }}
+                    >
+                      Clear all
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             )}
           </div>
         </div>
