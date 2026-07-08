@@ -52,6 +52,8 @@ export const useWorkspace = () => {
 
   useEffect(() => {
     fetchWorkspace();
+    // fetchWorkspace is stable within this hook and only depends on `user`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   const inviteMember = async (email: string, role: string = "member") => {

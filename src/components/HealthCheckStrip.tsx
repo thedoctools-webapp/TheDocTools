@@ -46,13 +46,13 @@ const HealthCheckStrip = () => {
           const { at, checks } = JSON.parse(raw);
           if (Date.now() - at < TTL) { setChecks(checks); return; }
         }
-      } catch {}
+      } catch { /* ignore malformed cache */ }
     }
     setLoading(true);
     const result = await runChecks();
     setLoading(false);
     setChecks(result);
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), checks: result })); } catch {}
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), checks: result })); } catch { /* sessionStorage may be unavailable */ }
   }, []);
 
   useEffect(() => { run(); }, [run]);
