@@ -104,7 +104,22 @@ export default function Workspace() {
                   <span className="truncate">{t.name}</span>
                   <button
                     aria-label={`Close ${t.name}`}
-                    onClick={(e) => { e.stopPropagation(); closeDoc(t.id); }}
+                    onClick={async (e) => {
+                      e.stopPropagation();
+                      const { doc, index } = await closeDoc(t.id);
+                      if (!doc) return;
+                      const commitTimer = window.setTimeout(() => { commitClose(doc.id); }, 30000);
+                      toast(`Closed "${doc.name}"`, {
+                        duration: 8000,
+                        action: {
+                          label: "Undo",
+                          onClick: () => {
+                            window.clearTimeout(commitTimer);
+                            restoreDoc(doc, index);
+                          },
+                        },
+                      });
+                    }}
                     className="ml-0.5 grid h-5 w-5 place-items-center rounded-md opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-opacity"
                   >
                     <X className="h-3 w-3" />
