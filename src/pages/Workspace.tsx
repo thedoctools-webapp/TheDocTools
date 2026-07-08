@@ -30,8 +30,23 @@ export default function Workspace() {
   const { tabs, activeId, hydrated } = useCanvas();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const [pulseId, setPulseId] = useState<string | null>(null);
+  const prevActive = useRef<string | null>(null);
 
   useEffect(() => { hydrate(); }, []);
+
+  // Signature moment: when a newly opened doc becomes active, pulse the tab once.
+  useEffect(() => {
+    if (activeId && activeId !== prevActive.current) {
+      if (prevActive.current !== null) {
+        setPulseId(activeId);
+        const t = setTimeout(() => setPulseId(null), 620);
+        prevActive.current = activeId;
+        return () => clearTimeout(t);
+      }
+      prevActive.current = activeId;
+    }
+  }, [activeId]);
 
   const active = tabs.find((t) => t.id === activeId) ?? null;
 
