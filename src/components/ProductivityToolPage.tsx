@@ -33,10 +33,17 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
     setInputs(prev => ({ ...prev, [key]: value }));
   }, []);
 
+  const toolSlug = config.href.replace(/^\/+/, "").replace(/\/+$/, "").split("/").pop() || config.href;
+  const { run } = useToolRun(toolSlug);
+
   const runProcess = useCallback(async () => {
     setLoading(true);
-    try {
-      const output = await config.process(inputs);
+    const output = await run(async () => config.process(inputs), {
+      bytesIn: new Blob([JSON.stringify(inputs)]).size,
+      errorToast: liveMode ? undefined : "Processing failed",
+    });
+    setLoading(false);
+    if (output !== undefined) {
       if (typeof output === "string") {
         setResult(output);
         setHtmlResult(null);
@@ -45,12 +52,8 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
         setResult(null);
       }
       if (!liveMode) toast.success("Done!");
-    } catch {
-      if (!liveMode) toast.error("Processing failed");
-    } finally {
-      setLoading(false);
     }
-  }, [config, inputs, liveMode]);
+  }, [config, inputs, liveMode, run]);
 
   // Live mode: auto-process on input change
   useEffect(() => {
