@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { Download, RotateCw, Minimize2 } from "lucide-react";
 import { saveAs } from "file-saver";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import HowToUseSection from "@/components/HowToUseSection";
 import FAQSection from "@/components/FAQSection";
@@ -64,7 +64,7 @@ const PngCompressor = () => {
   };
 
   return (
-    <ToolPageLayout title="PNG Compressor" description="Compress PNG images by reducing dimensions" icon={Minimize2} colorClass="bg-tool-png-compress">
+    <ToolPageShell specs={{ input: "PNG", output: "PNG", maxSize: "25 MB", batch: "20 files" }} title="PNG Compressor" description="Compress PNG images by reducing dimensions" icon={Minimize2} colorClass="bg-tool-png-compress">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/png" onFilesSelected={handleFile} label="Drop your PNG image here" sublabel="Supports PNG files" />
@@ -97,7 +97,7 @@ const PngCompressor = () => {
         <FAQSection toolName="PNG Compressor" />
         <RelatedToolsGrid currentToolHref="/png-compressor" />
       </div>
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Table } from "lucide-react";
 import * as XLSX from "xlsx";
 import { jsPDF } from "jspdf";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -90,13 +90,13 @@ const ExcelToPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Excel to PDF" description="Convert spreadsheets to PDF format" icon={Table} colorClass="bg-tool-excel-pdf">
+    <ToolPageShell specs={{ input: "XLSX, XLS", output: "PDF", maxSize: "50 MB" }} title="Excel to PDF" description="Convert spreadsheets to PDF format" icon={Table} colorClass="bg-tool-excel-pdf">
       {stage === "upload" && (
         <FileUploadZone accept=".xlsx,.xls,.csv" onFilesSelected={handleFileSelected} label="Drop your Excel file here" sublabel="Upload .XLSX, .XLS, or .CSV files" />
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting spreadsheet to PDF..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`${file?.name?.replace(/\.(xlsx?|csv)/i, "") || "spreadsheet"}.pdf`} onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

@@ -3,7 +3,7 @@ import { Eraser } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -66,7 +66,7 @@ const RemoveWatermarkPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); };
 
   return (
-    <ToolPageLayout title="Remove Watermark" description="Re-render PDF pages to strip watermark overlays" icon={Eraser} colorClass="bg-tool-remove-watermark">
+    <ToolPageShell specs={{ input: "PDF", output: "PDF", maxSize: "100 MB" }} title="Remove Watermark" description="Re-render PDF pages to strip watermark overlays" icon={Eraser} colorClass="bg-tool-remove-watermark">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={f => { setFile(f[0]); setStage("options"); }} label="Drop your watermarked PDF here" />}
       {stage === "options" && (
         <div className="space-y-6">
@@ -81,7 +81,7 @@ const RemoveWatermarkPdf = () => {
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`no_watermark_${file?.name}`} onReset={handleReset} />}
       <HowToUseSection steps={["Upload a PDF with watermarks", "Click Remove Watermark", "Download the cleaned PDF"]} />
       <FAQSection />
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

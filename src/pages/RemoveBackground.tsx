@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { Eraser, Download, RotateCw } from "lucide-react";
 import { saveAs } from "file-saver";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -106,7 +106,7 @@ const RemoveBackground = () => {
   };
 
   return (
-    <ToolPageLayout
+    <ToolPageShell specs={{ input: "JPG, PNG, WebP", output: "PNG", maxSize: "25 MB" }}
       title="Remove Background"
       description="Cut out the subject from your photo instantly. Works best with solid or light backgrounds."
       icon={Eraser}
@@ -182,7 +182,7 @@ const RemoveBackground = () => {
           </div>
         )}
       </div>
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

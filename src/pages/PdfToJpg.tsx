@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ImageOff, Download } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
@@ -73,7 +73,7 @@ const PdfToJpg = () => {
   };
 
   return (
-    <ToolPageLayout title="PDF to JPG" description="Extract images from your PDF files" icon={ImageOff} colorClass="bg-tool-pdf-jpg">
+    <ToolPageShell specs={{ input: "PDF", output: "JPG", maxSize: "100 MB" }} title="PDF to JPG" description="Extract images from your PDF files" icon={ImageOff} colorClass="bg-tool-pdf-jpg">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Convert each page to a JPG image" />
       )}
@@ -97,7 +97,7 @@ const PdfToJpg = () => {
           </div>
         </div>
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 
