@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/command";
 import { Clock, ArrowRight } from "lucide-react";
 import { useToolSearch, getRecentTools, pushRecentTool } from "@/hooks/useToolSearch";
+import { trackEvent } from "@/lib/analytics";
 
 const CommandPalette = () => {
   const [open, setOpen] = useState(false);
@@ -32,8 +33,18 @@ const CommandPalette = () => {
   const recent = useMemo(() => (open ? getRecentTools() : []), [open]);
   const results = useToolSearch(query, 30);
 
+  useEffect(() => {
+    const q = query.trim();
+    if (!open || q.length < 2) return;
+    const t = setTimeout(() => {
+      trackEvent("search.query", { query: q, resultCount: results.length });
+    }, 500);
+    return () => clearTimeout(t);
+  }, [query, open, results.length]);
+
   const go = (href: string) => {
     pushRecentTool(href);
+    trackEvent("search.select", { query, href });
     setOpen(false);
     setQuery("");
     navigate(href);
