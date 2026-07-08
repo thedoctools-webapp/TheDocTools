@@ -2,6 +2,7 @@ import { useState, useCallback, useRef } from "react";
 import { FileX, Download } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import { saveAs } from "file-saver";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -12,9 +13,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
-
 const PdfBlankPageRemover = () => {
   const { run } = useToolRun("pdf-blank-page-remover");
   const [file, setFile] = useState<File | null>(null);

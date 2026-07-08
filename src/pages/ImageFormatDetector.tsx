@@ -67,7 +67,7 @@ const ImageFormatDetector = () => {
           <div className="space-y-6">
             <Card className="border-border/50 bg-card/50">
               <CardContent className="p-4 flex justify-center">
-                {previewUrl && <img src={previewUrl} alt="Preview" className="max-h-[250px] rounded-lg object-contain" />}
+                {previewUrl && <img src={previewUrl} alt="Uploaded image format preview" className="max-h-[250px] rounded-lg object-contain" />}
               </CardContent>
             </Card>
             <Card className="border-border/50 bg-card/50">

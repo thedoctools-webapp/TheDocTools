@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Files } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import ToolPageLayout from "@/components/ToolPageLayout";
@@ -14,9 +15,6 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
 import DownloadResultFile from "@/components/DownloadResultFile";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
-
 type Stage = "upload" | "options" | "processing" | "done";
 
 const BatchPdfConverter = () => {

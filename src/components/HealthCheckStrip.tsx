@@ -39,16 +39,21 @@ const HealthCheckStrip = () => {
   const [loading, setLoading] = useState(false);
 
   const run = useCallback(async (force = false) => {
+    let hasFreshCache = false;
     if (!force) {
       try {
         const raw = sessionStorage.getItem(CACHE_KEY);
         if (raw) {
-          const { at, checks } = JSON.parse(raw);
-          if (Date.now() - at < TTL) { setChecks(checks); return; }
+          const { at, checks: cached } = JSON.parse(raw);
+          // Stale-while-revalidate: render cached results immediately, then
+          // revalidate in the background if the entry is older than TTL.
+          setChecks(cached);
+          hasFreshCache = Date.now() - at < TTL;
+          if (hasFreshCache) return;
         }
       } catch { /* ignore malformed cache */ }
     }
-    setLoading(true);
+    if (force) setLoading(true);
     const result = await runChecks();
     setLoading(false);
     setChecks(result);

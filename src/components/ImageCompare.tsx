@@ -36,9 +36,9 @@ const ImageCompare = ({ originalSrc, processedSrc, className }: ImageCompareProp
       onPointerUp={onPointerUp}
       style={{ touchAction: "none" }}
     >
-      <img src={processedSrc} alt="Processed" className="block w-full h-auto" draggable={false} />
+      <img src={processedSrc} alt="Processed image result" className="block w-full h-auto" draggable={false} />
       <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
-        <img src={originalSrc} alt="Original" className="block h-full object-cover" style={{ width: `${100 / (position / 100)}%`, maxWidth: "none" }} draggable={false} />
+        <img src={originalSrc} alt="Original source image" className="block h-full object-cover" style={{ width: `${100 / (position / 100)}%`, maxWidth: "none" }} draggable={false} />
       </div>
       <div className="absolute top-0 bottom-0" style={{ left: `${position}%`, transform: "translateX(-50%)" }}>
         <div className="h-full w-0.5 bg-primary" />

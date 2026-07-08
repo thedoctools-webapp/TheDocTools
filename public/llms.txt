@@ -1,0 +1,36 @@
+# DocTools
+
+> DocTools is a privacy-first suite of 380+ browser-based tools for PDFs, images, documents, developer utilities, and design. All processing runs client-side — files never leave the user's device.
+
+DocTools helps freelancers, students, developers, and teams get everyday document, image, and code work done without installing software or uploading files to a server. Categories include PDF editing and conversion, image compression and conversion, Word/Excel/PowerPoint utilities, developer converters (JSON, Base64, hashes), text transformation, and design helpers (SVG, CSS, favicons).
+
+## Pages
+
+- [Home](/): Overview of DocTools and featured tools.
+- [All tools](/tools): Complete catalog of every tool by category.
+- [Pricing](/pricing): Free tier and paid plan comparison.
+- [Blog](/blog): Guides and articles on document, image, and developer workflows.
+- [Docs](/docs): Product documentation and how-to guides.
+- [Help](/help): FAQ and support.
+- [About](/about): Company and mission.
+- [Changelog](/changelog): Product release notes.
+- [Roadmap](/roadmap): What we're building next.
+
+## Popular tools
+
+- [Merge PDF](/merge-pdf): Combine multiple PDFs into one file.
+- [Split PDF](/split-pdf): Extract pages or split a PDF into parts.
+- [Compress PDF](/compress-pdf): Reduce PDF file size without quality loss.
+- [PDF to Word](/pdf-to-word): Convert PDF documents to editable Word files.
+- [Word to PDF](/word-to-pdf): Convert DOCX files to PDF.
+- [Image Compressor](/image-compressor): Reduce image file size in the browser.
+- [Remove Background](/remove-background): Erase image backgrounds locally.
+- [JSON Formatter](/developer/json-formatter): Pretty-print and validate JSON.
+- [Password Generator](/developer/password-generator): Generate secure random passwords.
+
+## Optional
+
+- [Privacy](/privacy): How we handle data (short answer: we don't collect files).
+- [Terms](/terms): Terms of service.
+- [Security](/security): Security posture and disclosure policy.
+- [Status](/status): Live service status.

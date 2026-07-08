@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FileOutput } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
@@ -9,9 +10,6 @@ import { saveAs } from "file-saver";
 import { Download, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
-
 type Stage = "upload" | "processing" | "done";
 
 const PdfToWord = () => {

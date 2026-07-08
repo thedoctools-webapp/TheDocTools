@@ -58,7 +58,7 @@ const ImageRotator = () => {
           <div className="space-y-6">
             <Card className="border-border/50 bg-card/50 overflow-hidden">
               <CardContent className="p-4 flex justify-center">
-                <img src={previewUrl!} alt="Preview" className="max-h-[300px] max-w-full rounded-lg transition-transform duration-300" style={{ transform: `rotate(${rotation}deg)` }} />
+                <img src={previewUrl!} alt="Rotated image preview" className="max-h-[300px] max-w-full rounded-lg transition-transform duration-300" style={{ transform: `rotate(${rotation}deg)` }} />
               </CardContent>
             </Card>
             <div className="flex gap-2 justify-center flex-wrap">

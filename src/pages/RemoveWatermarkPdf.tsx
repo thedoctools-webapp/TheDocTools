@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Eraser } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import { PDFDocument } from "pdf-lib";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -11,9 +12,6 @@ import FAQSection from "@/components/FAQSection";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
-
 type Stage = "upload" | "options" | "processing" | "done";
 
 const RemoveWatermarkPdf = () => {

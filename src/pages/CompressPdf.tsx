@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Minimize2 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import { PDFDocument } from "pdf-lib";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -10,9 +11,6 @@ import { Button } from "@/components/ui/button";
 
 import { cn } from "@/lib/utils";
 import { useToolRun } from "@/hooks/useToolRun";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
-
 type Stage = "upload" | "options" | "processing" | "done";
 type Preset = "web" | "balanced" | "print";
 

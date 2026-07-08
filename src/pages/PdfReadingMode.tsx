@@ -8,10 +8,8 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import { useToolRun } from "@/hooks/useToolRun";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
-
 const PdfReadingMode = () => {
   const { run } = useToolRun("pdf-reading-mode");
   const [file, setFile] = useState<File | null>(null);

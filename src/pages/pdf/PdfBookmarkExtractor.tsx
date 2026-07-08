@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { Bookmark } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
-
 type BookmarkItem = { title: string; children: BookmarkItem[] };
 
 const flattenOutline = (items: any[]): BookmarkItem[] =>

@@ -22,7 +22,7 @@ const DownloadResultFile = ({ blob, fileName, onReset }: DownloadResultFileProps
         <CheckCircle2 className="h-16 w-16 text-primary" />
       </motion.div>
       <div className="text-center">
-        <h3 className="font-display text-xl font-semibold text-foreground">Done!</h3>
+        <h2 className="font-display text-xl font-semibold text-foreground">Done!</h2>
         <p className="mt-1 text-sm text-muted-foreground">{fileName} - {displaySize}</p>
       </div>
       <div className="flex items-center gap-3">
