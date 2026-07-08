@@ -281,8 +281,8 @@
 
     /* Semantic role colors | source of truth. Replaces per-tool hue sprawl.
        Every ToolDef.colorClass now maps to one of these seven roles.
-       The legacy --tool-* tokens remain for any inline consumer that still
-       references them, but new code should use bg-role-*/text-role-*. */
+       The legacy --tool- tokens remain for any inline consumer that still
+       references them, but new code should use bg-role- and text-role- utilities. */
     --role-document: 217 91% 60%;   /* PDF and document ops */
     --role-image: 280 68% 60%;      /* Image conversion, edit, effects */
     --role-text: 175 70% 45%;       /* Text analysis and processing */
