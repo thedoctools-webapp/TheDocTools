@@ -69,21 +69,23 @@ export default function Workspace() {
                 <div
                   key={t.id}
                   className={cn(
-                    "group flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm cursor-pointer transition-colors max-w-[220px]",
-                    isActive ? "bg-background border-primary/40 shadow-sm" : "bg-muted/30 border-transparent hover:bg-muted/60",
+                    "group flex h-8 items-center gap-2 rounded-lg border px-3 text-[13px] cursor-pointer transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.32,0.72,0,1)] max-w-[220px] animate-in fade-in slide-in-from-right-1",
+                    isActive
+                      ? "bg-background border-border shadow-xs text-foreground"
+                      : "bg-transparent border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground",
                   )}
                   onClick={() => activate(t.id)}
                   role="tab"
                   aria-selected={isActive}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{t.name}</span>
                   <button
                     aria-label={`Close ${t.name}`}
                     onClick={(e) => { e.stopPropagation(); closeDoc(t.id); }}
-                    className="opacity-60 hover:opacity-100 shrink-0"
+                    className="ml-0.5 grid h-5 w-5 place-items-center rounded-md opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-opacity"
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-3 w-3" />
                   </button>
                 </div>
               );
@@ -183,24 +185,30 @@ export default function Workspace() {
 
 function EmptyState({ onPick, dragging }: { onPick: () => void; dragging: boolean }) {
   return (
-    <div className={cn(
-      "h-full w-full rounded-xl border-2 border-dashed flex flex-col items-center justify-center text-center p-8 transition-colors",
-      dragging ? "border-primary bg-primary/5" : "border-border bg-muted/10",
-    )}>
-      <div className="mb-4 rounded-full bg-primary/10 p-4">
-        <Upload className="h-8 w-8 text-primary" />
+    <div
+      className={cn(
+        "h-full w-full rounded-xl border border-dashed flex flex-col items-center justify-center text-center p-8 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+        dragging ? "border-primary bg-primary/5" : "border-border bg-muted/20",
+      )}
+    >
+      <div className="mb-5 grid h-14 w-14 place-items-center rounded-full bg-primary/10">
+        <Upload className="h-6 w-6 text-primary" aria-hidden="true" />
       </div>
-      <h1 className="text-xl font-semibold mb-1">Your Canvas is empty</h1>
-      <p className="text-sm text-muted-foreground max-w-md mb-4">
-        Drop PDFs, images, text, or spreadsheets to open them in tabs. Files persist locally |
-        close the tab and pick up where you left off. Nothing ever leaves your browser.
+      <h1 className="font-display text-xl font-semibold mb-1 tracking-tight">Your Canvas is empty</h1>
+      <p className="text-sm text-muted-foreground max-w-md mb-5 leading-relaxed">
+        Drop PDFs, images, text, or spreadsheets to open them in tabs. Files persist locally so you can close the tab and pick up where you left off. Nothing ever leaves your browser.
       </p>
-      <Button onClick={onPick} className="gap-2">
+      <Button onClick={onPick} size="lg" className="gap-2">
         <Plus className="h-4 w-4" /> Open a file
       </Button>
-      <div className="mt-6 flex gap-4 text-xs text-muted-foreground">
-        <span>Local-first</span> · <span>No upload</span> · <span>Works offline</span>
+      <div className="mt-6 flex items-center gap-3 text-xs text-muted-foreground">
+        <span>Local-first</span>
+        <span aria-hidden="true" className="h-0.5 w-0.5 rounded-full bg-muted-foreground/60" />
+        <span>No upload</span>
+        <span aria-hidden="true" className="h-0.5 w-0.5 rounded-full bg-muted-foreground/60" />
+        <span>Works offline</span>
       </div>
     </div>
   );
 }
+
