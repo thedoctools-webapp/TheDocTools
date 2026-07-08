@@ -4,15 +4,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Plus, X, Upload, FileText, Image as ImageIcon, Type, Table2, File, Trash2 } from "lucide-react";
+import { Plus, X, Upload, FileText, Image as ImageIcon, Type, Table2, File, Trash2, Wrench } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import {
   hydrate, useCanvas, openFiles, closeDoc, activate, clearAll,
 } from "@/workspace/canvasStore";
-import type { DocKind } from "@/workspace/canvasStore";
+import type { DocKind, CanvasDoc } from "@/workspace/canvasStore";
 import { actionsFor } from "@/workspace/toolRail";
 import DocPreview from "@/workspace/DocPreview";
 
