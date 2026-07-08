@@ -185,24 +185,30 @@ export default function Workspace() {
 
 function EmptyState({ onPick, dragging }: { onPick: () => void; dragging: boolean }) {
   return (
-    <div className={cn(
-      "h-full w-full rounded-xl border-2 border-dashed flex flex-col items-center justify-center text-center p-8 transition-colors",
-      dragging ? "border-primary bg-primary/5" : "border-border bg-muted/10",
-    )}>
-      <div className="mb-4 rounded-full bg-primary/10 p-4">
-        <Upload className="h-8 w-8 text-primary" />
+    <div
+      className={cn(
+        "h-full w-full rounded-xl border border-dashed flex flex-col items-center justify-center text-center p-8 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+        dragging ? "border-primary bg-primary/5" : "border-border bg-muted/20",
+      )}
+    >
+      <div className="mb-5 grid h-14 w-14 place-items-center rounded-full bg-primary/10">
+        <Upload className="h-6 w-6 text-primary" aria-hidden="true" />
       </div>
-      <h1 className="text-xl font-semibold mb-1">Your Canvas is empty</h1>
-      <p className="text-sm text-muted-foreground max-w-md mb-4">
-        Drop PDFs, images, text, or spreadsheets to open them in tabs. Files persist locally |
-        close the tab and pick up where you left off. Nothing ever leaves your browser.
+      <h1 className="font-display text-xl font-semibold mb-1 tracking-tight">Your Canvas is empty</h1>
+      <p className="text-sm text-muted-foreground max-w-md mb-5 leading-relaxed">
+        Drop PDFs, images, text, or spreadsheets to open them in tabs. Files persist locally so you can close the tab and pick up where you left off. Nothing ever leaves your browser.
       </p>
-      <Button onClick={onPick} className="gap-2">
+      <Button onClick={onPick} size="lg" className="gap-2">
         <Plus className="h-4 w-4" /> Open a file
       </Button>
-      <div className="mt-6 flex gap-4 text-xs text-muted-foreground">
-        <span>Local-first</span> · <span>No upload</span> · <span>Works offline</span>
+      <div className="mt-6 flex items-center gap-3 text-xs text-muted-foreground">
+        <span>Local-first</span>
+        <span aria-hidden="true" className="h-0.5 w-0.5 rounded-full bg-muted-foreground/60" />
+        <span>No upload</span>
+        <span aria-hidden="true" className="h-0.5 w-0.5 rounded-full bg-muted-foreground/60" />
+        <span>Works offline</span>
       </div>
     </div>
   );
 }
+
