@@ -1,29 +1,46 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CheckCircle2, Download, RotateCcw, LayoutGrid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { announce } from "@/lib/toolAnnouncer";
 import { openInCanvas, bytesToBlob } from "@/lib/openInCanvas";
+import { recordJob } from "@/lib/jobStore";
 import { toast } from "sonner";
 
 interface DownloadResultProps {
   fileData: Uint8Array;
   fileName: string;
   onReset: () => void;
+  /** Optional | overrides the derived tool name from document.title. */
+  toolName?: string;
+  /** Optional | original input filenames (for history context). */
+  inputNames?: string[];
 }
 
-const DownloadResult = ({ fileData, fileName, onReset }: DownloadResultProps) => {
+const DownloadResult = ({ fileData, fileName, onReset, toolName, inputNames }: DownloadResultProps) => {
   const [opening, setOpening] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const sizeKB = (fileData.length / 1024).toFixed(0);
   const sizeMB = (fileData.length / (1024 * 1024)).toFixed(2);
   const displaySize = fileData.length > 1024 * 1024 ? `${sizeMB} MB` : `${sizeKB} KB`;
 
   useEffect(() => {
     announce(`Done. ${fileName} is ready to download, ${displaySize}.`);
-  }, [fileName, displaySize]);
+    // Fire-and-forget history write. Failure never blocks the UI.
+    void recordJob({
+      tool: toolName || document.title.split("|")[0].trim() || "DocTools",
+      toolHref: location.pathname,
+      inputNames: inputNames ?? [],
+      outputName: fileName,
+      outputSize: fileData.length,
+      outputCount: 1,
+      status: "succeeded",
+    });
+  }, [fileName, displaySize, fileData.length, location.pathname, toolName, inputNames]);
+
 
   const handleDownload = () => {
     saveAs(bytesToBlob(fileData), fileName);
