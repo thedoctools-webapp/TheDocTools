@@ -1,0 +1,206 @@
+// /workspace | Canvas v0.1
+// Tabbed, local-first document workspace. Drop files, switch tabs, act on them.
+// Everything lives in IndexedDB. Nothing leaves the browser.
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { Plus, X, Upload, FileText, Image as ImageIcon, Type, Table2, File, Trash2 } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  hydrate, useCanvas, openFiles, closeDoc, activate, clearAll,
+} from "@/workspace/canvasStore";
+import type { DocKind } from "@/workspace/canvasStore";
+import { actionsFor } from "@/workspace/toolRail";
+import DocPreview from "@/workspace/DocPreview";
+
+const KIND_ICON: Record<DocKind, typeof File> = {
+  pdf: FileText, image: ImageIcon, text: Type, spreadsheet: Table2, unknown: File,
+};
+
+function formatSize(n: number) {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 ** 2) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1024 ** 2).toFixed(1)} MB`;
+}
+
+export default function Workspace() {
+  const { tabs, activeId, hydrated } = useCanvas();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
+
+  useEffect(() => { hydrate(); }, []);
+
+  const active = tabs.find((t) => t.id === activeId) ?? null;
+
+  const onDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    if (e.dataTransfer.files?.length) openFiles(e.dataTransfer.files);
+  };
+
+  const canonical = typeof window !== "undefined" ? `${window.location.origin}/workspace` : "/workspace";
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-background">
+      <Helmet>
+        <title>Workspace | DocTools Canvas</title>
+        <meta name="description" content="A local-first, tabbed document workspace. Drop PDFs, images, text, and spreadsheets; act on them with tools. Nothing leaves your browser." />
+        <link rel="canonical" href={canonical} />
+        <meta name="robots" content="noindex" />
+      </Helmet>
+      <Header />
+      <main
+        id="main"
+        className="flex-1 flex flex-col"
+        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={onDrop}
+      >
+        {/* Tab bar */}
+        <div className="border-b bg-card/50 backdrop-blur">
+          <div className="flex items-center gap-1 px-3 py-2 overflow-x-auto">
+            {tabs.map((t) => {
+              const Icon = KIND_ICON[t.kind];
+              const isActive = t.id === activeId;
+              return (
+                <div
+                  key={t.id}
+                  className={cn(
+                    "group flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm cursor-pointer transition-colors max-w-[220px]",
+                    isActive ? "bg-background border-primary/40 shadow-sm" : "bg-muted/30 border-transparent hover:bg-muted/60",
+                  )}
+                  onClick={() => activate(t.id)}
+                  role="tab"
+                  aria-selected={isActive}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                  <span className="truncate">{t.name}</span>
+                  <button
+                    aria-label={`Close ${t.name}`}
+                    onClick={(e) => { e.stopPropagation(); closeDoc(t.id); }}
+                    className="opacity-60 hover:opacity-100 shrink-0"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              );
+            })}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="gap-1"
+              onClick={() => fileInputRef.current?.click()}
+              aria-label="Open new document"
+            >
+              <Plus className="h-4 w-4" /> Open
+            </Button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              className="sr-only"
+              onChange={(e) => e.target.files && openFiles(e.target.files)}
+            />
+            {tabs.length > 0 && (
+              <Button variant="ghost" size="sm" className="ml-auto text-muted-foreground gap-1" onClick={() => clearAll()}>
+                <Trash2 className="h-4 w-4" /> Clear all
+              </Button>
+            )}
+          </div>
+        </div>
+
+        {/* Body */}
+        <div className="flex-1 flex min-h-0">
+          {/* Doc preview */}
+          <section className="flex-1 min-w-0 p-4">
+            {!hydrated ? (
+              <div className="h-full w-full rounded-md border bg-muted/20 animate-pulse" />
+            ) : active ? (
+              <DocPreview doc={active} />
+            ) : (
+              <EmptyState onPick={() => fileInputRef.current?.click()} dragging={dragging} />
+            )}
+          </section>
+
+          {/* Tool rail */}
+          <aside className="w-72 shrink-0 border-l bg-card/30 p-4 hidden lg:block overflow-y-auto">
+            <div className="mb-3">
+              <h2 className="text-sm font-semibold">Tools</h2>
+              <p className="text-xs text-muted-foreground">
+                {active ? `Actions available for ${active.kind}` : "Open a document to see actions"}
+              </p>
+            </div>
+            {active ? (
+              <div className="grid grid-cols-1 gap-1.5">
+                {actionsFor(active.kind).map((a) => (
+                  <Link
+                    key={a.href}
+                    to={a.href}
+                    className="flex items-center gap-2 rounded-md border border-transparent bg-muted/30 hover:bg-muted/60 hover:border-primary/30 px-3 py-2 text-sm transition-colors"
+                  >
+                    <a.icon className="h-4 w-4 text-primary" />
+                    <span>{a.label}</span>
+                  </Link>
+                ))}
+                {actionsFor(active.kind).length === 0 && (
+                  <p className="text-xs text-muted-foreground">No specialized tools yet for this file type. <Link to="/tools" className="underline">Browse all tools</Link>.</p>
+                )}
+              </div>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                Drag a file anywhere, or click Open.
+              </p>
+            )}
+
+            {active && (
+              <div className="mt-6 pt-4 border-t text-xs text-muted-foreground space-y-1">
+                <div><span className="text-foreground">Name</span> · {active.name}</div>
+                <div><span className="text-foreground">Type</span> · {active.mime || "unknown"}</div>
+                <div><span className="text-foreground">Size</span> · {formatSize(active.size)}</div>
+                <div className="pt-2 text-[11px]">Stored locally in your browser. Never uploaded.</div>
+              </div>
+            )}
+          </aside>
+        </div>
+
+        {dragging && (
+          <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-primary/10 backdrop-blur-sm">
+            <div className="rounded-xl border-2 border-dashed border-primary bg-background/90 px-8 py-6 text-center shadow-xl">
+              <Upload className="mx-auto h-8 w-8 text-primary mb-2" />
+              <p className="font-medium">Drop to open in Canvas</p>
+              <p className="text-xs text-muted-foreground">Files stay local. Nothing uploads.</p>
+            </div>
+          </div>
+        )}
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function EmptyState({ onPick, dragging }: { onPick: () => void; dragging: boolean }) {
+  return (
+    <div className={cn(
+      "h-full w-full rounded-xl border-2 border-dashed flex flex-col items-center justify-center text-center p-8 transition-colors",
+      dragging ? "border-primary bg-primary/5" : "border-border bg-muted/10",
+    )}>
+      <div className="mb-4 rounded-full bg-primary/10 p-4">
+        <Upload className="h-8 w-8 text-primary" />
+      </div>
+      <h1 className="text-xl font-semibold mb-1">Your Canvas is empty</h1>
+      <p className="text-sm text-muted-foreground max-w-md mb-4">
+        Drop PDFs, images, text, or spreadsheets to open them in tabs. Files persist locally |
+        close the tab and pick up where you left off. Nothing ever leaves your browser.
+      </p>
+      <Button onClick={onPick} className="gap-2">
+        <Plus className="h-4 w-4" /> Open a file
+      </Button>
+      <div className="mt-6 flex gap-4 text-xs text-muted-foreground">
+        <span>Local-first</span> · <span>No upload</span> · <span>Works offline</span>
+      </div>
+    </div>
+  );
+}
