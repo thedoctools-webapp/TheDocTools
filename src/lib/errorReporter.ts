@@ -1,8 +1,12 @@
-// Client-side error reporter. Writes uncaught errors into `error_reports`
-// so the admin observability tab has data without needing external Sentry.
+// Client-side error reporter. Writes to `error_reports` for the admin
+// observability tab AND emits a `client.error` analytics event so trends
+// show up in the analytics dashboards without extra plumbing.
 import { supabase } from "@/integrations/supabase/client";
+import { trackEvent } from "./analytics";
 
 let installed = false;
+let lastSignature = "";
+let lastAt = 0;
 
 async function report(payload: {
   message: string;
@@ -10,6 +14,23 @@ async function report(payload: {
   url?: string;
   source?: string;
 }) {
+  // Dedupe: same message within 5s counts once.
+  const sig = `${payload.source}:${payload.message}`;
+  const now = Date.now();
+  if (sig === lastSignature && now - lastAt < 5000) return;
+  lastSignature = sig;
+  lastAt = now;
+
+  try {
+    trackEvent("client.error", {
+      message: payload.message.slice(0, 200),
+      source: payload.source,
+      url: payload.url,
+    });
+  } catch {
+    // ignore
+  }
+
   try {
     const { data } = await supabase.auth.getUser();
     await (supabase as any).from("error_reports").insert({
