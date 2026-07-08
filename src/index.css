@@ -256,6 +256,38 @@
     --duration-base: 220ms;
     --duration-slow: 320ms;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Apple spring | single canonical easing for purposeful motion */
+    --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Apple-grade type scale (rem) */
+    --text-caption: 0.6875rem;
+    --text-footnote: 0.75rem;
+    --text-body: 0.9375rem;
+    --text-callout: 1.0625rem;
+    --text-title-3: 1.25rem;
+    --text-title-2: 1.5rem;
+    --text-title-1: 2rem;
+    --text-display: 3rem;
+
+    /* 4pt spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Semantic role colors | replaces per-tool hue sprawl */
+    --role-document: 217 91% 60%;
+    --role-image: 280 68% 60%;
+    --role-text: 175 70% 45%;
+    --role-data: 38 92% 50%;
+    --role-dev: 215 25% 45%;
+    --role-productivity: 152 60% 45%;
   }
 
   .dark {
