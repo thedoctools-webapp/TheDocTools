@@ -84,10 +84,11 @@ export default function Workspace() {
                 <div
                   key={t.id}
                   className={cn(
-                    "group flex h-8 items-center gap-2 rounded-lg border px-3 text-[13px] cursor-pointer transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.32,0.72,0,1)] max-w-[220px] animate-in fade-in slide-in-from-right-1",
+                    "group flex h-8 items-center gap-2 rounded-lg border px-3 text-[13px] cursor-pointer transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.32,0.72,0,1)] max-w-[220px] animate-in fade-in slide-in-from-right-1 motion-reduce:animate-none",
                     isActive
                       ? "bg-background border-border shadow-xs text-foreground"
                       : "bg-transparent border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground",
+                    pulseId === t.id && "animate-tab-settle motion-reduce:animate-none",
                   )}
                   onClick={() => activate(t.id)}
                   role="tab"
