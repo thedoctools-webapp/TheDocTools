@@ -72,7 +72,7 @@ export function useCmsTools(categorySlug?: string) {
   const query = useQuery({
     queryKey: ["cms.tools", categorySlug ?? "all"],
     queryFn: async (): Promise<CmsTool[]> => {
-      let q = supabase
+      const q = supabase
         .from("tools")
         .select(
           "id, slug, name, description, category_id, icon, tags, is_featured, is_popular, is_new, is_ai, is_premium, status, thumbnail, category:categories(slug)",

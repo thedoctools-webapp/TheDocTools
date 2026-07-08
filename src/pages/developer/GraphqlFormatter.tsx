@@ -11,7 +11,7 @@ const format = (src: string): string => {
     if (c === "{") { out += " {\n" + "  ".repeat(++depth); i++; continue; }
     if (c === "}") { depth = Math.max(0, depth - 1); out = out.replace(/\s+$/, "") + "\n" + "  ".repeat(depth) + "}\n" + "  ".repeat(depth); i++; continue; }
     if (c === "(") {
-      let close = s.indexOf(")", i);
+      const close = s.indexOf(")", i);
       out += s.slice(i, close + 1);
       i = close + 1; continue;
     }

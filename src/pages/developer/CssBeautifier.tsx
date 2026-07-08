@@ -5,7 +5,7 @@ const beautifyCss = (css: string): string => css
   .replace(/\s*{\s*/g, " {\n  ")
   .replace(/\s*}\s*/g, "\n}\n\n")
   .replace(/;\s*/g, ";\n  ")
-  .replace(/\n  \n}/g, "\n}")
+  .replace(/\n {2}\n}/g, "\n}")
   .replace(/\n{3,}/g, "\n\n")
   .trim();
 
