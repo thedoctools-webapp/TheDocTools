@@ -9,9 +9,14 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import {
-  hydrate, useCanvas, openFiles, closeDoc, activate, clearAll,
+  hydrate, useCanvas, openFiles, closeDoc, commitClose, restoreDoc, activate, clearAll,
 } from "@/workspace/canvasStore";
 import type { DocKind, CanvasDoc } from "@/workspace/canvasStore";
 import { actionsFor } from "@/workspace/toolRail";
