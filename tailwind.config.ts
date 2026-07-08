@@ -52,6 +52,15 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        role: {
+          document: "hsl(var(--role-document))",
+          image: "hsl(var(--role-image))",
+          text: "hsl(var(--role-text))",
+          data: "hsl(var(--role-data))",
+          dev: "hsl(var(--role-dev))",
+          productivity: "hsl(var(--role-productivity))",
+          security: "hsl(var(--role-security))",
+        },
         tool: {
           merge: "hsl(var(--tool-merge))",
           split: "hsl(var(--tool-split))",
