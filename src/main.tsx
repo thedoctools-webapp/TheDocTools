@@ -5,15 +5,43 @@ import App from "./App.tsx";
 import "./index.css";
 import { installErrorReporter } from "./lib/errorReporter";
 import { installGlobalErrorHandlers } from "./lib/logger";
+import { installDiagnostics } from "./lib/diagnostics";
 
 installErrorReporter();
 installGlobalErrorHandlers();
+installDiagnostics();
 
+// Chunk-load recovery: hard-reload once when a stale bundle is referenced.
+window.addEventListener("error", (e) => {
+  const msg = e.message || "";
+  if (/Loading chunk|ChunkLoadError|Failed to fetch dynamically imported module/i.test(msg)) {
+    if (!sessionStorage.getItem("chunk-reload")) {
+      sessionStorage.setItem("chunk-reload", "1");
+      location.reload();
+    }
+  }
+});
+window.addEventListener("load", () => sessionStorage.removeItem("chunk-reload"));
 
-createRoot(document.getElementById("root")!).render(
-  <HelmetProvider>
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <App />
-    </ThemeProvider>
-  </HelmetProvider>
-);
+const rootEl = document.getElementById("root")!;
+try {
+  createRoot(rootEl).render(
+    <HelmetProvider>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <App />
+      </ThemeProvider>
+    </HelmetProvider>
+  );
+} catch (err) {
+  console.error("Fatal render failure", err);
+  rootEl.innerHTML = `
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui;padding:2rem;text-align:center">
+      <div>
+        <h1 style="font-size:1.25rem;margin-bottom:0.5rem">Something went wrong</h1>
+        <p style="color:#666;margin-bottom:1rem;font-size:0.875rem">The app failed to load. Try reloading or clearing your cache.</p>
+        <button onclick="location.reload()" style="padding:0.5rem 1rem;border:1px solid #5B8CFF;background:#5B8CFF;color:#fff;border-radius:6px;cursor:pointer;margin-right:0.5rem">Reload</button>
+        <button onclick="localStorage.clear();sessionStorage.clear();location.reload()" style="padding:0.5rem 1rem;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer">Clear cache & reload</button>
+      </div>
+    </div>`;
+}
+
