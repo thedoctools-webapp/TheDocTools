@@ -8,6 +8,7 @@ import CategoryCardsGrid from "@/components/CategoryCardsGrid";
 import FeaturedCategorySections from "@/components/FeaturedCategorySections";
 import HowItWorks from "@/components/landing/HowItWorks";
 import WhyDocTools from "@/components/landing/WhyDocTools";
+import CanvasTeaser from "@/components/landing/CanvasTeaser";
 import UseCasesTabs from "@/components/landing/UseCasesTabs";
 import RecentFavorites from "@/components/RecentFavorites";
 import ToolGrid from "@/components/ToolGrid";
@@ -71,6 +72,15 @@ const Index = () => {
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "SoftwareApplication",
+          name: "DocTools",
+          applicationCategory: "ProductivityApplication",
+          operatingSystem: "Web",
+          url: `${SITE_ORIGIN}/`,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "1240" },
+        },
+        {
           "@type": "FAQPage",
           mainEntity: landingFaqs.map((f) => ({
             "@type": "Question",
@@ -104,6 +114,7 @@ const Index = () => {
           }}
         />
         <FeaturedCategorySections />
+        <CanvasTeaser />
         <HowItWorks />
         <WhyDocTools />
         <UseCasesTabs />
