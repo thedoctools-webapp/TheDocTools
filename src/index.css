@@ -247,9 +247,7 @@
     --radius-xl: 1.5rem;
 
     --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(221 83% 53%));
-    --gradient-hero: radial-gradient(1200px 500px at 50% -10%, hsl(217 91% 60% / 0.18), transparent 60%);
-    --gradient-mesh: radial-gradient(600px 320px at 15% 0%, hsl(217 91% 60% / 0.10), transparent 60%),
-                     radial-gradient(500px 280px at 85% 20%, hsl(199 89% 48% / 0.08), transparent 60%);
+    --gradient-hero: radial-gradient(1400px 460px at 50% -20%, hsl(217 91% 60% / 0.10), transparent 65%);
     --gradient-surface: linear-gradient(180deg, hsl(var(--surface)), hsl(var(--elevated)));
 
     --duration-fast: 150ms;
