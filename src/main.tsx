@@ -1,7 +1,14 @@
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "next-themes";
 import { HelmetProvider } from "react-helmet-async";
+import { MotionConfig } from "framer-motion";
 import App from "./App.tsx";
+// Self-hosted fonts (replaces Google Fonts CDN)
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/700.css";
 import "./index.css";
 import { installErrorReporter } from "./lib/errorReporter";
 import { installGlobalErrorHandlers } from "./lib/logger";
@@ -39,7 +46,9 @@ try {
   createRoot(rootEl).render(
     <HelmetProvider>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <App />
+        <MotionConfig reducedMotion="user">
+          <App />
+        </MotionConfig>
       </ThemeProvider>
     </HelmetProvider>
   );
