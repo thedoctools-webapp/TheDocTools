@@ -61,7 +61,7 @@ const History = () => {
         title="History | DocTools"
         description="Your recent tool runs, kept locally in your browser. Nothing is uploaded, nothing is shared."
         canonical={`${SITE_ORIGIN}/history`}
-        noindex
+        
       />
       <Header />
       <main id="main" className="flex-1">
