@@ -3,7 +3,7 @@ import { Minimize2 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -79,7 +79,7 @@ const CompressPdf = () => {
   const savings = result ? Math.max(0, ((1 - result.length / originalSize) * 100)) : 0;
 
   return (
-    <ToolPageLayout title="Compress PDF" description="Reduce file size by re-rendering pages at lower quality" icon={Minimize2} colorClass="bg-tool-compress">
+    <ToolPageShell title="Compress PDF" description="Reduce file size by re-rendering pages at lower quality" icon={Minimize2} colorClass="bg-tool-compress">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Pages are re-rendered as compressed JPEGs" />
       )}
@@ -137,7 +137,7 @@ const CompressPdf = () => {
           <DownloadResult fileData={result} fileName={`compressed_${file?.name || "output.pdf"}`} onReset={handleReset} />
         </div>
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

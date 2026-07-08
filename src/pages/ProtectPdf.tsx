@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Lock, AlertTriangle } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -63,7 +63,7 @@ const ProtectPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Protect PDF" description="Add metadata password tag to your PDF" icon={Lock} colorClass="bg-tool-protect">
+    <ToolPageShell title="Protect PDF" description="Add metadata password tag to your PDF" icon={Lock} colorClass="bg-tool-protect">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />
       )}
@@ -104,7 +104,7 @@ const ProtectPdf = () => {
           <DownloadResult fileData={result} fileName={`tagged_${file?.name}`} onReset={handleReset} />
         </div>
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

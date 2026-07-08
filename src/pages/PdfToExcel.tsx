@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Table, Download, RotateCcw } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
@@ -84,7 +84,7 @@ const PdfToExcel = () => {
   const handleReset = () => { setFile(null); setExtractedData([]); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="PDF to Excel" description="Convert PDF tables to spreadsheets" icon={Table} colorClass="bg-tool-pdf-excel">
+    <ToolPageShell title="PDF to Excel" description="Convert PDF tables to spreadsheets" icon={Table} colorClass="bg-tool-pdf-excel">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll extract tabular data into a spreadsheet" />
       )}
@@ -115,7 +115,7 @@ const PdfToExcel = () => {
           </div>
         </div>
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

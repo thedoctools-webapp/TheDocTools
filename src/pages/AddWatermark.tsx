@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Droplets } from "lucide-react";
 import { PDFDocument, rgb, StandardFonts, degrees } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -72,7 +72,7 @@ const AddWatermark = () => {
   };
 
   return (
-    <ToolPageLayout title="Add Watermark" description="Stamp text or images on your PDFs" icon={Droplets} colorClass="bg-tool-watermark">
+    <ToolPageShell title="Add Watermark" description="Stamp text or images on your PDFs" icon={Droplets} colorClass="bg-tool-watermark">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />
       )}
@@ -100,7 +100,7 @@ const AddWatermark = () => {
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Adding watermark..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`watermarked_${file?.name}`} onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

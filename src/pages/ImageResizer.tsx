@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { Move, Download, Lock, Unlock, RotateCw } from "lucide-react";
 import { saveAs } from "file-saver";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -107,7 +107,7 @@ const ImageResizer = () => {
   };
 
   return (
-    <ToolPageLayout
+    <ToolPageShell
       title="Image Resizer"
       description="Resize images for social media platforms with one click. Instagram, YouTube, Twitter, LinkedIn & more."
       icon={Move}
@@ -206,7 +206,7 @@ const ImageResizer = () => {
           </div>
         )}
       </div>
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

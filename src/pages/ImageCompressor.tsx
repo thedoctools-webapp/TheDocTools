@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { Download, RotateCw, Minimize2 } from "lucide-react";
 import { saveAs } from "file-saver";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ImageCompare from "@/components/ImageCompare";
 import HowToUseSection from "@/components/HowToUseSection";
@@ -87,7 +87,7 @@ const ImageCompressor = () => {
   const savings = resultBlob && file ? Math.round((1 - resultBlob.size / file.size) * 100) : 0;
 
   return (
-    <ToolPageLayout title="Image Compressor" description="Compress images with quality presets, format selection, and before/after comparison" icon={Minimize2} colorClass="bg-tool-image-compress">
+    <ToolPageShell title="Image Compressor" description="Compress images with quality presets, format selection, and before/after comparison" icon={Minimize2} colorClass="bg-tool-image-compress">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" sublabel="Supports JPG, PNG, WebP and more" />
@@ -179,7 +179,7 @@ const ImageCompressor = () => {
         <FAQSection toolName="Image Compressor" />
         <RelatedToolsGrid currentToolHref="/image-compressor" />
       </div>
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

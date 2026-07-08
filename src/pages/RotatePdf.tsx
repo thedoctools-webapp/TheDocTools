@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { RotateCw } from "lucide-react";
 import { PDFDocument, degrees } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -76,7 +76,7 @@ const RotatePdf = () => {
   };
 
   return (
-    <ToolPageLayout
+    <ToolPageShell
       title="Rotate PDF"
       description="Rotate pages to the correct orientation"
       icon={RotateCw}
@@ -133,7 +133,7 @@ const RotatePdf = () => {
       {stage === "done" && result && (
         <DownloadResult fileData={result} fileName={`rotated_${file?.name || "output.pdf"}`} onReset={handleReset} />
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

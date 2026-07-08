@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Crop } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -60,7 +60,7 @@ const CropPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Crop PDF" description="Trim margins from your PDF pages" icon={Crop} colorClass="bg-tool-crop">
+    <ToolPageShell title="Crop PDF" description="Trim margins from your PDF pages" icon={Crop} colorClass="bg-tool-crop">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-6">
@@ -83,7 +83,7 @@ const CropPdf = () => {
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Cropping pages..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`cropped_${file?.name}`} onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

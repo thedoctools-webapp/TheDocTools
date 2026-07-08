@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FileInput } from "lucide-react";
 import mammoth from "mammoth";
 import { jsPDF } from "jspdf";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -72,7 +72,7 @@ const WordToPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Word to PDF" description="Convert Word documents to PDF format" icon={FileInput} colorClass="bg-tool-word-pdf">
+    <ToolPageShell title="Word to PDF" description="Convert Word documents to PDF format" icon={FileInput} colorClass="bg-tool-word-pdf">
       {stage === "upload" && (
         <FileUploadZone accept=".docx,.doc" onFilesSelected={handleFileSelected} label="Drop your Word document here" sublabel="Upload a .DOCX file to convert to PDF" />
       )}
@@ -80,7 +80,7 @@ const WordToPdf = () => {
       {stage === "done" && result && (
         <DownloadResult fileData={result} fileName={`${file?.name?.replace(/\.(docx?)/i, "") || "document"}.pdf`} onReset={handleReset} />
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

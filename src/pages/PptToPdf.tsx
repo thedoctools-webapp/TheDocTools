@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Presentation } from "lucide-react";
 import { jsPDF } from "jspdf";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -77,13 +77,13 @@ const PptToPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="PowerPoint to PDF" description="Convert PPTX presentations to PDF" icon={Presentation} colorClass="bg-tool-ppt-pdf">
+    <ToolPageShell title="PowerPoint to PDF" description="Convert PPTX presentations to PDF" icon={Presentation} colorClass="bg-tool-ppt-pdf">
       {stage === "upload" && (
         <FileUploadZone accept=".pptx" onFilesSelected={handleFileSelected} label="Drop your PowerPoint file here" sublabel="Upload a .PPTX file to convert" />
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting presentation to PDF..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`${file?.name?.replace(".pptx", "") || "presentation"}.pdf`} onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 
