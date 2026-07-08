@@ -514,6 +514,7 @@ const App = () => (
               <Route path="/tools" element={<AllTools />} />
               <Route path="/tools/:categorySlug" element={<ToolCategoryPage />} />
               <Route path="/workspace" element={<Workspace />} />
+              <Route path="/internal/design" element={<InternalDesign />} />
               {/* PDF Tools */}
               <Route path="/merge-pdf" element={<MergePdf />} />
               <Route path="/split-pdf" element={<SplitPdf />} />
