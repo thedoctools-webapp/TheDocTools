@@ -4,15 +4,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Plus, X, Upload, FileText, Image as ImageIcon, Type, Table2, File, Trash2 } from "lucide-react";
+import { Plus, X, Upload, FileText, Image as ImageIcon, Type, Table2, File, Trash2, Wrench } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import {
   hydrate, useCanvas, openFiles, closeDoc, activate, clearAll,
 } from "@/workspace/canvasStore";
-import type { DocKind } from "@/workspace/canvasStore";
+import type { DocKind, CanvasDoc } from "@/workspace/canvasStore";
 import { actionsFor } from "@/workspace/toolRail";
 import DocPreview from "@/workspace/DocPreview";
 
@@ -76,7 +77,7 @@ export default function Workspace() {
       >
         {/* Tab bar */}
         <div className="border-b bg-card/50 backdrop-blur">
-          <div className="flex items-center gap-1 px-3 py-2 overflow-x-auto">
+          <div className="flex items-center gap-1 px-3 py-2 overflow-x-auto snap-x snap-mandatory scrollbar-none [-webkit-overflow-scrolling:touch]">
             {tabs.map((t) => {
               const Icon = KIND_ICON[t.kind];
               const isActive = t.id === activeId;
@@ -84,7 +85,7 @@ export default function Workspace() {
                 <div
                   key={t.id}
                   className={cn(
-                    "group flex h-8 items-center gap-2 rounded-lg border px-3 text-[13px] cursor-pointer transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.32,0.72,0,1)] max-w-[220px] animate-in fade-in slide-in-from-right-1 motion-reduce:animate-none",
+                    "group flex h-8 items-center gap-2 rounded-lg border px-3 text-[13px] cursor-pointer transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.32,0.72,0,1)] max-w-[220px] snap-start shrink-0 animate-in fade-in slide-in-from-right-1 motion-reduce:animate-none",
                     isActive
                       ? "bg-background border-border shadow-xs text-foreground"
                       : "bg-transparent border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground",
@@ -131,11 +132,11 @@ export default function Workspace() {
         </div>
 
         {/* Body */}
-        <div className="flex-1 flex min-h-0">
+        <div className="flex-1 flex min-h-0 pb-[env(safe-area-inset-bottom)]">
           {/* Doc preview */}
           <section className="flex-1 min-w-0 p-4">
             {!hydrated ? (
-              <div className="h-full w-full rounded-md border bg-muted/20 animate-pulse" />
+              <div className="h-full w-full rounded-xl border bg-muted/20 animate-pulse" />
             ) : active ? (
               <DocPreview doc={active} />
             ) : (
@@ -143,51 +144,40 @@ export default function Workspace() {
             )}
           </section>
 
-          {/* Tool rail */}
+          {/* Tool rail | desktop */}
           <aside className="w-72 shrink-0 border-l bg-card/30 p-4 hidden lg:block overflow-y-auto">
-            <div className="mb-3">
-              <h2 className="text-sm font-semibold">Tools</h2>
-              <p className="text-xs text-muted-foreground">
-                {active ? `Actions available for ${active.kind}` : "Open a document to see actions"}
-              </p>
-            </div>
-            {active ? (
-              <div className="grid grid-cols-1 gap-1.5">
-                {actionsFor(active.kind).map((a) => (
-                  <Link
-                    key={a.href}
-                    to={a.href}
-                    className="flex items-center gap-2 rounded-md border border-transparent bg-muted/30 hover:bg-muted/60 hover:border-primary/30 px-3 py-2 text-sm transition-colors"
-                  >
-                    <a.icon className="h-4 w-4 text-primary" />
-                    <span>{a.label}</span>
-                  </Link>
-                ))}
-                {actionsFor(active.kind).length === 0 && (
-                  <p className="text-xs text-muted-foreground">No specialized tools yet for this file type. <Link to="/tools" className="underline">Browse all tools</Link>.</p>
-                )}
-              </div>
-            ) : (
-              <p className="text-xs text-muted-foreground">
-                Drag a file anywhere, or click Open.
-              </p>
-            )}
-
-            {active && (
-              <div className="mt-6 pt-4 border-t text-xs text-muted-foreground space-y-1">
-                <div><span className="text-foreground">Name</span> · {active.name}</div>
-                <div><span className="text-foreground">Type</span> · {active.mime || "unknown"}</div>
-                <div><span className="text-foreground">Size</span> · {formatSize(active.size)}</div>
-                <div className="pt-2 text-[11px]">Stored locally in your browser. Never uploaded.</div>
-              </div>
-            )}
+            <ToolRailBody active={active} />
           </aside>
         </div>
 
+        {/* Tool rail | mobile trigger */}
+        {active && (
+          <div className="lg:hidden fixed z-40 right-4 bottom-4 pb-[env(safe-area-inset-bottom)]">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button
+                  size="lg"
+                  className="h-12 rounded-full shadow-lg gap-2 pl-4 pr-5"
+                  aria-label={`Open tools for ${active.name}`}
+                >
+                  <Wrench className="h-4 w-4" /> Tools
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side="bottom"
+                className="rounded-t-2xl max-h-[75dvh] overflow-y-auto pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+              >
+                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-muted-foreground/30" aria-hidden="true" />
+                <ToolRailBody active={active} />
+              </SheetContent>
+            </Sheet>
+          </div>
+        )}
+
         {dragging && (
           <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-primary/10 backdrop-blur-sm">
-            <div className="rounded-xl border-2 border-dashed border-primary bg-background/90 px-8 py-6 text-center shadow-xl">
-              <Upload className="mx-auto h-8 w-8 text-primary mb-2" />
+            <div className="rounded-xl border border-dashed border-primary bg-background/90 px-8 py-6 text-center shadow-xl">
+              <Upload className="mx-auto h-8 w-8 text-primary mb-2" aria-hidden="true" />
               <p className="font-medium">Drop to open in Canvas</p>
               <p className="text-xs text-muted-foreground">Files stay local. Nothing uploads.</p>
             </div>
@@ -198,6 +188,50 @@ export default function Workspace() {
     </div>
   );
 }
+
+function ToolRailBody({ active }: { active: CanvasDoc | null }) {
+  return (
+    <>
+      <div className="mb-3">
+        <h2 className="text-sm font-semibold">Tools</h2>
+        <p className="text-xs text-muted-foreground">
+          {active ? `Actions available for ${active.kind}` : "Open a document to see actions"}
+        </p>
+      </div>
+      {active ? (
+        <div className="grid grid-cols-1 gap-1.5">
+          {actionsFor(active.kind).map((a) => (
+            <Link
+              key={a.href}
+              to={a.href}
+              className="flex min-h-11 items-center gap-2 rounded-lg border border-transparent bg-muted/30 hover:bg-muted/60 hover:border-primary/30 px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            >
+              <a.icon className="h-4 w-4 text-primary" aria-hidden="true" />
+              <span>{a.label}</span>
+            </Link>
+          ))}
+          {actionsFor(active.kind).length === 0 && (
+            <p className="text-xs text-muted-foreground">
+              No specialized tools yet for this file type. <Link to="/tools" className="underline">Browse all tools</Link>.
+            </p>
+          )}
+        </div>
+      ) : (
+        <p className="text-xs text-muted-foreground">Drag a file anywhere, or click Open.</p>
+      )}
+
+      {active && (
+        <div className="mt-6 pt-4 border-t text-xs text-muted-foreground space-y-1">
+          <div><span className="text-foreground">Name</span> · {active.name}</div>
+          <div><span className="text-foreground">Type</span> · {active.mime || "unknown"}</div>
+          <div><span className="text-foreground">Size</span> · {formatSize(active.size)}</div>
+          <div className="pt-2 text-[11px]">Stored locally in your browser. Never uploaded.</div>
+        </div>
+      )}
+    </>
+  );
+}
+
 
 function EmptyState({ onPick, dragging }: { onPick: () => void; dragging: boolean }) {
   return (
