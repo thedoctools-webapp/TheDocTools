@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import PdfThumbnailGrid from "@/components/PdfThumbnailGrid";
 import ProcessingView from "@/components/ProcessingView";
@@ -57,7 +57,7 @@ const RemovePages = () => {
   const handleReset = () => { setFile(null); setSelected(new Set()); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Remove Pages" description="Delete unwanted pages from your PDF" icon={Trash2} colorClass="bg-tool-remove">
+    <ToolPageShell specs={{ input: "PDF", output: "PDF", maxSize: "100 MB" }} title="Remove Pages" description="Delete unwanted pages from your PDF" icon={Trash2} colorClass="bg-tool-remove">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "select" && file && (
         <div className="space-y-6">
@@ -76,7 +76,7 @@ const RemovePages = () => {
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Removing pages..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`trimmed_${file?.name}`} onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

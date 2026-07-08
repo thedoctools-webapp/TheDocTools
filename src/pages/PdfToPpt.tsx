@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Presentation, Download, RotateCcw } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
@@ -79,7 +79,7 @@ const PdfToPpt = () => {
   const handleReset = () => { setFile(null); setImages([]); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="PDF to PowerPoint" description="Convert PDF to presentation slides" icon={Presentation} colorClass="bg-tool-pdf-ppt">
+    <ToolPageShell specs={{ input: "PDF", output: "PPTX", maxSize: "100 MB" }} title="PDF to PowerPoint" description="Convert PDF to presentation slides" icon={Presentation} colorClass="bg-tool-pdf-ppt">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Each page becomes a slide" />
       )}
@@ -102,7 +102,7 @@ const PdfToPpt = () => {
           </div>
         </div>
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

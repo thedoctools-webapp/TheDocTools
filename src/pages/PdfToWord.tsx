@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FileOutput } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import { Button } from "@/components/ui/button";
@@ -73,7 +73,7 @@ const PdfToWord = () => {
   };
 
   return (
-    <ToolPageLayout title="PDF to Word" description="Convert PDF files to editable documents" icon={FileOutput} colorClass="bg-tool-pdf-word">
+    <ToolPageShell specs={{ input: "PDF", output: "DOCX", maxSize: "100 MB" }} title="PDF to Word" description="Convert PDF files to editable documents" icon={FileOutput} colorClass="bg-tool-pdf-word">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll extract text into an editable document" />
       )}
@@ -101,7 +101,7 @@ const PdfToWord = () => {
           </div>
         </div>
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

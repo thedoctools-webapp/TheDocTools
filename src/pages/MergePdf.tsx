@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { Combine } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import SortableFileList from "@/components/SortableFileList";
 import ProcessingView from "@/components/ProcessingView";
@@ -60,7 +60,7 @@ const MergePdf = () => {
   };
 
   return (
-    <ToolPageLayout
+    <ToolPageShell specs={{ input: "PDF", output: "PDF", maxSize: "100 MB", batch: "20 files" }}
       title="Merge PDF"
       description="Combine multiple PDFs into one document"
       icon={Combine}
@@ -91,7 +91,7 @@ const MergePdf = () => {
       {stage === "done" && result && (
         <DownloadResult fileData={result} fileName="merged.pdf" onReset={handleReset} />
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 
