@@ -74,7 +74,7 @@ const JpgCompressor = () => {
       });
       const items: OutItem[] = batchOuts.map((o, i) => ({
         name: o.name,
-        blob: new Blob([o.data], { type: "image/jpeg" }),
+        blob: new Blob([o.data as BlobPart], { type: "image/jpeg" }),
         originalSize: files[i]?.size ?? 0,
       }));
       setOutputs(items);

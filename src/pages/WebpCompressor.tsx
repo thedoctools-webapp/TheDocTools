@@ -70,7 +70,7 @@ const WebpCompressor = () => {
         },
         onProgress: (pct, _i, name) => { setProgress(pct); setCurrentName(name); },
       });
-      const items: OutItem[] = batchOuts.map((o) => ({ name: o.name, blob: new Blob([o.data], { type: "image/webp" }) }));
+      const items: OutItem[] = batchOuts.map((o) => ({ name: o.name, blob: new Blob([o.data as BlobPart], { type: "image/webp" }) }));
       setOutputs(items);
       if (errors.length) toast.warning(`${errors.length} of ${files.length} file(s) failed`);
       if (items.length) toast.success(`Compressed ${items.length} file(s) to WebP`);
