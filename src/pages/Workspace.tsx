@@ -77,7 +77,7 @@ export default function Workspace() {
       >
         {/* Tab bar */}
         <div className="border-b bg-card/50 backdrop-blur">
-          <div className="flex items-center gap-1 px-3 py-2 overflow-x-auto">
+          <div className="flex items-center gap-1 px-3 py-2 overflow-x-auto snap-x snap-mandatory scrollbar-none [-webkit-overflow-scrolling:touch]">
             {tabs.map((t) => {
               const Icon = KIND_ICON[t.kind];
               const isActive = t.id === activeId;
