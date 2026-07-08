@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import Header from "./Header";
 import Footer from "./Footer";
 import SEOHead from "./SEOHead";
-import { getPageSEO } from "@/lib/seoConfig";
+import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { trackToolUsage } from "@/lib/trackToolUsage";
 
 interface ToolPageLayoutProps {
@@ -23,25 +23,41 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }
   const { pathname } = useLocation();
   const seo = getPageSEO(pathname);
   const cssVar = cssVarFromClass(colorClass);
+  const url = `${SITE_ORIGIN}${pathname}`;
 
   useEffect(() => {
     trackToolUsage(title);
   }, [title]);
 
+  // Combined @graph: SoftwareApplication + BreadcrumbList so a single
+  // JSON-LD block feeds every rich-result eligible schema for the page.
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: title,
-    description: seo.description,
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    url: `https://doctools.lovable.app${pathname}`,
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: title,
+        description: seo.description,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any",
+        url,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        publisher: { "@type": "Organization", name: "DocTools", url: SITE_ORIGIN },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "All Tools", item: `${SITE_ORIGIN}/tools` },
+          { "@type": "ListItem", position: 3, name: title, item: url },
+        ],
+      },
+    ],
   };
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <SEOHead title={seo.title} description={seo.description} canonical={`https://doctools.lovable.app${pathname}`} jsonLd={jsonLd} />
+      <SEOHead title={seo.title} description={seo.description} canonical={url} jsonLd={jsonLd} />
       <Header />
       <main id="main" className="flex-1">
         <div className="container max-w-3xl py-10">

@@ -1,6 +1,8 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import SEOHead from "@/components/SEOHead";
 
-const faqs = [
+// Exported so JSON-LD structured data on Index and this component stay in sync.
+export const landingFaqs = [
   { q: "Is DocTools really free?", a: "Yes. Every tool is free with no usage limits. We may add optional paid plans in the future for advanced features, but the core toolset will always stay free." },
   { q: "Are my files safe?", a: "Files never leave your device. All processing happens locally in your browser, so your data stays private by default." },
   { q: "Do I need to create an account?", a: "No account is required to use any tool. An account just lets you save favorites, sync history and access dashboards across devices." },
@@ -17,7 +19,7 @@ const LandingFAQ = () => (
         <p className="mt-3 text-muted-foreground">Everything you need to know about DocTools.</p>
       </div>
       <Accordion type="single" collapsible className="mt-10">
-        {faqs.map((f, i) => (
+        {landingFaqs.map((f, i) => (
           <AccordionItem key={i} value={`q-${i}`} className="border-b">
             <AccordionTrigger className="text-left text-base font-medium">{f.q}</AccordionTrigger>
             <AccordionContent className="text-sm text-muted-foreground">{f.a}</AccordionContent>
