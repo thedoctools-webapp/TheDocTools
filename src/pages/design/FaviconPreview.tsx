@@ -28,7 +28,7 @@ const FaviconPreview = () => {
               {[16, 32, 48, 64].map(size => (
                 <Card key={size} className="border-border/50 bg-card/50">
                   <CardContent className="p-4 flex flex-col items-center gap-2">
-                    <img src={previewUrl} alt="favicon" width={size} height={size} className="rounded" style={{ imageRendering: "pixelated" }} />
+                    <img src={previewUrl} alt="Favicon preview" width={size} height={size} className="rounded" style={{ imageRendering: "pixelated" }} />
                     <span className="text-xs text-muted-foreground">{size}x{size}</span>
                   </CardContent>
                 </Card>
@@ -38,7 +38,7 @@ const FaviconPreview = () => {
               <CardContent className="p-4">
                 <p className="text-sm text-muted-foreground mb-3">Browser Tab Preview</p>
                 <div className="flex items-center gap-2 bg-muted/50 rounded-lg px-3 py-2">
-                  <img src={previewUrl} alt="tab icon" width={16} height={16} />
+                  <img src={previewUrl} alt="Browser tab icon preview" width={16} height={16} />
                   <span className="text-sm text-foreground">My Website — Page Title</span>
                   <div className="ml-auto text-xs text-muted-foreground">×</div>
                 </div>

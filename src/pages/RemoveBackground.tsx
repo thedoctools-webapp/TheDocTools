@@ -127,7 +127,7 @@ const RemoveBackground = () => {
               <Card className="border-border/50 bg-card/50 overflow-hidden">
                 <CardContent className="p-4">
                   <p className="text-xs font-medium text-muted-foreground mb-2">Original</p>
-                  <img src={previewUrl!} alt="Original" className="w-full rounded-lg object-contain max-h-72" />
+                  <img src={previewUrl!} alt="Original image with background" className="w-full rounded-lg object-contain max-h-72" />
                 </CardContent>
               </Card>
               <Card className="border-border/50 bg-card/50 overflow-hidden">
@@ -135,7 +135,7 @@ const RemoveBackground = () => {
                   <p className="text-xs font-medium text-muted-foreground mb-2">Result</p>
                   {resultUrl ? (
                     <div className="rounded-lg overflow-hidden max-h-72 flex items-center justify-center" style={{ backgroundImage: "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, transparent 0% 50%)", backgroundSize: "16px 16px" }}>
-                      <img src={resultUrl} alt="Result" className="w-full object-contain max-h-72" />
+                      <img src={resultUrl} alt="Image with background removed" className="w-full object-contain max-h-72" />
                     </div>
                   ) : (
                     <div className="flex items-center justify-center h-72 rounded-lg bg-muted text-muted-foreground text-sm">
