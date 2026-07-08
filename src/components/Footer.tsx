@@ -160,7 +160,13 @@ const Footer = () => {
               All systems operational
             </Link>
             <span aria-hidden>|</span>
-            <span>Made for the web</span>
+            <span>
+              Press{" "}
+              <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-foreground">
+                ?
+              </kbd>{" "}
+              for shortcuts
+            </span>
             <span aria-hidden>|</span>
             <span>v1.0</span>
           </div>
