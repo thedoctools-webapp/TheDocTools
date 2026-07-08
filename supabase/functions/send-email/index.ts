@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
       .from("user_roles")
       .select("role")
       .eq("user_id", claims.claims.sub);
-    const roles = (roleRows ?? []).map((r: any) => r.role);
+    const roles = (roleRows ?? []).map((r: { role: string }) => r.role);
     if (!roles.some((r: string) => ["admin", "super_admin", "marketing_manager"].includes(r))) {
       return new Response(JSON.stringify({ error: "forbidden" }), {
         status: 403,

@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
 
-  let event: any = {};
+  let event: Record<string, unknown> = {};
   try { event = JSON.parse(raw); } catch { /* ignore */ }
 
   await supabase.from("audit_logs").insert({
