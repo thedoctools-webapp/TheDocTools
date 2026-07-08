@@ -21,6 +21,60 @@ const toolsWithCategory: ScoredTool[] = (() => {
   return out.filter((t) => (seen.has(t.href) ? false : (seen.add(t.href), true)));
 })();
 
+// Verb + intent synonyms | maps colloquial phrasing to canonical tool tags.
+// Small, hand-tuned. Keep tokens lowercase, no punctuation.
+const SYNONYMS: Record<string, string[]> = {
+  shrink: ["compress"],
+  smaller: ["compress"],
+  reduce: ["compress"],
+  minify: ["compress"],
+  combine: ["merge"],
+  join: ["merge"],
+  concat: ["merge"],
+  concatenate: ["merge"],
+  divide: ["split"],
+  separate: ["split"],
+  turn: ["convert"],
+  change: ["convert"],
+  transform: ["convert"],
+  export: ["convert"],
+  spin: ["rotate"],
+  flip: ["rotate"],
+  lock: ["protect", "password"],
+  unlock: ["remove password"],
+  decrypt: ["unlock"],
+  encrypt: ["protect"],
+  sign: ["signature"],
+  esign: ["signature"],
+  blackout: ["redact"],
+  hide: ["redact"],
+  crop: ["trim"],
+  ocr: ["extract text", "scan"],
+  read: ["ocr"],
+  screenshot: ["capture"],
+  pdfa: ["archive"],
+  watermark: ["stamp"],
+  qr: ["qr code"],
+  bg: ["background", "remove background"],
+  gif: ["animated"],
+  heic: ["iphone"],
+};
+
+function expandQuery(q: string): string {
+  const lower = q.toLowerCase().trim();
+  const tokens = lower.split(/\s+/).filter(Boolean);
+  const extras = new Set<string>();
+  for (const t of tokens) {
+    for (const syn of SYNONYMS[t] ?? []) extras.add(syn);
+  }
+  // Multi-word intents ("make smaller", "get rid of")
+  if (/\b(make|get|is)\b/.test(lower)) {
+    if (/small|tiny|less/.test(lower)) extras.add("compress");
+    if (/gone|rid|off/.test(lower)) extras.add("remove");
+  }
+  return extras.size ? `${q} ${Array.from(extras).join(" ")}` : q;
+}
+
 const fuse = new Fuse(toolsWithCategory, {
   keys: [
     { name: "title", weight: 0.5 },
@@ -38,8 +92,9 @@ export function useToolSearch(query: string, limit = 40): ScoredTool[] {
   return useMemo(() => {
     const q = query.trim();
     if (!q) return toolsWithCategory.slice(0, limit);
+    const expanded = expandQuery(q);
     return fuse
-      .search(q, { limit })
+      .search(expanded, { limit })
       .map((r) => ({ ...r.item, score: r.score }));
   }, [query, limit]);
 }

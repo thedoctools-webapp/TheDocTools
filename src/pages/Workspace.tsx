@@ -9,9 +9,14 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import {
-  hydrate, useCanvas, openFiles, closeDoc, activate, clearAll,
+  hydrate, useCanvas, openFiles, closeDoc, commitClose, restoreDoc, activate, clearAll,
 } from "@/workspace/canvasStore";
 import type { DocKind, CanvasDoc } from "@/workspace/canvasStore";
 import { actionsFor } from "@/workspace/toolRail";
@@ -99,7 +104,22 @@ export default function Workspace() {
                   <span className="truncate">{t.name}</span>
                   <button
                     aria-label={`Close ${t.name}`}
-                    onClick={(e) => { e.stopPropagation(); closeDoc(t.id); }}
+                    onClick={async (e) => {
+                      e.stopPropagation();
+                      const { doc, index } = await closeDoc(t.id);
+                      if (!doc) return;
+                      const commitTimer = window.setTimeout(() => { commitClose(doc.id); }, 30000);
+                      toast(`Closed "${doc.name}"`, {
+                        duration: 8000,
+                        action: {
+                          label: "Undo",
+                          onClick: () => {
+                            window.clearTimeout(commitTimer);
+                            restoreDoc(doc, index);
+                          },
+                        },
+                      });
+                    }}
                     className="ml-0.5 grid h-5 w-5 place-items-center rounded-md opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-opacity"
                   >
                     <X className="h-3 w-3" />
@@ -124,9 +144,32 @@ export default function Workspace() {
               onChange={(e) => e.target.files && openFiles(e.target.files)}
             />
             {tabs.length > 0 && (
-              <Button variant="ghost" size="sm" className="ml-auto text-muted-foreground gap-1" onClick={() => clearAll()}>
-                <Trash2 className="h-4 w-4" /> Clear all
-              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="ghost" size="sm" className="ml-auto text-muted-foreground gap-1">
+                    <Trash2 className="h-4 w-4" /> Clear all
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Close all {tabs.length} document{tabs.length === 1 ? "" : "s"}?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This clears every open tab and removes the stored file blobs from your browser. This action cannot be undone.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={async () => {
+                        await clearAll();
+                        toast.success("Canvas cleared");
+                      }}
+                    >
+                      Clear all
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             )}
           </div>
         </div>

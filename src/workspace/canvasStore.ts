@@ -95,12 +95,29 @@ export async function openFiles(files: FileList | File[]) {
   return added;
 }
 
+// Soft-close: remove tab from state but retain blob for undo window.
+// Caller schedules commitClose(id) after the undo timeout, or calls
+// restoreDoc(id) to bring it back.
 export async function closeDoc(id: string) {
+  const closed = state.tabs.find((t) => t.id === id) ?? null;
+  const closedIndex = state.tabs.findIndex((t) => t.id === id);
   const tabs = state.tabs.filter((t) => t.id !== id);
   const activeId =
     state.activeId === id ? (tabs[tabs.length - 1]?.id ?? null) : state.activeId;
   setState({ tabs, activeId });
+  await persist();
+  return { doc: closed, index: closedIndex };
+}
+
+export async function commitClose(id: string) {
   await del(BLOB_PREFIX + id);
+}
+
+export async function restoreDoc(doc: CanvasDoc, index: number) {
+  if (state.tabs.some((t) => t.id === doc.id)) return;
+  const clamped = Math.max(0, Math.min(index, state.tabs.length));
+  const tabs = [...state.tabs.slice(0, clamped), doc, ...state.tabs.slice(clamped)];
+  setState({ tabs, activeId: doc.id });
   await persist();
 }
 
