@@ -22,6 +22,7 @@ const SearchResults = lazy(() => import("./pages/SearchResults"));
 const AllTools = lazy(() => import("./pages/AllTools"));
 const ToolCategoryPage = lazy(() => import("./pages/ToolCategoryPage"));
 const Workspace = lazy(() => import("./pages/Workspace"));
+const InternalDesign = lazy(() => import("./pages/InternalDesign"));
 const MergePdf = lazy(() => import("./pages/MergePdf"));
 const SplitPdf = lazy(() => import("./pages/SplitPdf"));
 const CompressPdf = lazy(() => import("./pages/CompressPdf"));
