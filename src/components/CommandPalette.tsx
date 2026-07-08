@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/command";
 import { Clock, ArrowRight } from "lucide-react";
 import { useToolSearch, getRecentTools, pushRecentTool } from "@/hooks/useToolSearch";
+import { trackEvent } from "@/lib/analytics";
 
 const CommandPalette = () => {
   const [open, setOpen] = useState(false);
