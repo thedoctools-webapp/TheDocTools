@@ -76,8 +76,20 @@ const Pricing = () => {
     }));
   }, [features, plans, planFeatures]);
 
+  const seo = getPageSEO("/pricing");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
+      <SEOHead title={seo.title} description={seo.description} canonical={`${SITE_ORIGIN}/pricing`} jsonLd={jsonLd} />
       <Header />
       <main className="flex-1">
         {/* Hero */}
