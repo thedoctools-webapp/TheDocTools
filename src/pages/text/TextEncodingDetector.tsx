@@ -13,7 +13,9 @@ const TextEncodingDetector = () => (
     inputPlaceholder="Paste text to analyze encoding..."
     actionLabel="Analyze Encoding"
     process={(input) => {
+      // eslint-disable-next-line no-control-regex
       const hasUtf8Multi = /[^\x00-\x7F]/.test(input);
+      // eslint-disable-next-line no-control-regex
       const hasAsciiOnly = /^[\x00-\x7F]*$/.test(input);
       const hasBom = input.charCodeAt(0) === 0xFEFF;
       const lines = [

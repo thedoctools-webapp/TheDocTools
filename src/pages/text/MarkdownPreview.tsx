@@ -6,7 +6,7 @@ import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 
 const md = (src: string) => {
-  let h = src
+  const h = src
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/^### (.*)$/gm, '<h3 class="text-lg font-semibold mt-3">$1</h3>')
     .replace(/^## (.*)$/gm, '<h2 class="text-xl font-bold mt-4">$1</h2>')
