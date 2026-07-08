@@ -1,74 +1,113 @@
 import { useState } from "react";
 import { Zap } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
-import { Button } from "@/components/ui/button";
+import DownloadZipResult from "@/components/DownloadZipResult";
 import { useToolRun } from "@/hooks/useToolRun";
+import { runBatch } from "@/lib/batchProcess";
+import { toast } from "sonner";
 
 type Stage = "upload" | "processing" | "done";
 
 const OptimizePdf = () => {
   const { run } = useToolRun("optimize-pdf");
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
-  const [result, setResult] = useState<Uint8Array | null>(null);
-  const [originalSize, setOriginalSize] = useState(0);
+  const [message, setMessage] = useState("Optimizing your PDFs...");
+  const [outputs, setOutputs] = useState<{ name: string; data: Uint8Array }[]>([]);
+  const [originalTotal, setOriginalTotal] = useState(0);
 
-  const handleFileSelected = async (files: File[]) => {
-    const f = files[0];
-    if (!f) return;
-    setFile(f);
-    setOriginalSize(f.size);
+  const handleFilesSelected = async (incoming: File[]) => {
+    if (incoming.length === 0) return;
+    setFiles(incoming);
+    const totalBytes = incoming.reduce((s, f) => s + f.size, 0);
+    setOriginalTotal(totalBytes);
     setStage("processing");
-    setProgress(10);
+    setProgress(0);
 
-    const out = await run(async () => {
-      const bytes = new Uint8Array(await f.arrayBuffer());
-      setProgress(30);
-      const srcDoc = await PDFDocument.load(bytes);
-      const newDoc = await PDFDocument.create();
-      const pages = await newDoc.copyPages(srcDoc, srcDoc.getPageIndices());
-      pages.forEach((p) => newDoc.addPage(p));
-      setProgress(70);
-      return await newDoc.save({ useObjectStreams: true });
-    }, { bytesIn: f.size, errorToast: "Failed to optimize this PDF" });
+    const result = await run(async () => {
+      return runBatch({
+        files: incoming,
+        onProgress: (pct, i, name) => {
+          setProgress(pct);
+          setMessage(`Optimizing ${i + 1} of ${incoming.length} · ${name}`);
+        },
+        process: async (f) => {
+          const bytes = new Uint8Array(await f.arrayBuffer());
+          const srcDoc = await PDFDocument.load(bytes);
+          const newDoc = await PDFDocument.create();
+          const pages = await newDoc.copyPages(srcDoc, srcDoc.getPageIndices());
+          pages.forEach((p) => newDoc.addPage(p));
+          const data = await newDoc.save({ useObjectStreams: true });
+          return { name: `optimized_${f.name}`, data };
+        },
+      });
+    }, { bytesIn: totalBytes, errorToast: "Failed to optimize PDFs" });
 
-    if (out) {
-      setResult(out);
-      setProgress(100);
-      setStage("done");
-    } else {
-      setStage("upload");
+    if (!result) { setStage("upload"); return; }
+    if (result.errors.length > 0) {
+      toast.warning(`${result.errors.length} file${result.errors.length === 1 ? "" : "s"} failed`, {
+        description: result.errors.map((e) => e.file.name).join(", "),
+      });
     }
+    if (result.outputs.length === 0) { setStage("upload"); return; }
+    setOutputs(result.outputs);
+    setStage("done");
   };
 
-  const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setOriginalSize(0); };
+  const handleReset = () => { setFiles([]); setOutputs([]); setStage("upload"); setOriginalTotal(0); };
+
+  const optimizedTotal = outputs.reduce((s, o) => s + o.data.length, 0);
 
   return (
-    <ToolPageLayout title="Optimize PDF" description="Optimize PDF for fast web viewing" icon={Zap} colorClass="bg-role-document">
-      {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Optimize for web and reduce file size" />}
-      {stage === "processing" && <ProcessingView progress={progress} message="Optimizing your PDF..." />}
-      {stage === "done" && result && (
+    <ToolPageShell
+      title="Optimize PDF"
+      description="Optimize PDFs for fast web viewing"
+      icon={Zap}
+      colorClass="bg-role-document"
+      specs={{ input: "PDF", output: "PDF", maxSize: "100 MB", batch: "20 files" }}
+    >
+      {stage === "upload" && (
+        <FileUploadZone
+          accept=".pdf"
+          multiple
+          maxFiles={20}
+          onFilesSelected={handleFilesSelected}
+          label="Drop your PDF files here"
+          sublabel="Optimize for web and reduce file size"
+        />
+      )}
+      {stage === "processing" && <ProcessingView progress={progress} message={message} />}
+      {stage === "done" && outputs.length > 0 && (
         <div className="space-y-4">
           <div className="flex justify-center gap-6 text-center">
             <div>
               <p className="text-xs text-muted-foreground">Original</p>
-              <p className="font-display text-lg font-semibold text-foreground">{(originalSize / 1024).toFixed(0)} KB</p>
+              <p className="font-display text-lg font-semibold text-foreground">{(originalTotal / 1024).toFixed(0)} KB</p>
             </div>
             <div className="text-2xl text-muted-foreground">→</div>
             <div>
               <p className="text-xs text-muted-foreground">Optimized</p>
-              <p className="font-display text-lg font-semibold text-primary">{(result.length / 1024).toFixed(0)} KB</p>
+              <p className="font-display text-lg font-semibold text-primary">{(optimizedTotal / 1024).toFixed(0)} KB</p>
             </div>
           </div>
-          <DownloadResult fileData={result} fileName={`optimized_${file?.name}`} onReset={handleReset} />
+          {outputs.length === 1 ? (
+            <DownloadResult fileData={outputs[0].data} fileName={outputs[0].name} onReset={handleReset} />
+          ) : (
+            <DownloadZipResult
+              files={outputs}
+              onReset={handleReset}
+              toolName="Optimize PDF"
+              inputNames={files.map((f) => f.name)}
+            />
+          )}
         </div>
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 
