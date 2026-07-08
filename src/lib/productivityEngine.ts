@@ -539,7 +539,7 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
           .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
           .replace(/\*(.+?)\*/g, "<em>$1</em>")
           .replace(/`(.+?)`/g, "<code>$1</code>")
-          .replace(/^\- (.+)$/gm, "<li>$1</li>")
+          .replace(/^- (.+)$/gm, "<li>$1</li>")
           .replace(/\n/g, "<br>");
         return html;
       },

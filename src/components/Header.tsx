@@ -158,10 +158,10 @@ const Header = () => {
           <div className="flex items-center gap-1 lg:hidden">
             <button
               onClick={openPalette}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:bg-accent md:hidden"
-              aria-label="Search"
+              className="flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-accent md:hidden"
+              aria-label="Search tools"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-4 w-4" aria-hidden="true" />
             </button>
             <div className="hidden md:block">
               <ThemeSwitcher />

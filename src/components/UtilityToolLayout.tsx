@@ -17,7 +17,7 @@ const UtilityToolLayout = ({ title, description, icon: Icon, colorClass, childre
   const { pathname } = useLocation();
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead title={`${title} | DocTools`} description={description} canonical={`https://doctools.lovable.app${pathname}`} />
       <Header />
       <main className="flex-1">

@@ -10,16 +10,24 @@ interface ProcessingViewProps {
 const ProcessingView = ({ progress, message = "Processing your PDF..." }: ProcessingViewProps) => {
   return (
     <motion.div
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       className="flex flex-col items-center gap-6 py-12"
     >
-      <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}>
+      <motion.div
+        aria-hidden="true"
+        animate={{ rotate: 360 }}
+        transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}
+      >
         <Loader2 className="h-12 w-12 text-primary" />
       </motion.div>
       <div className="w-full max-w-xs space-y-2">
-        <Progress value={progress} className="h-2" />
+        <Progress value={progress} className="h-2" aria-label={`${message} ${Math.round(progress)}% complete`} />
         <p className="text-center text-sm text-muted-foreground">{message}</p>
+        <span className="sr-only">{Math.round(progress)} percent complete</span>
       </div>
     </motion.div>
   );

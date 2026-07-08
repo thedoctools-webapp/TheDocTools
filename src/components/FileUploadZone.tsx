@@ -81,6 +81,10 @@ const FileUploadZone = ({
   return (
     <div className="space-y-3">
       <motion.div
+        role="button"
+        tabIndex={0}
+        aria-label={label}
+        aria-describedby="file-upload-hint"
         onDragOver={(e) => {
           e.preventDefault();
           setIsDragging(true);
@@ -88,10 +92,16 @@ const FileUploadZone = ({
         onDragLeave={() => setIsDragging(false)}
         onDrop={onDrop}
         onClick={() => inputRef.current?.click()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         whileHover={{ scale: 1.005 }}
         whileTap={{ scale: 0.995 }}
         className={cn(
-          "group relative flex cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-12 md:p-16 transition-all duration-200",
+          "group relative flex cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-12 md:p-16 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           isDragging
             ? "border-primary bg-primary/5 scale-[1.01]"
             : "border-border hover:border-primary/50 hover:bg-muted/30"
@@ -103,6 +113,8 @@ const FileUploadZone = ({
           accept={accept}
           multiple={multiple}
           className="hidden"
+          aria-hidden="true"
+          tabIndex={-1}
           onChange={(e) => handleFiles(e.target.files)}
           capture={isImage ? "environment" : undefined}
         />
@@ -124,11 +136,11 @@ const FileUploadZone = ({
 
         <div className="text-center">
           <p className="text-lg font-semibold text-foreground">{label}</p>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p id="file-upload-hint" className="mt-1 text-sm text-muted-foreground">
             {sublabel || `or click to browse · Max ${maxSizeMB}MB per file`}
           </p>
           <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground/60">
-            <Clipboard className="h-3 w-3" />
+            <Clipboard className="h-3 w-3" aria-hidden="true" />
             Paste from clipboard supported
           </p>
         </div>

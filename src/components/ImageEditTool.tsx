@@ -106,6 +106,8 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
         setResultUrl(URL.createObjectURL(blob));
       }
     });
+    // resultUrl intentionally omitted: including it would create a new object URL on every revoke and thrash memory.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [values, file, processImage]);
 
   const updateValue = (key: string, val: number) => {

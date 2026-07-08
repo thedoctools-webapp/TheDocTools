@@ -55,6 +55,8 @@ const Index = () => {
       }, 120);
       return () => window.clearTimeout(id);
     }
+    // Only runs once on mount to honor an initial ?category= deep link; subsequent param changes are handled by the other effect above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const scrollToTools = () => {
