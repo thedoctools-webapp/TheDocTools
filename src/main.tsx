@@ -11,6 +11,17 @@ installErrorReporter();
 installGlobalErrorHandlers();
 installDiagnostics();
 
+// Cache-busting: purge any stale service workers & caches from prior deploys
+// (a common cause of "blank white page" after updates).
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then((regs) => {
+    regs.forEach((r) => r.unregister().catch(() => {}));
+  }).catch(() => {});
+}
+if ("caches" in window) {
+  caches.keys().then((keys) => keys.forEach((k) => caches.delete(k).catch(() => {}))).catch(() => {});
+}
+
 // Chunk-load recovery: hard-reload once when a stale bundle is referenced.
 window.addEventListener("error", (e) => {
   const msg = e.message || "";
