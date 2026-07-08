@@ -15,6 +15,7 @@ interface Entry {
 
 const staticRoutes: Entry[] = [
   { path: "/", changefreq: "daily", priority: "1.0" },
+  { path: "/tools", changefreq: "weekly", priority: "0.9" },
   { path: "/pricing", changefreq: "monthly", priority: "0.7" },
   { path: "/docs", changefreq: "weekly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.7" },

@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Check, Minus, Shield, Zap, Users } from "lucide-react";
 import { motion } from "framer-motion";
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { usePlansCatalog, formatFeatureValue } from "@/hooks/usePlans";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
 type Billing = "monthly" | "yearly";
 
@@ -74,8 +76,20 @@ const Pricing = () => {
     }));
   }, [features, plans, planFeatures]);
 
+  const seo = getPageSEO("/pricing");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
+      <SEOHead title={seo.title} description={seo.description} canonical={`${SITE_ORIGIN}/pricing`} jsonLd={jsonLd} />
       <Header />
       <main className="flex-1">
         {/* Hero */}

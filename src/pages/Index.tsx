@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, lazy, Suspense, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -11,10 +11,12 @@ import WhyDocTools from "@/components/landing/WhyDocTools";
 import UseCasesTabs from "@/components/landing/UseCasesTabs";
 import RecentFavorites from "@/components/RecentFavorites";
 import ToolGrid from "@/components/ToolGrid";
-import LandingFAQ from "@/components/landing/LandingFAQ";
+import LandingFAQ, { landingFaqs } from "@/components/landing/LandingFAQ";
 import CtaBanner from "@/components/landing/CtaBanner";
 import Footer from "@/components/Footer";
 import HealthCheckStrip from "@/components/HealthCheckStrip";
+import SEOHead from "@/components/SEOHead";
+import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { prefetchPopularTools } from "@/lib/prefetch";
 const CommandPalette = lazy(() => import("@/components/CommandPalette"));
 
@@ -63,8 +65,27 @@ const Index = () => {
     document.getElementById("tools")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const seo = getPageSEO("/");
+  const jsonLd = useMemo(
+    () => ({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "FAQPage",
+          mainEntity: landingFaqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    }),
+    []
+  );
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
+      <SEOHead title={seo.title} description={seo.description} canonical={`${SITE_ORIGIN}/`} jsonLd={jsonLd} />
       <Header />
       {paletteReady && (
         <Suspense fallback={null}>
