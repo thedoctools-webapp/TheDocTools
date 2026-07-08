@@ -21,7 +21,7 @@ const WcagColorPair = () => {
     const c = which === "fg" ? fg : bg;
     const { h, s, l } = hexToHsl(c);
     const next = hslToHex(h, s, Math.max(0, Math.min(100, l + dir * 5)));
-    which === "fg" ? setFg(next) : setBg(next);
+    if (which === "fg") setFg(next); else setBg(next);
   };
 
   return (
