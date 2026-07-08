@@ -92,8 +92,8 @@ _Pending audit._
 ### Developer (106/106 via DevToolLayout)
 All Developer pages routed through `DevToolLayout` now emit `tool.start/success/error` telemetry via `useToolRun`, with consistent error toasts and `bytesIn` tracking derived from the input text size. Instrumentation is centralized in the layout so no per-page edits are required.
 
-### Productivity (0/n)
-_Pending audit._
+### Productivity (37/37 via ProductivityToolPage)
+All Productivity pages route through `ProductivityToolPage`, now emitting `tool.start/success/error` telemetry via `useToolRun`. Instrumentation is centralized; no per-page edits required. `bytesIn` derived from serialized input size.
 
 ## Notes
 
