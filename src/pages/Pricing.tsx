@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Check, Minus, Shield, Zap, Users } from "lucide-react";
 import { motion } from "framer-motion";
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { usePlansCatalog, formatFeatureValue } from "@/hooks/usePlans";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
 type Billing = "monthly" | "yearly";
 

@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { useBlogCategories, useBlogPosts } from "@/hooks/useBlog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
 const FALLBACK_IMG =
   "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&h=500&fit=crop";
@@ -22,8 +24,19 @@ const Blog = () => {
     [categories]
   );
 
+  const seo = getPageSEO("/blog");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: seo.title,
+    description: seo.description,
+    url: `${SITE_ORIGIN}/blog`,
+    publisher: { "@type": "Organization", name: "DocTools", url: SITE_ORIGIN },
+  };
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
+      <SEOHead title={seo.title} description={seo.description} canonical={`${SITE_ORIGIN}/blog`} jsonLd={jsonLd} />
       <Header />
       <main className="flex-1 py-12">
         <div className="container max-w-6xl">
