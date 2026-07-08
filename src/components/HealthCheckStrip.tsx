@@ -1,0 +1,94 @@
+import { useEffect, useState, useCallback } from "react";
+import { RefreshCw, CheckCircle2, AlertCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+
+type CheckStatus = "ok" | "down" | "checking";
+type Check = { name: string; status: CheckStatus; detail?: string };
+
+const CACHE_KEY = "doctools:health";
+const TTL = 60_000;
+
+const runChecks = async (): Promise<Check[]> => {
+  const results: Check[] = [];
+  // seo_metadata anon read
+  try {
+    const { error } = await supabase.from("seo_metadata").select("path").eq("is_active", true).limit(1);
+    results.push({ name: "SEO metadata", status: error ? "down" : "ok", detail: error?.message });
+  } catch (e) {
+    results.push({ name: "SEO metadata", status: "down", detail: (e as Error).message });
+  }
+  // public config
+  try {
+    const { error } = await supabase.rpc("get_public_config", { _key: "site" });
+    results.push({ name: "Site config", status: error ? "down" : "ok", detail: error?.message });
+  } catch (e) {
+    results.push({ name: "Site config", status: "down", detail: (e as Error).message });
+  }
+  // static asset
+  try {
+    const res = await fetch("/manifest.json", { cache: "no-store" });
+    results.push({ name: "Static assets", status: res.ok ? "ok" : "down", detail: res.ok ? undefined : `HTTP ${res.status}` });
+  } catch (e) {
+    results.push({ name: "Static assets", status: "down", detail: (e as Error).message });
+  }
+  return results;
+};
+
+const HealthCheckStrip = () => {
+  const [checks, setChecks] = useState<Check[] | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const run = useCallback(async (force = false) => {
+    if (!force) {
+      try {
+        const raw = sessionStorage.getItem(CACHE_KEY);
+        if (raw) {
+          const { at, checks } = JSON.parse(raw);
+          if (Date.now() - at < TTL) { setChecks(checks); return; }
+        }
+      } catch {}
+    }
+    setLoading(true);
+    const result = await runChecks();
+    setLoading(false);
+    setChecks(result);
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), checks: result })); } catch {}
+  }, []);
+
+  useEffect(() => { run(); }, [run]);
+
+  if (!checks || checks.every((c) => c.status === "ok")) return null;
+
+  return (
+    <div className="mx-auto my-4 max-w-3xl rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm">
+      <div className="mb-2 flex items-center justify-between">
+        <div className="flex items-center gap-2 font-medium">
+          <AlertCircle className="h-4 w-4 text-destructive" />
+          Some services are degraded
+        </div>
+        <button
+          onClick={() => run(true)}
+          disabled={loading}
+          className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+        >
+          <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} /> Retry
+        </button>
+      </div>
+      <ul className="space-y-1 text-xs">
+        {checks.map((c) => (
+          <li key={c.name} className="flex items-center gap-2">
+            {c.status === "ok" ? (
+              <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
+            ) : (
+              <AlertCircle className="h-3.5 w-3.5 text-destructive" />
+            )}
+            <span className="font-medium">{c.name}</span>
+            {c.detail && <span className="text-muted-foreground truncate">| {c.detail}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default HealthCheckStrip;

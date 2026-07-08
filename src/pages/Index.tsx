@@ -14,6 +14,7 @@ import ToolGrid from "@/components/ToolGrid";
 import LandingFAQ from "@/components/landing/LandingFAQ";
 import CtaBanner from "@/components/landing/CtaBanner";
 import Footer from "@/components/Footer";
+import HealthCheckStrip from "@/components/HealthCheckStrip";
 import { prefetchPopularTools } from "@/lib/prefetch";
 const CommandPalette = lazy(() => import("@/components/CommandPalette"));
 
@@ -70,6 +71,7 @@ const Index = () => {
       )}
       <main id="main" className="flex-1">
         <HeroSection />
+        <HealthCheckStrip />
         <StatsStrip />
         <PopularToolsRow />
         <CategoryCardsGrid

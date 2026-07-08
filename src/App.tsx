@@ -10,6 +10,8 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminRoute from "@/components/AdminRoute";
 import SeoOverrides from "@/components/SeoOverrides";
 import SkipToContent from "@/components/SkipToContent";
+import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
+const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
 // Eager load the main page
 import Index from "./pages/Index";
@@ -961,10 +963,12 @@ const App = () => (
               {/* Legacy */}
               <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
+              <Route path="/admin/debug" element={<AdminRoute><AdminDebug /></AdminRoute>} />
 
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          <DiagnosticsOverlay />
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
