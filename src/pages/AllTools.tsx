@@ -1,20 +1,46 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { categories, ToolDef } from "@/lib/toolCategories";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
+// Facet definitions map user-friendly filters to the underlying tag/href
+// signals baked into toolCategories. Each predicate returns true when a
+// tool belongs to the facet.
+type Facet = { id: string; label: string; match: (t: ToolDef) => boolean };
+
+const FILE_TYPE_FACETS: Facet[] = [
+  { id: "pdf", label: "PDF", match: (t) => t.tags.includes("pdf") || t.href.includes("pdf") },
+  { id: "image", label: "Image", match: (t) => t.tags.some((x) => ["image", "jpg", "png", "webp", "heic", "svg", "gif", "bmp"].includes(x)) },
+  { id: "word", label: "Word", match: (t) => t.tags.some((x) => ["word", "docx"].includes(x)) },
+  { id: "excel", label: "Excel", match: (t) => t.tags.some((x) => ["excel", "xlsx", "csv", "spreadsheet"].includes(x)) },
+  { id: "ppt", label: "PowerPoint", match: (t) => t.tags.some((x) => ["powerpoint", "pptx", "presentation"].includes(x)) },
+  { id: "text", label: "Text", match: (t) => t.tags.some((x) => ["text", "txt", "markdown", "json"].includes(x)) },
+];
+
+const ACTION_FACETS: Facet[] = [
+  { id: "convert", label: "Convert", match: (t) => t.tags.includes("convert") },
+  { id: "compress", label: "Compress", match: (t) => t.tags.some((x) => ["compress", "reduce", "optimize"].includes(x)) },
+  { id: "merge", label: "Merge", match: (t) => t.tags.some((x) => ["merge", "combine", "join"].includes(x)) },
+  { id: "split", label: "Split", match: (t) => t.tags.some((x) => ["split", "separate", "divide"].includes(x)) },
+  { id: "edit", label: "Edit", match: (t) => t.tags.some((x) => ["edit", "annotate", "highlight", "replace"].includes(x)) },
+  { id: "extract", label: "Extract", match: (t) => t.tags.some((x) => ["extract", "ocr"].includes(x)) },
+  { id: "protect", label: "Protect", match: (t) => t.tags.some((x) => ["protect", "unlock", "sign", "redact", "privacy"].includes(x)) },
+];
+
 const AllTools = () => {
   const [query, setQuery] = useState("");
+  const [activeFileTypes, setActiveFileTypes] = useState<Set<string>>(new Set());
+  const [activeActions, setActiveActions] = useState<Set<string>>(new Set());
   const seo = getPageSEO("/tools");
 
-  // Dedupe tools that appear in multiple categories so we count once for JSON-LD.
   const allTools = useMemo(() => {
     const seen = new Map<string, ToolDef>();
     for (const cat of categories) {
@@ -24,22 +50,47 @@ const AllTools = () => {
   }, []);
 
   const q = query.trim().toLowerCase();
+
+  const toggle = (set: Set<string>, setter: (s: Set<string>) => void, id: string) => {
+    const next = new Set(set);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setter(next);
+  };
+
+  const clearAll = () => {
+    setQuery("");
+    setActiveFileTypes(new Set());
+    setActiveActions(new Set());
+  };
+
+  const filterTool = (t: ToolDef) => {
+    if (q && !(
+      t.title.toLowerCase().includes(q) ||
+      t.description.toLowerCase().includes(q) ||
+      t.tags.some((tag) => tag.toLowerCase().includes(q))
+    )) return false;
+    if (activeFileTypes.size > 0) {
+      const facets = FILE_TYPE_FACETS.filter((f) => activeFileTypes.has(f.id));
+      if (!facets.some((f) => f.match(t))) return false;
+    }
+    if (activeActions.size > 0) {
+      const facets = ACTION_FACETS.filter((f) => activeActions.has(f.id));
+      if (!facets.some((f) => f.match(t))) return false;
+    }
+    return true;
+  };
+
   const filteredCategories = useMemo(() => {
-    if (!q) return categories;
     return categories
-      .map((cat) => ({
-        ...cat,
-        tools: cat.tools.filter(
-          (t) =>
-            t.title.toLowerCase().includes(q) ||
-            t.description.toLowerCase().includes(q) ||
-            t.tags.some((tag) => tag.toLowerCase().includes(q))
-        ),
-      }))
+      .map((cat) => ({ ...cat, tools: cat.tools.filter(filterTool) }))
       .filter((cat) => cat.tools.length > 0);
-  }, [q]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, activeFileTypes, activeActions]);
 
   const totalCount = allTools.length;
+  const matchCount = filteredCategories.reduce((n, c) => n + c.tools.length, 0);
+  const hasFilter = q.length > 0 || activeFileTypes.size > 0 || activeActions.size > 0;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -72,6 +123,31 @@ const AllTools = () => {
     ],
   };
 
+  const Chip = ({
+    active,
+    label,
+    onClick,
+  }: {
+    active: boolean;
+    label: string;
+    onClick: () => void;
+  }) => (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        "inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        active
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+      )}
+    >
+      {label}
+    </button>
+  );
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead
@@ -82,36 +158,102 @@ const AllTools = () => {
       />
       <Header />
       <main id="main" className="flex-1">
-        <section className="container max-w-6xl py-12">
+        <section className="container max-w-6xl py-8 md:py-12">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-muted-foreground">
             <Link to="/" className="hover:text-foreground">Home</Link>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">All tools</span>
           </nav>
 
-          <header className="mb-10 max-w-2xl">
+          <header className="mb-6 max-w-2xl">
             <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               All tools
             </h1>
-            <p className="mt-3 text-lg text-muted-foreground">
+            <p className="mt-3 text-base text-muted-foreground md:text-lg">
               Browse every one of the {totalCount}+ browser-based utilities. Files are processed on your device, never uploaded.
             </p>
+          </header>
 
-            <div className="relative mt-6">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          {/* Sticky search + filters. Persists on both mobile and desktop
+              scroll so users never lose the primary way to find a tool. */}
+          <div className="sticky top-14 z-30 -mx-4 mb-6 border-b bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:top-16 md:-mx-6 md:px-6">
+            <label htmlFor="all-tools-search" className="sr-only">
+              Search tools
+            </label>
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
               <Input
+                id="all-tools-search"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search 380+ tools by name, description or tag"
-                className="pl-9 h-11"
-                aria-label="Filter tools"
+                placeholder={`Search ${totalCount}+ tools by name, description or tag`}
+                className="h-11 pl-9 pr-10"
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
             </div>
-          </header>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by file type">
+              <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground/80">File type</span>
+              {FILE_TYPE_FACETS.map((f) => (
+                <Chip
+                  key={f.id}
+                  label={f.label}
+                  active={activeFileTypes.has(f.id)}
+                  onClick={() => toggle(activeFileTypes, setActiveFileTypes, f.id)}
+                />
+              ))}
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by action">
+              <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground/80">Action</span>
+              {ACTION_FACETS.map((f) => (
+                <Chip
+                  key={f.id}
+                  label={f.label}
+                  active={activeActions.has(f.id)}
+                  onClick={() => toggle(activeActions, setActiveActions, f.id)}
+                />
+              ))}
+              {hasFilter && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={clearAll}
+                  className="ml-auto h-8 px-2 text-xs"
+                >
+                  <X className="mr-1 h-3.5 w-3.5" /> Clear filters
+                </Button>
+              )}
+            </div>
+
+            <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
+              {hasFilter
+                ? `${matchCount} of ${totalCount} tools match`
+                : `Showing all ${totalCount} tools`}
+            </p>
+          </div>
 
           {filteredCategories.length === 0 ? (
-            <p className="text-muted-foreground">No tools match &ldquo;{query}&rdquo;.</p>
+            <div className="rounded-xl border border-dashed p-10 text-center">
+              <p className="text-muted-foreground">
+                No tools match your filters{q ? <> for &ldquo;{query}&rdquo;</> : null}.
+              </p>
+              <Button variant="outline" size="sm" className="mt-4" onClick={clearAll}>
+                Clear filters
+              </Button>
+            </div>
           ) : (
             <div className="space-y-12">
               {filteredCategories.map((cat) => (

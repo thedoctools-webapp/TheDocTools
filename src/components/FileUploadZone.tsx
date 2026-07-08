@@ -29,19 +29,68 @@ const FileUploadZone = ({
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const acceptTokens = accept
+    .split(",")
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean);
+
+  const humanAccept = acceptTokens
+    .map((t) => (t.startsWith(".") ? t.slice(1).toUpperCase() : t))
+    .join(", ");
+
+  const matchesAccept = useCallback(
+    (file: File) => {
+      if (acceptTokens.length === 0) return true;
+      const name = file.name.toLowerCase();
+      const type = (file.type || "").toLowerCase();
+      return acceptTokens.some((tok) => {
+        if (tok.startsWith(".")) return name.endsWith(tok);
+        if (tok.endsWith("/*")) return type.startsWith(tok.slice(0, -1));
+        return type === tok;
+      });
+    },
+    [acceptTokens]
+  );
+
   const handleFiles = useCallback(
     (fileList: FileList | null) => {
       if (!fileList) return;
       setError(null);
-      const files = Array.from(fileList).slice(0, maxFiles);
-      const oversized = files.filter((f) => f.size > maxSizeMB * 1024 * 1024);
-      if (oversized.length > 0) {
-        setError(`File size exceeds the maximum allowed limit of ${maxSizeMB}MB.`);
+      const incoming = Array.from(fileList);
+      if (incoming.length === 0) return;
+
+      if (incoming.length > maxFiles) {
+        setError(`You can add up to ${maxFiles} file${maxFiles === 1 ? "" : "s"} at a time. Please try again with fewer files.`);
+        toast.error(`Too many files. Limit is ${maxFiles}.`);
         return;
       }
-      if (files.length > 0) onFilesSelected(files);
+
+      const empty = incoming.filter((f) => f.size === 0);
+      if (empty.length > 0) {
+        setError(`"${empty[0].name}" is empty (0 bytes). Please choose a different file.`);
+        return;
+      }
+
+      const wrongType = incoming.filter((f) => !matchesAccept(f));
+      if (wrongType.length > 0) {
+        setError(
+          `"${wrongType[0].name}" is not a supported file type. This tool accepts ${humanAccept || "the listed formats"}.`
+        );
+        return;
+      }
+
+      const oversized = incoming.filter((f) => f.size > maxSizeMB * 1024 * 1024);
+      if (oversized.length > 0) {
+        const sizeMB = (oversized[0].size / (1024 * 1024)).toFixed(1);
+        setError(
+          `"${oversized[0].name}" is ${sizeMB} MB, which is over the ${maxSizeMB} MB limit. Try compressing it first or split it into smaller files.`
+        );
+        return;
+      }
+
+      onFilesSelected(incoming);
     },
-    [maxFiles, maxSizeMB, onFilesSelected]
+    [maxFiles, maxSizeMB, onFilesSelected, matchesAccept, humanAccept]
   );
 
   const onDrop = useCallback(
