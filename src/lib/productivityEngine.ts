@@ -532,7 +532,7 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       inputs: [{ key: "text", label: "Markdown", type: "textarea", placeholder: "# Hello\n\n**Bold** and *italic*" }],
       processLabel: "Convert", outputType: "text",
       process: (inp) => {
-        let html = (inp.text || "")
+        const html = (inp.text || "")
           .replace(/^### (.+)$/gm, "<h3>$1</h3>")
           .replace(/^## (.+)$/gm, "<h2>$1</h2>")
           .replace(/^# (.+)$/gm, "<h1>$1</h1>")

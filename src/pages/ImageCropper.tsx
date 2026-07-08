@@ -75,7 +75,7 @@ const ImageCropper = () => {
     const scale = getScale();
     const x = Math.max(0, Math.min(imgEl.width, (e.clientX - rect.left) / scale));
     const y = Math.max(0, Math.min(imgEl.height, (e.clientY - rect.top) / scale));
-    let w = Math.abs(x - dragStart.x);
+    const w = Math.abs(x - dragStart.x);
     let h = Math.abs(y - dragStart.y);
     if (aspectRatio) {
       h = w / aspectRatio;

@@ -26,7 +26,7 @@ export class UIErrorBoundary extends React.Component<Props, State> {
       context: isAppException(error) ? scrub(error.context) : undefined,
       componentStack: info.componentStack,
     };
-    // eslint-disable-next-line no-console
+     
     console.error("[UIErrorBoundary]", safeStringify(payload));
     this.props.onError?.(error, info);
   }
