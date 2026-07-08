@@ -155,6 +155,11 @@ export default {
           from: { opacity: "0", transform: "scale(0.95)" },
           to: { opacity: "1", transform: "scale(1)" },
         },
+        "tab-settle": {
+          "0%": { transform: "translateY(-2px) scale(0.98)", boxShadow: "0 0 0 0 hsl(var(--primary) / 0)" },
+          "40%": { transform: "translateY(0) scale(1)", boxShadow: "0 0 0 4px hsl(var(--primary) / 0.18)" },
+          "100%": { transform: "translateY(0) scale(1)", boxShadow: "0 0 0 0 hsl(var(--primary) / 0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -162,6 +167,7 @@ export default {
         "fade-in": "fade-in 0.2s ease-out",
         "fade-in-up": "fade-in-up 0.3s ease-out",
         "scale-in": "scale-in 0.2s ease-out",
+        "tab-settle": "tab-settle 620ms cubic-bezier(0.32, 0.72, 0, 1)",
       },
     },
   },
