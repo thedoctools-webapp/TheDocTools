@@ -325,3 +325,14 @@
     box-shadow: 0 0 0 2px hsl(var(--primary) / 0.2), 0 8px 25px -5px hsl(var(--primary) / 0.1);
   }
 }
+/* Respect user's reduced-motion preference: stop the CSS spinners
+   (Loader2 uses Tailwind's animate-spin) and disable non-essential
+   transitions. Framer Motion is already gated via <MotionConfig>. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

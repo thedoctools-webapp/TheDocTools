@@ -34,6 +34,15 @@ const staticRoutes: Entry[] = [
   { path: "/security", changefreq: "yearly", priority: "0.4" },
 ];
 
+const slugify = (s: string) =>
+  s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const categoryEntries: Entry[] = categories.map((c) => ({
+  path: `/tools/${slugify(c.label)}`,
+  changefreq: "weekly",
+  priority: "0.7",
+}));
+
 const toolEntries: Entry[] = [];
 const seen = new Set<string>();
 for (const cat of categories) {
@@ -48,7 +57,7 @@ for (const cat of categories) {
   }
 }
 
-const entries = [...staticRoutes, ...toolEntries];
+const entries = [...staticRoutes, ...categoryEntries, ...toolEntries];
 
 const xml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,
