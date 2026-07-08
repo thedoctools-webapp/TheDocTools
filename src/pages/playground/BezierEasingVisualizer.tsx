@@ -28,7 +28,7 @@ const BezierEasingVisualizer = () => {
     const up = () => setDrag(null); window.addEventListener("pointerup", up); return () => window.removeEventListener("pointerup", up);
   }, []);
 
-  const move = (e: React.PointerEvent) => { if (!drag) return; const p = fromSvg(e); drag === "p1" ? setP1(p) : setP2(p); };
+  const move = (e: React.PointerEvent) => { if (!drag) return; const p = fromSvg(e); if (drag === "p1") setP1(p); else setP2(p); };
 
   const cssVal = `cubic-bezier(${p1.x.toFixed(2)}, ${p1.y.toFixed(2)}, ${p2.x.toFixed(2)}, ${p2.y.toFixed(2)})`;
   const a = toSvg({ x: 0, y: 0 }), b = toSvg({ x: 1, y: 1 }), c1 = toSvg(p1), c2 = toSvg(p2);
