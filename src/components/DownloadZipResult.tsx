@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CheckCircle2, Download, RotateCcw, LayoutGrid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { announce } from "@/lib/toolAnnouncer";
 import { openInCanvas, bytesToBlob } from "@/lib/openInCanvas";
+import { recordJob } from "@/lib/jobStore";
 import { toast } from "sonner";
 
 interface PdfFile {
@@ -16,15 +17,28 @@ interface PdfFile {
 interface DownloadZipResultProps {
   files: PdfFile[];
   onReset: () => void;
+  toolName?: string;
+  inputNames?: string[];
 }
 
-const DownloadZipResult = ({ files, onReset }: DownloadZipResultProps) => {
+const DownloadZipResult = ({ files, onReset, toolName, inputNames }: DownloadZipResultProps) => {
   const [opening, setOpening] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     announce(`Done. ${files.length} file${files.length === 1 ? "" : "s"} ready to download.`);
-  }, [files.length]);
+    const totalSize = files.reduce((n, f) => n + f.data.length, 0);
+    void recordJob({
+      tool: toolName || document.title.split("|")[0].trim() || "DocTools",
+      toolHref: location.pathname,
+      inputNames: inputNames ?? [],
+      outputName: files[0]?.name ?? `${files.length} files`,
+      outputSize: totalSize,
+      outputCount: files.length,
+      status: "succeeded",
+    });
+  }, [files, location.pathname, toolName, inputNames]);
 
   const handleDownloadAll = () => {
     files.forEach((file) => {

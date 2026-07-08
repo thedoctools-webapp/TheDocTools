@@ -1,29 +1,42 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CheckCircle2, Download, RotateCcw, LayoutGrid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { announce } from "@/lib/toolAnnouncer";
 import { openInCanvas } from "@/lib/openInCanvas";
+import { recordJob } from "@/lib/jobStore";
 import { toast } from "sonner";
 
 interface DownloadResultFileProps {
   blob: Blob;
   fileName: string;
   onReset: () => void;
+  toolName?: string;
+  inputNames?: string[];
 }
 
-const DownloadResultFile = ({ blob, fileName, onReset }: DownloadResultFileProps) => {
+const DownloadResultFile = ({ blob, fileName, onReset, toolName, inputNames }: DownloadResultFileProps) => {
   const [opening, setOpening] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const sizeKB = (blob.size / 1024).toFixed(0);
   const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
   const displaySize = blob.size > 1024 * 1024 ? `${sizeMB} MB` : `${sizeKB} KB`;
 
   useEffect(() => {
     announce(`Done. ${fileName} is ready to download, ${displaySize}.`);
-  }, [fileName, displaySize]);
+    void recordJob({
+      tool: toolName || document.title.split("|")[0].trim() || "DocTools",
+      toolHref: location.pathname,
+      inputNames: inputNames ?? [],
+      outputName: fileName,
+      outputSize: blob.size,
+      outputCount: 1,
+      status: "succeeded",
+    });
+  }, [fileName, displaySize, blob.size, location.pathname, toolName, inputNames]);
 
   const handleDownload = () => saveAs(blob, fileName);
 
