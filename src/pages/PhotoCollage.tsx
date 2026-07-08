@@ -109,7 +109,7 @@ const PhotoCollage = () => {
       title="Photo Collage Maker"
       description="Combine multiple photos into beautiful grid layouts. Upload 2-9 images and pick a layout."
       icon={Grid3X3}
-      colorClass="bg-tool-collage"
+      colorClass="bg-role-image"
     >
       <div className="mx-auto max-w-4xl space-y-8">
         {images.length === 0 ? (

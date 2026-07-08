@@ -1,7 +1,7 @@
 import { Grid3X3 } from "lucide-react";
 import ImageEditTool from "@/components/ImageEditTool";
 const ImageColorQuantizer = () => (
-  <ImageEditTool title="Color Quantizer" description="Reduce image to limited color palette" icon={Grid3X3} colorClass="bg-tool-image-pixelate" href="/image-color-quantizer"
+  <ImageEditTool title="Color Quantizer" description="Reduce image to limited color palette" icon={Grid3X3} colorClass="bg-role-image" href="/image-color-quantizer"
     controls={[{ label: "Colors", key: "colors", min: 2, max: 32, step: 1, defaultValue: 8 }]}
     processImage={(ctx, img, canvas, values) => {
       canvas.width = img.width; canvas.height = img.height;

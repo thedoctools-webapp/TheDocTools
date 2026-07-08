@@ -31,7 +31,7 @@ const PdfWordCounter = () => {
   };
 
   return (
-    <ToolPageLayout title="PDF Word Counter" description="Count words and characters in your PDF" icon={AlignLeft} colorClass="bg-tool-page-numbers">
+    <ToolPageLayout title="PDF Word Counter" description="Count words and characters in your PDF" icon={AlignLeft} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Counting words..." />}
       {stage === "done" && stats && (

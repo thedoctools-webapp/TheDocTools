@@ -7,7 +7,7 @@ export default function AcronymGenerator() {
       title="Acronym Generator"
       description="Extract initials and acronyms from phrases"
       icon={Type}
-      colorClass="bg-tool-prod-text"
+      colorClass="bg-role-productivity"
       href="/acronym-generator"
       actionLabel="Generate Acronym"
       liveProcess

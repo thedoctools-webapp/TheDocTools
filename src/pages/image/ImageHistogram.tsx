@@ -1,7 +1,7 @@
 import { BarChart3 } from "lucide-react";
 import ImageEditTool from "@/components/ImageEditTool";
 const ImageHistogram = () => (
-  <ImageEditTool title="Image Histogram Viewer" description="View RGB histogram of your image" icon={BarChart3} colorClass="bg-tool-image-filters" href="/image-histogram"
+  <ImageEditTool title="Image Histogram Viewer" description="View RGB histogram of your image" icon={BarChart3} colorClass="bg-role-image" href="/image-histogram"
     controls={[{ label: "Channel", key: "channel", min: 0, max: 3, step: 1, defaultValue: 0, unit: "" }]}
     processImage={(ctx, img, canvas, values) => {
       canvas.width = img.width; canvas.height = img.height;

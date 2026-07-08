@@ -56,7 +56,7 @@ const AnnotatePdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setAnnotationText(""); };
 
   return (
-    <ToolPageLayout title="Annotate PDF" description="Add text annotations and notes to PDF" icon={StickyNote} colorClass="bg-tool-annotate">
+    <ToolPageLayout title="Annotate PDF" description="Add text annotations and notes to PDF" icon={StickyNote} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF to annotate" />}
       {stage === "options" && (
         <div className="space-y-4 py-6">

@@ -98,7 +98,7 @@ const SignPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageShell title="Sign PDF" description="Draw your signature on a PDF" icon={PenTool} colorClass="bg-tool-sign">
+    <ToolPageShell title="Sign PDF" description="Draw your signature on a PDF" icon={PenTool} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "sign" && (
         <div className="space-y-6">

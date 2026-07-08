@@ -28,7 +28,7 @@ const CaseConverter = () => {
   const handleCopy = () => { navigator.clipboard.writeText(text); toast.success("Copied!"); };
 
   return (
-    <ToolPageLayout title="Case Converter" description="Convert text between uppercase, lowercase and more" icon={ArrowUpDown} colorClass="bg-tool-case-convert">
+    <ToolPageLayout title="Case Converter" description="Convert text between uppercase, lowercase and more" icon={ArrowUpDown} colorClass="bg-role-text">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste your text here..." rows={8} className="text-sm" />
         <div className="flex flex-wrap gap-2">

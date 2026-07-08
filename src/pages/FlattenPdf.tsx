@@ -40,7 +40,7 @@ const FlattenPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Flatten PDF" description="Flatten form fields and annotations" icon={Layers} colorClass="bg-tool-flatten">
+    <ToolPageLayout title="Flatten PDF" description="Flatten form fields and annotations" icon={Layers} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF to flatten" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Flattening PDF..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`flattened_${file?.name}`} onReset={handleReset} />}

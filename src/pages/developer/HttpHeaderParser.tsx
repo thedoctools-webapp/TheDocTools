@@ -24,7 +24,7 @@ const HttpHeaderParser = () => {
   };
 
   return (
-    <ToolPageLayout title="HTTP Header Parser" description="Parse and analyze HTTP response headers" icon={Globe} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="HTTP Header Parser" description="Parse and analyze HTTP response headers" icon={Globe} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <Textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder={"Content-Type: application/json\nCache-Control: no-cache\nX-Request-Id: abc123"} rows={8} className="font-mono text-sm" />
         <Button onClick={handleParse}>Parse Headers</Button>

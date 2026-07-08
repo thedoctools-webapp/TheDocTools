@@ -35,7 +35,7 @@ const CsvToExcel = () => {
   const handleReset = () => { setFile(null); setResultBlob(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="CSV to Excel" description="Convert CSV files to Excel format" icon={FileSpreadsheet} colorClass="bg-tool-csv-excel">
+    <ToolPageLayout title="CSV to Excel" description="Convert CSV files to Excel format" icon={FileSpreadsheet} colorClass="bg-role-data">
       {stage === "upload" && <FileUploadZone accept=".csv" onFilesSelected={handleFileSelected} label="Drop your CSV file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting to Excel..." />}
       {stage === "done" && resultBlob && <DownloadResultFile blob={resultBlob} fileName={`${file?.name?.replace(".csv", "")}.xlsx`} onReset={handleReset} />}

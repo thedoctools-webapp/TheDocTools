@@ -110,7 +110,7 @@ const ImageCropper = () => {
   const scale = getScale();
 
   return (
-    <ToolPageLayout title="Image Cropper" description="Crop images with aspect ratio presets, rule-of-thirds grid, and touch support" icon={Crop} colorClass="bg-tool-image-crop">
+    <ToolPageLayout title="Image Cropper" description="Crop images with aspect ratio presets, rule-of-thirds grid, and touch support" icon={Crop} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" />

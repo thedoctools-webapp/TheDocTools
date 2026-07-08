@@ -26,7 +26,7 @@ const ScrollbarStyler = () => {
   const exportCss = css.replace(new RegExp(id, "g"), "scrollable");
 
   return (
-    <ToolPageLayout title="CSS Scrollbar Styler" description="Design custom scrollbar appearances with live preview" icon={Move} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="CSS Scrollbar Styler" description="Design custom scrollbar appearances with live preview" icon={Move} colorClass="bg-role-productivity">
       <style>{css}</style>
       <div className="grid lg:grid-cols-[340px_1fr] gap-6 py-6">
         <div className="space-y-3">

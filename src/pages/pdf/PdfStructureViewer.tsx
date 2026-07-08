@@ -35,7 +35,7 @@ const PdfStructureViewer = () => {
   };
 
   return (
-    <ToolPageLayout title="PDF Structure Viewer" description="View internal structure and metadata of PDF files" icon={Layers} colorClass="bg-tool-metadata">
+    <ToolPageLayout title="PDF Structure Viewer" description="View internal structure and metadata of PDF files" icon={Layers} colorClass="bg-role-document">
       <div className="space-y-6 py-6">
         <FileUploadZone accept=".pdf" maxFiles={1} onFilesSelected={(f) => setFile(f[0])} label="Upload PDF" />
         {file && <Button onClick={handleProcess} disabled={processing}>{processing ? "Loading..." : "View Structure"}</Button>}

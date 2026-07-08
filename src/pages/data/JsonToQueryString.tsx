@@ -6,7 +6,7 @@ const JsonToQueryString = () => (
     title="JSON to Query String"
     description="Convert JSON objects to URL query string parameters"
     icon={Link}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/json-to-query-string"
     inputLabel="JSON Input"
     outputLabel="Query String"

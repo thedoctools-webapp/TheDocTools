@@ -6,7 +6,7 @@ const ImagePerspective = () => (
     title="Image Perspective Transformer"
     description="Apply perspective skew transformations to your images"
     icon={Box}
-    colorClass="bg-tool-image-filters"
+    colorClass="bg-role-image"
     href="/image-perspective"
     controls={[
       { label: "Skew X", key: "skewX", min: -45, max: 45, step: 1, defaultValue: 0, unit: "°" },

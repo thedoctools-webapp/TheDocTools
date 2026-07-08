@@ -40,7 +40,7 @@ const AnagramGenerator = () => {
   const copy = (s: string) => { navigator.clipboard.writeText(s); toast.success("Copied!"); };
 
   return (
-    <ToolPageLayout title="Anagram Generator" description="Generate anagram permutations of any word or phrase" icon={Shuffle} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Anagram Generator" description="Generate anagram permutations of any word or phrase" icon={Shuffle} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Input value={word} onChange={(e) => setWord(e.target.value)} placeholder="Try: listen" className="text-lg h-14" />
         <div>

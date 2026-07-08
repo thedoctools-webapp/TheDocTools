@@ -14,7 +14,7 @@ const Base64Decoder = () => (
     title="Base64 Decoder"
     description="Decode Base64 strings to plain text"
     icon={Unlock}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/base64-decoder"
     inputLabel="Base64 Input"
     outputLabel="Decoded Text"

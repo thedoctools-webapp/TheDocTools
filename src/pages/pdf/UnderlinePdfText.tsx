@@ -52,7 +52,7 @@ const UnderlinePdfText = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setText(""); };
 
   return (
-    <ToolPageLayout title="Underline PDF Text" description="Add underlined text to PDF pages" icon={Underline} colorClass="bg-tool-highlight">
+    <ToolPageLayout title="Underline PDF Text" description="Add underlined text to PDF pages" icon={Underline} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-4 py-6 max-w-sm mx-auto">

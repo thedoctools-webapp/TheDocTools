@@ -46,7 +46,7 @@ const RandomTextGenerator = () => {
   const copy = () => { navigator.clipboard.writeText(output); toast.success("Copied!"); };
 
   return (
-    <ToolPageLayout title="Random Text Generator" description="Generate random words, sentences, or character strings" icon={Shuffle} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Random Text Generator" description="Generate random words, sentences, or character strings" icon={Shuffle} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <div className="grid md:grid-cols-2 gap-4">
           <div>

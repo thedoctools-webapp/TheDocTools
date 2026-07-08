@@ -13,7 +13,7 @@ const UnicodeEscape = () => (
     title="Unicode Escape Encoder"
     description="Convert non-ASCII characters to \\uXXXX escapes"
     icon={Code}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/unicode-escape"
     inputLabel="Text"
     outputLabel="Escaped"

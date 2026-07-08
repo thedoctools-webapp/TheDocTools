@@ -15,7 +15,7 @@ const TextToMorse = () => (
     title="Text to Morse Code"
     description="Convert text into Morse code dots and dashes"
     icon={Radio}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/text-to-morse"
     inputLabel="Text"
     outputLabel="Morse Code"

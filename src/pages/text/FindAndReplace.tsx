@@ -37,7 +37,7 @@ const FindAndReplace = () => {
   const copy = () => { navigator.clipboard.writeText(result.output); toast.success("Copied!"); };
 
   return (
-    <ToolPageLayout title="Find and Replace" description="Advanced find and replace with regex and case options" icon={Replace} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Find and Replace" description="Advanced find and replace with regex and case options" icon={Replace} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} placeholder="Paste your text..." />
         <div className="grid md:grid-cols-2 gap-3">

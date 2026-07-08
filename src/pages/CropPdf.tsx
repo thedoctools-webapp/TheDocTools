@@ -60,7 +60,7 @@ const CropPdf = () => {
   };
 
   return (
-    <ToolPageShell title="Crop PDF" description="Trim margins from your PDF pages" icon={Crop} colorClass="bg-tool-crop">
+    <ToolPageShell title="Crop PDF" description="Trim margins from your PDF pages" icon={Crop} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-6">

@@ -1,6 +1,6 @@
 import { ShieldCheck } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const PasswordStrengthAnalyzer = () => (<DevToolLayout title="Password Strength Analyzer" description="Analyze password strength and get recommendations" icon={ShieldCheck} colorClass="bg-tool-dev-hash" href="/password-strength-analyzer" inputLabel="Password" outputLabel="Analysis" inputPlaceholder="Enter password..." actionLabel="Analyze"
+const PasswordStrengthAnalyzer = () => (<DevToolLayout title="Password Strength Analyzer" description="Analyze password strength and get recommendations" icon={ShieldCheck} colorClass="bg-role-dev" href="/password-strength-analyzer" inputLabel="Password" outputLabel="Analysis" inputPlaceholder="Enter password..." actionLabel="Analyze"
   process={(input) => {
     if (!input) return "Enter a password to analyze";
     let score = 0; const checks: string[] = [];

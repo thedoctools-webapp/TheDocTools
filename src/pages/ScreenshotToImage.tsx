@@ -6,7 +6,7 @@ const ScreenshotToImage = () => (
     title="Screenshot to Image"
     description="Convert screenshots to downloadable PNG or JPG images"
     icon={Camera}
-    colorClass="bg-tool-screenshot"
+    colorClass="bg-role-image"
     inputAccept="image/*"
     inputLabel="Drop your screenshot here"
     outputMime="image/png"

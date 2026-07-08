@@ -53,7 +53,7 @@ const PdfMarkupTool = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setNotes(""); };
 
   return (
-    <ToolPageLayout title="PDF Markup Tool" description="Add markup notes and highlight boxes to PDFs" icon={Highlighter} colorClass="bg-tool-annotate">
+    <ToolPageLayout title="PDF Markup Tool" description="Add markup notes and highlight boxes to PDFs" icon={Highlighter} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-4 py-6 max-w-md mx-auto">

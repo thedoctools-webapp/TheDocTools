@@ -18,7 +18,7 @@ const AsciiTableGenerator = () => (
     title="ASCII Table Generator"
     description="Convert CSV into a plain-text ASCII table"
     icon={Table}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/ascii-table-generator"
     inputLabel="CSV Input"
     outputLabel="ASCII Table"

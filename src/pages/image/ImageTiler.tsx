@@ -6,7 +6,7 @@ const ImageTiler = () => (
     title="Image Tiler"
     description="Repeat your image as a seamless tile pattern"
     icon={LayoutGrid}
-    colorClass="bg-tool-image-filters"
+    colorClass="bg-role-image"
     href="/image-tiler"
     controls={[
       { label: "Horizontal Tiles", key: "cols", min: 1, max: 10, step: 1, defaultValue: 3 },

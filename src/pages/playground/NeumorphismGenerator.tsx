@@ -35,7 +35,7 @@ const NeumorphismGenerator = () => {
   const css = `.neumorph {\n  background: ${shape === "flat" || shape === "pressed" || shape === "inset" ? bg : gradient};\n  border-radius: ${radius}px;\n  box-shadow: ${boxShadow};\n}`;
 
   return (
-    <ToolPageLayout title="Neumorphism Generator" description="Soft UI / neumorphism CSS box-shadow generator" icon={Box} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="Neumorphism Generator" description="Soft UI / neumorphism CSS box-shadow generator" icon={Box} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-[320px_1fr] gap-6 py-6">
         <div className="space-y-3">
           <div><Label className="text-xs">Background</Label><Input type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="h-9" /></div>

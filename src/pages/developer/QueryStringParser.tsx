@@ -22,7 +22,7 @@ const QueryStringParser = () => (
     title="Query String Parser"
     description="Parse URL query strings into structured JSON"
     icon={Link}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/query-string-parser"
     inputLabel="URL or Query String"
     outputLabel="Parsed Parameters"

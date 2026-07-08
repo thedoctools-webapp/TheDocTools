@@ -1,6 +1,6 @@
 import { FileSpreadsheet } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const XmlToCsv = () => (<DevToolLayout title="XML to CSV" description="Convert XML records to CSV" icon={FileSpreadsheet} colorClass="bg-tool-dev-json" href="/xml-to-csv" inputLabel="XML" outputLabel="CSV" inputLanguage="html" inputPlaceholder='<records><record><name>Alice</name><age>30</age></record></records>' actionLabel="Convert"
+const XmlToCsv = () => (<DevToolLayout title="XML to CSV" description="Convert XML records to CSV" icon={FileSpreadsheet} colorClass="bg-role-dev" href="/xml-to-csv" inputLabel="XML" outputLabel="CSV" inputLanguage="html" inputPlaceholder='<records><record><name>Alice</name><age>30</age></record></records>' actionLabel="Convert"
   process={(input) => {
     const parser = new DOMParser();
     const doc = parser.parseFromString(input, "text/xml");

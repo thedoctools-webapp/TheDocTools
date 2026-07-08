@@ -24,7 +24,7 @@ const LipogramChecker = () => {
   }, [text, forbidden]);
 
   return (
-    <ToolPageLayout title="Lipogram Checker" description="Verify text avoids specified letters | constrained writing tool" icon={Search} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Lipogram Checker" description="Verify text avoids specified letters | constrained writing tool" icon={Search} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <div>
           <label className="text-sm font-medium mb-1 block">Forbidden letters</label>

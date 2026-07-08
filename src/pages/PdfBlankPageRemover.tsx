@@ -53,7 +53,7 @@ const PdfBlankPageRemover = () => {
   }, [run]);
 
   return (
-    <ToolPageLayout title="PDF Blank Page Remover" description="Detect and remove blank or near-empty pages from PDFs" icon={FileX} colorClass="bg-tool-remove">
+    <ToolPageLayout title="PDF Blank Page Remover" description="Detect and remove blank or near-empty pages from PDFs" icon={FileX} colorClass="bg-role-document">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept=".pdf" onFilesSelected={handleFile} label="Drop your PDF here" />

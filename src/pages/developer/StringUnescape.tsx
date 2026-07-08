@@ -16,7 +16,7 @@ const StringUnescape = () => (
     title="String Unescape"
     description="Decode escaped JSON/JS string literals back to raw text"
     icon={Unlock}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/string-unescape"
     inputLabel="Escaped String"
     outputLabel="Raw Text"

@@ -68,7 +68,7 @@ const BatchPdfConverter = () => {
   const handleReset = () => { setFiles([]); setResultBlob(null); setStage("upload"); setProgress(0); };
 
   return (
-    <ToolPageLayout title="Batch PDF Converter" description="Convert multiple PDFs to images at once" icon={Files} colorClass="bg-tool-batch-convert">
+    <ToolPageLayout title="Batch PDF Converter" description="Convert multiple PDFs to images at once" icon={Files} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" multiple maxFiles={50} onFilesSelected={f => { setFiles(f); setStage("options"); }} label="Drop multiple PDFs here" />}
       {stage === "options" && (
         <div className="space-y-6">

@@ -56,7 +56,7 @@ const DigitalSignatureValidator = () => {
   const handleReset = () => { setFile(null); setSignatures([]); setAnalyzed(false); };
 
   return (
-    <ToolPageLayout title="Digital Signature Validator" description="Detect and inspect digital signature fields in PDFs" icon={BadgeCheck} colorClass="bg-tool-sig-validator">
+    <ToolPageLayout title="Digital Signature Validator" description="Detect and inspect digital signature fields in PDFs" icon={BadgeCheck} colorClass="bg-role-document">
       {!analyzed && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your signed PDF here" />}
       {analyzed && (
         <div className="space-y-6">

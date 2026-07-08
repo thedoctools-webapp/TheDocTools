@@ -38,7 +38,7 @@ const CurlToFetch = () => (
     title="cURL to Fetch"
     description="Convert cURL commands into JavaScript fetch() calls"
     icon={Terminal}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/curl-to-fetch"
     inputLabel="cURL Command"
     outputLabel="JavaScript fetch()"

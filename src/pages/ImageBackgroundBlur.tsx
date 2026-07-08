@@ -1,7 +1,7 @@
 import { Focus } from "lucide-react";
 import ImageEditTool from "@/components/ImageEditTool";
 const ImageBackgroundBlur = () => (
-  <ImageEditTool title="Image Background Blur" description="Blur the background while keeping the center area sharp, creating a depth-of-field effect." icon={Focus} colorClass="bg-tool-image-bg-blur" href="/image-background-blur"
+  <ImageEditTool title="Image Background Blur" description="Blur the background while keeping the center area sharp, creating a depth-of-field effect." icon={Focus} colorClass="bg-role-image" href="/image-background-blur"
     controls={[
       { label: "Blur Strength", key: "blur", min: 0, max: 20, step: 0.5, defaultValue: 8, unit: "px" },
       { label: "Focus Area Size", key: "size", min: 10, max: 80, step: 5, defaultValue: 40, unit: "%" },

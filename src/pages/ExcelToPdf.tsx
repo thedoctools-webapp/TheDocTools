@@ -90,7 +90,7 @@ const ExcelToPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageShell specs={{ input: "XLSX, XLS", output: "PDF", maxSize: "50 MB" }} title="Excel to PDF" description="Convert spreadsheets to PDF format" icon={Table} colorClass="bg-tool-excel-pdf">
+    <ToolPageShell specs={{ input: "XLSX, XLS", output: "PDF", maxSize: "50 MB" }} title="Excel to PDF" description="Convert spreadsheets to PDF format" icon={Table} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".xlsx,.xls,.csv" onFilesSelected={handleFileSelected} label="Drop your Excel file here" sublabel="Upload .XLSX, .XLS, or .CSV files" />
       )}

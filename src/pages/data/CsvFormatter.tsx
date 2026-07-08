@@ -1,6 +1,6 @@
 import { AlignLeft } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const CsvFormatter = () => (<DevToolLayout title="CSV Formatter" description="Format CSV into aligned columns" icon={AlignLeft} colorClass="bg-tool-dev-text" href="/csv-formatter" inputLabel="CSV" outputLabel="Formatted" inputPlaceholder="name,age,city\nAlice,30,NYC\nBob,25,LA" actionLabel="Format"
+const CsvFormatter = () => (<DevToolLayout title="CSV Formatter" description="Format CSV into aligned columns" icon={AlignLeft} colorClass="bg-role-dev" href="/csv-formatter" inputLabel="CSV" outputLabel="Formatted" inputPlaceholder="name,age,city\nAlice,30,NYC\nBob,25,LA" actionLabel="Format"
   process={(input) => {
     const rows = input.trim().split("\n").map(r => r.split(",").map(c => c.trim()));
     const cols = rows[0]?.length || 0;

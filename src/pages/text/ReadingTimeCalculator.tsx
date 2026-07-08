@@ -28,7 +28,7 @@ const ReadingTimeCalculator = () => {
   };
 
   return (
-    <ToolPageLayout title="Reading Time Calculator" description="Estimate reading and speaking time for any text" icon={Clock} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Reading Time Calculator" description="Estimate reading and speaking time for any text" icon={Clock} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste your article or text here..." rows={10} />
         <div>

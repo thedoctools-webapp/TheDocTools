@@ -91,7 +91,7 @@ const OrganizePages = () => {
   const keptCount = pages.filter((p) => !p.deleted).length;
 
   return (
-    <ToolPageLayout title="Organize Pages" description="Reorder, delete or insert PDF pages" icon={LayoutGrid} colorClass="bg-tool-organize">
+    <ToolPageLayout title="Organize Pages" description="Reorder, delete or insert PDF pages" icon={LayoutGrid} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "organize" && (
         <div className="space-y-6">

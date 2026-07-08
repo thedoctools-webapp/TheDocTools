@@ -17,7 +17,7 @@ const QueryStringBuilder = () => (
     title="Query String Builder"
     description="Build URL query strings from JSON input"
     icon={Link}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/query-string-builder"
     inputLabel="JSON Object"
     outputLabel="Query String"

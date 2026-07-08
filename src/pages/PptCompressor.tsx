@@ -69,7 +69,7 @@ const PptCompressor = () => {
   const handleReset = () => { setFile(null); setStage("upload"); setResultBlob(null); setProgress(0); setOriginalSize(0); };
 
   return (
-    <ToolPageLayout title="PPT Compressor" description="Reduce PPTX file size by compressing embedded images" icon={Minimize2} colorClass="bg-tool-ppt-compress">
+    <ToolPageLayout title="PPT Compressor" description="Reduce PPTX file size by compressing embedded images" icon={Minimize2} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pptx" onFilesSelected={handleFiles} label="Drop your PPTX file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Compressing presentation..." />}
       {stage === "done" && resultBlob && (

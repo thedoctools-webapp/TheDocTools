@@ -63,7 +63,7 @@ const ProtectPdf = () => {
   };
 
   return (
-    <ToolPageShell title="Protect PDF" description="Add metadata password tag to your PDF" icon={Lock} colorClass="bg-tool-protect">
+    <ToolPageShell title="Protect PDF" description="Add metadata password tag to your PDF" icon={Lock} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />
       )}

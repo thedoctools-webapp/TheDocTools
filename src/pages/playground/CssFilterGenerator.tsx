@@ -32,7 +32,7 @@ const CssFilterGenerator = () => {
   const onFile = (files: File[]) => { const f = files[0]; if (!f) return; const r = new FileReader(); r.onload = (e) => setSrc(e.target?.result as string); r.readAsDataURL(f); };
 
   return (
-    <ToolPageLayout title="CSS Filter Generator" description="Build CSS filter effects with live preview" icon={Sparkles} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="CSS Filter Generator" description="Build CSS filter effects with live preview" icon={Sparkles} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-[340px_1fr] gap-6 py-6">
         <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
           <div className="flex flex-wrap gap-1">{Object.keys(presets).map((p) => <Button key={p} size="sm" variant="outline" onClick={() => { const preset = presets[p as keyof typeof presets]; setVals((v) => ({ ...v, ...{ blur: 0, brightness: 100, contrast: 100, grayscale: 0, "hue-rotate": 0, invert: 0, opacity: 100, saturate: 100, sepia: 0 }, ...preset })); }}>{p}</Button>)}</div>

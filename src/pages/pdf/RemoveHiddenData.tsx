@@ -43,7 +43,7 @@ const RemoveHiddenData = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Remove Hidden Data" description="Strip metadata, hidden layers, and embedded info from PDFs" icon={EyeOff} colorClass="bg-tool-redact">
+    <ToolPageLayout title="Remove Hidden Data" description="Strip metadata, hidden layers, and embedded info from PDFs" icon={EyeOff} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="All hidden metadata will be removed" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Removing hidden data..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`sanitized_${file?.name}`} onReset={handleReset} />}

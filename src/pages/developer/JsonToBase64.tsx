@@ -13,7 +13,7 @@ const JsonToBase64 = () => (
     title="JSON to Base64"
     description="Encode JSON data as a Base64 string"
     icon={Code}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/json-to-base64"
     inputLabel="JSON"
     outputLabel="Base64"

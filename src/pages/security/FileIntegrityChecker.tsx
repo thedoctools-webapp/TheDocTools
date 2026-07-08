@@ -23,7 +23,7 @@ const FileIntegrityChecker = () => {
   }, []);
 
   return (
-    <ToolPageLayout title="File Integrity Checker" description="Compute SHA-256 hash of any file to verify integrity" icon={FileCheck} colorClass="bg-tool-dev-hash">
+    <ToolPageLayout title="File Integrity Checker" description="Compute SHA-256 hash of any file to verify integrity" icon={FileCheck} colorClass="bg-role-dev">
       <div className="mx-auto max-w-4xl space-y-8">
         <FileUploadZone accept="*/*" onFilesSelected={handleFile} label="Drop any file to compute checksum" />
         {result && (

@@ -25,7 +25,7 @@ const PalindromeChecker = () => {
   }, [text, ignoreCase, ignoreSpaces, ignorePunct]);
 
   return (
-    <ToolPageLayout title="Palindrome Checker" description="Check if text reads the same forwards and backwards" icon={Repeat} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Palindrome Checker" description="Check if text reads the same forwards and backwards" icon={Repeat} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Input value={text} onChange={(e) => setText(e.target.value)} placeholder="Try: A man a plan a canal Panama" className="text-lg h-14" />
         <div className="flex flex-wrap gap-4">

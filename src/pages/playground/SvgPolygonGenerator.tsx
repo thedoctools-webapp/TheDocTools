@@ -38,7 +38,7 @@ const SvgPolygonGenerator = () => {
   const download = () => { const blob = new Blob([svgMarkup], { type: "image/svg+xml" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "polygon.svg"; a.click(); };
 
   return (
-    <ToolPageLayout title="SVG Polygon Generator" description="Generate regular polygons and stars with SVG and clip-path output" icon={Pentagon} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="SVG Polygon Generator" description="Generate regular polygons and stars with SVG and clip-path output" icon={Pentagon} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-[320px_1fr] gap-6 py-6">
         <div className="space-y-3">
           <div className="flex items-center justify-between"><Label className="text-sm">Star mode</Label><Switch checked={star} onCheckedChange={setStar} /></div>

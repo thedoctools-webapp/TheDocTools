@@ -6,7 +6,7 @@ const XorEncrypt = () => (
     title="XOR Encrypt/Decrypt"
     description="Encrypt or decrypt text using XOR cipher with a key"
     icon={Lock}
-    colorClass="bg-tool-dev-hash"
+    colorClass="bg-role-dev"
     href="/xor-encrypt"
     inputLabel="Text Input"
     outputLabel="XOR Result (hex)"

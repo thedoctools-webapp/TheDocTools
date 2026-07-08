@@ -44,7 +44,7 @@ const CleanPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Clean PDF" description="Remove metadata, unused objects, and rebuild a clean PDF" icon={Sparkles} colorClass="bg-tool-optimize">
+    <ToolPageLayout title="Clean PDF" description="Remove metadata, unused objects, and rebuild a clean PDF" icon={Sparkles} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll strip metadata and rebuild a clean file" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Cleaning PDF..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`clean_${file?.name}`} onReset={handleReset} />}

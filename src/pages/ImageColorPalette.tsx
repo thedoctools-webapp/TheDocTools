@@ -64,7 +64,7 @@ const ImageColorPalette = () => {
   };
 
   return (
-    <ToolPageLayout title="Image Color Palette" description="Extract dominant colors from any image" icon={Palette} colorClass="bg-tool-color-palette">
+    <ToolPageLayout title="Image Color Palette" description="Extract dominant colors from any image" icon={Palette} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" sublabel="Extract color palette from any image" />

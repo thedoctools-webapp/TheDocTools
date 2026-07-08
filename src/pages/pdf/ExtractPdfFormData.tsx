@@ -51,7 +51,7 @@ const ExtractPdfFormData = () => {
   };
 
   return (
-    <ToolPageLayout title="Extract PDF Form Data" description="Extract form field values from fillable PDFs" icon={FileOutput} colorClass="bg-tool-fill-forms">
+    <ToolPageLayout title="Extract PDF Form Data" description="Extract form field values from fillable PDFs" icon={FileOutput} colorClass="bg-role-document">
       {formData.length === 0 && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your fillable PDF here" sublabel="We'll extract all form field values" />}
       {formData.length > 0 && (
         <div className="space-y-4 py-6">

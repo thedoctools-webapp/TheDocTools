@@ -66,7 +66,7 @@ const DuplicatePdfPages = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Duplicate PDF Pages" description="Duplicate specific pages within your PDF" icon={Copy} colorClass="bg-tool-organize">
+    <ToolPageLayout title="Duplicate PDF Pages" description="Duplicate specific pages within your PDF" icon={Copy} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-4 py-6 max-w-sm mx-auto">

@@ -87,7 +87,7 @@ const WordToJpg = () => {
   const handleReset = () => { setStage("upload"); setResultBlob(null); setProgress(0); };
 
   return (
-    <ToolPageLayout title="Word to JPG" description="Convert DOCX documents to JPG images" icon={Image} colorClass="bg-tool-word-jpg">
+    <ToolPageLayout title="Word to JPG" description="Convert DOCX documents to JPG images" icon={Image} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".docx" onFilesSelected={handleFiles} label="Drop your DOCX file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting to JPG..." />}
       {stage === "done" && resultBlob && <DownloadResultFile blob={resultBlob} fileName={fileName.replace(/\.docx$/i, ".jpg")} onReset={handleReset} />}

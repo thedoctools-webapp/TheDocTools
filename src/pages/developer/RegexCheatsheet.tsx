@@ -57,7 +57,7 @@ const RegexCheatsheet = () => (
     title="Regex Cheatsheet"
     description="Quick reference for regex syntax with common patterns"
     icon={Regex}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/regex-cheatsheet"
     inputLabel="Search (filter rows)"
     outputLabel="Reference"

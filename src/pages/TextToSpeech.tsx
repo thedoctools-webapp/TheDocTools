@@ -35,7 +35,7 @@ const TextToSpeech = () => {
   const handleStop = () => { window.speechSynthesis.cancel(); setSpeaking(false); };
 
   return (
-    <ToolPageLayout title="Text to Speech" description="Convert text into natural spoken audio" icon={Volume2} colorClass="bg-tool-tts">
+    <ToolPageLayout title="Text to Speech" description="Convert text into natural spoken audio" icon={Volume2} colorClass="bg-role-text">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste your text here..." rows={8} className="text-sm" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

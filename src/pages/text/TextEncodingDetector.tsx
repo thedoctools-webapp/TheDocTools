@@ -6,7 +6,7 @@ const TextEncodingDetector = () => (
     title="Text Encoding Detector"
     description="Detect the likely encoding of text and show character analysis"
     icon={Search}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/text-encoding-detector"
     inputLabel="Input Text"
     outputLabel="Encoding Analysis"

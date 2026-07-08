@@ -6,7 +6,7 @@ const ImageEdgeDetector = () => (
     title="Image Edge Detector"
     description="Detect edges in images using Sobel operator"
     icon={ScanLine}
-    colorClass="bg-tool-image-filters"
+    colorClass="bg-role-image"
     href="/image-edge-detector"
     controls={[{ label: "Threshold", key: "threshold", min: 0, max: 255, step: 5, defaultValue: 50 }]}
     processImage={(ctx, img, canvas, values) => {

@@ -26,7 +26,7 @@ const TongueTwisterAnalyzer = () => {
   }, [text]);
 
   return (
-    <ToolPageLayout title="Tongue Twister Analyzer" description="Score how challenging a phrase is to pronounce" icon={Mic} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Tongue Twister Analyzer" description="Score how challenging a phrase is to pronounce" icon={Mic} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={4} placeholder="Type a tongue twister..." />
         {data && (

@@ -54,7 +54,7 @@ const AddHeaderFooter = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setHeaderText(""); setFooterText(""); };
 
   return (
-    <ToolPageLayout title="Add Header/Footer" description="Insert headers and footers on every page" icon={BookOpen} colorClass="bg-tool-header-footer">
+    <ToolPageLayout title="Add Header/Footer" description="Insert headers and footers on every page" icon={BookOpen} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-4 py-6">

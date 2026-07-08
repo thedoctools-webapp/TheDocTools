@@ -36,7 +36,7 @@ const WordToTxt = () => {
   const handleReset = () => { setFile(null); setResultBlob(null); setPreview(""); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Word to TXT" description="Extract plain text from Word documents" icon={FileText} colorClass="bg-tool-word-txt">
+    <ToolPageLayout title="Word to TXT" description="Extract plain text from Word documents" icon={FileText} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".docx,.doc" onFilesSelected={handleFileSelected} label="Drop your Word document here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Extracting text..." />}
       {stage === "done" && resultBlob && (

@@ -1,7 +1,7 @@
 import { Zap } from "lucide-react";
 import ImageEditTool from "@/components/ImageEditTool";
 const SharpenImage = () => (
-  <ImageEditTool title="Sharpen Image" description="Increase edge sharpness and detail in your images using an unsharp mask technique." icon={Zap} colorClass="bg-tool-image-sharpen" href="/sharpen-image"
+  <ImageEditTool title="Sharpen Image" description="Increase edge sharpness and detail in your images using an unsharp mask technique." icon={Zap} colorClass="bg-role-image" href="/sharpen-image"
     controls={[{ label: "Sharpen Amount", key: "amount", min: 0, max: 100, step: 5, defaultValue: 50, unit: "%" }]}
     processImage={(ctx, img, canvas, values) => {
       // Draw original

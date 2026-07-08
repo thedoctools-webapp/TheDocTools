@@ -156,7 +156,7 @@ const InstagramStoryMaker = () => {
       title="Instagram Story Maker"
       description="Design beautiful 1080×1920 Instagram stories with text overlays and gradient effects."
       icon={Instagram}
-      colorClass="bg-tool-story-maker"
+      colorClass="bg-role-image"
     >
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (

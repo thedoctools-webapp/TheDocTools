@@ -44,7 +44,7 @@ const ExcelSheetMerger = () => {
   const handleReset = () => { setResultBlob(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Excel Sheet Merger" description="Merge multiple Excel files into one workbook" icon={Merge} colorClass="bg-tool-sheet-merge">
+    <ToolPageLayout title="Excel Sheet Merger" description="Merge multiple Excel files into one workbook" icon={Merge} colorClass="bg-role-data">
       {stage === "upload" && <FileUploadZone accept=".xlsx,.xls" multiple maxFiles={20} onFilesSelected={handleFilesSelected} label="Drop multiple Excel files here" sublabel="All sheets will be combined into one workbook" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Merging Excel files..." />}
       {stage === "done" && resultBlob && <DownloadResultFile blob={resultBlob} fileName="merged_workbook.xlsx" onReset={handleReset} />}

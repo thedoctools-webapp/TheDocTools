@@ -110,7 +110,7 @@ const RemoveBackground = () => {
       title="Remove Background"
       description="Cut out the subject from your photo instantly. Works best with solid or light backgrounds."
       icon={Eraser}
-      colorClass="bg-tool-remove-bg"
+      colorClass="bg-role-image"
     >
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (

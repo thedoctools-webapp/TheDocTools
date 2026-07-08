@@ -99,7 +99,7 @@ const DrawOnPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStrokes([]); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Draw on PDF" description="Freehand draw on your PDF pages" icon={Pencil} colorClass="bg-tool-sign">
+    <ToolPageLayout title="Draw on PDF" description="Freehand draw on your PDF pages" icon={Pencil} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "draw" && (
         <div className="space-y-4">

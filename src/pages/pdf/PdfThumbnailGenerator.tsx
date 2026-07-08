@@ -44,7 +44,7 @@ const PdfThumbnailGenerator = () => {
   const handleReset = () => { setFile(null); setResults([]); setPreviews([]); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="PDF Thumbnail Generator" description="Generate thumbnail images from PDF pages" icon={Image} colorClass="bg-tool-pdf-jpg">
+    <ToolPageLayout title="PDF Thumbnail Generator" description="Generate thumbnail images from PDF pages" icon={Image} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll create thumbnails for each page" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Generating thumbnails..." />}
       {stage === "done" && (

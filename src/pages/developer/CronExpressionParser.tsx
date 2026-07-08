@@ -27,7 +27,7 @@ const CronExpressionParser = () => (
     title="Cron Expression Parser"
     description="Decode cron expressions into human-readable schedules"
     icon={Clock}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/cron-expression-parser"
     inputLabel="Cron Expression"
     outputLabel="Schedule"

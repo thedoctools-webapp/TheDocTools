@@ -1,6 +1,6 @@
 import { Sparkles } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const SvgBlobGenerator = () => (<DevToolLayout title="SVG Blob Generator" description="Generate random organic blob shapes" icon={Sparkles} colorClass="bg-tool-prod-misc" href="/svg-blob-generator" inputLabel="Config (complexity | color)" outputLabel="SVG Code" inputPlaceholder="6 | #4ecdc4" actionLabel="Generate"
+const SvgBlobGenerator = () => (<DevToolLayout title="SVG Blob Generator" description="Generate random organic blob shapes" icon={Sparkles} colorClass="bg-role-productivity" href="/svg-blob-generator" inputLabel="Config (complexity | color)" outputLabel="SVG Code" inputPlaceholder="6 | #4ecdc4" actionLabel="Generate"
   process={(input) => {
     const [complexStr = "6", color = "#4ecdc4"] = input.split("|").map(s => s.trim());
     const points = parseInt(complexStr) || 6;

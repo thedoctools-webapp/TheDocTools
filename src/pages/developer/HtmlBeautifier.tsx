@@ -22,7 +22,7 @@ const HtmlBeautifier = () => (
     title="HTML Beautifier"
     description="Format and indent HTML code for readability"
     icon={Code}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/html-beautifier"
     inputLabel="HTML Input"
     outputLabel="Formatted HTML"

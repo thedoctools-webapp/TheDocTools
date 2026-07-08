@@ -79,7 +79,7 @@ const CompressPdf = () => {
   const savings = result ? Math.max(0, ((1 - result.length / originalSize) * 100)) : 0;
 
   return (
-    <ToolPageShell title="Compress PDF" description="Reduce file size by re-rendering pages at lower quality" icon={Minimize2} colorClass="bg-tool-compress">
+    <ToolPageShell title="Compress PDF" description="Reduce file size by re-rendering pages at lower quality" icon={Minimize2} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Pages are re-rendered as compressed JPEGs" />
       )}

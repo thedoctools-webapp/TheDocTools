@@ -28,7 +28,7 @@ const JwtDecoder = () => (
     title="JWT Decoder"
     description="Decode JSON Web Tokens to inspect header, payload, and expiry"
     icon={KeyRound}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/jwt-decoder"
     inputLabel="JWT Token"
     outputLabel="Decoded JWT"

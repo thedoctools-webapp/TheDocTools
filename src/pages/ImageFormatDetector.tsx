@@ -59,7 +59,7 @@ const ImageFormatDetector = () => {
     : [];
 
   return (
-    <ToolPageLayout title="Image Format Detector" description="Detect the true format of any image file" icon={Search} colorClass="bg-tool-format-detect">
+    <ToolPageLayout title="Image Format Detector" description="Detect the true format of any image file" icon={Search} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*,.heic,.heif,.bmp,.svg" onFilesSelected={handleFile} label="Drop your image here" sublabel="Detect the real format by reading file headers" />

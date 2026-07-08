@@ -59,7 +59,7 @@ const ImageToAscii = () => {
   const handleCopy = () => { navigator.clipboard.writeText(ascii); toast.success("Copied!"); };
 
   return (
-    <ToolPageLayout title="Image to ASCII Art" description="Convert images to ASCII art characters" icon={Terminal} colorClass="bg-tool-dev-text">
+    <ToolPageLayout title="Image to ASCII Art" description="Convert images to ASCII art characters" icon={Terminal} colorClass="bg-role-dev">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" />

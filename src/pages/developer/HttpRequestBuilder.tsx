@@ -38,7 +38,7 @@ const HttpRequestBuilder = () => (
     title="HTTP Request Builder"
     description="Generate cURL, fetch, and raw HTTP from a JSON spec"
     icon={Globe}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/http-request-builder"
     inputLabel="Request Spec (JSON)"
     outputLabel="Generated Requests"

@@ -52,7 +52,7 @@ const JsonToExcel = () => {
   const handleReset = () => { setResultBlob(null); setJsonText(""); setStage("input"); };
 
   return (
-    <ToolPageLayout title="JSON to Excel" description="Convert JSON data into Excel spreadsheets" icon={FileSpreadsheet} colorClass="bg-tool-json-excel">
+    <ToolPageLayout title="JSON to Excel" description="Convert JSON data into Excel spreadsheets" icon={FileSpreadsheet} colorClass="bg-role-data">
       {stage === "input" && (
         <div className="space-y-4 py-6">
           <Textarea value={jsonText} onChange={(e) => setJsonText(e.target.value)} placeholder='Paste your JSON here, e.g. [{"name":"John","age":30}]' rows={10} className="font-mono text-sm" />

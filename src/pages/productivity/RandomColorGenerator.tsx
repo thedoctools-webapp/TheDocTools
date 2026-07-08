@@ -2,4 +2,4 @@ import { Palette } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
 import { getAllProductivityConfigs } from "@/lib/productivityEngine";
 const cfg = getAllProductivityConfigs().find(c => c.href === "/random-color-generator")!;
-export default () => <ProductivityToolPage config={{ ...cfg, icon: Palette, colorClass: "bg-tool-prod-gen" }} />;
+export default () => <ProductivityToolPage config={{ ...cfg, icon: Palette, colorClass: "bg-role-productivity" }} />;

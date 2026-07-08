@@ -13,7 +13,7 @@ const SqlMinifier = () => (
     title="SQL Minifier"
     description="Minify SQL by stripping comments and whitespace"
     icon={Minimize2}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/sql-minifier"
     inputLabel="SQL Query"
     outputLabel="Minified SQL"

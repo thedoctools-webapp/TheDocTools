@@ -72,7 +72,7 @@ const UnlockPdf = () => {
   };
 
   return (
-    <ToolPageShell title="Unlock PDF" description="Remove password protection from PDFs" icon={Unlock} colorClass="bg-tool-unlock">
+    <ToolPageShell title="Unlock PDF" description="Remove password protection from PDFs" icon={Unlock} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your protected PDF here" sublabel="We'll try to remove the password protection" />
       )}

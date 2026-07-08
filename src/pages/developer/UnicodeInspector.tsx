@@ -19,7 +19,7 @@ const UnicodeInspector = () => (
     title="Unicode Inspector"
     description="Inspect every Unicode code point in a string"
     icon={Type}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/unicode-inspector"
     inputLabel="Text"
     outputLabel="Code Points"

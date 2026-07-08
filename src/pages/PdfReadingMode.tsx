@@ -43,7 +43,7 @@ const PdfReadingMode = () => {
   useEffect(() => { if (pdfRef.current) extractPage(pageNum); }, [pageNum, extractPage]);
 
   return (
-    <ToolPageLayout title="PDF Reading Mode" description="Distraction-free reading view for PDF documents" icon={BookOpen} colorClass="bg-tool-dev-json">
+    <ToolPageLayout title="PDF Reading Mode" description="Distraction-free reading view for PDF documents" icon={BookOpen} colorClass="bg-role-dev">
       <div className="mx-auto max-w-3xl space-y-8">
         {!file ? (
           <FileUploadZone accept=".pdf" onFilesSelected={handleFile} label="Drop your PDF here" />

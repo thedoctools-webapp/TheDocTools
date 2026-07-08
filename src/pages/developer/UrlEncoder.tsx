@@ -6,7 +6,7 @@ const UrlEncoder = () => (
     title="URL Encoder"
     description="Encode text for safe use in URLs"
     icon={Globe}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/url-encoder"
     inputLabel="Plain Text"
     outputLabel="URL Encoded"

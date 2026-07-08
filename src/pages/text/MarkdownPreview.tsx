@@ -29,7 +29,7 @@ const MarkdownPreview = () => {
   const [text, setText] = useState("# Hello Markdown\n\n**Bold** and *italic* text.\n\n- Item one\n- Item two\n\n`inline code` and links: [Lovable](https://lovable.dev)\n\n> A blockquote");
 
   return (
-    <ToolPageLayout title="Markdown Live Preview" description="Write Markdown and see the rendered result instantly" icon={FileText} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Markdown Live Preview" description="Write Markdown and see the rendered result instantly" icon={FileText} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <div className="grid md:grid-cols-2 gap-4">
           <div>

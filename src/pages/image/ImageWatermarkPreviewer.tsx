@@ -55,7 +55,7 @@ const ImageWatermarkPreviewer = () => {
   };
 
   return (
-    <ToolPageLayout title="Image Watermark Previewer" description="Position and preview watermark text on your images" icon={Droplets} colorClass="bg-tool-watermark">
+    <ToolPageLayout title="Image Watermark Previewer" description="Position and preview watermark text on your images" icon={Droplets} colorClass="bg-role-document">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" />

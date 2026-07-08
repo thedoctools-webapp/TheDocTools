@@ -17,7 +17,7 @@ const HttpStatusLookup = () => (
     title="HTTP Status Code Lookup"
     description="Look up HTTP status codes and their meanings"
     icon={Globe}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/http-status-lookup"
     inputLabel="Status Code"
     outputLabel="Result"

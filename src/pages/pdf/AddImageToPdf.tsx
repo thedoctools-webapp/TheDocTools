@@ -54,7 +54,7 @@ const AddImageToPdf = () => {
   const handleReset = () => { setPdfFile(null); setImageFile(null); setResult(null); setStage("upload-pdf"); };
 
   return (
-    <ToolPageLayout title="Add Image to PDF" description="Insert images into your PDF pages" icon={ImagePlus} colorClass="bg-tool-edit">
+    <ToolPageLayout title="Add Image to PDF" description="Insert images into your PDF pages" icon={ImagePlus} colorClass="bg-role-document">
       {stage === "upload-pdf" && <FileUploadZone accept=".pdf" onFilesSelected={handlePdfSelected} label="Drop your PDF file here" />}
       {stage === "upload-image" && <FileUploadZone accept="image/*" onFilesSelected={handleImageSelected} label="Now drop the image to insert" />}
       {stage === "options" && (

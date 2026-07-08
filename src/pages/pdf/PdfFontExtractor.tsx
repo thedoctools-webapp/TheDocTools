@@ -33,7 +33,7 @@ const PdfFontExtractor = () => {
   };
 
   return (
-    <ToolPageLayout title="PDF Font Extractor" description="Extract all font names used in a PDF" icon={Type} colorClass="bg-tool-dev-text">
+    <ToolPageLayout title="PDF Font Extractor" description="Extract all font names used in a PDF" icon={Type} colorClass="bg-role-dev">
       <div className="space-y-6 py-6">
         <FileUploadZone accept=".pdf" maxFiles={1} onFilesSelected={(f) => setFile(f[0])} label="Upload PDF" />
         {file && <Button onClick={handleProcess} disabled={processing}>{processing ? "Extracting..." : "Extract Fonts"}</Button>}

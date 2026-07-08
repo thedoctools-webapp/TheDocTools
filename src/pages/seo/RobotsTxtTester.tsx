@@ -1,7 +1,7 @@
 import { FileText } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
 const RobotsTxtTester = () => (
-  <DevToolLayout title="Robots.txt Tester" description="Test robots.txt rules against URL paths" icon={FileText} colorClass="bg-tool-dev-web" href="/robots-txt-tester"
+  <DevToolLayout title="Robots.txt Tester" description="Test robots.txt rules against URL paths" icon={FileText} colorClass="bg-role-dev" href="/robots-txt-tester"
     inputLabel="Robots.txt Content" outputLabel="Test Results" inputPlaceholder="User-agent: *\nDisallow: /admin\nAllow: /\n\n# Test URL (last line):\n/admin/settings" actionLabel="Test"
     process={(input) => {
       const lines = input.split("\n");

@@ -237,7 +237,7 @@ const ImageConverter = () => {
       title="Image Converter"
       description="Convert images between JPG, PNG, WEBP, GIF, BMP, and ICO formats. Fast, free, and works entirely in your browser."
       icon={Repeat}
-      colorClass="bg-tool-image-convert"
+      colorClass="bg-role-image"
     >
       <div className="mx-auto max-w-4xl space-y-8">
         {/* Format & Quality Settings */}

@@ -90,7 +90,7 @@ const AddTextToPhoto = () => {
       title="Add Text to Photo"
       description="Add captions, quotes, and text overlays to your images. Click on the image to position your text."
       icon={Type}
-      colorClass="bg-tool-add-text"
+      colorClass="bg-role-image"
     >
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (

@@ -37,7 +37,7 @@ const RandomStringGenerator = () => {
   };
 
   return (
-    <ToolPageLayout title="Random String Generator" description="Generate cryptographically random strings" icon={Hash} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="Random String Generator" description="Generate cryptographically random strings" icon={Hash} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>

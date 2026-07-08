@@ -6,7 +6,7 @@ const ImageNoise = () => (
     title="Image Noise Adder"
     description="Add film grain or noise effect to your images"
     icon={Sparkles}
-    colorClass="bg-tool-image-filters"
+    colorClass="bg-role-image"
     href="/image-noise"
     controls={[{ label: "Noise Amount", key: "amount", min: 0, max: 100, step: 2, defaultValue: 30 }]}
     processImage={(ctx, img, canvas, values) => {

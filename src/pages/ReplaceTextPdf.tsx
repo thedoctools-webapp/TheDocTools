@@ -66,7 +66,7 @@ const ReplaceTextPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); setSearchText(""); setReplaceText(""); };
 
   return (
-    <ToolPageLayout title="Replace Text in PDF" description="Search and replace text content in PDF pages" icon={Replace} colorClass="bg-tool-replace-text">
+    <ToolPageLayout title="Replace Text in PDF" description="Search and replace text content in PDF pages" icon={Replace} colorClass="bg-role-text">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={f => { setFile(f[0]); setStage("options"); }} label="Drop your PDF here" />}
       {stage === "options" && (
         <div className="space-y-6">

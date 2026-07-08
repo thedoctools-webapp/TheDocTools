@@ -72,7 +72,7 @@ const PptSplitter = () => {
   const handleReset = () => { setFile(null); setStage("upload"); setResultBlob(null); setProgress(0); };
 
   return (
-    <ToolPageLayout title="PPT Splitter" description="Split PowerPoint presentations into individual slides" icon={Scissors} colorClass="bg-tool-ppt-split">
+    <ToolPageLayout title="PPT Splitter" description="Split PowerPoint presentations into individual slides" icon={Scissors} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pptx" onFilesSelected={handleFiles} label="Drop your PPTX file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Splitting presentation..." />}
       {stage === "done" && resultBlob && <DownloadResultFile blob={resultBlob} fileName={file?.name.replace(/\.pptx$/i, "_split.zip") || "split.zip"} onReset={handleReset} />}

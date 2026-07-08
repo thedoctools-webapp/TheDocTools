@@ -24,7 +24,7 @@ const ColorAccessibilityChecker = () => {
   colors.forEach((a, i) => colors.forEach((b, j) => { if (i === j) return; const r = contrastRatio(a.hex, b.hex); if (r >= 4.5) aaPass++; if (r >= 7) aaaPass++; }));
 
   return (
-    <ToolPageLayout title="Color Accessibility Checker" description="WCAG contrast matrix audit for full color palettes" icon={ShieldCheck} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="Color Accessibility Checker" description="WCAG contrast matrix audit for full color palettes" icon={ShieldCheck} colorClass="bg-role-productivity">
       <div className="space-y-6 py-6">
         <div className="space-y-2">
           {colors.map((c, i) => (

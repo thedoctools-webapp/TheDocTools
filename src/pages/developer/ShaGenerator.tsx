@@ -17,7 +17,7 @@ const ShaGeneratorPage = ({ variant, href }: ShaGeneratorProps) => (
     title={`${variant.replace("-", "")} Hash Generator`}
     description={`Generate ${variant} hash from any text string`}
     icon={Hash}
-    colorClass="bg-tool-dev-hash"
+    colorClass="bg-role-dev"
     href={href}
     inputLabel="Input Text"
     outputLabel={`${variant} Hash`}

@@ -1,6 +1,6 @@
 import { Layers } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const CssCardGenerator = () => (<DevToolLayout title="CSS Card Generator" description="Generate responsive card component CSS" icon={Layers} colorClass="bg-tool-prod-misc" href="/css-card-generator" inputLabel="Config (shadow | radius | padding)" outputLabel="CSS Code" inputPlaceholder="medium | 12px | 24px" actionLabel="Generate"
+const CssCardGenerator = () => (<DevToolLayout title="CSS Card Generator" description="Generate responsive card component CSS" icon={Layers} colorClass="bg-role-productivity" href="/css-card-generator" inputLabel="Config (shadow | radius | padding)" outputLabel="CSS Code" inputPlaceholder="medium | 12px | 24px" actionLabel="Generate"
   process={(input) => {
     const [shadow = "medium", radius = "12px", padding = "24px"] = input.split("|").map(s => s.trim());
     const shadows: Record<string, string> = { small: "0 1px 3px rgba(0,0,0,0.12)", medium: "0 4px 6px rgba(0,0,0,0.1)", large: "0 10px 25px rgba(0,0,0,0.15)" };

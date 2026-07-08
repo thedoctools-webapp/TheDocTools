@@ -6,7 +6,7 @@ const ImageMosaic = () => (
     title="Image Mosaic Generator"
     description="Create a mosaic effect by dividing the image into colored blocks"
     icon={Grid3X3}
-    colorClass="bg-tool-image-pixelate"
+    colorClass="bg-role-image"
     href="/image-mosaic"
     controls={[{ label: "Block Size", key: "block", min: 2, max: 50, step: 1, defaultValue: 10, unit: "px" }]}
     processImage={(ctx, img, canvas, values) => {

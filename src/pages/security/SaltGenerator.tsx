@@ -1,6 +1,6 @@
 import { KeyRound } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const SaltGenerator = () => (<DevToolLayout title="Salt Generator" description="Generate random cryptographic salt values" icon={KeyRound} colorClass="bg-tool-dev-hash" href="/salt-generator" inputLabel="Salt Length (bytes)" outputLabel="Generated Salt" inputPlaceholder="32" actionLabel="Generate"
+const SaltGenerator = () => (<DevToolLayout title="Salt Generator" description="Generate random cryptographic salt values" icon={KeyRound} colorClass="bg-role-dev" href="/salt-generator" inputLabel="Salt Length (bytes)" outputLabel="Generated Salt" inputPlaceholder="32" actionLabel="Generate"
   process={(input) => {
     const len = Math.min(Math.max(parseInt(input) || 32, 4), 256);
     const bytes = crypto.getRandomValues(new Uint8Array(len));

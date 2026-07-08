@@ -84,7 +84,7 @@ const PdfToExcel = () => {
   const handleReset = () => { setFile(null); setExtractedData([]); setStage("upload"); };
 
   return (
-    <ToolPageShell title="PDF to Excel" description="Convert PDF tables to spreadsheets" icon={Table} colorClass="bg-tool-pdf-excel">
+    <ToolPageShell title="PDF to Excel" description="Convert PDF tables to spreadsheets" icon={Table} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll extract tabular data into a spreadsheet" />
       )}

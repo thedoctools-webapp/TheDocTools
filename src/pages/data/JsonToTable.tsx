@@ -1,6 +1,6 @@
 import { Table } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const JsonToTable = () => (<DevToolLayout title="JSON to Table" description="Convert JSON array to readable table" icon={Table} colorClass="bg-tool-dev-json" href="/json-to-table" inputLabel="JSON Array" outputLabel="Table" inputPlaceholder='[{"name":"Alice","age":30},{"name":"Bob","age":25}]' actionLabel="Convert"
+const JsonToTable = () => (<DevToolLayout title="JSON to Table" description="Convert JSON array to readable table" icon={Table} colorClass="bg-role-dev" href="/json-to-table" inputLabel="JSON Array" outputLabel="Table" inputPlaceholder='[{"name":"Alice","age":30},{"name":"Bob","age":25}]' actionLabel="Convert"
   process={(input) => {
     const data = JSON.parse(input);
     if (!Array.isArray(data) || !data.length) return "Input must be a non-empty JSON array";

@@ -64,7 +64,7 @@ const ToolPageShell = ({
             </div>
           ))}
           <div className="ml-auto flex items-center gap-1.5 text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-tool-compress" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 text-role-document" aria-hidden="true" />
             <span>Runs locally in your browser</span>
           </div>
         </dl>

@@ -6,7 +6,7 @@ const CsvDuplicateRemover = () => (
     title="CSV Duplicate Row Remover"
     description="Remove duplicate rows from CSV data"
     icon={Trash2}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/csv-duplicate-remover"
     inputLabel="CSV Input"
     outputLabel="Deduplicated CSV"

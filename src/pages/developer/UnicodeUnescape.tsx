@@ -12,7 +12,7 @@ const UnicodeUnescape = () => (
     title="Unicode Unescape"
     description="Decode \\uXXXX, \\u{...}, \\xNN escape sequences"
     icon={Unlock}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/unicode-unescape"
     inputLabel="Escaped Text"
     outputLabel="Decoded"

@@ -124,7 +124,7 @@ const SplitPdf = () => {
   };
 
   return (
-    <ToolPageShell title="Split PDF" description="Separate a PDF into individual pages" icon={Scissors} colorClass="bg-tool-split">
+    <ToolPageShell title="Split PDF" description="Separate a PDF into individual pages" icon={Scissors} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Upload a PDF to split into pages" />
       )}

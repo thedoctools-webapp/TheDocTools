@@ -64,7 +64,7 @@ const WebpCompressor = () => {
   };
 
   return (
-    <ToolPageLayout title="WebP Compressor" description="Compress images to WebP with adjustable quality" icon={Minimize2} colorClass="bg-tool-webp-compress">
+    <ToolPageLayout title="WebP Compressor" description="Compress images to WebP with adjustable quality" icon={Minimize2} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" sublabel="Supports JPG, PNG, WebP and more" />

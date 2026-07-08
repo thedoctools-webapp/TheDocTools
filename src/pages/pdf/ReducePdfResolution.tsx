@@ -37,7 +37,7 @@ const ReducePdfResolution = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Reduce PDF Resolution" description="Lower the resolution of PDF content for smaller file size" icon={ZoomOut} colorClass="bg-tool-compress">
+    <ToolPageLayout title="Reduce PDF Resolution" description="Lower the resolution of PDF content for smaller file size" icon={ZoomOut} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Resolution will be reduced for smaller output" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Reducing resolution..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`lowres_${file?.name}`} onReset={handleReset} />}

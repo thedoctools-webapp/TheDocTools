@@ -66,7 +66,7 @@ const JpgCompressor = () => {
   };
 
   return (
-    <ToolPageShell title="JPG Compressor" description="Compress JPG images to reduce file size" icon={Minimize2} colorClass="bg-tool-jpg-compress">
+    <ToolPageShell title="JPG Compressor" description="Compress JPG images to reduce file size" icon={Minimize2} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/jpeg,image/jpg" onFilesSelected={handleFile} label="Drop your JPG image here" sublabel="Supports JPG/JPEG files" />

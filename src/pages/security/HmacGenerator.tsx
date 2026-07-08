@@ -6,7 +6,7 @@ const HmacGenerator = () => (
     title="HMAC Generator"
     description="Generate HMAC authentication codes using SHA-256"
     icon={Fingerprint}
-    colorClass="bg-tool-dev-hash"
+    colorClass="bg-role-dev"
     href="/hmac-generator"
     inputLabel="Message"
     outputLabel="HMAC Output"

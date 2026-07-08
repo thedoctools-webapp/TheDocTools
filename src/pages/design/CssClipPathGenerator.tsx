@@ -28,7 +28,7 @@ const CssClipPathGenerator = () => {
   const css = `clip-path: ${clipPath};`;
 
   return (
-    <ToolPageLayout title="CSS Clip Path Generator" description="Generate CSS clip-path shapes with live preview" icon={Pentagon} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="CSS Clip Path Generator" description="Generate CSS clip-path shapes with live preview" icon={Pentagon} colorClass="bg-role-dev">
       <div className="mx-auto max-w-4xl space-y-6">
         <div className="space-y-1.5">
           <Label>Shape Preset</Label>

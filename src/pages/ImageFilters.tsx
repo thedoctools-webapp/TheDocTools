@@ -65,7 +65,7 @@ const ImageFilters = () => {
   const reset = () => { if (previewUrl) URL.revokeObjectURL(previewUrl); setFile(null); setPreviewUrl(null); setImgEl(null); };
 
   return (
-    <ToolPageLayout title="Image Filters" description="Apply beautiful filters like grayscale, sepia, vintage, and black & white to your photos." icon={Sparkles} colorClass="bg-tool-image-filters">
+    <ToolPageLayout title="Image Filters" description="Apply beautiful filters like grayscale, sepia, vintage, and black & white to your photos." icon={Sparkles} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" /> : (
           <div className="space-y-6">

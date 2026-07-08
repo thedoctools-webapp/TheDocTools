@@ -48,7 +48,7 @@ const ReplacePdfPage = () => {
   const handleReset = () => { setMainFile(null); setReplFile(null); setResult(null); setStage("upload-main"); };
 
   return (
-    <ToolPageLayout title="Replace PDF Page" description="Replace a page in your PDF with another PDF" icon={Replace} colorClass="bg-tool-organize">
+    <ToolPageLayout title="Replace PDF Page" description="Replace a page in your PDF with another PDF" icon={Replace} colorClass="bg-role-document">
       {stage === "upload-main" && <FileUploadZone accept=".pdf" onFilesSelected={handleMainSelected} label="Drop your main PDF here" />}
       {stage === "upload-replacement" && <FileUploadZone accept=".pdf" onFilesSelected={handleReplSelected} label="Now drop the replacement PDF" />}
       {stage === "options" && (

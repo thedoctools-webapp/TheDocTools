@@ -40,7 +40,7 @@ const SpeechToText = () => {
   const handleCopy = () => { navigator.clipboard.writeText(text); toast.success("Copied to clipboard!"); };
 
   return (
-    <ToolPageLayout title="Speech to Text" description="Transcribe spoken words into text" icon={Mic} colorClass="bg-tool-stt">
+    <ToolPageLayout title="Speech to Text" description="Transcribe spoken words into text" icon={Mic} colorClass="bg-role-text">
       <div className="space-y-4 py-6">
         <div className="flex gap-3">
           {!listening ? (

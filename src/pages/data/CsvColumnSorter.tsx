@@ -6,7 +6,7 @@ const CsvColumnSorter = () => (
     title="CSV Column Sorter"
     description="Sort CSV data by a specific column"
     icon={ArrowUpDown}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/csv-column-sorter"
     inputLabel="CSV Input"
     outputLabel="Sorted CSV"

@@ -13,7 +13,7 @@ const JsMinifier = () => (
     title="JavaScript Minifier"
     description="Minify JavaScript by removing whitespace and comments"
     icon={Minimize2}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/js-minifier"
     inputLabel="JavaScript Input"
     outputLabel="Minified JavaScript"

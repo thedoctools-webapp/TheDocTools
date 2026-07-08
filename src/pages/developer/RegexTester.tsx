@@ -71,7 +71,7 @@ const RegexTester = () => {
   }, [pattern, flags, text, replacement, mode]);
 
   return (
-    <ToolPageLayout title="Regex Tester" description="Test regex with live matching, capture groups, and replace mode" icon={Code} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="Regex Tester" description="Test regex with live matching, capture groups, and replace mode" icon={Code} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <div className="flex gap-2 flex-wrap">
           <Input value={pattern} onChange={(e) => setPattern(e.target.value)} placeholder="Enter regex pattern..." className="font-mono text-sm flex-1 min-w-[200px]" />

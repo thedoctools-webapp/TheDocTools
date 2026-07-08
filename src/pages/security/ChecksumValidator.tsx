@@ -6,7 +6,7 @@ const ChecksumValidator = () => (
     title="Checksum Validator"
     description="Generate and validate MD5, SHA-1, SHA-256 checksums for text"
     icon={ShieldCheck}
-    colorClass="bg-tool-dev-hash"
+    colorClass="bg-role-dev"
     href="/checksum-validator"
     inputLabel="Input Text"
     outputLabel="Checksums"

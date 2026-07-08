@@ -6,7 +6,7 @@ const RandomCase = () => (
     title="Random Case Generator"
     description="Randomly capitalize letters in your text"
     icon={Shuffle}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/random-case"
     inputLabel="Input Text"
     outputLabel="Random Case Text"

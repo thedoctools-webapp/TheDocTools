@@ -51,7 +51,7 @@ const CssGridGenerator = () => {
   const totalCells = cols.length * rows.length;
 
   return (
-    <ToolPageLayout title="CSS Grid Generator" description="Visual CSS Grid builder with template areas and live code export" icon={Grid3X3} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="CSS Grid Generator" description="Visual CSS Grid builder with template areas and live code export" icon={Grid3X3} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-[360px_1fr] gap-6 py-6">
         <div className="space-y-4">
           <div className="flex gap-2">{Object.keys(presets).map((p) => <Button key={p} size="sm" variant="outline" onClick={() => loadPreset(p as any)}>{p}</Button>)}</div>

@@ -18,7 +18,7 @@ const MarkdownTableGenerator = () => (
     title="Markdown Table Generator"
     description="Convert CSV data into a formatted Markdown table"
     icon={Table}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/markdown-table-generator"
     inputLabel="CSV Input"
     outputLabel="Markdown Table"

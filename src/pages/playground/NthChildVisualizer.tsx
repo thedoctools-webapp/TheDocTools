@@ -38,7 +38,7 @@ const NthChildVisualizer = () => {
   const cssOut = `li:nth-child(${formula}) {\n  background: hsl(var(--primary));\n  color: white;\n}`;
 
   return (
-    <ToolPageLayout title="CSS nth-child Visualizer" description="Visualize CSS :nth-child() selectors interactively" icon={Grid3X3} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="CSS nth-child Visualizer" description="Visualize CSS :nth-child() selectors interactively" icon={Grid3X3} colorClass="bg-role-productivity">
       <div className="space-y-6 py-6">
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex-1 min-w-[200px]"><Label>Formula</Label><Input value={formula} onChange={(e) => setFormula(e.target.value)} placeholder="2n+1, odd, even, 5..." /></div>

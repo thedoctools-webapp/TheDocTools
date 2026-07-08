@@ -37,7 +37,7 @@ const WordToHtml = () => {
   const handleReset = () => { setFile(null); setResultBlob(null); setPreview(""); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Word to HTML" description="Convert DOCX documents to clean HTML" icon={Code} colorClass="bg-tool-word-html">
+    <ToolPageLayout title="Word to HTML" description="Convert DOCX documents to clean HTML" icon={Code} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".docx,.doc" onFilesSelected={handleFileSelected} label="Drop your Word document here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting to HTML..." />}
       {stage === "done" && resultBlob && (

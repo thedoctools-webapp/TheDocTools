@@ -76,7 +76,7 @@ const PdfBookmarkEditor = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); setBookmarks([{ title: "Chapter 1", page: 1 }]); };
 
   return (
-    <ToolPageLayout title="PDF Bookmark Editor" description="Add and manage bookmarks in your PDF" icon={Bookmark} colorClass="bg-tool-bookmark">
+    <ToolPageLayout title="PDF Bookmark Editor" description="Add and manage bookmarks in your PDF" icon={Bookmark} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF here" />}
       {stage === "options" && (
         <div className="space-y-6">

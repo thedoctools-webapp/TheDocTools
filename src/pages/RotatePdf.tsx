@@ -80,7 +80,7 @@ const RotatePdf = () => {
       title="Rotate PDF"
       description="Rotate pages to the correct orientation"
       icon={RotateCw}
-      colorClass="bg-tool-rotate"
+      colorClass="bg-role-document"
     >
       {stage === "upload" && (
         <FileUploadZone

@@ -8,7 +8,7 @@ const Base64Encoder = () => (
     title="Base64 Encoder"
     description="Encode text to Base64 format"
     icon={Lock}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/base64-encoder"
     inputLabel="Plain Text"
     outputLabel="Base64 Encoded"

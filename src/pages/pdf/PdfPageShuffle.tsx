@@ -36,7 +36,7 @@ const PdfPageShuffle = () => {
   };
 
   return (
-    <ToolPageLayout title="PDF Page Shuffle" description="Randomly shuffle PDF page order" icon={Shuffle} colorClass="bg-tool-organize">
+    <ToolPageLayout title="PDF Page Shuffle" description="Randomly shuffle PDF page order" icon={Shuffle} colorClass="bg-role-document">
       <div className="space-y-6 py-6">
         <FileUploadZone accept=".pdf" maxFiles={1} onFilesSelected={(f) => setFile(f[0])} label="Upload PDF" />
         {file && <Button onClick={handleProcess} disabled={processing}>{processing ? "Shuffling..." : "Shuffle Pages"}</Button>}

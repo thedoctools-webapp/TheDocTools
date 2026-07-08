@@ -27,7 +27,7 @@ const SqlFormatter = () => (
     title="SQL Formatter"
     description="Format and beautify SQL queries with keyword uppercasing"
     icon={Code}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/sql-formatter"
     inputLabel="SQL Query"
     outputLabel="Formatted SQL"

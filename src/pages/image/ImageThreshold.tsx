@@ -1,7 +1,7 @@
 import { Contrast } from "lucide-react";
 import ImageEditTool from "@/components/ImageEditTool";
 const ImageThreshold = () => (
-  <ImageEditTool title="Image Threshold" description="Convert to black and white using threshold" icon={Contrast} colorClass="bg-tool-image-contrast" href="/image-threshold"
+  <ImageEditTool title="Image Threshold" description="Convert to black and white using threshold" icon={Contrast} colorClass="bg-role-image" href="/image-threshold"
     controls={[{ label: "Threshold", key: "threshold", min: 0, max: 255, step: 1, defaultValue: 128 }]}
     processImage={(ctx, img, canvas, values) => {
       canvas.width = img.width; canvas.height = img.height;

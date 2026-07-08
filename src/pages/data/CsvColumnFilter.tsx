@@ -6,7 +6,7 @@ const CsvColumnFilter = () => (
     title="CSV Column Filter"
     description="Keep only selected columns from CSV data"
     icon={ListFilter}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/csv-column-filter"
     inputLabel="CSV Input"
     outputLabel="Filtered CSV"

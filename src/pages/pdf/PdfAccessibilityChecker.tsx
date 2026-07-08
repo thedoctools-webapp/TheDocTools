@@ -36,7 +36,7 @@ const PdfAccessibilityChecker = () => {
   const icon = (s: string) => s === "pass" ? "✅" : s === "warn" ? "⚠️" : "❌";
 
   return (
-    <ToolPageLayout title="PDF Accessibility Checker" description="Check PDF for basic accessibility compliance" icon={ShieldCheck} colorClass="bg-tool-dev-hash">
+    <ToolPageLayout title="PDF Accessibility Checker" description="Check PDF for basic accessibility compliance" icon={ShieldCheck} colorClass="bg-role-dev">
       <div className="space-y-6 py-6">
         <FileUploadZone accept=".pdf" maxFiles={1} onFilesSelected={(f) => setFile(f[0])} label="Upload PDF" />
         {file && <Button onClick={handleProcess} disabled={processing}>{processing ? "Checking..." : "Check Accessibility"}</Button>}

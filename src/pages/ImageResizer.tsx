@@ -111,7 +111,7 @@ const ImageResizer = () => {
       title="Image Resizer"
       description="Resize images for social media platforms with one click. Instagram, YouTube, Twitter, LinkedIn & more."
       icon={Move}
-      colorClass="bg-tool-image-resize"
+      colorClass="bg-role-image"
     >
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (

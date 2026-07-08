@@ -57,7 +57,7 @@ const ExtractPages = () => {
   const handleReset = () => { setFile(null); setSelected(new Set()); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageShell specs={{ input: "PDF", output: "PDF", maxSize: "100 MB" }} title="Extract Pages" description="Extract specific pages into a new PDF" icon={FileOutput} colorClass="bg-tool-extract">
+    <ToolPageShell specs={{ input: "PDF", output: "PDF", maxSize: "100 MB" }} title="Extract Pages" description="Extract specific pages into a new PDF" icon={FileOutput} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "select" && file && (
         <div className="space-y-6">

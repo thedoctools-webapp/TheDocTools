@@ -98,7 +98,7 @@ const ScanToPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Scan to PDF" description="Scan documents using your camera" icon={Camera} colorClass="bg-tool-scan">
+    <ToolPageLayout title="Scan to PDF" description="Scan documents using your camera" icon={Camera} colorClass="bg-role-document">
       {stage === "capture" && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6 space-y-4">

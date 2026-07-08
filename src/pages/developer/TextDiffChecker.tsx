@@ -81,7 +81,7 @@ const TextDiffChecker = () => {
   const prefixes = { same: " ", added: "+", removed: "-" };
 
   return (
-    <ToolPageLayout title="Text Diff Checker" description="Compare texts with LCS diff, word-level diffs, and side-by-side view" icon={GitCompare} colorClass="bg-tool-dev-text">
+    <ToolPageLayout title="Text Diff Checker" description="Compare texts with LCS diff, word-level diffs, and side-by-side view" icon={GitCompare} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <CodeEditor value={textA} onChange={setTextA} placeholder="Original text..." label="Original" minHeight={200} maxHeight={400} />

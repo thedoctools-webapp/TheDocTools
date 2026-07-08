@@ -1,6 +1,6 @@
 import { Code } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const CssTooltipGenerator = () => (<DevToolLayout title="CSS Tooltip Generator" description="Generate CSS-only tooltip styles" icon={Code} colorClass="bg-tool-prod-misc" href="/css-tooltip-generator" inputLabel="Config (color | position)" outputLabel="CSS Code" inputPlaceholder="#333 | top" actionLabel="Generate"
+const CssTooltipGenerator = () => (<DevToolLayout title="CSS Tooltip Generator" description="Generate CSS-only tooltip styles" icon={Code} colorClass="bg-role-productivity" href="/css-tooltip-generator" inputLabel="Config (color | position)" outputLabel="CSS Code" inputPlaceholder="#333 | top" actionLabel="Generate"
   process={(input) => {
     const [color = "#333", pos = "top"] = input.split("|").map(s => s.trim());
     const isTop = pos === "top";

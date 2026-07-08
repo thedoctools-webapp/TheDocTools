@@ -41,7 +41,7 @@ const OptimizePdfPrinting = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Optimize PDF for Printing" description="Optimize your PDF for high-quality print output" icon={Printer} colorClass="bg-tool-optimize">
+    <ToolPageLayout title="Optimize PDF for Printing" description="Optimize your PDF for high-quality print output" icon={Printer} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Optimized for print quality" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Optimizing for print..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`print_${file?.name}`} onReset={handleReset} />}

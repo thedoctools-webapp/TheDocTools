@@ -6,7 +6,7 @@ const TextPrefixSuffix = () => (
     title="Text Prefix/Suffix Adder"
     description="Add a prefix and/or suffix to every line of text"
     icon={WrapText}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/text-prefix-suffix"
     inputLabel="Text Input"
     outputLabel="Result"

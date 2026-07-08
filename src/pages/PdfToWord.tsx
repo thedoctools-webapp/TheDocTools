@@ -73,7 +73,7 @@ const PdfToWord = () => {
   };
 
   return (
-    <ToolPageShell specs={{ input: "PDF", output: "DOCX", maxSize: "100 MB" }} title="PDF to Word" description="Convert PDF files to editable documents" icon={FileOutput} colorClass="bg-tool-pdf-word">
+    <ToolPageShell specs={{ input: "PDF", output: "DOCX", maxSize: "100 MB" }} title="PDF to Word" description="Convert PDF files to editable documents" icon={FileOutput} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll extract text into an editable document" />
       )}

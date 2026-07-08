@@ -1,6 +1,6 @@
 import { Hash } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
-const cfg = { name: "Compound Interest Calculator", description: "Calculate compound interest over time", icon: Hash, colorClass: "bg-tool-prod-calc", href: "/compound-interest-calculator", category: "Calculators",
+const cfg = { name: "Compound Interest Calculator", description: "Calculate compound interest over time", icon: Hash, colorClass: "bg-role-productivity", href: "/compound-interest-calculator", category: "Calculators",
   inputs: [
     { key: "principal", label: "Principal ($)", type: "number" as const, defaultValue: 10000 },
     { key: "rate", label: "Annual Rate (%)", type: "number" as const, defaultValue: 5, step: 0.1 },

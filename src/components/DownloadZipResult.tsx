@@ -70,7 +70,7 @@ const DownloadZipResult = ({ files, onReset, toolName, inputNames }: DownloadZip
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 200, delay: 0.1 }}
       >
-        <CheckCircle2 className="h-16 w-16 text-tool-compress" />
+        <CheckCircle2 className="h-16 w-16 text-role-document" />
       </motion.div>
       <div className="text-center">
         <h2 className="font-display text-xl font-semibold text-foreground">Done!</h2>

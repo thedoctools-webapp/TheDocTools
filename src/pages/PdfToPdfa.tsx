@@ -50,7 +50,7 @@ const PdfToPdfa = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="PDF to PDF/A" description="Prepare PDF for long-term archival" icon={FileCheck} colorClass="bg-tool-pdf-pdfa">
+    <ToolPageLayout title="PDF to PDF/A" description="Prepare PDF for long-term archival" icon={FileCheck} colorClass="bg-role-document">
       {stage === "upload" && (
         <div className="space-y-4">
           <div className="flex gap-3 rounded-xl border border-blue-500/30 bg-blue-500/10 p-4">

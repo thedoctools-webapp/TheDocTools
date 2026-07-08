@@ -23,7 +23,7 @@ const SvgPathEditor = () => {
   const handleCopy = () => { navigator.clipboard.writeText(svgCode); toast.success("Copied!"); };
 
   return (
-    <ToolPageLayout title="SVG Path Editor" description="Edit and preview SVG path data in real-time" icon={PenTool} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="SVG Path Editor" description="Edit and preview SVG path data in real-time" icon={PenTool} colorClass="bg-role-dev">
       <div className="mx-auto max-w-4xl space-y-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-4">

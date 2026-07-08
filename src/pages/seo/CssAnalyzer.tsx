@@ -1,7 +1,7 @@
 import { Code } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
 const CssAnalyzer = () => (
-  <DevToolLayout title="CSS Analyzer" description="Analyze CSS for selectors, properties, and stats" icon={Code} colorClass="bg-tool-dev-formatter" href="/css-analyzer"
+  <DevToolLayout title="CSS Analyzer" description="Analyze CSS for selectors, properties, and stats" icon={Code} colorClass="bg-role-dev" href="/css-analyzer"
     inputLabel="CSS Code" outputLabel="Analysis" inputLanguage="css" inputPlaceholder="body { color: red; }\n.card { padding: 1rem; }" actionLabel="Analyze"
     process={(input) => {
       const selectors = (input.match(/[^{}]+(?=\{)/g) || []).map(s => s.trim()).filter(Boolean);

@@ -27,7 +27,7 @@ const UnixTimeConverter = () => {
   ];
 
   return (
-    <ToolPageLayout title="Unix Time Converter" description="View live Unix timestamp and date conversions" icon={Clock} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="Unix Time Converter" description="View live Unix timestamp and date conversions" icon={Clock} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <div className="text-center py-6">
           <div className="text-5xl font-bold font-mono text-foreground">{Math.floor(now / 1000)}</div>

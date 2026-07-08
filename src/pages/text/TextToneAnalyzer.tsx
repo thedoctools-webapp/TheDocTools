@@ -34,7 +34,7 @@ const TextToneAnalyzer = () => {
   }, [text]);
 
   return (
-    <ToolPageLayout title="Text Tone Analyzer" description="Detect sentiment, formality, and emotional tone" icon={Sparkles} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Text Tone Analyzer" description="Detect sentiment, formality, and emotional tone" icon={Sparkles} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} placeholder="Paste an email, comment, or message..." />
         {data && (

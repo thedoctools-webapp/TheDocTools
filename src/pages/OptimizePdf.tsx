@@ -49,7 +49,7 @@ const OptimizePdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setOriginalSize(0); };
 
   return (
-    <ToolPageLayout title="Optimize PDF" description="Optimize PDF for fast web viewing" icon={Zap} colorClass="bg-tool-optimize">
+    <ToolPageLayout title="Optimize PDF" description="Optimize PDF for fast web viewing" icon={Zap} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Optimize for web and reduce file size" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Optimizing your PDF..." />}
       {stage === "done" && result && (

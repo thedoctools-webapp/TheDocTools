@@ -66,7 +66,7 @@ const FlexboxPlayground = () => {
   const setOv = (i: number, patch: ChildOverride) => setOverrides((o) => ({ ...o, [i]: { ...o[i], ...patch } }));
 
   return (
-    <ToolPageLayout title="Flexbox Playground" description="Visual sandbox for CSS Flexbox with live preview and code export" icon={LayoutGrid} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="Flexbox Playground" description="Visual sandbox for CSS Flexbox with live preview and code export" icon={LayoutGrid} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-[340px_1fr] gap-6 py-6">
         <div className="space-y-4">
           <div><Label className="text-xs uppercase mb-2 block">Direction</Label><Seg value={direction} options={dirs} onChange={setDirection} /></div>

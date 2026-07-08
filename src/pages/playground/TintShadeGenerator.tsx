@@ -21,7 +21,7 @@ const TintShadeGenerator = () => {
   const cssExport = `:root {\n${palette.map(p => `  --color-${p.step}: ${p.hex};`).join("\n")}\n}`;
 
   return (
-    <ToolPageLayout title="Tint and Shade Generator" description="Generate a Tailwind-style color scale from any base hue" icon={Palette} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="Tint and Shade Generator" description="Generate a Tailwind-style color scale from any base hue" icon={Palette} colorClass="bg-role-productivity">
       <div className="space-y-6 py-6">
         <div className="flex items-end gap-3">
           <div className="flex-1 max-w-xs"><Label>Base Color</Label><Input value={base} onChange={(e) => setBase(e.target.value)} /></div>

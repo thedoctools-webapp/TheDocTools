@@ -1,7 +1,7 @@
 import { RotateCw } from "lucide-react";
 import ImageEditTool from "@/components/ImageEditTool";
 const ImageOrientationFixer = () => (
-  <ImageEditTool title="Image Orientation Fixer" description="Fix rotated photos by resetting EXIF orientation" icon={RotateCw} colorClass="bg-tool-image-rotate" href="/image-orientation-fixer"
+  <ImageEditTool title="Image Orientation Fixer" description="Fix rotated photos by resetting EXIF orientation" icon={RotateCw} colorClass="bg-role-image" href="/image-orientation-fixer"
     controls={[{ label: "Rotate (degrees)", key: "rotate", min: 0, max: 270, step: 90, defaultValue: 0 }]}
     processImage={(ctx, img, canvas, values) => {
       const rot = values.rotate;

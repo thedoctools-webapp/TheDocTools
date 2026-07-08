@@ -62,7 +62,7 @@ const TextSimilarityChecker = () => {
   );
 
   return (
-    <ToolPageLayout title="Text Similarity Checker" description="Compare two texts using Jaccard, Cosine, and Levenshtein metrics" icon={GitCompare} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Text Similarity Checker" description="Compare two texts using Jaccard, Cosine, and Levenshtein metrics" icon={GitCompare} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <div className="grid md:grid-cols-2 gap-3">
           <div><label className="text-sm font-medium mb-1 block">Text A</label><Textarea value={a} onChange={(e) => setA(e.target.value)} rows={6} placeholder="First text..." /></div>

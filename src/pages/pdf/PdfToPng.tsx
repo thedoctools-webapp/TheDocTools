@@ -50,7 +50,7 @@ const PdfToPng = () => {
   const handleReset = () => { setFile(null); setResults([]); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="PDF to PNG" description="Convert PDF pages to high-quality PNG images" icon={Image} colorClass="bg-tool-pdf-jpg">
+    <ToolPageLayout title="PDF to PNG" description="Convert PDF pages to high-quality PNG images" icon={Image} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Each page will be converted to a PNG image" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting pages to PNG..." />}
       {stage === "done" && <DownloadZipResult files={results} onReset={handleReset} />}
