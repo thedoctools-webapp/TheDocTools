@@ -37,7 +37,7 @@ const RemovePdfRestrictions = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Remove PDF Restrictions" description="Remove editing, printing, and copying restrictions" icon={Unlock} colorClass="bg-tool-unlock">
+    <ToolPageLayout title="Remove PDF Restrictions" description="Remove editing, printing, and copying restrictions" icon={Unlock} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your restricted PDF here" sublabel="We'll rebuild it without restrictions" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Removing restrictions..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`unrestricted_${file?.name}`} onReset={handleReset} />}

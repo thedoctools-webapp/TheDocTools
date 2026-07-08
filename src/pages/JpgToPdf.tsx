@@ -55,7 +55,7 @@ const JpgToPdf = () => {
   };
 
   return (
-    <ToolPageShell title="JPG to PDF" description="Transform images into PDF documents" icon={Image} colorClass="bg-tool-jpg-pdf">
+    <ToolPageShell title="JPG to PDF" description="Transform images into PDF documents" icon={Image} colorClass="bg-role-document">
       {stage === "upload" && (
         <div className="space-y-6">
           <FileUploadZone
@@ -70,7 +70,7 @@ const JpgToPdf = () => {
               <div className="flex flex-col gap-2">
                 {files.map((file, i) => (
                   <div key={`${file.name}-${i}`} className="flex items-center gap-3 rounded-xl border bg-card p-3">
-                    <Image className="h-5 w-5 shrink-0 text-tool-jpg-pdf" />
+                    <Image className="h-5 w-5 shrink-0 text-role-document" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium text-foreground">{file.name}</p>
                       <p className="text-xs text-muted-foreground">{(file.size / 1024).toFixed(0)} KB</p>

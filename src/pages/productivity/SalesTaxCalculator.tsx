@@ -1,6 +1,6 @@
 import { Hash } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
-const cfg = { name: "Sales Tax Calculator", description: "Calculate sales tax and total", icon: Hash, colorClass: "bg-tool-prod-calc", href: "/sales-tax-calculator", category: "Calculators",
+const cfg = { name: "Sales Tax Calculator", description: "Calculate sales tax and total", icon: Hash, colorClass: "bg-role-productivity", href: "/sales-tax-calculator", category: "Calculators",
   inputs: [
     { key: "amount", label: "Amount ($)", type: "number" as const, defaultValue: 100 },
     { key: "rate", label: "Tax Rate (%)", type: "number" as const, defaultValue: 8.25, step: 0.01 },

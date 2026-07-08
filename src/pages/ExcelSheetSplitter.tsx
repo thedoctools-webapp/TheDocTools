@@ -46,7 +46,7 @@ const ExcelSheetSplitter = () => {
   const handleReset = () => { setFile(null); setResultBlob(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Excel Sheet Splitter" description="Split multi-sheet workbooks into separate files" icon={Split} colorClass="bg-tool-sheet-split">
+    <ToolPageLayout title="Excel Sheet Splitter" description="Split multi-sheet workbooks into separate files" icon={Split} colorClass="bg-role-data">
       {stage === "upload" && <FileUploadZone accept=".xlsx,.xls" onFilesSelected={handleFileSelected} label="Drop your Excel file here" sublabel="Each sheet will become a separate file" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Splitting sheets..." />}
       {stage === "done" && resultBlob && <DownloadResultFile blob={resultBlob} fileName={`split_${file?.name?.replace(/\.(xlsx|xls)$/i, "")}.zip`} onReset={handleReset} />}

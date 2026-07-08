@@ -94,7 +94,7 @@ const FillPdfForms = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); setFields([]); };
 
   return (
-    <ToolPageLayout title="Fill PDF Forms" description="Detect form fields, fill them in, and flatten the result" icon={FileInput} colorClass="bg-tool-fill-forms">
+    <ToolPageLayout title="Fill PDF Forms" description="Detect form fields, fill them in, and flatten the result" icon={FileInput} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF form here" />}
       {stage === "options" && (
         <div className="space-y-6">

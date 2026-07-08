@@ -25,7 +25,7 @@ const EnvFileFormatter = () => (
     title=".env File Formatter"
     description="Normalize and validate .env files (uppercase keys, quote values)"
     icon={Code}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/env-file-formatter"
     inputLabel=".env Input"
     outputLabel="Formatted .env"

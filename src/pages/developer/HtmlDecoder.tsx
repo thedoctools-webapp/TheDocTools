@@ -12,7 +12,7 @@ const HtmlDecoder = () => (
     title="HTML Decoder"
     description="Decode HTML entities to plain text"
     icon={Code}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/html-decoder"
     inputLabel="HTML Entities Input"
     outputLabel="Decoded Text"

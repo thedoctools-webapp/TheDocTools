@@ -6,7 +6,7 @@ const LogFileFormatter = () => (
     title="Log File Formatter"
     description="Parse and format log file entries into readable structured output"
     icon={FileText}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/log-file-formatter"
     inputLabel="Raw Log Input"
     outputLabel="Formatted Log"

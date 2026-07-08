@@ -6,7 +6,7 @@ const JsonKeyExtractor = () => (
     title="JSON Key Extractor"
     description="Extract all keys from a JSON object recursively"
     icon={Key}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/json-key-extractor"
     inputLabel="JSON Input"
     outputLabel="Extracted Keys"

@@ -35,7 +35,7 @@ const SentenceComplexity = () => {
   const fleschLabel = (f: number) => f >= 90 ? "Very easy" : f >= 70 ? "Easy" : f >= 60 ? "Standard" : f >= 50 ? "Fairly difficult" : f >= 30 ? "Difficult" : "Very difficult";
 
   return (
-    <ToolPageLayout title="Sentence Complexity Analyzer" description="Flesch readability, grade level, and complex sentence detection" icon={Ruler} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Sentence Complexity Analyzer" description="Flesch readability, grade level, and complex sentence detection" icon={Ruler} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} placeholder="Paste paragraphs to analyze..." />
         {data && (

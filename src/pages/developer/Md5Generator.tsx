@@ -42,7 +42,7 @@ const Md5Generator = () => (
     title="MD5 Hash Generator"
     description="Generate MD5 hash from any text string"
     icon={Hash}
-    colorClass="bg-tool-dev-hash"
+    colorClass="bg-role-dev"
     href="/md5-generator"
     inputLabel="Input Text"
     outputLabel="MD5 Hash"

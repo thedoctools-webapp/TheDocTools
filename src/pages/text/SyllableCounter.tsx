@@ -26,7 +26,7 @@ const SyllableCounter = () => {
   }, [text]);
 
   return (
-    <ToolPageLayout title="Syllable Counter" description="Count syllables in words for poetry and writing" icon={Hash} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Syllable Counter" description="Count syllables in words for poetry and writing" icon={Hash} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} placeholder="Type a poem, lyric, or any text..." />
         <div className="grid grid-cols-3 gap-3">

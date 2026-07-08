@@ -15,7 +15,7 @@ const JsonValidator = () => (
     title="JSON Validator"
     description="Validate JSON syntax and find errors instantly"
     icon={Code}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/json-validator"
     inputLabel="JSON Input"
     outputLabel="Validation Result"

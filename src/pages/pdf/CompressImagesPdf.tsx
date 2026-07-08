@@ -41,7 +41,7 @@ const CompressImagesPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setSavings(0); };
 
   return (
-    <ToolPageLayout title="Compress Images Inside PDF" description="Reduce the size of embedded images in your PDF" icon={Minimize2} colorClass="bg-tool-compress">
+    <ToolPageLayout title="Compress Images Inside PDF" description="Reduce the size of embedded images in your PDF" icon={Minimize2} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Compressing embedded images..." />}
       {stage === "done" && result && (

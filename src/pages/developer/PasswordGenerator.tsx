@@ -74,7 +74,7 @@ const PasswordGenerator = () => {
   };
 
   return (
-    <ToolPageLayout title="Password Generator" description="Generate secure passwords, passphrases, and bulk password lists" icon={Lock} colorClass="bg-tool-dev-hash">
+    <ToolPageLayout title="Password Generator" description="Generate secure passwords, passphrases, and bulk password lists" icon={Lock} colorClass="bg-role-dev">
       <div className="space-y-6 py-6">
         <Tabs value={mode} onValueChange={(v) => setMode(v as any)}>
           <TabsList>

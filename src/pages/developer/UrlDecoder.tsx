@@ -11,7 +11,7 @@ const UrlDecoder = () => (
     title="URL Decoder"
     description="Decode URL-encoded strings to plain text"
     icon={Globe}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/url-decoder"
     inputLabel="URL Encoded Input"
     outputLabel="Decoded Text"

@@ -1,6 +1,6 @@
 import { Hash } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
-const cfg = { name: "ROI Calculator", description: "Calculate Return on Investment", icon: Hash, colorClass: "bg-tool-prod-calc", href: "/roi-calculator", category: "Calculators",
+const cfg = { name: "ROI Calculator", description: "Calculate Return on Investment", icon: Hash, colorClass: "bg-role-productivity", href: "/roi-calculator", category: "Calculators",
   inputs: [
     { key: "investment", label: "Initial Investment ($)", type: "number" as const, defaultValue: 10000 },
     { key: "returns", label: "Final Value ($)", type: "number" as const, defaultValue: 15000 },

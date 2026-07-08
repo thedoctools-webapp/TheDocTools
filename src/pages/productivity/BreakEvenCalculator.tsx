@@ -1,6 +1,6 @@
 import { Hash } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
-const cfg = { name: "Break-even Calculator", description: "Calculate break-even point", icon: Hash, colorClass: "bg-tool-prod-calc", href: "/break-even-calculator", category: "Calculators",
+const cfg = { name: "Break-even Calculator", description: "Calculate break-even point", icon: Hash, colorClass: "bg-role-productivity", href: "/break-even-calculator", category: "Calculators",
   inputs: [
     { key: "fixed", label: "Fixed Costs ($)", type: "number" as const, defaultValue: 10000 },
     { key: "price", label: "Price Per Unit ($)", type: "number" as const, defaultValue: 50 },

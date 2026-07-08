@@ -111,7 +111,7 @@ const RedactPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setTerms([]); setInputValue(""); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Redact PDF" description="Permanently black out sensitive text in your PDF" icon={EyeOff} colorClass="bg-tool-redact">
+    <ToolPageLayout title="Redact PDF" description="Permanently black out sensitive text in your PDF" icon={EyeOff} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Add text terms to find and black out" />
       )}

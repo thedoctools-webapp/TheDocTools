@@ -72,7 +72,7 @@ const AddWatermark = () => {
   };
 
   return (
-    <ToolPageShell title="Add Watermark" description="Stamp text or images on your PDFs" icon={Droplets} colorClass="bg-tool-watermark">
+    <ToolPageShell title="Add Watermark" description="Stamp text or images on your PDFs" icon={Droplets} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />
       )}

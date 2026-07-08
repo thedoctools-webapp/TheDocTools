@@ -99,7 +99,7 @@ const ImageDpiChecker = () => {
     : [];
 
   return (
-    <ToolPageLayout title="Image DPI Checker" description="Check the DPI (dots per inch) of any image" icon={Ruler} colorClass="bg-tool-dpi-checker">
+    <ToolPageLayout title="Image DPI Checker" description="Check the DPI (dots per inch) of any image" icon={Ruler} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/jpeg,image/png,image/*" onFilesSelected={handleFile} label="Drop your image here" sublabel="Check DPI for JPG and PNG images" />

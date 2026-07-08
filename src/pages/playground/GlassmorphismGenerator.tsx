@@ -38,7 +38,7 @@ const GlassmorphismGenerator = () => {
   const css = `.glass {\n  background: ${rgba(bgColor, bgOpacity)};\n  backdrop-filter: blur(${blur}px) saturate(${saturation}%);\n  -webkit-backdrop-filter: blur(${blur}px) saturate(${saturation}%);\n  border: ${borderW}px solid ${rgba("#ffffff", borderOpacity)};\n  border-radius: ${radius}px;\n}`;
 
   return (
-    <ToolPageLayout title="Glassmorphism Generator" description="Frosted glass CSS effects with backdrop-filter" icon={Sparkles} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="Glassmorphism Generator" description="Frosted glass CSS effects with backdrop-filter" icon={Sparkles} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-[320px_1fr] gap-6 py-6">
         <div className="space-y-3">
           <div className="flex flex-wrap gap-2">{Object.keys(bgs).map((k) => <Button key={k} size="sm" variant={bgKey === k ? "default" : "outline"} onClick={() => setBgKey(k)}>{k}</Button>)}</div>

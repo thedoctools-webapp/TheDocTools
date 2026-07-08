@@ -103,7 +103,7 @@ const ColorCodeConverter = () => {
   const copyFormat = (val: string) => { navigator.clipboard.writeText(val); toast.success("Copied!"); };
 
   return (
-    <ToolPageLayout title="Color Code Converter" description="Convert colors between HEX, RGB, HSL with contrast checker and color blindness simulation" icon={Palette} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="Color Code Converter" description="Convert colors between HEX, RGB, HSL with contrast checker and color blindness simulation" icon={Palette} colorClass="bg-role-dev">
       <div className="space-y-6 py-6">
         {/* Visual color picker */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

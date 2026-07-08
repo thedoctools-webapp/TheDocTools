@@ -50,7 +50,7 @@ const ImageFlipper = () => {
   const reset = () => { if (previewUrl) URL.revokeObjectURL(previewUrl); setFile(null); setPreviewUrl(null); };
 
   return (
-    <ToolPageLayout title="Image Flipper" description="Flip images horizontally or vertically with one click." icon={FlipHorizontal} colorClass="bg-tool-image-flip">
+    <ToolPageLayout title="Image Flipper" description="Flip images horizontally or vertically with one click." icon={FlipHorizontal} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" /> : (
           <div className="space-y-6">

@@ -1,6 +1,6 @@
 import { Hash } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
-const cfg = { name: "Profit Margin Calculator", description: "Calculate profit margin percentages", icon: Hash, colorClass: "bg-tool-prod-calc", href: "/profit-margin-calculator", category: "Calculators",
+const cfg = { name: "Profit Margin Calculator", description: "Calculate profit margin percentages", icon: Hash, colorClass: "bg-role-productivity", href: "/profit-margin-calculator", category: "Calculators",
   inputs: [
     { key: "cost", label: "Cost ($)", type: "number" as const, defaultValue: 50 },
     { key: "revenue", label: "Revenue ($)", type: "number" as const, defaultValue: 100 },

@@ -62,7 +62,7 @@ const PdfBookletCreator = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="PDF Booklet Creator" description="Rearrange pages for booklet/saddle-stitch printing" icon={BookOpen} colorClass="bg-tool-organize">
+    <ToolPageLayout title="PDF Booklet Creator" description="Rearrange pages for booklet/saddle-stitch printing" icon={BookOpen} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Pages will be rearranged for booklet printing" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Creating booklet layout..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`booklet_${file?.name}`} onReset={handleReset} />}

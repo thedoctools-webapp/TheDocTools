@@ -15,7 +15,7 @@ const SlugifyText = () => (
     title="Slugify Text"
     description="Convert text into URL-safe slugs"
     icon={Link}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/slugify-text"
     inputLabel="Text"
     outputLabel="Slug"

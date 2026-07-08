@@ -37,7 +37,7 @@ const WordFrequencyAnalyzer = () => {
   const max = data.sorted[0]?.[1] || 1;
 
   return (
-    <ToolPageLayout title="Word Frequency Analyzer" description="Analyze word frequency distribution in any text" icon={BarChart3} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Word Frequency Analyzer" description="Analyze word frequency distribution in any text" icon={BarChart3} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste text to analyze..." rows={8} />
         <div className="flex flex-wrap gap-4">

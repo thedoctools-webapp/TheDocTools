@@ -124,7 +124,7 @@ const History = () => {
                 <li key={j.id} className="flex items-start gap-4 p-4">
                   <div className="mt-0.5 shrink-0">
                     {j.status === "succeeded" ? (
-                      <CheckCircle2 className="h-5 w-5 text-tool-compress" aria-label="Succeeded" />
+                      <CheckCircle2 className="h-5 w-5 text-role-document" aria-label="Succeeded" />
                     ) : (
                       <XCircle className="h-5 w-5 text-destructive" aria-label="Failed" />
                     )}

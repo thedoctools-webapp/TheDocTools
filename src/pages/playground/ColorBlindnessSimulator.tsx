@@ -28,7 +28,7 @@ const ColorBlindnessSimulator = () => {
   };
 
   return (
-    <ToolPageLayout title="Color Blindness Simulator" description="Simulate how images appear with various color vision deficiencies" icon={Eye} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="Color Blindness Simulator" description="Simulate how images appear with various color vision deficiencies" icon={Eye} colorClass="bg-role-productivity">
       <svg className="absolute w-0 h-0">
         <defs>
           {sims.filter((s) => s.matrix).map((s) => (

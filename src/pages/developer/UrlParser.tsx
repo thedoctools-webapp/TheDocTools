@@ -34,7 +34,7 @@ const UrlParser = () => {
   };
 
   return (
-    <ToolPageLayout title="URL Parser" description="Parse and analyze URL components" icon={Globe} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="URL Parser" description="Parse and analyze URL components" icon={Globe} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <div className="flex gap-2">
           <Input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Enter URL, e.g. https://example.com/path?key=value" className="font-mono text-sm flex-1" />

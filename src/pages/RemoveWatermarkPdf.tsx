@@ -66,7 +66,7 @@ const RemoveWatermarkPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); };
 
   return (
-    <ToolPageShell specs={{ input: "PDF", output: "PDF", maxSize: "100 MB" }} title="Remove Watermark" description="Re-render PDF pages to strip watermark overlays" icon={Eraser} colorClass="bg-tool-remove-watermark">
+    <ToolPageShell specs={{ input: "PDF", output: "PDF", maxSize: "100 MB" }} title="Remove Watermark" description="Re-render PDF pages to strip watermark overlays" icon={Eraser} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={f => { setFile(f[0]); setStage("options"); }} label="Drop your watermarked PDF here" />}
       {stage === "options" && (
         <div className="space-y-6">

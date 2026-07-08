@@ -73,7 +73,7 @@ const PdfToJpg = () => {
   };
 
   return (
-    <ToolPageShell specs={{ input: "PDF", output: "JPG", maxSize: "100 MB" }} title="PDF to JPG" description="Extract images from your PDF files" icon={ImageOff} colorClass="bg-tool-pdf-jpg">
+    <ToolPageShell specs={{ input: "PDF", output: "JPG", maxSize: "100 MB" }} title="PDF to JPG" description="Extract images from your PDF files" icon={ImageOff} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Convert each page to a JPG image" />
       )}

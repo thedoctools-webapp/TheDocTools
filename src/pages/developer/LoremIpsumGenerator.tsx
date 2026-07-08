@@ -27,7 +27,7 @@ const LoremIpsumGenerator = () => {
   };
 
   return (
-    <ToolPageLayout title="Lorem Ipsum Generator" description="Generate placeholder text for design and development" icon={FileText} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="Lorem Ipsum Generator" description="Generate placeholder text for design and development" icon={FileText} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <div className="flex items-center gap-3">
           <label className="text-sm font-medium text-foreground">Paragraphs:</label>

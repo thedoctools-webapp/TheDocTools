@@ -24,7 +24,7 @@ const StopWordsHighlighter = () => {
   }, [text]);
 
   return (
-    <ToolPageLayout title="Stop Words Highlighter" description="Highlight common stop words to spot writing fluff" icon={Eye} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Stop Words Highlighter" description="Highlight common stop words to spot writing fluff" icon={Eye} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} placeholder="Paste your writing..." />
         {text && (

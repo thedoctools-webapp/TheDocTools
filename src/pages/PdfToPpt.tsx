@@ -79,7 +79,7 @@ const PdfToPpt = () => {
   const handleReset = () => { setFile(null); setImages([]); setStage("upload"); };
 
   return (
-    <ToolPageShell specs={{ input: "PDF", output: "PPTX", maxSize: "100 MB" }} title="PDF to PowerPoint" description="Convert PDF to presentation slides" icon={Presentation} colorClass="bg-tool-pdf-ppt">
+    <ToolPageShell specs={{ input: "PDF", output: "PPTX", maxSize: "100 MB" }} title="PDF to PowerPoint" description="Convert PDF to presentation slides" icon={Presentation} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Each page becomes a slide" />
       )}

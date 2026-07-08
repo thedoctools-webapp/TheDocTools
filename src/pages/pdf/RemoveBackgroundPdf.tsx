@@ -38,7 +38,7 @@ const RemoveBackgroundPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Remove Background from PDF" description="Strip background elements from PDF pages" icon={Eraser} colorClass="bg-tool-remove-watermark">
+    <ToolPageLayout title="Remove Background from PDF" description="Strip background elements from PDF pages" icon={Eraser} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll attempt to remove background elements" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Removing background..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`no_bg_${file?.name}`} onReset={handleReset} />}

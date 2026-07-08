@@ -2,4 +2,4 @@ import { Clock } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
 import { getAllProductivityConfigs } from "@/lib/productivityEngine";
 const cfg = getAllProductivityConfigs().find(c => c.href === "/time-converter")!;
-export default () => <ProductivityToolPage config={{ ...cfg, icon: Clock, colorClass: "bg-tool-prod-conv" }} />;
+export default () => <ProductivityToolPage config={{ ...cfg, icon: Clock, colorClass: "bg-role-productivity" }} />;

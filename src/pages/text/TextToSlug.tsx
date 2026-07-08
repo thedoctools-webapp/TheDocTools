@@ -6,7 +6,7 @@ const TextToSlug = () => (
     title="Text to Slug Generator"
     description="Convert text into URL-friendly slug format"
     icon={Link}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/text-to-slug"
     inputLabel="Input Text"
     outputLabel="URL Slug"

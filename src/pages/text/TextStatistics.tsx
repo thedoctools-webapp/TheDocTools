@@ -33,7 +33,7 @@ const TextStatistics = () => {
   );
 
   return (
-    <ToolPageLayout title="Text Statistics" description="Comprehensive text statistics and character analysis" icon={BarChart3} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Text Statistics" description="Comprehensive text statistics and character analysis" icon={BarChart3} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} placeholder="Paste any text..." />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

@@ -19,7 +19,7 @@ export default function TitleCaseConverter() {
       title="Title Case Converter"
       description="Convert text to proper title case using AP/Chicago style rules"
       icon={Type}
-      colorClass="bg-tool-prod-text"
+      colorClass="bg-role-productivity"
       href="/title-case-converter"
       actionLabel="Convert to Title Case"
       liveProcess

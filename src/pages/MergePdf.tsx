@@ -64,7 +64,7 @@ const MergePdf = () => {
       title="Merge PDF"
       description="Combine multiple PDFs into one document"
       icon={Combine}
-      colorClass="bg-tool-merge"
+      colorClass="bg-role-document"
     >
       {stage === "upload" && (
         <div className="space-y-6">

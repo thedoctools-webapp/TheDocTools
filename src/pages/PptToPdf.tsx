@@ -77,7 +77,7 @@ const PptToPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageShell title="PowerPoint to PDF" description="Convert PPTX presentations to PDF" icon={Presentation} colorClass="bg-tool-ppt-pdf">
+    <ToolPageShell title="PowerPoint to PDF" description="Convert PPTX presentations to PDF" icon={Presentation} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pptx" onFilesSelected={handleFileSelected} label="Drop your PowerPoint file here" sublabel="Upload a .PPTX file to convert" />
       )}

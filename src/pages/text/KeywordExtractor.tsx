@@ -34,7 +34,7 @@ const KeywordExtractor = () => {
   };
 
   return (
-    <ToolPageLayout title="Keyword Extractor" description="Extract the most relevant keywords from any text" icon={Search} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Keyword Extractor" description="Extract the most relevant keywords from any text" icon={Search} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste article, blog post, or document text..." rows={8} />
         <div className="grid grid-cols-2 gap-4">

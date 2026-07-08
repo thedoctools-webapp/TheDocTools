@@ -122,7 +122,7 @@ const OcrPdf = () => {
   };
 
   return (
-    <ToolPageShell title="OCR PDF" description="Make scanned PDFs searchable with OCR" icon={ScanText} colorClass="bg-tool-ocr">
+    <ToolPageShell title="OCR PDF" description="Make scanned PDFs searchable with OCR" icon={ScanText} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your scanned PDF here" sublabel="We'll extract text using OCR" />
       )}

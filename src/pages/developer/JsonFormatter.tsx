@@ -146,7 +146,7 @@ const JsonFormatter = () => {
   }, [parsed.data]);
 
   return (
-    <ToolPageLayout title="JSON Formatter" description="Format, validate, and explore JSON data with tree visualization" icon={Code} colorClass="bg-tool-dev-json">
+    <ToolPageLayout title="JSON Formatter" description="Format, validate, and explore JSON data with tree visualization" icon={Code} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         {/* Controls bar */}
         <div className="flex flex-wrap items-center gap-2">

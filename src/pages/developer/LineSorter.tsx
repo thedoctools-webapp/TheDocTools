@@ -34,7 +34,7 @@ const LineSorter = () => {
   };
 
   return (
-    <ToolPageLayout title="Line Sorter" description="Sort lines of text alphabetically" icon={ArrowUpDown} colorClass="bg-tool-dev-text">
+    <ToolPageLayout title="Line Sorter" description="Sort lines of text alphabetically" icon={ArrowUpDown} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <CodeEditor value={text} onChange={setText} label="Text Lines" placeholder="Enter text with multiple lines..." showClearButton showStats minHeight={200} />
         <div className="flex items-center gap-4 flex-wrap">

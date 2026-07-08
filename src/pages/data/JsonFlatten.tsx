@@ -6,7 +6,7 @@ const JsonFlatten = () => (
     title="JSON Flatten Tool"
     description="Flatten nested JSON objects into dot-notation keys"
     icon={Layers}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/json-flatten"
     inputLabel="Nested JSON"
     outputLabel="Flattened JSON"

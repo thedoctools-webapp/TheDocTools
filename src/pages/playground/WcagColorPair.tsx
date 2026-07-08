@@ -25,7 +25,7 @@ const WcagColorPair = () => {
   };
 
   return (
-    <ToolPageLayout title="WCAG Color Pair Generator" description="Test color contrast against WCAG accessibility standards" icon={ShieldCheck} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="WCAG Color Pair Generator" description="Test color contrast against WCAG accessibility standards" icon={ShieldCheck} colorClass="bg-role-productivity">
       <div className="space-y-6 py-6">
         <div className="grid sm:grid-cols-[1fr_auto_1fr] gap-3 items-end">
           <div className="space-y-1"><Label>Foreground</Label><div className="flex gap-2"><Input value={fg} onChange={(e) => setFg(e.target.value)} /><Input type="color" value={fg} onChange={(e) => setFg(e.target.value)} className="w-16" /></div></div>

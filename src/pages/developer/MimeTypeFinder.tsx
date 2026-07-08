@@ -20,7 +20,7 @@ const MimeTypeFinder = () => (
     title="MIME Type Finder"
     description="Find the MIME type for any file extension"
     icon={FileType}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/mime-type-finder"
     inputLabel="File Extension"
     outputLabel="MIME Type"

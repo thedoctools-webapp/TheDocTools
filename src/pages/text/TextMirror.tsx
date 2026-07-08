@@ -6,7 +6,7 @@ const TextMirror = () => (
     title="Text Mirror Generator"
     description="Reverse and mirror your text horizontally"
     icon={FlipHorizontal}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/text-mirror"
     inputLabel="Original Text"
     outputLabel="Mirrored Text"

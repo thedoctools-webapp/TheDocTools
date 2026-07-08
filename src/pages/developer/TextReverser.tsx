@@ -17,7 +17,7 @@ const TextReverser = () => {
   const reverseLines = () => { setOutput(input.split("\n").reverse().join("\n")); toast.success("Lines reversed!"); };
 
   return (
-    <ToolPageLayout title="Text Reverser" description="Reverse text by characters, words, or lines" icon={ArrowUpDown} colorClass="bg-tool-dev-text">
+    <ToolPageLayout title="Text Reverser" description="Reverse text by characters, words, or lines" icon={ArrowUpDown} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <CodeEditor value={input} onChange={setInput} label="Input" placeholder="Enter text to reverse..." showClearButton showStats minHeight={150} />
         <div className="flex flex-wrap gap-2">

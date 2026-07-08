@@ -18,7 +18,7 @@ const PdfPageCounter = () => {
   };
 
   return (
-    <ToolPageLayout title="PDF Page Counter" description="Instantly count the number of pages in a PDF" icon={Hash} colorClass="bg-tool-page-numbers">
+    <ToolPageLayout title="PDF Page Counter" description="Instantly count the number of pages in a PDF" icon={Hash} colorClass="bg-role-document">
       {!info && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll count the pages instantly" />}
       {info && (
         <div className="text-center space-y-6 py-12">

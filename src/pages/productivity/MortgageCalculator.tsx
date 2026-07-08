@@ -1,6 +1,6 @@
 import { Hash } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
-const cfg = { name: "Mortgage Calculator", description: "Calculate monthly mortgage payments", icon: Hash, colorClass: "bg-tool-prod-calc", href: "/mortgage-calculator", category: "Calculators",
+const cfg = { name: "Mortgage Calculator", description: "Calculate monthly mortgage payments", icon: Hash, colorClass: "bg-role-productivity", href: "/mortgage-calculator", category: "Calculators",
   inputs: [
     { key: "price", label: "Home Price ($)", type: "number" as const, defaultValue: 350000 },
     { key: "down", label: "Down Payment (%)", type: "number" as const, defaultValue: 20 },

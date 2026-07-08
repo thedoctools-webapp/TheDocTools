@@ -79,7 +79,7 @@ const ComparePdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Compare PDF" description="Compare two PDFs side by side" icon={GitCompare} colorClass="bg-tool-compare">
+    <ToolPageLayout title="Compare PDF" description="Compare two PDFs side by side" icon={GitCompare} colorClass="bg-role-document">
       {stage === "upload1" && (
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground text-center">Upload the first PDF</p>

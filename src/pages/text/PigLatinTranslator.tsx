@@ -14,7 +14,7 @@ export default function PigLatinTranslator() {
       title="Pig Latin Translator"
       description="Translate English text to Pig Latin"
       icon={Repeat}
-      colorClass="bg-tool-prod-text"
+      colorClass="bg-role-productivity"
       href="/pig-latin-translator"
       actionLabel="Translate"
       liveProcess

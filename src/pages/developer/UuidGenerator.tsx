@@ -20,7 +20,7 @@ const UuidGenerator = () => {
   };
 
   return (
-    <ToolPageLayout title="UUID Generator" description="Generate random UUID v4 identifiers" icon={Hash} colorClass="bg-tool-dev-hash">
+    <ToolPageLayout title="UUID Generator" description="Generate random UUID v4 identifiers" icon={Hash} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <div className="flex items-center gap-3">
           <label className="text-sm font-medium text-foreground">Count:</label>

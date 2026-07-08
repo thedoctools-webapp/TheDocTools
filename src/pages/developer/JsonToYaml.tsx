@@ -23,7 +23,7 @@ const JsonToYaml = () => (
     title="JSON to YAML"
     description="Convert JSON data to YAML format"
     icon={Code}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/json-to-yaml"
     inputLabel="JSON"
     outputLabel="YAML"

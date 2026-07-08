@@ -70,7 +70,7 @@ const TextToAsciiArt = () => {
   const copy = () => { navigator.clipboard.writeText(art); toast.success("ASCII art copied!"); };
 
   return (
-    <ToolPageLayout title="Text to ASCII Art" description="Convert text to large block ASCII art letters" icon={Type} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Text to ASCII Art" description="Convert text to large block ASCII art letters" icon={Type} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <div className="grid md:grid-cols-2 gap-3">
           <Input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type your text..." className="text-lg h-12" maxLength={20} />

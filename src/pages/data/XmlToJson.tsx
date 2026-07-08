@@ -43,7 +43,7 @@ const XmlToJson = () => (
     title="XML to JSON Converter"
     description="Convert XML data to JSON format"
     icon={Code}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/xml-to-json"
     inputLabel="XML Input"
     outputLabel="JSON Output"

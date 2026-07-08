@@ -6,7 +6,7 @@ const CsvRowCounter = () => (
     title="CSV Row Counter"
     description="Count rows, columns, and cells in CSV data"
     icon={Hash}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/csv-row-counter"
     inputLabel="CSV Input"
     outputLabel="Statistics"

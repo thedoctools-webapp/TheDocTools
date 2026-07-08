@@ -44,7 +44,7 @@ const EmailToPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Convert Email to PDF" description="Convert email content into a formatted PDF document" icon={Mail} colorClass="bg-tool-html-pdf">
+    <ToolPageLayout title="Convert Email to PDF" description="Convert email content into a formatted PDF document" icon={Mail} colorClass="bg-role-document">
       {!result ? (
         <div className="space-y-4 py-6 max-w-lg mx-auto">
           <div><Label>From</Label><Input value={from} onChange={e => setFrom(e.target.value)} placeholder="sender@example.com" className="mt-1" /></div>

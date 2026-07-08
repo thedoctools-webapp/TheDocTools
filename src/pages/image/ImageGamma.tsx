@@ -1,7 +1,7 @@
 import { Sun } from "lucide-react";
 import ImageEditTool from "@/components/ImageEditTool";
 const ImageGamma = () => (
-  <ImageEditTool title="Gamma Adjuster" description="Adjust image gamma correction" icon={Sun} colorClass="bg-tool-image-brightness" href="/image-gamma"
+  <ImageEditTool title="Gamma Adjuster" description="Adjust image gamma correction" icon={Sun} colorClass="bg-role-image" href="/image-gamma"
     controls={[{ label: "Gamma", key: "gamma", min: 0.1, max: 5, step: 0.1, defaultValue: 1 }]}
     processImage={(ctx, img, canvas, values) => {
       canvas.width = img.width; canvas.height = img.height;

@@ -32,7 +32,7 @@ const IpAddressLookup = () => (
     title="IP Address Inspector"
     description="Analyze IPv4/IPv6 addresses (class, ranges, decimal, binary)"
     icon={Globe}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/ip-address-inspector"
     inputLabel="IP Address"
     outputLabel="Details"

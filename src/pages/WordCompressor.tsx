@@ -66,7 +66,7 @@ const WordCompressor = () => {
   const handleReset = () => { setFile(null); setStage("upload"); setResultBlob(null); setProgress(0); setOriginalSize(0); };
 
   return (
-    <ToolPageLayout title="Word Compressor" description="Reduce DOCX file size by compressing embedded images" icon={Minimize2} colorClass="bg-tool-word-compress">
+    <ToolPageLayout title="Word Compressor" description="Reduce DOCX file size by compressing embedded images" icon={Minimize2} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".docx" onFilesSelected={handleFiles} label="Drop your DOCX file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Compressing document..." />}
       {stage === "done" && resultBlob && (

@@ -1,7 +1,7 @@
 import { BarChart3 } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
 const KeywordDensityAnalyzer = () => (
-  <DevToolLayout title="Keyword Density Analyzer" description="Analyze keyword frequency and density in text" icon={BarChart3} colorClass="bg-tool-dev-web" href="/keyword-density-analyzer"
+  <DevToolLayout title="Keyword Density Analyzer" description="Analyze keyword frequency and density in text" icon={BarChart3} colorClass="bg-role-dev" href="/keyword-density-analyzer"
     inputLabel="Text Content" outputLabel="Keyword Analysis" inputPlaceholder="Paste your article or page content..." actionLabel="Analyze"
     process={(input) => {
       const words = input.toLowerCase().replace(/[^\w\s]/g, "").split(/\s+/).filter(w => w.length > 2);

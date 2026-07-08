@@ -33,7 +33,7 @@ const PdfLinkExtractor = () => {
   };
 
   return (
-    <ToolPageLayout title="PDF Link Extractor" description="Extract all hyperlinks from a PDF" icon={LinkIcon} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="PDF Link Extractor" description="Extract all hyperlinks from a PDF" icon={LinkIcon} colorClass="bg-role-dev">
       <div className="space-y-6 py-6">
         <FileUploadZone accept=".pdf" maxFiles={1} onFilesSelected={(f) => setFile(f[0])} label="Upload PDF" />
         {file && <Button onClick={handleProcess} disabled={processing}>{processing ? "Extracting..." : "Extract Links"}</Button>}

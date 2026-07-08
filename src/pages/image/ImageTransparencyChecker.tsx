@@ -38,7 +38,7 @@ const ImageTransparencyChecker = () => {
   }, []);
 
   return (
-    <ToolPageLayout title="Image Transparency Checker" description="Check if your image has transparent pixels" icon={Eye} colorClass="bg-tool-image-filters">
+    <ToolPageLayout title="Image Transparency Checker" description="Check if your image has transparent pixels" icon={Eye} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" />

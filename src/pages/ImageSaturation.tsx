@@ -1,7 +1,7 @@
 import { Palette } from "lucide-react";
 import ImageEditTool from "@/components/ImageEditTool";
 const ImageSaturation = () => (
-  <ImageEditTool title="Image Saturation" description="Adjust color saturation from grayscale to vivid colors." icon={Palette} colorClass="bg-tool-image-saturation" href="/image-saturation"
+  <ImageEditTool title="Image Saturation" description="Adjust color saturation from grayscale to vivid colors." icon={Palette} colorClass="bg-role-image" href="/image-saturation"
     controls={[{ label: "Saturation", key: "saturation", min: 0, max: 300, step: 10, defaultValue: 100, unit: "%" }]}
     processImage={(ctx, img, canvas, values) => {
       ctx.filter = `saturate(${values.saturation}%)`;

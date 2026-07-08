@@ -1,7 +1,7 @@
 import { Search } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
 const MetaTagAnalyzer = () => (
-  <DevToolLayout title="Meta Tag Analyzer" description="Analyze HTML meta tags from a URL or paste HTML" icon={Search} colorClass="bg-tool-dev-web" href="/meta-tag-analyzer"
+  <DevToolLayout title="Meta Tag Analyzer" description="Analyze HTML meta tags from a URL or paste HTML" icon={Search} colorClass="bg-role-dev" href="/meta-tag-analyzer"
     inputLabel="Paste HTML" outputLabel="Meta Tags Found" inputPlaceholder="Paste HTML source code..." actionLabel="Analyze"
     process={(input) => {
       const parser = new DOMParser();

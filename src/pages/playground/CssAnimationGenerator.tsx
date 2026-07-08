@@ -43,7 +43,7 @@ const CssAnimationGenerator = () => {
   const css = useMemo(() => `@keyframes ${name} {\n  ${animations[name]}\n}\n\n.element {\n  animation: ${name} ${duration}s ${easing} ${delay}s ${iter} ${direction};\n}`, [name, duration, delay, easing, iter, direction]);
 
   return (
-    <ToolPageLayout title="CSS Animation Generator" description="Pre-built CSS animations with customizable parameters" icon={Sparkles} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="CSS Animation Generator" description="Pre-built CSS animations with customizable parameters" icon={Sparkles} colorClass="bg-role-productivity">
       <style>{`@keyframes ${name}_demo { ${animations[name]} }`}</style>
       <div className="grid lg:grid-cols-[280px_1fr] gap-6 py-6">
         <div className="space-y-3">

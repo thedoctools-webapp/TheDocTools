@@ -28,7 +28,7 @@ const JsBeautifier = () => (
     title="JavaScript Beautifier"
     description="Format and indent JavaScript code"
     icon={Code}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/js-beautifier"
     inputLabel="JavaScript Input"
     outputLabel="Formatted JavaScript"

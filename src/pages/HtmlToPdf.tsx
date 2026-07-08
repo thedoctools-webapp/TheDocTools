@@ -60,7 +60,7 @@ const HtmlToPdf = () => {
   };
 
   return (
-    <ToolPageShell title="HTML to PDF" description="Convert HTML content to PDF documents" icon={Globe} colorClass="bg-tool-html-pdf">
+    <ToolPageShell title="HTML to PDF" description="Convert HTML content to PDF documents" icon={Globe} colorClass="bg-role-document">
       {stage === "input" && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6 space-y-4">

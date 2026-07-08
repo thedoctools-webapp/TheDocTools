@@ -6,7 +6,7 @@ const TextColumnFormatter = () => (
     title="Text Column Formatter"
     description="Align text into evenly spaced columns"
     icon={AlignLeft}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/text-column-formatter"
     inputLabel="Input (tab or comma separated)"
     outputLabel="Formatted Columns"

@@ -62,7 +62,7 @@ const SplitPdfBySize = () => {
   const handleReset = () => { setFile(null); setResults([]); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Split PDF by Size" description="Split a PDF into parts with a maximum file size" icon={Scissors} colorClass="bg-tool-split">
+    <ToolPageLayout title="Split PDF by Size" description="Split a PDF into parts with a maximum file size" icon={Scissors} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-4 py-6 max-w-sm mx-auto">

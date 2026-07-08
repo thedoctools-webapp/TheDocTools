@@ -15,7 +15,7 @@ const StringEscape = () => (
     title="String Escape"
     description="Escape special characters for JSON/JS string literals"
     icon={Code}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/string-escape"
     inputLabel="Raw String"
     outputLabel="Escaped"

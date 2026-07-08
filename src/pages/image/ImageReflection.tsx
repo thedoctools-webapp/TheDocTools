@@ -6,7 +6,7 @@ const ImageReflection = () => (
     title="Image Reflection Generator"
     description="Add a mirror reflection effect below your image"
     icon={FlipVertical}
-    colorClass="bg-tool-image-flip"
+    colorClass="bg-role-image"
     href="/image-reflection"
     controls={[
       { label: "Reflection Height", key: "height", min: 10, max: 100, step: 5, defaultValue: 40, unit: "%" },

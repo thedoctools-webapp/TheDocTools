@@ -87,7 +87,7 @@ const ImageCompressor = () => {
   const savings = resultBlob && file ? Math.round((1 - resultBlob.size / file.size) * 100) : 0;
 
   return (
-    <ToolPageShell title="Image Compressor" description="Compress images with quality presets, format selection, and before/after comparison" icon={Minimize2} colorClass="bg-tool-image-compress">
+    <ToolPageShell title="Image Compressor" description="Compress images with quality presets, format selection, and before/after comparison" icon={Minimize2} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" sublabel="Supports JPG, PNG, WebP and more" />

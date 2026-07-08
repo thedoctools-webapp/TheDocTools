@@ -47,7 +47,7 @@ const InsertPagePdf = () => {
   const handleReset = () => { setMainFile(null); setInsertFile(null); setResult(null); setStage("upload-main"); };
 
   return (
-    <ToolPageLayout title="Insert Page into PDF" description="Insert pages from another PDF at a specific position" icon={FilePlus} colorClass="bg-tool-organize">
+    <ToolPageLayout title="Insert Page into PDF" description="Insert pages from another PDF at a specific position" icon={FilePlus} colorClass="bg-role-document">
       {stage === "upload-main" && <FileUploadZone accept=".pdf" onFilesSelected={handleMainSelected} label="Drop your main PDF here" />}
       {stage === "upload-insert" && <FileUploadZone accept=".pdf" onFilesSelected={handleInsertSelected} label="Now drop the PDF to insert" />}
       {stage === "options" && (

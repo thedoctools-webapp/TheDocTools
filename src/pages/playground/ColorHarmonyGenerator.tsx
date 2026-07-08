@@ -31,7 +31,7 @@ const ColorHarmonyGenerator = () => {
   const cssOut = `:root {\n${palette.map((c, i) => `  --color-${i + 1}: ${c};`).join("\n")}\n}`;
 
   return (
-    <ToolPageLayout title="Color Harmony Generator" description="Generate harmonious color schemes from a base color" icon={Palette} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="Color Harmony Generator" description="Generate harmonious color schemes from a base color" icon={Palette} colorClass="bg-role-productivity">
       <div className="space-y-6 py-6">
         <div className="flex items-end gap-3">
           <div className="flex-1 max-w-xs"><Label>Base</Label><Input value={base} onChange={(e) => setBase(e.target.value)} /></div>

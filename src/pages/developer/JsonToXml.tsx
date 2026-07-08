@@ -22,7 +22,7 @@ const JsonToXml = () => (
     title="JSON to XML"
     description="Convert JSON data to XML format"
     icon={Code}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/json-to-xml"
     inputLabel="JSON"
     outputLabel="XML"

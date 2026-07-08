@@ -6,7 +6,7 @@ const JsDeobfuscator = () => (
     title="JS Deobfuscator"
     description="Attempt to deobfuscate JavaScript by decoding hex strings and formatting"
     icon={Unlock}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/js-deobfuscator"
     inputLabel="Obfuscated JavaScript"
     outputLabel="Deobfuscated Output"

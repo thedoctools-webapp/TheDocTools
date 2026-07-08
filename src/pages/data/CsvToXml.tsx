@@ -1,6 +1,6 @@
 import { FileSpreadsheet } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const CsvToXml = () => (<DevToolLayout title="CSV to XML" description="Convert CSV data to XML format" icon={FileSpreadsheet} colorClass="bg-tool-dev-json" href="/csv-to-xml" inputLabel="CSV" outputLabel="XML" outputLanguage="html" inputPlaceholder="name,age\nAlice,30\nBob,25" actionLabel="Convert"
+const CsvToXml = () => (<DevToolLayout title="CSV to XML" description="Convert CSV data to XML format" icon={FileSpreadsheet} colorClass="bg-role-dev" href="/csv-to-xml" inputLabel="CSV" outputLabel="XML" outputLanguage="html" inputPlaceholder="name,age\nAlice,30\nBob,25" actionLabel="Convert"
   process={(input) => {
     const lines = input.trim().split("\n");
     if (lines.length < 2) return "<error>Need header + data rows</error>";

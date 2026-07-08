@@ -60,7 +60,7 @@ const AddShapesToPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Add Shapes to PDF" description="Draw rectangles, circles, and lines on PDF pages" icon={Pentagon} colorClass="bg-tool-edit">
+    <ToolPageLayout title="Add Shapes to PDF" description="Draw rectangles, circles, and lines on PDF pages" icon={Pentagon} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-4 py-6 max-w-md mx-auto">

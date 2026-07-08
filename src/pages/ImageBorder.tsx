@@ -59,7 +59,7 @@ const ImageBorder = () => {
   const reset = () => { if (previewUrl) URL.revokeObjectURL(previewUrl); setFile(null); setPreviewUrl(null); setImgEl(null); };
 
   return (
-    <ToolPageLayout title="Image Border" description="Add customizable borders with adjustable width and color to your images." icon={Frame} colorClass="bg-tool-image-border">
+    <ToolPageLayout title="Image Border" description="Add customizable borders with adjustable width and color to your images." icon={Frame} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" /> : (
           <div className="space-y-6">

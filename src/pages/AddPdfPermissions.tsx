@@ -65,7 +65,7 @@ const AddPdfPermissions = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); };
 
   return (
-    <ToolPageLayout title="Add PDF Permissions" description="Set print, copy, and edit restrictions on your PDF" icon={ShieldCheck} colorClass="bg-tool-permissions">
+    <ToolPageLayout title="Add PDF Permissions" description="Set print, copy, and edit restrictions on your PDF" icon={ShieldCheck} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={f => { setFile(f[0]); setStage("options"); }} label="Drop your PDF here" />}
       {stage === "options" && (
         <div className="space-y-6">

@@ -12,7 +12,7 @@ const HtmlEncoder = () => (
     title="HTML Encoder"
     description="Encode special characters to HTML entities"
     icon={Code}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/html-encoder"
     inputLabel="Plain Text"
     outputLabel="HTML Encoded"

@@ -63,7 +63,7 @@ const PdfPageSizeChanger = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="PDF Page Size Changer" description="Resize PDF pages to any standard format" icon={Maximize2} colorClass="bg-tool-page-size">
+    <ToolPageLayout title="PDF Page Size Changer" description="Resize PDF pages to any standard format" icon={Maximize2} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-6 py-6">

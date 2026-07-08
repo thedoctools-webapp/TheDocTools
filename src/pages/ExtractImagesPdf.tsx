@@ -50,7 +50,7 @@ const ExtractImagesPdf = () => {
   const handleReset = () => { setFile(null); setResultBlob(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Extract Images" description="Pull all images out of a PDF file" icon={Images} colorClass="bg-tool-extract-images">
+    <ToolPageLayout title="Extract Images" description="Pull all images out of a PDF file" icon={Images} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF to extract images" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Extracting images from PDF..." />}
       {stage === "done" && resultBlob && <DownloadResultFile blob={resultBlob} fileName={`images_${file?.name?.replace(".pdf", "")}.zip`} onReset={handleReset} />}

@@ -63,7 +63,7 @@ const HighlightPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setProgress(0); setHighlightText(""); };
 
   return (
-    <ToolPageLayout title="Highlight PDF" description="Highlight matching text with a yellow marker" icon={Highlighter} colorClass="bg-tool-highlight">
+    <ToolPageLayout title="Highlight PDF" description="Highlight matching text with a yellow marker" icon={Highlighter} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={f => { setFile(f[0]); setStage("options"); }} label="Drop your PDF here" />}
       {stage === "options" && (
         <div className="space-y-6">

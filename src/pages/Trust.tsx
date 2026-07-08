@@ -97,7 +97,7 @@ const Trust = () => {
 
           <header className="mb-10 max-w-2xl">
             <p className="mb-3 inline-flex items-center gap-2 rounded-full border bg-muted/40 px-3 py-1 text-xs font-medium text-muted-foreground">
-              <ShieldCheck className="h-3.5 w-3.5 text-tool-compress" aria-hidden="true" />
+              <ShieldCheck className="h-3.5 w-3.5 text-role-document" aria-hidden="true" />
               Local-first by design
             </p>
             <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">

@@ -34,7 +34,7 @@ const BezierEasingVisualizer = () => {
   const a = toSvg({ x: 0, y: 0 }), b = toSvg({ x: 1, y: 1 }), c1 = toSvg(p1), c2 = toSvg(p2);
 
   return (
-    <ToolPageLayout title="Bezier Curve Easing Visualizer" description="Design cubic-bezier easing curves with live animation preview" icon={Activity} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="Bezier Curve Easing Visualizer" description="Design cubic-bezier easing curves with live animation preview" icon={Activity} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-2 gap-6 py-6">
         <div className="space-y-4">
           <svg ref={svgRef} width={SIZE} height={SIZE} className="border rounded-lg bg-muted/20 touch-none" onPointerMove={move}>

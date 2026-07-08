@@ -1,7 +1,7 @@
 import { Eye } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
 const SerpPreview = () => (
-  <DevToolLayout title="SERP Preview" description="Preview how your page appears in Google search results" icon={Eye} colorClass="bg-tool-dev-web" href="/serp-preview"
+  <DevToolLayout title="SERP Preview" description="Preview how your page appears in Google search results" icon={Eye} colorClass="bg-role-dev" href="/serp-preview"
     inputLabel="Page Info (title | url | description)" outputLabel="SERP Preview" inputPlaceholder="My Page Title | https://example.com | This is my page description..." actionLabel="Preview"
     process={(input) => {
       const parts = input.split("|").map(s => s.trim());

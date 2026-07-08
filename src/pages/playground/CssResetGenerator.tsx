@@ -34,7 +34,7 @@ const CssResetGenerator = () => {
   };
 
   return (
-    <ToolPageLayout title="CSS Reset Generator" description="Build a custom CSS reset by toggling categories" icon={FileCode} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="CSS Reset Generator" description="Build a custom CSS reset by toggling categories" icon={FileCode} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-[320px_1fr] gap-6 py-6">
         <div className="space-y-2">
           {Object.entries(sections).map(([k, s]) => (

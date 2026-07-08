@@ -1,7 +1,7 @@
 import { Code } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
 const JsDependencyAnalyzer = () => (
-  <DevToolLayout title="JS Dependency Analyzer" description="Analyze import/require statements in JavaScript" icon={Code} colorClass="bg-tool-dev-formatter" href="/js-dependency-analyzer"
+  <DevToolLayout title="JS Dependency Analyzer" description="Analyze import/require statements in JavaScript" icon={Code} colorClass="bg-role-dev" href="/js-dependency-analyzer"
     inputLabel="JavaScript Code" outputLabel="Dependencies" inputLanguage="javascript" inputPlaceholder='import React from "react";\nconst fs = require("fs");' actionLabel="Analyze"
     process={(input) => {
       const imports = input.match(/import\s+.*?from\s+['"]([^'"]+)['"]/g) || [];

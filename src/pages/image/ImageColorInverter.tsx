@@ -6,7 +6,7 @@ const ImageColorInverter = () => (
     title="Image Color Inverter"
     description="Invert all colors in your image for a negative effect"
     icon={Contrast}
-    colorClass="bg-tool-image-filters"
+    colorClass="bg-role-image"
     href="/image-color-inverter"
     controls={[{ label: "Intensity", key: "intensity", min: 0, max: 100, step: 1, defaultValue: 100, unit: "%" }]}
     processImage={(ctx, img, canvas, values) => {

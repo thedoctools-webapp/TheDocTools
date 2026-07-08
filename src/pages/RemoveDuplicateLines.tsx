@@ -30,7 +30,7 @@ const RemoveDuplicateLines = () => {
   const handleCopy = () => { navigator.clipboard.writeText(output); toast.success("Copied!"); };
 
   return (
-    <ToolPageLayout title="Remove Duplicate Lines" description="Remove repeated lines from your text" icon={Copy} colorClass="bg-tool-dedup">
+    <ToolPageLayout title="Remove Duplicate Lines" description="Remove repeated lines from your text" icon={Copy} colorClass="bg-role-text">
       <div className="space-y-4 py-6">
         <div>
           <label className="text-sm font-medium text-foreground">Input Text</label>

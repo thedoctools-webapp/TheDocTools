@@ -64,7 +64,7 @@ const PngCompressor = () => {
   };
 
   return (
-    <ToolPageShell specs={{ input: "PNG", output: "PNG", maxSize: "25 MB", batch: "20 files" }} title="PNG Compressor" description="Compress PNG images by reducing dimensions" icon={Minimize2} colorClass="bg-tool-png-compress">
+    <ToolPageShell specs={{ input: "PNG", output: "PNG", maxSize: "25 MB", batch: "20 files" }} title="PNG Compressor" description="Compress PNG images by reducing dimensions" icon={Minimize2} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/png" onFilesSelected={handleFile} label="Drop your PNG image here" sublabel="Supports PNG files" />

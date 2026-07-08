@@ -51,7 +51,7 @@ const PdfBookmarkExtractor = () => {
     ));
 
   return (
-    <ToolPageLayout title="PDF Bookmark Extractor" description="Extract and export the bookmark/outline structure" icon={Bookmark} colorClass="bg-tool-bookmark">
+    <ToolPageLayout title="PDF Bookmark Extractor" description="Extract and export the bookmark/outline structure" icon={Bookmark} colorClass="bg-role-document">
       {bookmarks.length === 0 && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll extract the bookmark tree" />}
       {bookmarks.length > 0 && (
         <div className="space-y-4 py-6">

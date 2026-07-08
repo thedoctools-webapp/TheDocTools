@@ -1,6 +1,6 @@
 import { Palette } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const CssGradientAnimator = () => (<DevToolLayout title="CSS Gradient Animator" description="Generate animated CSS gradients" icon={Palette} colorClass="bg-tool-prod-misc" href="/css-gradient-animator" inputLabel="Colors (comma separated)" outputLabel="CSS Code" inputPlaceholder="#ff6b6b, #4ecdc4, #45b7d1, #96ceb4" actionLabel="Generate"
+const CssGradientAnimator = () => (<DevToolLayout title="CSS Gradient Animator" description="Generate animated CSS gradients" icon={Palette} colorClass="bg-role-productivity" href="/css-gradient-animator" inputLabel="Colors (comma separated)" outputLabel="CSS Code" inputPlaceholder="#ff6b6b, #4ecdc4, #45b7d1, #96ceb4" actionLabel="Generate"
   process={(input) => {
     const colors = input.split(",").map(c => c.trim()).filter(Boolean);
     if (colors.length < 2) return "Enter at least 2 colors";

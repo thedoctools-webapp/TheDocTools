@@ -14,7 +14,7 @@ const CssBeautifier = () => (
     title="CSS Beautifier"
     description="Format and indent CSS code for readability"
     icon={Code}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/css-beautifier"
     inputLabel="CSS Input"
     outputLabel="Formatted CSS"

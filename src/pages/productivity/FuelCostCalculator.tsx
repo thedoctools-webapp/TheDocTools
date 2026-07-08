@@ -1,6 +1,6 @@
 import { Hash } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
-const cfg = { name: "Fuel Cost Calculator", description: "Estimate fuel cost for a trip", icon: Hash, colorClass: "bg-tool-prod-calc", href: "/fuel-cost-calculator", category: "Calculators",
+const cfg = { name: "Fuel Cost Calculator", description: "Estimate fuel cost for a trip", icon: Hash, colorClass: "bg-role-productivity", href: "/fuel-cost-calculator", category: "Calculators",
   inputs: [
     { key: "distance", label: "Distance (miles)", type: "number" as const, defaultValue: 300 },
     { key: "mpg", label: "Fuel Efficiency (MPG)", type: "number" as const, defaultValue: 25 },

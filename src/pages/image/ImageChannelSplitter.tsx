@@ -1,7 +1,7 @@
 import { Layers } from "lucide-react";
 import ImageEditTool from "@/components/ImageEditTool";
 const ImageChannelSplitter = () => (
-  <ImageEditTool title="RGB Channel Splitter" description="View individual R, G, B channels" icon={Layers} colorClass="bg-tool-image-filters" href="/image-channel-splitter"
+  <ImageEditTool title="RGB Channel Splitter" description="View individual R, G, B channels" icon={Layers} colorClass="bg-role-image" href="/image-channel-splitter"
     controls={[{ label: "Channel (0=All, 1=R, 2=G, 3=B)", key: "channel", min: 0, max: 3, step: 1, defaultValue: 0 }]}
     processImage={(ctx, img, canvas, values) => {
       canvas.width = img.width; canvas.height = img.height;

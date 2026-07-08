@@ -1,6 +1,6 @@
 import { Clock } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const JwtExpiryChecker = () => (<DevToolLayout title="JWT Expiry Checker" description="Decode JWT and check expiration" icon={Clock} colorClass="bg-tool-dev-web" href="/jwt-expiry-checker" inputLabel="JWT Token" outputLabel="Decoded JWT" inputPlaceholder="eyJhbGciOiJIUzI1NiJ9..." actionLabel="Decode"
+const JwtExpiryChecker = () => (<DevToolLayout title="JWT Expiry Checker" description="Decode JWT and check expiration" icon={Clock} colorClass="bg-role-dev" href="/jwt-expiry-checker" inputLabel="JWT Token" outputLabel="Decoded JWT" inputPlaceholder="eyJhbGciOiJIUzI1NiJ9..." actionLabel="Decode"
   process={(input) => {
     try {
       const parts = input.split(".");

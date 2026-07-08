@@ -37,7 +37,7 @@ const PdfPageSizeChecker = () => {
   };
 
   return (
-    <ToolPageLayout title="PDF Page Size Checker" description="Check dimensions and format of each page" icon={Ruler} colorClass="bg-tool-metadata">
+    <ToolPageLayout title="PDF Page Size Checker" description="Check dimensions and format of each page" icon={Ruler} colorClass="bg-role-document">
       {pages.length === 0 && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {pages.length > 0 && (
         <div className="space-y-4 py-6">

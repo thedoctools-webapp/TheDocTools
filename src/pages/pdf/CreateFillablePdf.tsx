@@ -43,7 +43,7 @@ const CreateFillablePdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Create Fillable PDF" description="Build a PDF with interactive form fields" icon={FileInput} colorClass="bg-tool-fill-forms">
+    <ToolPageLayout title="Create Fillable PDF" description="Build a PDF with interactive form fields" icon={FileInput} colorClass="bg-role-document">
       {!result ? (
         <div className="space-y-4 py-6 max-w-md mx-auto">
           <p className="text-sm font-medium text-foreground">Form Fields</p>

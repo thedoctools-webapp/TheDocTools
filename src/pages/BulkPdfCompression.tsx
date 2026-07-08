@@ -73,7 +73,7 @@ const BulkPdfCompression = () => {
   const handleReset = () => { setFiles([]); setResultBlob(null); setStage("upload"); setProgress(0); };
 
   return (
-    <ToolPageLayout title="Bulk PDF Compression" description="Compress multiple PDFs at once and download as ZIP" icon={Minimize2} colorClass="bg-tool-bulk-compress">
+    <ToolPageLayout title="Bulk PDF Compression" description="Compress multiple PDFs at once and download as ZIP" icon={Minimize2} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" multiple maxFiles={50} onFilesSelected={f => { setFiles(f); setStage("options"); }} label="Drop multiple PDFs here" />}
       {stage === "options" && (
         <div className="space-y-6">

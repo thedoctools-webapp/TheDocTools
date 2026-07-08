@@ -95,7 +95,7 @@ const EditPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Edit PDF" description="Add text annotations to your PDF" icon={Edit} colorClass="bg-tool-edit">
+    <ToolPageLayout title="Edit PDF" description="Add text annotations to your PDF" icon={Edit} colorClass="bg-role-document">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />
       )}

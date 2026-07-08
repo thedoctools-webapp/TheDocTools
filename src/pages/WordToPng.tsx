@@ -70,7 +70,7 @@ const WordToPng = () => {
   const handleReset = () => { setStage("upload"); setResultBlob(null); setProgress(0); };
 
   return (
-    <ToolPageLayout title="Word to PNG" description="Convert DOCX documents to PNG images" icon={Image} colorClass="bg-tool-word-png">
+    <ToolPageLayout title="Word to PNG" description="Convert DOCX documents to PNG images" icon={Image} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".docx" onFilesSelected={handleFiles} label="Drop your DOCX file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting to PNG..." />}
       {stage === "done" && resultBlob && <DownloadResultFile blob={resultBlob} fileName={fileName.replace(/\.docx$/i, ".png")} onReset={handleReset} />}

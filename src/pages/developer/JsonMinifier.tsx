@@ -11,7 +11,7 @@ const JsonMinifier = () => (
     title="JSON Minifier"
     description="Minify JSON by removing whitespace and formatting"
     icon={Code}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/json-minifier"
     inputLabel="JSON Input"
     outputLabel="Minified JSON"

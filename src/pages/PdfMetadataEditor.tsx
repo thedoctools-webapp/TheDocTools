@@ -60,7 +60,7 @@ const PdfMetadataEditor = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setMeta({ title: "", author: "", subject: "", keywords: "", creator: "" }); };
 
   return (
-    <ToolPageLayout title="PDF Metadata Editor" description="Edit title, author and document properties" icon={Info} colorClass="bg-tool-metadata">
+    <ToolPageLayout title="PDF Metadata Editor" description="Edit title, author and document properties" icon={Info} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF to edit metadata" />}
       {stage === "options" && (
         <div className="space-y-4 py-6">

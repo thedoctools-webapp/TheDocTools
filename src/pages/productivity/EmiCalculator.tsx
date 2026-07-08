@@ -1,6 +1,6 @@
 import { Hash } from "lucide-react";
 import ProductivityToolPage from "@/components/ProductivityToolPage";
-const cfg = { name: "EMI Calculator", description: "Calculate EMI for loans", icon: Hash, colorClass: "bg-tool-prod-calc", href: "/emi-calculator", category: "Calculators",
+const cfg = { name: "EMI Calculator", description: "Calculate EMI for loans", icon: Hash, colorClass: "bg-role-productivity", href: "/emi-calculator", category: "Calculators",
   inputs: [
     { key: "amount", label: "Loan Amount ($)", type: "number" as const, defaultValue: 100000 },
     { key: "rate", label: "Annual Interest (%)", type: "number" as const, defaultValue: 8, step: 0.1 },

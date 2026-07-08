@@ -6,7 +6,7 @@ const JsObfuscator = () => (
     title="JS Obfuscator"
     description="Basic JavaScript obfuscation by renaming variables and encoding strings"
     icon={Lock}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/js-obfuscator"
     inputLabel="JavaScript Input"
     outputLabel="Obfuscated Output"

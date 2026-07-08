@@ -32,7 +32,7 @@ const UserAgentParser = () => {
   };
 
   return (
-    <ToolPageLayout title="User Agent Parser" description="Parse and analyze browser user agent strings" icon={Globe} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="User Agent Parser" description="Parse and analyze browser user agent strings" icon={Globe} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <Textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="Paste user agent string..." rows={3} className="font-mono text-sm" />
         <Button onClick={handleParse}>Parse User Agent</Button>

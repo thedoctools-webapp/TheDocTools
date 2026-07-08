@@ -66,7 +66,7 @@ const RemoveImageMetadata = () => {
   };
 
   return (
-    <ToolPageLayout title="Remove Image Metadata" description="Strip EXIF and metadata from images for privacy" icon={Eraser} colorClass="bg-tool-remove-metadata">
+    <ToolPageLayout title="Remove Image Metadata" description="Strip EXIF and metadata from images for privacy" icon={Eraser} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" sublabel="Remove EXIF, GPS, camera data and more" />

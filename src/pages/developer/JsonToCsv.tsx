@@ -23,7 +23,7 @@ const JsonToCsv = () => (
     title="JSON to CSV"
     description="Convert JSON arrays to CSV format"
     icon={Code}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/json-to-csv"
     inputLabel="JSON"
     outputLabel="CSV"

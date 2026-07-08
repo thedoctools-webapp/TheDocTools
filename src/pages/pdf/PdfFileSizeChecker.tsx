@@ -23,7 +23,7 @@ const PdfFileSizeChecker = () => {
   const fmt = (b: number) => b > 1048576 ? `${(b / 1048576).toFixed(2)} MB` : `${(b / 1024).toFixed(1)} KB`;
 
   return (
-    <ToolPageLayout title="PDF File Size Checker" description="Check file size and basic info of your PDF" icon={FileCheck} colorClass="bg-tool-metadata">
+    <ToolPageLayout title="PDF File Size Checker" description="Check file size and basic info of your PDF" icon={FileCheck} colorClass="bg-role-document">
       {!info && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {info && (
         <div className="space-y-4 py-8 max-w-md mx-auto">

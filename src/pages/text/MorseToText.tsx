@@ -15,7 +15,7 @@ const MorseToText = () => (
     title="Morse Code to Text"
     description="Decode Morse code back to readable text"
     icon={Radio}
-    colorClass="bg-tool-dev-encoding"
+    colorClass="bg-role-dev"
     href="/morse-to-text"
     inputLabel="Morse Code"
     outputLabel="Decoded Text"

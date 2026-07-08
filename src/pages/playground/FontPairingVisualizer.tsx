@@ -33,7 +33,7 @@ const FontPairingVisualizer = () => {
   const cssExport = useMemo(() => `@import url('https://fonts.googleapis.com/css2?family=${heading.replace(/\s+/g, "+")}:wght@${hWeight}&family=${body.replace(/\s+/g, "+")}:wght@${bWeight}&display=swap');\n\n:root {\n  --font-heading: '${heading}', serif;\n  --font-body: '${body}', sans-serif;\n}\n\nh1, h2, h3 { font-family: var(--font-heading); font-weight: ${hWeight}; }\nbody { font-family: var(--font-body); font-weight: ${bWeight}; }`, [heading, body, hWeight, bWeight]);
 
   return (
-    <ToolPageLayout title="Font Pairing Visualizer" description="Pair Google Fonts and preview them in realistic layouts" icon={Type} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="Font Pairing Visualizer" description="Pair Google Fonts and preview them in realistic layouts" icon={Type} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-[320px_1fr] gap-6 py-6">
         <div className="space-y-4">
           <div>

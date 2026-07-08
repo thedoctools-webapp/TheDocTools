@@ -32,7 +32,7 @@ const GraphqlFormatter = () => (
     title="GraphQL Formatter"
     description="Pretty-print GraphQL queries and schemas"
     icon={Code}
-    colorClass="bg-tool-dev-formatter"
+    colorClass="bg-role-dev"
     href="/graphql-formatter"
     inputLabel="GraphQL"
     outputLabel="Formatted GraphQL"

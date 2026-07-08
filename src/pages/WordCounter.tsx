@@ -31,7 +31,7 @@ const WordCounter = () => {
   ];
 
   return (
-    <ToolPageLayout title="Word Counter" description="Count words, characters, sentences and paragraphs" icon={AlignLeft} colorClass="bg-tool-word-count">
+    <ToolPageLayout title="Word Counter" description="Count words, characters, sentences and paragraphs" icon={AlignLeft} colorClass="bg-role-text">
       <div className="space-y-6 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste your text here..." rows={10} className="text-sm" />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

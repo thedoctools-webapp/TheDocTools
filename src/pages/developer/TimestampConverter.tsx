@@ -36,7 +36,7 @@ const TimestampConverter = () => {
   };
 
   return (
-    <ToolPageLayout title="Timestamp Converter" description="Convert between Unix timestamps and human-readable dates" icon={Clock} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="Timestamp Converter" description="Convert between Unix timestamps and human-readable dates" icon={Clock} colorClass="bg-role-dev">
       <div className="space-y-4 py-6">
         <div className="space-y-2">
           <label className="text-sm font-medium text-foreground">Unix Timestamp</label>

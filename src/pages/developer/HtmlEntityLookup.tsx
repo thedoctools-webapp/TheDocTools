@@ -17,7 +17,7 @@ const HtmlEntityLookup = () => (
     title="HTML Entity Lookup"
     description="Search and browse HTML entity names and their characters"
     icon={Code}
-    colorClass="bg-tool-dev-web"
+    colorClass="bg-role-dev"
     href="/html-entity-lookup"
     inputLabel="Search (entity name or character)"
     outputLabel="Matching Entities"

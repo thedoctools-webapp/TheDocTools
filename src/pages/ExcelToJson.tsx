@@ -41,7 +41,7 @@ const ExcelToJson = () => {
   const handleReset = () => { setFile(null); setResultBlob(null); setPreview(""); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Excel to JSON" description="Convert spreadsheet data to JSON format" icon={FileText} colorClass="bg-tool-excel-json">
+    <ToolPageLayout title="Excel to JSON" description="Convert spreadsheet data to JSON format" icon={FileText} colorClass="bg-role-data">
       {stage === "upload" && <FileUploadZone accept=".xlsx,.xls" onFilesSelected={handleFileSelected} label="Drop your Excel file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting to JSON..." />}
       {stage === "done" && resultBlob && (

@@ -1,6 +1,6 @@
 import { Grid3X3 } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const SvgPatternGenerator = () => (<DevToolLayout title="SVG Pattern Generator" description="Generate repeating SVG patterns" icon={Grid3X3} colorClass="bg-tool-prod-misc" href="/svg-pattern-generator" inputLabel="Config (size | color | type)" outputLabel="SVG Code" inputPlaceholder="20 | #4ecdc4 | dots" actionLabel="Generate"
+const SvgPatternGenerator = () => (<DevToolLayout title="SVG Pattern Generator" description="Generate repeating SVG patterns" icon={Grid3X3} colorClass="bg-role-productivity" href="/svg-pattern-generator" inputLabel="Config (size | color | type)" outputLabel="SVG Code" inputPlaceholder="20 | #4ecdc4 | dots" actionLabel="Generate"
   process={(input) => {
     const [sizeStr = "20", color = "#4ecdc4", type = "dots"] = input.split("|").map(s => s.trim());
     const size = parseInt(sizeStr) || 20;

@@ -85,7 +85,7 @@ const PptToImages = () => {
   const handleReset = () => { setFile(null); setStage("upload"); setResultBlob(null); setProgress(0); };
 
   return (
-    <ToolPageLayout title="PPT to Images" description="Extract images from PowerPoint presentations" icon={Image} colorClass="bg-tool-ppt-images">
+    <ToolPageLayout title="PPT to Images" description="Extract images from PowerPoint presentations" icon={Image} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pptx" onFilesSelected={f => { setFile(f[0]); setStage("options"); }} label="Drop your PPTX file here" />}
       {stage === "options" && (
         <div className="space-y-6">

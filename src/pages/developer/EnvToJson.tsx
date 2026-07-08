@@ -23,7 +23,7 @@ const EnvToJson = () => (
     title=".env to JSON"
     description="Convert .env files into JSON configuration"
     icon={Code}
-    colorClass="bg-tool-dev-json"
+    colorClass="bg-role-dev"
     href="/env-to-json"
     inputLabel=".env"
     outputLabel="JSON"

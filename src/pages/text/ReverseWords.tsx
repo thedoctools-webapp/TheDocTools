@@ -7,7 +7,7 @@ export default function ReverseWords() {
       title="Reverse Words"
       description="Reverse the order of words in any text"
       icon={Repeat}
-      colorClass="bg-tool-prod-text"
+      colorClass="bg-role-productivity"
       href="/reverse-words"
       actionLabel="Reverse Words"
       liveProcess

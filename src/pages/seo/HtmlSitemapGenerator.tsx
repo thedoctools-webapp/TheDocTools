@@ -1,7 +1,7 @@
 import { Globe } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
 const HtmlSitemapGenerator = () => (
-  <DevToolLayout title="HTML Sitemap Generator" description="Generate HTML sitemap from a list of URLs" icon={Globe} colorClass="bg-tool-dev-web" href="/html-sitemap-generator"
+  <DevToolLayout title="HTML Sitemap Generator" description="Generate HTML sitemap from a list of URLs" icon={Globe} colorClass="bg-role-dev" href="/html-sitemap-generator"
     inputLabel="URLs (one per line)" outputLabel="HTML Sitemap" inputPlaceholder="https://example.com\nhttps://example.com/about\nhttps://example.com/contact" actionLabel="Generate"
     outputLanguage="html"
     process={(input) => {

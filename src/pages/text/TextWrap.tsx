@@ -6,7 +6,7 @@ const TextWrap = () => (
     title="Text Wrap Tool"
     description="Wrap text at a specified character width"
     icon={WrapText}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/text-wrap"
     inputLabel="Input Text"
     outputLabel="Wrapped Text"

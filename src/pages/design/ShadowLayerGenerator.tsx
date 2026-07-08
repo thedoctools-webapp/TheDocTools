@@ -1,6 +1,6 @@
 import { Layers } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const ShadowLayerGenerator = () => (<DevToolLayout title="Shadow Layer Generator" description="Generate multi-layer CSS shadows" icon={Layers} colorClass="bg-tool-prod-misc" href="/shadow-layer-generator" inputLabel="Layers (count | color)" outputLabel="CSS Code" inputPlaceholder="5 | #4ecdc4" actionLabel="Generate"
+const ShadowLayerGenerator = () => (<DevToolLayout title="Shadow Layer Generator" description="Generate multi-layer CSS shadows" icon={Layers} colorClass="bg-role-productivity" href="/shadow-layer-generator" inputLabel="Layers (count | color)" outputLabel="CSS Code" inputPlaceholder="5 | #4ecdc4" actionLabel="Generate"
   process={(input) => {
     const [countStr = "5", color = "#4ecdc4"] = input.split("|").map(s => s.trim());
     const count = Math.min(parseInt(countStr) || 5, 10);

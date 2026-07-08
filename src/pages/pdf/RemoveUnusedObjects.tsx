@@ -40,7 +40,7 @@ const RemoveUnusedObjects = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setSavings(0); };
 
   return (
-    <ToolPageLayout title="Remove Unused Objects" description="Strip unused objects to reduce PDF size" icon={Trash2} colorClass="bg-tool-optimize">
+    <ToolPageLayout title="Remove Unused Objects" description="Strip unused objects to reduce PDF size" icon={Trash2} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Removing unused objects..." />}
       {stage === "done" && result && (

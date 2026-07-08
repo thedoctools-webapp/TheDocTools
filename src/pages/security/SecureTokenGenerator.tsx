@@ -1,6 +1,6 @@
 import { Key } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
-const SecureTokenGenerator = () => (<DevToolLayout title="Secure Token Generator" description="Generate cryptographically secure tokens" icon={Key} colorClass="bg-tool-dev-hash" href="/secure-token-generator" inputLabel="Token Length" outputLabel="Generated Token" inputPlaceholder="64" actionLabel="Generate"
+const SecureTokenGenerator = () => (<DevToolLayout title="Secure Token Generator" description="Generate cryptographically secure tokens" icon={Key} colorClass="bg-role-dev" href="/secure-token-generator" inputLabel="Token Length" outputLabel="Generated Token" inputPlaceholder="64" actionLabel="Generate"
   process={(input) => {
     const len = Math.min(Math.max(parseInt(input) || 64, 8), 512);
     const bytes = crypto.getRandomValues(new Uint8Array(len));

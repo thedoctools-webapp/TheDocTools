@@ -74,7 +74,7 @@ const WordSplitter = () => {
   const handleReset = () => { setStage("upload"); setResultBlob(null); setProgress(0); };
 
   return (
-    <ToolPageLayout title="Word Splitter" description="Split a Word document into sections by headings" icon={Scissors} colorClass="bg-tool-word-split">
+    <ToolPageLayout title="Word Splitter" description="Split a Word document into sections by headings" icon={Scissors} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".docx" onFilesSelected={handleFiles} label="Drop your DOCX file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Splitting document..." />}
       {stage === "done" && resultBlob && <DownloadResultFile blob={resultBlob} fileName={fileName.replace(/\.docx$/i, "_split.zip")} onReset={handleReset} />}

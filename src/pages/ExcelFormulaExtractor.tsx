@@ -51,7 +51,7 @@ const ExcelFormulaExtractor = () => {
   const handleReset = () => { setFile(null); setFormulas([]); setResultBlob(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Excel Formula Extractor" description="Find and list all formulas in a spreadsheet" icon={ListFilter} colorClass="bg-tool-formula">
+    <ToolPageLayout title="Excel Formula Extractor" description="Find and list all formulas in a spreadsheet" icon={ListFilter} colorClass="bg-role-data">
       {stage === "upload" && <FileUploadZone accept=".xlsx,.xls" onFilesSelected={handleFileSelected} label="Drop your Excel file here" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Extracting formulas..." />}
       {stage === "done" && (

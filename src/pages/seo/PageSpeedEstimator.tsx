@@ -1,7 +1,7 @@
 import { Zap } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
 const PageSpeedEstimator = () => (
-  <DevToolLayout title="Page Speed Estimator" description="Estimate page load metrics from HTML size" icon={Zap} colorClass="bg-tool-dev-web" href="/page-speed-estimator"
+  <DevToolLayout title="Page Speed Estimator" description="Estimate page load metrics from HTML size" icon={Zap} colorClass="bg-role-dev" href="/page-speed-estimator"
     inputLabel="Paste HTML" outputLabel="Speed Estimates" inputPlaceholder="Paste your full HTML page source..." actionLabel="Estimate"
     process={(input) => {
       const size = new Blob([input]).size;

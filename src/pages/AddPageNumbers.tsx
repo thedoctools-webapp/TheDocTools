@@ -64,7 +64,7 @@ const AddPageNumbers = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageShell title="Add Page Numbers" description="Number every page of your PDF" icon={Hash} colorClass="bg-tool-page-numbers">
+    <ToolPageShell title="Add Page Numbers" description="Number every page of your PDF" icon={Hash} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-6">

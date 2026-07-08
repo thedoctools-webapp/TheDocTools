@@ -23,7 +23,7 @@ const CaesarCipher = () => {
   const copy = () => { navigator.clipboard.writeText(out); toast.success("Copied!"); };
 
   return (
-    <ToolPageLayout title="Caesar Cipher / ROT13" description="Encrypt and decrypt text with classic Caesar shift cipher" icon={KeyRound} colorClass="bg-tool-prod-text">
+    <ToolPageLayout title="Caesar Cipher / ROT13" description="Encrypt and decrypt text with classic Caesar shift cipher" icon={KeyRound} colorClass="bg-role-productivity">
       <div className="space-y-4 py-6">
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} placeholder="Type text to encrypt or decrypt..." />
         <div>

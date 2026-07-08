@@ -38,7 +38,7 @@ const KeyframeTimeline = () => {
   const f = frames[sel];
 
   return (
-    <ToolPageLayout title="CSS Keyframe Timeline" description="Visual timeline editor for CSS @keyframes animations" icon={Clock} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="CSS Keyframe Timeline" description="Visual timeline editor for CSS @keyframes animations" icon={Clock} colorClass="bg-role-productivity">
       <style>{`@keyframes ${name}_preview { ${sorted.map(fr => `${fr.pct}% { transform: translate(${fr.translateX}px, ${fr.translateY}px) rotate(${fr.rotate}deg) scale(${fr.scale}); opacity: ${fr.opacity}; background: ${fr.bg}; }`).join(" ")} }`}</style>
       <div className="grid lg:grid-cols-[340px_1fr] gap-6 py-6">
         <div className="space-y-3">

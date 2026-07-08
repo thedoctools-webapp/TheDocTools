@@ -41,7 +41,7 @@ const PngToPdf = () => {
   const handleReset = () => { setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="PNG to PDF" description="Convert PNG images into a PDF document" icon={FileInput} colorClass="bg-tool-jpg-pdf">
+    <ToolPageLayout title="PNG to PDF" description="Convert PNG images into a PDF document" icon={FileInput} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple onFilesSelected={handleFilesSelected} label="Drop your PNG images here" sublabel="Multiple images will create a multi-page PDF" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Creating PDF..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName="images_to_pdf.pdf" onReset={handleReset} />}

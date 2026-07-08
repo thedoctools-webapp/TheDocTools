@@ -18,7 +18,7 @@ const FaviconPreview = () => {
   }, []);
 
   return (
-    <ToolPageLayout title="Favicon Preview Tool" description="Preview how your favicon looks at different sizes and contexts" icon={Image} colorClass="bg-tool-dev-web">
+    <ToolPageLayout title="Favicon Preview Tool" description="Preview how your favicon looks at different sizes and contexts" icon={Image} colorClass="bg-role-dev">
       <div className="mx-auto max-w-4xl space-y-8">
         {!previewUrl ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Upload favicon image" sublabel="Supports ICO, PNG, SVG" />

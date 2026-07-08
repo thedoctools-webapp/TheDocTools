@@ -53,7 +53,7 @@ const SecurePdfSharing = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); setPassword(""); };
 
   return (
-    <ToolPageLayout title="Secure PDF Sharing" description="Prepare a PDF for secure sharing by stripping metadata and optimizing" icon={Shield} colorClass="bg-tool-protect">
+    <ToolPageLayout title="Secure PDF Sharing" description="Prepare a PDF for secure sharing by stripping metadata and optimizing" icon={Shield} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-4 py-6 max-w-sm mx-auto">

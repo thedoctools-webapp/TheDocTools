@@ -34,7 +34,7 @@ const BatchPdfRenamer = () => {
   const handleReset = () => { setFiles([]); setDone(false); };
 
   return (
-    <ToolPageLayout title="Batch PDF Renamer" description="Rename multiple PDF files with a consistent pattern" icon={Edit} colorClass="bg-tool-batch-convert">
+    <ToolPageLayout title="Batch PDF Renamer" description="Rename multiple PDF files with a consistent pattern" icon={Edit} colorClass="bg-role-document">
       {files.length === 0 && <FileUploadZone accept=".pdf" multiple onFilesSelected={handleFilesSelected} label="Drop your PDF files here" sublabel="Select multiple PDFs to rename" />}
       {files.length > 0 && !done && (
         <div className="space-y-4 py-6 max-w-md mx-auto">

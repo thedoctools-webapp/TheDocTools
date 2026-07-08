@@ -66,7 +66,7 @@ const WordPageExtractor = () => {
   const handleReset = () => { setFile(null); setStage("upload"); setResultBlob(null); setProgress(0); setSections([]); };
 
   return (
-    <ToolPageLayout title="Word Page Extractor" description="Extract specific sections from a Word document" icon={FileOutput} colorClass="bg-tool-word-extract">
+    <ToolPageLayout title="Word Page Extractor" description="Extract specific sections from a Word document" icon={FileOutput} colorClass="bg-role-document">
       {stage === "upload" && <FileUploadZone accept=".docx" onFilesSelected={handleFileSelected} label="Drop your DOCX file here" />}
       {stage === "options" && (
         <div className="space-y-6">

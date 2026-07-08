@@ -50,7 +50,7 @@ const PdfPageZoom = () => {
   useEffect(() => { if (pdfRef.current) renderPage(pageNum, zoom); }, [pageNum, zoom, renderPage]);
 
   return (
-    <ToolPageLayout title="PDF Page Zoom Tool" description="Zoom and navigate PDF pages with controls" icon={ZoomIn} colorClass="bg-tool-dev-json">
+    <ToolPageLayout title="PDF Page Zoom Tool" description="Zoom and navigate PDF pages with controls" icon={ZoomIn} colorClass="bg-role-dev">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept=".pdf" onFilesSelected={handleFile} label="Drop your PDF here" />

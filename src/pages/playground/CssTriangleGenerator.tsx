@@ -43,7 +43,7 @@ const CssTriangleGenerator = () => {
   }, [dir, w, h, color, method]);
 
   return (
-    <ToolPageLayout title="CSS Triangle Generator" description="Generate CSS triangles with the border trick or clip-path" icon={Triangle} colorClass="bg-tool-prod-misc">
+    <ToolPageLayout title="CSS Triangle Generator" description="Generate CSS triangles with the border trick or clip-path" icon={Triangle} colorClass="bg-role-productivity">
       <div className="grid lg:grid-cols-[320px_1fr] gap-6 py-6">
         <div className="space-y-4">
           <div>

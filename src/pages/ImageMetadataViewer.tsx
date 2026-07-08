@@ -66,7 +66,7 @@ const ImageMetadataViewer = () => {
     : [];
 
   return (
-    <ToolPageLayout title="Image Metadata Viewer" description="View detailed metadata and properties of your images" icon={Info} colorClass="bg-tool-metadata-viewer">
+    <ToolPageLayout title="Image Metadata Viewer" description="View detailed metadata and properties of your images" icon={Info} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" sublabel="Supports JPG, PNG, WebP, GIF, BMP, SVG" />

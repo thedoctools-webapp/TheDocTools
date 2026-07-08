@@ -6,7 +6,7 @@ const RemovePunctuation = () => (
     title="Remove Punctuation"
     description="Strip all punctuation marks from your text"
     icon={Eraser}
-    colorClass="bg-tool-dev-text"
+    colorClass="bg-role-dev"
     href="/remove-punctuation"
     inputLabel="Input Text"
     outputLabel="Clean Text"
