@@ -76,7 +76,7 @@ const FillPdfForms = () => {
             tf.setText(field.value);
           } else if (field.type === "checkbox") {
             const cb = form.getCheckBox(field.name);
-            field.value === "true" ? cb.check() : cb.uncheck();
+            if (field.value === "true") cb.check(); else cb.uncheck();
           }
         } catch { /* skip unrecognized fields */ }
       }
