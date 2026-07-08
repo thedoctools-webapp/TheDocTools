@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Wrench } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -47,11 +47,11 @@ const RepairPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Repair PDF" description="Fix broken or corrupted PDF files" icon={Wrench} colorClass="bg-tool-repair">
+    <ToolPageShell title="Repair PDF" description="Fix broken or corrupted PDF files" icon={Wrench} colorClass="bg-tool-repair">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="We'll try to repair and rebuild it" />}
       {stage === "processing" && <ProcessingView progress={progress} message="Repairing your PDF..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`repaired_${file?.name}`} onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

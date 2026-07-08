@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Globe } from "lucide-react";
 import { jsPDF } from "jspdf";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
@@ -60,7 +60,7 @@ const HtmlToPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="HTML to PDF" description="Convert HTML content to PDF documents" icon={Globe} colorClass="bg-tool-html-pdf">
+    <ToolPageShell title="HTML to PDF" description="Convert HTML content to PDF documents" icon={Globe} colorClass="bg-tool-html-pdf">
       {stage === "input" && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6 space-y-4">
@@ -86,7 +86,7 @@ const HtmlToPdf = () => {
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting HTML to PDF..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`${title || "document"}.pdf`} onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

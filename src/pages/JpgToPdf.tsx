@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { Image } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -55,7 +55,7 @@ const JpgToPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="JPG to PDF" description="Transform images into PDF documents" icon={Image} colorClass="bg-tool-jpg-pdf">
+    <ToolPageShell title="JPG to PDF" description="Transform images into PDF documents" icon={Image} colorClass="bg-tool-jpg-pdf">
       {stage === "upload" && (
         <div className="space-y-6">
           <FileUploadZone
@@ -90,7 +90,7 @@ const JpgToPdf = () => {
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting images to PDF..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName="images.pdf" onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

@@ -2,7 +2,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { Scissors } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import PdfThumbnailGrid from "@/components/PdfThumbnailGrid";
 import ProcessingView from "@/components/ProcessingView";
@@ -124,7 +124,7 @@ const SplitPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Split PDF" description="Separate a PDF into individual pages" icon={Scissors} colorClass="bg-tool-split">
+    <ToolPageShell title="Split PDF" description="Separate a PDF into individual pages" icon={Scissors} colorClass="bg-tool-split">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Upload a PDF to split into pages" />
       )}
@@ -178,7 +178,7 @@ const SplitPdf = () => {
       {stage === "done" && resultFiles.length > 1 && (
         <DownloadZipResult files={resultFiles} onReset={handleReset} />
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

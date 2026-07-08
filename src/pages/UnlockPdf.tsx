@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Unlock } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -72,7 +72,7 @@ const UnlockPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="Unlock PDF" description="Remove password protection from PDFs" icon={Unlock} colorClass="bg-tool-unlock">
+    <ToolPageShell title="Unlock PDF" description="Remove password protection from PDFs" icon={Unlock} colorClass="bg-tool-unlock">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your protected PDF here" sublabel="We'll try to remove the password protection" />
       )}
@@ -102,7 +102,7 @@ const UnlockPdf = () => {
           <Button onClick={handleReset} variant="outline">Try another file</Button>
         </div>
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

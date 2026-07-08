@@ -3,7 +3,7 @@ import { ScanText } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import { createWorker } from "tesseract.js";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -122,7 +122,7 @@ const OcrPdf = () => {
   };
 
   return (
-    <ToolPageLayout title="OCR PDF" description="Make scanned PDFs searchable with OCR" icon={ScanText} colorClass="bg-tool-ocr">
+    <ToolPageShell title="OCR PDF" description="Make scanned PDFs searchable with OCR" icon={ScanText} colorClass="bg-tool-ocr">
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your scanned PDF here" sublabel="We'll extract text using OCR" />
       )}
@@ -151,7 +151,7 @@ const OcrPdf = () => {
       {stage === "done" && result && (
         <DownloadResult fileData={result} fileName={`ocr_${file?.name}`} onReset={handleReset} />
       )}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

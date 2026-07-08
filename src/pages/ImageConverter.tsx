@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Download, Trash2, Image, FileImage, Settings2, Sparkles, Archive, Repeat } from "lucide-react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -233,7 +233,7 @@ const ImageConverter = () => {
     .reduce((acc, f) => acc + (f.originalSize - f.convertedSize), 0);
 
   return (
-    <ToolPageLayout
+    <ToolPageShell
       title="Image Converter"
       description="Convert images between JPG, PNG, WEBP, GIF, BMP, and ICO formats. Fast, free, and works entirely in your browser."
       icon={Repeat}
@@ -458,7 +458,7 @@ const ImageConverter = () => {
           ))}
         </div>
       </div>
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

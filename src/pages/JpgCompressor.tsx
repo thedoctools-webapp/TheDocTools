@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { Download, RotateCw, Minimize2 } from "lucide-react";
 import { saveAs } from "file-saver";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import HowToUseSection from "@/components/HowToUseSection";
 import FAQSection from "@/components/FAQSection";
@@ -66,7 +66,7 @@ const JpgCompressor = () => {
   };
 
   return (
-    <ToolPageLayout title="JPG Compressor" description="Compress JPG images to reduce file size" icon={Minimize2} colorClass="bg-tool-jpg-compress">
+    <ToolPageShell title="JPG Compressor" description="Compress JPG images to reduce file size" icon={Minimize2} colorClass="bg-tool-jpg-compress">
       <div className="mx-auto max-w-4xl space-y-8">
         {!file ? (
           <FileUploadZone accept="image/jpeg,image/jpg" onFilesSelected={handleFile} label="Drop your JPG image here" sublabel="Supports JPG/JPEG files" />
@@ -99,7 +99,7 @@ const JpgCompressor = () => {
         <FAQSection toolName="JPG Compressor" />
         <RelatedToolsGrid currentToolHref="/jpg-compressor" />
       </div>
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Hash } from "lucide-react";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -64,7 +64,7 @@ const AddPageNumbers = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Add Page Numbers" description="Number every page of your PDF" icon={Hash} colorClass="bg-tool-page-numbers">
+    <ToolPageShell title="Add Page Numbers" description="Number every page of your PDF" icon={Hash} colorClass="bg-tool-page-numbers">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "options" && (
         <div className="space-y-6">
@@ -88,7 +88,7 @@ const AddPageNumbers = () => {
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Adding page numbers..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`numbered_${file?.name}`} onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 

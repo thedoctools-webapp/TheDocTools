@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { PenTool } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import ToolPageLayout from "@/components/ToolPageLayout";
+import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
@@ -98,7 +98,7 @@ const SignPdf = () => {
   const handleReset = () => { setFile(null); setResult(null); setStage("upload"); };
 
   return (
-    <ToolPageLayout title="Sign PDF" description="Draw your signature on a PDF" icon={PenTool} colorClass="bg-tool-sign">
+    <ToolPageShell title="Sign PDF" description="Draw your signature on a PDF" icon={PenTool} colorClass="bg-tool-sign">
       {stage === "upload" && <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />}
       {stage === "sign" && (
         <div className="space-y-6">
@@ -125,7 +125,7 @@ const SignPdf = () => {
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Applying signature..." />}
       {stage === "done" && result && <DownloadResult fileData={result} fileName={`signed_${file?.name}`} onReset={handleReset} />}
-    </ToolPageLayout>
+    </ToolPageShell>
   );
 };
 
