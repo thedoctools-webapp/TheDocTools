@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import Header from "./Header";
 import Footer from "./Footer";
 import SEOHead from "./SEOHead";
+import ToolAnnouncer from "./ToolAnnouncer";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { trackToolUsage } from "@/lib/trackToolUsage";
 
@@ -92,6 +93,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }
             </div>
           </div>
           {children}
+          <ToolAnnouncer />
         </div>
       </main>
       <Footer />
