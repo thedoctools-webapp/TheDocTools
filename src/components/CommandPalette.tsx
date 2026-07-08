@@ -35,6 +35,7 @@ const CommandPalette = () => {
 
   const go = (href: string) => {
     pushRecentTool(href);
+    trackEvent("search.select", { query, href });
     setOpen(false);
     setQuery("");
     navigate(href);
