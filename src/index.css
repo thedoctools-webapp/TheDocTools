@@ -208,8 +208,8 @@
     --secondary-foreground: 220 13% 91%;
 
     --muted: 218 32% 15%;
-    --muted-foreground: 220 9% 65%;       /* #9CA3AF */
-    --muted-foreground-2: 220 9% 46%;     /* #6B7280 */
+    --muted-foreground: 220 12% 72%;      /* +contrast on tinted surfaces */
+    --muted-foreground-2: 220 10% 55%;
 
     --accent: 218 32% 15%;
     --accent-foreground: 220 13% 91%;
