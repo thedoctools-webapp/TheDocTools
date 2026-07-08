@@ -20,6 +20,7 @@ import Index from "./pages/Index";
 const NotFound = lazy(() => import("./pages/NotFound"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const AllTools = lazy(() => import("./pages/AllTools"));
+const ToolCategoryPage = lazy(() => import("./pages/ToolCategoryPage"));
 const MergePdf = lazy(() => import("./pages/MergePdf"));
 const SplitPdf = lazy(() => import("./pages/SplitPdf"));
 const CompressPdf = lazy(() => import("./pages/CompressPdf"));
@@ -509,6 +510,7 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/search" element={<SearchResults />} />
               <Route path="/tools" element={<AllTools />} />
+              <Route path="/tools/:categorySlug" element={<ToolCategoryPage />} />
               {/* PDF Tools */}
               <Route path="/merge-pdf" element={<MergePdf />} />
               <Route path="/split-pdf" element={<SplitPdf />} />
