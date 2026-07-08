@@ -128,7 +128,6 @@ export default {
       backgroundImage: {
         "gradient-primary": "var(--gradient-primary)",
         "gradient-hero": "var(--gradient-hero)",
-        "gradient-mesh": "var(--gradient-mesh)",
         "gradient-surface": "var(--gradient-surface)",
       },
       transitionTimingFunction: {

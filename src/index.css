@@ -27,8 +27,8 @@
     --secondary-foreground: 222 47% 11%;
 
     --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;      /* #64748B */
-    --muted-foreground-2: 215 20% 65%;    /* #94A3B8 */
+    --muted-foreground: 215 20% 42%;      /* +contrast on tinted surfaces */
+    --muted-foreground-2: 215 20% 58%;
 
     --accent: 210 40% 96%;
     --accent-foreground: 222 47% 11%;
@@ -208,8 +208,8 @@
     --secondary-foreground: 220 13% 91%;
 
     --muted: 218 32% 15%;
-    --muted-foreground: 220 9% 65%;       /* #9CA3AF */
-    --muted-foreground-2: 220 9% 46%;     /* #6B7280 */
+    --muted-foreground: 220 12% 72%;      /* +contrast on tinted surfaces */
+    --muted-foreground-2: 220 10% 55%;
 
     --accent: 218 32% 15%;
     --accent-foreground: 220 13% 91%;
@@ -247,9 +247,7 @@
     --radius-xl: 1.5rem;
 
     --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(221 83% 53%));
-    --gradient-hero: radial-gradient(1200px 500px at 50% -10%, hsl(217 91% 60% / 0.18), transparent 60%);
-    --gradient-mesh: radial-gradient(600px 320px at 15% 0%, hsl(217 91% 60% / 0.10), transparent 60%),
-                     radial-gradient(500px 280px at 85% 20%, hsl(199 89% 48% / 0.08), transparent 60%);
+    --gradient-hero: radial-gradient(1400px 460px at 50% -20%, hsl(217 91% 60% / 0.10), transparent 65%);
     --gradient-surface: linear-gradient(180deg, hsl(var(--surface)), hsl(var(--elevated)));
 
     --duration-fast: 150ms;
@@ -296,9 +294,7 @@
     --shadow-md: 0 4px 14px -2px hsl(0 0% 0% / 0.45), 0 2px 4px -2px hsl(0 0% 0% / 0.30);
     --shadow-lg: 0 16px 40px -10px hsl(0 0% 0% / 0.60), 0 6px 12px -4px hsl(0 0% 0% / 0.40);
     --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.30), 0 10px 36px -6px hsl(var(--primary) / 0.40);
-    --gradient-hero: radial-gradient(1200px 500px at 50% -10%, hsl(217 91% 60% / 0.22), transparent 60%);
-    --gradient-mesh: radial-gradient(600px 320px at 15% 0%, hsl(217 91% 60% / 0.18), transparent 60%),
-                     radial-gradient(500px 280px at 85% 20%, hsl(199 89% 48% / 0.12), transparent 60%);
+    --gradient-hero: radial-gradient(1400px 460px at 50% -20%, hsl(217 91% 60% / 0.14), transparent 65%);
   }
 }
 
