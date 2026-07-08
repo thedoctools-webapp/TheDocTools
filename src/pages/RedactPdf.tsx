@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { EyeOff, AlertTriangle, Plus, X } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import { PDFDocument, rgb } from "pdf-lib";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -11,9 +12,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
-
 type Stage = "upload" | "options" | "processing" | "done";
 
 const RedactPdf = () => {

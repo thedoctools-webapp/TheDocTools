@@ -1,10 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
-
 interface PdfThumbnailGridProps {
   file: File;
   pageCount: number;

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Minimize2 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import { PDFDocument } from "pdf-lib";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
@@ -14,9 +15,6 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
-
 type Stage = "upload" | "options" | "processing" | "done";
 
 const BulkPdfCompression = () => {

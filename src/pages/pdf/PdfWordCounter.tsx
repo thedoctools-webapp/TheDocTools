@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { AlignLeft } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import { toast } from "sonner";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
-
 const PdfWordCounter = () => {
   const [stage, setStage] = useState<"upload" | "processing" | "done">("upload");
   const [progress, setProgress] = useState(0);

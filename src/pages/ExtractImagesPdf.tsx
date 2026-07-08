@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Images } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import "@/lib/pdfWorker";
 import JSZip from "jszip";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -9,9 +10,6 @@ import DownloadResultFile from "@/components/DownloadResultFile";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import FAQSection from "@/components/FAQSection";
 import { useToolRun } from "@/hooks/useToolRun";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
-
 type Stage = "upload" | "processing" | "done";
 
 const ExtractImagesPdf = () => {
