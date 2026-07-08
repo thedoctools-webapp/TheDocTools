@@ -21,6 +21,7 @@ const columns = [
       { label: "Docs", href: "/docs" },
       { label: "Help Center", href: "/help" },
       { label: "Blog", href: "/blog" },
+      { label: "History", href: "/history" },
     ],
   },
   {
@@ -34,6 +35,7 @@ const columns = [
   {
     heading: "Legal",
     links: [
+      { label: "Trust & Security", href: "/trust" },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
       { label: "Cookies", href: "/cookies" },
