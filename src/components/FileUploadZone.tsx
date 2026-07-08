@@ -186,7 +186,10 @@ const FileUploadZone = ({
         <div className="text-center">
           <p className="text-lg font-semibold text-foreground">{label}</p>
           <p id="file-upload-hint" className="mt-1 text-sm text-muted-foreground">
-            {sublabel || `or click to browse · Max ${maxSizeMB}MB per file`}
+            {sublabel ??
+              (multiple
+                ? `Up to ${maxFiles} files · Max ${maxSizeMB} MB each`
+                : `One file at a time · Max ${maxSizeMB} MB`)}
           </p>
           <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground/60">
             <Clipboard className="h-3 w-3" aria-hidden="true" />

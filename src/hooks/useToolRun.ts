@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { toast } from "sonner";
 import { useToolTelemetry } from "@/hooks/useToolTelemetry";
 import { logger } from "@/lib/logger";
@@ -6,34 +6,55 @@ import { logger } from "@/lib/logger";
 interface RunOptions {
   bytesIn?: number;
   errorToast?: string;
+  /** Called when the user clicks "Retry" on the error toast. Defaults to re-invoking the previous work fn. */
+  onRetry?: () => void;
 }
 
 /**
  * Minimal telemetry + error wrapper for existing tool pages. Preserves the
- * page's own progress UI (ProcessingView, DownloadResult, etc.) and just
- * emits standard tool.start / tool.success / tool.error events plus a
- * consistent error toast + logger call.
- *
- * Use when full ToolQualityShell adoption is not warranted yet.
+ * page's own progress UI (ProcessingView, DownloadResult, etc.) and emits
+ * standard tool.start / tool.success / tool.error events plus a consistent
+ * error toast with a Retry action for one-click recovery.
  */
 export const useToolRun = (toolName: string) => {
   const telemetry = useToolTelemetry(toolName);
+  const lastRunRef = useRef<(() => Promise<unknown>) | null>(null);
+  const lastOptsRef = useRef<RunOptions>({});
 
   const run = useCallback(async <T,>(
     work: () => Promise<T>,
     opts: RunOptions = {},
   ): Promise<T | undefined> => {
+    lastRunRef.current = work as () => Promise<unknown>;
+    lastOptsRef.current = opts;
+
     await telemetry.start(opts.bytesIn);
     try {
       const result = await work();
       await telemetry.success();
       return result;
-    } catch (err: any) {
-      const message = err?.message ?? "Unknown error";
-      const code = err?.code ?? err?.name ?? "TOOL_ERROR";
+    } catch (err: unknown) {
+      const e = err as { message?: string; code?: string; name?: string };
+      const message = e?.message ?? "Unknown error";
+      const code = e?.code ?? e?.name ?? "TOOL_ERROR";
       logger.error(`[tool:${toolName}] ${code}`, { err: message });
       await telemetry.error(code, message);
-      toast.error(opts.errorToast ?? "This run failed", { description: message });
+
+      const retryHandler =
+        opts.onRetry ??
+        (lastRunRef.current
+          ? () => {
+              const fn = lastRunRef.current;
+              if (fn) void fn();
+            }
+          : undefined);
+
+      toast.error(opts.errorToast ?? "This run failed", {
+        description: message,
+        action: retryHandler
+          ? { label: "Retry", onClick: retryHandler }
+          : undefined,
+      });
       return undefined;
     }
   }, [toolName, telemetry]);
