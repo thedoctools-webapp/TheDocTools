@@ -440,3 +440,48 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Wave M | user-picked accent color overrides the default --primary hue.
+   Applied via <html data-accent="..."> from PreferencesContext.  */
+:root[data-accent="violet"] { --primary: 262 83% 62%; --primary-hover: 262 83% 55%; }
+:root[data-accent="emerald"] { --primary: 158 64% 45%; --primary-hover: 158 64% 38%; }
+:root[data-accent="rose"] { --primary: 346 77% 55%; --primary-hover: 346 77% 48%; }
+:root[data-accent="amber"] { --primary: 38 92% 50%; --primary-hover: 38 92% 42%; --primary-foreground: 26 45% 12%; }
+
+/* Wave M | density modes tighten shared padding tokens. Components that
+   read var(--space-*) (PageContainer, StatCard, section headers) respond
+   automatically; hard-coded utilities remain unaffected. */
+:root[data-density="cozy"]    { --space-2: 0.375rem; --space-3: 0.625rem; --space-4: 0.875rem; --space-6: 1.25rem; }
+:root[data-density="compact"] { --space-2: 0.25rem;  --space-3: 0.5rem;   --space-4: 0.75rem;  --space-6: 1rem; }
+
+/* Wave M | user-forced reduced motion (overrides OS setting when opted in). */
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Wave M | print stylesheet. Strips chrome so tool result pages and docs
+   print cleanly. Hides nav / footer / floating controls, drops decorative
+   backgrounds, and reflows the container to full width. */
+@media print {
+  header, nav, footer,
+  [data-print="hide"],
+  .sticky, [role="banner"], [role="navigation"] {
+    display: none !important;
+  }
+  html, body {
+    background: white !important;
+    color: black !important;
+  }
+  a { color: black !important; text-decoration: underline; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
+  .container, main { max-width: none !important; padding: 0 !important; }
+  .no-print, .print\\:hidden { display: none !important; }
+  * { box-shadow: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+  pre, blockquote, figure, img { page-break-inside: avoid; }
+}
