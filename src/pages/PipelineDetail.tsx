@@ -30,7 +30,7 @@ export default function PipelineDetail() {
 
   const toolBySlug = useMemo(() => {
     const map = new Map<string, { name: string; path: string; description?: string }>();
-    for (const t of allTools) map.set(t.path.replace(/^\//, ""), { name: t.name, path: t.path, description: t.description });
+    for (const t of allTools) map.set(t.href.replace(/^\//, ""), { name: t.title, path: t.href, description: t.description });
     return map;
   }, []);
 
@@ -83,8 +83,8 @@ export default function PipelineDetail() {
       toast.error("First tool not found");
       return;
     }
-    toast.info(`Opening ${first.name} - complete each step and continue.`);
-    nav(first.path);
+    toast.info(`Opening ${first.title} - complete each step and continue.`);
+    nav(first.href);
   };
 
   return (
@@ -99,7 +99,7 @@ export default function PipelineDetail() {
 
             <div className="mb-6 flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <h1 className="font-display text-2xl font-bold truncate">{pipeline.name}</h1>
+                <h1 className="font-display text-2xl font-bold truncate">{pipeline.title}</h1>
                 {pipeline.description && (
                   <p className="text-muted-foreground mt-1">{pipeline.description}</p>
                 )}
@@ -144,8 +144,8 @@ export default function PipelineDetail() {
                       </div>
                       <div className="text-sm font-mono w-6 text-center text-muted-foreground">{i + 1}</div>
                       <div className="flex-1 min-w-0">
-                        <div className="font-medium truncate">{t?.name ?? slug}</div>
-                        <div className="text-xs text-muted-foreground truncate">{t?.path ?? `/${slug}`}</div>
+                        <div className="font-medium truncate">{t?.title ?? slug}</div>
+                        <div className="text-xs text-muted-foreground truncate">{t?.href ?? `/${slug}`}</div>
                       </div>
                       <Button variant="ghost" size="icon" onClick={() => remove(i)} aria-label="Remove step">
                         <Trash2 className="h-4 w-4 text-destructive" />
@@ -168,12 +168,12 @@ export default function PipelineDetail() {
                           <CommandEmpty>No tools found.</CommandEmpty>
                           <CommandGroup>
                             {allTools.slice(0, 200).map((t) => {
-                              const slug = t.path.replace(/^\//, "");
+                              const slug = t.href.replace(/^\//, "");
                               return (
-                                <CommandItem key={t.path} value={`${t.name} ${slug}`} onSelect={() => add(slug)}>
+                                <CommandItem key={t.href} value={`${t.title} ${slug}`} onSelect={() => add(slug)}>
                                   <div className="flex flex-col">
-                                    <span>{t.name}</span>
-                                    <span className="text-xs text-muted-foreground">{t.path}</span>
+                                    <span>{t.title}</span>
+                                    <span className="text-xs text-muted-foreground">{t.href}</span>
                                   </div>
                                 </CommandItem>
                               );
