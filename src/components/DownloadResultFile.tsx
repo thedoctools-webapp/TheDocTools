@@ -8,6 +8,7 @@ import { announce } from "@/lib/toolAnnouncer";
 import { openInCanvas } from "@/lib/openInCanvas";
 import { recordJob } from "@/lib/jobStore";
 import { toast } from "sonner";
+import NextToolSuggestion from "@/components/NextToolSuggestion";
 
 interface DownloadResultFileProps {
   blob: Blob;
@@ -69,6 +70,7 @@ const DownloadResultFile = ({ blob, fileName, onReset, toolName, inputNames }: D
         </Button>
         <Button onClick={onReset} variant="outline" size="lg" className="gap-2"><RotateCcw className="h-4 w-4" /> Process another</Button>
       </div>
+      <NextToolSuggestion />
     </motion.div>
   );
 };

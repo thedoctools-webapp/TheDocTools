@@ -8,6 +8,7 @@ import { announce } from "@/lib/toolAnnouncer";
 import { openInCanvas, bytesToBlob } from "@/lib/openInCanvas";
 import { recordJob } from "@/lib/jobStore";
 import { toast } from "sonner";
+import NextToolSuggestion from "@/components/NextToolSuggestion";
 
 interface PdfFile {
   name: string;
@@ -93,6 +94,7 @@ const DownloadZipResult = ({ files, onReset, toolName, inputNames }: DownloadZip
           <RotateCcw className="h-4 w-4" /> Process another
         </Button>
       </div>
+      <NextToolSuggestion />
     </motion.div>
   );
 };
