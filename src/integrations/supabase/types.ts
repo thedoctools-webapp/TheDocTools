@@ -4772,6 +4772,7 @@ export type Database = {
         Returns: Json
       }
       unsubscribe_newsletter: { Args: { _token: string }; Returns: Json }
+      user_workspace_ids: { Args: { _user_id: string }; Returns: string[] }
     }
     Enums: {
       app_role:
