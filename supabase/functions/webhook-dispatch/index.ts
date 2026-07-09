@@ -1,7 +1,11 @@
 // Dispatch outbound webhook events with HMAC signing + delivery logging.
+// P9 | User-controlled URLs are routed through `safeFetch` to prevent SSRF
+// (loopback, RFC1918, link-local, cloud-metadata, non-http(s), redirects).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+import { safeFetch } from "../_shared/ssrf.ts";
+
 
 
 interface Body {
@@ -36,7 +40,7 @@ Deno.serve(async (req) => {
       const sig = await hmac(hook.secret ?? "", payloadStr);
       let status = 0, respBody = "";
       try {
-        const r = await fetch(hook.url, {
+        const r = await safeFetch(hook.url, {
           method: "POST",
           headers: {
             "content-type": "application/json",
@@ -44,12 +48,14 @@ Deno.serve(async (req) => {
             "x-event": body.event,
           },
           body: payloadStr,
-        });
+        }, { timeoutMs: 8000, maxBytes: 65536 });
         status = r.status;
         respBody = (await r.text()).slice(0, 2000);
       } catch (e) {
         respBody = String(e);
+        // SSRF and timeout errors are logged as failed deliveries, not thrown.
       }
+
       await supabase.from("webhook_deliveries").insert({
         webhook_id: hook.id,
         event: body.event,
