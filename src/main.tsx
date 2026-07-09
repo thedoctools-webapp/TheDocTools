@@ -12,10 +12,12 @@ import "./index.css";
 import { installErrorReporter } from "./lib/errorReporter";
 import { installGlobalErrorHandlers } from "./lib/logger";
 import { installDiagnostics } from "./lib/diagnostics";
+import { installWebVitals } from "./lib/webVitals";
 
 installErrorReporter();
 installGlobalErrorHandlers();
 installDiagnostics();
+installWebVitals();
 
 // Cache-busting: purge any stale service workers & caches from prior deploys
 // (a common cause of "blank white page" after updates).
