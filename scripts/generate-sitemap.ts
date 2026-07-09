@@ -1,24 +1,44 @@
-// Generates public/sitemap.xml from tool categories + static marketing routes.
-// Runs via predev/prebuild npm scripts.
+// Wave S3 | Sitemap index + per-section sitemaps.
+//
+// Emits:
+//   public/sitemap.xml            -> <sitemapindex> pointing at the shards
+//   public/sitemap-marketing.xml  -> home + static marketing routes
+//   public/sitemap-categories.xml -> /category/* + /category/*/*
+//   public/sitemap-tools.xml      -> tool pages (registry + legacy flat)
+//   public/sitemap-converters.xml -> /convert/{from-to} pSEO matrix
+//   public/sitemap-workflows.xml  -> /workflows/*
+//
+// Only `indexable: true` registry entries are included. Legacy flat routes
+// derived from src/lib/toolCategories stay in sitemap-tools.xml until they
+// migrate into the SEO registry.
 
 import { writeFileSync } from "fs";
 import { resolve } from "path";
-import { categories } from "../src/lib/toolCategories";
+import { categories as legacyCategories } from "../src/lib/toolCategories";
 import { converterPairs } from "../src/lib/converterPairs";
+import { CATEGORIES } from "../src/seo/registry/categories";
+import { TOOLS } from "../src/seo/registry/tools";
+import { WORKFLOWS } from "../src/seo/registry/workflows";
 
-const BASE_URL = "https://thedoctools.lovable.app";
+const BASE = "https://thedoctools.lovable.app";
+const NOW = new Date().toISOString().slice(0, 10);
 
 interface Entry {
   path: string;
-  changefreq?: string;
+  lastmod?: string;
+  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
 }
 
-const staticRoutes: Entry[] = [
+const slugify = (s: string) =>
+  s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// ---------- Marketing / static ----------
+const marketing: Entry[] = [
   { path: "/", changefreq: "daily", priority: "1.0" },
-  { path: "/workspace", changefreq: "weekly", priority: "0.9" },
   { path: "/tools", changefreq: "weekly", priority: "0.9" },
-  { path: "/search", changefreq: "weekly", priority: "0.6" },
+  { path: "/workflows", changefreq: "weekly", priority: "0.8" },
+  { path: "/workspace", changefreq: "weekly", priority: "0.7" },
   { path: "/pricing", changefreq: "monthly", priority: "0.7" },
   { path: "/docs", changefreq: "weekly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.7" },
@@ -27,7 +47,6 @@ const staticRoutes: Entry[] = [
   { path: "/careers", changefreq: "monthly", priority: "0.5" },
   { path: "/changelog", changefreq: "weekly", priority: "0.6" },
   { path: "/roadmap", changefreq: "weekly", priority: "0.6" },
-  { path: "/status", changefreq: "daily", priority: "0.5" },
   { path: "/help", changefreq: "monthly", priority: "0.6" },
   { path: "/privacy", changefreq: "yearly", priority: "0.4" },
   { path: "/terms", changefreq: "yearly", priority: "0.4" },
@@ -40,59 +59,123 @@ const staticRoutes: Entry[] = [
   { path: "/developers/api", changefreq: "monthly", priority: "0.6" },
 ];
 
-const slugify = (s: string) =>
-  s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// ---------- Categories / subcategories (registry-driven) ----------
+const categoryEntries: Entry[] = [];
+for (const c of CATEGORIES) {
+  categoryEntries.push({ path: `/category/${c.slug}`, changefreq: "weekly", priority: "0.8", lastmod: NOW });
+  for (const s of c.subcategories) {
+    categoryEntries.push({
+      path: `/category/${c.slug}/${s.slug}`,
+      changefreq: "weekly",
+      priority: "0.7",
+      lastmod: NOW,
+    });
+  }
+}
+// Legacy /tools/{category} hub (still shipped)
+for (const c of legacyCategories) {
+  categoryEntries.push({
+    path: `/tools/${slugify(c.label)}`,
+    changefreq: "weekly",
+    priority: "0.6",
+    lastmod: NOW,
+  });
+}
 
-const categoryEntries: Entry[] = categories.map((c) => ({
-  path: `/tools/${slugify(c.label)}`,
-  changefreq: "weekly",
-  priority: "0.7",
-}));
-
-const toolEntries: Entry[] = [];
+// ---------- Tools ----------
 const seen = new Set<string>();
-for (const cat of categories) {
+const toolEntries: Entry[] = [];
+
+// 1) Registry tools -> canonical nested URL
+for (const t of TOOLS) {
+  if (!t.indexable) continue;
+  const cat = CATEGORIES.find((c) => c.id === t.categoryId);
+  if (!cat) continue;
+  const canonical = `/tools/${cat.slug}/${t.slug}`;
+  if (!seen.has(canonical)) {
+    seen.add(canonical);
+    toolEntries.push({ path: canonical, changefreq: "weekly", priority: "0.8", lastmod: t.updatedAt });
+  }
+}
+// 2) Legacy flat tool routes not yet in registry
+for (const cat of legacyCategories) {
   for (const tool of cat.tools) {
     if (seen.has(tool.href)) continue;
     seen.add(tool.href);
     toolEntries.push({
       path: tool.href,
       changefreq: "weekly",
-      priority: tool.isPopular ? "0.8" : "0.6",
+      priority: tool.isPopular ? "0.7" : "0.5",
+      lastmod: NOW,
     });
   }
 }
 
-const pairEntries: Entry[] = converterPairs.map((p) => ({
+// ---------- Converters ----------
+const converterEntries: Entry[] = converterPairs.map((p) => ({
   path: `/convert/${p.slug}`,
   changefreq: "monthly",
   priority: "0.7",
+  lastmod: NOW,
 }));
 
-const entries = [...staticRoutes, ...categoryEntries, ...toolEntries, ...pairEntries];
+// ---------- Workflows ----------
+const workflowEntries: Entry[] = WORKFLOWS.filter((w) => w.indexable).map((w) => ({
+  path: `/workflows/${w.slug}`,
+  changefreq: "monthly",
+  priority: "0.7",
+  lastmod: w.updatedAt,
+}));
 
-// R18 | Emit <lastmod> so crawlers know when to re-fetch. Using the build
-// timestamp for now; per-tool timestamps land when the tools table becomes
-// the source of truth.
-const lastmod = new Date().toISOString().slice(0, 10);
+// ---------- Emitters ----------
+function urlXml(e: Entry) {
+  return [
+    "  <url>",
+    `    <loc>${BASE}${e.path}</loc>`,
+    `    <lastmod>${e.lastmod ?? NOW}</lastmod>`,
+    e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
+    e.priority ? `    <priority>${e.priority}</priority>` : null,
+    "  </url>",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
 
-const xml = [
-  `<?xml version="1.0" encoding="UTF-8"?>`,
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-  ...entries.map((e) =>
-    [
-      `  <url>`,
-      `    <loc>${BASE_URL}${e.path}</loc>`,
-      `    <lastmod>${lastmod}</lastmod>`,
-      e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
-      e.priority ? `    <priority>${e.priority}</priority>` : null,
-      `  </url>`,
-    ]
-      .filter(Boolean)
-      .join("\n")
-  ),
-  `</urlset>`,
-].join("\n");
+function urlsetXml(entries: Entry[]) {
+  return [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    ...entries.map(urlXml),
+    `</urlset>`,
+  ].join("\n");
+}
 
-writeFileSync(resolve("public/sitemap.xml"), xml);
-console.log(`sitemap.xml written (${entries.length} entries)`);
+function sitemapIndexXml(shards: string[]) {
+  return [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    ...shards.map(
+      (s) =>
+        `  <sitemap>\n    <loc>${BASE}/${s}</loc>\n    <lastmod>${NOW}</lastmod>\n  </sitemap>`,
+    ),
+    `</sitemapindex>`,
+  ].join("\n");
+}
+
+const shards: Array<[string, Entry[]]> = [
+  ["sitemap-marketing.xml", marketing],
+  ["sitemap-categories.xml", categoryEntries],
+  ["sitemap-tools.xml", toolEntries],
+  ["sitemap-converters.xml", converterEntries],
+  ["sitemap-workflows.xml", workflowEntries],
+];
+
+for (const [file, entries] of shards) {
+  writeFileSync(resolve("public", file), urlsetXml(entries));
+}
+writeFileSync(resolve("public/sitemap.xml"), sitemapIndexXml(shards.map(([f]) => f)));
+
+const total = shards.reduce((n, [, e]) => n + e.length, 0);
+console.log(
+  `sitemap index + ${shards.length} shards written (${total} URLs total)`,
+);

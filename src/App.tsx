@@ -10,6 +10,12 @@ import { TenantProvider } from "@/contexts/TenantContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminRoute from "@/components/AdminRoute";
 import SeoOverrides from "@/components/SeoOverrides";
+import RedirectGate from "@/components/RedirectGate";
+const CategoryHub = lazy(() => import("./pages/hubs/CategoryHub"));
+const SubcategoryHub = lazy(() => import("./pages/hubs/SubcategoryHub"));
+const WorkflowsIndex = lazy(() => import("./pages/hubs/WorkflowsIndex"));
+const WorkflowHub = lazy(() => import("./pages/hubs/WorkflowHub"));
+const CanonicalToolRedirect = lazy(() => import("./pages/hubs/CanonicalToolRedirect"));
 import SkipToContent from "@/components/SkipToContent";
 import ShortcutsOverlay from "@/components/ShortcutsOverlay";
 import TelemetryConsentBanner from "@/components/TelemetryConsentBanner";
@@ -577,7 +583,9 @@ const App = () => (
           <ShortcutsOverlay />
           <GlobalCommandPalette />
           <TelemetryConsentBanner />
+          <RedirectGate />
           <SeoOverrides />
+
           <Suspense fallback={<RouteSkeleton />}>
             <RouteErrorBoundary scope="app-routes">
             <Routes>
@@ -585,6 +593,11 @@ const App = () => (
               <Route path="/search" element={<SearchResults />} />
               <Route path="/tools" element={<AllTools />} />
               <Route path="/tools/:categorySlug" element={<ToolCategoryPage />} />
+              <Route path="/tools/:categorySlug/:toolSlug" element={<CanonicalToolRedirect />} />
+              <Route path="/category/:slug" element={<CategoryHub />} />
+              <Route path="/category/:slug/:subSlug" element={<SubcategoryHub />} />
+              <Route path="/workflows" element={<WorkflowsIndex />} />
+              <Route path="/workflows/:slug" element={<WorkflowHub />} />
               <Route path="/convert/:pair" element={<ConvertPair />} />
               <Route path="/workspace" element={<Workspace />} />
               <Route path="/history" element={<History />} />
