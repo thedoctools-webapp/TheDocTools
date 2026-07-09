@@ -1090,7 +1090,7 @@ export const TOOLS: Tool[] = [
     updatedAt: "2026-07-09",
     indexable: true,
     content: {
-      status: "expanded",
+      status: "gold",
       hero: {
         eyebrow: "Data | Convert",
         headline: "Export Excel worksheets to CSV",
@@ -1100,14 +1100,35 @@ export const TOOLS: Tool[] = [
       benefits: [
         { title: "Feed any pipeline", body: "CSV is the universal input for databases, BI, and scripting; export cleanly in one step." },
         { title: "Private conversion", body: "Spreadsheets stay on your device, which matters for financial and HR data." },
+        { title: "Encoding aware", body: "Choose UTF-8 or Windows-1252 so downstream systems parse accents and symbols correctly." },
       ],
       useCases: [
         { audience: "Data engineers", scenario: "Loading an Excel export into a warehouse", outcome: "CSV ready for the ingestion job." },
         { audience: "Ops", scenario: "Sharing a sheet with a partner who cannot open XLSX", outcome: "Compatible CSV without a license issue." },
+        { audience: "Finance", scenario: "Handing an accountant a plain-text export", outcome: "CSV that opens in any tool." },
+      ],
+      bestPractices: [
+        "Use UTF-8 unless the receiving system explicitly requires another encoding.",
+        "Quote all fields when values may contain the delimiter or line breaks.",
+      ],
+      warnings: [
+        "Formulas convert to their computed values; the original expressions are not preserved in CSV.",
+      ],
+      troubleshooting: [
+        { symptom: "Numbers show as scientific notation", cause: "The receiving tool auto-formatted a long integer", fix: "Import as text or prefix values with an apostrophe in the source sheet." },
+        { symptom: "Accented characters look garbled", cause: "The consumer expects a different encoding", fix: "Re-export using UTF-8 with BOM or the encoding your consumer requires." },
+      ],
+      expandedFaqs: [
+        { q: "Which sheet is exported?", a: "The active sheet by default; choose another sheet in the tool." },
+        { q: "Are formulas kept?", a: "No. CSV stores values only. Formulas evaluate at export time." },
+        { q: "Can I pick a delimiter?", a: "Yes. Comma, semicolon, tab, and pipe are supported." },
       ],
       privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      accessibilityNote: "Fully keyboard navigable; sheet picker and options expose ARIA labels.",
+      glossaryRefs: ["xlsx", "csv"],
       cta: { primary: "Convert an Excel file now", secondary: "Try CSV to Excel" },
       author: "DocTools Editorial",
+      reviewer: "DocTools Data Engineering",
     },
   }),
   t({
