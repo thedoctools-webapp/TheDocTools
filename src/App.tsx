@@ -583,7 +583,9 @@ const App = () => (
           <ShortcutsOverlay />
           <GlobalCommandPalette />
           <TelemetryConsentBanner />
+          <RedirectGate />
           <SeoOverrides />
+
           <Suspense fallback={<RouteSkeleton />}>
             <RouteErrorBoundary scope="app-routes">
             <Routes>
@@ -591,6 +593,11 @@ const App = () => (
               <Route path="/search" element={<SearchResults />} />
               <Route path="/tools" element={<AllTools />} />
               <Route path="/tools/:categorySlug" element={<ToolCategoryPage />} />
+              <Route path="/tools/:categorySlug/:toolSlug" element={<CanonicalToolRedirect />} />
+              <Route path="/category/:slug" element={<CategoryHub />} />
+              <Route path="/category/:slug/:subSlug" element={<SubcategoryHub />} />
+              <Route path="/workflows" element={<WorkflowsIndex />} />
+              <Route path="/workflows/:slug" element={<WorkflowHub />} />
               <Route path="/convert/:pair" element={<ConvertPair />} />
               <Route path="/workspace" element={<Workspace />} />
               <Route path="/history" element={<History />} />
