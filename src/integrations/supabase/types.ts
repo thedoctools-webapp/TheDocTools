@@ -4630,6 +4630,7 @@ export type Database = {
         Returns: undefined
       }
       confirm_newsletter: { Args: { _token: string }; Returns: Json }
+      current_tenant_id: { Args: never; Returns: string }
       db_table_stats: {
         Args: never
         Returns: {
@@ -4680,6 +4681,7 @@ export type Database = {
         Args: { _delta: number; _user_id: string }
         Returns: undefined
       }
+      is_same_tenant: { Args: { _tenant_id: string }; Returns: boolean }
       is_workspace_member: {
         Args: { _user_id: string; _workspace_id: string }
         Returns: boolean
