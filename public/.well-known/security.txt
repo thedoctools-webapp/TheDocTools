@@ -1,0 +1,6 @@
+Contact: mailto:security@thedoctools.lovable.app
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://thedoctools.lovable.app/.well-known/security.txt
+Policy: https://thedoctools.lovable.app/security
+Acknowledgments: https://thedoctools.lovable.app/trust

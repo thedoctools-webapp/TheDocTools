@@ -43,9 +43,25 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SE
       : [jsonLd]
     : [];
 
-  // Auto BreadcrumbList for known tool routes.
+  // Auto BreadcrumbList + SoftwareApplication for known tool routes.
   const tool = toolLookup[path];
   if (tool) {
+    // Skip auto-injection if the caller already provided a SoftwareApplication.
+    const hasSoftwareApp = jsonLdArray.some(
+      (ld) => (ld as { "@type"?: string })["@type"] === "SoftwareApplication",
+    );
+    if (!hasSoftwareApp) {
+      jsonLdArray.push({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: tool.title,
+        description,
+        url: `${SITE_ORIGIN}${path}`,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Web Browser",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      });
+    }
     jsonLdArray.push({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -63,6 +79,7 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SE
     });
   }
 
+
   return (
     <Helmet prioritizeSeoTags>
       <title>{title}</title>
@@ -70,11 +87,16 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SE
       {noindex ? <meta name="robots" content="noindex,nofollow" /> : null}
       <link rel="canonical" href={url} />
 
+      <link rel="alternate" hrefLang="x-default" href={url} />
+      <link rel="alternate" hrefLang="en" href={url} />
+
+      <meta property="og:site_name" content="DocTools" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={url} />
       {ogImage ? <meta property="og:image" content={ogImage} /> : null}
+
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
