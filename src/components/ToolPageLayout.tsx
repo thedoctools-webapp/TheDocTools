@@ -8,6 +8,7 @@ import SEOHead from "./SEOHead";
 import ToolAnnouncer from "./ToolAnnouncer";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { trackToolUsage } from "@/lib/trackToolUsage";
+import { useTrackToolOpen } from "@/hooks/useTrackFunnel";
 
 interface ToolPageLayoutProps {
   title: string;
@@ -29,6 +30,9 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }
   useEffect(() => {
     trackToolUsage(title);
   }, [title]);
+
+  // R8 | funnel tracking (auto-instruments every tool page)
+  useTrackToolOpen(title, colorClass);
 
   // Combined @graph: SoftwareApplication + BreadcrumbList so a single
   // JSON-LD block feeds every rich-result eligible schema for the page.
