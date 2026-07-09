@@ -120,6 +120,8 @@ export interface Tool {
    * copy is complete. Never index thin stubs.
    */
   indexable: boolean;
+  /** Phase 4 | Optional long-form content block. */
+  content?: ToolContent;
 }
 
 const t = <T extends Tool>(x: T) => x;
