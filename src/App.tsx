@@ -1077,6 +1077,7 @@ const App = () => (
             </RouteErrorBoundary>
           </Suspense>
           <DiagnosticsOverlay />
+          </TenantProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
