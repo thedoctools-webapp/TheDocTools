@@ -362,9 +362,30 @@
   body {
     @apply bg-background text-foreground transition-colors duration-200;
     font-family: 'Inter', sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: var(--leading-normal);
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', sans-serif;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    color: hsl(var(--foreground));
+  }
+  h1 { font-weight: 700; }
+  h2 { font-weight: 700; }
+  h3 { font-weight: 600; }
+  h4, h5, h6 { font-weight: 600; }
+  p { line-height: var(--leading-relaxed); }
+  kbd {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 0.85em;
+  }
+  ::placeholder {
+    color: hsl(var(--muted-foreground));
+    opacity: 1;
   }
 }
 
