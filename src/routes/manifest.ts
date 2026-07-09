@@ -43,13 +43,13 @@ export const routeManifest: RouteDef[] = [
   },
   {
     path: "/security",
-    loader: () => import("@/pages/Security"),
+    loader: () => import("@/pages/marketing/Security"),
     group: "trust",
     seo: { changefreq: "yearly", priority: 0.4 },
   },
   {
     path: "/privacy",
-    loader: () => import("@/pages/Privacy"),
+    loader: () => import("@/pages/marketing/Privacy"),
     group: "trust",
     seo: { changefreq: "yearly", priority: 0.4 },
   },
@@ -61,7 +61,7 @@ export const routeManifest: RouteDef[] = [
   },
   {
     path: "/status",
-    loader: () => import("@/pages/Status"),
+    loader: () => import("@/pages/marketing/Status"),
     group: "trust",
     seo: { changefreq: "daily", priority: 0.5 },
   },
