@@ -12,6 +12,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useToolRun } from "@/hooks/useToolRun";
 import { runBatch } from "@/lib/batchProcess";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { toast } from "sonner";
 
 interface OutItem { name: string; data: Uint8Array }
@@ -48,14 +50,16 @@ const ImageFlipper = () => {
   const [progress, setProgress] = useState(0);
   const [outputs, setOutputs] = useState<OutItem[]>([]);
 
+  const { duplicates, check } = useDuplicateDetector();
+
   const handleFiles = useCallback((fs: File[]) => {
     if (!fs.length) return;
-    setFiles(fs);
+    setFiles(fs); check(fs);
     setOutputs([]);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(URL.createObjectURL(fs[0]));
     setFlipH(false); setFlipV(false);
-  }, [previewUrl]);
+  }, [previewUrl, check]);
 
   const handleProcess = async () => {
     if (!files.length) return;
@@ -96,6 +100,7 @@ const ImageFlipper = () => {
           <FileUploadZone accept="image/*" multiple maxFiles={20} maxSizeMB={25} onFilesSelected={handleFiles} label="Drop your images here" sublabel="Up to 20 files" />
         ) : (
           <div className="space-y-6">
+            <DuplicateFilesBanner duplicates={duplicates} />
             <Card className="border-border/50 bg-card/50 overflow-hidden">
               <CardContent className="p-4 flex flex-col items-center gap-2">
                 <img src={previewUrl!} alt="Preview" className="max-h-[280px] max-w-full rounded-lg transition-transform duration-300"

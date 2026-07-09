@@ -12,6 +12,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useToolRun } from "@/hooks/useToolRun";
 import { runBatch } from "@/lib/batchProcess";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { toast } from "sonner";
 
 type FilterName = "none" | "grayscale" | "sepia" | "vintage" | "bw";
@@ -59,16 +61,18 @@ const ImageFilters = () => {
   const [outputs, setOutputs] = useState<OutItem[]>([]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
+  const { duplicates, check } = useDuplicateDetector();
+
   const handleFiles = useCallback((fs: File[]) => {
     if (!fs.length) return;
-    setFiles(fs); setOutputs([]); setActiveFilter("none");
+    setFiles(fs); check(fs); setOutputs([]); setActiveFilter("none");
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     const url = URL.createObjectURL(fs[0]);
     setPreviewUrl(url);
     const img = new window.Image();
     img.onload = () => setPreviewImg(img);
     img.src = url;
-  }, [previewUrl]);
+  }, [previewUrl, check]);
 
   useEffect(() => {
     if (!previewImg || !canvasRef.current) return;
@@ -120,6 +124,7 @@ const ImageFilters = () => {
           <FileUploadZone accept="image/*" multiple maxFiles={20} maxSizeMB={25} onFilesSelected={handleFiles} label="Drop your images here" sublabel="Up to 20 files" />
         ) : (
           <div className="space-y-6">
+            <DuplicateFilesBanner duplicates={duplicates} />
             <Card className="border-border/50 bg-card/50 overflow-hidden">
               <CardContent className="p-4 flex flex-col items-center gap-2">
                 <canvas ref={canvasRef} className="max-h-[360px] max-w-full rounded-lg" />
