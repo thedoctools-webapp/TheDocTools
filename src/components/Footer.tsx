@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Sparkles, Github, Twitter, Linkedin, Mail, ChevronDown } from "lucide-react";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { allTools } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
 
@@ -70,6 +71,12 @@ const Footer = () => {
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
               {allTools.length}+ free tools for PDF, image, developer and productivity work | All processing happens in your browser.
             </p>
+            <div className="mt-5 max-w-xs">
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                New tools in your inbox
+              </p>
+              <NewsletterSignup source="footer" compact />
+            </div>
             <div className="mt-5 flex items-center gap-2">
               {socials.map((s) => (
                 <a
