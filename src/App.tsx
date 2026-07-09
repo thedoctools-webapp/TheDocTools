@@ -1031,6 +1031,10 @@ const App = () => (
               <Route path="/dashboard/projects" element={<ProtectedRoute><ProjectsPage /></ProtectedRoute>} />
               <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
               <Route path="/dashboard/team" element={<ProtectedRoute><TeamDashboard /></ProtectedRoute>} />
+              <Route path="/dashboard/team/billing" element={<ProtectedRoute><TeamBilling /></ProtectedRoute>} />
+              <Route path="/dashboard/audit" element={<ProtectedRoute><AuditLog /></ProtectedRoute>} />
+              <Route path="/dashboard/webhooks" element={<ProtectedRoute><Webhooks /></ProtectedRoute>} />
+              <Route path="/dashboard/marketplace" element={<ProtectedRoute><MarketplacePublish /></ProtectedRoute>} />
 
               {/* Admin-only dashboard routes */}
               <Route path="/dashboard/tools" element={<AdminRoute><ToolsManagement /></AdminRoute>} />
