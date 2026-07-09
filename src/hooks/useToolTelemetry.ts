@@ -2,6 +2,7 @@ import { useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
 import { getCorrelationId } from "@/lib/correlation";
+import { isTelemetryAllowed } from "@/hooks/useTelemetryConsent";
 
 export type ToolEvent = "tool.start" | "tool.success" | "tool.error" | "tool.cancel";
 
@@ -27,6 +28,9 @@ export const useToolTelemetry = (toolName: string) => {
     const payload = { ...opts, toolName, correlationId };
 
     logger.info(`[telemetry] ${opts.event}`, payload);
+
+    // Respect user consent | local logs are fine, network insert is gated.
+    if (!isTelemetryAllowed()) return;
 
     // Only start/success/error trigger a tool_usage row; cancel is client-only.
     if (opts.event === "tool.success") {

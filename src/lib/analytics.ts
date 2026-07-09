@@ -1,6 +1,8 @@
 // Lightweight analytics client. Batches events + page_views to the `track` edge function
 // using sendBeacon when available so navigations never block on the network.
+// Respects user telemetry consent | see hooks/useTelemetryConsent.
 import { supabase } from "@/integrations/supabase/client";
+import { isTelemetryAllowed } from "@/hooks/useTelemetryConsent";
 
 const SESSION_KEY = "dt_session_id";
 const ENDPOINT = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/track`;
@@ -63,6 +65,7 @@ if (typeof window !== "undefined") {
 }
 
 export function trackPageView(path: string) {
+  if (!isTelemetryAllowed()) return;
   enqueue({
     type: "page_view",
     path,
@@ -72,6 +75,7 @@ export function trackPageView(path: string) {
 }
 
 export function trackEvent(name: string, props: Record<string, unknown> = {}, path?: string) {
+  if (!isTelemetryAllowed()) return;
   enqueue({
     type: "event",
     name,
