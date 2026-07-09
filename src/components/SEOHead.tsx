@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { categories } from "@/lib/toolCategories";
+import { SITE_ORIGIN } from "@/lib/seoConfig";
 
 interface SEOHeadProps {
   title: string;
@@ -7,6 +9,20 @@ interface SEOHeadProps {
   ogImage?: string;
   jsonLd?: Record<string, unknown>;
 }
+
+const slugify = (s: string) =>
+  s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Build pathname -> { toolTitle, categoryLabel } lookup once.
+const toolLookup: Record<string, { title: string; category: string }> = (() => {
+  const map: Record<string, { title: string; category: string }> = {};
+  for (const cat of categories) {
+    for (const tool of cat.tools) {
+      if (!map[tool.href]) map[tool.href] = { title: tool.title, category: cat.label };
+    }
+  }
+  return map;
+})();
 
 const SEOHead = ({ title, description, canonical, ogImage, jsonLd }: SEOHeadProps) => {
   useEffect(() => {
@@ -40,8 +56,9 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd }: SEOHeadProp
       document.head.appendChild(link);
     }
     link.setAttribute("href", url);
+    setMeta("og:url", url, "property");
 
-    // JSON-LD
+    // Main JSON-LD (per-page override)
     const existingLd = document.querySelector('script[data-seo-ld]');
     if (existingLd) existingLd.remove();
     if (jsonLd) {
@@ -52,9 +69,34 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd }: SEOHeadProp
       document.head.appendChild(script);
     }
 
+    // Auto BreadcrumbList for known tool routes.
+    const existingCrumb = document.querySelector('script[data-seo-crumb]');
+    if (existingCrumb) existingCrumb.remove();
+    const path = window.location.pathname;
+    const tool = toolLookup[path];
+    if (tool) {
+      const crumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "All Tools", item: `${SITE_ORIGIN}/tools` },
+          { "@type": "ListItem", position: 3, name: tool.category, item: `${SITE_ORIGIN}/tools/${slugify(tool.category)}` },
+          { "@type": "ListItem", position: 4, name: tool.title, item: `${SITE_ORIGIN}${path}` },
+        ],
+      };
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.setAttribute("data-seo-crumb", "true");
+      script.textContent = JSON.stringify(crumb);
+      document.head.appendChild(script);
+    }
+
     return () => {
       const ld = document.querySelector('script[data-seo-ld]');
       if (ld) ld.remove();
+      const crumb = document.querySelector('script[data-seo-crumb]');
+      if (crumb) crumb.remove();
     };
   }, [title, description, canonical, ogImage, jsonLd]);
 
@@ -62,3 +104,4 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd }: SEOHeadProp
 };
 
 export default SEOHead;
+
