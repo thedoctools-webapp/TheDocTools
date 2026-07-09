@@ -7,15 +7,18 @@ import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { toast } from "sonner";
 
 const BatchPdfRenamer = () => {
+  const { duplicates, check } = useDuplicateDetector();
   const [files, setFiles] = useState<File[]>([]);
   const [prefix, setPrefix] = useState("doc");
   const [startNum, setStartNum] = useState("1");
   const [done, setDone] = useState(false);
 
-  const handleFilesSelected = (f: File[]) => { setFiles(f); };
+  const handleFilesSelected = (f: File[]) => { setFiles(f); check(f); };
 
   const handleRename = async () => {
     if (!files.length) return;
