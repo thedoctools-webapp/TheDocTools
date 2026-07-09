@@ -29,8 +29,8 @@ export default function PipelineDetail() {
   const dirty = slugs !== null;
 
   const toolBySlug = useMemo(() => {
-    const map = new Map<string, { name: string; path: string; description?: string }>();
-    for (const t of allTools) map.set(t.href.replace(/^\//, ""), { name: t.title, path: t.href, description: t.description });
+    const map = new Map<string, { title: string; href: string; description?: string }>();
+    for (const t of allTools) map.set(t.href.replace(/^\//, ""), { title: t.title, href: t.href, description: t.description });
     return map;
   }, []);
 
@@ -99,7 +99,7 @@ export default function PipelineDetail() {
 
             <div className="mb-6 flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <h1 className="font-display text-2xl font-bold truncate">{pipeline.title}</h1>
+                <h1 className="font-display text-2xl font-bold truncate">{pipeline.name}</h1>
                 {pipeline.description && (
                   <p className="text-muted-foreground mt-1">{pipeline.description}</p>
                 )}
