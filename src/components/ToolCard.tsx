@@ -52,6 +52,7 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0,
             <div className="absolute right-3 top-3 z-10 flex gap-1.5">
               {isNew && (
                 <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-[10px] px-1.5 py-0">
+                  <span aria-hidden="true" className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
                   New
                 </Badge>
               )}
