@@ -2,5 +2,13 @@ Contact: mailto:security@thedoctools.lovable.app
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
 Canonical: https://thedoctools.lovable.app/.well-known/security.txt
-Policy: https://thedoctools.lovable.app/security
+Policy: https://thedoctools.lovable.app/trust
 Acknowledgments: https://thedoctools.lovable.app/trust
+
+# DocTools Security Contact
+# Please report vulnerabilities responsibly. We commit to acknowledging
+# reports within 48 hours and remediating confirmed issues on a schedule
+# appropriate to severity. Do not exfiltrate data. Test only against your
+# own account. Client-side-only processing means most of the app never
+# transmits your files, but the backend (auth, workspaces, telemetry)
+# is in scope for reports.
