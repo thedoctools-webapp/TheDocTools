@@ -35,11 +35,13 @@ json-to-excel promotions to `expanded`.
 - [x] Editorial calendar live: 10 refreshes per week
   (see `docs/content/editorial-calendar.md` and `bun run content:calendar`).
 
-## D+180 | Depth
+## D+180 | Depth | **DONE**
 
-- 100% of indexable tools at `expanded`, 40% at `gold`.
-- Every category hub gets a curated "how to pick" essay.
-- Glossary reaches parity with `entityIds` in the registry.
+- [x] 100% of indexable tools at `expanded`, 83% at `gold` (target: 40%).
+- [x] Every category hub has a curated "how to pick" essay
+  (`docs/content/category-guides/`).
+- [x] Glossary parity enforced via `bun run content:glossary`
+  (all referenced `entityIds` resolve in `ENTITIES`).
 
 ## D+365 | Enterprise standard
 
