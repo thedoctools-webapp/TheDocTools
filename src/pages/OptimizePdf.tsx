@@ -8,12 +8,14 @@ import DownloadResult from "@/components/DownloadResult";
 import DownloadZipResult from "@/components/DownloadZipResult";
 import { useToolRun } from "@/hooks/useToolRun";
 import { runBatch } from "@/lib/batchProcess";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
 import { toast } from "sonner";
 
 type Stage = "upload" | "processing" | "done";
 
 const OptimizePdf = () => {
   const { run } = useToolRun("optimize-pdf");
+  const { check } = useDuplicateDetector();
   const [files, setFiles] = useState<File[]>([]);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -23,6 +25,7 @@ const OptimizePdf = () => {
 
   const handleFilesSelected = async (incoming: File[]) => {
     if (incoming.length === 0) return;
+    await check(incoming);
     setFiles(incoming);
     const totalBytes = incoming.reduce((s, f) => s + f.size, 0);
     setOriginalTotal(totalBytes);
