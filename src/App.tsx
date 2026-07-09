@@ -525,6 +525,7 @@ const App = () => (
           <TelemetryConsentBanner />
           <SeoOverrides />
           <Suspense fallback={<PageSkeleton />}>
+            <RouteErrorBoundary scope="app-routes">
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/search" element={<SearchResults />} />
@@ -1005,6 +1006,7 @@ const App = () => (
               <Route path="/dpa" element={<Dpa />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </RouteErrorBoundary>
           </Suspense>
           <DiagnosticsOverlay />
         </AuthProvider>
