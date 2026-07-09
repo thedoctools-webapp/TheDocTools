@@ -30,6 +30,7 @@ export function useSiteSettings() {
   return {
     settings: map,
     loading,
-    get: (k: string, fallback?: SettingValue) => map[k] ?? fallback,
+    get: <T = SettingValue>(k: string, fallback?: T): T =>
+      (map[k] as T) ?? (fallback as T),
   };
 }
