@@ -40,7 +40,7 @@ const Workspace = lazy(() => import("./pages/Workspace"));
 const InternalDesign = lazy(() => import("./pages/InternalDesign"));
 const History = lazy(() => import("./pages/History"));
 const Trust = lazy(() => import("./pages/Trust"));
-const Status = lazy(() => import("./pages/Status"));
+const StatusPage = lazy(() => import("./pages/Status"));
 const MergePdf = lazy(() => import("./pages/MergePdf"));
 const SplitPdf = lazy(() => import("./pages/SplitPdf"));
 const CompressPdf = lazy(() => import("./pages/CompressPdf"));
@@ -571,7 +571,7 @@ const App = () => (
               <Route path="/workspace" element={<Workspace />} />
               <Route path="/history" element={<History />} />
               <Route path="/trust" element={<Trust />} />
-              <Route path="/status" element={<Status />} />
+              <Route path="/status" element={<StatusPage />} />
               <Route path="/internal/design" element={<InternalDesign />} />
               {/* PDF Tools */}
               <Route path="/merge-pdf" element={<MergePdf />} />
