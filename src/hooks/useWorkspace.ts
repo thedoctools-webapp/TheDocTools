@@ -58,13 +58,16 @@ export const useWorkspace = () => {
 
   const inviteMember = async (email: string, role: string = "member") => {
     if (!workspace) throw new Error("No workspace");
-    const { error } = await supabase.from("workspace_members").insert({
-      workspace_id: workspace.id,
-      invited_email: email,
-      role,
-      status: "pending",
+    const { data, error } = await supabase.functions.invoke("workspace-invite", {
+      body: {
+        workspace_id: workspace.id,
+        email,
+        role,
+        accept_url_base: window.location.origin,
+      },
     });
     if (error) throw error;
+    if (data && (data as any).error) throw new Error((data as any).error);
     await fetchWorkspace();
   };
 
