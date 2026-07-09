@@ -52,28 +52,58 @@ export interface HowToStep {
  */
 export type ContentStatus = "seed" | "expanded" | "gold";
 
+export interface ToolHero {
+  eyebrow?: string;
+  headline?: string;
+  subheadline?: string;
+  valueProps?: string[];
+}
+
+export interface TitledBody {
+  title: string;
+  body: string;
+}
+
+export interface UseCase {
+  audience: string;
+  scenario: string;
+  outcome: string;
+}
+
+/**
+ * A troubleshooting entry. Fields are locked to `symptom` / `cause` / `fix`.
+ * Stray keys (for example `problem`) will fail the type check at the
+ * registry call site because `t()` below is non-generic and TypeScript
+ * enforces excess-property checks on the `content` literal.
+ */
+export interface TroubleshootingEntry {
+  symptom: string;
+  cause: string;
+  fix: string;
+}
+
+export interface ToolCta {
+  primary?: string;
+  secondary?: string;
+}
+
 export interface ToolContent {
   status?: ContentStatus;
-  hero?: {
-    eyebrow?: string;
-    headline?: string;
-    subheadline?: string;
-    valueProps?: string[];
-  };
-  benefits?: { title: string; body: string }[];
-  features?: { title: string; body: string }[];
-  useCases?: { audience: string; scenario: string; outcome: string }[];
-  examples?: { title: string; body: string }[];
+  hero?: ToolHero;
+  benefits?: TitledBody[];
+  features?: TitledBody[];
+  useCases?: UseCase[];
+  examples?: TitledBody[];
   bestPractices?: string[];
   tips?: string[];
   warnings?: string[];
-  troubleshooting?: { symptom: string; cause: string; fix: string }[];
+  troubleshooting?: TroubleshootingEntry[];
   privacyNote?: string;
   securityNote?: string;
   accessibilityNote?: string;
   glossaryRefs?: string[];
   expandedFaqs?: Faq[];
-  cta?: { primary?: string; secondary?: string };
+  cta?: ToolCta;
   author?: string;
   reviewer?: string;
 }
@@ -124,7 +154,13 @@ export interface Tool {
   content?: ToolContent;
 }
 
-const t = <T extends Tool>(x: T) => x;
+/**
+ * Registry entry constructor. Deliberately non-generic so TypeScript's
+ * excess-property checks catch stray keys on the literal at every call
+ * site (regression guard for the `troubleshooting.problem` typo).
+ */
+const t = (x: Tool): Tool => x;
+
 
 /**
  * Batch 1 | High-traffic PDF + Image converters and organizers.
