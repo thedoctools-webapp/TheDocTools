@@ -16,8 +16,11 @@ export function useHeavyTaskWorker() {
       const entry = pendingRef.current.get(msg.id);
       if (!entry) return;
       pendingRef.current.delete(msg.id);
-      if (msg.ok === true) entry.resolve(msg.result);
-      else entry.reject(new Error(msg.error));
+      if (msg.ok === true) {
+        entry.resolve(msg.result);
+      } else {
+        entry.reject(new Error(msg.error));
+      }
     };
 
     return () => {
