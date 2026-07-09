@@ -13,6 +13,7 @@ import SkipToContent from "@/components/SkipToContent";
 import ShortcutsOverlay from "@/components/ShortcutsOverlay";
 import TelemetryConsentBanner from "@/components/TelemetryConsentBanner";
 import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
+import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
 // Eager load the main page
@@ -525,6 +526,7 @@ const App = () => (
           <TelemetryConsentBanner />
           <SeoOverrides />
           <Suspense fallback={<PageSkeleton />}>
+            <RouteErrorBoundary scope="app-routes">
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/search" element={<SearchResults />} />
@@ -1005,6 +1007,7 @@ const App = () => (
               <Route path="/dpa" element={<Dpa />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </RouteErrorBoundary>
           </Suspense>
           <DiagnosticsOverlay />
         </AuthProvider>
