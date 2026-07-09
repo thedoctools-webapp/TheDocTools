@@ -222,6 +222,12 @@ const Trust = () => {
                   <Button asChild variant="outline" size="sm">
                     <Link to="/privacy">Read the Privacy Policy</Link>
                   </Button>
+                  <Button asChild variant="ghost" size="sm">
+                    <a href="/.well-known/security.txt" target="_blank" rel="noopener noreferrer">security.txt</a>
+                  </Button>
+                  <Button asChild variant="ghost" size="sm">
+                    <a href="/.well-known/trust.json" target="_blank" rel="noopener noreferrer">trust.json</a>
+                  </Button>
                 </div>
               </div>
             </div>
