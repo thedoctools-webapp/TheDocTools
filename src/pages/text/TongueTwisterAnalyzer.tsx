@@ -38,7 +38,7 @@ const TongueTwisterAnalyzer = () => {
               <Card className="p-3"><div className="text-xs text-muted-foreground">Repeated starts</div><div className="text-2xl font-bold">{data.repeatedSounds}</div></Card>
             </div>
             <div className="h-3 bg-muted rounded overflow-hidden">
-              <div className={`h-full transition-all ${data.score >= 70 ? "bg-red-500" : data.score >= 50 ? "bg-orange-500" : data.score >= 30 ? "bg-yellow-500" : "bg-green-500"}`} style={{ width: `${data.score}%` }} />
+              <div className={`h-full transition-all ${data.score >= 70 ? "bg-danger" : data.score >= 50 ? "bg-warning" : data.score >= 30 ? "bg-warning/60" : "bg-success"}`} style={{ width: `${data.score}%` }} />
             </div>
           </>
         )}

@@ -53,7 +53,7 @@ const ImageTransparencyChecker = () => {
             </Card>
             <Card className="border-border/50 bg-card/50">
               <CardContent className="p-6 text-center space-y-2">
-                <div className={`text-2xl font-bold ${hasTransparency ? "text-green-500" : "text-orange-500"}`}>
+                <div className={`text-2xl font-bold ${hasTransparency ? "text-success" : "text-warning"}`}>
                   {hasTransparency ? "✓ Has Transparency" : "✗ No Transparency"}
                 </div>
                 <p className="text-sm text-muted-foreground">
