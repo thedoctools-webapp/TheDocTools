@@ -7,6 +7,30 @@
     <meta name="description" content="Free, fast, browser-based tools for PDF, image, document, data and developer workflows. No signup. Files processed privately on your device." />
     <meta name="author" content="DocTools" />
     <meta name="theme-color" content="#0B1220" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- R23 | Speculation Rules: prefetch same-origin links on hover so tool
+         navigations feel instant. Falls back to no-op in browsers without
+         support. Excludes auth/dashboard so protected pages aren't warmed. -->
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "source": "document",
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/dashboard/*" } },
+                { "not": { "href_matches": "/admin/*" } },
+                { "not": { "href_matches": "/login" } },
+                { "not": { "href_matches": "/register" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
     <!-- CSP: no third-party asset origins remain after self-hosting fonts and pdf.worker. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://*.lovable.dev wss://*.supabase.co; worker-src 'self' blob:; child-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
     <link rel="canonical" href="https://thedoctools.lovable.app/" />
