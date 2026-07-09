@@ -8,5 +8,6 @@ Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /verify-email
+Disallow: /status
 
 Sitemap: https://thedoctools.lovable.app/sitemap.xml
