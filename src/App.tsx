@@ -395,6 +395,10 @@ const AdminChangelog = lazy(() => import("./pages/admin/AdminChangelog"));
 const AdminBlogCalendar = lazy(() => import("./pages/admin/AdminBlogCalendar"));
 const Referral = lazy(() => import("./pages/Referral"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
+const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
+const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
+const Credits = lazy(() => import("./pages/Credits"));
+const NotificationPreferences = lazy(() => import("./pages/NotificationPreferences"));
 
 
 // Expansion tools - lazy imports
@@ -1036,6 +1040,10 @@ const App = () => (
               <Route path="/admin/moderation" element={<AdminRoute><AdminModeration /></AdminRoute>} />
               <Route path="/admin/changelog" element={<AdminRoute><AdminChangelog /></AdminRoute>} />
               <Route path="/admin/blog-calendar" element={<AdminRoute><AdminBlogCalendar /></AdminRoute>} />
+              <Route path="/admin/ai/models" element={<AdminRoute><AdminAiModels /></AdminRoute>} />
+              <Route path="/admin/ai/prompts" element={<AdminRoute><AdminAiPrompts /></AdminRoute>} />
+              <Route path="/credits" element={<Credits />} />
+              <Route path="/notifications/preferences" element={<NotificationPreferences />} />
               <Route path="/referral" element={<Referral />} />
               <Route path="/newsletter/confirm" element={<NewsletterConfirm />} />
               {/* Legacy */}
