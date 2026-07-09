@@ -8,6 +8,8 @@ import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { toast } from "sonner";
 
 interface Layout {
