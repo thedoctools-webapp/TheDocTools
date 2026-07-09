@@ -1034,6 +1034,8 @@ const App = () => (
               <Route path="/dashboard/system" element={<AdminRoute><SystemMonitoring /></AdminRoute>} />
               <Route path="/dashboard/admin/cms" element={<AdminRoute><AdminCms /></AdminRoute>} />
               <Route path="/admin/moderation" element={<AdminRoute><AdminModeration /></AdminRoute>} />
+              <Route path="/admin/changelog" element={<AdminRoute><AdminChangelog /></AdminRoute>} />
+              <Route path="/admin/blog-calendar" element={<AdminRoute><AdminBlogCalendar /></AdminRoute>} />
               <Route path="/referral" element={<Referral />} />
               <Route path="/newsletter/confirm" element={<NewsletterConfirm />} />
               {/* Legacy */}
