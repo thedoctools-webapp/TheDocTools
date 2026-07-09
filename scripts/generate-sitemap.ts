@@ -4,6 +4,7 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { categories } from "../src/lib/toolCategories";
+import { converterPairs } from "../src/lib/converterPairs";
 
 const BASE_URL = "https://thedoctools.lovable.app";
 
@@ -62,7 +63,13 @@ for (const cat of categories) {
   }
 }
 
-const entries = [...staticRoutes, ...categoryEntries, ...toolEntries];
+const pairEntries: Entry[] = converterPairs.map((p) => ({
+  path: `/convert/${p.slug}`,
+  changefreq: "monthly",
+  priority: "0.7",
+}));
+
+const entries = [...staticRoutes, ...categoryEntries, ...toolEntries, ...pairEntries];
 
 // R18 | Emit <lastmod> so crawlers know when to re-fetch. Using the build
 // timestamp for now; per-tool timestamps land when the tools table becomes

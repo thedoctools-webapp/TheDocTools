@@ -4,13 +4,19 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search, BookOpen, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { useDocSpace } from "@/hooks/useDocs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { docVersions, getDocVersion } from "@/lib/docVersions";
 
 const Docs = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [params, setParams] = useSearchParams();
+  const version = getDocVersion(params.get("v"));
+  const isArchived = version.status === "archived";
   const { sections, loading } = useDocSpace("help");
   const q = searchQuery.toLowerCase().trim();
 
@@ -45,19 +51,50 @@ const Docs = () => {
             <p className="mt-4 text-lg text-muted-foreground">
               Everything you need to know about using DocTools.
             </p>
-            <div className="relative mt-8 max-w-md mx-auto">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder="Search documentation..."
-                className="pl-10"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+              <div className="relative w-full max-w-md">
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  placeholder="Search documentation..."
+                  className="pl-10"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+              <Select
+                value={version.id}
+                onValueChange={(v) => {
+                  const next = new URLSearchParams(params);
+                  if (v === "v2026") next.delete("v");
+                  else next.set("v", v);
+                  setParams(next, { replace: true });
+                }}
+              >
+                <SelectTrigger className="w-40" aria-label="Documentation version">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {docVersions.map((v) => (
+                    <SelectItem key={v.id} value={v.id}>{v.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
+            {isArchived && (
+              <div className="mt-4 flex justify-center">
+                <Badge variant="secondary" className="bg-amber-500/10 text-amber-500">
+                  Viewing archived {version.label} | <Link to="/docs" className="underline">switch to current</Link>
+                </Badge>
+              </div>
+            )}
           </motion.div>
 
           <div className="space-y-8">
-            {loading ? (
+            {isArchived ? (
+              <p className="text-center text-sm text-muted-foreground">
+                Archived documentation for {version.label} is not indexed. Please refer to the current release for up-to-date guidance.
+              </p>
+            ) : loading ? (
               Array.from({ length: 3 }).map((_, i) => (
                 <Skeleton key={i} className="h-56 w-full" />
               ))
