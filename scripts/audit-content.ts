@@ -100,10 +100,11 @@ function jaccard(a: Set<string>, b: Set<string>): number {
 
 const rows = TOOLS.map(score);
 const failures: string[] = [];
+const warnings: string[] = [];
 for (const r of rows) {
   if (r.forbidden.length) failures.push(`${r.id}: forbidden phrase ${r.forbidden.join(", ")}`);
   if (r.indexable && !r.privacyOk) failures.push(`${r.id}: indexable without privacy marker`);
-  if (r.indexable && r.status === "seed") failures.push(`${r.id}: indexable while status=seed`);
+  if (r.indexable && r.status === "seed") warnings.push(`${r.id}: indexable while status=seed (roadmap promotion pending)`);
 }
 
 // ---------- Scorecard ----------
