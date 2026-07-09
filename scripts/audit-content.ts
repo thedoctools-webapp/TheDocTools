@@ -231,7 +231,9 @@ writeFileSync(
 );
 
 console.log(`content audit | ${rows.length} tools scored | reports in ${OUT}`);
+if (warnings.length) console.warn(`WARNINGS (${warnings.length}):\n` + warnings.map((w) => "  ~ " + w).join("\n"));
 if (failures.length) {
   console.error("HARD FAILURES:\n" + failures.map((f) => "  ! " + f).join("\n"));
   process.exit(1);
 }
+
