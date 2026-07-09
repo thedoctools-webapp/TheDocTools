@@ -163,9 +163,54 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "gold",
+      hero: {
+        eyebrow: "PDF | Optimize",
+        headline: "Shrink any PDF without losing readable quality",
+        subheadline: "Cut PDF size for email, upload, or archiving. Runs entirely in your browser, so your files never touch our servers.",
+        valueProps: [
+          "40-80% smaller for image-heavy PDFs",
+          "Three quality profiles: balanced, small, or maximum",
+          "Batch multiple PDFs in one pass",
+          "Files never leave your device",
+        ],
+      },
+      benefits: [
+        { title: "Fits inside email limits", body: "Most inboxes cap attachments at 25 MB. Compression brings typical reports under the line in one click." },
+        { title: "Faster uploads and downloads", body: "Smaller PDFs move faster over slow connections and free up cloud storage." },
+        { title: "Private by design", body: "Compression runs locally in WebAssembly. No file, page, or metadata is ever transmitted." },
+      ],
+      useCases: [
+        { audience: "Legal teams", scenario: "Bundling exhibits into a court filing under the 35 MB e-filing cap", outcome: "Ship the packet in a single upload with no quality complaints." },
+        { audience: "Students", scenario: "Emailing a thesis draft with embedded figures", outcome: "Attach directly instead of sharing a cloud link." },
+        { audience: "Design agencies", scenario: "Sending client deliverables from a portfolio", outcome: "Preserve print-ready appearance at a fraction of the size." },
+      ],
+      bestPractices: [
+        "Start with the balanced profile; drop to high compression only if you still exceed your target.",
+        "Compress once, at the end of your workflow, to avoid stacked quality loss.",
+        "For scanned PDFs, run OCR first so the compressed output stays searchable.",
+      ],
+      warnings: [
+        "Very large PDFs (500 MB+) may exceed browser memory on low-end devices.",
+        "Signed PDFs will lose their digital signature after re-encoding.",
+      ],
+      troubleshooting: [
+        { symptom: "Output is barely smaller than the input", cause: "The PDF is already optimized or is text-only.", fix: "Text-heavy PDFs compress little; try the extract-pages tool if you only need part of the document." },
+        { symptom: "Images look blocky after compression", cause: "Compression profile is too aggressive for the source.", fix: "Re-run with the balanced or maximum-quality profile." },
+      ],
+      privacyNote: "Every step runs client-side in your browser via WebAssembly. No file, page, or byte is transmitted to DocTools or any third party.",
+      accessibilityNote: "The tool is fully keyboard operable; the file drop zone accepts standard file dialogs and announces status changes to screen readers.",
+      glossaryRefs: ["pdf", "compression"],
+      expandedFaqs: [
+        { q: "Does compression affect PDF/A conformance?", a: "Aggressive image re-encoding can invalidate PDF/A. Use the balanced profile and re-validate if you need to preserve conformance." },
+        { q: "Can I compress a password-protected PDF?", a: "Unlock it first with the Unlock PDF tool, then compress. Encrypted streams cannot be re-encoded." },
+      ],
+      cta: { primary: "Compress a PDF now", secondary: "See other PDF optimizers" },
+      author: "DocTools Editorial",
+      reviewer: "DocTools PDF Engineering",
+    },
   }),
-  t({
-    id: "merge-pdf",
     slug: "merge-pdf",
     name: "Merge PDF",
     h1: "Merge PDF files online",
