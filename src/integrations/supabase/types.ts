@@ -1036,6 +1036,39 @@ export type Database = {
         }
         Relationships: []
       }
+      content_tickets: {
+        Row: {
+          age_days: number
+          created_at: string
+          id: string
+          iso_week: string
+          level: string
+          status: string
+          tool_id: string
+          updated_at: string
+        }
+        Insert: {
+          age_days: number
+          created_at?: string
+          id?: string
+          iso_week: string
+          level: string
+          status?: string
+          tool_id: string
+          updated_at?: string
+        }
+        Update: {
+          age_days?: number
+          created_at?: string
+          id?: string
+          iso_week?: string
+          level?: string
+          status?: string
+          tool_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       coupons: {
         Row: {
           code: string
