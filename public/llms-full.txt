@@ -1,0 +1,328 @@
+# DocTools | Long-form AI corpus
+
+Site: https://thedoctools.lovable.app
+Privacy: All tools run in the browser. No file upload, no signup.
+
+## Glossary
+### PDF
+Also known as: Portable Document Format.
+Portable Document Format, an ISO-standard file format for exchanging documents independent of software, hardware, or operating system.
+References: https://en.wikipedia.org/wiki/PDF | https://www.wikidata.org/wiki/Q42332
+
+### PDF/A
+ISO-standardized version of PDF designed for long-term archival of electronic documents.
+References: https://en.wikipedia.org/wiki/PDF/A | https://www.wikidata.org/wiki/Q1050948
+
+### JPEG
+Also known as: JPG, Joint Photographic Experts Group.
+Lossy compressed raster image format widely used for photographs.
+References: https://en.wikipedia.org/wiki/JPEG | https://www.wikidata.org/wiki/Q2195
+
+### PNG
+Also known as: Portable Network Graphics.
+Lossless raster image format supporting transparency, ideal for graphics, screenshots, and logos.
+References: https://en.wikipedia.org/wiki/Portable_Network_Graphics | https://www.wikidata.org/wiki/Q178051
+
+### WebP
+Modern raster image format developed by Google offering both lossy and lossless compression for the web.
+References: https://en.wikipedia.org/wiki/WebP | https://www.wikidata.org/wiki/Q1043043
+
+### AVIF
+AV1 Image File Format, a modern image format offering superior compression to JPEG and WebP.
+References: https://en.wikipedia.org/wiki/AVIF | https://www.wikidata.org/wiki/Q59005968
+
+### HEIC
+Also known as: HEIF.
+High Efficiency Image Container format used by Apple devices, offering better compression than JPEG.
+References: https://en.wikipedia.org/wiki/High_Efficiency_Image_File_Format | https://www.wikidata.org/wiki/Q20895241
+
+### GIF
+Graphics Interchange Format, a raster image format supporting animations and a limited color palette.
+References: https://en.wikipedia.org/wiki/GIF | https://www.wikidata.org/wiki/Q2192
+
+### SVG
+Also known as: Scalable Vector Graphics.
+XML-based vector image format supported natively by all modern browsers.
+References: https://en.wikipedia.org/wiki/Scalable_Vector_Graphics | https://www.wikidata.org/wiki/Q80735
+
+### BMP
+Bitmap image file format used primarily on Microsoft Windows.
+References: https://en.wikipedia.org/wiki/BMP_file_format | https://www.wikidata.org/wiki/Q192869
+
+### Word document
+Also known as: DOCX, DOC.
+Microsoft Word document format based on Office Open XML.
+References: https://en.wikipedia.org/wiki/Office_Open_XML | https://www.wikidata.org/wiki/Q27203404
+
+### Excel spreadsheet
+Also known as: XLSX, XLS.
+Microsoft Excel spreadsheet format for tabular data, formulas, charts, and workbooks.
+References: https://en.wikipedia.org/wiki/Microsoft_Excel
+
+### PowerPoint presentation
+Also known as: PPTX, PPT.
+Microsoft PowerPoint presentation format for slide decks.
+References: https://en.wikipedia.org/wiki/Microsoft_PowerPoint
+
+### CSV
+Also known as: Comma-Separated Values.
+Plain-text tabular format where each line is a record and fields are separated by commas.
+References: https://en.wikipedia.org/wiki/Comma-separated_values | https://www.wikidata.org/wiki/Q935809
+
+### JSON
+Also known as: JavaScript Object Notation.
+Lightweight text data-interchange format based on a subset of JavaScript object syntax.
+References: https://en.wikipedia.org/wiki/JSON | https://www.wikidata.org/wiki/Q2063
+
+### HTML
+HyperText Markup Language, the standard markup language for documents displayed in web browsers.
+References: https://en.wikipedia.org/wiki/HTML | https://www.wikidata.org/wiki/Q8811
+
+### Plain text
+Unformatted text file containing only readable characters and basic whitespace.
+References: https://en.wikipedia.org/wiki/Plain_text
+
+### Optical character recognition
+Also known as: OCR.
+Electronic conversion of images of typed, handwritten, or printed text into machine-encoded text.
+References: https://en.wikipedia.org/wiki/Optical_character_recognition | https://www.wikidata.org/wiki/Q167555
+
+### EXIF metadata
+Exchangeable Image File Format metadata embedded in photos, including camera settings, date, and GPS.
+References: https://en.wikipedia.org/wiki/Exif | https://www.wikidata.org/wiki/Q83105
+
+### Image compression
+Applying algorithms to reduce the byte size of image data, either losslessly or with acceptable quality loss.
+References: https://en.wikipedia.org/wiki/Image_compression | https://www.wikidata.org/wiki/Q623279
+
+### Base64
+Binary-to-text encoding scheme representing binary data in an ASCII string format.
+References: https://en.wikipedia.org/wiki/Base64 | https://www.wikidata.org/wiki/Q327484
+
+### Cryptographic hash
+A one-way function that maps data of arbitrary size to a fixed-size string, used for integrity and identity.
+References: https://en.wikipedia.org/wiki/Cryptographic_hash_function | https://www.wikidata.org/wiki/Q477202
+
+## Categories
+### PDF tools
+URL: https://thedoctools.lovable.app/category/pdf
+PDF tools let you merge, split, compress, convert, edit, sign, and secure PDF documents in your browser. All processing happens locally on your device, so files are never uploaded to a server.
+
+### Image tools
+URL: https://thedoctools.lovable.app/category/image
+Image tools let you compress, convert, resize, crop, and edit photos and graphics directly in your browser. Everything runs locally with no upload, keeping originals private.
+
+### Document tools
+URL: https://thedoctools.lovable.app/category/document
+Document tools convert and process Word, Excel, PowerPoint, and text files in your browser without installing Office. Files stay on your device throughout the workflow.
+
+### Data tools
+URL: https://thedoctools.lovable.app/category/data
+Data tools convert between CSV, JSON, and Excel formats and reshape tabular data in your browser. No upload required, so sensitive datasets never leave your device.
+
+### Developer tools
+URL: https://thedoctools.lovable.app/category/developer
+Developer tools cover encoding, hashing, format conversion, and text transformations that engineers reach for daily. All processing is client-side, so tokens and payloads stay private.
+
+### Text tools
+URL: https://thedoctools.lovable.app/category/text
+Text tools transform, count, and clean written content in your browser. Ideal for editors, writers, and developers preparing copy for the web.
+
+### Design tools
+URL: https://thedoctools.lovable.app/category/design
+Design tools help you work with SVG assets, colors, collages, and social-media formats in the browser without a design suite install.
+
+## Tools
+### Compress PDF
+URL: https://thedoctools.lovable.app/tools/pdf/compress-pdf
+Compress PDF reduces the file size of a PDF by re-encoding images and streams while preserving readable quality. DocTools runs the entire compression in your browser, so the file never uploads to a server.
+
+FAQ:
+- Q: Does the PDF get uploaded to your servers?
+  A: No. Compression runs entirely in your browser using WebAssembly. The file never leaves your device.
+- Q: How much can I compress a PDF?
+  A: PDFs with large images typically shrink 40-80%. Text-only PDFs are already small and shrink less.
+- Q: Will image quality drop?
+  A: You choose the compression profile. Higher compression re-encodes embedded images at a lower quality; text remains crisp.
+- Q: Is there a file size limit?
+  A: The practical limit is your device's memory. Modern laptops handle PDFs up to a few hundred megabytes.
+
+### Merge PDF
+URL: https://thedoctools.lovable.app/tools/pdf/merge-pdf
+Merge PDF combines two or more PDFs into a single document, preserving page order, bookmarks, and formatting. DocTools performs the merge in your browser so nothing uploads.
+
+FAQ:
+- Q: How many PDFs can I merge at once?
+  A: You can merge dozens of PDFs; the limit depends on your device's memory.
+- Q: Can I reorder pages before merging?
+  A: Yes. Drag and drop the file tiles to change order before you export.
+- Q: Are bookmarks preserved?
+  A: Yes. Existing outlines are carried into the merged document where possible.
+
+### Split PDF
+URL: https://thedoctools.lovable.app/tools/pdf/split-pdf
+Split PDF divides a document into multiple smaller PDFs by page range, single pages, or bookmark. Splitting happens locally in your browser without any upload.
+
+FAQ:
+- Q: Can I split by bookmarks?
+  A: Yes. If the PDF has an outline, you can split at each bookmark automatically.
+- Q: Do I download a ZIP?
+  A: Multi-file splits download as a ZIP; single-range splits download as one PDF.
+
+### PDF to Word
+URL: https://thedoctools.lovable.app/tools/pdf/pdf-to-word
+PDF to Word converts a PDF into an editable Word (DOCX) document, extracting text, tables, and images with layout preserved where possible. Conversion runs in your browser with no upload.
+
+FAQ:
+- Q: Are tables preserved?
+  A: Simple tables convert cleanly. Complex nested layouts may need light manual cleanup in Word.
+- Q: Does it work on scanned PDFs?
+  A: Scanned PDFs need OCR first; use the OCR PDF tool to make text selectable, then convert.
+
+### Word to PDF
+URL: https://thedoctools.lovable.app/tools/document/word-to-pdf
+Word to PDF converts a DOCX or DOC file into a PDF suitable for sharing and printing, preserving fonts, images, and layout. Everything happens locally in your browser.
+
+FAQ:
+- Q: Are fonts embedded?
+  A: Yes. Standard system fonts embed automatically; custom fonts embed when the DOCX includes them.
+- Q: Do headers and footers convert?
+  A: Yes. Headers, footers, and page numbers carry over into the PDF.
+
+### PDF to JPG
+URL: https://thedoctools.lovable.app/tools/pdf/pdf-to-jpg
+PDF to JPG renders each PDF page as a JPEG image at your chosen resolution. Rendering runs in your browser and never uploads the source PDF.
+
+FAQ:
+- Q: What resolution do I get?
+  A: You choose between 72, 150, 300, or 600 DPI depending on print or screen use.
+- Q: Do I get one JPG or many?
+  A: One JPG per page. Multi-page PDFs download as a ZIP.
+
+### JPG to PDF
+URL: https://thedoctools.lovable.app/tools/pdf/jpg-to-pdf
+JPG to PDF combines one or more JPG images into a single PDF document with configurable page size and margins. The tool runs in your browser with no upload.
+
+FAQ:
+- Q: Can I set page size?
+  A: Yes. Choose A4, Letter, or fit-to-image.
+- Q: Can I reorder images?
+  A: Drag image tiles to set final page order before exporting.
+
+### PNG to JPG
+URL: https://thedoctools.lovable.app/tools/image/png-to-jpg
+PNG to JPG converts a lossless PNG image into a compressed JPEG, reducing file size for the web. Conversion runs locally in your browser.
+
+FAQ:
+- Q: What happens to transparency?
+  A: JPG does not support transparency. Transparent pixels flatten onto a solid background you choose.
+- Q: Is the conversion lossy?
+  A: Yes. JPEG uses lossy compression; pick your quality level in the tool.
+
+### JPG to PNG
+URL: https://thedoctools.lovable.app/tools/image/jpg-to-png
+JPG to PNG converts a compressed JPEG into a lossless PNG image, ideal when you need a transparency-capable format. All processing runs in your browser.
+
+FAQ:
+- Q: Will the PNG be higher quality than the JPG?
+  A: The PNG will be lossless, but it cannot recover detail already lost by JPEG compression.
+- Q: Why is the PNG larger?
+  A: PNG uses lossless compression, which is typically larger than lossy JPEG.
+
+### PNG to WebP
+URL: https://thedoctools.lovable.app/tools/image/png-to-webp
+PNG to WebP converts PNG images to Google's WebP format, typically 25-35% smaller at the same visual quality, ideal for the web. The tool runs locally in your browser.
+
+FAQ:
+- Q: Is WebP supported everywhere?
+  A: Yes. Every major modern browser supports WebP.
+- Q: Does transparency survive?
+  A: Yes. WebP supports alpha transparency just like PNG.
+
+### WebP to PNG
+URL: https://thedoctools.lovable.app/tools/image/webp-to-png
+WebP to PNG converts WebP images into PNGs, useful when a downstream tool requires the older PNG format. Conversion runs in your browser.
+
+FAQ:
+- Q: Is quality preserved?
+  A: PNG is lossless, so no additional quality loss is introduced by this conversion.
+
+### HEIC to JPG
+URL: https://thedoctools.lovable.app/tools/image/heic-to-jpg
+HEIC to JPG converts Apple's HEIC photos into universally compatible JPG images. Everything runs in your browser, so photos never leave your device.
+
+FAQ:
+- Q: Do I keep EXIF metadata?
+  A: Yes. Camera EXIF (date, camera model, GPS) carries over unless you strip it.
+- Q: Can I batch convert?
+  A: Yes. Drop multiple HEIC files and download the JPGs as a ZIP.
+
+### Image resizer
+URL: https://thedoctools.lovable.app/tools/image/image-resizer
+Image resizer changes the pixel dimensions of an image while keeping aspect ratio and quality under control. It runs entirely in your browser without uploading the file.
+
+FAQ:
+- Q: Can I keep aspect ratio?
+  A: Yes. Lock the aspect ratio to prevent distortion when resizing.
+- Q: Which formats are supported?
+  A: JPG, PNG, and WebP inputs; you can export to any of the three.
+
+### Image compressor
+URL: https://thedoctools.lovable.app/tools/image/image-compressor
+Image compressor reduces the byte size of JPG, PNG, and WebP images while preserving visual quality. Compression runs locally in your browser with no upload.
+
+FAQ:
+- Q: Lossy or lossless?
+  A: You choose. Lossy gives the smallest files; lossless preserves every pixel.
+- Q: Is a ZIP available for batches?
+  A: Yes. Multi-file compressions download as a ZIP archive.
+
+### CSV to Excel
+URL: https://thedoctools.lovable.app/tools/data/csv-to-excel
+CSV to Excel converts a CSV file into an XLSX workbook with correct data types, delimiters, and encoding. Conversion runs in your browser and never uploads your data.
+
+FAQ:
+- Q: Are delimiters detected automatically?
+  A: Yes. Common delimiters (comma, semicolon, tab, pipe) are auto-detected; you can override.
+- Q: Does UTF-8 with BOM work?
+  A: Yes. Non-ASCII characters and BOM markers are handled correctly.
+
+### Excel to CSV
+URL: https://thedoctools.lovable.app/tools/data/excel-to-csv
+Excel to CSV exports an XLSX worksheet as a CSV file with configurable delimiter and encoding. Everything runs locally in your browser.
+
+FAQ:
+- Q: Which sheet is exported?
+  A: The active sheet by default; choose another sheet in the tool.
+
+### JSON to Excel
+URL: https://thedoctools.lovable.app/tools/data/json-to-excel
+JSON to Excel converts JSON arrays or objects into an XLSX workbook with rows, columns, and correct data types. The tool runs in your browser with no upload.
+
+FAQ:
+- Q: Are nested objects flattened?
+  A: Yes. Nested objects flatten to dot-notation columns unless you export as raw.
+
+### OCR PDF
+URL: https://thedoctools.lovable.app/tools/pdf/ocr-pdf
+OCR PDF applies optical character recognition to a scanned PDF, making the text searchable and selectable. Recognition runs in your browser using WebAssembly.
+
+FAQ:
+- Q: Which languages are supported?
+  A: The default English model covers Latin-script languages; more languages can be added on demand.
+- Q: Does OCR change the visual layout?
+  A: No. The tool overlays a text layer beneath the original image so appearance is preserved.
+
+## Workflows
+### Prepare a PDF for email
+URL: https://thedoctools.lovable.app/workflows/prepare-pdf-for-email
+To prepare a PDF for email, first merge related files into one document, then compress the PDF to fit typical 25 MB inbox limits, and finally protect it with a password if it contains sensitive content. All three steps run in your browser at DocTools with no upload.
+
+### Turn a scan into a searchable PDF
+URL: https://thedoctools.lovable.app/workflows/scan-to-searchable-pdf
+To turn a scan into a searchable PDF, run OCR on the scanned document to add a hidden text layer, then compress the result so it stays lightweight while remaining searchable in any PDF viewer.
+
+### Prepare images for the web
+URL: https://thedoctools.lovable.app/workflows/images-to-web-ready
+To prepare images for the web, resize them to the largest dimensions you actually render, convert them to WebP for smaller files, then run a final compression pass to hit your byte budget.
+

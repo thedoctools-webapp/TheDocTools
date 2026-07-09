@@ -1,36 +1,55 @@
 # DocTools
 
-> DocTools is a privacy-first suite of 380+ browser-based tools for PDFs, images, documents, developer utilities, and design. All processing runs client-side — files never leave the user's device.
+> Privacy-first suite of 380+ browser-based tools for PDFs, images, documents, developer utilities, and design. All processing runs client-side. Files never leave the device.
 
-DocTools helps freelancers, students, developers, and teams get everyday document, image, and code work done without installing software or uploading files to a server. Categories include PDF editing and conversion, image compression and conversion, Word/Excel/PowerPoint utilities, developer converters (JSON, Base64, hashes), text transformation, and design helpers (SVG, CSS, favicons).
+DocTools helps freelancers, students, developers, and teams get everyday document, image, and code work done without installing software or uploading files. See llms-full.txt for the complete corpus.
 
-## Pages
+## PDF tools
+- [PDF tools hub](/category/pdf): Free, private PDF tools that run in your browser. Merge, split, compress, convert, edit, and sign PDFs with no signup and no upload.
+- [Compress PDF](/tools/pdf/compress-pdf): Compress PDF files in your browser. Shrink PDFs for email or upload with no signup and no upload to any server.
+- [Merge PDF](/tools/pdf/merge-pdf): Combine multiple PDFs into one document in your browser. Free, private, no upload, no signup.
+- [Split PDF](/tools/pdf/split-pdf): Split PDFs by page range or single pages in your browser. No upload, no signup, fully private.
+- [PDF to Word](/tools/pdf/pdf-to-word): Convert PDF files to editable Word documents in your browser. Private, no signup, no upload.
+- [PDF to JPG](/tools/pdf/pdf-to-jpg): Convert PDF pages to JPG images in your browser. Adjustable quality, no upload, no signup.
+- [JPG to PDF](/tools/pdf/jpg-to-pdf): Combine JPG images into a single PDF in your browser. Custom page size, no upload, no signup.
+- [OCR PDF](/tools/pdf/ocr-pdf): Make scanned PDFs searchable with OCR in your browser. No upload, no signup, fully private.
 
-- [Home](/): Overview of DocTools and featured tools.
-- [All tools](/tools): Complete catalog of every tool by category.
-- [Pricing](/pricing): Free tier and paid plan comparison.
-- [Blog](/blog): Guides and articles on document, image, and developer workflows.
-- [Docs](/docs): Product documentation and how-to guides.
-- [Help](/help): FAQ and support.
-- [About](/about): Company and mission.
-- [Changelog](/changelog): Product release notes.
-- [Roadmap](/roadmap): What we're building next.
+## Image tools
+- [Image tools hub](/category/image): Convert, compress, resize, and edit images (JPG, PNG, WebP, HEIC, SVG) privately in your browser. No signup, no upload.
+- [PNG to JPG](/tools/image/png-to-jpg): Convert PNG images to JPG in your browser. Free, private, no upload.
+- [JPG to PNG](/tools/image/jpg-to-png): Convert JPG images to PNG in your browser. Lossless, no upload, no signup.
+- [PNG to WebP](/tools/image/png-to-webp): Convert PNG images to WebP in your browser. Smaller files for the web, no upload, no signup.
+- [WebP to PNG](/tools/image/webp-to-png): Convert WebP images to PNG in your browser. Free, private, no upload.
+- [HEIC to JPG](/tools/image/heic-to-jpg): Convert iPhone HEIC photos to JPG in your browser. No upload, no signup, fully private.
+- [Image resizer](/tools/image/image-resizer): Resize images (JPG, PNG, WebP) to any dimension in your browser. No upload, no signup.
+- [Image compressor](/tools/image/image-compressor): Compress JPG, PNG, and WebP images in your browser. Smaller files, no upload, no signup.
 
-## Popular tools
+## Document tools
+- [Document tools hub](/category/document): Convert and process Word, Excel, PowerPoint, and text documents in your browser. No Office install, no upload.
+- [Word to PDF](/tools/document/word-to-pdf): Convert Word documents to PDF in your browser. Fonts and layout preserved, no upload, no signup.
 
-- [Merge PDF](/merge-pdf): Combine multiple PDFs into one file.
-- [Split PDF](/split-pdf): Extract pages or split a PDF into parts.
-- [Compress PDF](/compress-pdf): Reduce PDF file size without quality loss.
-- [PDF to Word](/pdf-to-word): Convert PDF documents to editable Word files.
-- [Word to PDF](/word-to-pdf): Convert DOCX files to PDF.
-- [Image Compressor](/image-compressor): Reduce image file size in the browser.
-- [Remove Background](/remove-background): Erase image backgrounds locally.
-- [JSON Formatter](/developer/json-formatter): Pretty-print and validate JSON.
-- [Password Generator](/developer/password-generator): Generate secure random passwords.
+## Data tools
+- [Data tools hub](/category/data): Convert between CSV, JSON, and Excel formats and clean tabular data privately in your browser.
+- [CSV to Excel](/tools/data/csv-to-excel): Convert CSV data to Excel XLSX in your browser. Handles UTF-8 and custom delimiters. No upload.
+- [Excel to CSV](/tools/data/excel-to-csv): Convert Excel worksheets to CSV in your browser. Choose delimiter and encoding. No upload.
+- [JSON to Excel](/tools/data/json-to-excel): Convert JSON to Excel XLSX in your browser. Nested arrays flatten intelligently. No upload.
+
+## Developer tools
+- [Developer tools hub](/category/developer): Free browser-based utilities for developers: encoding, hashing, formatters, and converters. Nothing leaves your machine.
+
+## Text tools
+- [Text tools hub](/category/text): Transform, count, and clean text right in your browser. Word count, case conversion, deduplication, and more.
+
+## Design tools
+- [Design tools hub](/category/design): Work with SVGs, color palettes, collages, and social formats in the browser.
+
+## Workflows
+- [Prepare a PDF for email](/workflows/prepare-pdf-for-email): Merge, compress, and protect a PDF for email in your browser. No upload, no signup.
+- [Turn a scan into a searchable PDF](/workflows/scan-to-searchable-pdf): Run OCR on a scanned PDF and compress it in your browser to produce a searchable, shareable document.
+- [Prepare images for the web](/workflows/images-to-web-ready): Resize, convert to WebP, and compress images in your browser to hit web performance budgets.
 
 ## Optional
-
-- [Privacy](/privacy): How we handle data (short answer: we don't collect files).
-- [Terms](/terms): Terms of service.
-- [Security](/security): Security posture and disclosure policy.
-- [Status](/status): Live service status.
+- [Privacy](/privacy): We do not upload or store user files.
+- [About](/about): Company and mission.
+- [Sitemap index](/sitemap.xml): Machine-readable URL inventory.
+- [Full corpus](/llms-full.txt): Long-form answers for every tool.
