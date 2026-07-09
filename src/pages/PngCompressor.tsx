@@ -97,7 +97,7 @@ const PngCompressor = () => {
     outputs.forEach((o) => zip.file(o.name, o.blob));
     saveAs(await zip.generateAsync({ type: "blob" }), "compressed-pngs.zip");
   };
-  const clear = () => { setFiles([]); setOutputs([]); setProgress(0); };
+  const clear = () => { setFiles([]); setOutputs([]); setProgress(0); resetDupes(); };
 
   const totalIn = files.reduce((n, f) => n + f.size, 0);
   const totalOut = outputs.reduce((n, o) => n + o.blob.size, 0);
@@ -109,7 +109,7 @@ const PngCompressor = () => {
           <FileUploadZone accept="image/png" multiple maxFiles={20} maxSizeMB={25} onFilesSelected={handleFiles} label="Drop your PNG images here" />
         ) : (
           <div className="space-y-6">
-            <Card className="border-border/50 bg-card/50">
+            <DuplicateFilesBanner duplicates={duplicates} />
               <CardContent className="p-4 space-y-2">
                 {files.map((f, i) => (
                   <div key={i} className="flex items-center justify-between gap-3 text-sm">
