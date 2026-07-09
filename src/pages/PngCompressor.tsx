@@ -44,6 +44,7 @@ const rescalePng = async (file: File, scale: number): Promise<Blob> => {
 
 const PngCompressor = () => {
   const { run } = useToolRun("png-compressor");
+  const { duplicates, check, reset: resetDupes } = useDuplicateDetector();
   const [files, setFiles] = useState<File[]>([]);
   const [scale, setScale] = useState(100);
   const [processing, setProcessing] = useState(false);
@@ -52,11 +53,19 @@ const PngCompressor = () => {
   const [outputs, setOutputs] = useState<OutItem[]>([]);
 
   const handleFiles = useCallback((selected: File[]) => {
-    setFiles((prev) => [...prev, ...selected]);
+    setFiles((prev) => {
+      const next = [...prev, ...selected];
+      check(next);
+      return next;
+    });
     setOutputs([]);
-  }, []);
+  }, [check]);
 
-  const removeFile = (idx: number) => setFiles((prev) => prev.filter((_, i) => i !== idx));
+  const removeFile = (idx: number) => setFiles((prev) => {
+    const next = prev.filter((_, i) => i !== idx);
+    check(next);
+    return next;
+  });
 
   const compress = useCallback(async () => {
     if (!files.length) return;
