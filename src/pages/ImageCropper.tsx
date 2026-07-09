@@ -129,12 +129,13 @@ const ImageCropper = () => {
                   {/* Dark overlay outside crop */}
                   {cropW > 0 && cropH > 0 && (
                     <>
+                      {/* design-token-exception: canvas overlay | scrim */}
                       <div className="absolute inset-0 bg-black/40 pointer-events-none rounded-lg" />
                       <div
                         className="absolute border-2 border-primary pointer-events-none"
                         style={{ left: cropX * scale, top: cropY * scale, width: cropW * scale, height: cropH * scale, boxShadow: "0 0 0 9999px transparent" }}
                       >
-                        {/* Clear the crop area */}
+                        {/* design-token-exception: canvas overlay | mix-blend cutout */}
                         <div className="absolute inset-0 bg-white mix-blend-destination-out" />
                       </div>
                       {/* Clear crop area overlay */}
@@ -150,7 +151,7 @@ const ImageCropper = () => {
                           draggable={false}
                         />
                       </div>
-                      {/* Rule of thirds grid */}
+                      {/* Rule of thirds grid | design-token-exception: canvas overlay guides */}
                       {showGrid && (
                         <div className="absolute pointer-events-none" style={{ left: cropX * scale, top: cropY * scale, width: cropW * scale, height: cropH * scale }}>
                           <div className="absolute top-1/3 left-0 right-0 h-px bg-white/40" />
@@ -159,11 +160,12 @@ const ImageCropper = () => {
                           <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/40" />
                         </div>
                       )}
-                      {/* Size indicator */}
+                      {/* Size indicator | design-token-exception: canvas overlay badge */}
                       <div className="absolute pointer-events-none text-[10px] font-mono text-white bg-black/60 px-1.5 py-0.5 rounded" style={{ left: cropX * scale + 4, top: cropY * scale + 4 }}>
                         {cropW} x {cropH}
                       </div>
                     </>
+
                   )}
                 </div>
               </CardContent>
