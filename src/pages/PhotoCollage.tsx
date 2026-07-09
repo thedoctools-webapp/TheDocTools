@@ -130,6 +130,7 @@ const PhotoCollage = () => {
           />
         ) : (
           <div className="space-y-6">
+            <DuplicateFilesBanner duplicates={duplicates} />
             {/* Thumbnails */}
             <div className="flex flex-wrap gap-3 justify-center">
               {images.map((img, i) => (
