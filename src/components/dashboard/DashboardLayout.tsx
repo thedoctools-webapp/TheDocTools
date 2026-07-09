@@ -2,6 +2,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import DashboardSidebar from "./DashboardSidebar";
 import NotificationCenter from "./NotificationCenter";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import AutoBreadcrumbs from "@/components/navigation/AutoBreadcrumbs";
 import { useAuth } from "@/contexts/AuthContext";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Link } from "react-router-dom";
@@ -30,7 +31,11 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
               </Link>
             </div>
           </header>
-          <main className="flex-1 p-6 overflow-auto">{children}</main>
+          <main className="flex-1 overflow-auto p-6">
+            {/* Wave E: dashboard breadcrumbs derived from route. */}
+            <AutoBreadcrumbs className="mb-4" />
+            {children}
+          </main>
         </div>
       </div>
     </SidebarProvider>
