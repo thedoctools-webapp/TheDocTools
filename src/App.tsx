@@ -391,6 +391,8 @@ const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const AdminPanel = lazy(() => import("./pages/admin/AdminPanel"));
 const AdminCms = lazy(() => import("./pages/admin/AdminCms"));
 const AdminModeration = lazy(() => import("./pages/admin/AdminModeration"));
+const AdminChangelog = lazy(() => import("./pages/admin/AdminChangelog"));
+const AdminBlogCalendar = lazy(() => import("./pages/admin/AdminBlogCalendar"));
 const Referral = lazy(() => import("./pages/Referral"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
 
