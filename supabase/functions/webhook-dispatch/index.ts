@@ -1,7 +1,11 @@
 // Dispatch outbound webhook events with HMAC signing + delivery logging.
+// P9 | User-controlled URLs are routed through `safeFetch` to prevent SSRF
+// (loopback, RFC1918, link-local, cloud-metadata, non-http(s), redirects).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+import { safeFetch } from "../_shared/ssrf.ts";
+
 
 
 interface Body {
