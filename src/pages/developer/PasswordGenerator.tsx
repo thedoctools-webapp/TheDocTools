@@ -134,7 +134,7 @@ const PasswordGenerator = () => {
           <div className="space-y-3">
             <div className="flex gap-2">
               <Input value={password} readOnly className="font-mono text-sm bg-muted/30 flex-1" />
-              <Button variant="secondary" size="icon" onClick={() => copyPw(password)}>
+              <Button variant="secondary" size="icon" aria-label="Copy password" onClick={() => copyPw(password)}>
                 <Copy className="h-4 w-4" />
               </Button>
             </div>
