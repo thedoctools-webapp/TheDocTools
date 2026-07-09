@@ -5,6 +5,7 @@ import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
 import { toast } from "sonner";
 
 type Stage = "upload" | "processing" | "done";
@@ -13,9 +14,12 @@ const PngToPdf = () => {
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<Uint8Array | null>(null);
+  const { check } = useDuplicateDetector();
 
   const handleFilesSelected = async (files: File[]) => {
     if (!files.length) return;
+    const dupes = await check(files);
+    if (dupes.length) toast.warning(`${dupes.length} duplicate image(s) will be added twice: ${dupes.slice(0, 3).join(", ")}`);
     setStage("processing");
     setProgress(10);
     try {

@@ -11,6 +11,8 @@ import { Slider } from "@/components/ui/slider";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 
 interface ConvertedFile {
   id: string;
@@ -55,6 +57,7 @@ const getFileExtension = (format: OutputFormat): string => {
 };
 
 const ImageConverter = () => {
+  const { duplicates, check } = useDuplicateDetector();
   const [files, setFiles] = useState<ConvertedFile[]>([]);
   const [outputFormat, setOutputFormat] = useState<OutputFormat>("webp");
   const [quality, setQuality] = useState(0.9);
@@ -75,8 +78,12 @@ const ImageConverter = () => {
       convertedUrl: null,
       status: "pending",
     }));
-    setFiles((prev) => [...prev, ...newFiles]);
-  }, []);
+    setFiles((prev) => {
+      const next = [...prev, ...newFiles];
+      check(next.map((f) => f.originalFile));
+      return next;
+    });
+  }, [check]);
 
   const removeFile = useCallback((id: string) => {
     setFiles((prev) => {
@@ -85,9 +92,11 @@ const ImageConverter = () => {
         URL.revokeObjectURL(file.previewUrl);
         if (file.convertedUrl) URL.revokeObjectURL(file.convertedUrl);
       }
-      return prev.filter((f) => f.id !== id);
+      const next = prev.filter((f) => f.id !== id);
+      check(next.map((f) => f.originalFile));
+      return next;
     });
-  }, []);
+  }, [check]);
 
   const convertImage = async (file: File, format: OutputFormat, quality: number): Promise<Blob> => {
     return new Promise((resolve, reject) => {
@@ -304,6 +313,7 @@ const ImageConverter = () => {
           />
         ) : (
           <div className="space-y-4">
+            <DuplicateFilesBanner duplicates={duplicates} />
             {/* File List */}
             <div className="grid gap-3 sm:grid-cols-2">
               <AnimatePresence mode="popLayout">
