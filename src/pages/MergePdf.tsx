@@ -88,12 +88,7 @@ const MergePdf = () => {
           />
           {files.length > 0 && (
             <>
-              {duplicateWarning && (
-                <div className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-amber-500">
-                  <AlertTriangle className="h-4 w-4 shrink-0" />
-                  {duplicateWarning}
-                </div>
-              )}
+              <DuplicateFilesBanner duplicates={duplicates} />
               <SortableFileList files={files} onReorder={setFiles} onRemove={handleRemove} />
               <div className="flex justify-center">
                 <Button onClick={handleMerge} size="lg" disabled={files.length < 2}>
