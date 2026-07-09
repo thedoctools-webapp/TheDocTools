@@ -112,7 +112,7 @@ const RemoveImageMetadata = () => {
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <span className="text-xs text-muted-foreground">{formatBytes(f.size)}</span>
                       {!processing && !outputs.length && (
-                        <Button size="icon" variant="ghost" onClick={() => removeFile(i)} className="h-7 w-7">
+                        <Button size="icon" variant="ghost" aria-label="Remove file" onClick={() => removeFile(i)} className="h-7 w-7">
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
                       )}
