@@ -12,7 +12,7 @@ export default function AdminOpenApi() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase
+      const { data } = await (supabase as any)
         .from("openapi_specs")
         .select("spec")
         .eq("status", "published")
@@ -28,7 +28,7 @@ export default function AdminOpenApi() {
     setSaving(true);
     try {
       const parsed = JSON.parse(spec);
-      const { error } = await supabase.from("openapi_specs").insert({
+      const { error } = await (supabase as any).from("openapi_specs").insert({
         spec: parsed,
         status: "published",
         version: parsed?.info?.version ?? "1.0.0",
