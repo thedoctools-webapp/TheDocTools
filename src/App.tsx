@@ -32,6 +32,10 @@ const QuotesAdmin = lazy(() => import("./pages/admin/QuotesAdmin"));
 const FunnelAdmin = lazy(() => import("./pages/admin/FunnelAdmin"));
 const SsoAdmin = lazy(() => import("./pages/admin/SsoAdmin"));
 const DevelopersPortal = lazy(() => import("./pages/Developers"));
+const TeamBilling = lazy(() => import("./pages/dashboard/TeamBilling"));
+const AuditLog = lazy(() => import("./pages/dashboard/AuditLog"));
+const Webhooks = lazy(() => import("./pages/dashboard/Webhooks"));
+const MarketplacePublish = lazy(() => import("./pages/dashboard/MarketplacePublish"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
 const Dpa = lazy(() => import("./pages/Dpa"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
@@ -1031,6 +1035,10 @@ const App = () => (
               <Route path="/dashboard/projects" element={<ProtectedRoute><ProjectsPage /></ProtectedRoute>} />
               <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
               <Route path="/dashboard/team" element={<ProtectedRoute><TeamDashboard /></ProtectedRoute>} />
+              <Route path="/dashboard/team/billing" element={<ProtectedRoute><TeamBilling /></ProtectedRoute>} />
+              <Route path="/dashboard/audit" element={<ProtectedRoute><AuditLog /></ProtectedRoute>} />
+              <Route path="/dashboard/webhooks" element={<ProtectedRoute><Webhooks /></ProtectedRoute>} />
+              <Route path="/dashboard/marketplace" element={<ProtectedRoute><MarketplacePublish /></ProtectedRoute>} />
 
               {/* Admin-only dashboard routes */}
               <Route path="/dashboard/tools" element={<AdminRoute><ToolsManagement /></AdminRoute>} />
