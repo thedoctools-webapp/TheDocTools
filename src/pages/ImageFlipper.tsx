@@ -14,7 +14,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 import { runBatch } from "@/lib/batchProcess";
 import { toast } from "sonner";
 
-interface OutItem { name: string; blob: Blob }
+interface OutItem { name: string; data: Uint8Array }
 
 const flipOne = (file: File, flipH: boolean, flipV: boolean): Promise<OutItem> =>
   new Promise((resolve, reject) => {
@@ -27,10 +27,11 @@ const flipOne = (file: File, flipH: boolean, flipV: boolean): Promise<OutItem> =
       ctx.translate(flipH ? canvas.width : 0, flipV ? canvas.height : 0);
       ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
       ctx.drawImage(img, 0, 0);
-      canvas.toBlob((b) => {
+      canvas.toBlob(async (b) => {
         URL.revokeObjectURL(url);
         if (!b) return reject(new Error("Export failed"));
-        resolve({ name: file.name.replace(/\.[^.]+$/, "-flipped.png"), blob: b });
+        const buf = new Uint8Array(await b.arrayBuffer());
+        resolve({ name: file.name.replace(/\.[^.]+$/, "-flipped.png"), data: buf });
       }, "image/png");
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Load failed")); };
@@ -62,7 +63,11 @@ const ImageFlipper = () => {
     setProcessing(true); setProgress(0); setOutputs([]);
     const bytesIn = files.reduce((s, f) => s + f.size, 0);
     await run(async () => {
-      const res = await runBatch(files, (f) => flipOne(f, flipH, flipV), (p) => setProgress(p));
+      const res = await runBatch({
+        files,
+        process: (f) => flipOne(f, flipH, flipV),
+        onProgress: (p) => setProgress(p),
+      });
       setOutputs(res.outputs);
       if (res.errors.length) toast.warning(`${res.errors.length} of ${files.length} failed`);
       if (res.outputs.length) toast.success(`Flipped ${res.outputs.length} image${res.outputs.length > 1 ? "s" : ""}`);
@@ -71,11 +76,11 @@ const ImageFlipper = () => {
     setProcessing(false);
   };
 
-  const downloadOne = (o: OutItem) => saveAs(o.blob, o.name);
+  const downloadOne = (o: OutItem) => saveAs(new Blob([o.data as BlobPart], { type: "image/png" }), o.name);
   const downloadAll = async () => {
     if (outputs.length === 1) return downloadOne(outputs[0]);
     const zip = new JSZip();
-    outputs.forEach((o) => zip.file(o.name, o.blob));
+    outputs.forEach((o) => zip.file(o.name, o.data));
     saveAs(await zip.generateAsync({ type: "blob" }), "flipped-images.zip");
   };
 

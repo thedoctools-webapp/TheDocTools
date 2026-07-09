@@ -14,7 +14,7 @@ import { useToolRun } from "@/hooks/useToolRun";
 import { runBatch } from "@/lib/batchProcess";
 import { toast } from "sonner";
 
-interface OutItem { name: string; blob: Blob }
+interface OutItem { name: string; data: Uint8Array }
 
 const rotateOne = (file: File, rotation: number): Promise<OutItem> =>
   new Promise((resolve, reject) => {
@@ -30,10 +30,11 @@ const rotateOne = (file: File, rotation: number): Promise<OutItem> =>
       const ctx = canvas.getContext("2d")!;
       ctx.translate(w / 2, h / 2); ctx.rotate(rad);
       ctx.drawImage(img, -img.width / 2, -img.height / 2);
-      canvas.toBlob((b) => {
+      canvas.toBlob(async (b) => {
         URL.revokeObjectURL(url);
         if (!b) return reject(new Error("Export failed"));
-        resolve({ name: file.name.replace(/\.[^.]+$/, "-rotated.png"), blob: b });
+        const buf = new Uint8Array(await b.arrayBuffer());
+        resolve({ name: file.name.replace(/\.[^.]+$/, "-rotated.png"), data: buf });
       }, "image/png");
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Load failed")); };
@@ -64,7 +65,11 @@ const ImageRotator = () => {
     setProcessing(true); setProgress(0); setOutputs([]);
     const bytesIn = files.reduce((s, f) => s + f.size, 0);
     await run(async () => {
-      const res = await runBatch(files, (f) => rotateOne(f, rotation), (p) => setProgress(p));
+      const res = await runBatch({
+        files,
+        process: (f) => rotateOne(f, rotation),
+        onProgress: (p) => setProgress(p),
+      });
       setOutputs(res.outputs);
       if (res.errors.length) toast.warning(`${res.errors.length} of ${files.length} failed`);
       if (res.outputs.length) toast.success(`Rotated ${res.outputs.length} image${res.outputs.length > 1 ? "s" : ""}`);
@@ -73,11 +78,11 @@ const ImageRotator = () => {
     setProcessing(false);
   };
 
-  const downloadOne = (o: OutItem) => saveAs(o.blob, o.name);
+  const downloadOne = (o: OutItem) => saveAs(new Blob([o.data as BlobPart], { type: "image/png" }), o.name);
   const downloadAll = async () => {
     if (outputs.length === 1) return downloadOne(outputs[0]);
     const zip = new JSZip();
-    outputs.forEach((o) => zip.file(o.name, o.blob));
+    outputs.forEach((o) => zip.file(o.name, o.data));
     saveAs(await zip.generateAsync({ type: "blob" }), "rotated-images.zip");
   };
 
