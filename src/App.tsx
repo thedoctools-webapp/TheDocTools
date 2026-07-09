@@ -391,6 +391,8 @@ const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const AdminPanel = lazy(() => import("./pages/admin/AdminPanel"));
 const AdminCms = lazy(() => import("./pages/admin/AdminCms"));
 const AdminModeration = lazy(() => import("./pages/admin/AdminModeration"));
+const AdminChangelog = lazy(() => import("./pages/admin/AdminChangelog"));
+const AdminBlogCalendar = lazy(() => import("./pages/admin/AdminBlogCalendar"));
 const Referral = lazy(() => import("./pages/Referral"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
 
@@ -1032,6 +1034,8 @@ const App = () => (
               <Route path="/dashboard/system" element={<AdminRoute><SystemMonitoring /></AdminRoute>} />
               <Route path="/dashboard/admin/cms" element={<AdminRoute><AdminCms /></AdminRoute>} />
               <Route path="/admin/moderation" element={<AdminRoute><AdminModeration /></AdminRoute>} />
+              <Route path="/admin/changelog" element={<AdminRoute><AdminChangelog /></AdminRoute>} />
+              <Route path="/admin/blog-calendar" element={<AdminRoute><AdminBlogCalendar /></AdminRoute>} />
               <Route path="/referral" element={<Referral />} />
               <Route path="/newsletter/confirm" element={<NewsletterConfirm />} />
               {/* Legacy */}
