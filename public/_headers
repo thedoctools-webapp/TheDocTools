@@ -1,0 +1,23 @@
+# P8 | Production response headers (applied by Lovable hosting edge).
+# Complements the CSP in index.html with transport/isolation/permissions
+# controls that a static <meta> tag cannot set.
+
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), browsing-topics=(), camera=(), cross-origin-isolated=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(self), picture-in-picture=(), publickey-credentials-get=(self), screen-wake-lock=(), sync-xhr=(), usb=(), xr-spatial-tracking=()
+  X-DNS-Prefetch-Control: on
+
+# Long-cache immutable build assets (Vite hashes filenames).
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Never cache the entry HTML | the SPA reloads pointers to hashed assets.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

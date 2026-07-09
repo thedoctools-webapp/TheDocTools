@@ -4390,6 +4390,7 @@ export type Database = {
     }
     Functions: {
       accept_workspace_invite: { Args: { _token: string }; Returns: string }
+      ai_runs_last_24h: { Args: { _user_id: string }; Returns: number }
       archive_old_audit_logs: {
         Args: { _older_than_days?: number }
         Returns: number
@@ -4521,6 +4522,15 @@ export type Database = {
       mark_outbox_failed: {
         Args: { _error: string; _id: string }
         Returns: undefined
+      }
+      purge_idempotency_expired: { Args: never; Returns: number }
+      purge_outbox_dispatched: {
+        Args: { _older_than_days?: number }
+        Returns: number
+      }
+      purge_rate_limit_stale: {
+        Args: { _older_than_hours?: number }
+        Returns: number
       }
       rollup_events_daily: { Args: { target_day?: string }; Returns: undefined }
       rollup_page_views_daily: {
