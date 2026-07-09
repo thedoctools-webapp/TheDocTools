@@ -353,6 +353,19 @@
       --muted-foreground-2: 220 14% 78%;
     }
   }
+  /* Wave G: forced-colors (Windows High Contrast). Let the OS drive colors
+     for interactive surfaces while keeping our focus + border logic sane. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid CanvasText;
+      outline-offset: 2px;
+    }
+    button,
+    [role="button"],
+    a {
+      forced-color-adjust: none;
+    }
+  }
 }
 
 @layer base {
