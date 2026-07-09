@@ -2641,6 +2641,77 @@ export type Database = {
         }
         Relationships: []
       }
+      pipeline_steps: {
+        Row: {
+          config: Json
+          created_at: string
+          id: string
+          pipeline_id: string
+          position: number
+          tool_slug: string
+        }
+        Insert: {
+          config?: Json
+          created_at?: string
+          id?: string
+          pipeline_id: string
+          position: number
+          tool_slug: string
+        }
+        Update: {
+          config?: Json
+          created_at?: string
+          id?: string
+          pipeline_id?: string
+          position?: number
+          tool_slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pipeline_steps_pipeline_id_fkey"
+            columns: ["pipeline_id"]
+            isOneToOne: false
+            referencedRelation: "pipelines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pipelines: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_public: boolean
+          name: string
+          owner_id: string
+          run_count: number
+          tags: string[]
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          name: string
+          owner_id: string
+          run_count?: number
+          tags?: string[]
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          name?: string
+          owner_id?: string
+          run_count?: number
+          tags?: string[]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       plan_features: {
         Row: {
           feature_id: string

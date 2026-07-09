@@ -21,6 +21,9 @@ import Index from "./pages/Index";
 // Lazy load all other pages
 const NotFound = lazy(() => import("./pages/NotFound"));
 const InviteAccept = lazy(() => import("./pages/InviteAccept"));
+const Pipelines = lazy(() => import("./pages/Pipelines"));
+const PipelineDetail = lazy(() => import("./pages/PipelineDetail"));
+const WebhooksAdmin = lazy(() => import("./pages/admin/WebhooksAdmin"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const AllTools = lazy(() => import("./pages/AllTools"));
 const ToolCategoryPage = lazy(() => import("./pages/ToolCategoryPage"));
@@ -983,6 +986,9 @@ const App = () => (
               <Route path="/admin/debug" element={<AdminRoute><AdminDebug /></AdminRoute>} />
 
               <Route path="/invite/:token" element={<InviteAccept />} />
+              <Route path="/pipelines" element={<ProtectedRoute><Pipelines /></ProtectedRoute>} />
+              <Route path="/pipelines/:id" element={<ProtectedRoute><PipelineDetail /></ProtectedRoute>} />
+              <Route path="/admin/webhooks" element={<AdminRoute><WebhooksAdmin /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
