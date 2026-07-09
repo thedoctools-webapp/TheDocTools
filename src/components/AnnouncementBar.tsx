@@ -30,7 +30,7 @@ const AnnouncementBar = () => {
           setShow(false);
         }}
         aria-label="Dismiss announcement"
-        className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-primary-foreground/80 hover:bg-white/15 hover:text-primary-foreground"
+        className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
       >
         <X className="h-3.5 w-3.5" />
       </button>
