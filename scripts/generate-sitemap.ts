@@ -33,6 +33,10 @@ const staticRoutes: Entry[] = [
   { path: "/cookies", changefreq: "yearly", priority: "0.3" },
   { path: "/gdpr", changefreq: "yearly", priority: "0.3" },
   { path: "/security", changefreq: "yearly", priority: "0.4" },
+  { path: "/dpa", changefreq: "yearly", priority: "0.3" },
+  { path: "/trust", changefreq: "monthly", priority: "0.6" },
+  { path: "/embed", changefreq: "monthly", priority: "0.5" },
+  { path: "/developers/api", changefreq: "monthly", priority: "0.6" },
 ];
 
 const slugify = (s: string) =>
