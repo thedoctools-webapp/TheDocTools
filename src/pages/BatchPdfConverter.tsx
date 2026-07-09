@@ -14,6 +14,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import DownloadResultFile from "@/components/DownloadResultFile";
 type Stage = "upload" | "options" | "processing" | "done";
 
@@ -24,6 +26,7 @@ const BatchPdfConverter = () => {
   const [progress, setProgress] = useState(0);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [format, setFormat] = useState("jpg");
+  const { duplicates, check } = useDuplicateDetector();
 
   const handleProcess = async () => {
     if (files.length === 0) return;
@@ -69,9 +72,10 @@ const BatchPdfConverter = () => {
 
   return (
     <ToolPageLayout title="Batch PDF Converter" description="Convert multiple PDFs to images at once" icon={Files} colorClass="bg-role-document">
-      {stage === "upload" && <FileUploadZone accept=".pdf" multiple maxFiles={50} onFilesSelected={f => { setFiles(f); setStage("options"); }} label="Drop multiple PDFs here" />}
+      {stage === "upload" && <FileUploadZone accept=".pdf" multiple maxFiles={50} onFilesSelected={f => { setFiles(f); setStage("options"); check(f); }} label="Drop multiple PDFs here" />}
       {stage === "options" && (
         <div className="space-y-6">
+          <DuplicateFilesBanner duplicates={duplicates} />
           <div className="rounded-xl border bg-card p-6 space-y-4">
             <p className="text-sm text-muted-foreground"><strong className="text-foreground">{files.length} files</strong> selected</p>
             <div className="space-y-2">

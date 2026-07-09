@@ -8,6 +8,7 @@ import DownloadResultFile from "@/components/DownloadResultFile";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import FAQSection from "@/components/FAQSection";
 import { toast } from "sonner";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -15,8 +16,10 @@ const ExcelSheetMerger = () => {
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const { check } = useDuplicateDetector();
 
   const handleFilesSelected = async (files: File[]) => {
+    check(files);
     if (files.length < 2) { toast.error("Please select at least 2 Excel files to merge."); return; }
     setStage("processing"); setProgress(10);
     try {
