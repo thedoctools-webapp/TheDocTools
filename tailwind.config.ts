@@ -223,6 +223,9 @@ export default {
           "40%": { transform: "translateY(0) scale(1)", boxShadow: "0 0 0 4px hsl(var(--primary) / 0.18)" },
           "100%": { transform: "translateY(0) scale(1)", boxShadow: "0 0 0 0 hsl(var(--primary) / 0)" },
         },
+        shimmer: {
+          "100%": { transform: "translateX(100%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -231,6 +234,7 @@ export default {
         "fade-in-up": "fade-in-up 0.3s ease-out",
         "scale-in": "scale-in 0.2s ease-out",
         "tab-settle": "tab-settle 620ms cubic-bezier(0.32, 0.72, 0, 1)",
+        shimmer: "shimmer 1.6s infinite",
       },
     },
   },
