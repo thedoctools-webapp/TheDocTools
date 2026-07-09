@@ -94,6 +94,7 @@ const DownloadZipResult = ({ files, onReset, toolName, inputNames }: DownloadZip
           <RotateCcw className="h-4 w-4" /> Process another
         </Button>
       </div>
+      <NextToolSuggestion />
     </motion.div>
   );
 };
