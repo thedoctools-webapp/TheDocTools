@@ -996,7 +996,7 @@ const App = () => (
               <Route path="/pricing/enterprise" element={<EnterpriseQuote />} />
               <Route path="/admin/quotes" element={<AdminRoute><QuotesAdmin /></AdminRoute>} />
               <Route path="/admin/sso" element={<AdminRoute><SsoAdmin /></AdminRoute>} />
-              <Route path="/developers" element={<Developers />} />
+              <Route path="/developers/api" element={<DevelopersPortal />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
