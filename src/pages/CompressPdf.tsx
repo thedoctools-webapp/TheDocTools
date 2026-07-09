@@ -11,6 +11,8 @@ import DownloadZipResult from "@/components/DownloadZipResult";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { runBatch } from "@/lib/batchProcess";
 import { toast } from "sonner";
 
@@ -33,12 +35,16 @@ const CompressPdf = () => {
   const [originalTotal, setOriginalTotal] = useState(0);
   const { run } = useToolRun("Compress PDF");
 
+  const { duplicates, check } = useDuplicateDetector();
+
   const handleFilesSelected = (incoming: File[]) => {
     if (incoming.length === 0) return;
     setFiles(incoming);
     setOriginalTotal(incoming.reduce((s, f) => s + f.size, 0));
     setStage("options");
+    check(incoming);
   };
+
 
   const handleCompress = async () => {
     if (files.length === 0) return;
@@ -121,6 +127,7 @@ const CompressPdf = () => {
       )}
       {stage === "options" && (
         <div className="space-y-6">
+          <DuplicateFilesBanner duplicates={duplicates} />
           <div className="rounded-xl border bg-card p-6 space-y-6">
             <p className="text-sm text-muted-foreground">
               <strong className="text-foreground">
