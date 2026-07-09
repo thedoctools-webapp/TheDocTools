@@ -16,7 +16,7 @@ const StopWordsHighlighter = () => {
       total++;
       if (STOP.has(word.toLowerCase())) {
         stop++;
-        return `${pre}<mark class="bg-yellow-300/40 dark:bg-yellow-500/30 rounded px-0.5">${word}</mark>${post}`;
+        return `${pre}<mark class="bg-warning-subtle text-warning rounded px-0.5">${word}</mark>${post}`;
       }
       return `${pre}${word}${post}`;
     });

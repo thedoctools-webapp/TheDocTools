@@ -160,7 +160,7 @@ const DevToolLayout = ({
                 <span>Original: <strong className="text-foreground">{input.length.toLocaleString()}</strong> chars</span>
                 <span>Result: <strong className="text-foreground">{output.length.toLocaleString()}</strong> chars</span>
                 {input.length > 0 && (
-                  <span className={output.length < input.length ? "text-green-600 dark:text-green-400" : "text-muted-foreground"}>
+                  <span className={output.length < input.length ? "text-success" : "text-muted-foreground"}>
                     {output.length < input.length ? `${Math.round((1 - output.length / input.length) * 100)}% smaller` : `${Math.round((output.length / input.length - 1) * 100)}% larger`}
                   </span>
                 )}

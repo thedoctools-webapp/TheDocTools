@@ -62,7 +62,7 @@ export default function ObservabilityDashboard() {
               className={cn(
                 "rounded-lg border bg-card p-4",
                 k?.tone === "danger" && "border-destructive/40 bg-destructive/5",
-                k?.tone === "warning" && "border-yellow-500/40 bg-yellow-500/5",
+                k?.tone === "warning" && "border-warning/40 bg-warning-subtle",
               )}
             >
               {isLoading ? (

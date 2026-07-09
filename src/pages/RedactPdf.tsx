@@ -117,8 +117,8 @@ const RedactPdf = () => {
       )}
       {stage === "options" && (
         <div className="space-y-6">
-          <div className="flex gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
-            <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500 mt-0.5" />
+          <div className="flex gap-3 rounded-xl border border-warning-border bg-warning-subtle p-4">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-warning mt-0.5" aria-hidden="true" />
             <div className="space-y-1">
               <p className="text-sm font-medium text-foreground">Visual redaction only</p>
               <p className="text-xs text-muted-foreground">

@@ -32,11 +32,11 @@ interface Endpoint {
 }
 
 const METHOD_COLORS: Record<string, string> = {
-  get: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-  post: "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20",
-  put: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
-  patch: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
-  delete: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
+  get: "bg-info-subtle text-info border border-info-border",
+  post: "bg-success-subtle text-success border border-success-border",
+  put: "bg-warning-subtle text-warning border border-warning-border",
+  patch: "bg-warning-subtle text-warning border border-warning-border",
+  delete: "bg-danger-subtle text-danger border border-danger-border",
 };
 
 const copyText = async (text: string, label = "Copied") => {

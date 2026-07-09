@@ -16,7 +16,7 @@ const LipogramChecker = () => {
     const out = text.split("").map(ch => {
       if (f.has(ch.toLowerCase())) {
         count++;
-        return `<mark class="bg-red-500/30 text-red-700 dark:text-red-300 rounded px-0.5">${ch}</mark>`;
+        return `<mark class="bg-danger-subtle text-danger rounded px-0.5">${ch}</mark>`;
       }
       return ch;
     }).join("");
@@ -33,8 +33,8 @@ const LipogramChecker = () => {
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} placeholder="Type text without the forbidden letter..." />
         {text && (
           <>
-            <div className={`p-3 rounded-lg border-2 ${valid ? "border-green-500/40 bg-green-500/10" : "border-red-500/40 bg-red-500/10"}`}>
-              {valid ? <span className="font-semibold text-green-600 dark:text-green-400">Valid lipogram | no forbidden letters found</span> : <span><strong>{count}</strong> forbidden character{count !== 1 ? "s" : ""} found</span>}
+            <div className={`p-3 rounded-lg border-2 ${valid ? "border-success/40 bg-success-subtle" : "border-danger/40 bg-danger-subtle"}`}>
+              {valid ? <span className="font-semibold text-success">Valid lipogram | no forbidden letters found</span> : <span><strong>{count}</strong> forbidden character{count !== 1 ? "s" : ""} found</span>}
             </div>
             <div className="border rounded-lg p-4 leading-relaxed whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: html }} />
           </>

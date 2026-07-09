@@ -34,9 +34,9 @@ const PalindromeChecker = () => {
           <div className="flex items-center gap-2"><Switch id="ip" checked={ignorePunct} onCheckedChange={setIgnorePunct} /><Label htmlFor="ip">Ignore punctuation</Label></div>
         </div>
         {result && (
-          <div className={`rounded-lg p-6 border-2 ${result.isPalindrome ? "border-green-500/40 bg-green-500/10" : "border-red-500/40 bg-red-500/10"}`}>
+          <div className={`rounded-lg p-6 border-2 ${result.isPalindrome ? "border-success/40 bg-success-subtle" : "border-danger/40 bg-danger-subtle"}`}>
             <div className="flex items-center gap-3 mb-4">
-              {result.isPalindrome ? <CheckCircle2 className="h-8 w-8 text-green-500" /> : <XCircle className="h-8 w-8 text-red-500" />}
+              {result.isPalindrome ? <CheckCircle2 className="h-8 w-8 text-success" aria-hidden="true" /> : <XCircle className="h-8 w-8 text-danger" aria-hidden="true" />}
               <div className="text-2xl font-bold">{result.isPalindrome ? "It's a palindrome!" : "Not a palindrome"}</div>
             </div>
             <div className="text-sm space-y-1 font-mono">

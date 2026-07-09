@@ -351,7 +351,7 @@ const ImageConverter = () => {
                         {file.status === "done" && (
                           <>
                             <span>→</span>
-                            <span className={file.convertedSize < file.originalSize ? "text-green-500" : "text-orange-500"}>
+                            <span className={file.convertedSize < file.originalSize ? "text-success" : "text-warning"}>
                               {formatBytes(file.convertedSize)}
                             </span>
                             {file.convertedSize < file.originalSize && (
@@ -423,7 +423,7 @@ const ImageConverter = () => {
                   <span>
                     {completedCount} of {files.length} converted
                     {totalSavings > 0 && (
-                      <span className="ml-2 text-green-500">
+                      <span className="ml-2 text-success">
                         (saved {formatBytes(totalSavings)})
                       </span>
                     )}

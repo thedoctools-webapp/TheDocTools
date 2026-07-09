@@ -40,15 +40,15 @@ const TextToneAnalyzer = () => {
         {data && (
           <>
             <div className="grid grid-cols-3 gap-3">
-              <Card className="p-4 text-center"><div className="text-xs text-muted-foreground">Sentiment</div><div className={`text-xl font-bold ${data.sentiment > 0 ? "text-green-500" : data.sentiment < 0 ? "text-red-500" : ""}`}>{data.sentimentLabel}</div></Card>
+              <Card className="p-4 text-center"><div className="text-xs text-muted-foreground">Sentiment</div><div className={`text-xl font-bold ${data.sentiment > 0 ? "text-success" : data.sentiment < 0 ? "text-danger" : ""}`}>{data.sentimentLabel}</div></Card>
               <Card className="p-4 text-center"><div className="text-xs text-muted-foreground">Formality</div><div className="text-xl font-bold">{data.formality}</div></Card>
               <Card className="p-4 text-center"><div className="text-xs text-muted-foreground">Tone</div><div className="text-xl font-bold">{data.emotion}</div></Card>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-              <div className="p-2 rounded bg-green-500/10">Positive: <strong>{data.pos}</strong></div>
-              <div className="p-2 rounded bg-red-500/10">Negative: <strong>{data.neg}</strong></div>
-              <div className="p-2 rounded bg-blue-500/10">Formal: <strong>{data.form}</strong></div>
-              <div className="p-2 rounded bg-yellow-500/10">Casual: <strong>{data.cas}</strong></div>
+              <div className="p-2 rounded bg-success-subtle text-success">Positive: <strong>{data.pos}</strong></div>
+              <div className="p-2 rounded bg-danger-subtle text-danger">Negative: <strong>{data.neg}</strong></div>
+              <div className="p-2 rounded bg-info-subtle text-info">Formal: <strong>{data.form}</strong></div>
+              <div className="p-2 rounded bg-warning-subtle text-warning">Casual: <strong>{data.cas}</strong></div>
             </div>
           </>
         )}
