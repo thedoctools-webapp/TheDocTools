@@ -51,11 +51,12 @@ export function useSaveAiModel() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (m: Partial<AiModel> & { id?: string }) => {
+      const payload = m as never;
       if (m.id) {
-        const { error } = await supabase.from("ai_models").update(m).eq("id", m.id);
+        const { error } = await supabase.from("ai_models").update(payload).eq("id", m.id);
         if (error) throw error;
       } else {
-        const { error } = await supabase.from("ai_models").insert(m as never);
+        const { error } = await supabase.from("ai_models").insert(payload);
         if (error) throw error;
       }
     },
