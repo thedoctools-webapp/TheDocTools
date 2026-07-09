@@ -6,9 +6,11 @@ import Footer from "./Footer";
 import SEOHead from "./SEOHead";
 import ToolAnnouncer from "./ToolAnnouncer";
 import AutoBreadcrumbs from "./navigation/AutoBreadcrumbs";
+import ToolPageContent from "./tool/ToolPageContent";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { trackToolUsage } from "@/lib/trackToolUsage";
 import { useTrackToolOpen } from "@/hooks/useTrackFunnel";
+import { TOOL_MAP } from "@/seo/registry";
 
 interface ToolPageLayoutProps {
   title: string;
@@ -16,6 +18,8 @@ interface ToolPageLayoutProps {
   icon: LucideIcon;
   colorClass: string;
   children: React.ReactNode;
+  /** Phase 4 | Registry tool id; renders the canonical content block when present. */
+  toolId?: string;
 }
 
 const cssVarFromClass = (colorClass: string) =>
