@@ -81,11 +81,6 @@ const Index = () => {
     <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead title={seo.title} description={seo.description} canonical={`${SITE_ORIGIN}/`} jsonLd={jsonLd} />
       <Header />
-      {paletteReady && (
-        <Suspense fallback={null}>
-          <CommandPalette />
-        </Suspense>
-      )}
       <main id="main" className="flex-1">
         <HeroSection />
         <HealthCheckStrip />
