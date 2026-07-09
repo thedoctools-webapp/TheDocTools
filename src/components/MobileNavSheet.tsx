@@ -15,9 +15,8 @@ const PRIMARY_LINKS = [
   { label: "Pricing", href: "/pricing" },
   { label: "Docs", href: "/docs" },
   { label: "Blog", href: "/blog" },
-  { label: "Changelog", href: "/changelog" },
-  { label: "Status", href: "/status" },
 ];
+
 
 const MobileNavSheet = () => {
   const [open, setOpen] = useState(false);
