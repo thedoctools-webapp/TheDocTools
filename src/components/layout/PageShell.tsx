@@ -38,7 +38,7 @@ export const PageContainer = React.forwardRef<HTMLDivElement, PageContainerProps
 );
 PageContainer.displayName = "PageContainer";
 
-interface PageHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   title: React.ReactNode;
   description?: React.ReactNode;
   eyebrow?: React.ReactNode;
