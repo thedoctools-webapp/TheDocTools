@@ -260,7 +260,7 @@ export default function Developers() {
                 )}
                 <Button asChild size="sm" variant="ghost" className="gap-1.5">
                   <a href="https://spec.openapis.org/oas/v3.1.0" target="_blank" rel="noreferrer">
-                    OpenAPI 3.1 spec <ExternowLink className="h-3 w-3" />
+                    OpenAPI 3.1 spec <ExternalLink className="h-3 w-3" />
                   </a>
                 </Button>
               </div>
