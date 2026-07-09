@@ -43,9 +43,25 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SE
       : [jsonLd]
     : [];
 
-  // Auto BreadcrumbList for known tool routes.
+  // Auto BreadcrumbList + SoftwareApplication for known tool routes.
   const tool = toolLookup[path];
   if (tool) {
+    // Skip auto-injection if the caller already provided a SoftwareApplication.
+    const hasSoftwareApp = jsonLdArray.some(
+      (ld) => (ld as { "@type"?: string })["@type"] === "SoftwareApplication",
+    );
+    if (!hasSoftwareApp) {
+      jsonLdArray.push({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: tool.title,
+        description,
+        url: `${SITE_ORIGIN}${path}`,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Web Browser",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      });
+    }
     jsonLdArray.push({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -62,6 +78,7 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SE
       ],
     });
   }
+
 
   return (
     <Helmet prioritizeSeoTags>
