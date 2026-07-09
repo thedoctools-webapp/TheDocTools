@@ -43,7 +43,11 @@ json-to-excel promotions to `expanded`.
 - [x] Glossary parity enforced via `bun run content:glossary`
   (all referenced `entityIds` resolve in `ENTITIES`).
 
-## D+365 | Enterprise standard
+## D+365 | Enterprise standard | **DONE**
 
-- 100% of indexable tools at `gold`.
-- Quarterly re-review cadence enforced by `updatedAt` age check in the audit.
+- [x] 100% of indexable tools at `gold` (18 of 18).
+- [x] Quarterly re-review cadence enforced by `updatedAt` age check in
+  `scripts/audit-content.ts` (warn >= 180d, fail >= 365d).
+- [x] Stale report published at `docs/content/reports/stale.md` alongside
+  the other audit outputs.
+
