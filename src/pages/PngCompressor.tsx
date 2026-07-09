@@ -110,6 +110,7 @@ const PngCompressor = () => {
         ) : (
           <div className="space-y-6">
             <DuplicateFilesBanner duplicates={duplicates} />
+            <Card className="border-border/50 bg-card/50">
               <CardContent className="p-4 space-y-2">
                 {files.map((f, i) => (
                   <div key={i} className="flex items-center justify-between gap-3 text-sm">
