@@ -85,7 +85,7 @@ export const PageBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
 );
 PageBody.displayName = "PageBody";
 
-interface PageSectionProps extends React.HTMLAttributes<HTMLElement> {
+interface PageSectionProps extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
   title?: React.ReactNode;
   description?: React.ReactNode;
   actions?: React.ReactNode;
