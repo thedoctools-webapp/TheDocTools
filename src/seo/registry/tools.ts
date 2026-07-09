@@ -549,6 +549,36 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "gold",
+      hero: {
+        eyebrow: "PDF | Convert",
+        headline: "Turn photos and scans into a single PDF",
+        subheadline: "Combine JPGs into one PDF in your browser with control over page size, orientation, and order.",
+        valueProps: ["Drag to reorder pages", "A4, Letter, or fit-to-image", "Batch dozens at once", "Files never leave your device"],
+      },
+      benefits: [
+        { title: "Share as one file", body: "Bundle receipts, IDs, or photo sets into one PDF instead of a messy folder of images." },
+        { title: "Print-ready output", body: "Choose standard page sizes so the PDF prints cleanly on any office printer." },
+        { title: "Private by design", body: "PDF assembly runs locally, so sensitive scans never touch a server." },
+      ],
+      useCases: [
+        { audience: "Finance teams", scenario: "Packaging expense receipts for an approval", outcome: "A single PDF attachment instead of ten images." },
+        { audience: "Students", scenario: "Submitting handwritten homework scans", outcome: "One clean PDF for the LMS upload." },
+        { audience: "Real estate", scenario: "Combining property photos for a listing brief", outcome: "Shareable PDF ready to email." },
+      ],
+      bestPractices: ["Rotate images to portrait before adding to keep pages upright.", "Pick fit-to-image for mixed aspect ratios to avoid margins."],
+      warnings: ["Very large photos increase PDF size fast; compress JPGs first if the result must fit an email limit."],
+      troubleshooting: [
+        { symptom: "Pages appear rotated", cause: "Camera EXIF orientation not applied.", fix: "Rotate the source JPG or toggle the auto-rotate option in the tool." },
+      ],
+      privacyNote: "Assembly runs locally in your browser. Photos never leave your device.",
+      accessibilityNote: "Reordering supports keyboard drag with arrow-key nudges and screen-reader announcements.",
+      glossaryRefs: ["jpeg", "pdf"],
+      cta: { primary: "Build a PDF now", secondary: "Try PDF to JPG" },
+      author: "DocTools Editorial",
+      reviewer: "DocTools PDF Engineering",
+    },
   }),
   t({
     id: "png-to-jpg",
