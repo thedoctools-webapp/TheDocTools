@@ -1043,6 +1043,7 @@ const App = () => (
               <Route path="/admin/ai/models" element={<AdminRoute><AdminAiModels /></AdminRoute>} />
               <Route path="/admin/ai/prompts" element={<AdminRoute><AdminAiPrompts /></AdminRoute>} />
               <Route path="/credits" element={<Credits />} />
+              <Route path="/notifications/preferences" element={<NotificationPreferences />} />
               <Route path="/referral" element={<Referral />} />
               <Route path="/newsletter/confirm" element={<NewsletterConfirm />} />
               {/* Legacy */}
