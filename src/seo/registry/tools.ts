@@ -42,6 +42,42 @@ export interface HowToStep {
   text: string;
 }
 
+/**
+ * Phase 4 | Long-form content block.
+ *
+ * Attached to a tool as `content`. All fields optional so existing entries stay
+ * valid; the canonical tool page template renders only the sections present.
+ * `contentStatus` tracks lifecycle: seed (registry stub) -> expanded (has hero
+ * + benefits + use cases) -> gold (full editorial coverage).
+ */
+export type ContentStatus = "seed" | "expanded" | "gold";
+
+export interface ToolContent {
+  status?: ContentStatus;
+  hero?: {
+    eyebrow?: string;
+    headline?: string;
+    subheadline?: string;
+    valueProps?: string[];
+  };
+  benefits?: { title: string; body: string }[];
+  features?: { title: string; body: string }[];
+  useCases?: { audience: string; scenario: string; outcome: string }[];
+  examples?: { title: string; body: string }[];
+  bestPractices?: string[];
+  tips?: string[];
+  warnings?: string[];
+  troubleshooting?: { symptom: string; cause: string; fix: string }[];
+  privacyNote?: string;
+  securityNote?: string;
+  accessibilityNote?: string;
+  glossaryRefs?: string[];
+  expandedFaqs?: Faq[];
+  cta?: { primary?: string; secondary?: string };
+  author?: string;
+  reviewer?: string;
+}
+
 export interface Tool {
   id: string;
   /** URL slug; segment after category. */
