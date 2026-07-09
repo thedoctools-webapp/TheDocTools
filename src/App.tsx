@@ -22,6 +22,7 @@ import Index from "./pages/Index";
 
 // Lazy load all other pages
 const NotFound = lazy(() => import("./pages/NotFound"));
+const ConvertPair = lazy(() => import("./pages/ConvertPair"));
 const InviteAccept = lazy(() => import("./pages/InviteAccept"));
 const Pipelines = lazy(() => import("./pages/Pipelines"));
 const PipelineDetail = lazy(() => import("./pages/PipelineDetail"));
@@ -568,6 +569,7 @@ const App = () => (
               <Route path="/search" element={<SearchResults />} />
               <Route path="/tools" element={<AllTools />} />
               <Route path="/tools/:categorySlug" element={<ToolCategoryPage />} />
+              <Route path="/convert/:pair" element={<ConvertPair />} />
               <Route path="/workspace" element={<Workspace />} />
               <Route path="/history" element={<History />} />
               <Route path="/trust" element={<Trust />} />
