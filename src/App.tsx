@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import PageSkeleton from "@/components/PageSkeleton";
+import RouteSkeleton from "@/components/RouteSkeleton";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminRoute from "@/components/AdminRoute";
@@ -504,6 +505,13 @@ const Cookies = lazy(() => import("./pages/marketing/Cookies"));
 const Gdpr = lazy(() => import("./pages/marketing/Gdpr"));
 const Security = lazy(() => import("./pages/marketing/Security"));
 
+import { QueryCache, MutationCache } from "@tanstack/react-query";
+import { trackEvent } from "@/lib/analytics";
+
+// R16 | Global React Query error hook. Silent query failures no longer
+// stay silent | every error is fingerprinted into the analytics pipeline so
+// broken endpoints surface on the admin dashboard the same way client-side
+// exceptions do.
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -513,6 +521,32 @@ const queryClient = new QueryClient({
       retry: 1,
     },
   },
+  queryCache: new QueryCache({
+    onError: (error, query) => {
+      try {
+        trackEvent("query.error", {
+          key: JSON.stringify(query.queryKey).slice(0, 200),
+          message: (error as Error)?.message?.slice(0, 200) ?? "unknown",
+        });
+      } catch {
+        // never let telemetry crash a query
+      }
+    },
+  }),
+  mutationCache: new MutationCache({
+    onError: (error, _vars, _ctx, mutation) => {
+      try {
+        trackEvent("mutation.error", {
+          key: mutation.options.mutationKey
+            ? JSON.stringify(mutation.options.mutationKey).slice(0, 200)
+            : "anon",
+          message: (error as Error)?.message?.slice(0, 200) ?? "unknown",
+        });
+      } catch {
+        // never let telemetry crash a mutation
+      }
+    },
+  }),
 });
 
 const App = () => (
@@ -527,7 +561,7 @@ const App = () => (
           <GlobalCommandPalette />
           <TelemetryConsentBanner />
           <SeoOverrides />
-          <Suspense fallback={<PageSkeleton />}>
+          <Suspense fallback={<RouteSkeleton />}>
             <RouteErrorBoundary scope="app-routes">
             <Routes>
               <Route path="/" element={<Index />} />
