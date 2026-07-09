@@ -6,9 +6,11 @@ import Footer from "./Footer";
 import SEOHead from "./SEOHead";
 import ToolAnnouncer from "./ToolAnnouncer";
 import AutoBreadcrumbs from "./navigation/AutoBreadcrumbs";
+import ToolPageContent from "./tool/ToolPageContent";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { trackToolUsage } from "@/lib/trackToolUsage";
 import { useTrackToolOpen } from "@/hooks/useTrackFunnel";
+import { TOOL_MAP } from "@/seo/registry";
 
 interface ToolPageLayoutProps {
   title: string;
@@ -16,16 +18,19 @@ interface ToolPageLayoutProps {
   icon: LucideIcon;
   colorClass: string;
   children: React.ReactNode;
+  /** Phase 4 | Registry tool id; renders the canonical content block when present. */
+  toolId?: string;
 }
 
 const cssVarFromClass = (colorClass: string) =>
   `--${colorClass.replace("bg-", "")}`;
 
-const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }: ToolPageLayoutProps) => {
+const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, toolId }: ToolPageLayoutProps) => {
   const { pathname } = useLocation();
   const seo = getPageSEO(pathname);
   const cssVar = cssVarFromClass(colorClass);
   const url = `${SITE_ORIGIN}${pathname}`;
+  const registryTool = toolId ? TOOL_MAP[toolId] : undefined;
 
   useEffect(() => {
     trackToolUsage(title);
@@ -91,6 +96,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }
             </div>
           </div>
           {children}
+          {registryTool && <ToolPageContent tool={registryTool} />}
           <ToolAnnouncer />
         </div>
       </main>

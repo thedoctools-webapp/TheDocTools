@@ -60,6 +60,12 @@ export const softwareAppLd = (t: Tool, category: Category) => ({
   operatingSystem: "Web Browser",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   dateModified: t.updatedAt,
+  ...(t.content?.author
+    ? { author: { "@type": "Organization", name: t.content.author } }
+    : {}),
+  ...(t.content?.reviewer
+    ? { reviewedBy: { "@type": "Organization", name: t.content.reviewer } }
+    : {}),
 });
 
 export const howToLd = (
