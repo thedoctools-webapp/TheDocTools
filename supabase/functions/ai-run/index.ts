@@ -34,6 +34,17 @@ Deno.serve(async (req) => {
       return json({ error: "rate_limited" }, 429);
     }
 
+    // P8 | Daily AI usage cap. Anonymous/free users are capped server-side so
+    // a compromised token, misbehaving client, or novel jailbreak cannot drain
+    // provider spend. Cap is generous for real users; hard ceiling for abuse.
+    const DAILY_CAP = Number(Deno.env.get("AI_DAILY_CAP_PER_USER") ?? "200");
+    const { data: last24 } = await supabase.rpc("ai_runs_last_24h", { _user_id: user.id });
+    if (typeof last24 === "number" && last24 >= DAILY_CAP) {
+      return json({ error: "daily_cap_reached", cap: DAILY_CAP, used: last24 }, 429);
+    }
+
+
+
 
     const body: Body = await req.json();
     if (!Array.isArray(body.messages) || body.messages.length === 0) {
