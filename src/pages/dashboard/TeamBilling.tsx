@@ -54,7 +54,7 @@ export default function TeamBilling() {
           .order("created_at", { ascending: false })
           .limit(1)
           .maybeSingle(),
-        supabase.from("plans").select("id, name, price_monthly_cents, currency").eq("is_active", true).order("price_cents"),
+        supabase.from("plans").select("id, name, price_monthly_cents, currency").eq("is_active", true).order("price_monthly_cents"),
       ]);
       setSub((s as Sub) ?? null);
       setPlans((p as Plan[]) ?? []);
@@ -106,7 +106,7 @@ export default function TeamBilling() {
                   <CardContent className="space-y-3">
                     <div>
                       <div className="text-2xl font-bold">{plan?.name ?? "Free"}</div>
-                      {plan?.price_cents != null && (
+                      {plan?.price_monthly_cents != null && (
                         <div className="text-sm text-muted-foreground">
                           ${(plan.price_monthly_cents / 100).toFixed(2)} {plan.currency?.toUpperCase() ?? "USD"} / {"month"}
                         </div>
