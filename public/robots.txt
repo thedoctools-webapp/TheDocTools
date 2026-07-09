@@ -1,5 +1,15 @@
+# Wave S3 | Crawl hardening.
+#
+# Public tools, hubs, workflows, and marketing pages are indexable.
+# Authenticated app surfaces (dashboards, admin, auth flows, invite tokens)
+# stay out of the index.
+
 User-agent: *
 Allow: /
+Allow: /tools
+Allow: /category/
+Allow: /workflows
+Allow: /convert/
 
 Disallow: /dashboard
 Disallow: /admin
@@ -8,6 +18,22 @@ Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /verify-email
-Disallow: /status
+Disallow: /invite/
+Disallow: /credits
+Disallow: /notifications/
+Disallow: /pipelines
+Disallow: /profile
+Disallow: /internal/
+Disallow: /newsletter/confirm
+Disallow: /*?*utm_
+Disallow: /*?*ref=
+Disallow: /search?
 
+# Aggressive crawlers: throttle without blocking entirely.
+User-agent: AhrefsBot
+Crawl-delay: 10
+User-agent: SemrushBot
+Crawl-delay: 10
+
+# Sitemap index (fan-out to per-section shards).
 Sitemap: https://thedoctools.lovable.app/sitemap.xml
