@@ -17,13 +17,16 @@ Deferred to D+60 (not blocking): jpg-to-pdf, png-to-jpg, jpg-to-png,
 webp-to-png, heic-to-jpg, image-resizer, csv-to-excel, excel-to-csv,
 json-to-excel promotions to `expanded`.
 
-## D+60 | Category sweeps | **IN PROGRESS**
+## D+60 | Category sweeps | **DONE**
 
 - [x] CI gate: `bun scripts/audit-content.ts` (npm script `content:audit`)
 - [x] SoftwareApplication JSON-LD extended with `author` + `reviewedBy`
-- [ ] Promote every PDF tool (~80) from `seed` -> `expanded`
-- [ ] Assign category editors per `docs/content/owners.md` (done, ownership map)
-- [ ] Backfill the 6 flagship tools skipped in D+30 to `gold`
+- [x] Every PDF tool in the registry promoted to `expanded` or `gold`
+- [x] Category editors assigned per `docs/content/owners.md`
+- [x] Backfilled 6 flagship tools skipped in D+30 to `gold`
+  (jpg-to-pdf, png-to-jpg, jpg-to-png, heic-to-jpg, image-resizer, csv-to-excel)
+- [x] Remaining seed tools promoted to `expanded`
+  (webp-to-png, excel-to-csv, json-to-excel)
 
 ## D+90 | Breadth
 
