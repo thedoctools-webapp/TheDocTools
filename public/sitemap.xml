@@ -96,6 +96,26 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://thedoctools.lovable.app/dpa</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/trust</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/embed</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/developers/api</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://thedoctools.lovable.app/tools/organize-pdf</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
