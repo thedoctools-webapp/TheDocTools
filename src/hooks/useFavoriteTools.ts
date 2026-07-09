@@ -37,14 +37,14 @@ export const useFavoriteTools = () => {
         .from("favorites")
         .select("tool_slug")
         .eq("user_id", user.id);
-      const server = (data ?? []).map((r: any) => r.tool_slug);
+      const server = (data ?? []).map((r) => r.tool_slug);
       const local = readLocal();
       const merged = Array.from(new Set([...server, ...local]));
 
       // Push any local-only entries up to the server
       const missing = merged.filter((s) => !server.includes(s));
       if (missing.length) {
-        await (supabase as any)
+        await supabase
           .from("favorites")
           .insert(missing.map((tool_slug) => ({ user_id: user.id, tool_slug })));
       }
