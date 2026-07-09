@@ -810,8 +810,8 @@ export const TOOLS: Tool[] = [
         "PNG files can be 5-10x larger than the source WebP; only convert when a downstream tool requires it.",
       ],
       troubleshooting: [
-        { problem: "Output PNG looks pixelated", cause: "The source WebP was already low resolution", fix: "Re-export the source at a higher resolution before converting." },
-        { problem: "Transparency turned black", cause: "The viewer does not honor the alpha channel", fix: "Open the PNG in an image editor that supports transparency." },
+        { symptom: "Output PNG looks pixelated", cause: "The source WebP was already low resolution", fix: "Re-export the source at a higher resolution before converting." },
+        { symptom: "Transparency turned black", cause: "The viewer does not honor the alpha channel", fix: "Open the PNG in an image editor that supports transparency." },
       ],
       expandedFaqs: [
         { q: "Is quality preserved?", a: "PNG is lossless, so no additional quality loss is introduced by this conversion." },
