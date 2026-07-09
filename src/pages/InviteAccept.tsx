@@ -44,7 +44,7 @@ export default function InviteAccept() {
   const accept = async () => {
     if (!token) return;
     setStatus("accepting");
-    const { error } = await supabase.rpc("accept_workspace_invite" as never, { _token: token });
+    const { error } = await (supabase.rpc as any)("accept_workspace_invite", { _token: token });
     if (error) {
       setError(error.message);
       setStatus("error");
