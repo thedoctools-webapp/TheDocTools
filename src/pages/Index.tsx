@@ -24,23 +24,8 @@ const Index = () => {
   const [params] = useSearchParams();
   const categoryParam = params.get("category") ?? "all";
   const [activeFilter, setActiveFilter] = useState(categoryParam);
-  const [paletteReady, setPaletteReady] = useState(false);
 
-  useEffect(() => {
-    const arm = () => setPaletteReady(true);
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") arm();
-    };
-    window.addEventListener("keydown", onKey);
-    const ric = (window as any).requestIdleCallback
-      ? (window as any).requestIdleCallback(arm, { timeout: 2500 })
-      : window.setTimeout(arm, 2000);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      if ((window as any).cancelIdleCallback) (window as any).cancelIdleCallback(ric);
-      else clearTimeout(ric);
-    };
-  }, []);
+  // Palette now mounted globally in App.tsx (R11) | no per-page arming here.
 
   useEffect(() => {
     setActiveFilter(categoryParam);
