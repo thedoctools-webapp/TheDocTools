@@ -31,10 +31,10 @@ interface Sub {
 interface Plan {
   id: string;
   name: string;
-  price_cents: number | null;
+  price_monthly_cents: number | null;
   currency: string | null;
-  interval: string | null;
 }
+
 
 export default function TeamBilling() {
   const { user, loading: authLoading } = useAuth();
