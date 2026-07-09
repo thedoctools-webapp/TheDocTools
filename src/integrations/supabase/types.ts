@@ -2410,6 +2410,45 @@ export type Database = {
         }
         Relationships: []
       }
+      newsletter_subscribers: {
+        Row: {
+          confirm_token: string
+          confirmed_at: string | null
+          created_at: string
+          email: string
+          id: string
+          source: string | null
+          status: string
+          unsubscribe_token: string
+          unsubscribed_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          confirm_token?: string
+          confirmed_at?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          source?: string | null
+          status?: string
+          unsubscribe_token?: string
+          unsubscribed_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          confirm_token?: string
+          confirmed_at?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          source?: string | null
+          status?: string
+          unsubscribe_token?: string
+          unsubscribed_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       notification_preferences: {
         Row: {
           channels: Json
@@ -3155,6 +3194,63 @@ export type Database = {
           status_code?: number
           to_path?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      referral_codes: {
+        Row: {
+          code: string
+          created_at: string
+          credits_earned: number
+          updated_at: string
+          user_id: string
+          uses: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          credits_earned?: number
+          updated_at?: string
+          user_id: string
+          uses?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          credits_earned?: number
+          updated_at?: string
+          user_id?: string
+          uses?: number
+        }
+        Relationships: []
+      }
+      referral_signups: {
+        Row: {
+          code: string
+          created_at: string
+          credited: boolean
+          credits_granted: number
+          id: string
+          referee_id: string
+          referrer_id: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          credited?: boolean
+          credits_granted?: number
+          id?: string
+          referee_id: string
+          referrer_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          credited?: boolean
+          credits_granted?: number
+          id?: string
+          referee_id?: string
+          referrer_id?: string
         }
         Relationships: []
       }
@@ -4488,6 +4584,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      confirm_newsletter: { Args: { _token: string }; Returns: Json }
       db_table_stats: {
         Args: never
         Returns: {
@@ -4575,6 +4672,7 @@ export type Database = {
         Args: { _older_than_hours?: number }
         Returns: number
       }
+      redeem_referral: { Args: { _code: string }; Returns: Json }
       rollup_events_daily: { Args: { target_day?: string }; Returns: undefined }
       rollup_page_views_daily: {
         Args: { target_day?: string }
@@ -4589,6 +4687,11 @@ export type Database = {
         }[]
       }
       run_rls_self_test_service: { Args: never; Returns: undefined }
+      subscribe_newsletter: {
+        Args: { _email: string; _source?: string }
+        Returns: Json
+      }
+      unsubscribe_newsletter: { Args: { _token: string }; Returns: Json }
     }
     Enums: {
       app_role:
