@@ -86,6 +86,15 @@ async function report(payload: {
   }
 }
 
+export async function reportError(err: Error, ctx: Record<string, unknown> = {}) {
+  await report({
+    message: err.message,
+    stack: err.stack,
+    source: (ctx.source as string) ?? "manual",
+    url: ctx.url as string | undefined,
+  });
+}
+
 export function installErrorReporter() {
   if (installed || typeof window === "undefined") return;
   installed = true;
