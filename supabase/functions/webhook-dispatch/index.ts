@@ -4,6 +4,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+import { enforceRateLimit } from "../_shared/rateLimit.ts";
 import { safeFetch } from "../_shared/ssrf.ts";
 
 
@@ -20,6 +21,9 @@ Deno.serve(async (req) => {
     if (!(await rateLimit(`webhook-dispatch:${ipFromRequest(req)}`, 120, 60))) {
       return json({ error: "rate_limited" }, 429);
     }
+    // Per-user (JWT) bucket for authenticated callers | 30 dispatches/min.
+    const userLimited = await enforceRateLimit(req, "webhook-dispatch", 30, 60, corsHeaders);
+    if (userLimited) return userLimited;
     const supabase = createClient(
 
       Deno.env.get("SUPABASE_URL")!,

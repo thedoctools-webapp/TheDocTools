@@ -13,6 +13,8 @@ import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToolRun } from "@/hooks/useToolRun";
 import { runBatch } from "@/lib/batchProcess";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { toast } from "sonner";
 
 const formatBytes = (bytes: number) => {
@@ -42,6 +44,7 @@ const rescalePng = async (file: File, scale: number): Promise<Blob> => {
 
 const PngCompressor = () => {
   const { run } = useToolRun("png-compressor");
+  const { duplicates, check, reset: resetDupes } = useDuplicateDetector();
   const [files, setFiles] = useState<File[]>([]);
   const [scale, setScale] = useState(100);
   const [processing, setProcessing] = useState(false);
@@ -50,11 +53,19 @@ const PngCompressor = () => {
   const [outputs, setOutputs] = useState<OutItem[]>([]);
 
   const handleFiles = useCallback((selected: File[]) => {
-    setFiles((prev) => [...prev, ...selected]);
+    setFiles((prev) => {
+      const next = [...prev, ...selected];
+      check(next);
+      return next;
+    });
     setOutputs([]);
-  }, []);
+  }, [check]);
 
-  const removeFile = (idx: number) => setFiles((prev) => prev.filter((_, i) => i !== idx));
+  const removeFile = (idx: number) => setFiles((prev) => {
+    const next = prev.filter((_, i) => i !== idx);
+    check(next);
+    return next;
+  });
 
   const compress = useCallback(async () => {
     if (!files.length) return;
@@ -86,7 +97,7 @@ const PngCompressor = () => {
     outputs.forEach((o) => zip.file(o.name, o.blob));
     saveAs(await zip.generateAsync({ type: "blob" }), "compressed-pngs.zip");
   };
-  const clear = () => { setFiles([]); setOutputs([]); setProgress(0); };
+  const clear = () => { setFiles([]); setOutputs([]); setProgress(0); resetDupes(); };
 
   const totalIn = files.reduce((n, f) => n + f.size, 0);
   const totalOut = outputs.reduce((n, o) => n + o.blob.size, 0);
@@ -98,6 +109,7 @@ const PngCompressor = () => {
           <FileUploadZone accept="image/png" multiple maxFiles={20} maxSizeMB={25} onFilesSelected={handleFiles} label="Drop your PNG images here" />
         ) : (
           <div className="space-y-6">
+            <DuplicateFilesBanner duplicates={duplicates} />
             <Card className="border-border/50 bg-card/50">
               <CardContent className="p-4 space-y-2">
                 {files.map((f, i) => (
