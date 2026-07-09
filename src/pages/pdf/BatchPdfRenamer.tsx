@@ -41,6 +41,7 @@ const BatchPdfRenamer = () => {
       {files.length === 0 && <FileUploadZone accept=".pdf" multiple onFilesSelected={handleFilesSelected} label="Drop your PDF files here" sublabel="Select multiple PDFs to rename" />}
       {files.length > 0 && !done && (
         <div className="space-y-4 py-6 max-w-md mx-auto">
+          <DuplicateFilesBanner duplicates={duplicates} />
           <p className="text-sm text-muted-foreground text-center">{files.length} files selected</p>
           <div><Label>Prefix</Label><Input value={prefix} onChange={e => setPrefix(e.target.value)} className="mt-1" /></div>
           <div><Label>Start number</Label><Input type="number" min={1} value={startNum} onChange={e => setStartNum(e.target.value)} className="mt-1" /></div>
