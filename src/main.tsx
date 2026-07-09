@@ -3,11 +3,10 @@ import { ThemeProvider } from "next-themes";
 import { HelmetProvider } from "react-helmet-async";
 import { MotionConfig } from "framer-motion";
 import App from "./App.tsx";
-// Self-hosted fonts (replaces Google Fonts CDN)
+// Self-hosted fonts (replaces Google Fonts CDN). Trimmed to the two weights
+// actually rendered in the UI | see ADR-0001.
 import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
-import "@fontsource/space-grotesk/500.css";
 import "@fontsource/space-grotesk/700.css";
 import "./index.css";
 import { installErrorReporter } from "./lib/errorReporter";

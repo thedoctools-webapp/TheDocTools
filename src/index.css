@@ -127,6 +127,16 @@
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     /* Apple spring | single canonical easing for purposeful motion */
     --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --shadow-focus: 0 0 0 3px hsl(var(--ring) / 0.4);
+
+    /* Z-index scale */
+    --z-dropdown: 40;
+    --z-sticky: 50;
+    --z-drawer: 60;
+    --z-modal: 70;
+    --z-toast: 80;
+    --z-tooltip: 90;
 
     /* Apple-grade type scale (rem) */
     --text-caption: 0.6875rem;
@@ -201,6 +211,19 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+  }
+  /* AAA-adjacent: honor OS-level "increase contrast" preference. */
+  @media (prefers-contrast: more) {
+    :root {
+      --border: 220 13% 70%;
+      --muted-foreground: 215 25% 30%;
+      --muted-foreground-2: 215 25% 38%;
+    }
+    .dark {
+      --border: 217 28% 45%;
+      --muted-foreground: 220 15% 88%;
+      --muted-foreground-2: 220 14% 78%;
     }
   }
 }
