@@ -83,9 +83,9 @@ const HealthCheckStrip = () => {
         {checks.map((c) => (
           <li key={c.name} className="flex items-center gap-2">
             {c.status === "ok" ? (
-              <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-success" aria-hidden="true" />
             ) : (
-              <AlertCircle className="h-3.5 w-3.5 text-destructive" />
+              <AlertCircle className="h-3.5 w-3.5 text-destructive" aria-hidden="true" />
             )}
             <span className="font-medium">{c.name}</span>
             {c.detail && <span className="text-muted-foreground truncate">| {c.detail}</span>}

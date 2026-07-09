@@ -149,7 +149,7 @@ const HeroSection = () => {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> All systems operational</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-success" /> All systems operational</span>
             <span aria-hidden className="hidden sm:inline">|</span>
             <span>Trusted by 50,000+ professionals</span>
             <span aria-hidden className="hidden sm:inline">|</span>

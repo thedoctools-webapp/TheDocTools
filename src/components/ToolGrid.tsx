@@ -143,11 +143,11 @@ const ToolGrid = ({
             className={cn(
               "ml-1 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
               showPopular
-                ? "bg-amber-500/20 text-amber-600 dark:text-amber-400"
+                ? "bg-warning-subtle text-warning"
                 : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
             )}
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Popular
           </button>
 
@@ -157,11 +157,11 @@ const ToolGrid = ({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
                 showFavorites
-                  ? "bg-rose-500/20 text-rose-600 dark:text-rose-400"
+                  ? "bg-danger-subtle text-danger"
                   : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
               )}
             >
-              <Star className="h-3.5 w-3.5" />
+              <Star className="h-3.5 w-3.5" aria-hidden="true" />
               Favorites
             </button>
           )}
@@ -172,11 +172,11 @@ const ToolGrid = ({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
                 showRecent
-                  ? "bg-blue-500/20 text-blue-600 dark:text-blue-400"
+                  ? "bg-info-subtle text-info"
                   : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
               )}
             >
-              <Clock className="h-3.5 w-3.5" />
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               Recent
             </button>
           )}
