@@ -608,6 +608,36 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "gold",
+      hero: {
+        eyebrow: "Image | Convert",
+        headline: "Convert PNG to JPG for lighter web delivery",
+        subheadline: "Trade lossless PNG for a compressed JPG in your browser and cut typical file weight by up to 80 percent.",
+        valueProps: ["Adjustable JPEG quality", "Flatten transparency onto a chosen background", "Batch dozens at once", "Files never leave your device"],
+      },
+      benefits: [
+        { title: "Smaller downloads", body: "JPG uses lossy compression, so most photos shrink dramatically without a visible quality drop." },
+        { title: "Universal compatibility", body: "Every browser, email client, and CMS accepts JPG without special handling." },
+        { title: "Local by default", body: "Conversion runs in the browser, so images never touch a server." },
+      ],
+      useCases: [
+        { audience: "E-commerce", scenario: "Preparing product screenshots for a storefront", outcome: "Faster catalog pages with less bandwidth." },
+        { audience: "Marketing", scenario: "Emailing hero mockups to a client", outcome: "Attachments that arrive without inbox limits." },
+        { audience: "Developers", scenario: "Optimizing static-site image assets", outcome: "Better LCP without a build-time toolchain." },
+      ],
+      bestPractices: ["Use quality 80 as a safe default for photos.", "Pick a background color that matches the destination page for flattened transparency."],
+      warnings: ["JPG is lossy; keep the original PNG if you may need to re-edit."],
+      troubleshooting: [
+        { symptom: "Halo around transparent edges", cause: "Transparency was flattened onto white.", fix: "Choose a background matching the destination page or keep PNG." },
+      ],
+      privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      accessibilityNote: "Quality slider announces value changes to screen readers.",
+      glossaryRefs: ["png", "jpeg"],
+      cta: { primary: "Convert a PNG now", secondary: "Try JPG to PNG" },
+      author: "DocTools Editorial",
+      reviewer: "DocTools Image Engineering",
+    },
   }),
   t({
     id: "jpg-to-png",
@@ -637,6 +667,36 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "gold",
+      hero: {
+        eyebrow: "Image | Convert",
+        headline: "Convert JPG to PNG when you need lossless output",
+        subheadline: "Turn compressed JPGs into lossless PNGs in your browser, ready for editing or transparency work.",
+        valueProps: ["Lossless PNG output", "Preserves current pixel data", "Batch convert multiple files", "Files never leave your device"],
+      },
+      benefits: [
+        { title: "Editable without further loss", body: "PNG stops accumulating JPEG artifacts, so downstream edits stay clean." },
+        { title: "Transparency ready", body: "PNG supports alpha, so you can add a transparent background after conversion." },
+        { title: "Private conversion", body: "Everything runs in the browser, so working files stay on your device." },
+      ],
+      useCases: [
+        { audience: "Designers", scenario: "Prepping a JPG asset for edits in Figma or Photoshop", outcome: "A clean PNG ready for masking." },
+        { audience: "Developers", scenario: "Standardizing icons on PNG for a component library", outcome: "One consistent format across the design system." },
+        { audience: "Content teams", scenario: "Reworking a JPG logo onto a transparent background", outcome: "PNG output that composites cleanly." },
+      ],
+      bestPractices: ["Do not expect PNG to recover detail lost by prior JPEG compression.", "Resize once at final dimensions to keep files small."],
+      warnings: ["PNGs of photographic content can be much larger than the source JPG."],
+      troubleshooting: [
+        { symptom: "PNG is huge", cause: "Photographic content does not compress well as PNG.", fix: "Keep photos as JPG or WebP; use PNG for graphics." },
+      ],
+      privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      accessibilityNote: "All controls are keyboard operable with focus indicators.",
+      glossaryRefs: ["jpeg", "png"],
+      cta: { primary: "Convert a JPG now", secondary: "Try PNG to JPG" },
+      author: "DocTools Editorial",
+      reviewer: "DocTools Image Engineering",
+    },
   }),
   t({
     id: "png-to-webp",
@@ -724,6 +784,26 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "expanded",
+      hero: {
+        eyebrow: "Image | Convert",
+        headline: "Convert WebP images back to PNG",
+        subheadline: "Turn WebP files into lossless PNGs in your browser when a downstream tool needs the older format.",
+        valueProps: ["Lossless PNG output", "Preserves transparency", "Batch multiple files", "Files never leave your device"],
+      },
+      benefits: [
+        { title: "Compatibility everywhere", body: "PNG is accepted by every legacy tool that has not caught up with WebP yet." },
+        { title: "Lossless conversion", body: "No additional quality loss is introduced when decoding WebP to PNG." },
+      ],
+      useCases: [
+        { audience: "Design teams", scenario: "Importing WebP assets into an older editor", outcome: "PNG that opens without a plugin." },
+        { audience: "Print vendors", scenario: "Delivering PNG masters to a printer", outcome: "File ready for the print workflow." },
+      ],
+      privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      cta: { primary: "Convert a WebP now", secondary: "Try PNG to WebP" },
+      author: "DocTools Editorial",
+    },
   }),
   t({
     id: "heic-to-jpg",
@@ -753,6 +833,36 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "gold",
+      hero: {
+        eyebrow: "Image | Convert",
+        headline: "Open iPhone HEIC photos anywhere as JPG",
+        subheadline: "Convert HEIC and HEIF files to JPG in your browser so every recipient can view them.",
+        valueProps: ["Preserves EXIF and orientation", "Batch a full camera roll", "Adjustable JPEG quality", "Files never leave your device"],
+      },
+      benefits: [
+        { title: "Send to anyone", body: "JPG opens on every OS, email client, and CMS without extra software." },
+        { title: "Keep the memories", body: "Camera EXIF (date, location, camera model) carries over so photo apps still sort correctly." },
+        { title: "Private conversion", body: "Photos never leave the device, which matters for personal albums and unreleased shoots." },
+      ],
+      useCases: [
+        { audience: "iPhone users", scenario: "Sharing a shoot with a Windows collaborator", outcome: "Files open natively on the recipient's machine." },
+        { audience: "Real estate", scenario: "Uploading property photos to a listing portal", outcome: "JPGs the portal accepts without conversion errors." },
+        { audience: "Insurance", scenario: "Submitting claim photos to an adjuster portal", outcome: "Every attachment opens on first click." },
+      ],
+      bestPractices: ["Keep JPEG quality at 90+ for photos you may edit later.", "Strip GPS EXIF before sharing publicly if location matters."],
+      warnings: ["JPEG is lossy; keep the HEIC master if you may re-edit."],
+      troubleshooting: [
+        { symptom: "Photos import rotated", cause: "EXIF orientation was ignored downstream.", fix: "Enable auto-rotate before export so pixels bake in the orientation." },
+      ],
+      privacyNote: "Conversion runs locally in your browser via WebAssembly. Photos never leave your device.",
+      accessibilityNote: "Quality slider, EXIF toggle, and batch controls are keyboard operable.",
+      glossaryRefs: ["heic", "jpeg"],
+      cta: { primary: "Convert HEIC now", secondary: "Try Image Compressor" },
+      author: "DocTools Editorial",
+      reviewer: "DocTools Image Engineering",
+    },
   }),
   t({
     id: "image-resizer",
@@ -782,6 +892,36 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "gold",
+      hero: {
+        eyebrow: "Image | Edit",
+        headline: "Resize images without distortion",
+        subheadline: "Set exact pixel dimensions or scale by percent in your browser, with aspect ratio locked by default.",
+        valueProps: ["Locks aspect ratio to prevent stretch", "Pick JPG, PNG, or WebP output", "Batch dozens at a time", "Files never leave your device"],
+      },
+      benefits: [
+        { title: "Hit any size spec", body: "Design systems, social platforms, and print all demand exact dimensions; the resizer nails them in one click." },
+        { title: "Stop paying for extra pixels", body: "Resizing before compression is the single biggest byte-saver for image-heavy pages." },
+        { title: "Private and fast", body: "Everything runs in the browser, so brand assets stay on your device." },
+      ],
+      useCases: [
+        { audience: "Social media", scenario: "Producing 1080x1080 posts from a landscape photo", outcome: "Frames sized for the platform in seconds." },
+        { audience: "Developers", scenario: "Generating responsive image variants for a build", outcome: "Ready-made assets for srcset without a bundler plugin." },
+        { audience: "Print teams", scenario: "Downsizing a hero shot to a spec sheet size", outcome: "Files that pass DPI checks in the layout tool." },
+      ],
+      bestPractices: ["Resize down, not up, to avoid blur.", "Match final render size to avoid double resizing at runtime."],
+      warnings: ["Upsizing beyond source resolution produces soft images."],
+      troubleshooting: [
+        { symptom: "Image looks stretched", cause: "Aspect ratio lock was turned off.", fix: "Re-enable the aspect lock and enter one dimension only." },
+      ],
+      privacyNote: "Resizing runs locally in your browser. Nothing is uploaded.",
+      accessibilityNote: "Dimension inputs, aspect toggle, and format switch are keyboard operable.",
+      glossaryRefs: ["jpeg", "png", "webp"],
+      cta: { primary: "Resize an image now", secondary: "Try Image Compressor" },
+      author: "DocTools Editorial",
+      reviewer: "DocTools Image Engineering",
+    },
   }),
   t({
     id: "image-compressor",
@@ -870,6 +1010,36 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "gold",
+      hero: {
+        eyebrow: "Data | Convert",
+        headline: "Turn CSV data into an Excel workbook",
+        subheadline: "Convert CSV files to XLSX in your browser with correct data types, encoding, and delimiter handling.",
+        valueProps: ["Auto-detects delimiter", "UTF-8 and BOM safe", "Preserves numbers and dates", "Files never leave your device"],
+      },
+      benefits: [
+        { title: "Real Excel, not CSV renamed", body: "Output is a proper XLSX with typed cells, so formulas and pivots work out of the box." },
+        { title: "Handles messy exports", body: "Semicolon, tab, and pipe delimiters plus European decimal formats all convert cleanly." },
+        { title: "Private data conversion", body: "Data stays local, which matters for HR, finance, and customer exports." },
+      ],
+      useCases: [
+        { audience: "Finance", scenario: "Loading a bank export into a monthly report", outcome: "XLSX ready to pivot in Excel." },
+        { audience: "Ops", scenario: "Converting a system CSV dump for a stakeholder", outcome: "Formatted workbook instead of a raw CSV." },
+        { audience: "Analysts", scenario: "Standardizing team CSVs into an XLSX template", outcome: "Consistent input for downstream analysis." },
+      ],
+      bestPractices: ["Verify the detected delimiter on the first preview row.", "Explicitly set encoding for CSVs exported from legacy systems."],
+      warnings: ["Extremely large CSVs may hit browser memory limits; split first if you exceed 200 MB."],
+      troubleshooting: [
+        { symptom: "Non-ASCII characters look garbled", cause: "Wrong encoding assumed.", fix: "Re-run with UTF-8 or Windows-1252 explicitly selected." },
+      ],
+      privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      accessibilityNote: "Delimiter selector and preview grid are fully keyboard navigable.",
+      glossaryRefs: ["csv", "xlsx"],
+      cta: { primary: "Convert a CSV now", secondary: "Try Excel to CSV" },
+      author: "DocTools Editorial",
+      reviewer: "DocTools Data Engineering",
+    },
   }),
   t({
     id: "excel-to-csv",
@@ -898,6 +1068,26 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "expanded",
+      hero: {
+        eyebrow: "Data | Convert",
+        headline: "Export Excel worksheets to CSV",
+        subheadline: "Convert XLSX or XLS to CSV in your browser with control over sheet, delimiter, and encoding.",
+        valueProps: ["Pick any sheet", "Choose delimiter and encoding", "Preserves numeric precision", "Files never leave your device"],
+      },
+      benefits: [
+        { title: "Feed any pipeline", body: "CSV is the universal input for databases, BI, and scripting; export cleanly in one step." },
+        { title: "Private conversion", body: "Spreadsheets stay on your device, which matters for financial and HR data." },
+      ],
+      useCases: [
+        { audience: "Data engineers", scenario: "Loading an Excel export into a warehouse", outcome: "CSV ready for the ingestion job." },
+        { audience: "Ops", scenario: "Sharing a sheet with a partner who cannot open XLSX", outcome: "Compatible CSV without a license issue." },
+      ],
+      privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      cta: { primary: "Convert an Excel file now", secondary: "Try CSV to Excel" },
+      author: "DocTools Editorial",
+    },
   }),
   t({
     id: "json-to-excel",
@@ -926,6 +1116,26 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "expanded",
+      hero: {
+        eyebrow: "Data | Convert",
+        headline: "Turn JSON payloads into Excel workbooks",
+        subheadline: "Convert JSON arrays or objects to XLSX in your browser, with intelligent flattening of nested structures.",
+        valueProps: ["Flattens nested objects to columns", "Preserves numeric and date types", "Handles arrays as multiple rows", "Files never leave your device"],
+      },
+      benefits: [
+        { title: "From API to spreadsheet", body: "Turn any API response into a workbook stakeholders can filter and pivot without engineering help." },
+        { title: "Private conversion", body: "JSON stays on your device, which matters for API responses containing customer data." },
+      ],
+      useCases: [
+        { audience: "Product managers", scenario: "Sharing an API export with a non-technical team", outcome: "Workbook ready for review and comments." },
+        { audience: "QA", scenario: "Comparing JSON test payloads in a spreadsheet", outcome: "Tabular diffs instead of raw JSON." },
+      ],
+      privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      cta: { primary: "Convert JSON now", secondary: "Try CSV to Excel" },
+      author: "DocTools Editorial",
+    },
   }),
   t({
     id: "ocr-pdf",
