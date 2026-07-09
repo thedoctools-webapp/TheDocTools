@@ -11,6 +11,7 @@ import AdminRoute from "@/components/AdminRoute";
 import SeoOverrides from "@/components/SeoOverrides";
 import SkipToContent from "@/components/SkipToContent";
 import ShortcutsOverlay from "@/components/ShortcutsOverlay";
+import TelemetryConsentBanner from "@/components/TelemetryConsentBanner";
 import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
 const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
@@ -510,6 +511,7 @@ const App = () => (
         <AuthProvider>
           <SkipToContent />
           <ShortcutsOverlay />
+          <TelemetryConsentBanner />
           <SeoOverrides />
           <Suspense fallback={<PageSkeleton />}>
             <Routes>
