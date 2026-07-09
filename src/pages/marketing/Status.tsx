@@ -23,8 +23,8 @@ export default function Status() {
       heading="All systems operational"
       subheading="Live status of every DocTools system. Updated every 60 seconds."
     >
-      <div className="mb-8 flex items-center gap-3 rounded-xl border bg-emerald-500/5 px-5 py-4 text-emerald-500">
-        <CheckCircle2 className="h-5 w-5" />
+      <div className="mb-8 flex items-center gap-3 rounded-xl border border-success-border bg-success-subtle px-5 py-4 text-success">
+        <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
         <span className="font-medium">All systems operational</span>
       </div>
       <div className="space-y-3">
@@ -32,7 +32,7 @@ export default function Status() {
           <Card key={s.name} className="border-border/60">
             <CardContent className="flex items-center justify-between p-4">
               <div className="flex items-center gap-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-success" />
                 <span className="font-medium">{s.name}</span>
               </div>
               <span className="font-mono text-sm text-muted-foreground">{s.uptime} 90d</span>

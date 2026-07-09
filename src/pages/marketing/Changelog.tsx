@@ -55,9 +55,9 @@ const seedReleases: ChangelogEntry[] = [
 
 const tagColors: Record<string, string> = {
   Feature: "bg-primary/10 text-primary",
-  Fix: "bg-emerald-500/10 text-emerald-500",
-  Security: "bg-amber-500/10 text-amber-500",
-  Improvement: "bg-sky-500/10 text-sky-500",
+  Fix: "bg-success-subtle text-success",
+  Security: "bg-warning-subtle text-warning",
+  Improvement: "bg-info-subtle text-info",
   Breaking: "bg-destructive/10 text-destructive",
 };
 

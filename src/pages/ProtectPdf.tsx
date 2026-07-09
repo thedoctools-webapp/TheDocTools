@@ -70,8 +70,8 @@ const ProtectPdf = () => {
       {stage === "options" && (
         <div className="space-y-6">
           {/* Honest limitation notice */}
-          <div className="flex gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
-            <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500 mt-0.5" />
+          <div className="flex gap-3 rounded-xl border border-warning-border bg-warning-subtle p-4">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-warning mt-0.5" aria-hidden="true" />
             <div className="space-y-1">
               <p className="text-sm font-medium text-foreground">Browser limitation: metadata tagging only</p>
               <p className="text-xs text-muted-foreground">
@@ -95,8 +95,8 @@ const ProtectPdf = () => {
       {stage === "processing" && <ProcessingView progress={progress} message="Processing your PDF..." />}
       {stage === "done" && result && (
         <div className="space-y-4">
-          <div className="flex gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
-            <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500 mt-0.5" />
+          <div className="flex gap-3 rounded-xl border border-warning-border bg-warning-subtle p-4">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-warning mt-0.5" aria-hidden="true" />
             <p className="text-xs text-muted-foreground">
               Reminder: This PDF is tagged but <strong>not cryptographically encrypted</strong>. The password reference is stored in metadata only.
             </p>

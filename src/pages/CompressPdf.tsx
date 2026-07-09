@@ -176,13 +176,13 @@ const CompressPdf = () => {
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Saved</p>
-              <p className="font-display text-lg font-semibold text-green-600 dark:text-green-400">{savings.toFixed(0)}%</p>
+              <p className="font-display text-lg font-semibold text-success">{savings.toFixed(0)}%</p>
             </div>
           </div>
           <div className="max-w-md mx-auto">
             <div className="h-3 rounded-full bg-muted overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-primary to-green-500 transition-all duration-1000"
+                className="h-full rounded-full bg-gradient-to-r from-primary to-success transition-all duration-1000"
                 style={{ width: `${Math.min(savings, 100)}%` }}
               />
             </div>

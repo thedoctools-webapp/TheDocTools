@@ -53,8 +53,8 @@ const PdfToPdfa = () => {
     <ToolPageLayout title="PDF to PDF/A" description="Prepare PDF for long-term archival" icon={FileCheck} colorClass="bg-role-document">
       {stage === "upload" && (
         <div className="space-y-4">
-          <div className="flex gap-3 rounded-xl border border-blue-500/30 bg-blue-500/10 p-4">
-            <Info className="h-5 w-5 shrink-0 text-blue-500 mt-0.5" />
+          <div className="flex gap-3 rounded-xl border border-info-border bg-info-subtle p-4">
+            <Info className="h-5 w-5 shrink-0 text-info mt-0.5" aria-hidden="true" />
             <div className="space-y-1">
               <p className="text-sm font-medium text-foreground">Best-effort PDF/A preparation</p>
               <p className="text-xs text-muted-foreground">

@@ -67,13 +67,13 @@ const Status = () => {
 
         {snapshot && (
           <div className="space-y-6">
-            <Card className={overall ? "border-emerald-500/40" : "border-amber-500/40"}>
+            <Card className={overall ? "border-success/40" : "border-warning/40"}>
               <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle className="flex items-center gap-2">
                   {overall ? (
-                    <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                    <CheckCircle2 className="h-5 w-5 text-success" aria-hidden="true" />
                   ) : (
-                    <AlertCircle className="h-5 w-5 text-amber-500" />
+                    <AlertCircle className="h-5 w-5 text-warning" aria-hidden="true" />
                   )}
                   {overall ? "All systems operational" : "Investigating"}
                 </CardTitle>
@@ -114,7 +114,7 @@ const Status = () => {
                 <CardTitle className="flex items-center gap-2 text-base">
                   Security Self-Test
                   {snapshot.rls_self_test?.level === "info" && (
-                    <Badge variant="outline" className="border-emerald-500/40 text-emerald-500">passing</Badge>
+                    <Badge variant="outline" className="border-success/40 text-success">passing</Badge>
                   )}
                   {snapshot.rls_self_test?.level === "error" && (
                     <Badge variant="destructive">failing</Badge>
@@ -132,7 +132,7 @@ const Status = () => {
                       {(snapshot.rls_self_test.meta?.results ?? []).map((r) => (
                         <li key={r.test} className="flex items-center gap-2">
                           {r.passed ? (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-success" aria-hidden="true" />
                           ) : (
                             <AlertCircle className="h-3.5 w-3.5 text-destructive" />
                           )}
@@ -161,7 +161,7 @@ const Status = () => {
 const Row = ({ label, value, warn }: { label: string; value: number; warn?: boolean }) => (
   <div className="flex items-center justify-between">
     <span className="text-muted-foreground">{label}</span>
-    <span className={warn ? "font-mono font-semibold text-amber-500" : "font-mono"}>{value}</span>
+    <span className={warn ? "font-mono font-semibold text-warning" : "font-mono"}>{value}</span>
   </div>
 );
 

@@ -14,7 +14,7 @@ const lanes = [
   },
   {
     title: "Next",
-    color: "bg-amber-500/10 text-amber-500",
+    color: "bg-warning-subtle text-warning",
     items: [
       { name: "Workspaces", desc: "Save tool presets and recent files into named workspaces" },
       { name: "Team sharing", desc: "Share tool links with private team settings" },

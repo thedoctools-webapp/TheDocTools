@@ -197,7 +197,7 @@ export default function Webhooks() {
                         </div>
                         <div className="flex gap-1">
                           <Button size="icon" variant="ghost" onClick={() => toggleActive(h)} title={h.is_active ? "Pause" : "Activate"}>
-                            <div className={`h-2 w-2 rounded-full ${h.is_active ? "bg-green-500" : "bg-muted-foreground"}`} />
+                            <div className={`h-2 w-2 rounded-full ${h.is_active ? "bg-success" : "bg-muted-foreground"}`} aria-hidden="true" />
                           </Button>
                           <Button size="icon" variant="ghost" onClick={() => rotate(h)} title="Rotate secret">
                             <RefreshCw className="h-4 w-4" />

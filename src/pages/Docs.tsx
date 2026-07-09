@@ -82,7 +82,7 @@ const Docs = () => {
             </div>
             {isArchived && (
               <div className="mt-4 flex justify-center">
-                <Badge variant="secondary" className="bg-amber-500/10 text-amber-500">
+                <Badge variant="secondary" className="bg-warning-subtle text-warning">
                   Viewing archived {version.label} | <Link to="/docs" className="underline">switch to current</Link>
                 </Badge>
               </div>
