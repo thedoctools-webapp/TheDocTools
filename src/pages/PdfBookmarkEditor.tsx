@@ -92,7 +92,7 @@ const PdfBookmarkEditor = () => {
                   <Label className="text-xs">Page</Label>
                   <Input type="number" min={1} max={totalPages} value={bm.page} onChange={e => updateBookmark(idx, "page", parseInt(e.target.value) || 1)} />
                 </div>
-                <Button variant="ghost" size="icon" onClick={() => removeBookmark(idx)}><Trash2 className="h-4 w-4" /></Button>
+                <Button variant="ghost" size="icon" aria-label="Remove bookmark" onClick={() => removeBookmark(idx)}><Trash2 className="h-4 w-4" /></Button>
               </div>
             ))}
             <Button variant="outline" size="sm" onClick={addBookmark} className="gap-1"><Plus className="h-3 w-3" /> Add Bookmark</Button>

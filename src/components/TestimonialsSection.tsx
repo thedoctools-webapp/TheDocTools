@@ -148,16 +148,18 @@ const TestimonialsSection = () => {
               size="icon"
               onClick={scrollPrev}
               disabled={!canScrollPrev}
+              aria-label="Previous testimonial"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </Button>
             <Button
               variant="outline"
               size="icon"
               onClick={scrollNext}
               disabled={!canScrollNext}
+              aria-label="Next testimonial"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         </div>

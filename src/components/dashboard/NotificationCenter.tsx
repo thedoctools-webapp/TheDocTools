@@ -17,10 +17,10 @@ const NotificationCenter = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative">
-          <Bell className="h-4 w-4" />
+        <Button variant="ghost" size="icon" className="relative" aria-label={`Notifications${notifications.length > 0 ? ` (${notifications.length} unread)` : ""}`}>
+          <Bell className="h-4 w-4" aria-hidden="true" />
           {notifications.length > 0 && (
-            <Badge className="absolute -right-1 -top-1 h-4 w-4 p-0 text-[10px] flex items-center justify-center">
+            <Badge className="absolute -right-1 -top-1 h-4 w-4 p-0 text-[10px] flex items-center justify-center" aria-hidden="true">
               {notifications.length}
             </Badge>
           )}

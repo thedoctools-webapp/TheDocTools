@@ -198,9 +198,9 @@ const ImageConversionTool = ({
                       {file.status === "error" && <p className="text-xs text-destructive">{file.error}</p>}
                     </div>
                     <div className="flex items-center gap-1">
-                      {file.status === "done" && <Button size="icon" variant="ghost" onClick={() => downloadFile(file)}><Download className="h-4 w-4" /></Button>}
-                      <Button size="icon" variant="ghost" className="text-muted-foreground hover:text-destructive" onClick={() => removeFile(file.id)}>
-                        <Trash2 className="h-4 w-4" />
+                      {file.status === "done" && <Button size="icon" variant="ghost" aria-label={`Download ${file.originalFile.name}`} onClick={() => downloadFile(file)}><Download className="h-4 w-4" aria-hidden="true" /></Button>}
+                      <Button size="icon" variant="ghost" aria-label={`Remove ${file.originalFile.name}`} className="text-muted-foreground hover:text-destructive" onClick={() => removeFile(file.id)}>
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </Button>
                     </div>
                   </motion.div>

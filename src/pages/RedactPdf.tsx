@@ -137,7 +137,7 @@ const RedactPdf = () => {
                   onKeyDown={(e) => e.key === "Enter" && addTerm()}
                   placeholder="Enter text to redact, press Enter"
                 />
-                <Button variant="outline" size="icon" onClick={addTerm}><Plus className="h-4 w-4" /></Button>
+                <Button variant="outline" size="icon" aria-label="Add term" onClick={addTerm}><Plus className="h-4 w-4" /></Button>
               </div>
               {terms.length > 0 && (
                 <div className="flex flex-wrap gap-2 pt-1">
