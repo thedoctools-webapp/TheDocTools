@@ -240,6 +240,50 @@ export const TOOLS: Tool[] = [
     ],
     updatedAt: "2026-07-09",
     indexable: true,
+    content: {
+      status: "gold",
+      hero: {
+        eyebrow: "PDF | Organize",
+        headline: "Combine PDFs into one clean document",
+        subheadline: "Merge contracts, reports, and receipts into a single PDF without uploading. Everything runs in your browser.",
+        valueProps: [
+          "Reorder pages by drag and drop",
+          "Preserves bookmarks and page numbers",
+          "Merge dozens of files in one pass",
+          "Files never leave your device",
+        ],
+      },
+      benefits: [
+        { title: "One attachment instead of many", body: "Send a single, indexed PDF instead of a folder of stray files." },
+        { title: "Order you control", body: "Preview and rearrange every input before you export." },
+        { title: "No third-party servers", body: "The merge runs in WebAssembly on your device. Nothing is uploaded." },
+      ],
+      useCases: [
+        { audience: "Finance", scenario: "Assembling monthly invoices into a single audit packet", outcome: "Ship one PDF instead of ten." },
+        { audience: "HR", scenario: "Combining offer letter, benefits guide, and NDA for a new hire", outcome: "Send one file to countersign." },
+        { audience: "Researchers", scenario: "Merging chapter drafts into a single reviewable document", outcome: "Give reviewers a linear read." },
+      ],
+      bestPractices: [
+        "Rename files before merging so the reorder tiles are easy to scan.",
+        "Compress large PDFs after merging, not before, to preserve quality.",
+      ],
+      warnings: [
+        "Digital signatures on inputs do not carry into the merged file.",
+      ],
+      troubleshooting: [
+        { symptom: "Pages appear in the wrong order", cause: "Files were dropped in alphabetical order rather than reordered.", fix: "Drag tiles to set the intended order before you export." },
+        { symptom: "Merge fails on a large batch", cause: "Browser memory is exhausted.", fix: "Merge in two smaller batches, then combine the results." },
+      ],
+      privacyNote: "Merging runs client-side in your browser. No PDF, page, or byte is transmitted.",
+      accessibilityNote: "Tile reorder is keyboard operable via arrow keys with focused-tile announcements for screen readers.",
+      glossaryRefs: ["pdf"],
+      expandedFaqs: [
+        { q: "Can I merge encrypted PDFs?", a: "Unlock them first with the Unlock PDF tool. Encrypted content streams cannot be re-serialized during merge." },
+      ],
+      cta: { primary: "Combine PDFs now", secondary: "Try Split PDF" },
+      author: "DocTools Editorial",
+      reviewer: "DocTools PDF Engineering",
+    },
   }),
   t({
     id: "split-pdf",
