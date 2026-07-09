@@ -110,31 +110,49 @@
     --shadow-sm: 0 1px 3px 0 hsl(220 40% 10% / 0.06), 0 1px 2px -1px hsl(220 40% 10% / 0.04);
     --shadow-md: 0 4px 12px -2px hsl(220 40% 10% / 0.08), 0 2px 4px -2px hsl(220 40% 10% / 0.04);
     --shadow-lg: 0 12px 32px -8px hsl(220 40% 10% / 0.12), 0 4px 8px -4px hsl(220 40% 10% / 0.06);
+    --shadow-xl: 0 24px 56px -12px hsl(220 40% 10% / 0.18), 0 8px 16px -6px hsl(220 40% 10% / 0.08);
+    --shadow-2xl: 0 40px 96px -20px hsl(220 40% 10% / 0.24), 0 12px 24px -10px hsl(220 40% 10% / 0.10);
     --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.15), 0 8px 28px -6px hsl(var(--primary) / 0.28);
+    --shadow-inner: inset 0 1px 2px 0 hsl(220 40% 10% / 0.06);
 
+    --radius-xs: 0.25rem;
     --radius-sm: 0.5rem;
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
     --radius-xl: 1.5rem;
+    --radius-2xl: 2rem;
+    --radius-full: 9999px;
 
     --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(221 83% 53%));
     --gradient-hero: radial-gradient(1400px 460px at 50% -20%, hsl(217 91% 60% / 0.10), transparent 65%);
     --gradient-surface: linear-gradient(180deg, hsl(var(--surface)), hsl(var(--elevated)));
 
+    /* Motion ladder */
+    --duration-instant: 80ms;
     --duration-fast: 150ms;
     --duration-base: 220ms;
     --duration-slow: 320ms;
+    --duration-slower: 480ms;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    /* Apple spring | single canonical easing for purposeful motion */
     --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --shadow-focus: 0 0 0 3px hsl(var(--ring) / 0.4);
 
+    /* Opacity scale */
+    --opacity-disabled: 0.5;
+    --opacity-muted: 0.7;
+    --opacity-hover: 0.9;
+    --opacity-pressed: 0.85;
+
     /* Z-index scale */
+    --z-base: 0;
     --z-dropdown: 40;
     --z-sticky: 50;
     --z-drawer: 60;
+    --z-overlay: 65;
     --z-modal: 70;
+    --z-popover: 75;
     --z-toast: 80;
     --z-tooltip: 90;
 
@@ -148,29 +166,97 @@
     --text-title-1: 2rem;
     --text-display: 3rem;
 
+    /* Fluid display headings */
+    --text-display-sm: clamp(1.75rem, 1.4rem + 1.8vw, 2.5rem);
+    --text-display-md: clamp(2.25rem, 1.7rem + 2.6vw, 3.5rem);
+    --text-display-lg: clamp(3rem, 2rem + 4vw, 5rem);
+
+    /* Line-height ladder */
+    --leading-tight: 1.15;
+    --leading-snug: 1.3;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.6;
+    --leading-loose: 1.75;
+
+    /* Letter-spacing ladder */
+    --tracking-tighter: -0.03em;
+    --tracking-tight: -0.015em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.02em;
+    --tracking-wider: 0.06em;
+
     /* 4pt spacing scale */
+    --space-0: 0;
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
     --space-4: 1rem;
     --space-5: 1.25rem;
     --space-6: 1.5rem;
+    --space-7: 1.75rem;
     --space-8: 2rem;
     --space-10: 2.5rem;
     --space-12: 3rem;
+    --space-14: 3.5rem;
     --space-16: 4rem;
+    --space-20: 5rem;
 
-    /* Semantic role colors | source of truth. Replaces per-tool hue sprawl.
-       Every ToolDef.colorClass now maps to one of these seven roles.
-       The legacy --tool- tokens remain for any inline consumer that still
-       references them, but new code should use bg-role- and text-role- utilities. */
-    --role-document: 217 91% 60%;   /* PDF and document ops */
-    --role-image: 280 68% 60%;      /* Image conversion, edit, effects */
-    --role-text: 175 70% 45%;       /* Text analysis and processing */
-    --role-data: 38 92% 50%;        /* Word, Excel, PPT, CSV, data */
-    --role-dev: 215 25% 45%;        /* Developer utilities */
-    --role-productivity: 152 60% 45%; /* Calculators, SEO, misc */
-    --role-security: 45 93% 47%;    /* Protect, unlock, redact, hash */
+    /* Semantic status colors */
+    --success: 152 62% 40%;
+    --success-foreground: 0 0% 100%;
+    --success-subtle: 152 62% 94%;
+    --success-border: 152 45% 78%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 26 60% 12%;
+    --warning-subtle: 45 100% 94%;
+    --warning-border: 40 90% 78%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+    --info-subtle: 217 91% 95%;
+    --info-border: 217 80% 82%;
+
+    --danger: 0 78% 55%;
+    --danger-foreground: 0 0% 100%;
+    --danger-subtle: 0 84% 96%;
+    --danger-border: 0 80% 84%;
+
+    /* Semantic role colors + subtle/border/foreground variants */
+    --role-document: 217 91% 60%;
+    --role-document-subtle: 217 91% 95%;
+    --role-document-border: 217 80% 82%;
+    --role-document-foreground: 0 0% 100%;
+
+    --role-image: 280 68% 60%;
+    --role-image-subtle: 280 68% 95%;
+    --role-image-border: 280 55% 82%;
+    --role-image-foreground: 0 0% 100%;
+
+    --role-text: 175 70% 45%;
+    --role-text-subtle: 175 60% 94%;
+    --role-text-border: 175 50% 76%;
+    --role-text-foreground: 0 0% 100%;
+
+    --role-data: 38 92% 50%;
+    --role-data-subtle: 45 100% 94%;
+    --role-data-border: 40 90% 78%;
+    --role-data-foreground: 26 60% 12%;
+
+    --role-dev: 215 25% 45%;
+    --role-dev-subtle: 215 25% 94%;
+    --role-dev-border: 215 20% 78%;
+    --role-dev-foreground: 0 0% 100%;
+
+    --role-productivity: 152 60% 45%;
+    --role-productivity-subtle: 152 60% 94%;
+    --role-productivity-border: 152 45% 78%;
+    --role-productivity-foreground: 0 0% 100%;
+
+    --role-security: 45 93% 47%;
+    --role-security-subtle: 45 100% 94%;
+    --role-security-border: 45 90% 78%;
+    --role-security-foreground: 26 60% 12%;
   }
 
   .dark {
