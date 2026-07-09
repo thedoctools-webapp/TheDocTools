@@ -2,11 +2,13 @@
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Search } from "lucide-react";
+import { Search, SearchX } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { useToolSearch, pushRecentTool } from "@/hooks/useToolSearch";
+import { Button } from "@/components/ui/button";
+import { useToolSearch, pushRecentTool, allSearchableTools } from "@/hooks/useToolSearch";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
+
 
 export default function SearchResults() {
   const [params, setParams] = useSearchParams();
@@ -82,8 +84,39 @@ export default function SearchResults() {
             </section>
           ))}
           {results.length === 0 && (
-            <p className="text-sm text-muted-foreground">No tools match your query. Try a broader keyword.</p>
+            <div className="rounded-xl border border-dashed border-border/60 bg-card/40 p-8 text-center">
+              <SearchX className="mx-auto h-10 w-10 text-muted-foreground/70" aria-hidden="true" />
+              <h2 className="mt-4 text-lg font-semibold text-foreground">
+                {q ? `No tools match "${q}"` : "Start typing to search"}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {q ? "Try a broader keyword, or pick one of the popular tools below." : "Search across 380+ browser-based tools."}
+              </p>
+              <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 text-left">
+                {allSearchableTools.filter((t) => t.isPopular).slice(0, 6).map((t) => {
+                  const Icon = t.icon;
+                  return (
+                    <Link key={t.href} to={t.href} onClick={() => pushRecentTool(t.href)}>
+                      <Card className="p-3 hover:border-primary/40 transition-colors">
+                        <div className="flex items-center gap-2.5">
+                          <div className={`h-8 w-8 rounded-md flex items-center justify-center ${t.colorClass ?? "bg-muted"}`} aria-hidden="true">
+                            <Icon className="h-4 w-4 text-white" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-sm font-medium truncate">{t.title}</div>
+                          </div>
+                        </div>
+                      </Card>
+                    </Link>
+                  );
+                })}
+              </div>
+              <Button asChild variant="outline" className="mt-6">
+                <Link to="/tools">Browse all tools</Link>
+              </Button>
+            </div>
           )}
+
         </div>
       </div>
     </DashboardLayout>
