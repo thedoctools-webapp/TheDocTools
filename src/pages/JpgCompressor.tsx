@@ -109,7 +109,7 @@ const JpgCompressor = () => {
     saveAs(await zip.generateAsync({ type: "blob" }), "compressed-jpgs.zip");
   };
 
-  const clear = () => { setFiles([]); setOutputs([]); setProgress(0); };
+  const clear = () => { setFiles([]); setOutputs([]); setProgress(0); resetDupes(); };
 
   const totalIn = files.reduce((n, f) => n + f.size, 0);
   const totalOut = outputs.reduce((n, o) => n + o.blob.size, 0);
@@ -121,6 +121,7 @@ const JpgCompressor = () => {
           <FileUploadZone accept="image/jpeg,image/jpg" multiple maxFiles={20} maxSizeMB={25} onFilesSelected={handleFiles} label="Drop your JPG images here" />
         ) : (
           <div className="space-y-6">
+            <DuplicateFilesBanner duplicates={duplicates} />
             <Card className="border-border/50 bg-card/50">
               <CardContent className="p-4 space-y-2">
                 {files.map((f, i) => (
