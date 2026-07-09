@@ -264,17 +264,58 @@
     --shadow-sm: 0 1px 3px 0 hsl(0 0% 0% / 0.40), 0 1px 2px -1px hsl(0 0% 0% / 0.30);
     --shadow-md: 0 4px 14px -2px hsl(0 0% 0% / 0.45), 0 2px 4px -2px hsl(0 0% 0% / 0.30);
     --shadow-lg: 0 16px 40px -10px hsl(0 0% 0% / 0.60), 0 6px 12px -4px hsl(0 0% 0% / 0.40);
+    --shadow-xl: 0 24px 60px -12px hsl(0 0% 0% / 0.70), 0 10px 20px -6px hsl(0 0% 0% / 0.45);
+    --shadow-2xl: 0 40px 100px -20px hsl(0 0% 0% / 0.80), 0 16px 32px -10px hsl(0 0% 0% / 0.55);
     --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.30), 0 10px 36px -6px hsl(var(--primary) / 0.40);
+    --shadow-inner: inset 0 1px 2px 0 hsl(0 0% 0% / 0.40);
     --gradient-hero: radial-gradient(1400px 460px at 50% -20%, hsl(217 91% 60% / 0.14), transparent 65%);
+
+    /* Dark-theme status overrides | tuned for legibility on dark surfaces. */
+    --success: 152 55% 55%;
+    --success-subtle: 152 45% 16%;
+    --success-border: 152 40% 30%;
+
+    --warning: 38 92% 60%;
+    --warning-foreground: 26 60% 10%;
+    --warning-subtle: 38 60% 16%;
+    --warning-border: 38 55% 32%;
+
+    --info: 217 91% 68%;
+    --info-subtle: 217 60% 18%;
+    --info-border: 217 55% 34%;
+
+    --danger: 0 78% 62%;
+    --danger-subtle: 0 55% 18%;
+    --danger-border: 0 55% 36%;
 
     /* Dark-theme role overrides | brightened for legibility on dark surfaces. */
     --role-document: 217 91% 68%;
+    --role-document-subtle: 217 60% 18%;
+    --role-document-border: 217 55% 34%;
+
     --role-image: 280 72% 70%;
+    --role-image-subtle: 280 50% 20%;
+    --role-image-border: 280 45% 36%;
+
     --role-text: 175 65% 55%;
+    --role-text-subtle: 175 45% 16%;
+    --role-text-border: 175 40% 30%;
+
     --role-data: 38 92% 60%;
+    --role-data-subtle: 38 60% 16%;
+    --role-data-border: 38 55% 32%;
+
     --role-dev: 215 20% 68%;
+    --role-dev-subtle: 215 20% 20%;
+    --role-dev-border: 215 18% 36%;
+
     --role-productivity: 152 55% 58%;
+    --role-productivity-subtle: 152 45% 16%;
+    --role-productivity-border: 152 40% 30%;
+
     --role-security: 45 90% 58%;
+    --role-security-subtle: 45 55% 16%;
+    --role-security-border: 45 50% 32%;
   }
 }
 
