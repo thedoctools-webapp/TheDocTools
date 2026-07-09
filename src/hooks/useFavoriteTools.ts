@@ -70,7 +70,7 @@ export const useFavoriteTools = () => {
           .eq("user_id", user.id)
           .eq("tool_slug", href);
       } else {
-        await (supabase as any)
+        await supabase
           .from("favorites")
           .insert({ user_id: user.id, tool_slug: href });
       }
