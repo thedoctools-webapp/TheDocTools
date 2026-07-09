@@ -34,12 +34,12 @@ export function useFeatureFlags() {
               .from("feature_flag_overrides")
               .select("flag_slug, is_enabled")
               .eq("user_id", user.id)
-          : Promise.resolve({ data: [] as OverrideRow[] } as any),
+          : Promise.resolve({ data: [] as OverrideRow[] }),
       ]);
 
       const flags = (flagsRes.data ?? []) as unknown as FlagRow[];
       const overrides = new Map<string, boolean>();
-      ((overridesRes as any).data ?? []).forEach((o: OverrideRow) =>
+      ((overridesRes.data ?? []) as OverrideRow[]).forEach((o) =>
         overrides.set(o.flag_slug, o.is_enabled),
       );
 

@@ -35,9 +35,9 @@ export function useDocSpace(spaceSlug = "help") {
         supabase.from("doc_sections").select("id, slug, name, description, sort_order").eq("space_id", space.id).order("sort_order"),
         supabase.from("doc_pages").select("id, slug, title, excerpt, section_id, sort_order").eq("space_id", space.id).eq("status", "published").order("sort_order"),
       ]);
-      const grouped = (secs ?? []).map((s: any) => ({
+      const grouped = (secs ?? []).map((s) => ({
         ...s,
-        pages: (pgs ?? []).filter((p: any) => p.section_id === s.id),
+        pages: (pgs ?? []).filter((p) => p.section_id === s.id),
       })) as DocSection[];
       if (!cancelled) { setSections(grouped); setLoading(false); }
     })();
