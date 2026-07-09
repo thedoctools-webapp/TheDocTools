@@ -344,6 +344,8 @@ export const TOOLS: Tool[] = [
       reviewer: "DocTools PDF Engineering",
     },
   }),
+  t({
+    id: "pdf-to-word",
     slug: "pdf-to-word",
     name: "PDF to Word",
     h1: "Convert PDF to Word online",
