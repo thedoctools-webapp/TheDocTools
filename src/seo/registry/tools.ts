@@ -211,6 +211,8 @@ export const TOOLS: Tool[] = [
       reviewer: "DocTools PDF Engineering",
     },
   }),
+  t({
+    id: "merge-pdf",
     slug: "merge-pdf",
     name: "Merge PDF",
     h1: "Merge PDF files online",
