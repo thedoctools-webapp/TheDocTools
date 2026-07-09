@@ -87,11 +87,16 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SE
       {noindex ? <meta name="robots" content="noindex,nofollow" /> : null}
       <link rel="canonical" href={url} />
 
+      <link rel="alternate" hrefLang="x-default" href={url} />
+      <link rel="alternate" hrefLang="en" href={url} />
+
+      <meta property="og:site_name" content="DocTools" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={url} />
       {ogImage ? <meta property="og:image" content={ogImage} /> : null}
+
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
