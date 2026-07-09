@@ -3,6 +3,7 @@ import { Upload, FileText, Image, AlertCircle, Clipboard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
+import { detectFileKind, kindMatchesAccept } from "@/lib/fileSignature";
 
 interface FileUploadZoneProps {
   accept: string;
@@ -88,9 +89,27 @@ const FileUploadZone = ({
         return;
       }
 
-      onFilesSelected(incoming);
+      // Magic-byte validation: reject files whose real bytes don't match the
+      // accept list (defends against .exe renamed to .pdf, etc.).
+      (async () => {
+        for (const f of incoming) {
+          try {
+            const kind = await detectFileKind(f);
+            if (!kindMatchesAccept(kind, acceptTokens)) {
+              setError(
+                `"${f.name}" is not what it claims to be. The file contents don't match ${humanAccept || "the supported formats"}.`
+              );
+              toast.error("File signature mismatch");
+              return;
+            }
+          } catch {
+            // If we can't read the header, fall through — extension/MIME already passed.
+          }
+        }
+        onFilesSelected(incoming);
+      })();
     },
-    [maxFiles, maxSizeMB, onFilesSelected, matchesAccept, humanAccept]
+    [maxFiles, maxSizeMB, onFilesSelected, matchesAccept, humanAccept, acceptTokens]
   );
 
   const onDrop = useCallback(

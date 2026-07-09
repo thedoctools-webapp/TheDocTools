@@ -4537,6 +4537,14 @@ export type Database = {
         Args: { target_day?: string }
         Returns: undefined
       }
+      run_rls_self_test: {
+        Args: never
+        Returns: {
+          detail: string
+          passed: boolean
+          test_name: string
+        }[]
+      }
     }
     Enums: {
       app_role:
