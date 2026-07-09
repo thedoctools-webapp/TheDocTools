@@ -29,6 +29,7 @@ const QuotesAdmin = lazy(() => import("./pages/admin/QuotesAdmin"));
 const SsoAdmin = lazy(() => import("./pages/admin/SsoAdmin"));
 const DevelopersPortal = lazy(() => import("./pages/Developers"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
+const Dpa = lazy(() => import("./pages/Dpa"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const AllTools = lazy(() => import("./pages/AllTools"));
 const ToolCategoryPage = lazy(() => import("./pages/ToolCategoryPage"));
@@ -999,6 +1000,7 @@ const App = () => (
               <Route path="/admin/sso" element={<AdminRoute><SsoAdmin /></AdminRoute>} />
               <Route path="/developers/api" element={<DevelopersPortal />} />
               <Route path="/embed" element={<EmbedDocs />} />
+              <Route path="/dpa" element={<Dpa />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
