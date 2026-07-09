@@ -1,6 +1,12 @@
 // Client-side error reporter. Writes to `error_reports` for the admin
 // observability tab AND emits a `client.error` analytics event so trends
 // show up in the analytics dashboards without extra plumbing.
+//
+// Bug-fix (P4): the previous payload used a stale schema (`source`, `url`,
+// `user_id`, `user_agent`) that no longer exists on `error_reports`, causing
+// every uncaught error to spam a 400 PGRST204. The current schema is
+// (fingerprint, service, message, stack, metadata, count, ...) with a UNIQUE
+// on fingerprint | so we upsert and let Postgres increment the count.
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "./analytics";
 
@@ -8,13 +14,31 @@ let installed = false;
 let lastSignature = "";
 let lastAt = 0;
 
+async function sha1Hex(input: string): Promise<string> {
+  try {
+    if (typeof crypto !== "undefined" && crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(input));
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("")
+        .slice(0, 16);
+    }
+  } catch {
+    // fall through
+  }
+  // Cheap fallback | not cryptographic, only for dedupe.
+  let h = 0;
+  for (let i = 0; i < input.length; i++) h = (h * 31 + input.charCodeAt(i)) | 0;
+  return `f${Math.abs(h).toString(16)}`.slice(0, 16);
+}
+
 async function report(payload: {
   message: string;
   stack?: string;
   url?: string;
   source?: string;
 }) {
-  // Dedupe: same message within 5s counts once.
+  // Dedupe in-memory: same message within 5s counts once.
   const sig = `${payload.source}:${payload.message}`;
   const now = Date.now();
   if (sig === lastSignature && now - lastAt < 5000) return;
@@ -32,15 +56,31 @@ async function report(payload: {
   }
 
   try {
+    const fingerprint = await sha1Hex(`${payload.source}|${payload.message}`);
+    const url = payload.url ?? (typeof window !== "undefined" ? window.location.href : null);
+    const user_agent = typeof navigator !== "undefined" ? navigator.userAgent : null;
     const { data } = await supabase.auth.getUser();
-    await (supabase as any).from("error_reports").insert({
-      user_id: data.user?.id ?? null,
-      message: payload.message.slice(0, 500),
-      stack: payload.stack?.slice(0, 5000) ?? null,
-      url: payload.url ?? (typeof window !== "undefined" ? window.location.href : null),
-      source: payload.source ?? "window",
-      user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
-    });
+
+    // Upsert on fingerprint so repeated errors bump `count` instead of
+    // returning a 409 unique-violation.
+    await (supabase as any)
+      .from("error_reports")
+      .upsert(
+        {
+          fingerprint,
+          service: "web",
+          message: payload.message.slice(0, 500),
+          stack: payload.stack?.slice(0, 5000) ?? null,
+          metadata: {
+            source: payload.source ?? "window",
+            url,
+            user_agent,
+            user_id: data.user?.id ?? null,
+          },
+          last_seen_at: new Date().toISOString(),
+        },
+        { onConflict: "fingerprint", ignoreDuplicates: false },
+      );
   } catch {
     // never block on reporting
   }

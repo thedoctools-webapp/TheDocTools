@@ -15,9 +15,34 @@ const DiagnosticsOverlay = () => {
 
   if (events.length === 0) return null;
 
-  const copy = () => {
-    navigator.clipboard.writeText(JSON.stringify(events, null, 2));
-    toast.success("Diagnostics copied");
+  // Clipboard API is blocked by the Permissions-Policy in embedded previews
+  // (iframes) | fall back to a hidden textarea + execCommand so the button
+  // never throws NotAllowedError.
+  const copy = async () => {
+    const text = JSON.stringify(events, null, 2);
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error("clipboard-unavailable");
+      }
+      toast.success("Diagnostics copied");
+    } catch {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        toast.success("Diagnostics copied");
+      } catch {
+        toast.error("Copy blocked | select and copy manually");
+      }
+    }
   };
 
   return (
