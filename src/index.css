@@ -213,6 +213,19 @@
       scroll-behavior: auto !important;
     }
   }
+  /* AAA-adjacent: honor OS-level "increase contrast" preference. */
+  @media (prefers-contrast: more) {
+    :root {
+      --border: 220 13% 70%;
+      --muted-foreground: 215 25% 30%;
+      --muted-foreground-2: 215 25% 38%;
+    }
+    .dark {
+      --border: 217 28% 45%;
+      --muted-foreground: 220 15% 88%;
+      --muted-foreground-2: 220 14% 78%;
+    }
+  }
 }
 
 @layer base {
