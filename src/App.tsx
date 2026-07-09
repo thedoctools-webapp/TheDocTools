@@ -398,6 +398,7 @@ const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
 const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
 const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
 const Credits = lazy(() => import("./pages/Credits"));
+const NotificationPreferences = lazy(() => import("./pages/NotificationPreferences"));
 
 
 // Expansion tools - lazy imports
