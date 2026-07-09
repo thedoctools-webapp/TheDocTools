@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/trust.json",
+  "name": "DocTools",
+  "description": "Client-side document tools. Files are processed in the browser and never uploaded to a server for processing.",
+  "contact": {
+    "security": "mailto:security@thedoctools.com",
+    "policy": "/.well-known/security.txt"
+  },
+  "processing": {
+    "location": "client-side (user's browser)",
+    "server_uploads_for_processing": false,
+    "telemetry": "opt-in only"
+  },
+  "auth": {
+    "providers": ["email_password", "google_oauth"],
+    "mfa": "email-verified sessions with server-side role checks"
+  },
+  "controls": {
+    "row_level_security": true,
+    "csp": true,
+    "hmac_signed_webhooks": true,
+    "ssrf_protection": true,
+    "storage_upload_validation": true,
+    "per_user_rate_limits": true
+  },
+  "responsible_disclosure": "/.well-known/security.txt",
+  "maintained_by": "DocTools",
+  "note": "This file lists app-visible controls. It is not a certification or independent audit."
+}
