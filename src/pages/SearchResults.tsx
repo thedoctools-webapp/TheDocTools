@@ -68,8 +68,8 @@ export default function SearchResults() {
                     >
                       <Card className="p-4 hover:border-primary/40 transition-colors h-full">
                         <div className="flex items-start gap-3">
-                          <div className={`h-9 w-9 rounded-md flex items-center justify-center ${t.colorClass ?? "bg-muted"}`}>
-                            <Icon className="h-4 w-4 text-white" />
+                          <div className={`h-9 w-9 rounded-md flex items-center justify-center ${t.colorClass ?? "bg-muted"}`} aria-hidden="true">
+                            <Icon className="h-4 w-4 text-primary-foreground" />
                           </div>
                           <div className="min-w-0">
                             <div className="font-medium truncate">{t.title}</div>
@@ -100,7 +100,7 @@ export default function SearchResults() {
                       <Card className="p-3 hover:border-primary/40 transition-colors">
                         <div className="flex items-center gap-2.5">
                           <div className={`h-8 w-8 rounded-md flex items-center justify-center ${t.colorClass ?? "bg-muted"}`} aria-hidden="true">
-                            <Icon className="h-4 w-4 text-white" />
+                            <Icon className="h-4 w-4 text-primary-foreground" />
                           </div>
                           <div className="min-w-0">
                             <div className="text-sm font-medium truncate">{t.title}</div>

@@ -15,7 +15,7 @@ const CanvasTeaser = () => (
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
         <div>
           <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-success" />
             <span className="text-foreground">New</span>
             <span className="text-muted-foreground">| Canvas workspace</span>
           </div>
@@ -34,7 +34,7 @@ const CanvasTeaser = () => (
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+              <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden="true" />
               Files stay in your browser
             </span>
           </div>

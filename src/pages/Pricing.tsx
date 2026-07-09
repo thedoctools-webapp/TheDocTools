@@ -100,8 +100,8 @@ const Pricing = () => {
               animate={{ opacity: 1, y: 0 }}
               className="text-center"
             >
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-500">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-success-border bg-success-subtle px-3 py-1 text-xs font-semibold text-success">
+                <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
                 Free during beta | every tool, no limits
               </div>
               <h1 className="font-display text-4xl font-bold text-foreground sm:text-5xl">
@@ -123,7 +123,7 @@ const Pricing = () => {
                   >
                     {opt === "monthly" ? "Monthly" : "Yearly"}
                     {opt === "yearly" && (
-                      <span className="ml-1.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-500">
+                      <span className="ml-1.5 rounded-full bg-success-subtle px-1.5 py-0.5 text-[10px] font-semibold text-success">
                         -20%
                       </span>
                     )}

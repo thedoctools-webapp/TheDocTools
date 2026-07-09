@@ -9,9 +9,9 @@ const DuplicateFilesBanner = ({ duplicates }: DuplicateFilesBannerProps) => {
   return (
     <div
       role="status"
-      className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-amber-500"
+      className="flex items-center gap-2 rounded-lg border border-warning-border bg-warning-subtle px-4 py-3 text-sm text-warning"
     >
-      <AlertTriangle className="h-4 w-4 shrink-0" />
+      <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span>
         Duplicate file{duplicates.length > 1 ? "s" : ""} detected: {duplicates.join(", ")}
       </span>
