@@ -785,7 +785,7 @@ export const TOOLS: Tool[] = [
     updatedAt: "2026-07-09",
     indexable: true,
     content: {
-      status: "expanded",
+      status: "gold",
       hero: {
         eyebrow: "Image | Convert",
         headline: "Convert WebP images back to PNG",
@@ -795,14 +795,35 @@ export const TOOLS: Tool[] = [
       benefits: [
         { title: "Compatibility everywhere", body: "PNG is accepted by every legacy tool that has not caught up with WebP yet." },
         { title: "Lossless conversion", body: "No additional quality loss is introduced when decoding WebP to PNG." },
+        { title: "Transparency intact", body: "Alpha channels carry over so overlays and logos keep their masks." },
       ],
       useCases: [
         { audience: "Design teams", scenario: "Importing WebP assets into an older editor", outcome: "PNG that opens without a plugin." },
         { audience: "Print vendors", scenario: "Delivering PNG masters to a printer", outcome: "File ready for the print workflow." },
+        { audience: "Marketing ops", scenario: "Uploading to a CMS that rejects WebP", outcome: "PNG that passes the upload validator." },
+      ],
+      bestPractices: [
+        "Keep the original WebP as your master; PNG files are much larger.",
+        "Batch the conversion when handing off a folder of assets to avoid one-by-one uploads.",
+      ],
+      warnings: [
+        "PNG files can be 5-10x larger than the source WebP; only convert when a downstream tool requires it.",
+      ],
+      troubleshooting: [
+        { symptom: "Output PNG looks pixelated", cause: "The source WebP was already low resolution", fix: "Re-export the source at a higher resolution before converting." },
+        { symptom: "Transparency turned black", cause: "The viewer does not honor the alpha channel", fix: "Open the PNG in an image editor that supports transparency." },
+      ],
+      expandedFaqs: [
+        { q: "Is quality preserved?", a: "PNG is lossless, so no additional quality loss is introduced by this conversion." },
+        { q: "Do animated WebPs convert?", a: "Only the first frame converts to PNG. Use a GIF or APNG tool for animation." },
+        { q: "Can I batch convert?", a: "Yes. Drop multiple WebP files and download the PNGs as a ZIP." },
       ],
       privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      accessibilityNote: "Fully keyboard navigable; drop zones expose ARIA labels and screen-reader status updates.",
+      glossaryRefs: ["webp", "png"],
       cta: { primary: "Convert a WebP now", secondary: "Try PNG to WebP" },
       author: "DocTools Editorial",
+      reviewer: "DocTools Image Engineering",
     },
   }),
   t({
@@ -1069,7 +1090,7 @@ export const TOOLS: Tool[] = [
     updatedAt: "2026-07-09",
     indexable: true,
     content: {
-      status: "expanded",
+      status: "gold",
       hero: {
         eyebrow: "Data | Convert",
         headline: "Export Excel worksheets to CSV",
@@ -1079,14 +1100,35 @@ export const TOOLS: Tool[] = [
       benefits: [
         { title: "Feed any pipeline", body: "CSV is the universal input for databases, BI, and scripting; export cleanly in one step." },
         { title: "Private conversion", body: "Spreadsheets stay on your device, which matters for financial and HR data." },
+        { title: "Encoding aware", body: "Choose UTF-8 or Windows-1252 so downstream systems parse accents and symbols correctly." },
       ],
       useCases: [
         { audience: "Data engineers", scenario: "Loading an Excel export into a warehouse", outcome: "CSV ready for the ingestion job." },
         { audience: "Ops", scenario: "Sharing a sheet with a partner who cannot open XLSX", outcome: "Compatible CSV without a license issue." },
+        { audience: "Finance", scenario: "Handing an accountant a plain-text export", outcome: "CSV that opens in any tool." },
+      ],
+      bestPractices: [
+        "Use UTF-8 unless the receiving system explicitly requires another encoding.",
+        "Quote all fields when values may contain the delimiter or line breaks.",
+      ],
+      warnings: [
+        "Formulas convert to their computed values; the original expressions are not preserved in CSV.",
+      ],
+      troubleshooting: [
+        { symptom: "Numbers show as scientific notation", cause: "The receiving tool auto-formatted a long integer", fix: "Import as text or prefix values with an apostrophe in the source sheet." },
+        { symptom: "Accented characters look garbled", cause: "The consumer expects a different encoding", fix: "Re-export using UTF-8 with BOM or the encoding your consumer requires." },
+      ],
+      expandedFaqs: [
+        { q: "Which sheet is exported?", a: "The active sheet by default; choose another sheet in the tool." },
+        { q: "Are formulas kept?", a: "No. CSV stores values only. Formulas evaluate at export time." },
+        { q: "Can I pick a delimiter?", a: "Yes. Comma, semicolon, tab, and pipe are supported." },
       ],
       privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      accessibilityNote: "Fully keyboard navigable; sheet picker and options expose ARIA labels.",
+      glossaryRefs: ["xlsx", "csv"],
       cta: { primary: "Convert an Excel file now", secondary: "Try CSV to Excel" },
       author: "DocTools Editorial",
+      reviewer: "DocTools Data Engineering",
     },
   }),
   t({
@@ -1117,7 +1159,7 @@ export const TOOLS: Tool[] = [
     updatedAt: "2026-07-09",
     indexable: true,
     content: {
-      status: "expanded",
+      status: "gold",
       hero: {
         eyebrow: "Data | Convert",
         headline: "Turn JSON payloads into Excel workbooks",
@@ -1127,14 +1169,35 @@ export const TOOLS: Tool[] = [
       benefits: [
         { title: "From API to spreadsheet", body: "Turn any API response into a workbook stakeholders can filter and pivot without engineering help." },
         { title: "Private conversion", body: "JSON stays on your device, which matters for API responses containing customer data." },
+        { title: "Type-aware", body: "Numbers, dates, and booleans keep their types so pivot tables and formulas work immediately." },
       ],
       useCases: [
         { audience: "Product managers", scenario: "Sharing an API export with a non-technical team", outcome: "Workbook ready for review and comments." },
         { audience: "QA", scenario: "Comparing JSON test payloads in a spreadsheet", outcome: "Tabular diffs instead of raw JSON." },
+        { audience: "Analysts", scenario: "Loading a webhook payload into Excel", outcome: "Filterable table without a scripting step." },
+      ],
+      bestPractices: [
+        "Preview the sheet before downloading to confirm the flattening matches the schema you expect.",
+        "For very large arrays, split the JSON into batches so Excel opens the file smoothly.",
+      ],
+      warnings: [
+        "Deeply nested arrays may produce very wide sheets; consider a raw export if you need to preserve structure.",
+      ],
+      troubleshooting: [
+        { symptom: "Dates come in as text", cause: "The source JSON stored dates as strings", fix: "Format the column as date in Excel or pre-parse to ISO 8601 in the source." },
+        { symptom: "Too many columns after flattening", cause: "The JSON contains deeply nested objects", fix: "Export as raw JSON in one column or pre-flatten a subset in your source." },
+      ],
+      expandedFaqs: [
+        { q: "Are nested objects flattened?", a: "Yes. Nested objects flatten to dot-notation columns unless you export as raw." },
+        { q: "How big can the JSON be?", a: "Files up to about 50 MB convert comfortably in the browser; larger files may need a batching approach." },
+        { q: "Are arrays turned into rows?", a: "Top-level arrays become rows; nested arrays either flatten to columns or serialize as text." },
       ],
       privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      accessibilityNote: "Fully keyboard navigable; preview table exposes ARIA labels and screen-reader summaries.",
+      glossaryRefs: ["json", "xlsx"],
       cta: { primary: "Convert JSON now", secondary: "Try CSV to Excel" },
       author: "DocTools Editorial",
+      reviewer: "DocTools Data Engineering",
     },
   }),
   t({

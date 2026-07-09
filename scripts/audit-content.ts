@@ -101,11 +101,26 @@ function jaccard(a: Set<string>, b: Set<string>): number {
 const rows = TOOLS.map(score);
 const failures: string[] = [];
 const warnings: string[] = [];
-for (const r of rows) {
+const NOW = Date.now();
+const DAY = 86_400_000;
+const STALE_WARN_DAYS = 180; // quarterly re-review target
+const STALE_FAIL_DAYS = 365; // D+365 hard cap
+const staleReport: string[] = ["# Stale content (updatedAt age)", "", `Warn >= ${STALE_WARN_DAYS} days, fail >= ${STALE_FAIL_DAYS} days.`, ""];
+for (const t of TOOLS) {
+  const r = rows.find((x) => x.id === t.id)!;
   if (r.forbidden.length) failures.push(`${r.id}: forbidden phrase ${r.forbidden.join(", ")}`);
   if (r.indexable && !r.privacyOk) failures.push(`${r.id}: indexable without privacy marker`);
   if (r.indexable && r.status === "seed") warnings.push(`${r.id}: indexable while status=seed (roadmap promotion pending)`);
+  const ageDays = Math.floor((NOW - new Date(t.updatedAt).getTime()) / DAY);
+  if (t.indexable && r.status === "gold" && ageDays >= STALE_FAIL_DAYS) {
+    failures.push(`${t.id}: gold content stale (${ageDays}d old, cap ${STALE_FAIL_DAYS}d)`);
+  } else if (t.indexable && r.status === "gold" && ageDays >= STALE_WARN_DAYS) {
+    warnings.push(`${t.id}: gold content approaching stale (${ageDays}d old, target re-review by ${STALE_FAIL_DAYS}d)`);
+    staleReport.push(`- ${t.id} | ${ageDays}d old | updatedAt=${t.updatedAt}`);
+  }
 }
+writeFileSync(`${OUT}/stale.md`, staleReport.join("\n"));
+
 
 // ---------- Scorecard ----------
 const total = rows.length;
