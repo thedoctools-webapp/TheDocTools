@@ -6,13 +6,16 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Switch } from "@/components/ui/switch";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { User, Mail, FileText } from "lucide-react";
+import { useTelemetryConsent } from "@/hooks/useTelemetryConsent";
+import { User, Mail, FileText, BarChart3 } from "lucide-react";
 
 const Profile = () => {
   const { profile, user, updateProfile } = useAuth();
+  const { state: telemetryState, grant, deny } = useTelemetryConsent();
   const [fullName, setFullName] = useState("");
   const [bio, setBio] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
@@ -121,9 +124,37 @@ const Profile = () => {
                   </Button>
                 </form>
               </CardContent>
-            </Card>
-          </motion.div>
-        </div>
+          </Card>
+
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <BarChart3 className="h-4 w-4" /> Privacy & analytics
+              </CardTitle>
+              <CardDescription>
+                Files are always processed in your browser. This toggle only controls anonymous usage counts (tool name, success/error, duration).
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-center justify-between rounded-lg border border-border/60 bg-muted/30 p-4">
+                <div className="min-w-0 pr-4">
+                  <p className="text-sm font-medium">Share anonymous usage analytics</p>
+                  <p className="text-xs text-muted-foreground">
+                    {telemetryState === "granted" && "Enabled | thanks for helping us prioritize fixes."}
+                    {telemetryState === "denied" && "Disabled | nothing is sent."}
+                    {telemetryState === undefined && "Not decided yet."}
+                  </p>
+                </div>
+                <Switch
+                  checked={telemetryState === "granted"}
+                  onCheckedChange={(v) => (v ? grant() : deny())}
+                  aria-label="Toggle analytics"
+                />
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </div>
       </main>
       <Footer />
     </div>
