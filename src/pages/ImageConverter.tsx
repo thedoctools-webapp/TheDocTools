@@ -313,6 +313,7 @@ const ImageConverter = () => {
           />
         ) : (
           <div className="space-y-4">
+            <DuplicateFilesBanner duplicates={duplicates} />
             {/* File List */}
             <div className="grid gap-3 sm:grid-cols-2">
               <AnimatePresence mode="popLayout">
