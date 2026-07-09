@@ -8,6 +8,8 @@ import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -17,13 +19,22 @@ const JpgToPdf = () => {
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<Uint8Array | null>(null);
   const { run } = useToolRun("JPG to PDF");
+  const { duplicates, check } = useDuplicateDetector();
 
   const handleFilesSelected = useCallback((newFiles: File[]) => {
-    setFiles((prev) => [...prev, ...newFiles]);
-  }, []);
+    setFiles((prev) => {
+      const next = [...prev, ...newFiles];
+      check(next);
+      return next;
+    });
+  }, [check]);
 
   const handleRemove = (index: number) => {
-    setFiles((prev) => prev.filter((_, i) => i !== index));
+    setFiles((prev) => {
+      const next = prev.filter((_, i) => i !== index);
+      check(next);
+      return next;
+    });
   };
 
   const handleConvert = async () => {
@@ -67,6 +78,7 @@ const JpgToPdf = () => {
           />
           {files.length > 0 && (
             <>
+              <DuplicateFilesBanner duplicates={duplicates} />
               <div className="flex flex-col gap-2">
                 {files.map((file, i) => (
                   <div key={`${file.name}-${i}`} className="flex items-center gap-3 rounded-xl border bg-card p-3">
