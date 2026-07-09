@@ -13,6 +13,7 @@ import SkipToContent from "@/components/SkipToContent";
 import ShortcutsOverlay from "@/components/ShortcutsOverlay";
 import TelemetryConsentBanner from "@/components/TelemetryConsentBanner";
 import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
+import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
 // Eager load the main page
