@@ -54,7 +54,7 @@ export default function TeamBilling() {
           .order("created_at", { ascending: false })
           .limit(1)
           .maybeSingle(),
-        supabase.from("plans").select("id, name, price_cents, currency, interval").eq("is_active", true).order("price_cents"),
+        supabase.from("plans").select("id, name, price_monthly_cents, currency").eq("is_active", true).order("price_cents"),
       ]);
       setSub((s as Sub) ?? null);
       setPlans((p as Plan[]) ?? []);
@@ -108,7 +108,7 @@ export default function TeamBilling() {
                       <div className="text-2xl font-bold">{plan?.name ?? "Free"}</div>
                       {plan?.price_cents != null && (
                         <div className="text-sm text-muted-foreground">
-                          ${(plan.price_cents / 100).toFixed(2)} {plan.currency?.toUpperCase() ?? "USD"} / {plan.interval ?? "month"}
+                          ${(plan.price_monthly_cents / 100).toFixed(2)} {plan.currency?.toUpperCase() ?? "USD"} / {"month"}
                         </div>
                       )}
                     </div>
@@ -162,7 +162,7 @@ export default function TeamBilling() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base">Available team plans</CardTitle>
-                  <CardDescription>Prices are per seat, per {plans[0]?.interval ?? "month"}.</CardDescription>
+                  <CardDescription>Prices are per seat, per {"month"}.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {plans.length === 0 ? (
@@ -174,8 +174,8 @@ export default function TeamBilling() {
                           <div>
                             <div className="font-medium">{p.name}</div>
                             <div className="text-xs text-muted-foreground">
-                              {p.price_cents != null
-                                ? `$${(p.price_cents / 100).toFixed(2)} ${(p.currency ?? "usd").toUpperCase()} / ${p.interval ?? "month"}`
+                              {p.price_monthly_cents != null
+                                ? `$${(p.price_monthly_cents / 100).toFixed(2)} ${(p.currency ?? "usd").toUpperCase()} / ${"month"}`
                                 : "Custom"}
                             </div>
                           </div>
