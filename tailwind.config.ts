@@ -94,6 +94,21 @@ export default {
       },
       transitionTimingFunction: {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
+        apple: "var(--ease-apple)",
+        "in-out-soft": "var(--ease-in-out)",
+      },
+      transitionDuration: {
+        fast: "var(--duration-fast)",
+        base: "var(--duration-base)",
+        slow: "var(--duration-slow)",
+      },
+      zIndex: {
+        dropdown: "40",
+        sticky: "50",
+        drawer: "60",
+        modal: "70",
+        toast: "80",
+        tooltip: "90",
       },
       keyframes: {
         "accordion-down": {
