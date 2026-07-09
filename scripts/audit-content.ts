@@ -106,20 +106,42 @@ const DAY = 86_400_000;
 const STALE_WARN_DAYS = 180; // quarterly re-review target
 const STALE_FAIL_DAYS = 365; // D+365 hard cap
 const staleReport: string[] = ["# Stale content (updatedAt age)", "", `Warn >= ${STALE_WARN_DAYS} days, fail >= ${STALE_FAIL_DAYS} days.`, ""];
+interface StaleEntry {
+  id: string;
+  ageDays: number;
+  updatedAt: string;
+  status: string;
+  categoryId: string;
+  level: "warn" | "fail";
+  url: string;
+}
+const staleJson: StaleEntry[] = [];
 for (const t of TOOLS) {
   const r = rows.find((x) => x.id === t.id)!;
   if (r.forbidden.length) failures.push(`${r.id}: forbidden phrase ${r.forbidden.join(", ")}`);
   if (r.indexable && !r.privacyOk) failures.push(`${r.id}: indexable without privacy marker`);
   if (r.indexable && r.status === "seed") warnings.push(`${r.id}: indexable while status=seed (roadmap promotion pending)`);
   const ageDays = Math.floor((NOW - new Date(t.updatedAt).getTime()) / DAY);
+  const url = `/tools/${t.categoryId}/${t.slug}`;
   if (t.indexable && r.status === "gold" && ageDays >= STALE_FAIL_DAYS) {
     failures.push(`${t.id}: gold content stale (${ageDays}d old, cap ${STALE_FAIL_DAYS}d)`);
+    staleJson.push({ id: t.id, ageDays, updatedAt: t.updatedAt, status: r.status, categoryId: t.categoryId, level: "fail", url });
   } else if (t.indexable && r.status === "gold" && ageDays >= STALE_WARN_DAYS) {
     warnings.push(`${t.id}: gold content approaching stale (${ageDays}d old, target re-review by ${STALE_FAIL_DAYS}d)`);
     staleReport.push(`- ${t.id} | ${ageDays}d old | updatedAt=${t.updatedAt}`);
+    staleJson.push({ id: t.id, ageDays, updatedAt: t.updatedAt, status: r.status, categoryId: t.categoryId, level: "warn", url });
   }
 }
 writeFileSync(`${OUT}/stale.md`, staleReport.join("\n"));
+writeFileSync(
+  `${OUT}/stale.json`,
+  JSON.stringify(
+    { generatedAt: new Date().toISOString(), warnDays: STALE_WARN_DAYS, failDays: STALE_FAIL_DAYS, entries: staleJson },
+    null,
+    2,
+  ),
+);
+
 
 
 // ---------- Scorecard ----------
