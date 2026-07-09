@@ -12,6 +12,8 @@ import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToolRun } from "@/hooks/useToolRun";
 import { runBatch } from "@/lib/batchProcess";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { toast } from "sonner";
 
 const formatBytes = (bytes: number) => {
@@ -50,10 +52,16 @@ const RemoveImageMetadata = () => {
   const [currentName, setCurrentName] = useState("");
   const [outputs, setOutputs] = useState<OutItem[]>([]);
 
+  const { duplicates, check } = useDuplicateDetector();
+
   const handleFiles = useCallback((selected: File[]) => {
-    setFiles((prev) => [...prev, ...selected]);
+    setFiles((prev) => {
+      const next = [...prev, ...selected];
+      check(next);
+      return next;
+    });
     setOutputs([]);
-  }, []);
+  }, [check]);
 
   const removeFile = (idx: number) => setFiles((prev) => prev.filter((_, i) => i !== idx));
 
@@ -104,6 +112,7 @@ const RemoveImageMetadata = () => {
           <FileUploadZone accept="image/*" multiple maxFiles={20} maxSizeMB={25} onFilesSelected={handleFiles} label="Drop your images here" sublabel="Removes EXIF, GPS, camera data and more" />
         ) : (
           <div className="space-y-6">
+            <DuplicateFilesBanner duplicates={duplicates} />
             <Card className="border-border/50 bg-card/50">
               <CardContent className="p-4 space-y-2">
                 {files.map((f, i) => (
