@@ -30,6 +30,7 @@ const layouts: Layout[] = [
 
 const PhotoCollage = () => {
   const { run } = useToolRun("photo-collage");
+  const { duplicates, check } = useDuplicateDetector();
   const [images, setImages] = useState<{ file: File; url: string }[]>([]);
   const [layout, setLayout] = useState<Layout>(layouts[2]);
   const [gap, setGap] = useState(8);
@@ -39,8 +40,12 @@ const PhotoCollage = () => {
 
   const handleFiles = useCallback((files: File[]) => {
     const newImages = files.map((f) => ({ file: f, url: URL.createObjectURL(f) }));
-    setImages((prev) => [...prev, ...newImages].slice(0, 9));
-  }, []);
+    setImages((prev) => {
+      const next = [...prev, ...newImages].slice(0, 9);
+      check(next.map((i) => i.file));
+      return next;
+    });
+  }, [check]);
 
   const removeImage = (index: number) => {
     setImages((prev) => {
