@@ -991,6 +991,51 @@ export type Database = {
           },
         ]
       }
+      changelog_entries: {
+        Row: {
+          body_mdx: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          items: Json
+          released_at: string | null
+          sort_order: number
+          status: string
+          tag: string
+          title: string
+          updated_at: string
+          version: string
+        }
+        Insert: {
+          body_mdx?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          items?: Json
+          released_at?: string | null
+          sort_order?: number
+          status?: string
+          tag?: string
+          title: string
+          updated_at?: string
+          version: string
+        }
+        Update: {
+          body_mdx?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          items?: Json
+          released_at?: string | null
+          sort_order?: number
+          status?: string
+          tag?: string
+          title?: string
+          updated_at?: string
+          version?: string
+        }
+        Relationships: []
+      }
       coupons: {
         Row: {
           code: string
