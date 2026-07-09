@@ -20,6 +20,7 @@ import Index from "./pages/Index";
 
 // Lazy load all other pages
 const NotFound = lazy(() => import("./pages/NotFound"));
+const InviteAccept = lazy(() => import("./pages/InviteAccept"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const AllTools = lazy(() => import("./pages/AllTools"));
 const ToolCategoryPage = lazy(() => import("./pages/ToolCategoryPage"));
@@ -981,6 +982,7 @@ const App = () => (
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
               <Route path="/admin/debug" element={<AdminRoute><AdminDebug /></AdminRoute>} />
 
+              <Route path="/invite/:token" element={<InviteAccept />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
