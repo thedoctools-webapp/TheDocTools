@@ -14,7 +14,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "test:e2e:install": "playwright install chromium"
+    "test:e2e:install": "playwright install chromium",
+    "size": "size-limit",
+    "tokens:ratchet": "tsx scripts/design-token-ratchet.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
