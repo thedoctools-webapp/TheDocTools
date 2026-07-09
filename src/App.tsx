@@ -409,6 +409,7 @@ const Referral = lazy(() => import("./pages/Referral"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
 const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
 const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
+const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const Credits = lazy(() => import("./pages/Credits"));
 const NotificationPreferences = lazy(() => import("./pages/NotificationPreferences"));
 
@@ -1067,6 +1068,7 @@ const App = () => (
               <Route path="/admin/blog-calendar" element={<AdminRoute><AdminBlogCalendar /></AdminRoute>} />
               <Route path="/admin/ai/models" element={<AdminRoute><AdminAiModels /></AdminRoute>} />
               <Route path="/admin/ai/prompts" element={<AdminRoute><AdminAiPrompts /></AdminRoute>} />
+              <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
               <Route path="/credits" element={<Credits />} />
               <Route path="/notifications/preferences" element={<NotificationPreferences />} />
               <Route path="/referral" element={<Referral />} />
