@@ -2,11 +2,13 @@
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Search } from "lucide-react";
+import { Search, SearchX } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { useToolSearch, pushRecentTool } from "@/hooks/useToolSearch";
+import { Button } from "@/components/ui/button";
+import { useToolSearch, pushRecentTool, allSearchableTools } from "@/hooks/useToolSearch";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
+
 
 export default function SearchResults() {
   const [params, setParams] = useSearchParams();
