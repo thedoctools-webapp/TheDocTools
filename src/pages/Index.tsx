@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -19,29 +19,13 @@ import HealthCheckStrip from "@/components/HealthCheckStrip";
 import SEOHead from "@/components/SEOHead";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { prefetchPopularTools } from "@/lib/prefetch";
-const CommandPalette = lazy(() => import("@/components/CommandPalette"));
 
 const Index = () => {
   const [params] = useSearchParams();
   const categoryParam = params.get("category") ?? "all";
   const [activeFilter, setActiveFilter] = useState(categoryParam);
-  const [paletteReady, setPaletteReady] = useState(false);
 
-  useEffect(() => {
-    const arm = () => setPaletteReady(true);
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") arm();
-    };
-    window.addEventListener("keydown", onKey);
-    const ric = (window as any).requestIdleCallback
-      ? (window as any).requestIdleCallback(arm, { timeout: 2500 })
-      : window.setTimeout(arm, 2000);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      if ((window as any).cancelIdleCallback) (window as any).cancelIdleCallback(ric);
-      else clearTimeout(ric);
-    };
-  }, []);
+  // Palette now mounted globally in App.tsx (R11) | no per-page arming here.
 
   useEffect(() => {
     setActiveFilter(categoryParam);
@@ -97,11 +81,6 @@ const Index = () => {
     <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead title={seo.title} description={seo.description} canonical={`${SITE_ORIGIN}/`} jsonLd={jsonLd} />
       <Header />
-      {paletteReady && (
-        <Suspense fallback={null}>
-          <CommandPalette />
-        </Suspense>
-      )}
       <main id="main" className="flex-1">
         <HeroSection />
         <HealthCheckStrip />

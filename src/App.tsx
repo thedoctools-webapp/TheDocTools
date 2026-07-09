@@ -14,6 +14,7 @@ import ShortcutsOverlay from "@/components/ShortcutsOverlay";
 import TelemetryConsentBanner from "@/components/TelemetryConsentBanner";
 import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
+import GlobalCommandPalette from "@/components/GlobalCommandPalette";
 const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
 // Eager load the main page
@@ -523,6 +524,7 @@ const App = () => (
         <AuthProvider>
           <SkipToContent />
           <ShortcutsOverlay />
+          <GlobalCommandPalette />
           <TelemetryConsentBanner />
           <SeoOverrides />
           <Suspense fallback={<PageSkeleton />}>
