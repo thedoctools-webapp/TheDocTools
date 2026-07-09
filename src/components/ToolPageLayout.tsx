@@ -25,11 +25,12 @@ interface ToolPageLayoutProps {
 const cssVarFromClass = (colorClass: string) =>
   `--${colorClass.replace("bg-", "")}`;
 
-const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children }: ToolPageLayoutProps) => {
+const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, toolId }: ToolPageLayoutProps) => {
   const { pathname } = useLocation();
   const seo = getPageSEO(pathname);
   const cssVar = cssVarFromClass(colorClass);
   const url = `${SITE_ORIGIN}${pathname}`;
+  const registryTool = toolId ? TOOL_MAP[toolId] : undefined;
 
   useEffect(() => {
     trackToolUsage(title);
