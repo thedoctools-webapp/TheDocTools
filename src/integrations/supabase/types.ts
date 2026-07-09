@@ -4480,6 +4480,7 @@ export type Database = {
         Returns: Json
       }
       get_public_config: { Args: { _key: string }; Returns: Json }
+      get_public_status_snapshot: { Args: never; Returns: Json }
       has_permission: {
         Args: { _slug: string; _user_id: string }
         Returns: boolean
@@ -4545,6 +4546,7 @@ export type Database = {
           test_name: string
         }[]
       }
+      run_rls_self_test_service: { Args: never; Returns: undefined }
     }
     Enums: {
       app_role:
