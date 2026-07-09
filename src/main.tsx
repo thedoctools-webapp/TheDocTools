@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "next-themes";
+import { PreferencesProvider } from "@/contexts/PreferencesContext";
 import { HelmetProvider } from "react-helmet-async";
 import { MotionConfig } from "framer-motion";
 import App from "./App.tsx";
@@ -49,9 +50,11 @@ try {
   createRoot(rootEl).render(
     <HelmetProvider>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <MotionConfig reducedMotion="user">
-          <App />
-        </MotionConfig>
+        <PreferencesProvider>
+          <MotionConfig reducedMotion="user">
+            <App />
+          </MotionConfig>
+        </PreferencesProvider>
       </ThemeProvider>
     </HelmetProvider>
   );
