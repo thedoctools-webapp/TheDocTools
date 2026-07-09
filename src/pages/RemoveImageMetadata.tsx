@@ -112,6 +112,7 @@ const RemoveImageMetadata = () => {
           <FileUploadZone accept="image/*" multiple maxFiles={20} maxSizeMB={25} onFilesSelected={handleFiles} label="Drop your images here" sublabel="Removes EXIF, GPS, camera data and more" />
         ) : (
           <div className="space-y-6">
+            <DuplicateFilesBanner duplicates={duplicates} />
             <Card className="border-border/50 bg-card/50">
               <CardContent className="p-4 space-y-2">
                 {files.map((f, i) => (
