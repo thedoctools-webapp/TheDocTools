@@ -53,15 +53,73 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         role: {
-          document: "hsl(var(--role-document))",
-          image: "hsl(var(--role-image))",
-          text: "hsl(var(--role-text))",
-          data: "hsl(var(--role-data))",
-          dev: "hsl(var(--role-dev))",
-          productivity: "hsl(var(--role-productivity))",
-          security: "hsl(var(--role-security))",
+          document: {
+            DEFAULT: "hsl(var(--role-document))",
+            subtle: "hsl(var(--role-document-subtle))",
+            border: "hsl(var(--role-document-border))",
+            foreground: "hsl(var(--role-document-foreground))",
+          },
+          image: {
+            DEFAULT: "hsl(var(--role-image))",
+            subtle: "hsl(var(--role-image-subtle))",
+            border: "hsl(var(--role-image-border))",
+            foreground: "hsl(var(--role-image-foreground))",
+          },
+          text: {
+            DEFAULT: "hsl(var(--role-text))",
+            subtle: "hsl(var(--role-text-subtle))",
+            border: "hsl(var(--role-text-border))",
+            foreground: "hsl(var(--role-text-foreground))",
+          },
+          data: {
+            DEFAULT: "hsl(var(--role-data))",
+            subtle: "hsl(var(--role-data-subtle))",
+            border: "hsl(var(--role-data-border))",
+            foreground: "hsl(var(--role-data-foreground))",
+          },
+          dev: {
+            DEFAULT: "hsl(var(--role-dev))",
+            subtle: "hsl(var(--role-dev-subtle))",
+            border: "hsl(var(--role-dev-border))",
+            foreground: "hsl(var(--role-dev-foreground))",
+          },
+          productivity: {
+            DEFAULT: "hsl(var(--role-productivity))",
+            subtle: "hsl(var(--role-productivity-subtle))",
+            border: "hsl(var(--role-productivity-border))",
+            foreground: "hsl(var(--role-productivity-foreground))",
+          },
+          security: {
+            DEFAULT: "hsl(var(--role-security))",
+            subtle: "hsl(var(--role-security-subtle))",
+            border: "hsl(var(--role-security-border))",
+            foreground: "hsl(var(--role-security-foreground))",
+          },
         },
-        // Legacy `tool.*` color namespace removed. All consumers now use `role.*`.
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+          subtle: "hsl(var(--success-subtle))",
+          border: "hsl(var(--success-border))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+          subtle: "hsl(var(--warning-subtle))",
+          border: "hsl(var(--warning-border))",
+        },
+        info: {
+          DEFAULT: "hsl(var(--info))",
+          foreground: "hsl(var(--info-foreground))",
+          subtle: "hsl(var(--info-subtle))",
+          border: "hsl(var(--info-border))",
+        },
+        danger: {
+          DEFAULT: "hsl(var(--danger))",
+          foreground: "hsl(var(--danger-foreground))",
+          subtle: "hsl(var(--danger-subtle))",
+          border: "hsl(var(--danger-border))",
+        },
 
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
