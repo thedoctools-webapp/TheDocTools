@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import RouteSkeleton from "@/components/RouteSkeleton";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { TenantProvider } from "@/contexts/TenantContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AdminRoute from "@/components/AdminRoute";
 import SeoOverrides from "@/components/SeoOverrides";
@@ -570,6 +571,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AuthProvider>
+          <TenantProvider>
           <SkipToContent />
           <ShortcutsOverlay />
           <GlobalCommandPalette />
@@ -1075,6 +1077,7 @@ const App = () => (
             </RouteErrorBoundary>
           </Suspense>
           <DiagnosticsOverlay />
+          </TenantProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
