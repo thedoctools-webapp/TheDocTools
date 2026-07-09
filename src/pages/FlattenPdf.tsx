@@ -10,12 +10,14 @@ import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import FAQSection from "@/components/FAQSection";
 import { useToolRun } from "@/hooks/useToolRun";
 import { runBatch } from "@/lib/batchProcess";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
 import { toast } from "sonner";
 
 type Stage = "upload" | "processing" | "done";
 
 const FlattenPdf = () => {
   const { run } = useToolRun("flatten-pdf");
+  const { check } = useDuplicateDetector();
   const [files, setFiles] = useState<File[]>([]);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -24,6 +26,7 @@ const FlattenPdf = () => {
 
   const handleFilesSelected = async (incoming: File[]) => {
     if (incoming.length === 0) return;
+    await check(incoming);
     setFiles(incoming);
     setStage("processing");
     setProgress(0);
