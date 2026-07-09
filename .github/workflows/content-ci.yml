@@ -1,0 +1,36 @@
+name: content-ci
+
+on:
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  typecheck-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: TypeScript build check
+        run: bunx tsgo --noEmit
+
+      - name: Content audit (hard fails on forbidden phrases / stale gold)
+        run: bun scripts/audit-content.ts
+
+      - name: Glossary parity
+        run: bun scripts/audit-glossary.ts
+
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-audit-reports
+          path: docs/content/reports/*
+          if-no-files-found: warn
