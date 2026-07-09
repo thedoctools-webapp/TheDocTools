@@ -785,7 +785,7 @@ export const TOOLS: Tool[] = [
     updatedAt: "2026-07-09",
     indexable: true,
     content: {
-      status: "expanded",
+      status: "gold",
       hero: {
         eyebrow: "Image | Convert",
         headline: "Convert WebP images back to PNG",
@@ -795,14 +795,35 @@ export const TOOLS: Tool[] = [
       benefits: [
         { title: "Compatibility everywhere", body: "PNG is accepted by every legacy tool that has not caught up with WebP yet." },
         { title: "Lossless conversion", body: "No additional quality loss is introduced when decoding WebP to PNG." },
+        { title: "Transparency intact", body: "Alpha channels carry over so overlays and logos keep their masks." },
       ],
       useCases: [
         { audience: "Design teams", scenario: "Importing WebP assets into an older editor", outcome: "PNG that opens without a plugin." },
         { audience: "Print vendors", scenario: "Delivering PNG masters to a printer", outcome: "File ready for the print workflow." },
+        { audience: "Marketing ops", scenario: "Uploading to a CMS that rejects WebP", outcome: "PNG that passes the upload validator." },
+      ],
+      bestPractices: [
+        "Keep the original WebP as your master; PNG files are much larger.",
+        "Batch the conversion when handing off a folder of assets to avoid one-by-one uploads.",
+      ],
+      warnings: [
+        "PNG files can be 5-10x larger than the source WebP; only convert when a downstream tool requires it.",
+      ],
+      troubleshooting: [
+        { problem: "Output PNG looks pixelated", cause: "The source WebP was already low resolution", fix: "Re-export the source at a higher resolution before converting." },
+        { problem: "Transparency turned black", cause: "The viewer does not honor the alpha channel", fix: "Open the PNG in an image editor that supports transparency." },
+      ],
+      expandedFaqs: [
+        { q: "Is quality preserved?", a: "PNG is lossless, so no additional quality loss is introduced by this conversion." },
+        { q: "Do animated WebPs convert?", a: "Only the first frame converts to PNG. Use a GIF or APNG tool for animation." },
+        { q: "Can I batch convert?", a: "Yes. Drop multiple WebP files and download the PNGs as a ZIP." },
       ],
       privacyNote: "Conversion runs locally in your browser. Nothing is uploaded.",
+      accessibilityNote: "Fully keyboard navigable; drop zones expose ARIA labels and screen-reader status updates.",
+      glossaryRefs: ["webp", "png"],
       cta: { primary: "Convert a WebP now", secondary: "Try PNG to WebP" },
       author: "DocTools Editorial",
+      reviewer: "DocTools Image Engineering",
     },
   }),
   t({
