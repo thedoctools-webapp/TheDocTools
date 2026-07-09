@@ -45,6 +45,7 @@ const compressJpg = async (file: File, quality: number): Promise<Blob> => {
 
 const JpgCompressor = () => {
   const { run } = useToolRun("jpg-compressor");
+  const { duplicates, check, reset: resetDupes } = useDuplicateDetector();
   const [files, setFiles] = useState<File[]>([]);
   const [quality, setQuality] = useState(75);
   const [processing, setProcessing] = useState(false);
@@ -53,11 +54,19 @@ const JpgCompressor = () => {
   const [outputs, setOutputs] = useState<OutItem[]>([]);
 
   const handleFiles = useCallback((selected: File[]) => {
-    setFiles((prev) => [...prev, ...selected]);
+    setFiles((prev) => {
+      const next = [...prev, ...selected];
+      check(next);
+      return next;
+    });
     setOutputs([]);
-  }, []);
+  }, [check]);
 
-  const removeFile = (idx: number) => setFiles((prev) => prev.filter((_, i) => i !== idx));
+  const removeFile = (idx: number) => setFiles((prev) => {
+    const next = prev.filter((_, i) => i !== idx);
+    check(next);
+    return next;
+  });
 
   const compress = useCallback(async () => {
     if (!files.length) return;
