@@ -577,7 +577,7 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
         ];
         const search = (inp.search || "").toLowerCase();
         const filtered = search ? emojis.filter(e => e.n.includes(search)) : emojis;
-        const items = filtered.map(e => `<button onclick="navigator.clipboard.writeText('${e.e}')" class="text-3xl p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded cursor-pointer" title="${e.n}">${e.e}</button>`).join("");
+        const items = filtered.map(e => `<button onclick="navigator.clipboard.writeText('${e.e}')" class="text-3xl p-2 hover:bg-accent rounded cursor-pointer" title="${e.n}">${e.e}</button>`).join("");
         return { html: `<div class="grid grid-cols-6 sm:grid-cols-8 gap-1">${items || "No emojis found"}</div><p class="text-xs text-muted-foreground mt-2">Click any emoji to copy</p>` };
       },
     },
