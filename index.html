@@ -13,6 +13,12 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" href="/favicon.ico" />
 
+    <!-- R17 | Preconnect to backend origins so the first Supabase call skips
+         DNS + TLS negotiation (saves ~100-300ms on cold navigations). The
+         connect-src CSP above already whitelists these origins. -->
+    <link rel="preconnect" href="https://lwplvpprnsbsytdljmwu.supabase.co" crossorigin />
+    <link rel="dns-prefetch" href="https://lwplvpprnsbsytdljmwu.supabase.co" />
+
     <!-- Fonts are self-hosted via @fontsource (see src/main.tsx) | no third-party CDN. -->
 
 

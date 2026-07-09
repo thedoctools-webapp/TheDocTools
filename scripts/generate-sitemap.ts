@@ -64,6 +64,11 @@ for (const cat of categories) {
 
 const entries = [...staticRoutes, ...categoryEntries, ...toolEntries];
 
+// R18 | Emit <lastmod> so crawlers know when to re-fetch. Using the build
+// timestamp for now; per-tool timestamps land when the tools table becomes
+// the source of truth.
+const lastmod = new Date().toISOString().slice(0, 10);
+
 const xml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
@@ -71,6 +76,7 @@ const xml = [
     [
       `  <url>`,
       `    <loc>${BASE_URL}${e.path}</loc>`,
+      `    <lastmod>${lastmod}</lastmod>`,
       e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
       e.priority ? `    <priority>${e.priority}</priority>` : null,
       `  </url>`,
