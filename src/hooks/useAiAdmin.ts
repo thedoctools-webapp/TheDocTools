@@ -103,11 +103,12 @@ export function useSaveAiPrompt() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (p: Partial<AiPrompt> & { id?: string }) => {
+      const payload = p as never;
       if (p.id) {
-        const { error } = await supabase.from("ai_prompts").update(p).eq("id", p.id);
+        const { error } = await supabase.from("ai_prompts").update(payload).eq("id", p.id);
         if (error) throw error;
       } else {
-        const { error } = await supabase.from("ai_prompts").insert(p as never);
+        const { error } = await supabase.from("ai_prompts").insert(payload);
         if (error) throw error;
       }
     },
