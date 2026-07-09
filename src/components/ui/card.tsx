@@ -1,10 +1,39 @@
 import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("rounded-xl border bg-card text-card-foreground shadow-xs", className)} {...props} />
-));
+// Wave C - Normalized card elevation. Every surface in the app now maps to
+// one of these four tiers, driven by design tokens. Consumers should choose
+// intent (surface/raised/floating/interactive) instead of layering ad-hoc
+// shadow/border utilities so light + dark themes stay in sync.
+const cardVariants = cva(
+  "rounded-xl border bg-card text-card-foreground transition-shadow motion-reduce:transition-none",
+  {
+    variants: {
+      elevation: {
+        surface: "shadow-xs",
+        raised: "shadow-sm",
+        floating: "shadow-md",
+        interactive: "shadow-xs hover:shadow-md hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
+        flat: "shadow-none",
+      },
+    },
+    defaultVariants: {
+      elevation: "surface",
+    },
+  },
+);
+
+export interface CardProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof cardVariants> {}
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, elevation, ...props }, ref) => (
+    <div ref={ref} className={cn(cardVariants({ elevation, className }))} {...props} />
+  ),
+);
 Card.displayName = "Card";
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
@@ -40,4 +69,4 @@ const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 );
 CardFooter.displayName = "CardFooter";
 
-export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent };
+export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent, cardVariants };
