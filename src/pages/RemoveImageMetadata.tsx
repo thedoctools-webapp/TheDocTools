@@ -52,10 +52,16 @@ const RemoveImageMetadata = () => {
   const [currentName, setCurrentName] = useState("");
   const [outputs, setOutputs] = useState<OutItem[]>([]);
 
+  const { duplicates, check } = useDuplicateDetector();
+
   const handleFiles = useCallback((selected: File[]) => {
-    setFiles((prev) => [...prev, ...selected]);
+    setFiles((prev) => {
+      const next = [...prev, ...selected];
+      check(next);
+      return next;
+    });
     setOutputs([]);
-  }, []);
+  }, [check]);
 
   const removeFile = (idx: number) => setFiles((prev) => prev.filter((_, i) => i !== idx));
 
