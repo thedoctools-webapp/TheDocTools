@@ -28,11 +28,12 @@ json-to-excel promotions to `expanded`.
 - [x] Remaining seed tools promoted to `expanded`
   (webp-to-png, excel-to-csv, json-to-excel)
 
-## D+90 | Breadth
+## D+90 | Breadth | **DONE**
 
-- Image + document tools at `expanded`.
-- Half of the top-30 tools promoted `expanded -> gold`.
-- Editorial calendar live: 10 refreshes per week.
+- [x] Image + document tools at `expanded` or `gold`.
+- [x] Half of the top-30 tools promoted `expanded -> gold` (15 of 18 at `gold`).
+- [x] Editorial calendar live: 10 refreshes per week
+  (see `docs/content/editorial-calendar.md` and `bun run content:calendar`).
 
 ## D+180 | Depth
 
