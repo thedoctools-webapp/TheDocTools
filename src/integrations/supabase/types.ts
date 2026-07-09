@@ -4094,6 +4094,9 @@ export type Database = {
         Row: {
           created_at: string | null
           id: string
+          invite_expires_at: string | null
+          invite_token: string | null
+          invited_by: string | null
           invited_email: string | null
           role: string
           status: string
@@ -4103,6 +4106,9 @@ export type Database = {
         Insert: {
           created_at?: string | null
           id?: string
+          invite_expires_at?: string | null
+          invite_token?: string | null
+          invited_by?: string | null
           invited_email?: string | null
           role?: string
           status?: string
@@ -4112,6 +4118,9 @@ export type Database = {
         Update: {
           created_at?: string | null
           id?: string
+          invite_expires_at?: string | null
+          invite_token?: string | null
+          invited_by?: string | null
           invited_email?: string | null
           role?: string
           status?: string
@@ -4309,6 +4318,7 @@ export type Database = {
       }
     }
     Functions: {
+      accept_workspace_invite: { Args: { _token: string }; Returns: string }
       archive_old_audit_logs: {
         Args: { _older_than_days?: number }
         Returns: number
