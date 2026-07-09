@@ -26,6 +26,7 @@ const PipelineDetail = lazy(() => import("./pages/PipelineDetail"));
 const WebhooksAdmin = lazy(() => import("./pages/admin/WebhooksAdmin"));
 const EnterpriseQuote = lazy(() => import("./pages/EnterpriseQuote"));
 const QuotesAdmin = lazy(() => import("./pages/admin/QuotesAdmin"));
+const FunnelAdmin = lazy(() => import("./pages/admin/FunnelAdmin"));
 const SsoAdmin = lazy(() => import("./pages/admin/SsoAdmin"));
 const DevelopersPortal = lazy(() => import("./pages/Developers"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
@@ -997,6 +998,7 @@ const App = () => (
               <Route path="/admin/webhooks" element={<AdminRoute><WebhooksAdmin /></AdminRoute>} />
               <Route path="/pricing/enterprise" element={<EnterpriseQuote />} />
               <Route path="/admin/quotes" element={<AdminRoute><QuotesAdmin /></AdminRoute>} />
+              <Route path="/admin/funnel" element={<AdminRoute><FunnelAdmin /></AdminRoute>} />
               <Route path="/admin/sso" element={<AdminRoute><SsoAdmin /></AdminRoute>} />
               <Route path="/developers/api" element={<DevelopersPortal />} />
               <Route path="/embed" element={<EmbedDocs />} />
