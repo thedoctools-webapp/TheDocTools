@@ -18,7 +18,8 @@
     "size": "size-limit",
     "tokens:ratchet": "tsx scripts/design-token-ratchet.ts",
     "content:audit": "tsx scripts/audit-content.ts",
-    "content:calendar": "tsx scripts/editorial-calendar.ts"
+    "content:calendar": "tsx scripts/editorial-calendar.ts",
+    "content:glossary": "tsx scripts/audit-glossary.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
