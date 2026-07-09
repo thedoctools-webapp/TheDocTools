@@ -15,6 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const BulkPdfCompression = () => {
@@ -24,6 +26,7 @@ const BulkPdfCompression = () => {
   const [quality, setQuality] = useState(50);
   const [progress, setProgress] = useState(0);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const { duplicates, check } = useDuplicateDetector();
 
   const handleProcess = async () => {
     if (files.length === 0) return;
@@ -74,9 +77,10 @@ const BulkPdfCompression = () => {
 
   return (
     <ToolPageLayout title="Bulk PDF Compression" description="Compress multiple PDFs at once and download as ZIP" icon={Minimize2} colorClass="bg-role-document">
-      {stage === "upload" && <FileUploadZone accept=".pdf" multiple maxFiles={50} onFilesSelected={f => { setFiles(f); setStage("options"); }} label="Drop multiple PDFs here" />}
+      {stage === "upload" && <FileUploadZone accept=".pdf" multiple maxFiles={50} onFilesSelected={f => { setFiles(f); setStage("options"); check(f); }} label="Drop multiple PDFs here" />}
       {stage === "options" && (
         <div className="space-y-6">
+          <DuplicateFilesBanner duplicates={duplicates} />
           <div className="rounded-xl border bg-card p-6 space-y-4">
             <p className="text-sm text-muted-foreground"><strong className="text-foreground">{files.length} files</strong> selected</p>
             <div className="space-y-2">
