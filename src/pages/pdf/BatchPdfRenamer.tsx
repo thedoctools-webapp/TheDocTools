@@ -7,15 +7,18 @@ import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
+import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { toast } from "sonner";
 
 const BatchPdfRenamer = () => {
+  const { duplicates, check } = useDuplicateDetector();
   const [files, setFiles] = useState<File[]>([]);
   const [prefix, setPrefix] = useState("doc");
   const [startNum, setStartNum] = useState("1");
   const [done, setDone] = useState(false);
 
-  const handleFilesSelected = (f: File[]) => { setFiles(f); };
+  const handleFilesSelected = (f: File[]) => { setFiles(f); check(f); };
 
   const handleRename = async () => {
     if (!files.length) return;
@@ -38,6 +41,7 @@ const BatchPdfRenamer = () => {
       {files.length === 0 && <FileUploadZone accept=".pdf" multiple onFilesSelected={handleFilesSelected} label="Drop your PDF files here" sublabel="Select multiple PDFs to rename" />}
       {files.length > 0 && !done && (
         <div className="space-y-4 py-6 max-w-md mx-auto">
+          <DuplicateFilesBanner duplicates={duplicates} />
           <p className="text-sm text-muted-foreground text-center">{files.length} files selected</p>
           <div><Label>Prefix</Label><Input value={prefix} onChange={e => setPrefix(e.target.value)} className="mt-1" /></div>
           <div><Label>Start number</Label><Input type="number" min={1} value={startNum} onChange={e => setStartNum(e.target.value)} className="mt-1" /></div>
