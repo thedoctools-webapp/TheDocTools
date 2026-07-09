@@ -68,6 +68,7 @@ const MergePdf = () => {
     setResult(null);
     setStage("upload");
     setProgress(0);
+    resetDupes();
   };
 
   return (
