@@ -251,7 +251,7 @@ const Header = () => {
                 <Button
                   size="sm"
                   asChild
-                  className="hidden h-9 rounded-full bg-primary px-3 text-[11px] font-semibold shadow-sm xs:inline-flex"
+                  className="hidden h-9 rounded-full bg-primary px-3 text-[11px] font-semibold shadow-sm min-[380px]:inline-flex"
                 >
                   <Link to="/register">Get started</Link>
                 </Button>
