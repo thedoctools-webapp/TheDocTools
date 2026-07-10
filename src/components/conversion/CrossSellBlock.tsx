@@ -40,7 +40,7 @@ function useSmartCoocurrence(slug: string) {
     queryFn: async (): Promise<string[]> => {
       // Sessions that used this tool in the last 14 days.
       const since = new Date(Date.now() - 14 * 24 * 3600_000).toISOString();
-      const { data: seeds } = await supabase
+      const { data: seeds } = await (supabase as any)
         .from("tool_usage")
         .select("session_id")
         .eq("tool_slug", slug)
@@ -48,7 +48,7 @@ function useSmartCoocurrence(slug: string) {
         .limit(500);
       const sessions = Array.from(new Set((seeds ?? []).map((r: any) => r.session_id).filter(Boolean)));
       if (!sessions.length) return [];
-      const { data: others } = await supabase
+      const { data: others } = await (supabase as any)
         .from("tool_usage")
         .select("tool_slug")
         .in("session_id", sessions)
