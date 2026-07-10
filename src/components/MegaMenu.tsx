@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronDown,
   ArrowRight,
@@ -85,6 +85,23 @@ const MegaMenu = () => {
       if (e.key === "Escape") {
         e.preventDefault();
         closeAndRestore();
+        return;
+      }
+      // Roving arrow-key navigation across items inside the panel
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        const panel = panelRef.current;
+        if (!panel) return;
+        const items = Array.from(
+          panel.querySelectorAll<HTMLElement>("[data-mm-item]"),
+        ).filter((el) => !el.hasAttribute("disabled"));
+        if (items.length === 0) return;
+        e.preventDefault();
+        const idx = items.indexOf(document.activeElement as HTMLElement);
+        const next =
+          e.key === "ArrowDown"
+            ? items[(idx + 1 + items.length) % items.length]
+            : items[(idx - 1 + items.length) % items.length];
+        next?.focus();
       }
     };
     const onClick = (e: MouseEvent) => {
@@ -100,7 +117,6 @@ const MegaMenu = () => {
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("mousedown", onClick);
-    // Lock body scroll subtly
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
@@ -131,8 +147,10 @@ const MegaMenu = () => {
     [recentHrefs],
   );
 
+  // Debounce search via useDeferredValue so typing stays snappy even with 380+ tools
+  const deferredQuery = useDeferredValue(query);
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return null;
     return allTools
       .filter(
@@ -142,7 +160,7 @@ const MegaMenu = () => {
           t.description.toLowerCase().includes(q),
       )
       .slice(0, 12);
-  }, [query]);
+  }, [deferredQuery]);
 
   const catTools = useMemo(() => toolsForFilter(active).slice(0, 10), [active]);
 
@@ -153,6 +171,7 @@ const MegaMenu = () => {
         key={key ?? t.href}
         to={t.href}
         onClick={() => setOpen(false)}
+        data-mm-item
         className="group/tool flex items-center gap-2.5 rounded-lg p-2 outline-none transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/20 transition-colors group-hover/tool:bg-primary group-hover/tool:text-primary-foreground group-hover/tool:ring-primary">
@@ -209,7 +228,7 @@ const MegaMenu = () => {
             id="mega-menu-panel"
             ref={panelRef}
             className={cn(
-              "absolute left-1/2 top-full z-[60] w-[min(1040px,calc(100vw-48px))] -translate-x-1/2 pt-2",
+              "fixed left-1/2 top-16 z-[60] w-[min(1040px,calc(100vw-24px))] -translate-x-1/2",
               !reduceMotion && "animate-fade-in-up",
             )}
             onMouseEnter={cancelClose}
@@ -218,7 +237,11 @@ const MegaMenu = () => {
             aria-label="Products navigation"
             aria-modal="false"
           >
-            <div className="overflow-hidden rounded-2xl border border-border bg-popover shadow-[0_24px_80px_-24px_rgba(0,0,0,0.65),0_2px_0_0_rgba(255,255,255,0.02)_inset] ring-1 ring-border/80 supports-[backdrop-filter]:bg-popover/95 supports-[backdrop-filter]:backdrop-blur-2xl">
+            <div className="overflow-hidden rounded-2xl border border-border bg-popover shadow-[0_24px_80px_-24px_rgba(0,0,0,0.65)] ring-1 ring-border/80">
+              {/* aria-live for search result count updates */}
+              <div className="sr-only" aria-live="polite">
+                {filtered ? `${filtered.length} results for ${query}` : ""}
+              </div>
               {/* Search bar */}
               <div className="flex items-center gap-2 border-b border-border/70 px-3.5 py-2.5">
                 <Search className="h-4 w-4 text-foreground/60" />
@@ -260,6 +283,7 @@ const MegaMenu = () => {
                           key={c.title}
                           onMouseEnter={() => setActive(c.filter)}
                           onFocus={() => setActive(c.filter)}
+                          data-mm-item
                           className={cn(
                             "relative flex w-full items-center gap-2.5 rounded-lg p-2 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
                             isActive
