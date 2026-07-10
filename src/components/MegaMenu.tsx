@@ -68,7 +68,7 @@ const MegaMenu = () => {
 
       {open && (
         <div
-          className="absolute left-1/2 top-full z-50 w-[720px] -translate-x-1/4 animate-fade-in-up pt-2"
+          className="absolute left-1/2 top-full z-50 w-[720px] -translate-x-1/2 animate-fade-in-up pt-2"
           onMouseEnter={cancelClose}
           onMouseLeave={scheduleClose}
         >
