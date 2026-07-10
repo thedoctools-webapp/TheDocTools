@@ -283,6 +283,7 @@ const MegaMenu = () => {
                           key={c.title}
                           onMouseEnter={() => setActive(c.filter)}
                           onFocus={() => setActive(c.filter)}
+                          data-mm-item
                           className={cn(
                             "relative flex w-full items-center gap-2.5 rounded-lg p-2 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
                             isActive
