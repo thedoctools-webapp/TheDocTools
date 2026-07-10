@@ -25,6 +25,7 @@ const MobileNavSheet = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const { isAdmin } = useUserRole();
+  const { recentHrefs } = useRecentTools();
 
   const close = () => setOpen(false);
 
@@ -36,6 +37,10 @@ const MobileNavSheet = () => {
   };
 
   const cats = filterCategories.filter((f) => f.value !== "all" && f.value !== "popular").slice(0, 8);
+  const recentTools = recentHrefs
+    .map((href) => allTools.find((t) => t.href === href))
+    .filter(Boolean)
+    .slice(0, 4) as typeof allTools;
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
