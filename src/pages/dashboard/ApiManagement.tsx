@@ -9,15 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
-const apiUsageData = [
-  { day: "Mon", requests: 12 },
-  { day: "Tue", requests: 24 },
-  { day: "Wed", requests: 18 },
-  { day: "Thu", requests: 31 },
-  { day: "Fri", requests: 45 },
-  { day: "Sat", requests: 15 },
-  { day: "Sun", requests: 8 },
-];
+const dayLabel = (d: Date) => d.toLocaleDateString(undefined, { weekday: "short" });
 
 const ApiManagement = () => {
   const { user } = useAuth();
@@ -32,6 +24,35 @@ const ApiManagement = () => {
       return data || [];
     },
     enabled: !!user?.id,
+  });
+
+  const keyIds = (keys as any[]).map((k) => k.id);
+
+  const { data: apiUsageData = [] } = useQuery({
+    queryKey: ["api-usage-7d", user?.id, keyIds.join(",")],
+    enabled: !!user?.id,
+    queryFn: async () => {
+      const since = new Date(Date.now() - 7 * 864e5);
+      let logs: any[] = [];
+      if (keyIds.length) {
+        const { data } = await supabase
+          .from("api_request_logs" as any)
+          .select("created_at")
+          .in("api_key_id", keyIds)
+          .gte("created_at", since.toISOString());
+        logs = data || [];
+      }
+      const buckets: Record<string, number> = {};
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 864e5);
+        buckets[dayLabel(d)] = 0;
+      }
+      logs.forEach((r) => {
+        const label = dayLabel(new Date(r.created_at));
+        if (label in buckets) buckets[label]++;
+      });
+      return Object.entries(buckets).map(([day, requests]) => ({ day, requests }));
+    },
   });
 
   return (
