@@ -85,6 +85,23 @@ const MegaMenu = () => {
       if (e.key === "Escape") {
         e.preventDefault();
         closeAndRestore();
+        return;
+      }
+      // Roving arrow-key navigation across items inside the panel
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        const panel = panelRef.current;
+        if (!panel) return;
+        const items = Array.from(
+          panel.querySelectorAll<HTMLElement>("[data-mm-item]"),
+        ).filter((el) => !el.hasAttribute("disabled"));
+        if (items.length === 0) return;
+        e.preventDefault();
+        const idx = items.indexOf(document.activeElement as HTMLElement);
+        const next =
+          e.key === "ArrowDown"
+            ? items[(idx + 1 + items.length) % items.length]
+            : items[(idx - 1 + items.length) % items.length];
+        next?.focus();
       }
     };
     const onClick = (e: MouseEvent) => {
@@ -100,7 +117,6 @@ const MegaMenu = () => {
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("mousedown", onClick);
-    // Lock body scroll subtly
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
