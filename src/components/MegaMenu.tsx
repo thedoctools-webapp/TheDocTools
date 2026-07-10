@@ -228,7 +228,7 @@ const MegaMenu = () => {
             id="mega-menu-panel"
             ref={panelRef}
             className={cn(
-              "absolute left-1/2 top-full z-[60] w-[min(1040px,calc(100vw-48px))] -translate-x-1/2 pt-2",
+              "fixed left-1/2 top-16 z-[60] w-[min(1040px,calc(100vw-24px))] -translate-x-1/2",
               !reduceMotion && "animate-fade-in-up",
             )}
             onMouseEnter={cancelClose}
@@ -237,7 +237,11 @@ const MegaMenu = () => {
             aria-label="Products navigation"
             aria-modal="false"
           >
-            <div className="overflow-hidden rounded-2xl border border-border bg-popover shadow-[0_24px_80px_-24px_rgba(0,0,0,0.65),0_2px_0_0_rgba(255,255,255,0.02)_inset] ring-1 ring-border/80 supports-[backdrop-filter]:bg-popover/95 supports-[backdrop-filter]:backdrop-blur-2xl">
+            <div className="overflow-hidden rounded-2xl border border-border bg-popover shadow-[0_24px_80px_-24px_rgba(0,0,0,0.65)] ring-1 ring-border/80">
+              {/* aria-live for search result count updates */}
+              <div className="sr-only" aria-live="polite">
+                {filtered ? `${filtered.length} results for ${query}` : ""}
+              </div>
               {/* Search bar */}
               <div className="flex items-center gap-2 border-b border-border/70 px-3.5 py-2.5">
                 <Search className="h-4 w-4 text-foreground/60" />
