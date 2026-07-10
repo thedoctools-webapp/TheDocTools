@@ -16,6 +16,7 @@ import LandingFAQ, { landingFaqs } from "@/components/landing/LandingFAQ";
 import CtaBanner from "@/components/landing/CtaBanner";
 import Footer from "@/components/Footer";
 import HealthCheckStrip from "@/components/HealthCheckStrip";
+import ExitIntentEmailModal from "@/components/conversion/ExitIntentEmailModal";
 import SEOHead from "@/components/SEOHead";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { prefetchPopularTools } from "@/lib/prefetch";
@@ -107,6 +108,7 @@ const Index = () => {
         <CtaBanner />
       </main>
       <Footer />
+      <ExitIntentEmailModal />
     </div>
   );
 };
