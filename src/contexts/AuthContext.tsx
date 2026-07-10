@@ -27,9 +27,6 @@ interface AuthContextType {
   updateProfile: (data: Partial<Profile>) => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
-  updateProfile: (data: Partial<Profile>) => Promise<void>;
-  refreshProfile: () => Promise<void>;
-}
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
