@@ -171,6 +171,7 @@ const MegaMenu = () => {
         key={key ?? t.href}
         to={t.href}
         onClick={() => setOpen(false)}
+        data-mm-item
         className="group/tool flex items-center gap-2.5 rounded-lg p-2 outline-none transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/20 transition-colors group-hover/tool:bg-primary group-hover/tool:text-primary-foreground group-hover/tool:ring-primary">
