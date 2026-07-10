@@ -117,12 +117,9 @@ const MegaMenu = () => {
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("mousedown", onClick);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("mousedown", onClick);
-      document.body.style.overflow = prevOverflow;
     };
   }, [open, closeAndRestore]);
 
