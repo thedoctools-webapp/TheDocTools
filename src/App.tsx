@@ -406,6 +406,9 @@ const AdminChangelog = lazy(() => import("./pages/admin/AdminChangelog"));
 const AdminOpenApi = lazy(() => import("./pages/admin/AdminOpenApi"));
 const AdminBlogCalendar = lazy(() => import("./pages/admin/AdminBlogCalendar"));
 const Referral = lazy(() => import("./pages/Referral"));
+const AdminGrowth = lazy(() => import("./pages/admin/AdminGrowth"));
+const ShortLink = lazy(() => import("./pages/ShortLink"));
+const OnPremise = lazy(() => import("./pages/enterprise/OnPremise"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
 const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
 const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
@@ -1089,6 +1092,9 @@ const App = () => (
               <Route path="/developers/api" element={<DevelopersPortal />} />
               <Route path="/embed" element={<EmbedDocs />} />
               <Route path="/dpa" element={<Dpa />} />
+              <Route path="/s/:code" element={<ShortLink />} />
+              <Route path="/enterprise/on-premise" element={<OnPremise />} />
+              <Route path="/admin/growth" element={<AdminRoute><AdminGrowth /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
