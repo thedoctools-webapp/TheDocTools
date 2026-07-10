@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
+import LiveActivityTicker from "@/components/LiveActivityTicker";
 import StatsStrip from "@/components/landing/StatsStrip";
 import PopularToolsRow from "@/components/PopularToolsRow";
 import CategoryCardsGrid from "@/components/CategoryCardsGrid";
@@ -84,6 +85,7 @@ const Index = () => {
       <Header />
       <main id="main" className="flex-1">
         <HeroSection />
+        <LiveActivityTicker />
         <HealthCheckStrip />
         <StatsStrip />
         <PopularToolsRow />
