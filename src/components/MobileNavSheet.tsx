@@ -9,6 +9,7 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { Menu, Search, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { allTools, filterCategories } from "@/lib/toolCategories";
+import { useRecentTools } from "@/hooks/useRecentTools";
 
 const PRIMARY_LINKS = [
   { label: "All Tools", href: "/#tools" },
@@ -24,6 +25,7 @@ const MobileNavSheet = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const { isAdmin } = useUserRole();
+  const { recentHrefs } = useRecentTools();
 
   const close = () => setOpen(false);
 
@@ -35,6 +37,10 @@ const MobileNavSheet = () => {
   };
 
   const cats = filterCategories.filter((f) => f.value !== "all" && f.value !== "popular").slice(0, 8);
+  const recentTools = recentHrefs
+    .map((href) => allTools.find((t) => t.href === href))
+    .filter(Boolean)
+    .slice(0, 4) as typeof allTools;
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -72,7 +78,7 @@ const MobileNavSheet = () => {
                 key={l.href}
                 to={l.href}
                 onClick={close}
-                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-accent"
+                className="flex min-h-[48px] items-center justify-between rounded-lg px-3 py-3 text-sm font-medium text-foreground hover:bg-accent"
               >
                 {l.label}
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
@@ -98,7 +104,33 @@ const MobileNavSheet = () => {
                         {c.label}
                       </Link>
                     ))}
-                  </div>
+          </div>
+
+          {recentTools.length > 0 && (
+            <div className="border-t px-4 py-3">
+              <div className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+                Recent tools
+              </div>
+              <div className="flex flex-col gap-0.5">
+                {recentTools.map((t) => {
+                  const Icon = t.icon;
+                  return (
+                    <Link
+                      key={t.href}
+                      to={t.href}
+                      onClick={close}
+                      className="flex min-h-[44px] items-center gap-2.5 rounded-md px-2 py-2 text-sm text-foreground hover:bg-accent"
+                    >
+                      <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary/10 text-primary">
+                        <Icon className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="truncate">{t.title}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

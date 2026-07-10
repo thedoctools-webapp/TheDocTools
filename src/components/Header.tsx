@@ -19,6 +19,7 @@ import {
 import AnnouncementBar from "./AnnouncementBar";
 import MegaMenu from "./MegaMenu";
 import MobileNavSheet from "./MobileNavSheet";
+import UtilityBar from "./header/UtilityBar";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -60,6 +61,7 @@ const Header = () => {
 
   return (
     <div className="sticky top-0 z-50">
+      <UtilityBar />
       <AnnouncementBar />
       <header
         className={cn(
