@@ -19,6 +19,7 @@ const CanonicalToolRedirect = lazy(() => import("./pages/hubs/CanonicalToolRedir
 import SkipToContent from "@/components/SkipToContent";
 import ShortcutsOverlay from "@/components/ShortcutsOverlay";
 import TelemetryConsentBanner from "@/components/TelemetryConsentBanner";
+import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import GlobalCommandPalette from "@/components/GlobalCommandPalette";
@@ -588,6 +589,7 @@ const App = () => (
           <ShortcutsOverlay />
           <GlobalCommandPalette />
           <TelemetryConsentBanner />
+          <PWAInstallPrompt />
           <RedirectGate />
           <SeoOverrides />
 
