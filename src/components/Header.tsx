@@ -59,7 +59,7 @@ const Header = () => {
 
   return (
     <div className="sticky top-0 z-50">
-      <AnnouncementBar />
+      
       <header
         className={cn(
           "w-full transition-all duration-300",
