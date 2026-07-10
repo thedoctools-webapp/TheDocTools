@@ -147,8 +147,10 @@ const MegaMenu = () => {
     [recentHrefs],
   );
 
+  // Debounce search via useDeferredValue so typing stays snappy even with 380+ tools
+  const deferredQuery = useDeferredValue(query);
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return null;
     return allTools
       .filter(
@@ -158,7 +160,7 @@ const MegaMenu = () => {
           t.description.toLowerCase().includes(q),
       )
       .slice(0, 12);
-  }, [query]);
+  }, [deferredQuery]);
 
   const catTools = useMemo(() => toolsForFilter(active).slice(0, 10), [active]);
 
