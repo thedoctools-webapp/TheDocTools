@@ -9,6 +9,7 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { Menu, Search, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { allTools, filterCategories } from "@/lib/toolCategories";
+import { useRecentTools } from "@/hooks/useRecentTools";
 
 const PRIMARY_LINKS = [
   { label: "All Tools", href: "/#tools" },
