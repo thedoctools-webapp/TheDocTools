@@ -69,27 +69,33 @@ const HeroSection = () => {
           </div>
 
           <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl leading-[1.1]">
-            Every tool you need to{" "}
-            <span className="relative inline-block min-w-[3.5ch] text-primary">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={rotatingWords[wordIdx]}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.35 }}
-                  className="inline-block"
-                >
-                  {rotatingWords[wordIdx]}
-                </motion.span>
-              </AnimatePresence>
+            Do PDF, image and dev work{" "}
+            <span className="relative inline-block text-primary">
+              in your browser
             </span>
-            <br className="hidden sm:block" /> faster.
+            <br className="hidden sm:block" />
+            <span className="text-muted-foreground text-3xl sm:text-4xl md:text-5xl font-semibold">
+              no upload. no signup. no watermark.
+            </span>
           </h1>
 
           <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-            PDF, image, developer and productivity tools | Free | No signup | Private by default.
+            {allTools.length}+ private, browser-based tools. Files never leave your device |{" "}
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={rotatingWords[wordIdx]}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.3 }}
+                className="inline-block font-medium text-foreground"
+              >
+                {rotatingWords[wordIdx]}
+              </motion.span>
+            </AnimatePresence>{" "}
+            faster.
           </p>
+
 
           <div ref={ref} className="relative mt-8 w-full max-w-2xl">
             <div className="relative">

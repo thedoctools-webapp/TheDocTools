@@ -11,7 +11,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { trackFunnel } from "@/lib/funnel";
 import { cn } from "@/lib/utils";
 import { usePlansCatalog, formatFeatureValue } from "@/hooks/usePlans";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
@@ -57,6 +58,11 @@ const Pricing = () => {
   const [billing, setBilling] = useState<Billing>("monthly");
   const { plans, features, planFeatures, loading } = usePlansCatalog();
   const { get } = useSiteSettings();
+
+  useEffect(() => {
+    trackFunnel("pricing_viewed");
+  }, []);
+
 
   const heroTitle = get("pricing.hero_title", "Simple, transparent pricing");
   const heroSubtitle = get(
