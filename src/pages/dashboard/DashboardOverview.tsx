@@ -1,6 +1,7 @@
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import StatCard from "@/components/dashboard/StatCard";
 import ActivityFeed from "@/components/dashboard/ActivityFeed";
+import OnboardingChecklist from "@/components/dashboard/OnboardingChecklist";
 import { FileText, Users, Wrench, HardDrive, TrendingUp, DollarSign } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
@@ -51,6 +52,8 @@ const DashboardOverview = () => {
           <h1 className="text-2xl font-bold text-foreground">Dashboard Overview</h1>
           <p className="text-muted-foreground">Monitor your platform at a glance</p>
         </div>
+
+        <OnboardingChecklist />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard title="Total Files" value="0" icon={FileText} trend={{ value: 12, label: "vs last month" }} />
