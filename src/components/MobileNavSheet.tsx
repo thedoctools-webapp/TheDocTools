@@ -6,18 +6,29 @@ import { Button } from "@/components/ui/button";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserRole } from "@/hooks/useUserRole";
-import { Menu, Search, ArrowRight } from "lucide-react";
+import {
+  Menu,
+  Search,
+  ArrowRight,
+  Sparkles,
+  LayoutDashboard,
+  User,
+  Shield,
+  LogOut,
+  History,
+} from "lucide-react";
 import { useState } from "react";
 import { allTools, filterCategories } from "@/lib/toolCategories";
 import { useRecentTools } from "@/hooks/useRecentTools";
+import BrandMark from "@/components/BrandMark";
 
 const PRIMARY_LINKS = [
   { label: "All Tools", href: "/#tools" },
   { label: "Pricing", href: "/pricing" },
   { label: "Docs", href: "/docs" },
   { label: "Blog", href: "/blog" },
+  { label: "Changelog", href: "/changelog" },
 ];
-
 
 const MobileNavSheet = () => {
   const [open, setOpen] = useState(false);
@@ -36,7 +47,7 @@ const MobileNavSheet = () => {
     close();
   };
 
-  const cats = filterCategories.filter((f) => f.value !== "all" && f.value !== "popular").slice(0, 8);
+  const cats = filterCategories.filter((f) => f.value !== "all" && f.value !== "popular").slice(0, 10);
   const recentTools = recentHrefs
     .map((href) => allTools.find((t) => t.href === href))
     .filter(Boolean)
@@ -52,33 +63,75 @@ const MobileNavSheet = () => {
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-full max-w-sm p-0 sm:max-w-md">
-        <SheetHeader className="border-b px-5 py-4">
-          <SheetTitle className="text-left text-base">
-            Doc<span className="text-primary">Tools</span>
+      <SheetContent side="right" className="z-[70] w-full max-w-sm p-0 sm:max-w-md">
+        <SheetHeader className="border-b px-4 py-3">
+          <SheetTitle asChild>
+            <BrandMark size="sm" />
           </SheetTitle>
         </SheetHeader>
 
-        <div className="flex h-[calc(100dvh-65px)] flex-col overflow-y-auto">
-          <form onSubmit={submitSearch} className="border-b p-4">
+        <div className="flex h-[calc(100dvh-57px)] flex-col overflow-y-auto">
+          {/* Search */}
+          <form onSubmit={submitSearch} className="border-b p-3">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search tools..."
-                className="h-10 pl-9"
+                placeholder="Search tools…"
+                className="h-11 pl-9"
+                aria-label="Search tools"
               />
             </div>
           </form>
 
-          <nav className="flex flex-col gap-0.5 p-2">
+          {/* Primary CTAs */}
+          {!user && (
+            <div className="border-b p-3 flex gap-2">
+              <Button asChild variant="outline" className="flex-1 h-11" onClick={close}>
+                <Link to="/login">Sign in</Link>
+              </Button>
+              <Button asChild className="flex-1 h-11 rounded-md" onClick={close}>
+                <Link to="/register" className="inline-flex items-center justify-center gap-1">
+                  Get started <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+            </div>
+          )}
+
+          {/* Recent tools */}
+          {recentTools.length > 0 && (
+            <div className="border-b p-3">
+              <div className="mb-2 flex items-center gap-1.5 px-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+                <History className="h-3 w-3" /> Recent
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {recentTools.map((t) => {
+                  const Icon = t.icon;
+                  return (
+                    <Link
+                      key={t.href}
+                      to={t.href}
+                      onClick={close}
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-border/70 bg-card px-2.5 text-xs text-foreground hover:border-primary/40"
+                    >
+                      <Icon className="h-3.5 w-3.5 text-primary" />
+                      <span className="truncate max-w-[110px]">{t.title}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Nav */}
+          <nav className="flex flex-col gap-0.5 p-2" aria-label="Primary">
             {PRIMARY_LINKS.map((l) => (
               <Link
                 key={l.href}
                 to={l.href}
                 onClick={close}
-                className="flex min-h-[48px] items-center justify-between rounded-lg px-3 py-3 text-sm font-medium text-foreground hover:bg-accent"
+                className="flex min-h-[48px] items-center justify-between rounded-lg px-3 text-sm font-medium text-foreground hover:bg-accent"
               >
                 {l.label}
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
@@ -86,10 +139,11 @@ const MobileNavSheet = () => {
             ))}
           </nav>
 
-          <div className="px-2">
+          {/* Categories accordion */}
+          <div className="border-t px-2 py-1">
             <Accordion type="single" collapsible>
               <AccordionItem value="cats" className="border-none">
-                <AccordionTrigger className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-accent hover:no-underline">
+                <AccordionTrigger className="min-h-[48px] rounded-lg px-3 text-sm font-medium hover:bg-accent hover:no-underline">
                   Browse categories
                 </AccordionTrigger>
                 <AccordionContent className="pb-1">
@@ -99,85 +153,71 @@ const MobileNavSheet = () => {
                         key={c.value}
                         to={`/?category=${c.value}#tools`}
                         onClick={close}
-                        className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+                        className="min-h-[40px] rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
                       >
                         {c.label}
                       </Link>
                     ))}
-          </div>
-
-          {recentTools.length > 0 && (
-            <div className="border-t px-4 py-3">
-              <div className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-                Recent tools
-              </div>
-              <div className="flex flex-col gap-0.5">
-                {recentTools.map((t) => {
-                  const Icon = t.icon;
-                  return (
-                    <Link
-                      key={t.href}
-                      to={t.href}
-                      onClick={close}
-                      className="flex min-h-[44px] items-center gap-2.5 rounded-md px-2 py-2 text-sm text-foreground hover:bg-accent"
-                    >
-                      <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary/10 text-primary">
-                        <Icon className="h-3.5 w-3.5" />
-                      </span>
-                      <span className="truncate">{t.title}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
           </div>
 
-          <div className="mt-auto border-t p-4">
-            {user ? (
-              <div className="flex flex-col gap-1.5">
-                <Button asChild variant="outline" size="sm" onClick={close}>
-                  <Link to="/dashboard">Dashboard</Link>
-                </Button>
-                <Button asChild variant="ghost" size="sm" onClick={close}>
-                  <Link to="/profile">Profile</Link>
-                </Button>
-                {isAdmin && (
-                  <Button asChild variant="ghost" size="sm" onClick={close}>
-                    <Link to="/admin">Admin Panel</Link>
-                  </Button>
-                )}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={async () => {
-                    await signOut();
-                    close();
-                    navigate("/");
-                  }}
+          {/* Account block */}
+          {user && (
+            <div className="border-t p-2">
+              <Link
+                to="/dashboard"
+                onClick={close}
+                className="flex min-h-[48px] items-center gap-2 rounded-lg px-3 text-sm text-foreground hover:bg-accent"
+              >
+                <LayoutDashboard className="h-4 w-4" /> Dashboard
+              </Link>
+              <Link
+                to="/profile"
+                onClick={close}
+                className="flex min-h-[48px] items-center gap-2 rounded-lg px-3 text-sm text-foreground hover:bg-accent"
+              >
+                <User className="h-4 w-4" /> Profile
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  onClick={close}
+                  className="flex min-h-[48px] items-center gap-2 rounded-lg px-3 text-sm text-foreground hover:bg-accent"
                 >
-                  Sign Out
-                </Button>
-              </div>
-            ) : (
-              <div className="flex gap-2">
-                <Button asChild variant="outline" className="flex-1" onClick={close}>
-                  <Link to="/login">Login</Link>
-                </Button>
-                <Button asChild className="flex-1" onClick={close}>
-                  <Link to="/register">Sign up</Link>
-                </Button>
-              </div>
-            )}
-            <div className="mt-4 flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">Theme</span>
+                  <Shield className="h-4 w-4" /> Admin
+                </Link>
+              )}
+              <button
+                onClick={async () => {
+                  await signOut();
+                  close();
+                  navigate("/");
+                }}
+                className="flex min-h-[48px] w-full items-center gap-2 rounded-lg px-3 text-sm text-foreground hover:bg-accent"
+              >
+                <LogOut className="h-4 w-4" /> Sign out
+              </button>
+            </div>
+          )}
+
+          {/* Sticky footer */}
+          <div className="mt-auto border-t p-3">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                </span>
+                All systems operational
+              </span>
               <ThemeSwitcher />
             </div>
-            <p className="mt-3 text-center text-[10px] text-muted-foreground/70">
-              {allTools.length}+ tools | Free | No signup
+            <p className="mt-2 flex items-center justify-center gap-1 text-center text-[10px] text-muted-foreground/80">
+              <Sparkles className="h-2.5 w-2.5" />
+              {allTools.length}+ tools · Free · Private
             </p>
           </div>
         </div>
