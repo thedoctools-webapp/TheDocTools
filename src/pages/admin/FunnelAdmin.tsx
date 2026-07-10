@@ -17,8 +17,18 @@ const STEP_LABELS: Record<FunnelStep, string> = {
   file_selected: "File selected",
   processing_started: "Processing started",
   processing_done: "Processing done",
+  success_shown: "Success shown",
   download_clicked: "Download clicked",
+  history_saved: "Saved to history",
+  share_clicked: "Share clicked",
+  favorited: "Favorited",
   signup_started: "Signup started",
+  email_captured: "Email captured",
+  search_performed: "Search performed",
+  search_result_clicked: "Search result clicked",
+  category_selected: "Category selected",
+  pricing_viewed: "Pricing viewed",
+  plan_selected: "Plan selected",
 };
 
 /**
