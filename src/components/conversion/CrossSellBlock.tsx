@@ -39,11 +39,11 @@ export default function CrossSellBlock({ toolHref, className }: Props) {
       .filter((t): t is (typeof allTools)[number] => Boolean(t));
     if (matched.length >= 3) return matched.slice(0, 3);
 
-    // Fallback: same-category tools
+    // Fallback: tools sharing the same colorClass (proxy for category)
     const current = allTools.find((t) => t.href === toolHref);
     if (!current) return matched;
     const same = allTools.filter(
-      (t) => t.category === current.category && t.href !== current.href
+      (t) => t.colorClass === current.colorClass && t.href !== current.href
     );
     for (const t of same) {
       if (matched.length >= 3) break;
