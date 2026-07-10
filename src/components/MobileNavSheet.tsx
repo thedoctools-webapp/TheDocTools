@@ -40,10 +40,10 @@ const MobileNavSheet = () => {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <button
-          aria-label="Open menu"
-          className="flex h-9 w-9 items-center justify-center rounded-full text-foreground hover:bg-accent lg:hidden"
+          aria-label="Open navigation menu"
+          className="flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
         >
-          <Menu className="h-4 w-4" />
+          <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </SheetTrigger>
       <SheetContent side="right" className="w-full max-w-sm p-0 sm:max-w-md">
