@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Separator } from "@/components/ui/separator";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -21,10 +21,13 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const { signUp, signInWithGoogle, user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const nextParam = new URLSearchParams(location.search).get("next");
+  const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : null;
 
   useEffect(() => {
-    if (user) navigate("/dashboard", { replace: true });
-  }, [user, navigate]);
+    if (user) navigate(safeNext || "/dashboard", { replace: true });
+  }, [user, navigate, safeNext]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +41,7 @@ const Register = () => {
     }
     setLoading(true);
     try {
-      await signUp(email, password, `${firstName} ${lastName}`.trim());
+      await signUp(email, password, `${firstName} ${lastName}`.trim(), safeNext || undefined);
     } catch (error: any) {
       toast.error(error.message || "Failed to create account");
     } finally {
@@ -151,7 +154,7 @@ const Register = () => {
 
               <p className="text-center text-sm text-muted-foreground">
                 Already have an account?{" "}
-                <Link to="/login" className="text-primary hover:underline">Sign in</Link>
+                <Link to={safeNext ? `/login?next=${encodeURIComponent(safeNext)}` : "/login"} className="text-primary hover:underline">Sign in</Link>
               </p>
             </CardContent>
           </Card>
