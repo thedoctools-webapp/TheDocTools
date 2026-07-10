@@ -1,14 +1,16 @@
 import { Link } from "react-router-dom";
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { allTools } from "@/lib/toolCategories";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { supabase } from "@/integrations/supabase/client";
 
 /**
  * CrossSellBlock | "People who used X next used Y" post-completion widget.
- * Uses a curated static co-occurrence map for now; the D+90 iteration reads
- * `tool_usage` co-occurrence from the backend.
+ * D+365 | ML-lite next-tool suggestions from `tool_usage` co-occurrence.
+ * Falls back to a curated static map, then same-category tools.
  */
 const COOCCURRENCE: Record<string, string[]> = {
   "merge-pdf": ["compress-pdf", "split-pdf", "pdf-to-word"],
@@ -30,27 +32,63 @@ function slugFromHref(href?: string) {
   return href.replace(/^\/+/, "").replace(/\/+$/, "").split("/").pop() ?? "";
 }
 
-export default function CrossSellBlock({ toolHref, className }: Props) {
-  const suggestions = useMemo(() => {
-    const slug = slugFromHref(toolHref);
-    const nextSlugs = COOCCURRENCE[slug] ?? [];
-    const matched = nextSlugs
-      .map((s) => allTools.find((t) => t.href.endsWith(`/${s}`)))
-      .filter((t): t is (typeof allTools)[number] => Boolean(t));
-    if (matched.length >= 3) return matched.slice(0, 3);
+function useSmartCoocurrence(slug: string) {
+  return useQuery({
+    queryKey: ["cross-sell.cooc", slug],
+    enabled: !!slug,
+    staleTime: 10 * 60_000,
+    queryFn: async (): Promise<string[]> => {
+      // Sessions that used this tool in the last 14 days.
+      const since = new Date(Date.now() - 14 * 24 * 3600_000).toISOString();
+      const { data: seeds } = await supabase
+        .from("tool_usage")
+        .select("session_id")
+        .eq("tool_slug", slug)
+        .gte("created_at", since)
+        .limit(500);
+      const sessions = Array.from(new Set((seeds ?? []).map((r: any) => r.session_id).filter(Boolean)));
+      if (!sessions.length) return [];
+      const { data: others } = await supabase
+        .from("tool_usage")
+        .select("tool_slug")
+        .in("session_id", sessions)
+        .neq("tool_slug", slug)
+        .limit(2000);
+      const counts = new Map<string, number>();
+      for (const r of (others ?? []) as any[]) {
+        counts.set(r.tool_slug, (counts.get(r.tool_slug) || 0) + 1);
+      }
+      return Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([s]) => s);
+    },
+  });
+}
 
-    // Fallback: tools sharing the same colorClass (proxy for category)
+export default function CrossSellBlock({ toolHref, className }: Props) {
+  const slug = slugFromHref(toolHref);
+  const { data: smart } = useSmartCoocurrence(slug);
+
+  const suggestions = useMemo(() => {
+    const bySlug = (s: string) => allTools.find((t) => t.href.endsWith(`/${s}`));
+    const matched: typeof allTools = [];
+    const push = (s?: (typeof allTools)[number]) => {
+      if (s && !matched.includes(s) && matched.length < 3) matched.push(s);
+    };
+    // 1. Backend-learned co-occurrence
+    for (const s of smart ?? []) push(bySlug(s));
+    // 2. Curated
+    for (const s of COOCCURRENCE[slug] ?? []) push(bySlug(s));
+    // 3. Same colorClass fallback
     const current = allTools.find((t) => t.href === toolHref);
-    if (!current) return matched;
-    const same = allTools.filter(
-      (t) => t.colorClass === current.colorClass && t.href !== current.href
-    );
-    for (const t of same) {
-      if (matched.length >= 3) break;
-      if (!matched.includes(t)) matched.push(t);
+    if (current) {
+      for (const t of allTools) {
+        if (t.colorClass === current.colorClass && t.href !== current.href) push(t);
+      }
     }
-    return matched.slice(0, 3);
-  }, [toolHref]);
+    return matched;
+  }, [toolHref, slug, smart]);
 
   if (suggestions.length === 0) return null;
 
