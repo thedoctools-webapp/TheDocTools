@@ -16,7 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import AnnouncementBar from "./AnnouncementBar";
+
 import MegaMenu from "./MegaMenu";
 import MobileNavSheet from "./MobileNavSheet";
 
