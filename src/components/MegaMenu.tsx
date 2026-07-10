@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { useState, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useState, useRef, useEffect } from "react";
 import { ChevronDown, ArrowRight, FileText, Image as ImageIcon, Code, Zap, Repeat, Calculator, LucideIcon } from "lucide-react";
 import { allTools, categories, filterCategories } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
@@ -29,9 +29,17 @@ const toolsForFilter = (value: string) => {
 
 const MegaMenu = () => {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(CATS[0].filter);
+  const location = useLocation();
+  const urlCat = new URLSearchParams(location.search).get("category");
+  const initial = CATS.find((c) => c.filter === urlCat)?.filter ?? CATS[0].filter;
+  const [active, setActive] = useState(initial);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tools = toolsForFilter(active).slice(0, 8);
+
+  // Sync active column when URL category changes (Phase 3).
+  useEffect(() => {
+    if (urlCat && CATS.some((c) => c.filter === urlCat)) setActive(urlCat);
+  }, [urlCat]);
 
   const cancelClose = () => {
     if (closeTimer.current) {
