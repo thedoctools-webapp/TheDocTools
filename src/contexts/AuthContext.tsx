@@ -19,11 +19,14 @@ interface AuthContextType {
   profile: Profile | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string, fullName: string) => Promise<void>;
+  signUp: (email: string, password: string, fullName: string, nextPath?: string) => Promise<void>;
   signOut: () => Promise<void>;
-  signInWithGoogle: () => Promise<void>;
+  signInWithGoogle: (nextPath?: string) => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
+  updateProfile: (data: Partial<Profile>) => Promise<void>;
+  refreshProfile: () => Promise<void>;
+}
   updateProfile: (data: Partial<Profile>) => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -92,13 +95,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     toast.success("Signed in successfully!");
   };
 
-  const signUp = async (email: string, password: string, fullName: string) => {
+  const safeNext = (p?: string) => {
+    if (!p) return "";
+    if (!p.startsWith("/") || p.startsWith("//")) return "";
+    return p;
+  };
+
+  const signUp = async (email: string, password: string, fullName: string, nextPath?: string) => {
+    const returnTo = window.location.origin + (safeNext(nextPath) || "");
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: { full_name: fullName },
-        emailRedirectTo: window.location.origin,
+        emailRedirectTo: returnTo,
       },
     });
     if (error) throw error;
@@ -111,9 +121,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     toast.success("Signed out successfully");
   };
 
-  const signInWithGoogle = async () => {
+  const signInWithGoogle = async (nextPath?: string) => {
+    const next = safeNext(nextPath);
     const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+      redirect_uri: window.location.origin + (next || ""),
     });
     if (result.error) throw result.error;
   };
