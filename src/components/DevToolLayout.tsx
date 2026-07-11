@@ -8,9 +8,12 @@ import HowToUseSection from "@/components/HowToUseSection";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { LiveRegion } from "@/components/a11y/LiveRegion";
 import { toast } from "sonner";
 import { useProcessingHistory } from "@/hooks/useProcessingHistory";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { announce } from "@/lib/toolAnnouncer";
 
 interface DevToolLayoutProps {
   title: string;
@@ -56,6 +59,7 @@ const DevToolLayout = ({
   const { addEntry } = useProcessingHistory(href);
   const toolSlug = href.replace(/^\/+/, "").replace(/\/+$/, "").split("/").pop() || href;
   const { run } = useToolRun(toolSlug);
+  const reducedMotion = useReducedMotion();
 
   const runProcess = useCallback(async (text: string) => {
     if (!text.trim()) { setOutput(""); return; }
@@ -70,16 +74,18 @@ const DevToolLayout = ({
       if (!realtime) {
         addEntry({ fileName: text.slice(0, 100), resultSize: result.length });
         toast.success("Done!");
+        announce(`${title} complete. ${result.length.toLocaleString()} characters ready.`);
       }
     }
-  }, [process, realtime, addEntry, run]);
+  }, [process, realtime, addEntry, run, title]);
 
   useEffect(() => {
     if (realtime && input.trim()) {
-      const timer = setTimeout(() => runProcess(input), 150);
+      const delay = reducedMotion ? 400 : 150;
+      const timer = setTimeout(() => runProcess(input), delay);
       return () => clearTimeout(timer);
     }
-  }, [input, realtime, runProcess]);
+  }, [input, realtime, runProcess, reducedMotion]);
 
   const handleAction = () => {
     if (!input.trim()) { toast.error("Enter some input first."); return; }
@@ -134,12 +140,14 @@ const DevToolLayout = ({
         {/* Action buttons */}
         {!realtime && (
           <div className="flex items-center gap-2">
-            <Button onClick={handleAction} disabled={processing || !input.trim()}>
+            <Button onClick={handleAction} disabled={processing || !input.trim()} aria-label={`${actionLabel}: ${title}`}>
               {processing ? "Processing..." : actionLabel}
             </Button>
-            <Button variant="ghost" size="sm" onClick={handleClear}>Clear All</Button>
+            <Button variant="ghost" size="sm" onClick={handleClear} aria-label="Clear input and output">Clear All</Button>
           </div>
         )}
+
+        <LiveRegion>{processing ? `Processing ${title}...` : ""}</LiveRegion>
 
         {/* Output */}
         {output && (
@@ -167,8 +175,8 @@ const DevToolLayout = ({
               </div>
             )}
 
-            <Button variant="outline" size="sm" onClick={handleDownload}>
-              <Download className="h-3.5 w-3.5 mr-1" /> Download
+            <Button variant="outline" size="sm" onClick={handleDownload} aria-label={`Download ${title} result as text file`}>
+              <Download className="h-3.5 w-3.5 mr-1" aria-hidden="true" /> Download
             </Button>
           </div>
         )}
