@@ -3454,6 +3454,112 @@ export type Database = {
         }
         Relationships: []
       }
+      service_alert_events: {
+        Row: {
+          fired_at: string
+          id: string
+          meta: Json
+          metric: string
+          observed_value: number | null
+          resolved_at: string | null
+          rule_id: string | null
+          severity: string
+          slug: string
+          status: string
+          threshold: number | null
+        }
+        Insert: {
+          fired_at?: string
+          id?: string
+          meta?: Json
+          metric: string
+          observed_value?: number | null
+          resolved_at?: string | null
+          rule_id?: string | null
+          severity: string
+          slug: string
+          status?: string
+          threshold?: number | null
+        }
+        Update: {
+          fired_at?: string
+          id?: string
+          meta?: Json
+          metric?: string
+          observed_value?: number | null
+          resolved_at?: string | null
+          rule_id?: string | null
+          severity?: string
+          slug?: string
+          status?: string
+          threshold?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_alert_events_rule_id_fkey"
+            columns: ["rule_id"]
+            isOneToOne: false
+            referencedRelation: "service_alert_rules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      service_alert_rules: {
+        Row: {
+          comparator: string
+          created_at: string
+          id: string
+          is_active: boolean
+          metric: string
+          name: string
+          notify_channels: string[]
+          severity: string
+          slo_id: string | null
+          slug: string
+          threshold: number
+          updated_at: string
+          window_seconds: number
+        }
+        Insert: {
+          comparator: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          metric: string
+          name: string
+          notify_channels?: string[]
+          severity?: string
+          slo_id?: string | null
+          slug: string
+          threshold: number
+          updated_at?: string
+          window_seconds?: number
+        }
+        Update: {
+          comparator?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          metric?: string
+          name?: string
+          notify_channels?: string[]
+          severity?: string
+          slo_id?: string | null
+          slug?: string
+          threshold?: number
+          updated_at?: string
+          window_seconds?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_alert_rules_slo_id_fkey"
+            columns: ["slo_id"]
+            isOneToOne: false
+            referencedRelation: "service_slos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       service_events: {
         Row: {
           actor_id: string | null
@@ -3514,6 +3620,57 @@ export type Database = {
           request_id?: string | null
           service?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      service_slos: {
+        Row: {
+          created_at: string
+          current_pct: number | null
+          description: string | null
+          error_budget_remaining_pct: number | null
+          id: string
+          is_active: boolean
+          measured_at: string | null
+          metric: string
+          name: string
+          owner: string | null
+          slug: string
+          target_pct: number
+          updated_at: string
+          window_days: number
+        }
+        Insert: {
+          created_at?: string
+          current_pct?: number | null
+          description?: string | null
+          error_budget_remaining_pct?: number | null
+          id?: string
+          is_active?: boolean
+          measured_at?: string | null
+          metric: string
+          name: string
+          owner?: string | null
+          slug: string
+          target_pct: number
+          updated_at?: string
+          window_days?: number
+        }
+        Update: {
+          created_at?: string
+          current_pct?: number | null
+          description?: string | null
+          error_budget_remaining_pct?: number | null
+          id?: string
+          is_active?: boolean
+          measured_at?: string | null
+          metric?: string
+          name?: string
+          owner?: string | null
+          slug?: string
+          target_pct?: number
+          updated_at?: string
+          window_days?: number
         }
         Relationships: []
       }
@@ -4796,11 +4953,21 @@ export type Database = {
         }[]
       }
       redeem_referral: { Args: { _code: string }; Returns: Json }
+      report_client_error: {
+        Args: {
+          _fingerprint: string
+          _message: string
+          _metadata?: Json
+          _stack?: string
+        }
+        Returns: undefined
+      }
       rollup_events_daily: { Args: { target_day?: string }; Returns: undefined }
       rollup_page_views_daily: {
         Args: { target_day?: string }
         Returns: undefined
       }
+      run_data_retention: { Args: never; Returns: Json }
       run_rls_self_test: {
         Args: never
         Returns: {
