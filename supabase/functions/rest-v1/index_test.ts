@@ -1,18 +1,18 @@
 // Volume 6 | rest-v1 contract tests.
 // Pure Deno unit tests for pagination + OpenAPI descriptor. No network.
 import "https://deno.land/std@0.224.0/dotenv/load.ts";
-// Stub service-role creds so importing _shared/service.ts (transitively via
-// pagination.ts) doesn't blow up at module init in the test runner.
+// Stub service-role creds BEFORE importing anything that transitively pulls
+// in _shared/service.ts (which instantiates a Supabase admin client at
+// module init and throws when the key is missing).
 if (!Deno.env.get("SUPABASE_URL")) Deno.env.set("SUPABASE_URL", "http://localhost");
 if (!Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "test-key");
+
 import { assert, assertEquals, assertThrows } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import {
-  encodeCursor,
-  decodeCursor,
-  parsePagination,
-  parseFields,
-} from "../_shared/rest-v1/pagination.ts";
-import { openApiDoc, API_VERSION } from "../_shared/rest-v1/openapi.ts";
+
+const { encodeCursor, decodeCursor, parsePagination, parseFields } = await import(
+  "../_shared/rest-v1/pagination.ts"
+);
+const { openApiDoc, API_VERSION } = await import("../_shared/rest-v1/openapi.ts");
 
 Deno.test("cursor roundtrip preserves payload", () => {
   const c = { k: "created_at", v: "2026-01-01T00:00:00Z" };
@@ -28,12 +28,9 @@ Deno.test("decodeCursor throws bad_request on garbage", () => {
 });
 
 Deno.test("parsePagination clamps limit into [1,100]", () => {
-  const hi = parsePagination(new URL("https://x/?limit=9999"));
-  assertEquals(hi.limit, 100);
-  const lo = parsePagination(new URL("https://x/?limit=0"));
-  assertEquals(lo.limit, 1);
-  const def = parsePagination(new URL("https://x/"));
-  assertEquals(def.limit, 25);
+  assertEquals(parsePagination(new URL("https://x/?limit=9999")).limit, 100);
+  assertEquals(parsePagination(new URL("https://x/?limit=0")).limit, 1);
+  assertEquals(parsePagination(new URL("https://x/")).limit, 25);
 });
 
 Deno.test("parseFields intersects with allow-list", () => {
