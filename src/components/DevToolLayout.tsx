@@ -140,12 +140,14 @@ const DevToolLayout = ({
         {/* Action buttons */}
         {!realtime && (
           <div className="flex items-center gap-2">
-            <Button onClick={handleAction} disabled={processing || !input.trim()}>
+            <Button onClick={handleAction} disabled={processing || !input.trim()} aria-label={`${actionLabel}: ${title}`}>
               {processing ? "Processing..." : actionLabel}
             </Button>
-            <Button variant="ghost" size="sm" onClick={handleClear}>Clear All</Button>
+            <Button variant="ghost" size="sm" onClick={handleClear} aria-label="Clear input and output">Clear All</Button>
           </div>
         )}
+
+        <LiveRegion>{processing ? `Processing ${title}...` : ""}</LiveRegion>
 
         {/* Output */}
         {output && (
