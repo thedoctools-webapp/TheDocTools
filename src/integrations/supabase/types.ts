@@ -4065,6 +4065,201 @@ export type Database = {
           },
         ]
       }
+      search_click_log: {
+        Row: {
+          created_at: string
+          document_id: string
+          id: string
+          position: number
+          query_hash: string
+          session_hash: string | null
+        }
+        Insert: {
+          created_at?: string
+          document_id: string
+          id?: string
+          position: number
+          query_hash: string
+          session_hash?: string | null
+        }
+        Update: {
+          created_at?: string
+          document_id?: string
+          id?: string
+          position?: number
+          query_hash?: string
+          session_hash?: string | null
+        }
+        Relationships: []
+      }
+      search_documents: {
+        Row: {
+          body: string | null
+          categories: string[]
+          created_at: string
+          deleted_at: string | null
+          facets: Json
+          id: string
+          kind: Database["public"]["Enums"]["search_doc_kind"]
+          locale: string
+          popularity_score: number
+          published_at: string | null
+          source_id: string
+          subtitle: string | null
+          tags: string[]
+          title: string
+          tsv: unknown
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          body?: string | null
+          categories?: string[]
+          created_at?: string
+          deleted_at?: string | null
+          facets?: Json
+          id?: string
+          kind: Database["public"]["Enums"]["search_doc_kind"]
+          locale?: string
+          popularity_score?: number
+          published_at?: string | null
+          source_id: string
+          subtitle?: string | null
+          tags?: string[]
+          title: string
+          tsv?: unknown
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          body?: string | null
+          categories?: string[]
+          created_at?: string
+          deleted_at?: string | null
+          facets?: Json
+          id?: string
+          kind?: Database["public"]["Enums"]["search_doc_kind"]
+          locale?: string
+          popularity_score?: number
+          published_at?: string | null
+          source_id?: string
+          subtitle?: string | null
+          tags?: string[]
+          title?: string
+          tsv?: unknown
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      search_query_log: {
+        Row: {
+          created_at: string
+          filters: Json
+          id: string
+          query_hash: string
+          query_text: string | null
+          results_count: number
+          session_hash: string | null
+        }
+        Insert: {
+          created_at?: string
+          filters?: Json
+          id?: string
+          query_hash: string
+          query_text?: string | null
+          results_count?: number
+          session_hash?: string | null
+        }
+        Update: {
+          created_at?: string
+          filters?: Json
+          id?: string
+          query_hash?: string
+          query_text?: string | null
+          results_count?: number
+          session_hash?: string | null
+        }
+        Relationships: []
+      }
+      search_reindex_jobs: {
+        Row: {
+          error: string | null
+          finished_at: string | null
+          id: string
+          job_name: string
+          rows_processed: number
+          started_at: string
+          status: string
+          watermark_from: string | null
+          watermark_to: string | null
+        }
+        Insert: {
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          job_name: string
+          rows_processed?: number
+          started_at?: string
+          status?: string
+          watermark_from?: string | null
+          watermark_to?: string | null
+        }
+        Update: {
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          job_name?: string
+          rows_processed?: number
+          started_at?: string
+          status?: string
+          watermark_from?: string | null
+          watermark_to?: string | null
+        }
+        Relationships: []
+      }
+      search_stopwords: {
+        Row: {
+          id: string
+          locale: string
+          word: string
+        }
+        Insert: {
+          id?: string
+          locale?: string
+          word: string
+        }
+        Update: {
+          id?: string
+          locale?: string
+          word?: string
+        }
+        Relationships: []
+      }
+      search_synonyms: {
+        Row: {
+          created_at: string
+          expansion: string
+          id: string
+          locale: string
+          term: string
+        }
+        Insert: {
+          created_at?: string
+          expansion: string
+          id?: string
+          locale?: string
+          term: string
+        }
+        Update: {
+          created_at?: string
+          expansion?: string
+          id?: string
+          locale?: string
+          term?: string
+        }
+        Relationships: []
+      }
       seo_metadata: {
         Row: {
           canonical_url: string | null
@@ -5800,6 +5995,13 @@ export type Database = {
         | "ai_manager"
         | "premium_user"
         | "enterprise"
+      search_doc_kind:
+        | "tool"
+        | "blog_post"
+        | "doc_page"
+        | "changelog_entry"
+        | "collection"
+        | "developer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -5942,6 +6144,14 @@ export const Constants = {
         "ai_manager",
         "premium_user",
         "enterprise",
+      ],
+      search_doc_kind: [
+        "tool",
+        "blog_post",
+        "doc_page",
+        "changelog_entry",
+        "collection",
+        "developer",
       ],
     },
   },
