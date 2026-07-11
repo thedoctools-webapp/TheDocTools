@@ -4743,6 +4743,19 @@ export type Database = {
         Args: { _error: string; _id: string }
         Returns: undefined
       }
+      page_vitals_daily: {
+        Args: { _from?: string; _to?: string }
+        Returns: {
+          day: string
+          metric: string
+          p50: number
+          p75: number
+          p95: number
+          path: string
+          poor_ratio: number
+          samples: number
+        }[]
+      }
       purge_idempotency_expired: { Args: never; Returns: number }
       purge_outbox_dispatched: {
         Args: { _older_than_days?: number }
