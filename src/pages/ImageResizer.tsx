@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 import { toast } from "sonner";
 
 interface Preset {
@@ -34,6 +35,7 @@ const presets: Preset[] = [
 
 const ImageResizer = () => {
   const { run } = useToolRun("image-resizer");
+  const { run: runWorker } = useHeavyTaskWorker();
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [origWidth, setOrigWidth] = useState(0);
@@ -82,17 +84,13 @@ const ImageResizer = () => {
     if (!file) return;
     setProcessing(true);
     await run(async () => {
-      const img = new window.Image();
-      img.src = URL.createObjectURL(file);
-      await img.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d")!;
-      ctx.drawImage(img, 0, 0, width, height);
-      const blob: Blob = await new Promise((resolve, reject) =>
-        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), file.type || "image/png")
-      );
+      const buf = await file.arrayBuffer();
+      const mime = file.type || "image/png";
+      const blob = await runWorker<Blob>({
+        op: "imageResize",
+        payload: buf,
+        options: { width, height, mime, quality: mime === "image/png" ? undefined : 0.92 },
+      });
       const ext = file.name.split(".").pop() || "png";
       saveAs(blob, file.name.replace(/\.[^.]+$/, `-${width}x${height}.${ext}`));
       toast.success(`Resized to ${width}×${height}`);
