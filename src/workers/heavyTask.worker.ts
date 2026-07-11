@@ -248,6 +248,22 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
         result = await imageCompress(msg.payload, msg.options);
         break;
       }
+      case "xlsxParseSheets": {
+        result = await xlsxParseSheets(msg.payload);
+        break;
+      }
+      case "xlsxWriteAoa": {
+        const bytes = await xlsxWriteAoa(msg.payload, msg.options);
+        result = bytes;
+        transfer = [bytes.buffer];
+        break;
+      }
+      case "pdfBuildTextPages": {
+        const bytes = await pdfBuildTextPages(msg.payload, msg.options);
+        result = bytes;
+        transfer = [bytes.buffer];
+        break;
+      }
       default:
         throw new Error("unknown op");
     }
