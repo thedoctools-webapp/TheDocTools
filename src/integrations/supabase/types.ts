@@ -718,6 +718,39 @@ export type Database = {
         }
         Relationships: []
       }
+      billing_webhook_events: {
+        Row: {
+          event_type: string
+          external_event_id: string
+          id: string
+          payload: Json
+          processed_at: string | null
+          processing_error: string | null
+          provider: string
+          received_at: string
+        }
+        Insert: {
+          event_type: string
+          external_event_id: string
+          id?: string
+          payload: Json
+          processed_at?: string | null
+          processing_error?: string | null
+          provider: string
+          received_at?: string
+        }
+        Update: {
+          event_type?: string
+          external_event_id?: string
+          id?: string
+          payload?: Json
+          processed_at?: string | null
+          processing_error?: string | null
+          provider?: string
+          received_at?: string
+        }
+        Relationships: []
+      }
       blog_authors: {
         Row: {
           avatar_url: string | null
@@ -1587,6 +1620,38 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      coupon_redemptions: {
+        Row: {
+          coupon_id: string
+          id: string
+          redeemed_at: string
+          subscription_id: string | null
+          workspace_id: string
+        }
+        Insert: {
+          coupon_id: string
+          id?: string
+          redeemed_at?: string
+          subscription_id?: string | null
+          workspace_id: string
+        }
+        Update: {
+          coupon_id?: string
+          id?: string
+          redeemed_at?: string
+          subscription_id?: string | null
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupon_redemptions_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       coupons: {
         Row: {
@@ -2886,6 +2951,8 @@ export type Database = {
           amount_cents: number
           created_at: string
           currency: string
+          deleted_at: string | null
+          external_id: string | null
           hosted_url: string | null
           id: string
           invoice_number: string | null
@@ -2899,11 +2966,14 @@ export type Database = {
           subscription_id: string | null
           updated_at: string
           user_id: string
+          version: number
         }
         Insert: {
           amount_cents?: number
           created_at?: string
           currency?: string
+          deleted_at?: string | null
+          external_id?: string | null
           hosted_url?: string | null
           id?: string
           invoice_number?: string | null
@@ -2917,11 +2987,14 @@ export type Database = {
           subscription_id?: string | null
           updated_at?: string
           user_id: string
+          version?: number
         }
         Update: {
           amount_cents?: number
           created_at?: string
           currency?: string
+          deleted_at?: string | null
+          external_id?: string | null
           hosted_url?: string | null
           id?: string
           invoice_number?: string | null
@@ -2935,6 +3008,7 @@ export type Database = {
           subscription_id?: string | null
           updated_at?: string
           user_id?: string
+          version?: number
         }
         Relationships: [
           {
@@ -4926,6 +5000,8 @@ export type Database = {
           created_at: string
           current_period_end: string | null
           current_period_start: string
+          deleted_at: string | null
+          external_id: string | null
           id: string
           metadata: Json
           plan_id: string
@@ -4936,6 +5012,7 @@ export type Database = {
           trial_ends_at: string | null
           updated_at: string
           user_id: string
+          version: number
         }
         Insert: {
           billing_cycle?: string
@@ -4944,6 +5021,8 @@ export type Database = {
           created_at?: string
           current_period_end?: string | null
           current_period_start?: string
+          deleted_at?: string | null
+          external_id?: string | null
           id?: string
           metadata?: Json
           plan_id: string
@@ -4954,6 +5033,7 @@ export type Database = {
           trial_ends_at?: string | null
           updated_at?: string
           user_id: string
+          version?: number
         }
         Update: {
           billing_cycle?: string
@@ -4962,6 +5042,8 @@ export type Database = {
           created_at?: string
           current_period_end?: string | null
           current_period_start?: string
+          deleted_at?: string | null
+          external_id?: string | null
           id?: string
           metadata?: Json
           plan_id?: string
@@ -4972,6 +5054,7 @@ export type Database = {
           trial_ends_at?: string | null
           updated_at?: string
           user_id?: string
+          version?: number
         }
         Relationships: [
           {
