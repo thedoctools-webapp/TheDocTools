@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Table } from "lucide-react";
-import * as XLSX from "xlsx";
 import { jsPDF } from "jspdf";
 import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -8,11 +7,13 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 
 type Stage = "upload" | "processing" | "done";
 
 const ExcelToPdf = () => {
   const { run } = useToolRun("excel-to-pdf");
+  const { run: runWorker } = useHeavyTaskWorker();
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -26,8 +27,11 @@ const ExcelToPdf = () => {
     setProgress(10);
 
     const out = await run(async () => {
-      const data = new Uint8Array(await f.arrayBuffer());
-      const workbook = XLSX.read(data, { type: "array" });
+      const buf = await f.arrayBuffer();
+      const sheets = await runWorker<{ name: string; rows: unknown[][] }[]>({
+        op: "xlsxParseSheets",
+        payload: buf,
+      });
       setProgress(40);
 
       const doc = new jsPDF({ unit: "pt", format: "a4" });
@@ -35,11 +39,8 @@ const ExcelToPdf = () => {
       const pageHeight = doc.internal.pageSize.getHeight();
       const margin = 30;
 
-      workbook.SheetNames.forEach((sheetName, sheetIndex) => {
+      sheets.forEach(({ name: sheetName, rows: jsonData }, sheetIndex) => {
         if (sheetIndex > 0) doc.addPage();
-
-        const sheet = workbook.Sheets[sheetName];
-        const jsonData = XLSX.utils.sheet_to_json<string[]>(sheet, { header: 1 });
 
         doc.setFontSize(14);
         doc.setTextColor(0);
@@ -47,10 +48,11 @@ const ExcelToPdf = () => {
 
         doc.setFontSize(8);
         let y = margin + 35;
-        const colCount = Math.max(...jsonData.map((row) => (row as any[]).length), 1);
+        const colCount = Math.max(...jsonData.map((row) => (row as unknown[]).length), 1);
         const colWidth = Math.min((pageWidth - margin * 2) / colCount, 120);
 
-        jsonData.forEach((row: any[], rowIndex) => {
+        jsonData.forEach((row, rowIndex) => {
+          const cells = row as unknown[];
           if (y > pageHeight - margin) {
             doc.addPage();
             y = margin + 14;
@@ -64,7 +66,7 @@ const ExcelToPdf = () => {
             doc.setFont("helvetica", "normal");
           }
 
-          row.forEach((cell, colIndex) => {
+          cells.forEach((cell, colIndex) => {
             const cellText = String(cell ?? "").substring(0, 30);
             doc.text(cellText, margin + colIndex * colWidth + 4, y);
           });

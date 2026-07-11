@@ -9,10 +9,12 @@ import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 type Stage = "upload" | "processing" | "done";
 
 const PdfToExcel = () => {
   const { run } = useToolRun("pdf-to-excel");
+  const { run: runWorker } = useHeavyTaskWorker();
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
@@ -72,12 +74,12 @@ const PdfToExcel = () => {
   };
 
   const downloadXlsx = async () => {
-    const XLSX = await import("xlsx");
-    const ws = XLSX.utils.aoa_to_sheet(extractedData);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "PDF Data");
-    const xlsxData = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-    const blob = new Blob([xlsxData], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const xlsxData = await runWorker<Uint8Array>({
+      op: "xlsxWriteAoa",
+      payload: extractedData,
+      options: { sheetName: "PDF Data" },
+    });
+    const blob = new Blob([xlsxData.buffer as ArrayBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
     saveAs(blob, `${file?.name?.replace(".pdf", "") || "data"}.xlsx`);
   };
 

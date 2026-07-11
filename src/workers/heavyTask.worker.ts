@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 // Generic off-main-thread worker for CPU-bound operations (hashing, parsing,
-// PDF rebuilds, image resize/compress). Keep pure | no DOM/window access.
-import { PDFDocument } from "pdf-lib";
+// PDF rebuilds, image resize/compress, xlsx parse/write, PDF text pages).
+// Keep pure | no DOM/window access.
+import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 export type ImagePage = {
   jpegBytes: Uint8Array;
@@ -51,6 +52,14 @@ export type WorkerRequest =
         quality?: number;
         flatten?: boolean; // paint white bg (for jpeg)
       };
+    }
+  | { id: string; op: "xlsxParseSheets"; payload: ArrayBuffer }
+  | { id: string; op: "xlsxWriteAoa"; payload: unknown[][]; options?: { sheetName?: string } }
+  | {
+      id: string;
+      op: "pdfBuildTextPages";
+      payload: { width: number; height: number; lines: string[] }[];
+      options?: { fontSize?: number; margin?: number };
     };
 
 export type WorkerResponse =
@@ -152,6 +161,55 @@ async function imageCompress(
   });
 }
 
+async function xlsxParseSheets(
+  buf: ArrayBuffer
+): Promise<{ name: string; rows: unknown[][] }[]> {
+  const XLSX = await import("xlsx");
+  const wb = XLSX.read(new Uint8Array(buf), { type: "array" });
+  return wb.SheetNames.map((name) => ({
+    name,
+    rows: XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[name], { header: 1 }),
+  }));
+}
+
+async function xlsxWriteAoa(
+  rows: unknown[][],
+  options: { sheetName?: string } = {}
+): Promise<Uint8Array> {
+  const XLSX = await import("xlsx");
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, options.sheetName ?? "Sheet1");
+  return new Uint8Array(XLSX.write(wb, { bookType: "xlsx", type: "array" }));
+}
+
+async function pdfBuildTextPages(
+  pages: { width: number; height: number; lines: string[] }[],
+  options: { fontSize?: number; margin?: number } = {}
+): Promise<Uint8Array> {
+  const fontSize = options.fontSize ?? 10;
+  const margin = options.margin ?? 40;
+  const lineHeight = fontSize * 1.4;
+  const out = await PDFDocument.create();
+  const font = await out.embedFont(StandardFonts.Helvetica);
+  for (const p of pages) {
+    const page = out.addPage([p.width, p.height]);
+    let y = p.height - margin;
+    for (const line of p.lines) {
+      if (y < margin) break;
+      page.drawText((line || "").substring(0, 200), {
+        x: margin,
+        y,
+        size: fontSize,
+        font,
+        color: rgb(0, 0, 0),
+      });
+      y -= lineHeight;
+    }
+  }
+  return out.save({ useObjectStreams: true });
+}
+
 self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   const msg = event.data;
   try {
@@ -188,6 +246,22 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       }
       case "imageCompress": {
         result = await imageCompress(msg.payload, msg.options);
+        break;
+      }
+      case "xlsxParseSheets": {
+        result = await xlsxParseSheets(msg.payload);
+        break;
+      }
+      case "xlsxWriteAoa": {
+        const bytes = await xlsxWriteAoa(msg.payload, msg.options);
+        result = bytes;
+        transfer = [bytes.buffer];
+        break;
+      }
+      case "pdfBuildTextPages": {
+        const bytes = await pdfBuildTextPages(msg.payload, msg.options);
+        result = bytes;
+        transfer = [bytes.buffer];
         break;
       }
       default:
