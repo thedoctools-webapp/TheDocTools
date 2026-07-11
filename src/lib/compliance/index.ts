@@ -32,7 +32,7 @@ export type DsrKind = "access" | "erasure" | "rectification" | "portability";
 
 export const dsr = {
   async list(opts: { status?: string; limit?: number } = {}) {
-    let q = (supabase.from("dsr_requests") as any)
+    let q = ((supabase as any).from("dsr_requests") as any)
       .select("*").order("requested_at", { ascending: false })
       .limit(Math.min(opts.limit ?? 100, 500));
     if (opts.status) q = q.eq("status", opts.status);
@@ -42,7 +42,7 @@ export const dsr = {
   },
 
   async file(input: { subject_email: string; kind: DsrKind; region?: string; notes?: string }) {
-    const { data, error } = await (supabase.from("dsr_requests") as any)
+    const { data, error } = await ((supabase as any).from("dsr_requests") as any)
       .insert({ ...input, status: "pending_verification" }).select().single();
     if (error) throw error;
     await audit("compliance.dsr.file", "dsr_request", data.id, { kind: input.kind });
@@ -51,7 +51,7 @@ export const dsr = {
   },
 
   async verify(id: string) {
-    const { error } = await (supabase.from("dsr_requests") as any)
+    const { error } = await ((supabase as any).from("dsr_requests") as any)
       .update({ status: "verified", verified_at: new Date().toISOString() }).eq("id", id);
     if (error) throw error;
     await emit("compliance.dsr.verified", "dsr_request", id, {});
@@ -59,7 +59,7 @@ export const dsr = {
 
   async complete(id: string, summary: Json) {
     await requireCan("edit", { type: "feature_flag" });
-    const { error } = await (supabase.from("dsr_requests") as any)
+    const { error } = await ((supabase as any).from("dsr_requests") as any)
       .update({ status: "completed", completed_at: new Date().toISOString() }).eq("id", id);
     if (error) throw error;
     await audit("compliance.dsr.complete", "dsr_request", id, summary);
@@ -67,7 +67,7 @@ export const dsr = {
   },
 
   async exports(request_id: string) {
-    const { data, error } = await (supabase.from("dsr_exports") as any)
+    const { data, error } = await ((supabase as any).from("dsr_exports") as any)
       .select("*").eq("request_id", request_id).order("created_at", { ascending: false });
     if (error) throw error;
     return data ?? [];
@@ -80,7 +80,7 @@ export const dsr = {
 
 export const residency = {
   async regions() {
-    const { data, error } = await (supabase.from("tenant_regions") as any)
+    const { data, error } = await ((supabase as any).from("tenant_regions") as any)
       .select("*").order("region");
     if (error) throw error;
     return data ?? [];
@@ -88,7 +88,7 @@ export const residency = {
 
   async setTenantRegion(tenant_id: string, region: "us" | "eu" | "ap") {
     await requireCan("edit", { type: "feature_flag" });
-    const { error } = await (supabase.from("tenants") as any)
+    const { error } = await ((supabase as any).from("tenants") as any)
       .update({ region }).eq("id", tenant_id);
     if (error) throw error;
     await audit("compliance.residency.set", "tenant", tenant_id, { region });
@@ -102,7 +102,7 @@ export const residency = {
 
 export const evidence = {
   async list(control_id?: string) {
-    let q = (supabase.from("evidence_artifacts") as any)
+    let q = ((supabase as any).from("evidence_artifacts") as any)
       .select("*").order("collected_at", { ascending: false }).limit(200);
     if (control_id) q = q.eq("control_id", control_id);
     const { data, error } = await q;
@@ -117,7 +117,7 @@ export const evidence = {
     payload?: Json;
     is_public?: boolean;
   }) {
-    const { data, error } = await (supabase.from("evidence_artifacts") as any)
+    const { data, error } = await ((supabase as any).from("evidence_artifacts") as any)
       .insert({ ...input, collected_at: new Date().toISOString() }).select().single();
     if (error) throw error;
     await emit("compliance.evidence.recorded", "evidence_artifact", data.id, {
@@ -133,7 +133,7 @@ export const evidence = {
 
 export const subprocessors = {
   async list() {
-    const { data, error } = await (supabase.from("subprocessors") as any)
+    const { data, error } = await ((supabase as any).from("subprocessors") as any)
       .select("*").order("name");
     if (error) throw error;
     return data ?? [];
@@ -147,7 +147,7 @@ export const subprocessors = {
     notice_scheduled_at: string;
   }) {
     await requireCan("edit", { type: "feature_flag" });
-    const { data, error } = await (supabase.from("subprocessors") as any)
+    const { data, error } = await ((supabase as any).from("subprocessors") as any)
       .insert(input).select().single();
     if (error) throw error;
     await audit("compliance.subprocessor.add", "subprocessor", data.id, input as Json);
@@ -157,7 +157,7 @@ export const subprocessors = {
 
   async remove(id: string) {
     await requireCan("edit", { type: "feature_flag" });
-    const { error } = await supabase.from("subprocessors").delete().eq("id", id);
+    const { error } = await (supabase as any).from("subprocessors").delete().eq("id", id);
     if (error) throw error;
     await audit("compliance.subprocessor.remove", "subprocessor", id, {});
   },
@@ -169,7 +169,7 @@ export const subprocessors = {
 
 export const legal_holds = {
   async list(active_only = true) {
-    let q = (supabase.from("legal_holds") as any)
+    let q = ((supabase as any).from("legal_holds") as any)
       .select("*").order("created_at", { ascending: false });
     if (active_only) q = q.is("released_at", null);
     const { data, error } = await q;
@@ -179,7 +179,7 @@ export const legal_holds = {
 
   async place(input: { scope: string; subject_id?: string; reason: string; citation?: string }) {
     await requireCan("edit", { type: "feature_flag" });
-    const { data, error } = await (supabase.from("legal_holds") as any)
+    const { data, error } = await ((supabase as any).from("legal_holds") as any)
       .insert(input).select().single();
     if (error) throw error;
     await audit("compliance.legal_hold.place", "legal_hold", data.id, input as Json);
@@ -189,7 +189,7 @@ export const legal_holds = {
 
   async release(id: string, reason: string) {
     await requireCan("edit", { type: "feature_flag" });
-    const { error } = await (supabase.from("legal_holds") as any)
+    const { error } = await ((supabase as any).from("legal_holds") as any)
       .update({ released_at: new Date().toISOString(), release_reason: reason })
       .eq("id", id);
     if (error) throw error;
@@ -205,12 +205,12 @@ export const legal_holds = {
 export const trust = {
   async snapshot() {
     const [pub_evidence, subs] = await Promise.all([
-      (supabase.from("evidence_artifacts") as any)
+      ((supabase as any).from("evidence_artifacts") as any)
         .select("control_id, summary, collected_at")
         .eq("is_public", true)
         .order("collected_at", { ascending: false })
         .limit(50),
-      (supabase.from("subprocessors") as any)
+      ((supabase as any).from("subprocessors") as any)
         .select("name, purpose, region, website").order("name"),
     ]);
     if (pub_evidence.error) throw pub_evidence.error;
