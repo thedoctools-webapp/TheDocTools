@@ -64,5 +64,72 @@ export default tseslint.config(
       ],
     },
   },
+  // Wave 3 | Module-boundary guard.
+  // DocTools has drifted toward 40+ cross-context hook imports. We model a
+  // lightweight bounded-context graph via no-restricted-imports and surface
+  // violations as warnings (non-blocking) so we can pay the debt down
+  // incrementally before promoting to errors.
+  //
+  // Layer order (higher may import lower, not the other way around):
+  //   pages, workspace  ->  components  ->  hooks, contexts  ->  lib, seo, validation, integrations
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/components/ui/**", "src/test/**", "src/pages/playground/**"],
+    rules: {
+      "no-restricted-imports": [
+        "warn",
+        {
+          patterns: [
+            {
+              group: ["@/pages/*", "@/pages"],
+              message:
+                "Boundary: pages/ is a top-layer entrypoint. Extract shared logic into components/hooks/lib instead of importing across pages.",
+            },
+            {
+              group: ["@/workspace/*"],
+              message:
+                "Boundary: workspace/ is a top-layer feature. Import from components/hooks/lib, not workspace, in shared layers.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  // hooks/ and contexts/ must not depend on pages, components, or workspace
+  // (upward imports create tangled graphs and defeat lazy loading).
+  {
+    files: ["src/hooks/**/*.{ts,tsx}", "src/contexts/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "warn",
+        {
+          patterns: [
+            { group: ["@/pages/*"], message: "Boundary: hooks/contexts cannot import from pages." },
+            { group: ["@/components/*"], message: "Boundary: hooks/contexts cannot import from components." },
+            { group: ["@/workspace/*"], message: "Boundary: hooks/contexts cannot import from workspace." },
+          ],
+        },
+      ],
+    },
+  },
+  // lib/, seo/, validation/ are leaf layers: no imports from higher layers.
+  {
+    files: ["src/lib/**/*.{ts,tsx}", "src/seo/**/*.{ts,tsx}", "src/validation/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "warn",
+        {
+          patterns: [
+            { group: ["@/pages/*"], message: "Boundary: leaf layers cannot import pages." },
+            { group: ["@/components/*"], message: "Boundary: leaf layers cannot import components." },
+            { group: ["@/hooks/*"], message: "Boundary: leaf layers cannot import hooks." },
+            { group: ["@/contexts/*"], message: "Boundary: leaf layers cannot import contexts." },
+            { group: ["@/workspace/*"], message: "Boundary: leaf layers cannot import workspace." },
+          ],
+        },
+      ],
+    },
+  },
 );
+
 
