@@ -1,0 +1,71 @@
+name: preview
+
+# Wave 5 | Per-PR preview builds.
+#
+# Every PR produces a full production build and uploads it as a downloadable
+# artifact. The `preview-comment` job posts the build size, gzipped size, and
+# a link to the artifact on the PR so reviewers can inspect a deploy-shaped
+# bundle without waiting on the hosting environment. When a preview host
+# (Vercel/Netlify) is later wired in, swap the artifact step for the hosting
+# provider's deploy action | the rest of the workflow stays.
+
+on:
+  pull_request:
+    branches: ["**"]
+
+concurrency:
+  group: preview-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build (preview)
+        env:
+          VITE_APP_CHANNEL: preview
+          VITE_APP_COMMIT: ${{ github.sha }}
+        run: bun run build
+
+      - name: Measure bundle
+        id: measure
+        run: |
+          RAW=$(du -sb dist | awk '{print $1}')
+          GZ=$(find dist -name '*.gz' -exec du -cb {} + | tail -1 | awk '{print $1}')
+          echo "raw=$RAW" >> "$GITHUB_OUTPUT"
+          echo "gz=${GZ:-0}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ github.event.pull_request.number }}-${{ github.sha }}
+          path: dist
+          retention-days: 14
+
+      - name: Comment on PR
+        if: github.event.pull_request
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: preview-build
+          message: |
+            **Preview build ready** | commit `${{ github.sha }}`
+
+            - Raw dist size: `${{ steps.measure.outputs.raw }}` bytes
+            - Precompressed (gzip): `${{ steps.measure.outputs.gz }}` bytes
+            - Channel: `preview`
+            - Artifact: [preview-${{ github.event.pull_request.number }}-${{ github.sha }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+            Publish the artifact locally with `bun run preview` after downloading, or wire a hosting provider deploy step to auto-publish per-PR URLs.
