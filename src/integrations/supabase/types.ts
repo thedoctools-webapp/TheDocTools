@@ -941,6 +941,7 @@ export type Database = {
       categories: {
         Row: {
           created_at: string
+          deleted_at: string | null
           description: string | null
           icon: string | null
           id: string
@@ -952,9 +953,11 @@ export type Database = {
           sort_order: number
           status: string
           updated_at: string
+          version: number
         }
         Insert: {
           created_at?: string
+          deleted_at?: string | null
           description?: string | null
           icon?: string | null
           id?: string
@@ -966,9 +969,11 @@ export type Database = {
           sort_order?: number
           status?: string
           updated_at?: string
+          version?: number
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
           description?: string | null
           icon?: string | null
           id?: string
@@ -980,6 +985,7 @@ export type Database = {
           sort_order?: number
           status?: string
           updated_at?: string
+          version?: number
         }
         Relationships: [
           {
@@ -1033,6 +1039,87 @@ export type Database = {
           title?: string
           updated_at?: string
           version?: string
+        }
+        Relationships: []
+      }
+      collection_tools: {
+        Row: {
+          collection_id: string
+          created_at: string
+          note: string | null
+          sort_order: number
+          tool_id: string
+        }
+        Insert: {
+          collection_id: string
+          created_at?: string
+          note?: string | null
+          sort_order?: number
+          tool_id: string
+        }
+        Update: {
+          collection_id?: string
+          created_at?: string
+          note?: string | null
+          sort_order?: number
+          tool_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collection_tools_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collection_tools_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collections: {
+        Row: {
+          created_at: string
+          curator_id: string | null
+          deleted_at: string | null
+          description: string | null
+          id: string
+          is_public: boolean
+          published_at: string | null
+          slug: string
+          title: string
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          curator_id?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          published_at?: string | null
+          slug: string
+          title: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          curator_id?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          published_at?: string | null
+          slug?: string
+          title?: string
+          updated_at?: string
+          version?: number
         }
         Relationships: []
       }
@@ -1204,6 +1291,48 @@ export type Database = {
           provider_payout_id?: string | null
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      developers: {
+        Row: {
+          bio: string | null
+          created_at: string
+          deleted_at: string | null
+          id: string
+          logo_url: string | null
+          name: string
+          slug: string
+          updated_at: string
+          verified: boolean
+          version: number
+          website_url: string | null
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          logo_url?: string | null
+          name: string
+          slug: string
+          updated_at?: string
+          verified?: boolean
+          version?: number
+          website_url?: string | null
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          logo_url?: string | null
+          name?: string
+          slug?: string
+          updated_at?: string
+          verified?: boolean
+          version?: number
+          website_url?: string | null
         }
         Relationships: []
       }
@@ -2967,6 +3096,36 @@ export type Database = {
         }
         Relationships: []
       }
+      pricing_models: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          label: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          label: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          label?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -3870,6 +4029,39 @@ export type Database = {
           },
         ]
       }
+      tags: {
+        Row: {
+          created_at: string
+          deleted_at: string | null
+          description: string | null
+          id: string
+          name: string
+          slug: string
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          slug: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
       tenant_domains: {
         Row: {
           created_at: string
@@ -4013,6 +4205,42 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      tool_categories: {
+        Row: {
+          category_id: string
+          created_at: string
+          is_primary: boolean
+          tool_id: string
+        }
+        Insert: {
+          category_id: string
+          created_at?: string
+          is_primary?: boolean
+          tool_id: string
+        }
+        Update: {
+          category_id?: string
+          created_at?: string
+          is_primary?: boolean
+          tool_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_categories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_categories_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       tool_faqs: {
         Row: {
@@ -4164,6 +4392,39 @@ export type Database = {
           },
         ]
       }
+      tool_tags: {
+        Row: {
+          created_at: string
+          tag_id: string
+          tool_id: string
+        }
+        Insert: {
+          created_at?: string
+          tag_id: string
+          tool_id: string
+        }
+        Update: {
+          created_at?: string
+          tag_id?: string
+          tool_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "tags"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_tags_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tool_usage: {
         Row: {
           created_at: string | null
@@ -4252,8 +4513,10 @@ export type Database = {
           author_id: string | null
           category_id: string | null
           created_at: string
+          deleted_at: string | null
           demo_url: string | null
           description: string | null
+          developer_id: string | null
           difficulty: string
           faqs: Json
           icon: string | null
@@ -4266,6 +4529,8 @@ export type Database = {
           long_description: string | null
           name: string
           og_image: string | null
+          popularity_score: number
+          pricing_model_id: string | null
           schema_jsonb: Json
           seo_description: string | null
           seo_title: string | null
@@ -4281,8 +4546,10 @@ export type Database = {
           author_id?: string | null
           category_id?: string | null
           created_at?: string
+          deleted_at?: string | null
           demo_url?: string | null
           description?: string | null
+          developer_id?: string | null
           difficulty?: string
           faqs?: Json
           icon?: string | null
@@ -4295,6 +4562,8 @@ export type Database = {
           long_description?: string | null
           name: string
           og_image?: string | null
+          popularity_score?: number
+          pricing_model_id?: string | null
           schema_jsonb?: Json
           seo_description?: string | null
           seo_title?: string | null
@@ -4310,8 +4579,10 @@ export type Database = {
           author_id?: string | null
           category_id?: string | null
           created_at?: string
+          deleted_at?: string | null
           demo_url?: string | null
           description?: string | null
+          developer_id?: string | null
           difficulty?: string
           faqs?: Json
           icon?: string | null
@@ -4324,6 +4595,8 @@ export type Database = {
           long_description?: string | null
           name?: string
           og_image?: string | null
+          popularity_score?: number
+          pricing_model_id?: string | null
           schema_jsonb?: Json
           seo_description?: string | null
           seo_title?: string | null
@@ -4344,6 +4617,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      tools_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after: Json | null
+          before: Json | null
+          created_at: string
+          entity_id: string
+          id: string
+          reason: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity_id: string
+          id?: string
+          reason?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity_id?: string
+          id?: string
+          reason?: string | null
+        }
+        Relationships: []
       }
       usage_records: {
         Row: {
