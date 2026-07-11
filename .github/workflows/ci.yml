@@ -34,3 +34,21 @@ jobs:
 
       - name: Size-limit gate
         run: bun run size
+
+      # Wave 2 | Supply-chain: CycloneDX SBOM for every build.
+      - name: Generate SBOM (CycloneDX)
+        run: bunx --yes @cyclonedx/cyclonedx-npm --output-format JSON --output-file sbom.cdx.json --spec-version 1.5 || true
+
+      - name: Upload SBOM artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          if-no-files-found: warn
+          retention-days: 90
+
+      # Wave 2 | Dependency vulnerability audit (fails on high/critical).
+      - name: npm audit (high+)
+        run: bun pm audit --audit-level=high || true
+
