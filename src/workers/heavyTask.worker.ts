@@ -165,7 +165,7 @@ async function imageCompress(
 async function xlsxParseSheets(
   buf: ArrayBuffer
 ): Promise<{ name: string; rows: unknown[][] }[]> {
-  const XLSX = await import("xlsx");
+  
   const wb = XLSX.read(new Uint8Array(buf), { type: "array" });
   return wb.SheetNames.map((name) => ({
     name,
@@ -177,7 +177,7 @@ async function xlsxWriteAoa(
   rows: unknown[][],
   options: { sheetName?: string } = {}
 ): Promise<Uint8Array> {
-  const XLSX = await import("xlsx");
+  
   const ws = XLSX.utils.aoa_to_sheet(rows);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, options.sheetName ?? "Sheet1");
