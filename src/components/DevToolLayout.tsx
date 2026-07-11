@@ -59,6 +59,7 @@ const DevToolLayout = ({
   const { addEntry } = useProcessingHistory(href);
   const toolSlug = href.replace(/^\/+/, "").replace(/\/+$/, "").split("/").pop() || href;
   const { run } = useToolRun(toolSlug);
+  const reducedMotion = useReducedMotion();
 
   const runProcess = useCallback(async (text: string) => {
     if (!text.trim()) { setOutput(""); return; }
@@ -73,16 +74,18 @@ const DevToolLayout = ({
       if (!realtime) {
         addEntry({ fileName: text.slice(0, 100), resultSize: result.length });
         toast.success("Done!");
+        announce(`${title} complete. ${result.length.toLocaleString()} characters ready.`);
       }
     }
-  }, [process, realtime, addEntry, run]);
+  }, [process, realtime, addEntry, run, title]);
 
   useEffect(() => {
     if (realtime && input.trim()) {
-      const timer = setTimeout(() => runProcess(input), 150);
+      const delay = reducedMotion ? 400 : 150;
+      const timer = setTimeout(() => runProcess(input), delay);
       return () => clearTimeout(timer);
     }
-  }, [input, realtime, runProcess]);
+  }, [input, realtime, runProcess, reducedMotion]);
 
   const handleAction = () => {
     if (!input.trim()) { toast.error("Enter some input first."); return; }
