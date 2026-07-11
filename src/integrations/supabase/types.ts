@@ -4757,6 +4757,23 @@ export type Database = {
         }[]
       }
       purge_idempotency_expired: { Args: never; Returns: number }
+      purge_old_api_request_logs: {
+        Args: { _older_than_days?: number }
+        Returns: number
+      }
+      purge_old_error_reports: {
+        Args: { _older_than_days?: number }
+        Returns: number
+      }
+      purge_old_events: { Args: { _older_than_days?: number }; Returns: number }
+      purge_old_page_views: {
+        Args: { _older_than_days?: number }
+        Returns: number
+      }
+      purge_old_service_logs: {
+        Args: { _older_than_days?: number }
+        Returns: number
+      }
       purge_outbox_dispatched: {
         Args: { _older_than_days?: number }
         Returns: number
@@ -4764,6 +4781,19 @@ export type Database = {
       purge_rate_limit_stale: {
         Args: { _older_than_hours?: number }
         Returns: number
+      }
+      recent_critical_errors: {
+        Args: { _limit?: number }
+        Returns: {
+          count: number
+          fingerprint: string
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          message: string
+          resolved: boolean
+          service: string
+        }[]
       }
       redeem_referral: { Args: { _code: string }; Returns: Json }
       rollup_events_daily: { Args: { target_day?: string }; Returns: undefined }

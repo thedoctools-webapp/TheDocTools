@@ -2,9 +2,7 @@ import { useState } from "react";
 import { Minimize2 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
-import { PDFDocument } from "pdf-lib";
 import JSZip from "jszip";
-import { saveAs } from "file-saver";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
@@ -13,14 +11,16 @@ import FAQSection from "@/components/FAQSection";
 import DownloadResultFile from "@/components/DownloadResultFile";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
 import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
+import type { ImagePage } from "@/workers/heavyTask.worker";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const BulkPdfCompression = () => {
   const { run } = useToolRun("bulk-pdf-compression");
+  const { run: runWorker } = useHeavyTaskWorker();
   const [files, setFiles] = useState<File[]>([]);
   const [stage, setStage] = useState<Stage>("upload");
   const [quality, setQuality] = useState(50);
@@ -40,7 +40,7 @@ const BulkPdfCompression = () => {
       for (let fi = 0; fi < files.length; fi++) {
         const bytes = new Uint8Array(await files[fi].arrayBuffer());
         const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
-        const newDoc = await PDFDocument.create();
+        const pages: ImagePage[] = [];
 
         for (let p = 1; p <= pdfJs.numPages; p++) {
           const page = await pdfJs.getPage(p);
@@ -53,14 +53,19 @@ const BulkPdfCompression = () => {
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvasContext: ctx, viewport }).promise;
           const blob: Blob = await new Promise(r => canvas.toBlob(b => r(b!), "image/jpeg", jpegQuality));
-          const imgBytes = new Uint8Array(await blob.arrayBuffer());
-          const jpgImage = await newDoc.embedJpg(imgBytes);
           const origVP = page.getViewport({ scale: 1 });
-          const newPage = newDoc.addPage([origVP.width, origVP.height]);
-          newPage.drawImage(jpgImage, { x: 0, y: 0, width: origVP.width, height: origVP.height });
+          pages.push({
+            jpegBytes: new Uint8Array(await blob.arrayBuffer()),
+            width: origVP.width,
+            height: origVP.height,
+          });
         }
 
-        const pdfBytes = await newDoc.save({ useObjectStreams: true });
+        const pdfBytes = await runWorker<Uint8Array>({
+          op: "pdfAssembleFromJpegs",
+          payload: pages,
+          options: { useObjectStreams: true },
+        });
         zip.file(`compressed_${files[fi].name}`, pdfBytes);
         setProgress(5 + Math.round(((fi + 1) / files.length) * 90));
       }

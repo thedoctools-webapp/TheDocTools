@@ -1,7 +1,13 @@
 /// <reference lib="webworker" />
 // Generic off-main-thread worker for CPU-bound operations (hashing, parsing,
-// PDF rebuilds, text diffing). Keep pure | no DOM/window access.
+// PDF rebuilds, image resize/compress). Keep pure | no DOM/window access.
 import { PDFDocument } from "pdf-lib";
+
+export type ImagePage = {
+  jpegBytes: Uint8Array;
+  width: number;
+  height: number;
+};
 
 export type WorkerRequest =
   | { id: string; op: "sha256"; payload: ArrayBuffer }
@@ -17,6 +23,33 @@ export type WorkerRequest =
         useObjectStreams?: boolean;
         producer?: string;
         title?: string;
+      };
+    }
+  | {
+      id: string;
+      op: "pdfAssembleFromJpegs";
+      payload: ImagePage[];
+      options?: { useObjectStreams?: boolean };
+    }
+  | {
+      id: string;
+      op: "imageResize";
+      payload: ArrayBuffer;
+      options: {
+        width: number;
+        height: number;
+        mime?: string;
+        quality?: number;
+      };
+    }
+  | {
+      id: string;
+      op: "imageCompress";
+      payload: ArrayBuffer;
+      options: {
+        mime: string; // "image/jpeg" | "image/webp" | "image/png"
+        quality?: number;
+        flatten?: boolean; // paint white bg (for jpeg)
       };
     };
 
@@ -70,6 +103,55 @@ async function pdfRebuild(
   return out.save({ useObjectStreams: options.useObjectStreams ?? true });
 }
 
+async function pdfAssembleFromJpegs(
+  pages: ImagePage[],
+  options: { useObjectStreams?: boolean } = {}
+): Promise<Uint8Array> {
+  const out = await PDFDocument.create();
+  for (const p of pages) {
+    const img = await out.embedJpg(p.jpegBytes);
+    const page = out.addPage([p.width, p.height]);
+    page.drawImage(img, { x: 0, y: 0, width: p.width, height: p.height });
+  }
+  return out.save({ useObjectStreams: options.useObjectStreams ?? true });
+}
+
+async function imageResize(
+  buf: ArrayBuffer,
+  options: { width: number; height: number; mime?: string; quality?: number }
+): Promise<Blob> {
+  const blob = new Blob([buf]);
+  const bitmap = await createImageBitmap(blob);
+  const canvas = new OffscreenCanvas(options.width, options.height);
+  const ctx = canvas.getContext("2d")!;
+  ctx.drawImage(bitmap, 0, 0, options.width, options.height);
+  bitmap.close();
+  return await canvas.convertToBlob({
+    type: options.mime ?? "image/png",
+    quality: options.quality,
+  });
+}
+
+async function imageCompress(
+  buf: ArrayBuffer,
+  options: { mime: string; quality?: number; flatten?: boolean }
+): Promise<Blob> {
+  const blob = new Blob([buf]);
+  const bitmap = await createImageBitmap(blob);
+  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+  const ctx = canvas.getContext("2d")!;
+  if (options.flatten) {
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  ctx.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  return await canvas.convertToBlob({
+    type: options.mime,
+    quality: options.quality,
+  });
+}
+
 self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   const msg = event.data;
   try {
@@ -92,6 +174,20 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
         const bytes = await pdfRebuild(msg.payload, msg.options);
         result = bytes;
         transfer = [bytes.buffer];
+        break;
+      }
+      case "pdfAssembleFromJpegs": {
+        const bytes = await pdfAssembleFromJpegs(msg.payload, msg.options);
+        result = bytes;
+        transfer = [bytes.buffer];
+        break;
+      }
+      case "imageResize": {
+        result = await imageResize(msg.payload, msg.options);
+        break;
+      }
+      case "imageCompress": {
+        result = await imageCompress(msg.payload, msg.options);
         break;
       }
       default:

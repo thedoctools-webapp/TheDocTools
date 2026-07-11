@@ -12,6 +12,7 @@ import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 import { toast } from "sonner";
 
 const formatBytes = (bytes: number) => {
@@ -30,6 +31,7 @@ const PRESETS = [
 
 const ImageCompressor = () => {
   const { run } = useToolRun("image-compressor");
+  const { run: runWorker } = useHeavyTaskWorker();
   const [file, setFile] = useState<File | null>(null);
   const [quality, setQuality] = useState(75);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -52,30 +54,21 @@ const ImageCompressor = () => {
     if (!file) return;
     setProcessing(true);
     await run(async () => {
-      const img = new window.Image();
-      img.src = URL.createObjectURL(file);
-      await img.decode();
-      const canvas = canvasRef.current!;
-      canvas.width = img.width;
-      canvas.height = img.height;
-      const ctx = canvas.getContext("2d")!;
-      if (outputFormat !== "png") {
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-      ctx.drawImage(img, 0, 0);
+      const buf = await file.arrayBuffer();
       const mime = `image/${outputFormat}`;
       const q = outputFormat === "png" ? undefined : quality / 100;
-      const blob: Blob = await new Promise((resolve, reject) =>
-        canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), mime, q)
-      );
+      const blob = await runWorker<Blob>({
+        op: "imageCompress",
+        payload: buf,
+        options: { mime, quality: q, flatten: outputFormat !== "png" },
+      });
       setResultBlob(blob);
       setResultUrl(URL.createObjectURL(blob));
       const pct = Math.round((1 - blob.size / file.size) * 100);
       toast.success(pct > 0 ? `Reduced by ${pct}%` : "Compressed");
     }, { bytesIn: file.size, errorToast: "Could not compress image" });
     setProcessing(false);
-  }, [file, quality, outputFormat, run]);
+  }, [file, quality, outputFormat, run, runWorker]);
 
   const download = () => {
     if (resultBlob && file) {
