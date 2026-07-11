@@ -72,10 +72,19 @@ const Header = () => {
 
   return (
     <>
+      {/* Skip link | first tabbable element, jumps focus past nav to <main> */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
+      >
+        Skip to main content
+      </a>
+
       {/* Scroll sentinel — sits above the header so IO can flip scrolled state */}
       <div ref={sentinelRef} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 h-2 w-full" />
 
       <div className="sticky top-0 z-50">
+
         <header
           data-scrolled={scrolled ? "true" : "false"}
           className={cn(
