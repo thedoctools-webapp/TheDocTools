@@ -3687,6 +3687,80 @@ export type Database = {
         }
         Relationships: []
       }
+      org_memberships: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          id: string
+          invited_by: string | null
+          org_id: string
+          role: Database["public"]["Enums"]["org_role"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          id?: string
+          invited_by?: string | null
+          org_id: string
+          role: Database["public"]["Enums"]["org_role"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          id?: string
+          invited_by?: string | null
+          org_id?: string
+          role?: Database["public"]["Enums"]["org_role"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_memberships_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orgs: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          id: string
+          name: string
+          slug: string
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          name: string
+          slug: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
       outbox_events: {
         Row: {
           aggregate_id: string | null
@@ -4470,6 +4544,53 @@ export type Database = {
           referrer_id?: string
         }
         Relationships: []
+      }
+      refresh_tokens: {
+        Row: {
+          expires_at: string
+          id: string
+          ip: unknown
+          issued_at: string
+          parent_id: string | null
+          revoked_at: string | null
+          revoked_reason: string | null
+          token_hash: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          expires_at: string
+          id?: string
+          ip?: unknown
+          issued_at?: string
+          parent_id?: string | null
+          revoked_at?: string | null
+          revoked_reason?: string | null
+          token_hash: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          expires_at?: string
+          id?: string
+          ip?: unknown
+          issued_at?: string
+          parent_id?: string | null
+          revoked_at?: string | null
+          revoked_reason?: string | null
+          token_hash?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "refresh_tokens_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "refresh_tokens"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       request_rate_limits: {
         Row: {
@@ -6024,6 +6145,152 @@ export type Database = {
           },
         ]
       }
+      workflow_definitions: {
+        Row: {
+          active: boolean
+          approval_rules: Json
+          content_type: string
+          created_at: string
+          created_by: string | null
+          id: string
+          slug: string
+          states: Json
+          transitions: Json
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          active?: boolean
+          approval_rules?: Json
+          content_type: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          slug: string
+          states: Json
+          transitions: Json
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          active?: boolean
+          approval_rules?: Json
+          content_type?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          slug?: string
+          states?: Json
+          transitions?: Json
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      workflow_instances: {
+        Row: {
+          assigned_to: string | null
+          created_at: string
+          current_state: string
+          definition_id: string
+          due_at: string | null
+          id: string
+          initiated_by: string | null
+          metadata: Json
+          org_id: string | null
+          target_id: string
+          target_type: string
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          created_at?: string
+          current_state: string
+          definition_id: string
+          due_at?: string | null
+          id?: string
+          initiated_by?: string | null
+          metadata?: Json
+          org_id?: string | null
+          target_id: string
+          target_type: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          created_at?: string
+          current_state?: string
+          definition_id?: string
+          due_at?: string | null
+          id?: string
+          initiated_by?: string | null
+          metadata?: Json
+          org_id?: string | null
+          target_id?: string
+          target_type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workflow_instances_definition_id_fkey"
+            columns: ["definition_id"]
+            isOneToOne: false
+            referencedRelation: "workflow_definitions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workflow_instances_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      workflow_transitions: {
+        Row: {
+          action: string
+          actor_id: string | null
+          from_state: string | null
+          id: string
+          instance_id: string
+          occurred_at: string
+          reason: string | null
+          request_id: string | null
+          to_state: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          from_state?: string | null
+          id?: string
+          instance_id: string
+          occurred_at?: string
+          reason?: string | null
+          request_id?: string | null
+          to_state: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          from_state?: string | null
+          id?: string
+          instance_id?: string
+          occurred_at?: string
+          reason?: string | null
+          request_id?: string | null
+          to_state?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workflow_transitions_instance_id_fkey"
+            columns: ["instance_id"]
+            isOneToOne: false
+            referencedRelation: "workflow_instances"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       workspace_members: {
         Row: {
           created_at: string | null
@@ -6350,6 +6617,14 @@ export type Database = {
       }
       get_public_config: { Args: { _key: string }; Returns: Json }
       get_public_status_snapshot: { Args: never; Returns: Json }
+      has_org_role: {
+        Args: {
+          _org: string
+          _role: Database["public"]["Enums"]["org_role"]
+          _user: string
+        }
+        Returns: boolean
+      }
       has_permission: {
         Args: { _slug: string; _user_id: string }
         Returns: boolean
@@ -6365,6 +6640,7 @@ export type Database = {
         Args: { _delta: number; _user_id: string }
         Returns: undefined
       }
+      is_org_member: { Args: { _org: string; _user: string }; Returns: boolean }
       is_same_tenant: { Args: { _tenant_id: string }; Returns: boolean }
       is_workspace_member: {
         Args: { _user_id: string; _workspace_id: string }
@@ -6461,6 +6737,16 @@ export type Database = {
         Args: { target_day?: string }
         Returns: undefined
       }
+      rotate_refresh_token: {
+        Args: {
+          _ip: unknown
+          _new_hash: string
+          _old_hash: string
+          _ttl_seconds: number
+          _ua: string
+        }
+        Returns: string
+      }
       run_data_retention: { Args: never; Returns: Json }
       run_rls_self_test: {
         Args: never
@@ -6477,6 +6763,15 @@ export type Database = {
       }
       unsubscribe_newsletter: { Args: { _token: string }; Returns: Json }
       user_workspace_ids: { Args: { _user_id: string }; Returns: string[] }
+      workflow_transition: {
+        Args: {
+          _action: string
+          _instance_id: string
+          _reason?: string
+          _request_id?: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role:
@@ -6494,6 +6789,7 @@ export type Database = {
         | "ai_manager"
         | "premium_user"
         | "enterprise"
+      org_role: "owner" | "editor" | "viewer"
       search_doc_kind:
         | "tool"
         | "blog_post"
@@ -6644,6 +6940,7 @@ export const Constants = {
         "premium_user",
         "enterprise",
       ],
+      org_role: ["owner", "editor", "viewer"],
       search_doc_kind: [
         "tool",
         "blog_post",
