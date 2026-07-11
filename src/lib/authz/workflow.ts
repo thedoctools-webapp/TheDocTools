@@ -40,7 +40,7 @@ export async function createInstance(input: CreateInstanceInput) {
 
   const { data, error } = await supabase
     .from("workflow_instances")
-    .insert({
+    .insert([{
       definition_id: def.id,
       target_type: input.target_type,
       target_id: input.target_id,
@@ -48,8 +48,8 @@ export async function createInstance(input: CreateInstanceInput) {
       current_state: input.initial_state,
       assigned_to: input.assigned_to ?? null,
       due_at: input.due_at ?? null,
-      metadata: input.metadata ?? {},
-    })
+      metadata: (input.metadata ?? {}) as never,
+    }])
     .select()
     .single();
   if (error) throw error;
