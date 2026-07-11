@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Table } from "lucide-react";
-import * as XLSX from "xlsx";
 import { jsPDF } from "jspdf";
 import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -8,6 +7,7 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 
 type Stage = "upload" | "processing" | "done";
 
