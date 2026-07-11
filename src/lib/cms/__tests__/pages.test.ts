@@ -2,8 +2,8 @@
 // Volume 5 | CMS service tests
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-const rpc = vi.fn(async () => ({ data: null, error: null }));
-const from = vi.fn();
+const rpc = vi.fn<(name: string, params?: unknown) => Promise<{ data: unknown; error: unknown }>>(async () => ({ data: null, error: null }));
+const from = vi.fn<(table: string) => Record<string, unknown>>();
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { from: (t: string) => from(t), rpc: (n: string, p: unknown) => rpc(n, p), auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } },
 }));
