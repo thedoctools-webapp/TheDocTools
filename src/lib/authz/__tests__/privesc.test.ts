@@ -1,3 +1,4 @@
+// @vitest-environment node
 // Volume 4 | Privilege Escalation Test Suite
 // Mirrors docs/engineering/volume-4/02-privesc-tests.md.
 // Tests the pure `can()` matrix. Server-side guards (RLS, SECURITY DEFINER,
