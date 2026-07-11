@@ -13,10 +13,10 @@ const makeChain = (result: any = { data: [], error: null }) => {
 };
 
 const supaMock = {
-  from: vi.fn(() => makeChain()),
-  rpc: vi.fn(async () => ({ data: null, error: null })),
+  from: vi.fn((..._args: any[]) => makeChain()),
+  rpc: vi.fn(async (..._args: any[]) => ({ data: null, error: null })),
   auth: { getSession: vi.fn(async () => ({ data: { session: { access_token: "t" } } })) },
-  functions: { invoke: vi.fn(async () => ({ data: { ok: true }, error: null })) },
+  functions: { invoke: vi.fn(async (..._args: any[]) => ({ data: { ok: true }, error: null })) },
 };
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: supaMock }));
