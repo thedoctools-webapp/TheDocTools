@@ -1,0 +1,54 @@
+name: release
+
+# Wave 5 | semantic-release.
+#
+# Runs on push to main and the canary branch. Determines the next version
+# from Conventional Commit messages, updates CHANGELOG.md, tags the release,
+# and (optionally) creates a GitHub Release. No npm publish | this project
+# is an app, not a library. The `canary` branch produces pre-release tags
+# (e.g. 1.4.0-canary.3) so the canary channel can pin to a specific build
+# without polluting the stable version history.
+
+on:
+  push:
+    branches:
+      - main
+      - canary
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bunx --yes \
+            semantic-release@23 \
+            @semantic-release/commit-analyzer \
+            @semantic-release/release-notes-generator \
+            @semantic-release/changelog \
+            @semantic-release/github \
+            @semantic-release/git
