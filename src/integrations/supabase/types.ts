@@ -416,6 +416,66 @@ export type Database = {
           },
         ]
       }
+      analytics_retention_policies: {
+        Row: {
+          id: string
+          notes: string | null
+          retention_days: number
+          table_name: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          notes?: string | null
+          retention_days: number
+          table_name: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          notes?: string | null
+          retention_days?: number
+          table_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      analytics_rollup_jobs: {
+        Row: {
+          error: string | null
+          finished_at: string | null
+          id: string
+          job_name: string
+          rows_processed: number
+          started_at: string
+          status: string
+          watermark_from: string
+          watermark_to: string
+        }
+        Insert: {
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          job_name: string
+          rows_processed?: number
+          started_at?: string
+          status?: string
+          watermark_from: string
+          watermark_to: string
+        }
+        Update: {
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          job_name?: string
+          rows_processed?: number
+          started_at?: string
+          status?: string
+          watermark_from?: string
+          watermark_to?: string
+        }
+        Relationships: []
+      }
       api_keys: {
         Row: {
           created_at: string
@@ -2271,28 +2331,40 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          ip_hash: string | null
           name: string
+          occurred_at: string
           path: string | null
           properties: Json
+          session_hash: string | null
           session_id: string | null
+          user_agent_hash: string | null
           user_id: string | null
         }
         Insert: {
           created_at?: string
           id?: string
+          ip_hash?: string | null
           name: string
+          occurred_at?: string
           path?: string | null
           properties?: Json
+          session_hash?: string | null
           session_id?: string | null
+          user_agent_hash?: string | null
           user_id?: string | null
         }
         Update: {
           created_at?: string
           id?: string
+          ip_hash?: string | null
           name?: string
+          occurred_at?: string
           path?: string | null
           properties?: Json
+          session_hash?: string | null
           session_id?: string | null
+          user_agent_hash?: string | null
           user_id?: string | null
         }
         Relationships: []
@@ -3483,8 +3555,11 @@ export type Database = {
           country: string | null
           created_at: string
           id: string
+          ip_hash: string | null
+          occurred_at: string
           path: string
           referrer: string | null
+          session_hash: string | null
           session_id: string | null
           user_agent_hash: string | null
           user_id: string | null
@@ -3493,8 +3568,11 @@ export type Database = {
           country?: string | null
           created_at?: string
           id?: string
+          ip_hash?: string | null
+          occurred_at?: string
           path: string
           referrer?: string | null
+          session_hash?: string | null
           session_id?: string | null
           user_agent_hash?: string | null
           user_id?: string | null
@@ -3503,8 +3581,11 @@ export type Database = {
           country?: string | null
           created_at?: string
           id?: string
+          ip_hash?: string | null
+          occurred_at?: string
           path?: string
           referrer?: string | null
+          session_hash?: string | null
           session_id?: string | null
           user_agent_hash?: string | null
           user_id?: string | null
