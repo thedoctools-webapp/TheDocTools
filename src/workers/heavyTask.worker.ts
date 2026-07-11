@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 // Generic off-main-thread worker for CPU-bound operations (hashing, parsing,
 // PDF rebuilds, text diffing). Keep pure | no DOM/window access.
+import { PDFDocument } from "pdf-lib";
 
 export type WorkerRequest =
   | { id: string; op: "sha256"; payload: ArrayBuffer }
@@ -38,7 +39,6 @@ function textStats(text: string) {
 }
 
 async function pdfPageCount(buf: ArrayBuffer): Promise<number> {
-  const { PDFDocument } = await import("pdf-lib");
   const doc = await PDFDocument.load(new Uint8Array(buf), { ignoreEncryption: true });
   return doc.getPageCount();
 }
@@ -52,7 +52,6 @@ async function pdfRebuild(
     title?: string;
   } = {}
 ): Promise<Uint8Array> {
-  const { PDFDocument } = await import("pdf-lib");
   const src = await PDFDocument.load(new Uint8Array(buf), { ignoreEncryption: true });
   const out = await PDFDocument.create();
   const pages = await out.copyPages(src, src.getPageIndices());
