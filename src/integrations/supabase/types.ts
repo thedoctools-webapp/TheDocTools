@@ -724,9 +724,11 @@ export type Database = {
           category_id: string | null
           cover_image: string | null
           created_at: string
+          deleted_at: string | null
           excerpt: string | null
           id: string
           is_featured: boolean
+          latest_published_revision_no: number | null
           like_count: number
           og_image: string | null
           published_at: string | null
@@ -740,6 +742,7 @@ export type Database = {
           status: string
           title: string
           updated_at: string
+          version: number
           view_count: number
         }
         Insert: {
@@ -749,9 +752,11 @@ export type Database = {
           category_id?: string | null
           cover_image?: string | null
           created_at?: string
+          deleted_at?: string | null
           excerpt?: string | null
           id?: string
           is_featured?: boolean
+          latest_published_revision_no?: number | null
           like_count?: number
           og_image?: string | null
           published_at?: string | null
@@ -765,6 +770,7 @@ export type Database = {
           status?: string
           title: string
           updated_at?: string
+          version?: number
           view_count?: number
         }
         Update: {
@@ -774,9 +780,11 @@ export type Database = {
           category_id?: string | null
           cover_image?: string | null
           created_at?: string
+          deleted_at?: string | null
           excerpt?: string | null
           id?: string
           is_featured?: boolean
+          latest_published_revision_no?: number | null
           like_count?: number
           og_image?: string | null
           published_at?: string | null
@@ -790,6 +798,7 @@ export type Database = {
           status?: string
           title?: string
           updated_at?: string
+          version?: number
           view_count?: number
         }
         Relationships: [
@@ -1002,8 +1011,10 @@ export type Database = {
           body_mdx: string | null
           created_at: string
           created_by: string | null
+          deleted_at: string | null
           id: string
           items: Json
+          latest_published_revision_no: number | null
           released_at: string | null
           sort_order: number
           status: string
@@ -1016,8 +1027,10 @@ export type Database = {
           body_mdx?: string | null
           created_at?: string
           created_by?: string | null
+          deleted_at?: string | null
           id?: string
           items?: Json
+          latest_published_revision_no?: number | null
           released_at?: string | null
           sort_order?: number
           status?: string
@@ -1030,8 +1043,10 @@ export type Database = {
           body_mdx?: string | null
           created_at?: string
           created_by?: string | null
+          deleted_at?: string | null
           id?: string
           items?: Json
+          latest_published_revision_no?: number | null
           released_at?: string | null
           sort_order?: number
           status?: string
@@ -1039,6 +1054,179 @@ export type Database = {
           title?: string
           updated_at?: string
           version?: string
+        }
+        Relationships: []
+      }
+      cms_page_blocks: {
+        Row: {
+          block_kind: string
+          content: Json
+          created_at: string
+          created_by: string | null
+          id: string
+          page_id: string
+          sort_order: number
+          updated_at: string
+          updated_by: string | null
+          version: number
+        }
+        Insert: {
+          block_kind: string
+          content?: Json
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          page_id: string
+          sort_order?: number
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Update: {
+          block_kind?: string
+          content?: Json
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          page_id?: string
+          sort_order?: number
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cms_page_blocks_page_id_fkey"
+            columns: ["page_id"]
+            isOneToOne: false
+            referencedRelation: "cms_pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cms_pages: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          id: string
+          latest_published_revision_no: number | null
+          locale: string
+          og_image_asset_id: string | null
+          published_at: string | null
+          route: string
+          seo: Json
+          slug: string
+          status: string
+          subtitle: string | null
+          title: string
+          updated_at: string
+          updated_by: string | null
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          latest_published_revision_no?: number | null
+          locale?: string
+          og_image_asset_id?: string | null
+          published_at?: string | null
+          route: string
+          seo?: Json
+          slug: string
+          status?: string
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          latest_published_revision_no?: number | null
+          locale?: string
+          og_image_asset_id?: string | null
+          published_at?: string | null
+          route?: string
+          seo?: Json
+          slug?: string
+          status?: string
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Relationships: []
+      }
+      cms_pages_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after: Json | null
+          before: Json | null
+          created_at: string
+          entity_id: string
+          id: string
+          reason: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity_id: string
+          id?: string
+          reason?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity_id?: string
+          id?: string
+          reason?: string | null
+        }
+        Relationships: []
+      }
+      cms_revisions: {
+        Row: {
+          aggregate_id: string
+          aggregate_type: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_published: boolean
+          revision_no: number
+          snapshot: Json
+        }
+        Insert: {
+          aggregate_id: string
+          aggregate_type: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          revision_no: number
+          snapshot: Json
+        }
+        Update: {
+          aggregate_id?: string
+          aggregate_type?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          revision_no?: number
+          snapshot?: Json
         }
         Relationships: []
       }
@@ -1418,9 +1606,11 @@ export type Database = {
           author_id: string | null
           body_mdx: string | null
           created_at: string
+          deleted_at: string | null
           excerpt: string | null
           helpful_count: number
           id: string
+          latest_published_revision_no: number | null
           og_image: string | null
           published_at: string | null
           reading_time_min: number | null
@@ -1435,15 +1625,18 @@ export type Database = {
           toc: Json
           unhelpful_count: number
           updated_at: string
+          version: number
           view_count: number
         }
         Insert: {
           author_id?: string | null
           body_mdx?: string | null
           created_at?: string
+          deleted_at?: string | null
           excerpt?: string | null
           helpful_count?: number
           id?: string
+          latest_published_revision_no?: number | null
           og_image?: string | null
           published_at?: string | null
           reading_time_min?: number | null
@@ -1458,15 +1651,18 @@ export type Database = {
           toc?: Json
           unhelpful_count?: number
           updated_at?: string
+          version?: number
           view_count?: number
         }
         Update: {
           author_id?: string | null
           body_mdx?: string | null
           created_at?: string
+          deleted_at?: string | null
           excerpt?: string | null
           helpful_count?: number
           id?: string
+          latest_published_revision_no?: number | null
           og_image?: string | null
           published_at?: string | null
           reading_time_min?: number | null
@@ -1481,6 +1677,7 @@ export type Database = {
           toc?: Json
           unhelpful_count?: number
           updated_at?: string
+          version?: number
           view_count?: number
         }
         Relationships: [
@@ -1937,6 +2134,51 @@ export type Database = {
           id?: string
           name?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      faqs: {
+        Row: {
+          answer: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          id: string
+          question: string
+          scope: string
+          scope_ref: string | null
+          sort_order: number
+          updated_at: string
+          updated_by: string | null
+          version: number
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          question: string
+          scope: string
+          scope_ref?: string | null
+          sort_order?: number
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          question?: string
+          scope?: string
+          scope_ref?: string | null
+          sort_order?: number
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
         }
         Relationships: []
       }
