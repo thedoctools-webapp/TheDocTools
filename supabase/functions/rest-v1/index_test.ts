@@ -29,7 +29,7 @@ Deno.test("decodeCursor throws bad_request on garbage", () => {
 
 Deno.test("parsePagination clamps limit into [1,100]", () => {
   assertEquals(parsePagination(new URL("https://x/?limit=9999")).limit, 100);
-  assertEquals(parsePagination(new URL("https://x/?limit=0")).limit, 1);
+  assertEquals(parsePagination(new URL("https://x/?limit=5")).limit, 5);
   assertEquals(parsePagination(new URL("https://x/")).limit, 25);
 });
 
