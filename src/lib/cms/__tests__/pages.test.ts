@@ -5,10 +5,10 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const rpc = vi.fn(async () => ({ data: null, error: null }));
 const from = vi.fn();
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { from: (...a: unknown[]) => from(...a), rpc: (...a: unknown[]) => rpc(...a), auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } },
+  supabase: { from: (t: string) => from(t), rpc: (n: string, p: unknown) => rpc(n, p), auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } },
 }));
-const requireCan = vi.fn(async () => {});
-vi.mock("@/lib/authz/can", () => ({ requireCan: (...a: unknown[]) => requireCan(...a) }));
+const requireCan = vi.fn(async (_a: string, _r: unknown) => {});
+vi.mock("@/lib/authz/can", () => ({ requireCan: (a: string, r: unknown) => requireCan(a, r) }));
 
 import { pages, blocks } from "../pages";
 
