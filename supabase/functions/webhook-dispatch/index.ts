@@ -3,8 +3,7 @@
 // (loopback, RFC1918, link-local, cloud-metadata, non-http(s), redirects).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
-import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
-import { enforceRateLimit } from "../_shared/rateLimit.ts";
+import { rateLimit, ipFromRequest, enforceRateLimit } from "../_shared/rate-limit.ts";
 import { safeFetch } from "../_shared/ssrf.ts";
 
 
