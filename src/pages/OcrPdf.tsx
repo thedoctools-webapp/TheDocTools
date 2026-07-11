@@ -9,9 +9,9 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const languages = [
@@ -29,6 +29,7 @@ const languages = [
 
 const OcrPdf = () => {
   const { run } = useToolRun("ocr-pdf");
+  const { run: runWorker } = useHeavyTaskWorker();
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [lang, setLang] = useState("eng");
@@ -57,8 +58,7 @@ const OcrPdf = () => {
       const worker = await createWorker(lang);
       setProgress(15);
 
-      const outDoc = await PDFDocument.create();
-      const font = await outDoc.embedFont(StandardFonts.Helvetica);
+      const pageSpecs: { width: number; height: number; lines: string[] }[] = [];
 
       for (let i = 1; i <= totalPages; i++) {
         setProgressMsg(`Processing page ${i} of ${totalPages}...`);
@@ -75,33 +75,20 @@ const OcrPdf = () => {
         const { data } = await worker.recognize(canvas);
 
         const { width, height } = page.getViewport({ scale: 1 });
-        const newPage = outDoc.addPage([width, height]);
-
         const lines = data.text.split("\n").filter((l) => l.trim());
-        const fontSize = 10;
-        const lineHeight = fontSize * 1.4;
-        let y = height - 40;
+        pageSpecs.push({ width, height, lines });
 
-        for (const line of lines) {
-          if (y < 40) break;
-          newPage.drawText(line.substring(0, 100), {
-            x: 40,
-            y,
-            size: fontSize,
-            font,
-            color: rgb(0, 0, 0),
-          });
-          y -= lineHeight;
-        }
-
-        setProgress(15 + Math.round((i / totalPages) * 80));
+        setProgress(15 + Math.round((i / totalPages) * 75));
       }
 
       await worker.terminate();
-      setProgressMsg("Saving PDF...");
-      setProgress(95);
+      setProgressMsg("Assembling PDF...");
+      setProgress(92);
 
-      const pdfBytes = await outDoc.save();
+      const pdfBytes = await runWorker<Uint8Array>({
+        op: "pdfBuildTextPages",
+        payload: pageSpecs,
+      });
       setProgress(100);
       return pdfBytes;
     }, { bytesIn: file.size, errorToast: "OCR processing failed. The PDF may be corrupted or encrypted." });

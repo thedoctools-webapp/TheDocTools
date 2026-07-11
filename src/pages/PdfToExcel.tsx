@@ -74,11 +74,11 @@ const PdfToExcel = () => {
   };
 
   const downloadXlsx = async () => {
-    const XLSX = await import("xlsx");
-    const ws = XLSX.utils.aoa_to_sheet(extractedData);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "PDF Data");
-    const xlsxData = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+    const xlsxData = await runWorker<Uint8Array>({
+      op: "xlsxWriteAoa",
+      payload: extractedData,
+      options: { sheetName: "PDF Data" },
+    });
     const blob = new Blob([xlsxData], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
     saveAs(blob, `${file?.name?.replace(".pdf", "") || "data"}.xlsx`);
   };
