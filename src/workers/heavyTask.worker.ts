@@ -3,6 +3,7 @@
 // PDF rebuilds, image resize/compress, xlsx parse/write, PDF text pages).
 // Keep pure | no DOM/window access.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import * as XLSX from "xlsx";
 
 export type ImagePage = {
   jpegBytes: Uint8Array;
