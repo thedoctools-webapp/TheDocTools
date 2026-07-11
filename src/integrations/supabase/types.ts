@@ -65,6 +65,93 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_eval_datasets: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          name: string
+          rows: Json
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          rows?: Json
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          rows?: Json
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ai_evaluations: {
+        Row: {
+          breakdown: Json
+          created_at: string
+          created_by: string | null
+          dataset_id: string
+          error: string | null
+          finished_at: string | null
+          id: string
+          prompt_version_id: string
+          score: number | null
+          status: string
+        }
+        Insert: {
+          breakdown?: Json
+          created_at?: string
+          created_by?: string | null
+          dataset_id: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          prompt_version_id: string
+          score?: number | null
+          status?: string
+        }
+        Update: {
+          breakdown?: Json
+          created_at?: string
+          created_by?: string | null
+          dataset_id?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          prompt_version_id?: string
+          score?: number | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_evaluations_dataset_id_fkey"
+            columns: ["dataset_id"]
+            isOneToOne: false
+            referencedRelation: "ai_eval_datasets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_evaluations_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "ai_prompt_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_models: {
         Row: {
           config: Json
@@ -116,6 +203,50 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_prompt_versions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          is_published: boolean
+          prompt_id: string
+          published_at: string | null
+          template: string
+          variables: Json
+          version_no: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          prompt_id: string
+          published_at?: string | null
+          template: string
+          variables?: Json
+          version_no: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          prompt_id?: string
+          published_at?: string | null
+          template?: string
+          variables?: Json
+          version_no?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_prompt_versions_prompt_id_fkey"
+            columns: ["prompt_id"]
+            isOneToOne: false
+            referencedRelation: "ai_prompts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_prompts: {
         Row: {
           created_at: string
@@ -166,10 +297,49 @@ export type Database = {
           },
         ]
       }
+      ai_run_artifacts: {
+        Row: {
+          content: Json | null
+          created_at: string
+          expires_at: string
+          id: string
+          kind: string
+          run_id: string
+          storage_ref: string | null
+        }
+        Insert: {
+          content?: Json | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind: string
+          run_id: string
+          storage_ref?: string | null
+        }
+        Update: {
+          content?: Json | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind?: string
+          run_id?: string
+          storage_ref?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_run_artifacts_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_runs: {
         Row: {
           cost_credits: number | null
           created_at: string
+          deleted_at: string | null
           duration_ms: number | null
           error: string | null
           id: string
@@ -177,15 +347,20 @@ export type Database = {
           model: string
           output: Json | null
           prompt_id: string | null
+          prompt_version_id: string | null
+          retain: boolean
           status: string
           tokens_in: number | null
           tokens_out: number | null
           tool_id: string | null
           user_id: string
+          version: number
+          workspace_id: string | null
         }
         Insert: {
           cost_credits?: number | null
           created_at?: string
+          deleted_at?: string | null
           duration_ms?: number | null
           error?: string | null
           id?: string
@@ -193,15 +368,20 @@ export type Database = {
           model: string
           output?: Json | null
           prompt_id?: string | null
+          prompt_version_id?: string | null
+          retain?: boolean
           status?: string
           tokens_in?: number | null
           tokens_out?: number | null
           tool_id?: string | null
           user_id: string
+          version?: number
+          workspace_id?: string | null
         }
         Update: {
           cost_credits?: number | null
           created_at?: string
+          deleted_at?: string | null
           duration_ms?: number | null
           error?: string | null
           id?: string
@@ -209,11 +389,15 @@ export type Database = {
           model?: string
           output?: Json | null
           prompt_id?: string | null
+          prompt_version_id?: string | null
+          retain?: boolean
           status?: string
           tokens_in?: number | null
           tokens_out?: number | null
           tool_id?: string | null
           user_id?: string
+          version?: number
+          workspace_id?: string | null
         }
         Relationships: [
           {
