@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Minimize2 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
-import { PDFDocument } from "pdf-lib";
 import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
@@ -11,10 +10,12 @@ import DownloadZipResult from "@/components/DownloadZipResult";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
 import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { runBatch } from "@/lib/batchProcess";
 import { toast } from "sonner";
+import type { ImagePage } from "@/workers/heavyTask.worker";
 
 type Stage = "upload" | "options" | "processing" | "done";
 type Preset = "web" | "balanced" | "print";
@@ -34,6 +35,7 @@ const CompressPdf = () => {
   const [outputs, setOutputs] = useState<{ name: string; data: Uint8Array }[]>([]);
   const [originalTotal, setOriginalTotal] = useState(0);
   const { run } = useToolRun("Compress PDF");
+  const { run: runWorker } = useHeavyTaskWorker();
 
   const { duplicates, check } = useDuplicateDetector();
 
@@ -63,7 +65,7 @@ const CompressPdf = () => {
           const bytes = new Uint8Array(await f.arrayBuffer());
           const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
           const totalPages = pdfJs.numPages;
-          const newDoc = await PDFDocument.create();
+          const pages: ImagePage[] = [];
           for (let p = 1; p <= totalPages; p++) {
             const page = await pdfJs.getPage(p);
             const viewport = page.getViewport({ scale });
@@ -77,12 +79,17 @@ const CompressPdf = () => {
             const blob: Blob = await new Promise((resolve) =>
               canvas.toBlob((b) => resolve(b!), "image/jpeg", quality),
             );
-            const imgBytes = new Uint8Array(await blob.arrayBuffer());
-            const jpgImage = await newDoc.embedJpg(imgBytes);
-            const newPage = newDoc.addPage([viewport.width, viewport.height]);
-            newPage.drawImage(jpgImage, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+            pages.push({
+              jpegBytes: new Uint8Array(await blob.arrayBuffer()),
+              width: viewport.width,
+              height: viewport.height,
+            });
           }
-          const data = await newDoc.save({ useObjectStreams: true });
+          const data = await runWorker<Uint8Array>({
+            op: "pdfAssembleFromJpegs",
+            payload: pages,
+            options: { useObjectStreams: true },
+          });
           return { name: `compressed_${f.name}`, data };
         },
       });
