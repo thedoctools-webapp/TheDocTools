@@ -170,8 +170,7 @@ export const orgs = {
 
 export const sso = {
   async list(tenant_id: string) {
-    const { data, error } = await supabase
-      .from("sso_configurations")
+    const { data, error } = await (supabase.from("sso_configurations") as any)
       .select("*")
       .eq("tenant_id", tenant_id);
     if (error) throw error;
