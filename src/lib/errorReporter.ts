@@ -61,26 +61,21 @@ async function report(payload: {
     const user_agent = typeof navigator !== "undefined" ? navigator.userAgent : null;
     const { data } = await supabase.auth.getUser();
 
-    // Upsert on fingerprint so repeated errors bump `count` instead of
-    // returning a 409 unique-violation.
-    await (supabase as any)
-      .from("error_reports")
-      .upsert(
-        {
-          fingerprint,
-          service: "web",
-          message: payload.message.slice(0, 500),
-          stack: payload.stack?.slice(0, 5000) ?? null,
-          metadata: {
-            source: payload.source ?? "window",
-            url,
-            user_agent,
-            user_id: data.user?.id ?? null,
-          },
-          last_seen_at: new Date().toISOString(),
-        },
-        { onConflict: "fingerprint", ignoreDuplicates: false },
-      );
+    // Wave 4 | Route through SECURITY DEFINER RPC. Direct upsert on
+    // error_reports required UPDATE permission (admins only) and returned
+    // 409 to anon/authenticated callers. The RPC merges by fingerprint
+    // server-side and increments count.
+    await (supabase as any).rpc("report_client_error", {
+      _fingerprint: fingerprint,
+      _message: payload.message.slice(0, 500),
+      _stack: payload.stack?.slice(0, 5000) ?? null,
+      _metadata: {
+        source: payload.source ?? "window",
+        url,
+        user_agent,
+        user_id: data.user?.id ?? null,
+      },
+    });
   } catch {
     // never block on reporting
   }
