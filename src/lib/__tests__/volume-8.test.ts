@@ -38,7 +38,7 @@ describe("billing service surface", () => {
   beforeEach(() => vi.clearAllMocks());
 
   it("exports the expected namespaces", async () => {
-    const mod = await import("../../billing/index");
+    const mod = await import("@/lib/billing");
     expect(mod.plans).toBeDefined();
     expect(mod.subscriptions).toBeDefined();
     expect(mod.invoices).toBeDefined();
@@ -49,7 +49,7 @@ describe("billing service surface", () => {
   });
 
   it("coupons.redeem calls the redeem_coupon rpc", async () => {
-    const { coupons } = await import("../../billing/index");
+    const { coupons } = await import("@/lib/billing");
     const { supabase } = await import("@/integrations/supabase/client");
     await coupons.redeem("SAVE10", "ws-1");
     expect((supabase as any).rpc).toHaveBeenCalledWith("redeem_coupon", {
@@ -63,7 +63,7 @@ describe("notifications service surface", () => {
   beforeEach(() => vi.clearAllMocks());
 
   it("exports the expected namespaces", async () => {
-    const mod = await import("../../notifications/index");
+    const mod = await import("@/lib/notifications");
     expect(mod.inbox).toBeDefined();
     expect(mod.preferences).toBeDefined();
     expect(mod.templates).toBeDefined();
@@ -72,7 +72,7 @@ describe("notifications service surface", () => {
   });
 
   it("unsubscribe.redeem calls consume_unsubscribe_token rpc", async () => {
-    const { unsubscribe } = await import("../../notifications/index");
+    const { unsubscribe } = await import("@/lib/notifications");
     const { supabase } = await import("@/integrations/supabase/client");
     await unsubscribe.redeem("tok_abc");
     expect((supabase as any).rpc).toHaveBeenCalledWith("consume_unsubscribe_token", {
