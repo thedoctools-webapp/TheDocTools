@@ -9,10 +9,12 @@ import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 type Stage = "upload" | "processing" | "done";
 
 const PdfToExcel = () => {
   const { run } = useToolRun("pdf-to-excel");
+  const { run: runWorker } = useHeavyTaskWorker();
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [progress, setProgress] = useState(0);
