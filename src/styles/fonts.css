@@ -1,0 +1,31 @@
+/* Wave 6 - font-display: optional
+ * Overrides Fontsource's default `swap` behavior. `optional` gives the browser
+ * a ~100ms budget to load the woff2; if it misses, we render fallback for the
+ * page's lifetime instead of causing a FOUT + reflow on late arrival. This
+ * stabilizes CLS on slow connections while still using the brand fonts for
+ * repeat visitors (cached).
+ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2"),
+       url("@fontsource/inter/files/inter-latin-400-normal.woff") format("woff");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url("@fontsource/inter/files/inter-latin-600-normal.woff2") format("woff2"),
+       url("@fontsource/inter/files/inter-latin-600-normal.woff") format("woff");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url("@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2"),
+       url("@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff") format("woff");
+}
