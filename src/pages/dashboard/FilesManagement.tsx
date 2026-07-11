@@ -73,8 +73,8 @@ const FilesManagement = () => {
                       </TableCell>
                       <TableCell>{new Date(file.created_at).toLocaleDateString()}</TableCell>
                       <TableCell className="text-right space-x-1">
-                        <Button variant="ghost" size="icon"><Download className="h-4 w-4" /></Button>
-                        <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                        <Button variant="ghost" size="icon" aria-label="Download file"><Download className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon" aria-label="Delete file"><Trash2 className="h-4 w-4 text-destructive" /></Button>
                       </TableCell>
                     </TableRow>
                   ))}

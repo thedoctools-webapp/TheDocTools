@@ -190,7 +190,7 @@ export default function Webhooks() {
                             <code className="text-[11px] bg-muted/50 px-1.5 py-0.5 rounded truncate max-w-[280px]">
                               {h.secret.slice(0, 14)}...
                             </code>
-                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => { navigator.clipboard.writeText(h.secret); toast.success("Secret copied"); }}>
+                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() = aria-label="Copy webhook secret"> { navigator.clipboard.writeText(h.secret); toast.success("Secret copied"); }}>
                               <Copy className="h-3 w-3" />
                             </Button>
                           </div>
