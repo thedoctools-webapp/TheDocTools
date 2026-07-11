@@ -1,19 +1,20 @@
 import { useState } from "react";
 import { Hash } from "lucide-react";
-import { PDFDocument } from "pdf-lib";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
+import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 import { toast } from "sonner";
 
 const PdfPageCounter = () => {
   const [info, setInfo] = useState<{ name: string; pages: number; size: string } | null>(null);
+  const { run } = useHeavyTaskWorker();
 
   const handleFileSelected = async (files: File[]) => {
     const f = files[0]; if (!f) return;
     try {
-      const bytes = new Uint8Array(await f.arrayBuffer());
-      const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-      setInfo({ name: f.name, pages: doc.getPageCount(), size: (f.size / 1024).toFixed(1) });
+      const buf = await f.arrayBuffer();
+      const pages = await run<number>({ op: "pdfPageCount", payload: buf });
+      setInfo({ name: f.name, pages, size: (f.size / 1024).toFixed(1) });
     } catch { toast.error("Failed to read PDF."); }
   };
 
