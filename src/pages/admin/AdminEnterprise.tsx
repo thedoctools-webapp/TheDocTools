@@ -182,7 +182,7 @@ function DomainsTab() {
             </div>
             <div className="flex gap-2">
               {!d.is_verified && <Button size="sm" variant="outline" onClick={() => verify.mutate(d.id)}>Mark verified</Button>}
-              <Button size="icon" variant="ghost" onClick={() => remove.mutate(d.id)}><Trash2 className="h-4 w-4" /></Button>
+              <Button size="icon" variant="ghost" onClick={() => remove.mutate(d.id)} aria-label="Delete domain"><Trash2 className="h-4 w-4" /></Button>
             </div>
           </Card>
         ))}

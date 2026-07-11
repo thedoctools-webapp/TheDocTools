@@ -51,7 +51,7 @@ const KeyframeTimeline = () => {
             <div><Label className="text-xs">Iterations</Label><Input value={iter} onChange={(e) => setIter(e.target.value)} className="h-8" /></div>
           </div>
           <div className="border rounded-lg p-3 space-y-2 bg-muted/30">
-            <div className="flex items-center justify-between"><span className="text-sm font-semibold">Keyframe {sel + 1}</span>{frames.length > 2 && <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => delFrame(sel)}><Trash2 className="h-3 w-3" /></Button>}</div>
+            <div className="flex items-center justify-between"><span className="text-sm font-semibold">Keyframe {sel + 1}</span>{frames.length > 2 && <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => delFrame(sel)} aria-label="Remove keyframe"><Trash2 className="h-3 w-3" /></Button>}</div>
             <div><Label className="text-xs">At: {f.pct}%</Label><Slider value={[f.pct]} onValueChange={(v) => update({ pct: v[0] })} max={100} /></div>
             <div><Label className="text-xs">translateX: {f.translateX}px</Label><Slider value={[f.translateX]} onValueChange={(v) => update({ translateX: v[0] })} min={-300} max={300} /></div>
             <div><Label className="text-xs">translateY: {f.translateY}px</Label><Slider value={[f.translateY]} onValueChange={(v) => update({ translateY: v[0] })} min={-200} max={200} /></div>

@@ -389,7 +389,7 @@ const ProjectsPage = () => {
                                 </p>
                               </div>
                               <div className="flex gap-1">
-                                <Button size="icon" variant="ghost" onClick={() => downloadFile(f)}>
+                                <Button size="icon" variant="ghost" onClick={() => downloadFile(f)} aria-label="Download file">
                                   <Download className="h-4 w-4" />
                                 </Button>
                                 <Button
@@ -464,12 +464,12 @@ const ProjectsPage = () => {
                                 </div>
                                 <div className="flex gap-1">
                                   {!revoked && !expired && (
-                                    <Button size="icon" variant="ghost" onClick={() => copyShareUrl(s.token)}>
+                                    <Button size="icon" variant="ghost" onClick={() => copyShareUrl(s.token)} aria-label="Copy share link">
                                       <Copy className="h-4 w-4" />
                                     </Button>
                                   )}
                                   {!revoked && (
-                                    <Button size="icon" variant="ghost" onClick={() => revokeShare(s)}>
+                                    <Button size="icon" variant="ghost" onClick={() => revokeShare(s)} aria-label="Revoke share link">
                                       <Trash2 className="h-4 w-4" />
                                     </Button>
                                   )}

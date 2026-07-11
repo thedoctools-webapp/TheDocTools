@@ -32,7 +32,7 @@ const ColorAccessibilityChecker = () => {
               <Input value={c.name} onChange={(e) => update(i, { name: e.target.value })} className="max-w-[180px] h-8" />
               <Input value={c.hex} onChange={(e) => update(i, { hex: e.target.value })} className="max-w-[120px] h-8 font-mono text-xs" />
               <Input type="color" value={c.hex} onChange={(e) => update(i, { hex: e.target.value })} className="w-12 h-8 p-1" />
-              <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => remove(i)}><Trash2 className="h-3 w-3" /></Button>
+              <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => remove(i)} aria-label="Remove color"><Trash2 className="h-3 w-3" /></Button>
             </div>
           ))}
           <Button size="sm" variant="outline" onClick={add}><Plus className="h-3 w-3 mr-1" />Add color</Button>

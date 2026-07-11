@@ -192,7 +192,7 @@ export default function SsoAdmin() {
                             )}
                           </div>
                           <Switch checked={c.is_active} onCheckedChange={() => toggleMut.mutate(c)} />
-                          <Button variant="ghost" size="icon" onClick={() => { if (confirm("Delete this configuration?")) delMut.mutate(c.id); }}>
+                          <Button variant="ghost" size="icon" onClick={() => { if (confirm("Delete this configuration?")) delMut.mutate(c.id); }} aria-label="Delete SSO configuration">
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </div>
