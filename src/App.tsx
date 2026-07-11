@@ -398,6 +398,7 @@ const AdminEnterprise = lazy(() => import("./pages/admin/AdminEnterprise"));
 const Developers = lazy(() => import("./pages/developer/Developers"));
 const ProjectsPage = lazy(() => import("./pages/dashboard/Projects"));
 const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
+const AdminPerformance = lazy(() => import("./pages/admin/AdminPerformance"));
 
 
 // Legacy admin pages
@@ -1076,6 +1077,7 @@ const App = () => (
               <Route path="/admin/ai/models" element={<AdminRoute><AdminAiModels /></AdminRoute>} />
               <Route path="/admin/ai/prompts" element={<AdminRoute><AdminAiPrompts /></AdminRoute>} />
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
+              <Route path="/admin/performance" element={<AdminRoute><AdminPerformance /></AdminRoute>} />
               <Route path="/credits" element={<Credits />} />
               <Route path="/notifications/preferences" element={<NotificationPreferences />} />
               <Route path="/referral" element={<Referral />} />
