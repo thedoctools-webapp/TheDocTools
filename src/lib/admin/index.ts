@@ -72,8 +72,8 @@ export const flags = {
 
   async upsert(input: { key: string; description?: string; rollout_strategy: Json }) {
     await requireCan("edit", { type: "feature_flag" });
-    const { data: before } = await supabase
-      .from("feature_flags").select("*").eq("key", input.key).maybeSingle();
+    const { data: before } = await (supabase
+      .from("feature_flags") as any).select("*").eq("key", input.key).maybeSingle();
     const { data, error } = await (supabase
       .from("feature_flags") as any)
       .upsert(input, { onConflict: "key" })
