@@ -52,6 +52,14 @@ export type WorkerRequest =
         quality?: number;
         flatten?: boolean; // paint white bg (for jpeg)
       };
+    }
+  | { id: string; op: "xlsxParseSheets"; payload: ArrayBuffer }
+  | { id: string; op: "xlsxWriteAoa"; payload: unknown[][]; options?: { sheetName?: string } }
+  | {
+      id: string;
+      op: "pdfBuildTextPages";
+      payload: { width: number; height: number; lines: string[] }[];
+      options?: { fontSize?: number; margin?: number };
     };
 
 export type WorkerResponse =
