@@ -79,7 +79,7 @@ const PdfToExcel = () => {
       payload: extractedData,
       options: { sheetName: "PDF Data" },
     });
-    const blob = new Blob([xlsxData], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const blob = new Blob([xlsxData.buffer as ArrayBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
     saveAs(blob, `${file?.name?.replace(".pdf", "") || "data"}.xlsx`);
   };
 
