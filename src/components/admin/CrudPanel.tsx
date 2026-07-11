@@ -128,7 +128,7 @@ export default function CrudPanel({
                   ))}
                   <td className="px-3 py-2 flex gap-1 justify-end">
                     {editable && (
-                      <Button size="icon" variant="ghost" onClick={() = aria-label="Edit row"> setEditing(r)}>
+                      <Button size="icon" variant="ghost" onClick={() => setEditing(r)}>
                         <Pencil className="h-4 w-4" />
                       </Button>
                     )}

@@ -221,7 +221,7 @@ export default function WebhooksAdmin() {
                           <Copy className="h-4 w-4" />
                         </Button>
                         <Switch checked={h.is_active} onCheckedChange={() => toggleMut.mutate(h)} />
-                        <Button variant="ghost" size="icon" onClick={() = aria-label="Delete webhook"> { if (confirm(`Delete ${h.url}?`)) delMut.mutate(h.id); }}>
+                        <Button variant="ghost" size="icon" onClick={() => { if (confirm(`Delete ${h.url}?`)) delMut.mutate(h.id); }}>
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       </li>

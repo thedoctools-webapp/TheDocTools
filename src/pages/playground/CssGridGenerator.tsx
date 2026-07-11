@@ -57,13 +57,13 @@ const CssGridGenerator = () => {
           <div className="flex gap-2">{Object.keys(presets).map((p) => <Button key={p} size="sm" variant="outline" onClick={() => loadPreset(p as any)}>{p}</Button>)}</div>
           <div>
             <div className="flex items-center justify-between mb-2"><Label className="text-xs uppercase">Columns ({cols.length})</Label>
-              <div className="flex gap-1"><Button size="icon" variant="outline" className="h-6 w-6" onClick={() = aria-label="Add column"> setCols((c) => [...c, "1fr"])}><Plus className="h-3 w-3" /></Button><Button size="icon" variant="outline" className="h-6 w-6" onClick={() => setCols((c) => c.length > 1 ? c.slice(0, -1) : c)}><Minus className="h-3 w-3" /></Button></div>
+              <div className="flex gap-1"><Button size="icon" variant="outline" className="h-6 w-6" onClick={() => setCols((c) => [...c, "1fr"])}><Plus className="h-3 w-3" /></Button><Button size="icon" variant="outline" className="h-6 w-6" onClick={() => setCols((c) => c.length > 1 ? c.slice(0, -1) : c)} aria-label="Add column"><Minus className="h-3 w-3" /></Button></div>
             </div>
             <div className="space-y-1">{cols.map((c, i) => <Input key={i} value={c} onChange={(e) => setCol(i, e.target.value)} className="h-8 text-xs" />)}</div>
           </div>
           <div>
             <div className="flex items-center justify-between mb-2"><Label className="text-xs uppercase">Rows ({rows.length})</Label>
-              <div className="flex gap-1"><Button size="icon" variant="outline" className="h-6 w-6" onClick={() = aria-label="Add row"> setRows((r) => [...r, "100px"])}><Plus className="h-3 w-3" /></Button><Button size="icon" variant="outline" className="h-6 w-6" onClick={() => setRows((r) => r.length > 1 ? r.slice(0, -1) : r)}><Minus className="h-3 w-3" /></Button></div>
+              <div className="flex gap-1"><Button size="icon" variant="outline" className="h-6 w-6" onClick={() => setRows((r) => [...r, "100px"])}><Plus className="h-3 w-3" /></Button><Button size="icon" variant="outline" className="h-6 w-6" onClick={() => setRows((r) => r.length > 1 ? r.slice(0, -1) : r)} aria-label="Add row"><Minus className="h-3 w-3" /></Button></div>
             </div>
             <div className="space-y-1">{rows.map((r, i) => <Input key={i} value={r} onChange={(e) => setRow(i, e.target.value)} className="h-8 text-xs" />)}</div>
           </div>

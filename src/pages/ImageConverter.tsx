@@ -369,7 +369,7 @@ const ImageConverter = () => {
 
                     <div className="flex items-center gap-1">
                       {file.status === "done" && (
-                        <Button size="icon" variant="ghost" onClick={() = aria-label="Download file"> downloadFile(file)}>
+                        <Button size="icon" variant="ghost" onClick={() => downloadFile(file)}>
                           <Download className="h-4 w-4" />
                         </Button>
                       )}
