@@ -202,8 +202,7 @@ export const sso = {
 
 export const dr = {
   async lastDrill() {
-    const { data, error } = await supabase
-      .from("service_logs")
+    const { data, error } = await (supabase.from("service_logs") as any)
       .select("*")
       .eq("name", "dr.drill")
       .order("created_at", { ascending: false })
