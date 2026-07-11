@@ -191,7 +191,7 @@ export const sso = {
       .select()
       .single();
     if (error) throw error;
-    await audit("platform.sso.upsert", "sso_configuration", data.id, { after: data });
+    await audit("platform.sso.upsert", "sso_configuration", data.id, { after: data as Json });
     await emit("platform.sso.upsert", "sso_configuration", data.id, { protocol: input.protocol });
     return data;
   },
