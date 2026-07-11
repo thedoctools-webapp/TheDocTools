@@ -2557,32 +2557,41 @@ export type Database = {
         Row: {
           audience: Json
           created_at: string
+          deleted_at: string | null
           description: string | null
           id: string
           is_enabled: boolean
           rollout_percentage: number
+          rollout_strategy: Json
           slug: string
           updated_at: string
+          version: number
         }
         Insert: {
           audience?: Json
           created_at?: string
+          deleted_at?: string | null
           description?: string | null
           id?: string
           is_enabled?: boolean
           rollout_percentage?: number
+          rollout_strategy?: Json
           slug: string
           updated_at?: string
+          version?: number
         }
         Update: {
           audience?: Json
           created_at?: string
+          deleted_at?: string | null
           description?: string | null
           id?: string
           is_enabled?: boolean
           rollout_percentage?: number
+          rollout_strategy?: Json
           slug?: string
           updated_at?: string
+          version?: number
         }
         Relationships: []
       }
@@ -4028,6 +4037,42 @@ export type Database = {
           sort_order?: number
           trial_days?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      platform_config_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after: Json | null
+          before: Json | null
+          created_at: string
+          entity_id: string
+          entity_type: string
+          id: string
+          reason: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity_id: string
+          entity_type: string
+          id?: string
+          reason?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity_id?: string
+          entity_type?: string
+          id?: string
+          reason?: string | null
         }
         Relationships: []
       }
@@ -6293,6 +6338,10 @@ export type Database = {
           _topic: string
         }
         Returns: string
+      }
+      evaluate_flag: {
+        Args: { _key: string; _user_id?: string; _workspace_id?: string }
+        Returns: boolean
       }
       get_config: { Args: { _key: string }; Returns: Json }
       get_env_config: {
