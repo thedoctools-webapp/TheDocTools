@@ -2185,6 +2185,89 @@ export type Database = {
           },
         ]
       }
+      dsr_exports: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          id: string
+          request_id: string
+          size_bytes: number | null
+          storage_path: string | null
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          request_id: string
+          size_bytes?: number | null
+          storage_path?: string | null
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          request_id?: string
+          size_bytes?: number | null
+          storage_path?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dsr_exports_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "dsr_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dsr_requests: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          kind: string
+          notes: string | null
+          region: string | null
+          requested_at: string
+          retention_notes: Json | null
+          status: string
+          subject_email: string
+          subject_user_id: string | null
+          updated_at: string
+          verified_at: string | null
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          kind: string
+          notes?: string | null
+          region?: string | null
+          requested_at?: string
+          retention_notes?: Json | null
+          status?: string
+          subject_email: string
+          subject_user_id?: string | null
+          updated_at?: string
+          verified_at?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          notes?: string | null
+          region?: string | null
+          requested_at?: string
+          retention_notes?: Json | null
+          status?: string
+          subject_email?: string
+          subject_user_id?: string | null
+          updated_at?: string
+          verified_at?: string | null
+        }
+        Relationships: []
+      }
       email_logs: {
         Row: {
           created_at: string
@@ -2455,6 +2538,39 @@ export type Database = {
           id?: string
           name?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      evidence_artifacts: {
+        Row: {
+          artifact_type: string
+          collected_at: string
+          control_id: string
+          created_at: string
+          id: string
+          is_public: boolean
+          payload: Json
+          summary: string
+        }
+        Insert: {
+          artifact_type: string
+          collected_at?: string
+          control_id: string
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          payload?: Json
+          summary: string
+        }
+        Update: {
+          artifact_type?: string
+          collected_at?: string
+          control_id?: string
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          payload?: Json
+          summary?: string
         }
         Relationships: []
       }
@@ -3028,6 +3144,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      legal_holds: {
+        Row: {
+          citation: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          reason: string
+          release_reason: string | null
+          released_at: string | null
+          scope: string
+          subject_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          citation?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          reason: string
+          release_reason?: string | null
+          released_at?: string | null
+          scope: string
+          subject_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          citation?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          reason?: string
+          release_reason?: string | null
+          released_at?: string | null
+          scope?: string
+          subject_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       listing_installs: {
         Row: {
@@ -5260,6 +5415,39 @@ export type Database = {
           },
         ]
       }
+      subprocessors: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          notice_scheduled_at: string | null
+          purpose: string
+          region: string
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          notice_scheduled_at?: string | null
+          purpose: string
+          region: string
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          notice_scheduled_at?: string | null
+          purpose?: string
+          region?: string
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           billing_cycle: string
@@ -5414,6 +5602,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      tenant_regions: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          label: string
+          region: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          label: string
+          region: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          label?: string
+          region?: string
+        }
+        Relationships: []
       }
       tenant_themes: {
         Row: {
