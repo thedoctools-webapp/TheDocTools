@@ -8,9 +8,12 @@ import HowToUseSection from "@/components/HowToUseSection";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { LiveRegion } from "@/components/a11y/LiveRegion";
 import { toast } from "sonner";
 import { useProcessingHistory } from "@/hooks/useProcessingHistory";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { announce } from "@/lib/toolAnnouncer";
 
 interface DevToolLayoutProps {
   title: string;
