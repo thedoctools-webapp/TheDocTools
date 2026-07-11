@@ -175,8 +175,8 @@ const DevToolLayout = ({
               </div>
             )}
 
-            <Button variant="outline" size="sm" onClick={handleDownload}>
-              <Download className="h-3.5 w-3.5 mr-1" /> Download
+            <Button variant="outline" size="sm" onClick={handleDownload} aria-label={`Download ${title} result as text file`}>
+              <Download className="h-3.5 w-3.5 mr-1" aria-hidden="true" /> Download
             </Button>
           </div>
         )}
