@@ -3,7 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import ToolPageShell from "@/components/ToolPageShell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Activity, AlertTriangle } from "lucide-react";
+import { Activity, AlertTriangle, Target } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useMemo, useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -28,6 +29,19 @@ type ErrorRow = {
   message: string | null;
   fingerprint: string | null;
   resolved: boolean;
+};
+
+type SloRow = {
+  id: string;
+  slug: string;
+  name: string;
+  metric: string;
+  target_pct: number | null;
+  current_pct: number | null;
+  error_budget_remaining_pct: number | null;
+  window_days: number | null;
+  owner: string | null;
+  measured_at: string | null;
 };
 
 const METRIC_TARGETS: Record<string, { good: number; poor: number; unit: string }> = {
@@ -71,6 +85,20 @@ const AdminPerformance = () => {
     refetchInterval: 60_000,
   });
 
+  const slosQuery = useQuery({
+    queryKey: ["service_slos"],
+    queryFn: async () => {
+      const { data, error } = await (supabase as any)
+        .from("service_slos")
+        .select("id, slug, name, metric, target_pct, current_pct, error_budget_remaining_pct, window_days, owner, measured_at")
+        .eq("is_active", true)
+        .order("slug", { ascending: true });
+      if (error) throw error;
+      return (data ?? []) as SloRow[];
+    },
+    staleTime: 60_000,
+  });
+
   const filtered = useMemo(
     () => (vitalsQuery.data ?? []).filter((r) => r.metric === metric).slice(0, 100),
     [vitalsQuery.data, metric]
@@ -92,6 +120,61 @@ const AdminPerformance = () => {
       colorClass="bg-role-data"
     >
       <div className="space-y-8">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <Target className="h-4 w-4 text-primary" />
+              Service level objectives
+            </CardTitle>
+            <Badge variant="secondary">{slosQuery.data?.length ?? 0} active</Badge>
+          </CardHeader>
+          <CardContent>
+            {slosQuery.isLoading ? (
+              <Skeleton className="h-32 w-full" />
+            ) : (slosQuery.data ?? []).length === 0 ? (
+              <p className="text-sm text-muted-foreground py-8 text-center">
+                No active SLOs. Define targets in the service_slos table.
+              </p>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2">
+                {slosQuery.data!.map((s) => {
+                  const target = Number(s.target_pct ?? 0);
+                  const current = Number(s.current_pct ?? 0);
+                  const budget = Number(s.error_budget_remaining_pct ?? 0);
+                  const meeting = current >= target;
+                  return (
+                    <div key={s.id} className="rounded-lg border p-4 space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="font-medium text-sm">{s.name}</p>
+                          <p className="text-xs text-muted-foreground font-mono">{s.metric} | {s.window_days ?? 30}d</p>
+                        </div>
+                        <Badge variant={meeting ? "secondary" : "destructive"}>
+                          {meeting ? "On track" : "At risk"}
+                        </Badge>
+                      </div>
+                      <div className="flex items-baseline justify-between text-xs">
+                        <span className="text-muted-foreground">Current</span>
+                        <span className="font-mono">
+                          <span className={meeting ? "text-success" : "text-destructive"}>{current.toFixed(2)}%</span>
+                          <span className="text-muted-foreground"> / {target.toFixed(2)}%</span>
+                        </span>
+                      </div>
+                      <Progress value={Math.min(100, (current / (target || 1)) * 100)} className="h-2" />
+                      <div className="flex items-baseline justify-between text-xs">
+                        <span className="text-muted-foreground">Error budget left</span>
+                        <span className={`font-mono ${budget < 20 ? "text-destructive" : budget < 50 ? "text-warning" : "text-success"}`}>
+                          {budget.toFixed(1)}%
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-base">Core Web Vitals</CardTitle>
