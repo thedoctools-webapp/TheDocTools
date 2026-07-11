@@ -1,6 +1,10 @@
 // Volume 6 | rest-v1 contract tests.
 // Pure Deno unit tests for pagination + OpenAPI descriptor. No network.
 import "https://deno.land/std@0.224.0/dotenv/load.ts";
+// Stub service-role creds so importing _shared/service.ts (transitively via
+// pagination.ts) doesn't blow up at module init in the test runner.
+if (!Deno.env.get("SUPABASE_URL")) Deno.env.set("SUPABASE_URL", "http://localhost");
+if (!Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "test-key");
 import { assert, assertEquals, assertThrows } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   encodeCursor,
