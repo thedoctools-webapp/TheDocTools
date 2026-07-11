@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 // Generic off-main-thread worker for CPU-bound operations (hashing, parsing,
-// PDF rebuilds, image resize/compress). Keep pure | no DOM/window access.
-import { PDFDocument } from "pdf-lib";
+// PDF rebuilds, image resize/compress, xlsx parse/write, PDF text pages).
+// Keep pure | no DOM/window access.
+import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 export type ImagePage = {
   jpegBytes: Uint8Array;
