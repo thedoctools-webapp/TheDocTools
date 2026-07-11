@@ -1,5 +1,6 @@
 // Volume 6 | rest-v1 contract tests.
 // Pure Deno unit tests for pagination + OpenAPI descriptor. No network.
+import "https://deno.land/std@0.224.0/dotenv/load.ts";
 import { assert, assertEquals, assertThrows } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   encodeCursor,
