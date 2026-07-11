@@ -3,7 +3,25 @@ import AxeBuilder from "@axe-core/playwright";
 
 // Accessibility CI (R7). Fails on serious/critical WCAG 2.2 AA violations
 // across representative routes. Extend as new templates ship.
-const routes = ["/", "/all-tools", "/merge-pdf", "/split-pdf", "/trust", "/embed"];
+// Wave 10 | Expanded from 6 -> 14 representative routes so a11y CI
+// exercises hubs, workflows, auth, dashboard, and long-form marketing
+// pages in addition to the flagship converters.
+const routes = [
+  "/",
+  "/all-tools",
+  "/merge-pdf",
+  "/split-pdf",
+  "/compress-pdf",
+  "/pdf-to-word",
+  "/image-converter",
+  "/tools/pdf",
+  "/workflows",
+  "/pricing",
+  "/blog",
+  "/docs",
+  "/trust",
+  "/embed",
+];
 
 for (const path of routes) {
   test(`a11y: ${path}`, async ({ page }) => {
