@@ -1,0 +1,65 @@
+// Volume 6 | rest-v1 contract tests.
+// Pure Deno unit tests for pagination + OpenAPI descriptor. No network.
+import "https://deno.land/std@0.224.0/dotenv/load.ts";
+// Stub service-role creds BEFORE importing anything that transitively pulls
+// in _shared/service.ts (which instantiates a Supabase admin client at
+// module init and throws when the key is missing).
+if (!Deno.env.get("SUPABASE_URL")) Deno.env.set("SUPABASE_URL", "http://localhost");
+if (!Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "test-key");
+
+import { assert, assertEquals, assertThrows } from "https://deno.land/std@0.224.0/assert/mod.ts";
+
+const { encodeCursor, decodeCursor, parsePagination, parseFields } = await import(
+  "../_shared/rest-v1/pagination.ts"
+);
+const { openApiDoc, API_VERSION } = await import("../_shared/rest-v1/openapi.ts");
+
+Deno.test("cursor roundtrip preserves payload", () => {
+  const c = { k: "created_at", v: "2026-01-01T00:00:00Z" };
+  assertEquals(decodeCursor(encodeCursor(c)), c);
+});
+
+Deno.test("decodeCursor returns null when absent", () => {
+  assertEquals(decodeCursor(null), null);
+});
+
+Deno.test("decodeCursor throws bad_request on garbage", () => {
+  assertThrows(() => decodeCursor("!!!not-base64!!!"));
+});
+
+Deno.test("parsePagination clamps limit into [1,100]", () => {
+  assertEquals(parsePagination(new URL("https://x/?limit=9999")).limit, 100);
+  assertEquals(parsePagination(new URL("https://x/?limit=5")).limit, 5);
+  assertEquals(parsePagination(new URL("https://x/")).limit, 25);
+});
+
+Deno.test("parseFields intersects with allow-list", () => {
+  const url = new URL("https://x/?fields=id,name");
+  assertEquals(parseFields(url, ["id", "name", "slug"]), ["id", "name"]);
+});
+
+Deno.test("parseFields rejects unknown fields", () => {
+  const url = new URL("https://x/?fields=id,secret");
+  assertThrows(() => parseFields(url, ["id", "name"]));
+});
+
+Deno.test("parseFields undefined when not requested", () => {
+  assertEquals(parseFields(new URL("https://x/"), ["id"]), undefined);
+});
+
+Deno.test("openApiDoc advertises v1 core surface", () => {
+  const doc = openApiDoc();
+  assertEquals(doc.openapi, "3.1.0");
+  assertEquals(doc.info.version, API_VERSION);
+  const paths = Object.keys(doc.paths);
+  for (const p of ["/v1/health", "/v1/me", "/v1/tools", "/v1/tools/{slug}", "/v1/events"]) {
+    assert(paths.includes(p), `missing path ${p}`);
+  }
+});
+
+Deno.test("openApiDoc declares bearer + apiKey security schemes", () => {
+  const doc = openApiDoc();
+  const schemes = doc.components.securitySchemes as Record<string, unknown>;
+  assert("bearerAuth" in schemes);
+  assert("apiKey" in schemes);
+});
