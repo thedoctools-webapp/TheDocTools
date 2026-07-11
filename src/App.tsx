@@ -17,6 +17,7 @@ const WorkflowsIndex = lazy(() => import("./pages/hubs/WorkflowsIndex"));
 const WorkflowHub = lazy(() => import("./pages/hubs/WorkflowHub"));
 const CanonicalToolRedirect = lazy(() => import("./pages/hubs/CanonicalToolRedirect"));
 import SkipToContent from "@/components/SkipToContent";
+import RouteAnnouncer from "@/components/a11y/RouteAnnouncer";
 import ShortcutsOverlay from "@/components/ShortcutsOverlay";
 import TelemetryConsentBanner from "@/components/TelemetryConsentBanner";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
@@ -587,6 +588,7 @@ const App = () => (
         <AuthProvider>
           <TenantProvider>
           <SkipToContent />
+          <RouteAnnouncer />
           <ShortcutsOverlay />
           <GlobalCommandPalette />
           <TelemetryConsentBanner />
