@@ -211,7 +211,7 @@ export default function InternalDesign() {
             </div>
             <div className="pt-3 border-t">
               <p className="text-xs text-muted-foreground mb-2">Hover the tile | Apple spring press.</p>
-              <button className="h-12 w-40 rounded-xl bg-primary text-primary-foreground text-sm font-medium transition-transform duration-150 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] motion-reduce:transition-none">
+              <button className="h-12 w-40 rounded-xl bg-primary text-primary-foreground text-sm font-medium transition-transform duration-150 [transition-timing-function:cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] motion-reduce:transition-none">
                 Press me
               </button>
             </div>
