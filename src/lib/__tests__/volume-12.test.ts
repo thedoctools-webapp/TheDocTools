@@ -54,7 +54,7 @@ describe("DSR lifecycle & authorization", () => {
   it("file() emits audit + service event and defaults to pending_verification", async () => {
     const { dsr } = await import("@/lib/compliance");
     await dsr.file({ subject_email: "u@example.com", kind: "access" });
-    const rpc = supaMock.rpc.mock.calls.map((c) => c[0]);
+    const rpc = (supaMock.rpc.mock.calls as any[]).map((c) => c[0]);
     expect(rpc).toContain("log_audit");
     expect(rpc).toContain("emit_service_event");
   });
@@ -62,7 +62,7 @@ describe("DSR lifecycle & authorization", () => {
   it("verify() emits verified event without requiring extra permission", async () => {
     const { dsr } = await import("@/lib/compliance");
     await dsr.verify("req-1");
-    const names = supaMock.rpc.mock.calls
+    const names = (supaMock.rpc.mock.calls as any[])
       .filter((c) => c[0] === "emit_service_event")
       .map((c) => (c[1] as any)?._event_name);
     expect(names).toContain("compliance.dsr.verified");
@@ -72,7 +72,7 @@ describe("DSR lifecycle & authorization", () => {
     const { dsr } = await import("@/lib/compliance");
     await dsr.complete("req-1", { summary: "ok" });
     expect(canMock).toHaveBeenCalledWith("edit", { type: "feature_flag" });
-    const names = supaMock.rpc.mock.calls
+    const names = (supaMock.rpc.mock.calls as any[])
       .filter((c) => c[0] === "emit_service_event")
       .map((c) => (c[1] as any)?._event_name);
     expect(names).toContain("compliance.dsr.completed");
@@ -101,7 +101,7 @@ describe("evidence & legal holds", () => {
   it("evidence.record emits a recorded event", async () => {
     const { evidence } = await import("@/lib/compliance");
     await evidence.record({ control_id: "CC6.1", artifact_type: "test", summary: "s" });
-    const names = supaMock.rpc.mock.calls
+    const names = (supaMock.rpc.mock.calls as any[])
       .filter((c) => c[0] === "emit_service_event")
       .map((c) => (c[1] as any)?._event_name);
     expect(names).toContain("compliance.evidence.recorded");
@@ -111,14 +111,14 @@ describe("evidence & legal holds", () => {
     const { legal_holds } = await import("@/lib/compliance");
     await legal_holds.place({ scope: "user:1", reason: "litigation" });
     expect(canMock).toHaveBeenCalled();
-    const rpc = supaMock.rpc.mock.calls.map((c) => c[0]);
+    const rpc = (supaMock.rpc.mock.calls as any[]).map((c) => c[0]);
     expect(rpc).toContain("log_audit");
   });
 
   it("legal_holds.release audits the reason", async () => {
     const { legal_holds } = await import("@/lib/compliance");
     await legal_holds.release("hold-1", "case closed");
-    const actions = supaMock.rpc.mock.calls
+    const actions = (supaMock.rpc.mock.calls as any[])
       .filter((c) => c[0] === "log_audit")
       .map((c) => (c[1] as any)?._action);
     expect(actions).toContain("compliance.legal_hold.release");
@@ -140,7 +140,7 @@ describe("useCompliance hooks bridge trust-api", () => {
     const { file } = useDsrHarness();
     await file({ subject_email: "a@b.co", kind: "access" });
     expect(supaMock.functions.invoke).toHaveBeenCalled();
-    const call = supaMock.functions.invoke.mock.calls[0];
+    const call = (supaMock.functions.invoke.mock.calls as any[])[0];
     expect(call[0]).toBe("trust-api/dsr");
     void useDsr;
   });
@@ -148,7 +148,7 @@ describe("useCompliance hooks bridge trust-api", () => {
   it("useDsr.transition posts admin state changes", async () => {
     const { transition } = useDsrHarness();
     await transition("req-1", "verified");
-    const call = supaMock.functions.invoke.mock.calls.at(-1)!;
+    const call = (supaMock.functions.invoke.mock.calls as any[]).at(-1)!;
     expect(call[0]).toBe("trust-api/dsr/req-1/transition");
     expect((call[1] as any).method).toBe("POST");
   });
@@ -157,7 +157,7 @@ describe("useCompliance hooks bridge trust-api", () => {
     const { useLegalHolds } = await import("@/hooks/useCompliance");
     const holds = useLegalHoldsHarness();
     await holds.release("hold-1", "closed");
-    const call = supaMock.functions.invoke.mock.calls.at(-1)!;
+    const call = (supaMock.functions.invoke.mock.calls as any[]).at(-1)!;
     expect(call[0]).toBe("trust-api/legal-holds/hold-1/release");
     void useLegalHolds;
   });
