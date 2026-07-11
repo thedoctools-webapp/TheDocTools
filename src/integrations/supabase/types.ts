@@ -2859,6 +2859,258 @@ export type Database = {
         }
         Relationships: []
       }
+      media_asset_tags: {
+        Row: {
+          asset_id: string
+          created_at: string
+          tag_id: string
+        }
+        Insert: {
+          asset_id: string
+          created_at?: string
+          tag_id: string
+        }
+        Update: {
+          asset_id?: string
+          created_at?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_asset_tags_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_asset_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "media_tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_assets: {
+        Row: {
+          alt_text: string | null
+          bucket: string
+          checksum: string
+          created_at: string
+          deleted_at: string | null
+          duration_seconds: number | null
+          folder_id: string | null
+          height: number | null
+          id: string
+          kind: string
+          mime: string
+          processing_error: string | null
+          processing_status: string
+          size_bytes: number
+          storage_path: string
+          title: string | null
+          updated_at: string
+          uploaded_by: string | null
+          version: number
+          width: number | null
+        }
+        Insert: {
+          alt_text?: string | null
+          bucket: string
+          checksum: string
+          created_at?: string
+          deleted_at?: string | null
+          duration_seconds?: number | null
+          folder_id?: string | null
+          height?: number | null
+          id?: string
+          kind: string
+          mime: string
+          processing_error?: string | null
+          processing_status?: string
+          size_bytes: number
+          storage_path: string
+          title?: string | null
+          updated_at?: string
+          uploaded_by?: string | null
+          version?: number
+          width?: number | null
+        }
+        Update: {
+          alt_text?: string | null
+          bucket?: string
+          checksum?: string
+          created_at?: string
+          deleted_at?: string | null
+          duration_seconds?: number | null
+          folder_id?: string | null
+          height?: number | null
+          id?: string
+          kind?: string
+          mime?: string
+          processing_error?: string | null
+          processing_status?: string
+          size_bytes?: number
+          storage_path?: string
+          title?: string | null
+          updated_at?: string
+          uploaded_by?: string | null
+          version?: number
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_assets_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "media_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_assets_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after: Json | null
+          before: Json | null
+          created_at: string
+          entity_id: string
+          id: string
+          reason: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity_id: string
+          id?: string
+          reason?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity_id?: string
+          id?: string
+          reason?: string | null
+        }
+        Relationships: []
+      }
+      media_folders: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          id: string
+          name: string
+          parent_id: string | null
+          slug: string
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          name: string
+          parent_id?: string | null
+          slug: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          name?: string
+          parent_id?: string | null
+          slug?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_folders_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "media_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_tags: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      media_variants: {
+        Row: {
+          asset_id: string
+          cdn_url: string
+          created_at: string
+          height: number | null
+          id: string
+          mime: string
+          size_bytes: number | null
+          variant_kind: string
+          width: number | null
+        }
+        Insert: {
+          asset_id: string
+          cdn_url: string
+          created_at?: string
+          height?: number | null
+          id?: string
+          mime: string
+          size_bytes?: number | null
+          variant_kind: string
+          width?: number | null
+        }
+        Update: {
+          asset_id?: string
+          cdn_url?: string
+          created_at?: string
+          height?: number | null
+          id?: string
+          mime?: string
+          size_bytes?: number | null
+          variant_kind?: string
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_variants_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletter_subscribers: {
         Row: {
           confirm_token: string
