@@ -44,7 +44,9 @@ function scan(src: string, file: string): { findings: Finding[]; next: string } 
     if (/<img\s[^>]*\/?>/i.test(line) && !/\salt=/.test(line)) {
       push("img-missing-alt");
     }
-    if (/\bonClick=/.test(line) && /<(div|span)\b/.test(line) && !/role=/.test(line)) {
+    // Only flag when onClick is an attribute on the SAME <div>/<span> tag
+    // (not a nested child like <Button> on the same line).
+    if (/<(?:div|span)\b(?![^>]*\brole=)[^>]*\bonClick=/.test(line)) {
       push("clickable-non-interactive");
     }
     if (/\bh-screen\b/.test(line)) {
