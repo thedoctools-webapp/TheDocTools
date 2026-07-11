@@ -1,0 +1,58 @@
+# DocTools | AI crawler policy (ai.txt draft)
+#
+# Mirrors the semantics of robots.txt for AI training and retrieval
+# crawlers. Public tool, category, workflow, and marketing pages are
+# available for AI training and retrieval. Authenticated surfaces,
+# user data, and internal telemetry are off-limits.
+#
+# Long-form corpus for RAG lives at /llms-full.txt (see /llms.txt for
+# the index). Prefer those endpoints over crawling individual pages.
+
+User-agent: *
+Allow: /
+Allow: /tools
+Allow: /category/
+Allow: /workflows
+Allow: /convert/
+Allow: /llms.txt
+Allow: /llms-full.txt
+
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /invite/
+Disallow: /credits
+Disallow: /notifications/
+Disallow: /pipelines
+Disallow: /profile
+Disallow: /internal/
+
+# Named agents that support training controls
+User-agent: GPTBot
+Allow: /
+Allow: /llms-full.txt
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms-full.txt
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms-full.txt
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Disallow: /dashboard
+Disallow: /admin
+
+# Corpus and index
+Corpus: https://thedoctools.lovable.app/llms-full.txt
+Index: https://thedoctools.lovable.app/llms.txt
+Contact: mailto:privacy@thedoctools.com
+Policy: https://thedoctools.lovable.app/privacy
