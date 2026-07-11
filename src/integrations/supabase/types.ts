@@ -3480,6 +3480,84 @@ export type Database = {
         }
         Relationships: []
       }
+      notification_digests: {
+        Row: {
+          cadence: string
+          created_at: string
+          id: string
+          items: Json
+          sent_at: string | null
+          user_id: string
+          window_end: string
+          window_start: string
+        }
+        Insert: {
+          cadence: string
+          created_at?: string
+          id?: string
+          items?: Json
+          sent_at?: string | null
+          user_id: string
+          window_end: string
+          window_start: string
+        }
+        Update: {
+          cadence?: string
+          created_at?: string
+          id?: string
+          items?: Json
+          sent_at?: string | null
+          user_id?: string
+          window_end?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      notification_dispatch_jobs: {
+        Row: {
+          attempts: number
+          channel: string
+          created_at: string
+          event_id: string | null
+          event_name: string
+          id: string
+          last_error: string | null
+          payload: Json
+          processed_at: string | null
+          scheduled_at: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          attempts?: number
+          channel: string
+          created_at?: string
+          event_id?: string | null
+          event_name: string
+          id?: string
+          last_error?: string | null
+          payload: Json
+          processed_at?: string | null
+          scheduled_at?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          channel?: string
+          created_at?: string
+          event_id?: string | null
+          event_name?: string
+          id?: string
+          last_error?: string | null
+          payload?: Json
+          processed_at?: string | null
+          scheduled_at?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       notification_preferences: {
         Row: {
           channels: Json
@@ -3506,6 +3584,30 @@ export type Database = {
           marketing_enabled?: boolean
           push_enabled?: boolean
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notification_unsubscribe_tokens: {
+        Row: {
+          created_at: string
+          scope: string
+          token: string
+          used_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          scope: string
+          token: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          scope?: string
+          token?: string
+          used_at?: string | null
           user_id?: string
         }
         Relationships: []
