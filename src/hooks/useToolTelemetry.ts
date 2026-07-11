@@ -32,17 +32,21 @@ export const useToolTelemetry = (toolName: string) => {
     // Respect user consent | local logs are fine, network insert is gated.
     if (!isTelemetryAllowed()) return;
 
-    // Only start/success/error trigger a tool_usage row; cancel is client-only.
+    // Only success triggers a tool_usage row; cancel/start are client-only.
+    // Fire-and-forget: use getSession() (local read) instead of getUser() (network),
+    // and never block the tool on the insert.
     if (opts.event === "tool.success") {
-      try {
-        const { data: { user } } = await supabase.auth.getUser();
-        await supabase.from("tool_usage").insert({
-          tool_name: toolName,
-          user_id: user?.id ?? null,
-        });
-      } catch (err) {
-        logger.warn("[telemetry] tool_usage insert failed", { toolName, err: String(err) });
-      }
+      void (async () => {
+        try {
+          const { data: { session } } = await supabase.auth.getSession();
+          await supabase.from("tool_usage").insert({
+            tool_name: toolName,
+            user_id: session?.user?.id ?? null,
+          });
+        } catch (err) {
+          logger.warn("[telemetry] tool_usage insert failed", { toolName, err: String(err) });
+        }
+      })();
     }
   }, [toolName]);
 

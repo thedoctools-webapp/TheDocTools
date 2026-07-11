@@ -31,7 +31,7 @@ export function useHeavyTaskWorker() {
     };
   }, []);
 
-  const run = useCallback(<T,>(op: Omit<WorkerRequest, "id">): Promise<T> => {
+  const run = useCallback(<T,>(op: DistributiveOmit<WorkerRequest, "id">): Promise<T> => {
     const worker = workerRef.current;
     if (!worker) return Promise.reject(new Error("worker not ready"));
     const id = crypto.randomUUID();
@@ -43,3 +43,5 @@ export function useHeavyTaskWorker() {
 
   return { run };
 }
+
+type DistributiveOmit<T, K extends keyof any> = T extends any ? Omit<T, K> : never;
