@@ -1,10 +1,9 @@
 // @vitest-environment node
 // Volume 4 | Privilege Escalation Test Suite
-// Stub localStorage for the supabase client import chain.
-(globalThis as unknown as { localStorage: Storage }).localStorage = {
-  getItem: () => null, setItem: () => {}, removeItem: () => {},
-  clear: () => {}, key: () => null, length: 0,
-} as Storage;
+import { vi } from "vitest";
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: { auth: { getUser: async () => ({ data: { user: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) }, from: () => ({ select: () => ({ eq: () => ({ data: [], error: null }) }) }) },
+}));
 // Mirrors docs/engineering/volume-4/02-privesc-tests.md.
 // Tests the pure `can()` matrix. Server-side guards (RLS, SECURITY DEFINER,
 // refresh-token reuse, webhook idempotency) are covered by DB + edge tests.
