@@ -103,7 +103,7 @@ const failures: string[] = [];
 const warnings: string[] = [];
 const NOW = Date.now();
 const DAY = 86_400_000;
-const STALE_WARN_DAYS = 180; // quarterly re-review target
+const STALE_WARN_DAYS = 120; // Phase 11 | tightened from 180d for gold flagships
 const STALE_FAIL_DAYS = 365; // D+365 hard cap
 const staleReport: string[] = ["# Stale content (updatedAt age)", "", `Warn >= ${STALE_WARN_DAYS} days, fail >= ${STALE_FAIL_DAYS} days.`, ""];
 interface StaleEntry {
@@ -213,12 +213,13 @@ writeFileSync(
 );
 
 // ---------- Duplicates ----------
-const dupLines: string[] = ["# Duplicate content", "", "5-gram Jaccard >= 0.75 across `answer` blocks.", ""];
+const DUP_THRESHOLD = 0.65; // Phase 11 | tightened from 0.75 as catalog stabilizes
+const dupLines: string[] = ["# Duplicate content", "", `5-gram Jaccard >= ${DUP_THRESHOLD} across \`answer\` blocks.`, ""];
 const shingleMap = TOOLS.map((t) => ({ id: t.id, s: shingles(t.answer) }));
 for (let i = 0; i < shingleMap.length; i++) {
   for (let j = i + 1; j < shingleMap.length; j++) {
     const sim = jaccard(shingleMap[i].s, shingleMap[j].s);
-    if (sim >= 0.75) dupLines.push(`- ${shingleMap[i].id} ~ ${shingleMap[j].id} (${sim.toFixed(2)})`);
+    if (sim >= DUP_THRESHOLD) dupLines.push(`- ${shingleMap[i].id} ~ ${shingleMap[j].id} (${sim.toFixed(2)})`);
   }
 }
 if (dupLines.length === 4) dupLines.push("_No near-duplicates detected._");
