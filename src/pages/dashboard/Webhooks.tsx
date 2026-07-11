@@ -190,19 +190,19 @@ export default function Webhooks() {
                             <code className="text-[11px] bg-muted/50 px-1.5 py-0.5 rounded truncate max-w-[280px]">
                               {h.secret.slice(0, 14)}...
                             </code>
-                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => { navigator.clipboard.writeText(h.secret); toast.success("Secret copied"); }}>
+                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => { navigator.clipboard.writeText(h.secret); toast.success("Secret copied"); }} aria-label="Copy webhook secret">
                               <Copy className="h-3 w-3" />
                             </Button>
                           </div>
                         </div>
                         <div className="flex gap-1">
-                          <Button size="icon" variant="ghost" onClick={() => toggleActive(h)} title={h.is_active ? "Pause" : "Activate"}>
+                          <Button size="icon" variant="ghost" onClick={() => toggleActive(h)} aria-label={h.is_active ? "Pause" : "Activate"} title={h.is_active ? "Pause" : "Activate"}>
                             <div className={`h-2 w-2 rounded-full ${h.is_active ? "bg-success" : "bg-muted-foreground"}`} aria-hidden="true" />
                           </Button>
-                          <Button size="icon" variant="ghost" onClick={() => rotate(h)} title="Rotate secret">
+                          <Button size="icon" variant="ghost" onClick={() => rotate(h)} aria-label="Rotate secret" title="Rotate secret">
                             <RefreshCw className="h-4 w-4" />
                           </Button>
-                          <Button size="icon" variant="ghost" onClick={() => remove(h)} title="Delete">
+                          <Button size="icon" variant="ghost" onClick={() => remove(h)} aria-label="Delete" title="Delete">
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>

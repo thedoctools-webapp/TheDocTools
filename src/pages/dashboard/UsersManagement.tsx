@@ -66,10 +66,10 @@ const UsersManagement = () => {
                     </TableCell>
                     <TableCell>{new Date(u.created_at).toLocaleDateString()}</TableCell>
                     <TableCell className="text-right space-x-1">
-                      <Button variant="ghost" size="icon" title="Upgrade Plan">
+                      <Button variant="ghost" size="icon" aria-label="Upgrade Plan" title="Upgrade Plan">
                         <ArrowUpCircle className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" title="Suspend User">
+                      <Button variant="ghost" size="icon" aria-label="Suspend User" title="Suspend User">
                         <UserX className="h-4 w-4 text-destructive" />
                       </Button>
                     </TableCell>

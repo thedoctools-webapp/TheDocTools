@@ -29,7 +29,7 @@ const WcagColorPair = () => {
       <div className="space-y-6 py-6">
         <div className="grid sm:grid-cols-[1fr_auto_1fr] gap-3 items-end">
           <div className="space-y-1"><Label>Foreground</Label><div className="flex gap-2"><Input value={fg} onChange={(e) => setFg(e.target.value)} /><Input type="color" value={fg} onChange={(e) => setFg(e.target.value)} className="w-16" /></div></div>
-          <Button onClick={swap} variant="outline" size="icon" className="self-end"><ArrowLeftRight className="h-4 w-4" /></Button>
+          <Button onClick={swap} variant="outline" size="icon" className="self-end" aria-label="Swap colors"><ArrowLeftRight className="h-4 w-4" /></Button>
           <div className="space-y-1"><Label>Background</Label><div className="flex gap-2"><Input value={bg} onChange={(e) => setBg(e.target.value)} /><Input type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="w-16" /></div></div>
         </div>
         <div className="border rounded-lg p-8 text-center" style={{ background: bg, color: fg }}>

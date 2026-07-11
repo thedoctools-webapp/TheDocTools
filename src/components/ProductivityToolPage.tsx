@@ -194,7 +194,7 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
             <Button onClick={handleProcess} disabled={loading}>
               {loading ? "Processing..." : config.processLabel || "Process"}
             </Button>
-            <Button variant="outline" size="icon" onClick={handleReset} title="Reset">
+            <Button variant="outline" size="icon" onClick={handleReset} aria-label="Reset" title="Reset">
               <RotateCcw className="h-4 w-4" />
             </Button>
           </div>

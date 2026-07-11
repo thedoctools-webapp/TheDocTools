@@ -96,7 +96,7 @@ const FlexboxPlayground = () => {
               {Array.from({ length: count }).map((_, i) => {
                 const o = overrides[i] || {};
                 return (
-                  <div key={i} onClick={() => setSelected(i)} style={{ width: w, height: h, background: colors[i % colors.length], flexGrow: o.grow, flexShrink: o.shrink, flexBasis: o.basis, alignSelf: o.alignSelf as any, order: o.order, cursor: "pointer", borderRadius: 8 }} className={`flex items-center justify-center text-white font-bold text-lg transition ring-offset-2 ${selected === i ? "ring-4 ring-primary" : ""}`}>{i + 1}</div>
+                  <div key={i} role="button" tabIndex={0} aria-label={`Flex item ${i + 1}`} aria-pressed={selected === i} onClick={() => setSelected(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelected(i); } }} style={{ width: w, height: h, background: colors[i % colors.length], flexGrow: o.grow, flexShrink: o.shrink, flexBasis: o.basis, alignSelf: o.alignSelf as any, order: o.order, cursor: "pointer", borderRadius: 8 }} className={`flex items-center justify-center text-white font-bold text-lg transition ring-offset-2 ${selected === i ? "ring-4 ring-primary" : ""}`}>{i + 1}</div>
                 );
               })}
             </div>
