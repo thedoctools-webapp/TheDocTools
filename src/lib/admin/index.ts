@@ -74,9 +74,9 @@ export const flags = {
     await requireCan("edit", { type: "feature_flag" });
     const { data: before } = await supabase
       .from("feature_flags").select("*").eq("key", input.key).maybeSingle();
-    const { data, error } = await supabase
-      .from("feature_flags")
-      .upsert(input as never, { onConflict: "key" })
+    const { data, error } = await (supabase
+      .from("feature_flags") as any)
+      .upsert(input, { onConflict: "key" })
       .select()
       .single();
     if (error) throw error;
