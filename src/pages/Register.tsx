@@ -26,7 +26,7 @@ const Register = () => {
   const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : null;
 
   useEffect(() => {
-    if (user) navigate(safeNext || "/dashboard", { replace: true });
+    if (user) navigate(safeNext || "/", { replace: true });
   }, [user, navigate, safeNext]);
 
   const handleSubmit = async (e: React.FormEvent) => {
