@@ -3692,6 +3692,8 @@ export type Database = {
           event_name: string
           id: string
           last_error: string | null
+          max_attempts: number
+          next_attempt_at: string
           payload: Json
           processed_at: string | null
           scheduled_at: string
@@ -3706,6 +3708,8 @@ export type Database = {
           event_name: string
           id?: string
           last_error?: string | null
+          max_attempts?: number
+          next_attempt_at?: string
           payload: Json
           processed_at?: string | null
           scheduled_at?: string
@@ -3720,6 +3724,8 @@ export type Database = {
           event_name?: string
           id?: string
           last_error?: string | null
+          max_attempts?: number
+          next_attempt_at?: string
           payload?: Json
           processed_at?: string | null
           scheduled_at?: string
@@ -6788,6 +6794,31 @@ export type Database = {
           status: string
         }[]
       }
+      claim_notification_dispatch_batch: {
+        Args: { _limit?: number }
+        Returns: {
+          attempts: number
+          channel: string
+          created_at: string
+          event_id: string | null
+          event_name: string
+          id: string
+          last_error: string | null
+          max_attempts: number
+          next_attempt_at: string
+          payload: Json
+          processed_at: string | null
+          scheduled_at: string
+          status: string
+          user_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "notification_dispatch_jobs"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       claim_outbox_batch: {
         Args: { _limit?: number }
         Returns: {
@@ -6879,6 +6910,14 @@ export type Database = {
         Args: { _key: string; _user_id?: string; _workspace_id?: string }
         Returns: boolean
       }
+      finish_analytics_rollup_job: {
+        Args: { _error?: string; _id: string; _rows?: number }
+        Returns: undefined
+      }
+      finish_search_reindex_job: {
+        Args: { _error?: string; _id: string; _rows?: number }
+        Returns: undefined
+      }
       get_config: { Args: { _key: string }; Returns: Json }
       get_env_config: {
         Args: { _environment?: string; _key: string }
@@ -6937,6 +6976,14 @@ export type Database = {
           _entity_type?: string
         }
         Returns: string
+      }
+      mark_notification_dispatch_failed: {
+        Args: { _error: string; _id: string }
+        Returns: undefined
+      }
+      mark_notification_dispatch_success: {
+        Args: { _id: string }
+        Returns: undefined
       }
       mark_outbox_dispatched: { Args: { _id: string }; Returns: undefined }
       mark_outbox_failed: {
@@ -7042,6 +7089,14 @@ export type Database = {
         }[]
       }
       run_rls_self_test_service: { Args: never; Returns: undefined }
+      start_analytics_rollup_job: {
+        Args: { _from: string; _job_name: string; _to: string }
+        Returns: string
+      }
+      start_search_reindex_job: {
+        Args: { _from?: string; _job_name: string; _to?: string }
+        Returns: string
+      }
       subscribe_newsletter: {
         Args: { _email: string; _source?: string }
         Returns: Json
