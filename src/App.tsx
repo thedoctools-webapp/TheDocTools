@@ -373,18 +373,6 @@ const Profile = lazy(() => import("./pages/Profile"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
-// Dashboard pages
-const DashboardOverview = lazy(() => import("./pages/dashboard/DashboardOverview"));
-const FilesManagement = lazy(() => import("./pages/dashboard/FilesManagement"));
-const ToolsManagement = lazy(() => import("./pages/dashboard/ToolsManagement"));
-const UsersManagement = lazy(() => import("./pages/dashboard/UsersManagement"));
-const TeamDashboard = lazy(() => import("./pages/dashboard/TeamDashboard"));
-const ApiManagement = lazy(() => import("./pages/dashboard/ApiManagement"));
-const BillingPage = lazy(() => import("./pages/dashboard/BillingPage"));
-const EnhancedAnalytics = lazy(() => import("./pages/dashboard/EnhancedAnalytics"));
-const SystemMonitoring = lazy(() => import("./pages/dashboard/SystemMonitoring"));
-const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings"));
-const ApiKeys = lazy(() => import("./pages/dashboard/ApiKeys"));
 const AiSummarize = lazy(() => import("./pages/ai/AiSummarize"));
 const Community = lazy(() => import("./pages/community/Community"));
 const CommunityThread = lazy(() => import("./pages/community/ThreadDetail"));
@@ -393,8 +381,6 @@ const MarketplaceListing = lazy(() => import("./pages/marketplace/ListingDetail"
 const ContactSales = lazy(() => import("./pages/marketing/ContactSales"));
 const AdminEnterprise = lazy(() => import("./pages/admin/AdminEnterprise"));
 const Developers = lazy(() => import("./pages/developer/Developers"));
-const ProjectsPage = lazy(() => import("./pages/dashboard/Projects"));
-const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const AdminPerformance = lazy(() => import("./pages/admin/AdminPerformance"));
 
 
@@ -414,7 +400,6 @@ const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
 const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const Credits = lazy(() => import("./pages/Credits"));
-const NotificationPreferences = lazy(() => import("./pages/NotificationPreferences"));
 
 
 // Expansion tools - lazy imports
