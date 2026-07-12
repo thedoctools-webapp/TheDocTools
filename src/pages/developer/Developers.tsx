@@ -82,8 +82,7 @@ export default function Developers() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <Card className="p-5">
             <div className="flex items-center gap-2 mb-3"><KeyRound className="h-4 w-4" /> <span className="font-semibold">Get an API key</span></div>
-            <p className="text-sm text-muted-foreground mb-3">Create scoped keys with per-key rate limits.</p>
-            <Link to="/dashboard/api-keys" className="text-sm text-primary hover:underline">Manage keys -&gt;</Link>
+            <p className="text-sm text-muted-foreground mb-3">API key management is being rebuilt as part of the new enterprise platform.</p>
           </Card>
           <Card className="p-5">
             <div className="flex items-center gap-2 mb-3"><Terminal className="h-4 w-4" /> <span className="font-semibold">Base URL</span></div>
