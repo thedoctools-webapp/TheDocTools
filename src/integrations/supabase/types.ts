@@ -3767,6 +3767,7 @@ export type Database = {
       notification_unsubscribe_tokens: {
         Row: {
           created_at: string
+          expires_at: string
           scope: string
           token: string
           used_at: string | null
@@ -3774,6 +3775,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          expires_at?: string
           scope: string
           token: string
           used_at?: string | null
@@ -3781,6 +3783,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          expires_at?: string
           scope?: string
           token?: string
           used_at?: string | null
@@ -6877,6 +6880,7 @@ export type Database = {
         Returns: undefined
       }
       confirm_newsletter: { Args: { _token: string }; Returns: Json }
+      consume_unsubscribe_token: { Args: { _token: string }; Returns: Json }
       current_tenant_id: { Args: never; Returns: string }
       db_table_stats: {
         Args: never
@@ -6996,6 +7000,7 @@ export type Database = {
         }
         Returns: string
       }
+      mark_all_notifications_read: { Args: never; Returns: number }
       mark_notification_dispatch_failed: {
         Args: { _error: string; _id: string }
         Returns: undefined
@@ -7004,6 +7009,7 @@ export type Database = {
         Args: { _id: string }
         Returns: undefined
       }
+      mark_notification_read: { Args: { _id: string }; Returns: undefined }
       mark_outbox_dispatched: { Args: { _id: string }; Returns: undefined }
       mark_outbox_failed: {
         Args: { _error: string; _id: string }
@@ -7141,6 +7147,7 @@ export type Database = {
           zero_result_ratio: number
         }[]
       }
+      unread_notification_count: { Args: never; Returns: number }
       unsubscribe_newsletter: { Args: { _token: string }; Returns: Json }
       user_workspace_ids: { Args: { _user_id: string }; Returns: string[] }
       verify_api_key: {
