@@ -6977,6 +6977,25 @@ export type Database = {
         }
         Returns: string
       }
+      log_search_click: {
+        Args: {
+          _document_id: string
+          _position: number
+          _query_hash: string
+          _session_hash?: string
+        }
+        Returns: string
+      }
+      log_search_query: {
+        Args: {
+          _filters?: Json
+          _query_hash: string
+          _query_text?: string
+          _results_count?: number
+          _session_hash?: string
+        }
+        Returns: string
+      }
       mark_notification_dispatch_failed: {
         Args: { _error: string; _id: string }
         Returns: undefined
@@ -7089,6 +7108,17 @@ export type Database = {
         }[]
       }
       run_rls_self_test_service: { Args: never; Returns: undefined }
+      search_ctr: {
+        Args: { _limit?: number; _since?: string }
+        Returns: {
+          clicks: number
+          ctr: number
+          query_hash: string
+          searches: number
+        }[]
+      }
+      show_limit: { Args: never; Returns: number }
+      show_trgm: { Args: { "": string }; Returns: string[] }
       start_analytics_rollup_job: {
         Args: { _from: string; _job_name: string; _to: string }
         Returns: string
@@ -7100,6 +7130,16 @@ export type Database = {
       subscribe_newsletter: {
         Args: { _email: string; _source?: string }
         Returns: Json
+      }
+      top_search_queries: {
+        Args: { _limit?: number; _since?: string }
+        Returns: {
+          avg_results: number
+          query_hash: string
+          sample_text: string
+          searches: number
+          zero_result_ratio: number
+        }[]
       }
       unsubscribe_newsletter: { Args: { _token: string }; Returns: Json }
       user_workspace_ids: { Args: { _user_id: string }; Returns: string[] }
