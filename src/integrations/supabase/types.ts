@@ -6783,6 +6783,18 @@ export type Database = {
         Args: { _bucket: string; _limit: number; _window_seconds?: number }
         Returns: boolean
       }
+      claim_billing_webhook_event: {
+        Args: {
+          _event_type: string
+          _external_event_id: string
+          _payload: Json
+          _provider: string
+        }
+        Returns: {
+          already_processed: boolean
+          id: string
+        }[]
+      }
       claim_idempotency_key: {
         Args: {
           _key: string
@@ -7001,6 +7013,10 @@ export type Database = {
         Returns: string
       }
       mark_all_notifications_read: { Args: never; Returns: number }
+      mark_billing_webhook_processed: {
+        Args: { _error?: string; _id: string }
+        Returns: undefined
+      }
       mark_notification_dispatch_failed: {
         Args: { _error: string; _id: string }
         Returns: undefined
@@ -7074,6 +7090,18 @@ export type Database = {
           resolved: boolean
           service: string
         }[]
+      }
+      record_usage: {
+        Args: { _feature_slug: string; _metadata?: Json; _quantity?: number }
+        Returns: string
+      }
+      redeem_coupon: {
+        Args: {
+          _code: string
+          _subscription_id?: string
+          _workspace_id: string
+        }
+        Returns: Json
       }
       redeem_referral: { Args: { _code: string }; Returns: Json }
       report_client_error: {
