@@ -6941,6 +6941,17 @@ export type Database = {
       }
       get_public_config: { Args: { _key: string }; Returns: Json }
       get_public_status_snapshot: { Args: never; Returns: Json }
+      get_workspace_invite: {
+        Args: { _token: string }
+        Returns: {
+          id: string
+          invite_expires_at: string
+          invited_email: string
+          role: string
+          status: string
+          workspace_id: string
+        }[]
+      }
       has_api_scope: {
         Args: { _key_id: string; _slug: string }
         Returns: boolean
