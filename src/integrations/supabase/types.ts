@@ -6294,10 +6294,13 @@ export type Database = {
           delivered_at: string | null
           event: string
           id: string
+          last_error: string | null
+          max_attempts: number
           next_retry_at: string | null
           payload: Json
           response_body: string | null
           response_status: number | null
+          status: string
           webhook_id: string
         }
         Insert: {
@@ -6306,10 +6309,13 @@ export type Database = {
           delivered_at?: string | null
           event: string
           id?: string
+          last_error?: string | null
+          max_attempts?: number
           next_retry_at?: string | null
           payload: Json
           response_body?: string | null
           response_status?: number | null
+          status?: string
           webhook_id: string
         }
         Update: {
@@ -6318,10 +6324,13 @@ export type Database = {
           delivered_at?: string | null
           event?: string
           id?: string
+          last_error?: string | null
+          max_attempts?: number
           next_retry_at?: string | null
           payload?: Json
           response_body?: string | null
           response_status?: number | null
+          status?: string
           webhook_id?: string
         }
         Relationships: [
@@ -6803,6 +6812,30 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      claim_webhook_delivery_batch: {
+        Args: { _limit?: number }
+        Returns: {
+          attempts: number
+          created_at: string
+          delivered_at: string | null
+          event: string
+          id: string
+          last_error: string | null
+          max_attempts: number
+          next_retry_at: string | null
+          payload: Json
+          response_body: string | null
+          response_status: number | null
+          status: string
+          webhook_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "webhook_deliveries"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       complete_idempotency_key: {
         Args: {
           _key: string
@@ -6853,6 +6886,10 @@ export type Database = {
       }
       get_public_config: { Args: { _key: string }; Returns: Json }
       get_public_status_snapshot: { Args: never; Returns: Json }
+      has_api_scope: {
+        Args: { _key_id: string; _slug: string }
+        Returns: boolean
+      }
       has_org_role: {
         Args: {
           _org: string
@@ -6904,6 +6941,14 @@ export type Database = {
       mark_outbox_dispatched: { Args: { _id: string }; Returns: undefined }
       mark_outbox_failed: {
         Args: { _error: string; _id: string }
+        Returns: undefined
+      }
+      mark_webhook_delivery_failed: {
+        Args: { _error: string; _id: string; _response_status?: number }
+        Returns: undefined
+      }
+      mark_webhook_delivery_success: {
+        Args: { _id: string; _response_body: string; _response_status: number }
         Returns: undefined
       }
       page_vitals_daily: {
@@ -7003,6 +7048,15 @@ export type Database = {
       }
       unsubscribe_newsletter: { Args: { _token: string }; Returns: Json }
       user_workspace_ids: { Args: { _user_id: string }; Returns: string[] }
+      verify_api_key: {
+        Args: { _key_hash: string }
+        Returns: {
+          id: string
+          rate_limit_per_min: number
+          scopes: string[]
+          user_id: string
+        }[]
+      }
       workflow_transition: {
         Args: {
           _action: string
