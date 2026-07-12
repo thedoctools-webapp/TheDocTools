@@ -51,7 +51,7 @@ export default function InviteAccept() {
       return;
     }
     setStatus("done");
-    setTimeout(() => nav("/dashboard/team"), 1500);
+    setTimeout(() => nav("/"), 1500);
   };
 
   return (
