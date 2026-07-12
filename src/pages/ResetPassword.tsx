@@ -33,7 +33,7 @@ const ResetPassword = () => {
     setLoading(true);
     try {
       await updatePassword(password);
-      navigate("/dashboard");
+      navigate("/");
     } catch (err: any) {
       setError(err.message || "Failed to update password");
     } finally {

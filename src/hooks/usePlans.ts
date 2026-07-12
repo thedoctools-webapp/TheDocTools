@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-
+// Legacy billing hook. Backing tables were removed; returns empty state until
+// the new enterprise billing platform is built.
 export interface Plan {
   id: string;
   slug: string;
@@ -29,46 +28,14 @@ export interface PlanFeature {
 }
 
 export function usePlansCatalog() {
-  const [plans, setPlans] = useState<Plan[]>([]);
-  const [features, setFeatures] = useState<Feature[]>([]);
-  const [planFeatures, setPlanFeatures] = useState<PlanFeature[]>([]);
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const [{ data: p }, { data: f }, { data: pf }] = await Promise.all([
-        supabase.from("plans").select("*").eq("is_public", true).order("sort_order"),
-        supabase.from("features").select("*"),
-        supabase.from("plan_features").select("*"),
-      ]);
-      if (cancelled) return;
-      setPlans((p as Plan[]) ?? []);
-      setFeatures((f as Feature[]) ?? []);
-      setPlanFeatures((pf as PlanFeature[]) ?? []);
-      setLoading(false);
-    })();
-    return () => { cancelled = true; };
-  }, []);
-  return { plans, features, planFeatures, loading };
+  return {
+    plans: [] as Plan[],
+    features: [] as Feature[],
+    planFeatures: [] as PlanFeature[],
+    loading: false,
+  };
 }
 
-const SUPPORT_TIERS = ["Community", "Email", "Dedicated"];
-
-export function formatFeatureValue(
-  feature: Feature,
-  pf: PlanFeature | undefined
-): string | boolean {
-  if (!pf) return false;
-  if (pf.is_unlimited) return "Unlimited";
-  const unit = feature.unit ?? "";
-  const v = pf.limit_value;
-  if (unit === "bool") return (v ?? 0) > 0;
-  if (unit === "tier") return SUPPORT_TIERS[v ?? 0] ?? "-";
-  if (unit === "MB") {
-    if (v == null) return "-";
-    return v >= 1024 ? `${(v / 1024).toFixed(0)} GB` : `${v} MB`;
-  }
-  if (unit === "tasks/day") return v == null ? "-" : `${v} / day`;
-  if (unit === "seats") return v == null ? "-" : `${v}`;
-  return v == null ? "-" : String(v);
+export function formatFeatureValue(_feature: Feature, _pf: PlanFeature | undefined): string | boolean {
+  return "-";
 }

@@ -178,15 +178,10 @@ export default function Developers() {
   const { data: current, isLoading } = useQuery({
     queryKey: ["openapi-current"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("openapi_specs")
-        .select("*")
-        .eq("is_current", true)
-        .order("updated_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (error) throw error;
-      return data as unknown as Spec | null;
+      const res = await fetch("/openapi.json", { headers: { accept: "application/json" } });
+      if (!res.ok) return null;
+      const spec = await res.json();
+      return { spec, version: spec?.info?.version ?? "1.0.0" } as unknown as Spec;
     },
   });
 
@@ -246,13 +241,10 @@ export default function Developers() {
                 <Code2 className="h-9 w-9 text-primary" /> Developer portal
               </h1>
               <p className="text-muted-foreground mt-2 max-w-2xl">
-                Automate DocTools with our REST API. Authenticate with an API key from your dashboard,
-                then call any endpoint below.
+                Automate DocTools with our REST API. API key issuance is being rebuilt as
+                part of the new enterprise platform.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Button asChild variant="outline" size="sm">
-                  <a href="/dashboard/api-keys">Manage API keys</a>
-                </Button>
                 {current && (
                   <Button onClick={downloadJson} size="sm" variant="outline" className="gap-1.5">
                     <Download className="h-3.5 w-3.5" /> OpenAPI JSON

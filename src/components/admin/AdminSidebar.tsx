@@ -34,12 +34,10 @@ import {
 
 const overview = [
   { title: "Overview", url: "/admin", icon: Gauge },
-  { title: "Analytics", url: "/admin/analytics", icon: BarChart3 },
   { title: "Observability", url: "/admin/debug", icon: Server },
 ];
 
 const operations = [
-  { title: "Users", url: "/dashboard/users", icon: Users },
   { title: "Enterprise", url: "/admin/enterprise", icon: Building2 },
   { title: "Webhooks", url: "/admin/webhooks", icon: Webhook },
   { title: "SSO", url: "/admin/sso", icon: ShieldCheck },

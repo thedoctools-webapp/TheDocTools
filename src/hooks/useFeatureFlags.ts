@@ -27,21 +27,12 @@ export function useFeatureFlags() {
   const { data, isLoading } = useQuery({
     queryKey: ["feature-flags", user?.id ?? "anon"],
     queryFn: async () => {
-      const [flagsRes, overridesRes] = await Promise.all([
-        supabase.from("feature_flags").select("slug, is_enabled, rollout_percentage"),
-        user
-          ? supabase
-              .from("feature_flag_overrides")
-              .select("flag_slug, is_enabled")
-              .eq("user_id", user.id)
-          : Promise.resolve({ data: [] as OverrideRow[] }),
-      ]);
+      const flagsRes = await supabase
+        .from("feature_flags")
+        .select("slug, is_enabled, rollout_percentage");
 
       const flags = (flagsRes.data ?? []) as unknown as FlagRow[];
       const overrides = new Map<string, boolean>();
-      ((overridesRes.data ?? []) as OverrideRow[]).forEach((o) =>
-        overrides.set(o.flag_slug, o.is_enabled),
-      );
 
       const bucket = user ? hashUser(user.id) : 0;
       const map = new Map<string, boolean>();

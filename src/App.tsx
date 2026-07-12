@@ -39,13 +39,8 @@ const PipelineDetail = lazy(() => import("./pages/PipelineDetail"));
 const WebhooksAdmin = lazy(() => import("./pages/admin/WebhooksAdmin"));
 const EnterpriseQuote = lazy(() => import("./pages/EnterpriseQuote"));
 const QuotesAdmin = lazy(() => import("./pages/admin/QuotesAdmin"));
-const FunnelAdmin = lazy(() => import("./pages/admin/FunnelAdmin"));
 const SsoAdmin = lazy(() => import("./pages/admin/SsoAdmin"));
 const DevelopersPortal = lazy(() => import("./pages/Developers"));
-const TeamBilling = lazy(() => import("./pages/dashboard/TeamBilling"));
-const AuditLog = lazy(() => import("./pages/dashboard/AuditLog"));
-const Webhooks = lazy(() => import("./pages/dashboard/Webhooks"));
-const MarketplacePublish = lazy(() => import("./pages/dashboard/MarketplacePublish"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
 const Dpa = lazy(() => import("./pages/Dpa"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
@@ -378,18 +373,6 @@ const Profile = lazy(() => import("./pages/Profile"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
-// Dashboard pages
-const DashboardOverview = lazy(() => import("./pages/dashboard/DashboardOverview"));
-const FilesManagement = lazy(() => import("./pages/dashboard/FilesManagement"));
-const ToolsManagement = lazy(() => import("./pages/dashboard/ToolsManagement"));
-const UsersManagement = lazy(() => import("./pages/dashboard/UsersManagement"));
-const TeamDashboard = lazy(() => import("./pages/dashboard/TeamDashboard"));
-const ApiManagement = lazy(() => import("./pages/dashboard/ApiManagement"));
-const BillingPage = lazy(() => import("./pages/dashboard/BillingPage"));
-const EnhancedAnalytics = lazy(() => import("./pages/dashboard/EnhancedAnalytics"));
-const SystemMonitoring = lazy(() => import("./pages/dashboard/SystemMonitoring"));
-const DashboardSettings = lazy(() => import("./pages/dashboard/DashboardSettings"));
-const ApiKeys = lazy(() => import("./pages/dashboard/ApiKeys"));
 const AiSummarize = lazy(() => import("./pages/ai/AiSummarize"));
 const Community = lazy(() => import("./pages/community/Community"));
 const CommunityThread = lazy(() => import("./pages/community/ThreadDetail"));
@@ -398,8 +381,6 @@ const MarketplaceListing = lazy(() => import("./pages/marketplace/ListingDetail"
 const ContactSales = lazy(() => import("./pages/marketing/ContactSales"));
 const AdminEnterprise = lazy(() => import("./pages/admin/AdminEnterprise"));
 const Developers = lazy(() => import("./pages/developer/Developers"));
-const ProjectsPage = lazy(() => import("./pages/dashboard/Projects"));
-const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const AdminPerformance = lazy(() => import("./pages/admin/AdminPerformance"));
 
 
@@ -419,7 +400,6 @@ const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
 const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const Credits = lazy(() => import("./pages/Credits"));
-const NotificationPreferences = lazy(() => import("./pages/NotificationPreferences"));
 
 
 // Expansion tools - lazy imports
@@ -1052,27 +1032,10 @@ const App = () => (
               <Route path="/cookies" element={<Cookies />} />
               <Route path="/gdpr" element={<Gdpr />} />
               <Route path="/security" element={<Security />} />
-              {/* Protected Dashboard routes */}
-              <Route path="/dashboard" element={<ProtectedRoute><DashboardOverview /></ProtectedRoute>} />
-              <Route path="/dashboard/files" element={<ProtectedRoute><FilesManagement /></ProtectedRoute>} />
-              <Route path="/dashboard/analytics" element={<ProtectedRoute><EnhancedAnalytics /></ProtectedRoute>} />
-              <Route path="/dashboard/api" element={<ProtectedRoute><ApiManagement /></ProtectedRoute>} />
-              <Route path="/dashboard/billing" element={<ProtectedRoute><BillingPage /></ProtectedRoute>} />
-              <Route path="/dashboard/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
-              <Route path="/dashboard/api-keys" element={<ProtectedRoute><ApiKeys /></ProtectedRoute>} />
+              {/* Legacy dashboard routes removed - see removal plan */}
               <Route path="/ai/summarize" element={<AiSummarize />} />
-              <Route path="/dashboard/projects" element={<ProtectedRoute><ProjectsPage /></ProtectedRoute>} />
-              <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
-              <Route path="/dashboard/team" element={<ProtectedRoute><TeamDashboard /></ProtectedRoute>} />
-              <Route path="/dashboard/team/billing" element={<ProtectedRoute><TeamBilling /></ProtectedRoute>} />
-              <Route path="/dashboard/audit" element={<ProtectedRoute><AuditLog /></ProtectedRoute>} />
-              <Route path="/dashboard/webhooks" element={<ProtectedRoute><Webhooks /></ProtectedRoute>} />
-              <Route path="/dashboard/marketplace" element={<ProtectedRoute><MarketplacePublish /></ProtectedRoute>} />
 
-              {/* Admin-only dashboard routes */}
-              <Route path="/dashboard/tools" element={<AdminRoute><ToolsManagement /></AdminRoute>} />
-              <Route path="/dashboard/users" element={<AdminRoute><UsersManagement /></AdminRoute>} />
-              <Route path="/dashboard/system" element={<AdminRoute><SystemMonitoring /></AdminRoute>} />
+              {/* Admin routes */}
               <Route path="/dashboard/admin/cms" element={<AdminRoute><AdminCms /></AdminRoute>} />
               <Route path="/admin/moderation" element={<AdminRoute><AdminModeration /></AdminRoute>} />
               <Route path="/admin/changelog" element={<AdminRoute><AdminChangelog /></AdminRoute>} />
@@ -1083,7 +1046,6 @@ const App = () => (
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
               <Route path="/admin/performance" element={<AdminRoute><AdminPerformance /></AdminRoute>} />
               <Route path="/credits" element={<Credits />} />
-              <Route path="/notifications/preferences" element={<NotificationPreferences />} />
               <Route path="/referral" element={<Referral />} />
               <Route path="/newsletter/confirm" element={<NewsletterConfirm />} />
               {/* Legacy */}
@@ -1097,7 +1059,7 @@ const App = () => (
               <Route path="/admin/webhooks" element={<AdminRoute><WebhooksAdmin /></AdminRoute>} />
               <Route path="/pricing/enterprise" element={<EnterpriseQuote />} />
               <Route path="/admin/quotes" element={<AdminRoute><QuotesAdmin /></AdminRoute>} />
-              <Route path="/admin/funnel" element={<AdminRoute><FunnelAdmin /></AdminRoute>} />
+              
               <Route path="/admin/sso" element={<AdminRoute><SsoAdmin /></AdminRoute>} />
               <Route path="/developers/api" element={<DevelopersPortal />} />
               <Route path="/embed" element={<EmbedDocs />} />

@@ -220,7 +220,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/about": { title: "About DocTools | Privacy-first Productivity Tools", description: "DocTools ships fast, privacy-first browser-based utilities. Learn the mission, the team and how the product is built." },
   "/contact": { title: "Contact DocTools | Reach the Team", description: "Get in touch with the DocTools team for support, partnerships or press. Response within one business day." },
   "/docs": { title: "Documentation | DocTools", description: "Guides and reference for every DocTools utility. Learn how to merge PDFs, compress images, convert files and more." },
-  "/dashboard": { title: "Dashboard | DocTools", description: "Your DocTools dashboard: favorites, recent tools, workspace activity and usage in one place." },
+  
   "/help": { title: "Help Center | DocTools", description: "Answers to common questions about DocTools tools, accounts, privacy and troubleshooting." },
   "/privacy": { title: "Privacy Policy | DocTools", description: "How DocTools handles your data. All file processing happens in your browser; files never leave your device." },
   "/terms": { title: "Terms of Service | DocTools", description: "The terms that govern your use of DocTools and the 380+ free browser-based utilities." },

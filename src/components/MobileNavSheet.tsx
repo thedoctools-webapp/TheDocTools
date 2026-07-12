@@ -168,13 +168,6 @@ const MobileNavSheet = () => {
           {user && (
             <div className="border-t p-2">
               <Link
-                to="/dashboard"
-                onClick={close}
-                className="flex min-h-[48px] items-center gap-2 rounded-lg px-3 text-sm text-foreground hover:bg-accent"
-              >
-                <LayoutDashboard className="h-4 w-4" /> Dashboard
-              </Link>
-              <Link
                 to="/profile"
                 onClick={close}
                 className="flex min-h-[48px] items-center gap-2 rounded-lg px-3 text-sm text-foreground hover:bg-accent"

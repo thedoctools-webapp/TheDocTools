@@ -29,22 +29,7 @@ const BASE = `${(import.meta as any).env?.VITE_SUPABASE_URL ?? "https://<project
 export default function Developers() {
   const { user } = useAuth();
 
-  const { data: logs } = useQuery({
-    queryKey: ["api_request_logs", user?.id],
-    enabled: !!user,
-    queryFn: async () => {
-      const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
-      const { data, error } = await supabase
-        .from("api_request_logs")
-        .select("created_at, status_code, endpoint")
-        .eq("user_id", user!.id)
-        .gte("created_at", since)
-        .order("created_at", { ascending: true })
-        .limit(2000);
-      if (error) throw error;
-      return data;
-    },
-  });
+  const logs: Array<{ created_at: string; status_code: number | null; endpoint: string }> | undefined = [];
 
   const chart = useMemo(() => {
     const days: Record<string, { day: string; requests: number; errors: number }> = {};
@@ -82,8 +67,7 @@ export default function Developers() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <Card className="p-5">
             <div className="flex items-center gap-2 mb-3"><KeyRound className="h-4 w-4" /> <span className="font-semibold">Get an API key</span></div>
-            <p className="text-sm text-muted-foreground mb-3">Create scoped keys with per-key rate limits.</p>
-            <Link to="/dashboard/api-keys" className="text-sm text-primary hover:underline">Manage keys -&gt;</Link>
+            <p className="text-sm text-muted-foreground mb-3">API key management is being rebuilt as part of the new enterprise platform.</p>
           </Card>
           <Card className="p-5">
             <div className="flex items-center gap-2 mb-3"><Terminal className="h-4 w-4" /> <span className="font-semibold">Base URL</span></div>

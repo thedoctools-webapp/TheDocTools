@@ -21,7 +21,7 @@ const Login = () => {
 
   const nextParam = new URLSearchParams(location.search).get("next");
   const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : null;
-  const from = safeNext || (location.state as any)?.from?.pathname || "/dashboard";
+  const from = safeNext || (location.state as any)?.from?.pathname || "/";
 
   useEffect(() => {
     if (user) navigate(from, { replace: true });

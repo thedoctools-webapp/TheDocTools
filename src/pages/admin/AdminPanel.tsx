@@ -17,25 +17,8 @@ const AdminPanel = () => {
     },
   });
 
-  const { data: toolUsageCount = 0 } = useQuery({
-    queryKey: ["admin-tool-usage-count"],
-    queryFn: async () => {
-      const { count } = await supabase.from("tool_usage").select("*", { count: "exact", head: true });
-      return count ?? 0;
-    },
-  });
-
-  const { data: recentUsage = [] } = useQuery({
-    queryKey: ["admin-recent-usage"],
-    queryFn: async () => {
-      const { data } = await supabase
-        .from("tool_usage")
-        .select("tool_name, created_at")
-        .order("created_at", { ascending: false })
-        .limit(10);
-      return data ?? [];
-    },
-  });
+  const toolUsageCount = 0;
+  const recentUsage: Array<{ tool_name: string; created_at: string }> = [];
 
   const stats = [
     { label: "Total Users", value: userCount, icon: Users },

@@ -9,8 +9,6 @@ import ToolPageSkeleton from "@/components/ToolPageSkeleton";
 // Routes that should keep the generic page skeleton | dashboards, auth, and
 // marketing pages don't share the tool layout silhouette.
 const NON_TOOL_PREFIXES = [
-  "/dashboard",
-  "/admin",
   "/login",
   "/register",
   "/auth",
