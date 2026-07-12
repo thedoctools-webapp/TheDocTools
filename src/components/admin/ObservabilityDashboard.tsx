@@ -19,19 +19,13 @@ async function loadKpis(): Promise<Kpi[]> {
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const since7 = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
-  const [runs7, errors24, outboxPending, outboxFailed, activeErrors] = await Promise.all([
-    supabase.from("tool_usage_daily").select("count").gte("day", since7),
-    supabase.from("service_logs").select("id", { count: "exact", head: true }).eq("level", "error").gte("created_at", since),
+  const [outboxPending, outboxFailed, activeErrors] = await Promise.all([
     supabase.from("outbox_events").select("id", { count: "exact", head: true }).eq("status", "pending"),
     supabase.from("outbox_events").select("id", { count: "exact", head: true }).eq("status", "failed"),
     supabase.from("error_reports").select("id", { count: "exact", head: true }).eq("resolved", false),
   ]);
 
-  const runsTotal = (runs7.data ?? []).reduce((s, r: any) => s + (r.count ?? 0), 0);
-
   return [
-    { label: "Tool runs | last 7d", value: runsTotal.toLocaleString(), icon: TrendingUp, hint: "Aggregated from tool_usage_daily" },
-    { label: "Errors | last 24h", value: errors24.count ?? 0, icon: AlertTriangle, tone: (errors24.count ?? 0) > 10 ? "danger" : "default" },
     { label: "Outbox pending", value: outboxPending.count ?? 0, icon: Inbox, tone: (outboxPending.count ?? 0) > 100 ? "warning" : "default" },
     { label: "Outbox failed", value: outboxFailed.count ?? 0, icon: Zap, tone: (outboxFailed.count ?? 0) > 0 ? "danger" : "default" },
     { label: "Open error groups", value: activeErrors.count ?? 0, icon: Activity, tone: (activeErrors.count ?? 0) > 0 ? "warning" : "default" },
