@@ -5801,8 +5801,11 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          moderated_at: string | null
+          moderated_by: string | null
           rating: number
           review: string | null
+          status: string
           tool_id: string
           updated_at: string
           user_id: string
@@ -5810,8 +5813,11 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          moderated_at?: string | null
+          moderated_by?: string | null
           rating: number
           review?: string | null
+          status?: string
           tool_id: string
           updated_at?: string
           user_id: string
@@ -5819,8 +5825,11 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          moderated_at?: string | null
+          moderated_by?: string | null
           rating?: number
           review?: string | null
+          status?: string
           tool_id?: string
           updated_at?: string
           user_id?: string
@@ -5995,7 +6004,10 @@ export type Database = {
           author_id: string | null
           changelog: string | null
           created_at: string
+          deprecated_at: string | null
           id: string
+          is_published: boolean
+          released_at: string | null
           tool_id: string
           version: string
         }
@@ -6003,7 +6015,10 @@ export type Database = {
           author_id?: string | null
           changelog?: string | null
           created_at?: string
+          deprecated_at?: string | null
           id?: string
+          is_published?: boolean
+          released_at?: string | null
           tool_id: string
           version: string
         }
@@ -6011,7 +6026,10 @@ export type Database = {
           author_id?: string | null
           changelog?: string | null
           created_at?: string
+          deprecated_at?: string | null
           id?: string
+          is_published?: boolean
+          released_at?: string | null
           tool_id?: string
           version?: string
         }
@@ -6946,6 +6964,10 @@ export type Database = {
       }
       rollup_events_daily: { Args: { target_day?: string }; Returns: undefined }
       rollup_page_views_daily: {
+        Args: { target_day?: string }
+        Returns: undefined
+      }
+      rollup_tool_usage_daily: {
         Args: { target_day?: string }
         Returns: undefined
       }
