@@ -199,8 +199,8 @@ const Header = () => {
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem asChild>
-                        <Link to="/dashboard" className="flex items-center gap-2">
-                          <LayoutDashboard className="h-4 w-4" /> Dashboard
+                        <Link to="/profile" className="flex items-center gap-2">
+                          <User className="h-4 w-4" /> Profile
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
