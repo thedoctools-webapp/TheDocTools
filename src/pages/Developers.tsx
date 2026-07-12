@@ -250,7 +250,7 @@ export default function Developers() {
                 part of the new enterprise platform.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {current && (
+                
                   <Button onClick={downloadJson} size="sm" variant="outline" className="gap-1.5">
                     <Download className="h-3.5 w-3.5" /> OpenAPI JSON
                   </Button>
