@@ -246,13 +246,10 @@ export default function Developers() {
                 <Code2 className="h-9 w-9 text-primary" /> Developer portal
               </h1>
               <p className="text-muted-foreground mt-2 max-w-2xl">
-                Automate DocTools with our REST API. Authenticate with an API key from your dashboard,
-                then call any endpoint below.
+                Automate DocTools with our REST API. API key issuance is being rebuilt as
+                part of the new enterprise platform.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Button asChild variant="outline" size="sm">
-                  <a href="/dashboard/api-keys">Manage API keys</a>
-                </Button>
                 {current && (
                   <Button onClick={downloadJson} size="sm" variant="outline" className="gap-1.5">
                     <Download className="h-3.5 w-3.5" /> OpenAPI JSON
