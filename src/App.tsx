@@ -1032,27 +1032,10 @@ const App = () => (
               <Route path="/cookies" element={<Cookies />} />
               <Route path="/gdpr" element={<Gdpr />} />
               <Route path="/security" element={<Security />} />
-              {/* Protected Dashboard routes */}
-              <Route path="/dashboard" element={<ProtectedRoute><DashboardOverview /></ProtectedRoute>} />
-              <Route path="/dashboard/files" element={<ProtectedRoute><FilesManagement /></ProtectedRoute>} />
-              <Route path="/dashboard/analytics" element={<ProtectedRoute><EnhancedAnalytics /></ProtectedRoute>} />
-              <Route path="/dashboard/api" element={<ProtectedRoute><ApiManagement /></ProtectedRoute>} />
-              <Route path="/dashboard/billing" element={<ProtectedRoute><BillingPage /></ProtectedRoute>} />
-              <Route path="/dashboard/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
-              <Route path="/dashboard/api-keys" element={<ProtectedRoute><ApiKeys /></ProtectedRoute>} />
+              {/* Legacy dashboard routes removed - see removal plan */}
               <Route path="/ai/summarize" element={<AiSummarize />} />
-              <Route path="/dashboard/projects" element={<ProtectedRoute><ProjectsPage /></ProtectedRoute>} />
-              <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
-              <Route path="/dashboard/team" element={<ProtectedRoute><TeamDashboard /></ProtectedRoute>} />
-              <Route path="/dashboard/team/billing" element={<ProtectedRoute><TeamBilling /></ProtectedRoute>} />
-              <Route path="/dashboard/audit" element={<ProtectedRoute><AuditLog /></ProtectedRoute>} />
-              <Route path="/dashboard/webhooks" element={<ProtectedRoute><Webhooks /></ProtectedRoute>} />
-              <Route path="/dashboard/marketplace" element={<ProtectedRoute><MarketplacePublish /></ProtectedRoute>} />
 
-              {/* Admin-only dashboard routes */}
-              <Route path="/dashboard/tools" element={<AdminRoute><ToolsManagement /></AdminRoute>} />
-              <Route path="/dashboard/users" element={<AdminRoute><UsersManagement /></AdminRoute>} />
-              <Route path="/dashboard/system" element={<AdminRoute><SystemMonitoring /></AdminRoute>} />
+              {/* Admin routes */}
               <Route path="/dashboard/admin/cms" element={<AdminRoute><AdminCms /></AdminRoute>} />
               <Route path="/admin/moderation" element={<AdminRoute><AdminModeration /></AdminRoute>} />
               <Route path="/admin/changelog" element={<AdminRoute><AdminChangelog /></AdminRoute>} />
@@ -1063,7 +1046,6 @@ const App = () => (
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
               <Route path="/admin/performance" element={<AdminRoute><AdminPerformance /></AdminRoute>} />
               <Route path="/credits" element={<Credits />} />
-              <Route path="/notifications/preferences" element={<NotificationPreferences />} />
               <Route path="/referral" element={<Referral />} />
               <Route path="/newsletter/confirm" element={<NewsletterConfirm />} />
               {/* Legacy */}
