@@ -16,12 +16,13 @@ const AdminDebug = () => {
   const refresh = async () => {
     setLoading(true);
     setDiag(getDiagnostics());
-    const [r, e] = await Promise.all([
-      supabase.from("ai_runs").select("id,status,model,error,created_at").order("created_at", { ascending: false }).limit(50),
-      supabase.from("events").select("id,name,created_at,properties").order("created_at", { ascending: false }).limit(100),
-    ]);
+    const r = await supabase
+      .from("ai_runs")
+      .select("id,status,model,error,created_at")
+      .order("created_at", { ascending: false })
+      .limit(50);
     if (r.data) setRuns(r.data as AiRun[]);
-    if (e.data) setEvents(e.data as EventRow[]);
+    setEvents([]);
     setLoading(false);
   };
 
