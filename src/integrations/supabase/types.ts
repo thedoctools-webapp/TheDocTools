@@ -3401,6 +3401,8 @@ export type Database = {
           mime: string
           processing_error: string | null
           processing_status: string
+          scan_status: string
+          scanned_at: string | null
           size_bytes: number
           storage_path: string
           title: string | null
@@ -3423,6 +3425,8 @@ export type Database = {
           mime: string
           processing_error?: string | null
           processing_status?: string
+          scan_status?: string
+          scanned_at?: string | null
           size_bytes: number
           storage_path: string
           title?: string | null
@@ -3445,6 +3449,8 @@ export type Database = {
           mime?: string
           processing_error?: string | null
           processing_status?: string
+          scan_status?: string
+          scanned_at?: string | null
           size_bytes?: number
           storage_path?: string
           title?: string | null
