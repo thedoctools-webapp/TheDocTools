@@ -406,7 +406,6 @@ const NotificationSettings = lazy(() => import("./pages/NotificationSettings"));
 const Assistant = lazy(() => import("./pages/Assistant"));
 const AdminConsole = lazy(() => import("./pages/admin/AdminConsole"));
 const OrgMembers = lazy(() => import("./pages/OrgMembers"));
-const Marketplace = lazy(() => import("./pages/Marketplace"));
 const MarketplaceModeration = lazy(() => import("./pages/admin/MarketplaceModeration"));
 
 
@@ -1081,7 +1080,6 @@ const App = () => (
               <Route path="/admin/growth" element={<AdminRoute><AdminGrowth /></AdminRoute>} />
               <Route path="/admin/console" element={<AdminRoute><AdminConsole /></AdminRoute>} />
               <Route path="/orgs/:orgId/members" element={<ProtectedRoute><OrgMembers /></ProtectedRoute>} />
-              <Route path="/marketplace" element={<Marketplace />} />
               <Route path="/admin/marketplace" element={<AdminRoute><MarketplaceModeration /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
