@@ -1,0 +1,105 @@
+// Wave 5: Streaming AI assistant chat endpoint.
+// Uses Lovable AI Gateway via the AI SDK. Debits 1 AI credit per completed turn
+// on the authenticated user's ledger.
+import { convertToModelMessages, streamText, type UIMessage } from "npm:ai@4.3.19";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  createLovableAiGatewayProvider,
+  getLovableAiGatewayResponseHeaders,
+  getLovableAiGatewayRunId,
+  LOVABLE_AIG_RUN_ID_HEADER,
+} from "../_shared/ai-gateway.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+const SYSTEM_PROMPT = `You are the DocTools AI assistant. Help users pick the right document tool,
+explain how to use a tool, or answer document-workflow questions. Keep responses concise and factual.
+Never claim to process user files server-side | all document processing runs client-side for privacy.`;
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "method_not_allowed" }), {
+      status: 405,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  const apiKey = Deno.env.get("LOVABLE_API_KEY");
+  if (!apiKey) {
+    return new Response(JSON.stringify({ error: "missing_lovable_api_key" }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  // Identify caller (best-effort | non-blocking for anonymous chat)
+  let userId: string | null = null;
+  const authHeader = req.headers.get("Authorization");
+  if (authHeader?.startsWith("Bearer ")) {
+    try {
+      const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
+      const { data } = await admin.auth.getUser(authHeader.slice(7));
+      userId = data.user?.id ?? null;
+    } catch {
+      // ignore
+    }
+  }
+
+  let body: { messages: UIMessage[]; model?: string };
+  try {
+    body = await req.json();
+  } catch {
+    return new Response(JSON.stringify({ error: "invalid_json" }), {
+      status: 400,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  if (!Array.isArray(body.messages) || body.messages.length === 0) {
+    return new Response(JSON.stringify({ error: "messages_required" }), {
+      status: 400,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  const initialRunId = getLovableAiGatewayRunId(req);
+  const gateway = createLovableAiGatewayProvider(apiKey, initialRunId);
+  const modelId = body.model ?? "google/gemini-2.5-flash";
+  const model = gateway(modelId);
+
+  const result = streamText({
+    model,
+    system: SYSTEM_PROMPT,
+    messages: await convertToModelMessages(body.messages),
+    onFinish: async () => {
+      if (!userId) return;
+      try {
+        const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
+        await admin.rpc("debit_ai_credits", {
+          _user_id: userId,
+          _amount: 1,
+          _reason: `ai_chat:${modelId}`,
+          _ref_id: null,
+        });
+      } catch (err) {
+        console.error("debit_ai_credits_failed", err);
+      }
+    },
+  });
+
+  const response = result.toUIMessageStreamResponse({
+    headers: getLovableAiGatewayResponseHeaders(undefined, {
+      ...corsHeaders,
+      ...(initialRunId ? { [LOVABLE_AIG_RUN_ID_HEADER]: initialRunId } : {}),
+    }),
+  });
+  return response;
+});
