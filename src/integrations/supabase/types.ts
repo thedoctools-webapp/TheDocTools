@@ -3320,6 +3320,150 @@ export type Database = {
         }
         Relationships: []
       }
+      notification_digests: {
+        Row: {
+          created_at: string
+          frequency: string
+          id: string
+          last_sent_at: string | null
+          next_send_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          frequency?: string
+          id?: string
+          last_sent_at?: string | null
+          next_send_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          frequency?: string
+          id?: string
+          last_sent_at?: string | null
+          next_send_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notification_dispatch_jobs: {
+        Row: {
+          attempts: number
+          channel: string
+          created_at: string
+          event_id: string | null
+          id: string
+          last_error: string | null
+          max_attempts: number
+          recipient: string
+          scheduled_for: string
+          sent_at: string | null
+          status: string
+          template_slug: string
+          updated_at: string
+          user_id: string | null
+          variables: Json
+        }
+        Insert: {
+          attempts?: number
+          channel: string
+          created_at?: string
+          event_id?: string | null
+          id?: string
+          last_error?: string | null
+          max_attempts?: number
+          recipient: string
+          scheduled_for?: string
+          sent_at?: string | null
+          status?: string
+          template_slug: string
+          updated_at?: string
+          user_id?: string | null
+          variables?: Json
+        }
+        Update: {
+          attempts?: number
+          channel?: string
+          created_at?: string
+          event_id?: string | null
+          id?: string
+          last_error?: string | null
+          max_attempts?: number
+          recipient?: string
+          scheduled_for?: string
+          sent_at?: string | null
+          status?: string
+          template_slug?: string
+          updated_at?: string
+          user_id?: string | null
+          variables?: Json
+        }
+        Relationships: []
+      }
+      notification_preferences: {
+        Row: {
+          category: string
+          channel: string
+          created_at: string
+          enabled: boolean
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          channel: string
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          channel?: string
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notification_unsubscribe_tokens: {
+        Row: {
+          category: string
+          created_at: string
+          expires_at: string
+          id: string
+          token: string
+          used_at: string | null
+          user_id: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          token?: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          token?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           body: string | null
@@ -5615,6 +5759,13 @@ export type Database = {
         Returns: undefined
       }
       confirm_newsletter: { Args: { _token: string }; Returns: Json }
+      consume_unsubscribe_token: {
+        Args: { _token: string }
+        Returns: {
+          category: string
+          user_id: string
+        }[]
+      }
       current_tenant_id: { Args: never; Returns: string }
       db_table_stats: {
         Args: never
