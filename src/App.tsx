@@ -415,6 +415,16 @@ const FeatureRequests = lazy(() => import("./pages/FeatureRequests"));
 const NewsletterSignup = lazy(() => import("./pages/NewsletterSignup"));
 const DsrRequests = lazy(() => import("./pages/DsrRequests"));
 const ForumModeration = lazy(() => import("./pages/admin/ForumModeration"));
+const DirectoryLayout = lazy(() => import("./pages/admin/directory/DirectoryLayout"));
+const DirectoryOrgsList = lazy(() => import("./pages/admin/directory/OrgsList"));
+const DirectoryOrgOverview = lazy(() => import("./pages/admin/directory/OrgOverview"));
+const DirectoryMembers = lazy(() => import("./pages/admin/directory/MembersPage"));
+const DirectoryWorkspaces = lazy(() => import("./pages/admin/directory/WorkspacesPage"));
+const DirectoryTeams = lazy(() => import("./pages/admin/directory/TeamsPage"));
+const DirectoryDepartments = lazy(() => import("./pages/admin/directory/DepartmentsPage"));
+const DirectoryInvitations = lazy(() => import("./pages/admin/directory/InvitationsPage"));
+const DirectoryAudit = lazy(() => import("./pages/admin/directory/AuditPage"));
+const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 
 
 // Expansion tools - lazy imports
@@ -1097,6 +1107,17 @@ const App = () => (
               <Route path="/newsletter" element={<NewsletterSignup />} />
               <Route path="/privacy/requests" element={<DsrRequests />} />
               <Route path="/admin/forum-moderation" element={<AdminRoute><ForumModeration /></AdminRoute>} />
+              <Route path="/invite/:token" element={<InvitationAccept />} />
+              <Route path="/admin/directory" element={<AdminRoute><DirectoryLayout /></AdminRoute>}>
+                <Route index element={<DirectoryOrgsList />} />
+                <Route path="orgs/:orgId" element={<DirectoryOrgOverview />} />
+                <Route path="orgs/:orgId/members" element={<DirectoryMembers />} />
+                <Route path="orgs/:orgId/workspaces" element={<DirectoryWorkspaces />} />
+                <Route path="orgs/:orgId/teams" element={<DirectoryTeams />} />
+                <Route path="orgs/:orgId/departments" element={<DirectoryDepartments />} />
+                <Route path="orgs/:orgId/invitations" element={<DirectoryInvitations />} />
+                <Route path="orgs/:orgId/audit" element={<DirectoryAudit />} />
+              </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
