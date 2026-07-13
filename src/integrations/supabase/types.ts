@@ -6796,6 +6796,10 @@ export type Database = {
         }
         Returns: string
       }
+      authz_current_can: {
+        Args: { _perm: string; _resource?: Json }
+        Returns: boolean
+      }
       authz_has_permission: {
         Args: { _ctx?: Json; _perm: string; _resource?: Json; _user: string }
         Returns: boolean
