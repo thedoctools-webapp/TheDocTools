@@ -61,6 +61,29 @@ Deno.serve(async (req) => {
 
     if (rows.length) await supabase.from("service_logs").insert(rows);
 
+    // Fan out to an external observability sink (Better Stack / Datadog /
+    // Grafana Loki HTTP push / generic webhook). Failures are logged but
+    // never surfaced — the primary write already succeeded.
+    const sink = Deno.env.get("LOG_DRAIN_WEBHOOK_URL");
+    if (sink && rows.length) {
+      const authToken = Deno.env.get("LOG_DRAIN_WEBHOOK_TOKEN");
+      try {
+        const controller = new AbortController();
+        const t = setTimeout(() => controller.abort(), 2000);
+        await fetch(sink, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            ...(authToken ? { authorization: `Bearer ${authToken}` } : {}),
+          },
+          body: JSON.stringify({ source: "doctools.log-drain", batch: rows }),
+          signal: controller.signal,
+        }).finally(() => clearTimeout(t));
+      } catch (err) {
+        console.warn("log-drain forward failed", (err as Error).message);
+      }
+    }
+
     return json({ ok: true, ingested: rows.length });
   } catch (e) {
     console.error("log-drain error", e);

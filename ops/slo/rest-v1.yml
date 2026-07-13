@@ -1,0 +1,42 @@
+# SLO: rest-v1 edge function.
+# Source of truth for SLO burn-rate alerts. Import via CI into your SLO tool
+# (Sloth / Nobl9 / Grafana OnCall) — keep this file authoritative.
+
+service: rest-v1
+description: Public REST v1 gateway (Supabase Edge Function).
+
+objectives:
+  - name: availability
+    description: 2xx/3xx over 2xx/3xx/4xx/5xx, excluding 4xx client errors.
+    sli:
+      ratio:
+        good: 'sum(rate(rest_v1_requests_total{status!~"5.."}[$window]))'
+        total: 'sum(rate(rest_v1_requests_total[$window]))'
+    target: 0.999   # 99.9% monthly
+    window: 30d
+
+  - name: latency_p95
+    description: p95 request latency under 400ms.
+    sli:
+      threshold:
+        metric: rest_v1_request_duration_seconds
+        le: 0.4
+    target: 0.95
+    window: 30d
+
+burn_rate_alerts:
+  - name: rest_v1_fast_burn
+    severity: page
+    long_window: 1h
+    short_window: 5m
+    burn_rate: 14.4
+    for: 2m
+    channels: [pagerduty, slack_ops]
+
+  - name: rest_v1_slow_burn
+    severity: ticket
+    long_window: 6h
+    short_window: 30m
+    burn_rate: 6
+    for: 15m
+    channels: [slack_ops]
