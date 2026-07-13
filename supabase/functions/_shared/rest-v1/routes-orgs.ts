@@ -5,6 +5,7 @@
 import { admin, ServiceException } from "../service.ts";
 import type { Caller } from "./caller.ts";
 import { parsePagination, encodeCursor } from "./pagination.ts";
+import { canPerform, requirePermission } from "./authz-enforce.ts";
 
 function requireUser(caller: Caller): string {
   if (!caller.userId) {
@@ -69,16 +70,26 @@ export async function handleGetOrg(id: string, caller: Caller) {
   if (!UUID_RE.test(id)) {
     throw new ServiceException({ code: "bad_request", message: "org id must be a UUID" });
   }
-  // Auth: caller must be a member.
   const { data: mem } = await admin
     .from("org_memberships")
     .select("role, accepted_at")
     .eq("org_id", id)
     .eq("user_id", userId)
     .maybeSingle();
-  if (!mem || !mem.accepted_at) {
-    throw new ServiceException({ code: "not_found", message: "Organization not found" });
+
+  // Authorization: either a legitimate accepted membership, or a global authz
+  // permission (e.g. platform admins holding `orgs.view.all`). Deny if neither.
+  const memberOk = !!mem && !!mem.accepted_at;
+  if (!memberOk) {
+    await requirePermission(caller, {
+      permission: "orgs.view.all",
+      resource: { org_id: id },
+      orgId: id,
+      resourceType: "org",
+      resourceId: id,
+    });
   }
+
   const { data: org, error } = await admin
     .from("orgs")
     .select("id, slug, name, created_at, updated_at")
@@ -87,7 +98,7 @@ export async function handleGetOrg(id: string, caller: Caller) {
     .maybeSingle();
   if (error) throw new ServiceException({ code: "internal", message: error.message });
   if (!org) throw new ServiceException({ code: "not_found", message: "Organization not found" });
-  return { ...org, role: mem.role };
+  return { ...org, role: mem?.role ?? "viewer" };
 }
 
 export async function handleListWorkspaces(url: URL, caller: Caller) {
@@ -150,9 +161,20 @@ export async function handleGetWorkspace(id: string, caller: Caller) {
     .eq("user_id", userId)
     .eq("status", "active")
     .maybeSingle();
+
+  // Membership OR authz permission (workspaces.view.all).
   if (!mem) {
-    throw new ServiceException({ code: "not_found", message: "Workspace not found" });
+    const allowed = await canPerform(caller, {
+      permission: "workspaces.view.all",
+      resource: { workspace_id: id },
+      resourceType: "workspace",
+      resourceId: id,
+    });
+    if (!allowed) {
+      throw new ServiceException({ code: "not_found", message: "Workspace not found" });
+    }
   }
+
   const { data: ws, error } = await admin
     .from("workspaces")
     .select("id, name, owner_id, created_at")
@@ -160,7 +182,7 @@ export async function handleGetWorkspace(id: string, caller: Caller) {
     .maybeSingle();
   if (error) throw new ServiceException({ code: "internal", message: error.message });
   if (!ws) throw new ServiceException({ code: "not_found", message: "Workspace not found" });
-  return { ...ws, role: mem.role };
+  return { ...ws, role: mem?.role ?? "viewer" };
 }
 
 export function matchOrgPath(path: string): string | null {
