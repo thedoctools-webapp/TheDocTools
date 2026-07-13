@@ -117,6 +117,26 @@ export function openApiDoc() {
           responses: { "200": { description: "Accepted" }, ...standardErrors },
         },
       },
+      "/v1/webhooks/deliveries/{id}/replay": {
+        post: {
+          summary: "Replay a webhook delivery (admin only)",
+          description:
+            "Resets a delivery back to `pending` so the delivery worker re-attempts it. Requires an admin caller. An evidence artifact is recorded for every replay.",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Delivery re-queued" },
+            "400": problemResponse("Bad request (invalid id)"),
+            "401": problemResponse("Unauthorized"),
+            "403": problemResponse("Forbidden (not admin)"),
+            "404": problemResponse("Delivery not found or not replayable"),
+            "429": problemResponse("Rate limited"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
     },
     components: {
       securitySchemes: {
