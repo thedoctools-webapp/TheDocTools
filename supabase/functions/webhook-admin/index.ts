@@ -61,6 +61,8 @@ Deno.serve(async (req) => {
       const targetUrl = String(body?.url ?? '').trim();
       const events: string[] = Array.isArray(body?.events) ? body.events : [];
       const description = body?.description ?? null;
+      const digestMode = ['immediate', 'hourly', 'daily'].includes(body?.digest_mode) ? body.digest_mode : 'immediate';
+      const digestTopics: string[] = Array.isArray(body?.digest_topics) ? body.digest_topics : [];
       if (!/^https:\/\//i.test(targetUrl)) return problem(400, 'bad_request', 'https URL required');
       if (events.length === 0) return problem(400, 'bad_request', 'at least one event required');
       const svc = serviceClient();
@@ -74,6 +76,8 @@ Deno.serve(async (req) => {
           events,
           secret,
           is_active: true,
+          digest_mode: digestMode,
+          digest_topics: digestTopics,
           created_by: caller.userId,
         })
         .select('id, url, description, events, is_active, digest_mode, digest_topics, created_at, updated_at')
