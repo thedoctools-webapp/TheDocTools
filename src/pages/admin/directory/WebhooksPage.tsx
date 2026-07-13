@@ -201,6 +201,52 @@ export default function WebhooksPage() {
                     </div>
                   ))}
                 </div>
+                <div className="space-y-3 rounded-md border border-border p-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <Label>Delivery mode</Label>
+                      <p className="text-xs text-muted-foreground">
+                        Batch high-volume events into a single digest payload.
+                      </p>
+                    </div>
+                    <Select value={digestMode} onValueChange={(v) => setDigestMode(v as typeof digestMode)}>
+                      <SelectTrigger className="w-40">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="immediate">Immediate</SelectItem>
+                        <SelectItem value="hourly">Hourly digest</SelectItem>
+                        <SelectItem value="daily">Daily digest</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  {digestMode !== "immediate" && (
+                    <div>
+                      <Label className="text-xs">Digest these events (others still fire immediately)</Label>
+                      <div className="mt-2 grid grid-cols-2 gap-1 rounded border border-border p-2">
+                        {selected.length === 0 && (
+                          <span className="text-xs text-muted-foreground">Pick events above first.</span>
+                        )}
+                        {selected.map((e) => (
+                          <label key={e} className="flex items-center gap-2 text-xs">
+                            <Checkbox
+                              checked={digestTopics.includes(e)}
+                              onCheckedChange={() =>
+                                setDigestTopics((prev) =>
+                                  prev.includes(e) ? prev.filter((x) => x !== e) : [...prev, e],
+                                )
+                              }
+                            />
+                            <code>{e}</code>
+                          </label>
+                        ))}
+                      </div>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Leave empty to digest every subscribed event.
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             ) : (
               <div className="space-y-3">
