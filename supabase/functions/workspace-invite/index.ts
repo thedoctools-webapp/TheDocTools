@@ -1,21 +1,28 @@
 // Creates a workspace invite: generates a token, inserts a pending workspace_members row,
 // and sends an invitation email via the send-email function.
+// Phase 3: Zod-validated body, RFC 7807 problem responses, idempotency via X-Idempotency-Key.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { z } from "https://esm.sh/zod@3.23.8";
 import { corsHeaders } from "../_shared/cors.ts";
+import { problemResponse } from "../_shared/problem.ts";
+import { withIdempotency } from "../_shared/idempotency.ts";
 
-interface Body {
-  workspace_id: string;
-  email: string;
-  role?: "admin" | "member";
-  accept_url_base?: string;
-}
+const BodySchema = z.object({
+  workspace_id: z.string().uuid(),
+  email: z.string().trim().toLowerCase().email().max(255),
+  role: z.enum(["admin", "member"]).default("member"),
+  accept_url_base: z.string().url().max(500).optional(),
+});
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
+  const jsonHeaders = { ...corsHeaders, "Content-Type": "application/json" };
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
-    if (!authHeader) return json({ error: "unauthorized" }, 401);
+    if (!authHeader) {
+      return problemResponse({ code: "unauthorized", detail: "Missing Authorization header" }, corsHeaders);
+    }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -25,17 +32,27 @@ Deno.serve(async (req) => {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: userRes, error: userErr } = await asUser.auth.getUser();
-    if (userErr || !userRes.user) return json({ error: "unauthorized" }, 401);
+    if (userErr || !userRes.user) {
+      return problemResponse({ code: "unauthorized", detail: "Invalid session" }, corsHeaders);
+    }
     const inviter = userRes.user;
 
-    const body = (await req.json()) as Body;
-    if (!body?.workspace_id || !body?.email) return json({ error: "workspace_id and email required" }, 400);
-    const email = body.email.trim().toLowerCase();
-    const role = body.role === "admin" ? "admin" : "member";
+    const raw = await req.json().catch(() => null);
+    const parsed = BodySchema.safeParse(raw);
+    if (!parsed.success) {
+      return problemResponse(
+        {
+          code: "bad_request",
+          detail: "Invalid request body",
+          extensions: { errors: parsed.error.flatten().fieldErrors },
+        },
+        corsHeaders,
+      );
+    }
+    const body = parsed.data;
 
     const admin = createClient(supabaseUrl, service);
 
-    // Verify inviter is owner/admin of workspace
     const { data: membership } = await admin
       .from("workspace_members")
       .select("role, status")
@@ -44,54 +61,72 @@ Deno.serve(async (req) => {
       .eq("status", "active")
       .maybeSingle();
     if (!membership || !["owner", "admin"].includes(membership.role)) {
-      return json({ error: "forbidden" }, 403);
+      return problemResponse(
+        { code: "forbidden", detail: "Only workspace owners or admins may invite" },
+        corsHeaders,
+      );
     }
 
-    const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
-    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+    const result = await withIdempotency({
+      req,
+      scope: `workspace-invite:${body.workspace_id}`,
+      userId: inviter.id,
+      body,
+      handler: async () => {
+        const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+        const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
 
-    const { data: inserted, error: insErr } = await admin
-      .from("workspace_members")
-      .insert({
-        workspace_id: body.workspace_id,
-        invited_email: email,
-        role,
-        status: "pending",
-        invite_token: token,
-        invite_expires_at: expiresAt,
-        invited_by: inviter.id,
-      })
-      .select("id")
-      .single();
-    if (insErr) return json({ error: insErr.message }, 400);
+        const { data: inserted, error: insErr } = await admin
+          .from("workspace_members")
+          .insert({
+            workspace_id: body.workspace_id,
+            invited_email: body.email,
+            role: body.role,
+            status: "pending",
+            invite_token: token,
+            invite_expires_at: expiresAt,
+            invited_by: inviter.id,
+          })
+          .select("id")
+          .single();
+        if (insErr) {
+          return { status: 400, response: { error: "bad_request", detail: insErr.message } };
+        }
 
-    const origin = body.accept_url_base ?? req.headers.get("origin") ?? "";
-    const acceptUrl = `${origin}/invite/${token}`;
+        const origin = body.accept_url_base ?? req.headers.get("origin") ?? "";
+        const acceptUrl = `${origin}/invite/${token}`;
 
-    // Fire and forget email
-    try {
-      await admin.functions.invoke("send-email", {
-        body: {
-          to: email,
-          subject: "You've been invited to a DocTools workspace",
-          html: `<p>You've been invited to join a workspace on DocTools.</p>
-                 <p><a href="${acceptUrl}">Accept invitation</a></p>
-                 <p>This link expires in 7 days.</p>`,
-        },
-      });
-    } catch (e) {
-      console.error("send-email failed", e);
+        try {
+          await admin.functions.invoke("send-email", {
+            body: {
+              to: body.email,
+              subject: "You've been invited to a DocTools workspace",
+              html: `<p>You've been invited to join a workspace on DocTools.</p>
+                     <p><a href="${acceptUrl}">Accept invitation</a></p>
+                     <p>This link expires in 7 days.</p>`,
+            },
+          });
+        } catch (e) {
+          console.error("send-email failed", e);
+        }
+
+        return { status: 200, response: { ok: true, id: inserted.id, accept_url: acceptUrl } };
+      },
+    });
+
+    const resp = result.response as Record<string, unknown> | null;
+    if (result.status >= 400 && resp && typeof resp === "object" && "error" in resp) {
+      const detail = typeof resp.detail === "string" ? resp.detail : undefined;
+      return problemResponse({ code: "bad_request", detail }, corsHeaders);
     }
-
-    return json({ ok: true, id: inserted.id, accept_url: acceptUrl });
+    return new Response(JSON.stringify({ ...resp, replayed: result.replayed }), {
+      status: result.status,
+      headers: jsonHeaders,
+    });
   } catch (e) {
-    return json({ error: (e as Error).message }, 500);
+    return problemResponse(
+      { code: "internal", detail: (e as Error).message ?? "Internal error" },
+      corsHeaders,
+    );
   }
 });
-
-function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
-}

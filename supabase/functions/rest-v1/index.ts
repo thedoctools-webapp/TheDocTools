@@ -19,6 +19,7 @@
 
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { ServiceException, log } from "../_shared/service.ts";
+import { problemResponse } from "../_shared/problem.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { resolveCaller, type Caller } from "../_shared/rest-v1/caller.ts";
 import { handleMe } from "../_shared/rest-v1/routes-me.ts";
@@ -145,19 +146,34 @@ Deno.serve(async (req) => {
     const body = result.envelope === false ? result.body : envelope(result.body, result.meta);
     return respond(body, 200, correlationId);
   } catch (err) {
+    const headers = {
+      ...corsHeaders,
+      "X-Correlation-Id": correlationId,
+      "X-Api-Version": API_VERSION,
+    };
     if (err instanceof ServiceException) {
-      const status = HTTP_STATUS[err.code];
-      return respond(
-        { error: { code: err.code, message: err.message, details: err.details }, meta: { correlation_id: correlationId } },
-        status,
-        correlationId,
+      return problemResponse(
+        {
+          code: err.code as any,
+          detail: err.message,
+          instance: path,
+          extensions: {
+            correlation_id: correlationId,
+            ...(err.details ? { errors: err.details } : {}),
+          },
+        },
+        headers,
       );
     }
     log("error", "rest-v1", "unhandled", { correlationId, message: (err as Error).message });
-    return respond(
-      { error: { code: "internal", message: "Internal error" }, meta: { correlation_id: correlationId } },
-      500,
-      correlationId,
+    return problemResponse(
+      {
+        code: "internal",
+        detail: "Internal error",
+        instance: path,
+        extensions: { correlation_id: correlationId },
+      },
+      headers,
     );
   }
 });
