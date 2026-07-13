@@ -9,7 +9,7 @@ export function useAuthzPermissions() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("authz_permissions")
-        .select("id, slug, resource, action, description, is_dangerous")
+        .select("id, key, resource, action, description, is_dangerous")
         .order("resource", { ascending: true })
         .order("action", { ascending: true });
       if (error) throw error;
@@ -24,7 +24,7 @@ export function useAuthzRoles() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("authz_roles")
-        .select("id, slug, name, description, is_system, scope_type, created_at")
+        .select("id, key, name, description, is_system, scope_type, created_at")
         .order("name", { ascending: true });
       if (error) throw error;
       return data ?? [];
@@ -39,7 +39,7 @@ export function useAuthzRolePermissions(roleId: string | null) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("authz_role_permissions")
-        .select("permission_id, condition, authz_permissions:permission_id (slug, resource, action, description)")
+        .select("permission_id, condition, authz_permissions:permission_id (key, resource, action, description)")
         .eq("role_id", roleId!);
       if (error) throw error;
       return data ?? [];
@@ -53,7 +53,7 @@ export function useAuthzBindings(orgId?: string | null) {
     queryFn: async () => {
       let q = supabase
         .from("authz_role_bindings")
-        .select("id, principal_id, role_id, scope_type, scope_id, org_id, valid_until, is_active, created_at, authz_roles:role_id (slug, name)")
+        .select("id, principal_id, role_id, scope_type, scope_id, org_id, valid_until, is_active, created_at, authz_roles:role_id (key, name)")
         .order("created_at", { ascending: false })
         .limit(200);
       if (orgId) q = q.eq("org_id", orgId);
