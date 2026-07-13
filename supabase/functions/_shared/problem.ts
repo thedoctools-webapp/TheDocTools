@@ -52,3 +52,23 @@ export function problemResponse(
     },
   });
 }
+
+// Map an unknown error to an RFC 7807 problem response.
+// ServiceException.code maps 1:1 to ProblemCode; anything else becomes 500.
+export function problemFromError(
+  err: unknown,
+  extraHeaders: Record<string, string> = {},
+): Response {
+  const anyErr = err as { code?: string; message?: string; details?: unknown };
+  const code = (anyErr?.code && code in STATUS ? anyErr.code : null) as ProblemCode | null;
+  const validCode: ProblemCode = code && code in STATUS ? code : "internal";
+  return problemResponse(
+    {
+      code: validCode,
+      detail: validCode === "internal" ? "Internal error" : anyErr?.message,
+      extensions: anyErr?.details ? { errors: anyErr.details } : undefined,
+    },
+    extraHeaders,
+  );
+}
+
