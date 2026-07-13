@@ -60,8 +60,8 @@ export function problemFromError(
   extraHeaders: Record<string, string> = {},
 ): Response {
   const anyErr = err as { code?: string; message?: string; details?: unknown };
-  const code = (anyErr?.code && code in STATUS ? anyErr.code : null) as ProblemCode | null;
-  const validCode: ProblemCode = code && code in STATUS ? code : "internal";
+  const raw = anyErr?.code;
+  const validCode: ProblemCode = raw && raw in STATUS ? (raw as ProblemCode) : "internal";
   return problemResponse(
     {
       code: validCode,
