@@ -17,7 +17,7 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-chat`;
 
 export default function Assistant() {
   const [input, setInput] = useState("");
-  const [transport, setTransport] = useState<DefaultChatTransport | null>(null);
+  const [transport, setTransport] = useState<DefaultChatTransport<any> | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
