@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useParams } from "react-router-dom";
-import { Building2, Users, Layers, Network, Mail, ScrollText, Home, KeyRound } from "lucide-react";
+import { Building2, Users, Layers, Network, Mail, ScrollText, Home, KeyRound, Webhook } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -26,6 +26,7 @@ function DirectoryNav() {
         { title: "Departments", url: `${base}/departments`, icon: Network },
         { title: "Invitations", url: `${base}/invitations`, icon: Mail },
         { title: "SCIM", url: `${base}/scim`, icon: KeyRound },
+        { title: "Webhooks", url: `${base}/webhooks`, icon: Webhook },
         { title: "Audit", url: `${base}/audit`, icon: ScrollText },
       ]
     : [{ title: "Organizations", url: "/admin/directory", icon: Building2, end: true }];
