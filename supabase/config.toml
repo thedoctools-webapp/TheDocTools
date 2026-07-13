@@ -20,3 +20,9 @@ verify_jwt = false
 
 [functions.log-drain]
 verify_jwt = false
+
+[functions.outbox-pump]
+verify_jwt = false
+
+[functions.webhook-delivery-pump]
+verify_jwt = false

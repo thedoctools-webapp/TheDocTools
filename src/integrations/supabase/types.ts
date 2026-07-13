@@ -3191,6 +3191,7 @@ export type Database = {
           status: string
           topic: string
           updated_at: string
+          workspace_id: string | null
         }
         Insert: {
           aggregate_id?: string | null
@@ -3206,6 +3207,7 @@ export type Database = {
           status?: string
           topic: string
           updated_at?: string
+          workspace_id?: string | null
         }
         Update: {
           aggregate_id?: string | null
@@ -3221,6 +3223,7 @@ export type Database = {
           status?: string
           topic?: string
           updated_at?: string
+          workspace_id?: string | null
         }
         Relationships: []
       }
@@ -5180,6 +5183,7 @@ export type Database = {
           status: string
           topic: string
           updated_at: string
+          workspace_id: string | null
         }[]
         SetofOptions: {
           from: "*"
@@ -5250,6 +5254,13 @@ export type Database = {
           _topic: string
         }
         Returns: string
+      }
+      enqueue_webhook_deliveries_from_outbox: {
+        Args: { _limit?: number }
+        Returns: {
+          deliveries_queued: number
+          processed: number
+        }[]
       }
       evaluate_flag: {
         Args: { _key: string; _user_id?: string; _workspace_id?: string }
