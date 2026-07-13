@@ -3759,6 +3759,7 @@ export type Database = {
           last_error: string | null
           max_attempts: number
           next_attempt_at: string
+          org_id: string | null
           payload: Json
           schema_version: number
           status: string
@@ -3776,6 +3777,7 @@ export type Database = {
           last_error?: string | null
           max_attempts?: number
           next_attempt_at?: string
+          org_id?: string | null
           payload?: Json
           schema_version?: number
           status?: string
@@ -3793,6 +3795,7 @@ export type Database = {
           last_error?: string | null
           max_attempts?: number
           next_attempt_at?: string
+          org_id?: string | null
           payload?: Json
           schema_version?: number
           status?: string
@@ -3800,7 +3803,15 @@ export type Database = {
           updated_at?: string
           workspace_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "outbox_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       permissions: {
         Row: {
@@ -5700,6 +5711,7 @@ export type Database = {
           events: string[]
           id: string
           is_active: boolean
+          org_id: string | null
           secret: string
           updated_at: string
           url: string
@@ -5712,6 +5724,7 @@ export type Database = {
           events?: string[]
           id?: string
           is_active?: boolean
+          org_id?: string | null
           secret: string
           updated_at?: string
           url: string
@@ -5724,12 +5737,20 @@ export type Database = {
           events?: string[]
           id?: string
           is_active?: boolean
+          org_id?: string | null
           secret?: string
           updated_at?: string
           url?: string
           workspace_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "webhooks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "webhooks_workspace_id_fkey"
             columns: ["workspace_id"]
@@ -6126,6 +6147,7 @@ export type Database = {
           last_error: string | null
           max_attempts: number
           next_attempt_at: string
+          org_id: string | null
           payload: Json
           schema_version: number
           status: string
@@ -6427,6 +6449,7 @@ export type Database = {
           last_error: string | null
           max_attempts: number
           next_attempt_at: string
+          org_id: string | null
           payload: Json
           schema_version: number
           status: string
@@ -6465,30 +6488,32 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      replay_webhook_delivery: {
-        Args: { _actor?: string; _id: string }
-        Returns: {
-          attempts: number
-          created_at: string
-          delivered_at: string | null
-          event: string
-          id: string
-          last_error: string | null
-          max_attempts: number
-          next_retry_at: string | null
-          payload: Json
-          response_body: string | null
-          response_status: number | null
-          status: string
-          webhook_id: string
-        }
-        SetofOptions: {
-          from: "*"
-          to: "webhook_deliveries"
-          isOneToOne: true
-          isSetofReturn: false
-        }
-      }
+      replay_webhook_delivery:
+        | { Args: { _delivery_id: string }; Returns: string }
+        | {
+            Args: { _actor?: string; _id: string }
+            Returns: {
+              attempts: number
+              created_at: string
+              delivered_at: string | null
+              event: string
+              id: string
+              last_error: string | null
+              max_attempts: number
+              next_retry_at: string | null
+              payload: Json
+              response_body: string | null
+              response_status: number | null
+              status: string
+              webhook_id: string
+            }
+            SetofOptions: {
+              from: "*"
+              to: "webhook_deliveries"
+              isOneToOne: true
+              isSetofReturn: false
+            }
+          }
       report_client_error: {
         Args: {
           _fingerprint: string
