@@ -142,6 +142,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const updatePassword = async (password: string) => {
     const { error } = await supabase.auth.updateUser({ password });
     if (error) throw error;
+    reportSecurityEvent("password.changed", {});
     toast.success("Password updated successfully!");
   };
 
