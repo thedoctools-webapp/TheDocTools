@@ -8,29 +8,71 @@ type Check = { name: string; status: CheckStatus; detail?: string };
 const CACHE_KEY = "doctools:health";
 const TTL = 60_000;
 
+// Errors that are known to be transient in the Lovable preview iframe or
+// during HMR/auth-lock contention. We retry once before declaring a check
+// "down" so the health strip does not surface benign hiccups.
+const TRANSIENT_PATTERNS = [
+  "failed to fetch",
+  "load failed",
+  "lock broken",
+  "aborterror",
+  "networkerror",
+  "the operation was aborted",
+];
+
+const isTransient = (msg: string | undefined) => {
+  if (!msg) return false;
+  const m = msg.toLowerCase();
+  return TRANSIENT_PATTERNS.some((p) => m.includes(p));
+};
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const withRetry = async <T,>(fn: () => Promise<{ ok: boolean; detail?: string; value?: T }>) => {
+  let last = await fn();
+  if (!last.ok && isTransient(last.detail)) {
+    await sleep(400);
+    last = await fn();
+  }
+  return last;
+};
+
 const runChecks = async (): Promise<Check[]> => {
   const results: Check[] = [];
+
   // seo_metadata anon read
-  try {
-    const { error } = await supabase.from("seo_metadata").select("path").eq("is_active", true).limit(1);
-    results.push({ name: "SEO metadata", status: error ? "down" : "ok", detail: error?.message });
-  } catch (e) {
-    results.push({ name: "SEO metadata", status: "down", detail: (e as Error).message });
-  }
+  const seo = await withRetry(async () => {
+    try {
+      const { error } = await supabase.from("seo_metadata").select("path").eq("is_active", true).limit(1);
+      return { ok: !error, detail: error?.message };
+    } catch (e) {
+      return { ok: false, detail: (e as Error).message };
+    }
+  });
+  results.push({ name: "SEO metadata", status: seo.ok ? "ok" : "down", detail: seo.ok ? undefined : seo.detail });
+
   // public config
-  try {
-    const { error } = await supabase.rpc("get_public_config", { _key: "site" });
-    results.push({ name: "Site config", status: error ? "down" : "ok", detail: error?.message });
-  } catch (e) {
-    results.push({ name: "Site config", status: "down", detail: (e as Error).message });
-  }
+  const cfg = await withRetry(async () => {
+    try {
+      const { error } = await supabase.rpc("get_public_config", { _key: "site" });
+      return { ok: !error, detail: error?.message };
+    } catch (e) {
+      return { ok: false, detail: (e as Error).message };
+    }
+  });
+  results.push({ name: "Site config", status: cfg.ok ? "ok" : "down", detail: cfg.ok ? undefined : cfg.detail });
+
   // static asset
-  try {
-    const res = await fetch("/manifest.json", { cache: "no-store" });
-    results.push({ name: "Static assets", status: res.ok ? "ok" : "down", detail: res.ok ? undefined : `HTTP ${res.status}` });
-  } catch (e) {
-    results.push({ name: "Static assets", status: "down", detail: (e as Error).message });
-  }
+  const stat = await withRetry(async () => {
+    try {
+      const res = await fetch("/manifest.json", { cache: "no-store" });
+      return { ok: res.ok, detail: res.ok ? undefined : `HTTP ${res.status}` };
+    } catch (e) {
+      return { ok: false, detail: (e as Error).message };
+    }
+  });
+  results.push({ name: "Static assets", status: stat.ok ? "ok" : "down", detail: stat.ok ? undefined : stat.detail });
+
   return results;
 };
 
