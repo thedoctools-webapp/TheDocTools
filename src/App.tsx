@@ -426,6 +426,7 @@ const DirectoryInvitations = lazy(() => import("./pages/admin/directory/Invitati
 const DirectoryAudit = lazy(() => import("./pages/admin/directory/AuditPage"));
 const DirectoryScim = lazy(() => import("./pages/admin/directory/ScimPage"));
 const DirectoryWebhooks = lazy(() => import("./pages/admin/directory/WebhooksPage"));
+const AuthzAdmin = lazy(() => import("./pages/admin/authz/AuthzPage"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 
 
@@ -1122,6 +1123,7 @@ const App = () => (
                 <Route path="orgs/:orgId/webhooks" element={<DirectoryWebhooks />} />
                 <Route path="orgs/:orgId/audit" element={<DirectoryAudit />} />
               </Route>
+              <Route path="/admin/authz" element={<AdminRoute><AuthzAdmin /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
