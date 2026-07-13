@@ -137,6 +137,200 @@ export function openApiDoc() {
           },
         },
       },
+      "/v1/orgs": {
+        get: {
+          summary: "List organizations the caller belongs to",
+          security: [{ bearerAuth: [] }, { apiKey: [] }],
+          parameters: [
+            { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+            { name: "cursor", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "OK" },
+            "401": problemResponse("Unauthorized"),
+            "429": problemResponse("Rate limited"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
+      "/v1/orgs/{id}": {
+        get: {
+          summary: "Fetch one organization the caller belongs to",
+          security: [{ bearerAuth: [] }, { apiKey: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "OK" },
+            "400": problemResponse("Bad request"),
+            "401": problemResponse("Unauthorized"),
+            "404": problemResponse("Not found"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
+      "/v1/workspaces": {
+        get: {
+          summary: "List workspaces the caller belongs to",
+          security: [{ bearerAuth: [] }, { apiKey: [] }],
+          parameters: [
+            { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+            { name: "cursor", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "OK" },
+            "401": problemResponse("Unauthorized"),
+            "429": problemResponse("Rate limited"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
+      "/v1/workspaces/{id}": {
+        get: {
+          summary: "Fetch one workspace the caller belongs to",
+          security: [{ bearerAuth: [] }, { apiKey: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "OK" },
+            "400": problemResponse("Bad request"),
+            "401": problemResponse("Unauthorized"),
+            "404": problemResponse("Not found"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
+      "/v1/collections": {
+        get: {
+          summary: "List public collections (private collections shown when caller is curator)",
+          parameters: [
+            { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+            { name: "cursor", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "OK" },
+            "400": problemResponse("Bad request"),
+            "429": problemResponse("Rate limited"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
+      "/v1/collections/{slug}": {
+        get: {
+          summary: "Fetch a collection by slug",
+          parameters: [
+            { name: "slug", in: "path", required: true, schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "OK" },
+            "404": problemResponse("Not found"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
+      "/v1/ai/runs": {
+        get: {
+          summary: "List AI runs owned by the caller",
+          security: [{ bearerAuth: [] }, { apiKey: [] }],
+          parameters: [
+            { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+            { name: "cursor", in: "query", schema: { type: "string" } },
+            { name: "fields", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "OK" },
+            "401": problemResponse("Unauthorized"),
+            "429": problemResponse("Rate limited"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
+      "/v1/ai/runs/{id}": {
+        get: {
+          summary: "Fetch one AI run (input/output stripped when retain=false)",
+          security: [{ bearerAuth: [] }, { apiKey: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+            { name: "fields", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "OK" },
+            "400": problemResponse("Bad request"),
+            "401": problemResponse("Unauthorized"),
+            "404": problemResponse("Not found"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
+      "/v1/webhooks": {
+        get: {
+          summary: "List webhooks for a workspace",
+          security: [{ bearerAuth: [] }, { apiKey: [] }],
+          parameters: [
+            { name: "workspace_id", in: "query", required: true, schema: { type: "string", format: "uuid" } },
+            { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+            { name: "cursor", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "OK" },
+            "400": problemResponse("Bad request"),
+            "401": problemResponse("Unauthorized"),
+            "403": problemResponse("Forbidden"),
+            "404": problemResponse("Workspace not found"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+        post: {
+          summary: "Create a webhook (workspace admin/owner)",
+          security: [{ bearerAuth: [] }, { apiKey: [] }],
+          parameters: [
+            {
+              name: "X-Idempotency-Key",
+              in: "header",
+              required: false,
+              schema: { type: "string", maxLength: 200 },
+            },
+          ],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["workspace_id", "url", "events", "secret"],
+                  properties: {
+                    workspace_id: { type: "string", format: "uuid" },
+                    url: { type: "string", format: "uri", maxLength: 2048 },
+                    description: { type: "string" },
+                    events: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 50 },
+                    secret: { type: "string", minLength: 16, maxLength: 512 },
+                    is_active: { type: "boolean" },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": { description: "Created" }, ...standardErrors },
+        },
+      },
+      "/v1/webhooks/{id}": {
+        delete: {
+          summary: "Delete a webhook (workspace admin/owner)",
+          security: [{ bearerAuth: [] }, { apiKey: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Deleted" },
+            "400": problemResponse("Bad request"),
+            "401": problemResponse("Unauthorized"),
+            "403": problemResponse("Forbidden"),
+            "404": problemResponse("Not found"),
+            "500": problemResponse("Internal error"),
+          },
+        },
+      },
     },
     components: {
       securitySchemes: {

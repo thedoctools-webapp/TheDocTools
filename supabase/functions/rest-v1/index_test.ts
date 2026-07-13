@@ -52,9 +52,41 @@ Deno.test("openApiDoc advertises v1 core surface", () => {
   assertEquals(doc.openapi, "3.1.0");
   assertEquals(doc.info.version, API_VERSION);
   const paths = Object.keys(doc.paths);
-  for (const p of ["/v1/health", "/v1/me", "/v1/tools", "/v1/tools/{slug}", "/v1/events"]) {
+  for (const p of [
+    "/v1/health",
+    "/v1/me",
+    "/v1/tools",
+    "/v1/tools/{slug}",
+    "/v1/events",
+    "/v1/orgs",
+    "/v1/orgs/{id}",
+    "/v1/workspaces",
+    "/v1/workspaces/{id}",
+    "/v1/collections",
+    "/v1/collections/{slug}",
+    "/v1/ai/runs",
+    "/v1/ai/runs/{id}",
+    "/v1/webhooks",
+    "/v1/webhooks/{id}",
+  ]) {
     assert(paths.includes(p), `missing path ${p}`);
   }
+});
+
+Deno.test("Wave 1 route matchers extract ids/slugs", async () => {
+  const { matchOrgPath, matchWorkspacePath } = await import("../_shared/rest-v1/routes-orgs.ts");
+  const { matchCollectionPath } = await import("../_shared/rest-v1/routes-collections.ts");
+  const { matchAIRunPath } = await import("../_shared/rest-v1/routes-ai-runs.ts");
+  const { matchWebhookPath } = await import("../_shared/rest-v1/routes-webhooks-mgmt.ts");
+  const uuid = "11111111-2222-3333-4444-555555555555";
+  assertEquals(matchOrgPath(`/v1/orgs/${uuid}`), uuid);
+  assertEquals(matchOrgPath("/v1/orgs"), null);
+  assertEquals(matchWorkspacePath(`/v1/workspaces/${uuid}`), uuid);
+  assertEquals(matchCollectionPath("/v1/collections/best-pdf-tools"), "best-pdf-tools");
+  assertEquals(matchAIRunPath(`/v1/ai/runs/${uuid}`), uuid);
+  assertEquals(matchWebhookPath(`/v1/webhooks/${uuid}`), uuid);
+  // Delivery replay path has more segments — must not match the CRUD id matcher.
+  assertEquals(matchWebhookPath(`/v1/webhooks/deliveries/${uuid}/replay`), null);
 });
 
 Deno.test("openApiDoc declares bearer + apiKey security schemes", () => {

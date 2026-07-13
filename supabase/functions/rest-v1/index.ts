@@ -26,6 +26,26 @@ import { handleMe } from "../_shared/rest-v1/routes-me.ts";
 import { handleListTools, handleGetTool } from "../_shared/rest-v1/routes-tools.ts";
 import { handleEmitEvent } from "../_shared/rest-v1/routes-events.ts";
 import { handleReplayDelivery, matchReplayDeliveryPath } from "../_shared/rest-v1/routes-webhooks.ts";
+import {
+  handleListOrgs,
+  handleGetOrg,
+  handleListWorkspaces,
+  handleGetWorkspace,
+  matchOrgPath,
+  matchWorkspacePath,
+} from "../_shared/rest-v1/routes-orgs.ts";
+import {
+  handleListCollections,
+  handleGetCollection,
+  matchCollectionPath,
+} from "../_shared/rest-v1/routes-collections.ts";
+import { handleListAIRuns, handleGetAIRun, matchAIRunPath } from "../_shared/rest-v1/routes-ai-runs.ts";
+import {
+  handleListWebhooks,
+  handleCreateWebhook,
+  handleDeleteWebhook,
+  matchWebhookPath,
+} from "../_shared/rest-v1/routes-webhooks-mgmt.ts";
 import { openApiDoc, API_VERSION } from "../_shared/rest-v1/openapi.ts";
 
 function envelope(data: unknown, meta?: Record<string, unknown>) {
@@ -64,7 +84,7 @@ const HTTP_STATUS = {
 } as const;
 
 type Route = {
-  method: "GET" | "POST";
+  method: "GET" | "POST" | "DELETE";
   match: (path: string) => boolean;
   public?: boolean;
   handle: (ctx: { req: Request; url: URL; path: string; caller: Caller; correlationId: string }) => Promise<{
@@ -126,6 +146,97 @@ const routes: Route[] = [
       const id = matchReplayDeliveryPath(path)!;
       return { body: await handleReplayDelivery(id, caller), envelope: true };
     },
+  },
+  // -------- Wave 1 additions --------
+  {
+    method: "GET",
+    match: (p) => p === "/v1/orgs",
+    handle: async ({ url, caller }) => {
+      const r = await handleListOrgs(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "GET",
+    match: (p) => matchOrgPath(p) !== null,
+    handle: async ({ path, caller }) => ({
+      body: await handleGetOrg(matchOrgPath(path)!, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "GET",
+    match: (p) => p === "/v1/workspaces",
+    handle: async ({ url, caller }) => {
+      const r = await handleListWorkspaces(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "GET",
+    match: (p) => matchWorkspacePath(p) !== null,
+    handle: async ({ path, caller }) => ({
+      body: await handleGetWorkspace(matchWorkspacePath(path)!, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "GET",
+    public: true,
+    match: (p) => p === "/v1/collections",
+    handle: async ({ url, caller }) => {
+      const r = await handleListCollections(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "GET",
+    public: true,
+    match: (p) => matchCollectionPath(p) !== null,
+    handle: async ({ path, caller }) => ({
+      body: await handleGetCollection(matchCollectionPath(path)!, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "GET",
+    match: (p) => p === "/v1/ai/runs",
+    handle: async ({ url, caller }) => {
+      const r = await handleListAIRuns(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "GET",
+    match: (p) => matchAIRunPath(p) !== null,
+    handle: async ({ path, url, caller }) => ({
+      body: await handleGetAIRun(matchAIRunPath(path)!, url, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "GET",
+    match: (p) => p === "/v1/webhooks",
+    handle: async ({ url, caller }) => {
+      const r = await handleListWebhooks(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "POST",
+    match: (p) => p === "/v1/webhooks",
+    handle: async ({ req, caller }) => ({
+      body: await handleCreateWebhook(req, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "DELETE",
+    match: (p) => matchWebhookPath(p) !== null,
+    handle: async ({ path, caller }) => ({
+      body: await handleDeleteWebhook(matchWebhookPath(path)!, caller),
+      envelope: true,
+    }),
   },
 ];
 
