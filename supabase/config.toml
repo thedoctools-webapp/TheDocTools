@@ -26,3 +26,6 @@ verify_jwt = false
 
 [functions.webhook-delivery-pump]
 verify_jwt = false
+
+[functions.unsubscribe]
+verify_jwt = false
