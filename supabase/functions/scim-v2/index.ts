@@ -436,7 +436,8 @@ async function emitOutbox(ctx: Ctx, event: string, payload: Record<string, unkno
     await ctx.sb.from('outbox_events').insert({
       aggregate_type: 'org',
       aggregate_id: ctx.orgId,
-      event_type: `scim.${event}`,
+      org_id: ctx.orgId,
+      topic: `scim.${event}`,
       payload: { org_id: ctx.orgId, ...payload },
     });
   } catch (err) {
