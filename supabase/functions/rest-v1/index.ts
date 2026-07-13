@@ -93,11 +93,6 @@ type Route = {
     meta?: Record<string, unknown>;
   }>;
 };
-    body: unknown;
-    envelope?: boolean;
-    meta?: Record<string, unknown>;
-  }>;
-};
 
 const routes: Route[] = [
   {
