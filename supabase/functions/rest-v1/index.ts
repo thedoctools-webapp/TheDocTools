@@ -25,6 +25,7 @@ import { resolveCaller, type Caller } from "../_shared/rest-v1/caller.ts";
 import { handleMe } from "../_shared/rest-v1/routes-me.ts";
 import { handleListTools, handleGetTool } from "../_shared/rest-v1/routes-tools.ts";
 import { handleEmitEvent } from "../_shared/rest-v1/routes-events.ts";
+import { handleReplayDelivery, matchReplayDeliveryPath } from "../_shared/rest-v1/routes-webhooks.ts";
 import { openApiDoc, API_VERSION } from "../_shared/rest-v1/openapi.ts";
 
 function envelope(data: unknown, meta?: Record<string, unknown>) {
@@ -117,6 +118,14 @@ const routes: Route[] = [
       body: await handleEmitEvent(req, caller, correlationId),
       envelope: true,
     }),
+  },
+  {
+    method: "POST",
+    match: (p) => matchReplayDeliveryPath(p) !== null,
+    handle: async ({ path, caller }) => {
+      const id = matchReplayDeliveryPath(path)!;
+      return { body: await handleReplayDelivery(id, caller), envelope: true };
+    },
   },
 ];
 

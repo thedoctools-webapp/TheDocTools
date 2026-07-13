@@ -85,3 +85,32 @@ Deno.test("/v1/events documents problem+json errors and idempotency header", () 
   }
 });
 
+Deno.test("admin replay route is documented with admin-only guards", () => {
+  const doc = openApiDoc();
+  const path = (doc.paths as Record<string, any>)["/v1/webhooks/deliveries/{id}/replay"];
+  assert(path, "replay path missing");
+  const op = path.post;
+  assert(op, "replay POST missing");
+  // Requires bearer auth (admin gated in handler)
+  assert(Array.isArray(op.security) && op.security.length > 0, "replay must be secured");
+  // 403 must be documented as problem+json since only admins can replay.
+  for (const status of ["401", "403", "404"]) {
+    const resp = op.responses[status];
+    assert(resp, `missing ${status} response`);
+    assert(resp.content?.["application/problem+json"], `${status} not problem+json`);
+  }
+});
+
+const { matchReplayDeliveryPath } = await import("../_shared/rest-v1/routes-webhooks.ts");
+
+Deno.test("matchReplayDeliveryPath extracts uuid segment", () => {
+  const id = "11111111-2222-3333-4444-555555555555";
+  assertEquals(matchReplayDeliveryPath(`/v1/webhooks/deliveries/${id}/replay`), id);
+});
+
+Deno.test("matchReplayDeliveryPath rejects unrelated paths", () => {
+  assertEquals(matchReplayDeliveryPath("/v1/tools"), null);
+  assertEquals(matchReplayDeliveryPath("/v1/webhooks/deliveries//replay"), null);
+});
+
+

@@ -5441,6 +5441,30 @@ export type Database = {
         Returns: string
       }
       redeem_referral: { Args: { _code: string }; Returns: Json }
+      replay_webhook_delivery: {
+        Args: { _actor?: string; _id: string }
+        Returns: {
+          attempts: number
+          created_at: string
+          delivered_at: string | null
+          event: string
+          id: string
+          last_error: string | null
+          max_attempts: number
+          next_retry_at: string | null
+          payload: Json
+          response_body: string | null
+          response_status: number | null
+          status: string
+          webhook_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "webhook_deliveries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       report_client_error: {
         Args: {
           _fingerprint: string
