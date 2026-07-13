@@ -152,6 +152,97 @@ const routes: Route[] = [
       return { body: await handleReplayDelivery(id, caller), envelope: true };
     },
   },
+  // -------- Wave 1 additions --------
+  {
+    method: "GET",
+    match: (p) => p === "/v1/orgs",
+    handle: async ({ url, caller }) => {
+      const r = await handleListOrgs(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "GET",
+    match: (p) => matchOrgPath(p) !== null,
+    handle: async ({ path, caller }) => ({
+      body: await handleGetOrg(matchOrgPath(path)!, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "GET",
+    match: (p) => p === "/v1/workspaces",
+    handle: async ({ url, caller }) => {
+      const r = await handleListWorkspaces(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "GET",
+    match: (p) => matchWorkspacePath(p) !== null,
+    handle: async ({ path, caller }) => ({
+      body: await handleGetWorkspace(matchWorkspacePath(path)!, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "GET",
+    public: true,
+    match: (p) => p === "/v1/collections",
+    handle: async ({ url, caller }) => {
+      const r = await handleListCollections(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "GET",
+    public: true,
+    match: (p) => matchCollectionPath(p) !== null,
+    handle: async ({ path, caller }) => ({
+      body: await handleGetCollection(matchCollectionPath(path)!, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "GET",
+    match: (p) => p === "/v1/ai/runs",
+    handle: async ({ url, caller }) => {
+      const r = await handleListAIRuns(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "GET",
+    match: (p) => matchAIRunPath(p) !== null,
+    handle: async ({ path, url, caller }) => ({
+      body: await handleGetAIRun(matchAIRunPath(path)!, url, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "GET",
+    match: (p) => p === "/v1/webhooks",
+    handle: async ({ url, caller }) => {
+      const r = await handleListWebhooks(url, caller);
+      return { body: r.items, envelope: true, meta: r.meta };
+    },
+  },
+  {
+    method: "POST",
+    match: (p) => p === "/v1/webhooks",
+    handle: async ({ req, caller }) => ({
+      body: await handleCreateWebhook(req, caller),
+      envelope: true,
+    }),
+  },
+  {
+    method: "DELETE",
+    match: (p) => matchWebhookPath(p) !== null,
+    handle: async ({ path, caller }) => ({
+      body: await handleDeleteWebhook(matchWebhookPath(path)!, caller),
+      envelope: true,
+    }),
+  },
 ];
 
 Deno.serve(async (req) => {
