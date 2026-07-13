@@ -32,7 +32,7 @@ function DirectoryNav() {
   return (
     <Sidebar collapsible="icon">
       <SidebarContent>
-        <SidebarGroup defaultOpen>
+        <SidebarGroup>
           <SidebarGroupLabel>Directory</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
