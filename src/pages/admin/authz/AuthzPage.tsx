@@ -263,18 +263,6 @@ function BindingsPanel() {
                   </TableRow>
                   );
                 })}
-                        onClick={async () => {
-                          try {
-                            await revoke.mutateAsync(b.id);
-                            toast({ title: "Binding revoked" });
-                          } catch (e: any) {
-                            toast({ title: "Revoke failed", description: e.message, variant: "destructive" });
-                          }
-                        }}
-                      >Revoke</Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
                 {!isLoading && (bindings ?? []).length === 0 && (
                   <TableRow><TableCell colSpan={6} className="text-muted-foreground text-sm">No bindings.</TableCell></TableRow>
                 )}
