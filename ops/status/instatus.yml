@@ -1,0 +1,53 @@
+# Instatus public status page config.
+# Sync via CI: `instatus components sync ops/status/instatus.yml`.
+
+page:
+  name: DocTools Status
+  url: https://status.thedoctools.com
+  branding:
+    primary_color: "#5B8CFF"
+    background_color: "#0B1220"
+  subscribers:
+    email: true
+    webhook: true
+    rss: true
+
+components:
+  - name: Website
+    description: Marketing site and tool catalog.
+    group: Web
+  - name: App
+    description: Authenticated app, dashboard, and tool runners.
+    group: Web
+  - name: REST API v1
+    description: Public REST API at /functions/v1/rest-v1.
+    group: API
+  - name: Webhooks
+    description: Outbound webhook delivery pipeline.
+    group: API
+  - name: AI Gateway
+    description: Lovable AI gateway used by AI-powered tools.
+    group: AI
+  - name: Authentication
+    description: Sign-in, sign-up, password reset, OAuth.
+    group: Platform
+  - name: Storage
+    description: File upload and download.
+    group: Platform
+
+integrations:
+  # Instatus consumes these metric endpoints to auto-update component status.
+  # The `metric.query` values match Prometheus queries in ops/slo/*.yml.
+  monitors:
+    - component: REST API v1
+      type: http
+      url: https://thedoctools.lovable.app/functions/v1/rest-v1/v1/health
+      expect_status: 200
+      interval_seconds: 60
+      degraded_after_failures: 2
+      down_after_failures: 4
+    - component: Website
+      type: http
+      url: https://thedoctools.lovable.app
+      expect_status: 200
+      interval_seconds: 60

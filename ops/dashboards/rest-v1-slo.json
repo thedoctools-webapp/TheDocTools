@@ -1,0 +1,120 @@
+{
+  "title": "REST v1 | Service Health",
+  "uid": "doctools-rest-v1",
+  "tags": ["doctools", "rest-v1", "slo"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "route",
+        "label": "Route",
+        "type": "query",
+        "datasource": { "type": "prometheus", "uid": "$datasource" },
+        "query": "label_values(rest_v1_requests_total, route)",
+        "includeAll": true,
+        "multi": true
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request rate (rps)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "sum by (route) (rate(rest_v1_requests_total{route=~\"$route\"}[1m]))",
+          "legendFormat": "{{route}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Error rate (5xx)",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "fieldConfig": {
+        "defaults": { "unit": "percentunit", "min": 0, "max": 0.05 }
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(rest_v1_requests_total{status=~\"5..\",route=~\"$route\"}[5m])) / sum(rate(rest_v1_requests_total{route=~\"$route\"}[5m]))",
+          "legendFormat": "5xx ratio"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Latency p50 / p95 / p99",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum by (le) (rate(rest_v1_request_duration_seconds_bucket{route=~\"$route\"}[5m])))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, sum by (le) (rate(rest_v1_request_duration_seconds_bucket{route=~\"$route\"}[5m])))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, sum by (le) (rate(rest_v1_request_duration_seconds_bucket{route=~\"$route\"}[5m])))", "legendFormat": "p99" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "SLO burn (availability, 1h vs 6h)",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 2 } },
+      "targets": [
+        {
+          "expr": "(sum(rate(rest_v1_requests_total{status=~\"5..\"}[1h])) / sum(rate(rest_v1_requests_total[1h]))) / (1 - 0.999)",
+          "legendFormat": "1h burn"
+        },
+        {
+          "expr": "(sum(rate(rest_v1_requests_total{status=~\"5..\"}[6h])) / sum(rate(rest_v1_requests_total[6h]))) / (1 - 0.999)",
+          "legendFormat": "6h burn"
+        }
+      ],
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          { "value": null, "color": "green" },
+          { "value": 6, "color": "orange" },
+          { "value": 14.4, "color": "red" }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "title": "Rate-limited (429) share",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 16, "w": 6, "h": 6 },
+      "fieldConfig": { "defaults": { "unit": "percentunit" } },
+      "targets": [
+        {
+          "expr": "sum(rate(rest_v1_requests_total{status=\"429\"}[5m])) / sum(rate(rest_v1_requests_total[5m]))"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Idempotency replays",
+      "type": "stat",
+      "gridPos": { "x": 6, "y": 16, "w": 6, "h": 6 },
+      "targets": [
+        { "expr": "sum(increase(rest_v1_idempotency_replay_total[1h]))" }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Outbox drain lag (s)",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 16, "w": 12, "h": 6 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum by (le) (rate(outbox_pump_lag_seconds_bucket[5m])))", "legendFormat": "outbox p95" },
+        { "expr": "histogram_quantile(0.95, sum by (le) (rate(webhook_delivery_lag_seconds_bucket[5m])))", "legendFormat": "webhook p95" }
+      ]
+    }
+  ]
+}
