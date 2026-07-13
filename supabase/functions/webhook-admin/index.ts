@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
     if (req.method === 'GET' && action === 'list') {
       const { data, error } = await sb
         .from('webhooks')
-        .select('id, url, description, events, is_active, created_at, updated_at')
+        .select('id, url, description, events, is_active, digest_mode, digest_topics, created_at, updated_at')
         .eq('org_id', orgId)
         .order('created_at', { ascending: false });
       if (error) return problem(500, 'db_error', error.message);
@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
           is_active: true,
           created_by: caller.userId,
         })
-        .select('id, url, description, events, is_active, created_at, updated_at')
+        .select('id, url, description, events, is_active, digest_mode, digest_topics, created_at, updated_at')
         .single();
       if (error) return problem(500, 'db_error', error.message);
       await auditLog(caller.userId, 'webhook.created', 'webhook', data.id, { url: targetUrl, events, org_id: orgId }, req);
@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
         .update(patch)
         .eq('id', id)
         .eq('org_id', orgId)
-        .select('id, url, description, events, is_active, created_at, updated_at')
+        .select('id, url, description, events, is_active, digest_mode, digest_topics, created_at, updated_at')
         .maybeSingle();
       if (error) return problem(500, 'db_error', error.message);
       if (!data) return problem(404, 'not_found', 'webhook not found');
