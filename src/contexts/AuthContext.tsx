@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { lovable } from "@/integrations/lovable/index";
+import { reportSecurityEvent } from "@/lib/securityEvents";
 
 interface Profile {
   id: string;
@@ -88,7 +89,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) throw error;
+    if (error) {
+      reportSecurityEvent("login.failed", { email, reason: error.message });
+      throw error;
+    }
+    reportSecurityEvent("login.succeeded", { email, method: "password" });
     toast.success("Signed in successfully!");
   };
 
@@ -137,6 +142,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const updatePassword = async (password: string) => {
     const { error } = await supabase.auth.updateUser({ password });
     if (error) throw error;
+    reportSecurityEvent("password.changed", {});
     toast.success("Password updated successfully!");
   };
 

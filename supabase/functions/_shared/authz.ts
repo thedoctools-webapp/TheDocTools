@@ -95,20 +95,70 @@ export async function auditLog(
       ip_address: ip,
       user_agent: ua,
     });
+    // Fan the audited action out to the outbox so it can drive webhooks.
+    const d = (diff ?? {}) as Record<string, unknown>;
+    const orgId = (d.org_id as string | undefined) ?? null;
+    await svc.from('outbox_events').insert({
+      topic: action,
+      aggregate_type: entityType,
+      aggregate_id: entityId,
+      org_id: orgId,
+      payload: { actor_id: actorId, entity_id: entityId, ...d },
+    });
   } catch (err) {
     console.error('audit_log_failed', err);
   }
 }
 
-/** Emit an outbox event (used later by Wave C webhooks; safe no-op if table absent). */
-export async function emitEvent(topic: string, payload: Record<string, unknown>): Promise<void> {
+/** Emit an outbox event directly (for non-audited flows like security events). */
+export async function emitEvent(
+  topic: string,
+  payload: Record<string, unknown>,
+  opts: { orgId?: string | null; aggregateType?: string; aggregateId?: string | null } = {},
+): Promise<void> {
   try {
     const svc = serviceClient();
-    await svc.from('outbox_events').insert({ topic, payload });
+    await svc.from('outbox_events').insert({
+      topic,
+      aggregate_type: opts.aggregateType ?? 'system',
+      aggregate_id: opts.aggregateId ?? null,
+      org_id: opts.orgId ?? null,
+      payload,
+    });
   } catch (err) {
     console.error('outbox_emit_failed', err);
   }
 }
+
+/** Emit a security event, fanning out to every org the user belongs to. */
+export async function emitSecurityEvent(
+  userId: string,
+  topic: string,
+  payload: Record<string, unknown>,
+): Promise<void> {
+  try {
+    const svc = serviceClient();
+    const { data: memberships } = await svc
+      .from('org_memberships')
+      .select('org_id')
+      .eq('user_id', userId);
+    const orgs = (memberships ?? []).map((m) => m.org_id as string);
+    const base = {
+      topic,
+      aggregate_type: 'user',
+      aggregate_id: userId,
+      payload: { user_id: userId, ...payload },
+    };
+    if (orgs.length === 0) {
+      await svc.from('outbox_events').insert(base);
+    } else {
+      await svc.from('outbox_events').insert(orgs.map((org_id) => ({ ...base, org_id })));
+    }
+  } catch (err) {
+    console.error('security_event_emit_failed', err);
+  }
+}
+
 
 export function requirePlatformAdmin(caller: Caller | null): Response | null {
   if (!caller) return problem(401, 'unauthenticated', 'Sign in required.');
