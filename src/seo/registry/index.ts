@@ -61,9 +61,11 @@ export function auditRegistry(): { errors: string[]; warnings: string[] } {
 }
 
 if (import.meta.env?.DEV) {
-  const { errors, warnings } = auditRegistry();
-  if (errors.length || warnings.length) {
+  const { errors } = auditRegistry();
+  // Warnings are expected until the registry is fully populated (see auditRegistry).
+  // Only surface hard errors so the dev console stays actionable.
+  if (errors.length) {
     // eslint-disable-next-line no-console
-    console.warn("[SEO registry] audit:\n" + [...errors.map((e) => " ! " + e), ...warnings.map((w) => " ~ " + w)].join("\n"));
+    console.error("[SEO registry] audit:\n" + errors.map((e) => " ! " + e).join("\n"));
   }
 }
