@@ -101,6 +101,8 @@ export default function WebhooksPage() {
   const [url, setUrl] = useState("");
   const [desc, setDesc] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
+  const [digestMode, setDigestMode] = useState<"immediate" | "hourly" | "daily">("immediate");
+  const [digestTopics, setDigestTopics] = useState<string[]>([]);
   const [issued, setIssued] = useState<{ secret: string } | null>(null);
 
   const toggle = (e: string) =>
