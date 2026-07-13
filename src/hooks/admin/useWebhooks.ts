@@ -1,12 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+export type DigestMode = "immediate" | "hourly" | "daily";
+
 export type Webhook = {
   id: string;
   url: string;
   description: string | null;
   events: string[];
   is_active: boolean;
+  digest_mode: DigestMode;
+  digest_topics: string[];
   created_at: string;
   updated_at: string;
 };
