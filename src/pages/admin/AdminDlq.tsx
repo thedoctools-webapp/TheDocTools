@@ -20,7 +20,7 @@ interface DeadLetterRow {
   max_attempts: number;
   last_error: string | null;
   created_at: string;
-  updated_at: string;
+  last_failed_at: string;
 }
 
 export default function AdminDlq() {
@@ -33,7 +33,7 @@ export default function AdminDlq() {
     const { data, error } = await supabase
       .from("dead_letter_events" as never)
       .select("*")
-      .order("updated_at", { ascending: false })
+      .order("last_failed_at", { ascending: false })
       .limit(200);
     setLoading(false);
     if (error) {
@@ -149,7 +149,7 @@ function DlqTable({
               </pre>
             )}
             <div className="text-xs text-muted-foreground">
-              Failed at {new Date(row.updated_at).toLocaleString()}
+              Failed at {new Date(row.last_failed_at).toLocaleString()}
             </div>
           </CardContent>
         </Card>
