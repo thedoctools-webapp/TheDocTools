@@ -401,6 +401,7 @@ const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const AdminDlq = lazy(() => import("./pages/admin/AdminDlq"));
 const Credits = lazy(() => import("./pages/Credits"));
+const Billing = lazy(() => import("./pages/Billing"));
 
 
 // Expansion tools - lazy imports
@@ -1047,6 +1048,7 @@ const App = () => (
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
               <Route path="/admin/performance" element={<AdminRoute><AdminPerformance /></AdminRoute>} />
               <Route path="/credits" element={<Credits />} />
+              <Route path="/billing" element={<ProtectedRoute><Billing /></ProtectedRoute>} />
               <Route path="/referral" element={<Referral />} />
               <Route path="/newsletter/confirm" element={<NewsletterConfirm />} />
               {/* Legacy */}
