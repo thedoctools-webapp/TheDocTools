@@ -32,3 +32,9 @@ verify_jwt = false
 
 [functions.ai-chat]
 verify_jwt = false
+
+[functions.admin-directory]
+verify_jwt = false
+
+[functions.invitation-accept]
+verify_jwt = false
