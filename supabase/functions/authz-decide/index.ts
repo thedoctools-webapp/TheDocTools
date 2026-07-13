@@ -1,9 +1,6 @@
-// Authorization Decision Engine (Wave 2).
+// Authorization Decision Engine (Wave 2, revised for real schema).
 // POST /authz-decide { checks: [{ permission, resource?, context? }] }
 // Returns { decisions: [{ allow, reason, permission, cached }] }
-// - Verifies caller JWT (getClaims)
-// - Batches evaluations via authz_has_permission RPC (service role)
-// - Consults authz_decision_cache for hot paths, records to authz_decision_log
 
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -68,10 +65,9 @@ Deno.serve(async (req: Request) => {
   const { checks, org_id } = parsed.data;
 
   const svc = createClient(url, service, { auth: { persistSession: false } });
-  const nowIso = new Date().toISOString();
   const decisions: Array<{ allow: boolean; reason: string; permission: string; cached: boolean }> = [];
-  const logRows: Array<Record<string, unknown>> = [];
   const cachePuts: Array<Record<string, unknown>> = [];
+  const logRows: Array<Record<string, unknown>> = [];
 
   for (const c of checks) {
     const resourceJson = c.resource ?? {};
@@ -83,27 +79,29 @@ Deno.serve(async (req: Request) => {
     // Cache lookup
     const { data: cached } = await svc
       .from('authz_decision_cache')
-      .select('allow, reason, expires_at')
+      .select('decision, expires_at')
       .eq('cache_key', cacheKey)
       .maybeSingle();
 
     if (cached && new Date(cached.expires_at as string) > new Date()) {
+      const dec = cached.decision as { allow: boolean; reason: string };
       decisions.push({
-        allow: cached.allow as boolean,
-        reason: (cached.reason as string) ?? 'cache_hit',
+        allow: !!dec.allow,
+        reason: dec.reason ?? 'cache_hit',
         permission: c.permission,
         cached: true,
       });
       continue;
     }
 
-    // Evaluate
+    const started = Date.now();
     const { data: allowData, error: rpcErr } = await svc.rpc('authz_has_permission', {
       _user: userId,
       _perm: c.permission,
       _resource: resourceJson,
       _ctx: ctxJson,
     });
+    const latency = Date.now() - started;
     const allow = allowData === true;
     const reason = rpcErr
       ? `error:${rpcErr.message}`
@@ -111,32 +109,32 @@ Deno.serve(async (req: Request) => {
 
     decisions.push({ allow, reason, permission: c.permission, cached: false });
 
-    // 60s cache TTL for permit; 15s for deny (invalidates faster on grant)
     const ttlMs = allow ? 60_000 : 15_000;
     cachePuts.push({
       cache_key: cacheKey,
       principal_id: userId,
-      permission: c.permission,
-      allow,
-      reason,
+      decision: { allow, reason, permission: c.permission },
       expires_at: new Date(Date.now() + ttlMs).toISOString(),
+      tenant_id: org_id ?? null,
     });
 
+    const hash = await sha256Hex(
+      JSON.stringify({ cacheKey, allow, reason, ts: Date.now() }),
+    );
     logRows.push({
-      principal_id: userId,
-      org_id: org_id ?? null,
-      permission: c.permission,
       action: c.permission,
-      resource: resourceJson,
-      context: ctxJson,
-      allow,
+      actor_id: userId,
+      attributes: { resource: resourceJson, context: ctxJson, source: 'authz-decide' },
+      decision: allow ? 'allow' : 'deny',
       reason,
-      decided_at: nowIso,
-      source: 'authz-decide',
+      tenant_id: org_id ?? null,
+      matched_policy_ids: [],
+      matched_role_ids: [],
+      latency_ms: latency,
+      hash,
     });
   }
 
-  // Fire-and-forget writes
   if (cachePuts.length) {
     svc.from('authz_decision_cache').upsert(cachePuts, { onConflict: 'cache_key' }).then(() => {});
   }
