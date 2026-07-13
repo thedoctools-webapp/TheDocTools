@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -100,6 +101,8 @@ export default function WebhooksPage() {
   const [url, setUrl] = useState("");
   const [desc, setDesc] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
+  const [digestMode, setDigestMode] = useState<"immediate" | "hourly" | "daily">("immediate");
+  const [digestTopics, setDigestTopics] = useState<string[]>([]);
   const [issued, setIssued] = useState<{ secret: string } | null>(null);
 
   const toggle = (e: string) =>
@@ -108,7 +111,13 @@ export default function WebhooksPage() {
   const submit = async () => {
     if (!/^https:\/\//i.test(url) || selected.length === 0) return;
     try {
-      const res = await create.mutateAsync({ url, events: selected, description: desc || null });
+      const res = await create.mutateAsync({
+        url,
+        events: selected,
+        description: desc || null,
+        digest_mode: digestMode,
+        digest_topics: digestMode === "immediate" ? [] : digestTopics,
+      });
       setIssued({ secret: res.secret });
     } catch (err) {
       toast({
@@ -146,6 +155,8 @@ export default function WebhooksPage() {
               setUrl("");
               setDesc("");
               setSelected([]);
+              setDigestMode("immediate");
+              setDigestTopics([]);
               setIssued(null);
             }
           }}
@@ -189,6 +200,52 @@ export default function WebhooksPage() {
                       </div>
                     </div>
                   ))}
+                </div>
+                <div className="space-y-3 rounded-md border border-border p-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <Label>Delivery mode</Label>
+                      <p className="text-xs text-muted-foreground">
+                        Batch high-volume events into a single digest payload.
+                      </p>
+                    </div>
+                    <Select value={digestMode} onValueChange={(v) => setDigestMode(v as typeof digestMode)}>
+                      <SelectTrigger className="w-40">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="immediate">Immediate</SelectItem>
+                        <SelectItem value="hourly">Hourly digest</SelectItem>
+                        <SelectItem value="daily">Daily digest</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  {digestMode !== "immediate" && (
+                    <div>
+                      <Label className="text-xs">Digest these events (others still fire immediately)</Label>
+                      <div className="mt-2 grid grid-cols-2 gap-1 rounded border border-border p-2">
+                        {selected.length === 0 && (
+                          <span className="text-xs text-muted-foreground">Pick events above first.</span>
+                        )}
+                        {selected.map((e) => (
+                          <label key={e} className="flex items-center gap-2 text-xs">
+                            <Checkbox
+                              checked={digestTopics.includes(e)}
+                              onCheckedChange={() =>
+                                setDigestTopics((prev) =>
+                                  prev.includes(e) ? prev.filter((x) => x !== e) : [...prev, e],
+                                )
+                              }
+                            />
+                            <code>{e}</code>
+                          </label>
+                        ))}
+                      </div>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Leave empty to digest every subscribed event.
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             ) : (
@@ -267,7 +324,14 @@ export default function WebhooksPage() {
                 {webhooks?.map((w) => (
                   <TableRow key={w.id}>
                     <TableCell className="max-w-xs truncate font-mono text-xs">{w.url}</TableCell>
-                    <TableCell className="text-xs text-muted-foreground">{w.events.length} events</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">
+                      {w.events.length} events
+                      {w.digest_mode !== "immediate" && (
+                        <Badge variant="secondary" className="ml-2">
+                          {w.digest_mode}
+                        </Badge>
+                      )}
+                    </TableCell>
                     <TableCell>
                       {w.is_active ? <Badge>Active</Badge> : <Badge variant="outline">Disabled</Badge>}
                     </TableCell>

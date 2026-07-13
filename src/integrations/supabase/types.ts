@@ -5703,11 +5703,45 @@ export type Database = {
           },
         ]
       }
+      webhook_pending_events: {
+        Row: {
+          created_at: string
+          event: string
+          id: string
+          payload: Json
+          webhook_id: string
+        }
+        Insert: {
+          created_at?: string
+          event: string
+          id?: string
+          payload?: Json
+          webhook_id: string
+        }
+        Update: {
+          created_at?: string
+          event?: string
+          id?: string
+          payload?: Json
+          webhook_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "webhook_pending_events_webhook_id_fkey"
+            columns: ["webhook_id"]
+            isOneToOne: false
+            referencedRelation: "webhooks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       webhooks: {
         Row: {
           created_at: string
           created_by: string | null
           description: string | null
+          digest_mode: string
+          digest_topics: string[]
           events: string[]
           id: string
           is_active: boolean
@@ -5721,6 +5755,8 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          digest_mode?: string
+          digest_topics?: string[]
           events?: string[]
           id?: string
           is_active?: boolean
@@ -5734,6 +5770,8 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          digest_mode?: string
+          digest_topics?: string[]
           events?: string[]
           id?: string
           is_active?: boolean
@@ -6259,6 +6297,13 @@ export type Database = {
       finish_search_reindex_job: {
         Args: { _error?: string; _id: string; _rows?: number }
         Returns: undefined
+      }
+      flush_webhook_digests: {
+        Args: never
+        Returns: {
+          events_bundled: number
+          flushed: number
+        }[]
       }
       get_config: { Args: { _key: string }; Returns: Json }
       get_env_config: {

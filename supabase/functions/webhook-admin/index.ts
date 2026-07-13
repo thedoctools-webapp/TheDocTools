@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
     if (req.method === 'GET' && action === 'list') {
       const { data, error } = await sb
         .from('webhooks')
-        .select('id, url, description, events, is_active, created_at, updated_at')
+        .select('id, url, description, events, is_active, digest_mode, digest_topics, created_at, updated_at')
         .eq('org_id', orgId)
         .order('created_at', { ascending: false });
       if (error) return problem(500, 'db_error', error.message);
@@ -61,6 +61,8 @@ Deno.serve(async (req) => {
       const targetUrl = String(body?.url ?? '').trim();
       const events: string[] = Array.isArray(body?.events) ? body.events : [];
       const description = body?.description ?? null;
+      const digestMode = ['immediate', 'hourly', 'daily'].includes(body?.digest_mode) ? body.digest_mode : 'immediate';
+      const digestTopics: string[] = Array.isArray(body?.digest_topics) ? body.digest_topics : [];
       if (!/^https:\/\//i.test(targetUrl)) return problem(400, 'bad_request', 'https URL required');
       if (events.length === 0) return problem(400, 'bad_request', 'at least one event required');
       const svc = serviceClient();
@@ -74,9 +76,11 @@ Deno.serve(async (req) => {
           events,
           secret,
           is_active: true,
+          digest_mode: digestMode,
+          digest_topics: digestTopics,
           created_by: caller.userId,
         })
-        .select('id, url, description, events, is_active, created_at, updated_at')
+        .select('id, url, description, events, is_active, digest_mode, digest_topics, created_at, updated_at')
         .single();
       if (error) return problem(500, 'db_error', error.message);
       await auditLog(caller.userId, 'webhook.created', 'webhook', data.id, { url: targetUrl, events, org_id: orgId }, req);
@@ -94,12 +98,14 @@ Deno.serve(async (req) => {
       if (Array.isArray(body?.events)) patch.events = body.events;
       if (typeof body?.description === 'string' || body?.description === null) patch.description = body.description;
       if (typeof body?.is_active === 'boolean') patch.is_active = body.is_active;
+      if (['immediate', 'hourly', 'daily'].includes(body?.digest_mode)) patch.digest_mode = body.digest_mode;
+      if (Array.isArray(body?.digest_topics)) patch.digest_topics = body.digest_topics;
       const { data, error } = await sb
         .from('webhooks')
         .update(patch)
         .eq('id', id)
         .eq('org_id', orgId)
-        .select('id, url, description, events, is_active, created_at, updated_at')
+        .select('id, url, description, events, is_active, digest_mode, digest_topics, created_at, updated_at')
         .maybeSingle();
       if (error) return problem(500, 'db_error', error.message);
       if (!data) return problem(404, 'not_found', 'webhook not found');

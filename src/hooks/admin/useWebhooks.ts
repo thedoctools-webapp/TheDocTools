@@ -1,12 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+export type DigestMode = "immediate" | "hourly" | "daily";
+
 export type Webhook = {
   id: string;
   url: string;
   description: string | null;
   events: string[];
   is_active: boolean;
+  digest_mode: DigestMode;
+  digest_topics: string[];
   created_at: string;
   updated_at: string;
 };
@@ -65,7 +69,13 @@ export function useWebhookDeliveries(orgId: string | undefined, webhookId?: stri
 export function useCreateWebhook(orgId: string | undefined) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (input: { url: string; events: string[]; description?: string | null }) =>
+    mutationFn: async (input: {
+      url: string;
+      events: string[];
+      description?: string | null;
+      digest_mode?: DigestMode;
+      digest_topics?: string[];
+    }) =>
       (await call("POST", { org_id: orgId!, action: "create" }, input)) as {
         webhook: Webhook;
         secret: string;
