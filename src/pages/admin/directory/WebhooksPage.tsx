@@ -155,6 +155,8 @@ export default function WebhooksPage() {
               setUrl("");
               setDesc("");
               setSelected([]);
+              setDigestMode("immediate");
+              setDigestTopics([]);
               setIssued(null);
             }
           }}
