@@ -98,6 +98,8 @@ Deno.serve(async (req) => {
       if (Array.isArray(body?.events)) patch.events = body.events;
       if (typeof body?.description === 'string' || body?.description === null) patch.description = body.description;
       if (typeof body?.is_active === 'boolean') patch.is_active = body.is_active;
+      if (['immediate', 'hourly', 'daily'].includes(body?.digest_mode)) patch.digest_mode = body.digest_mode;
+      if (Array.isArray(body?.digest_topics)) patch.digest_topics = body.digest_topics;
       const { data, error } = await sb
         .from('webhooks')
         .update(patch)
