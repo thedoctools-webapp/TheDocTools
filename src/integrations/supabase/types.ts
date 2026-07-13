@@ -3673,6 +3673,9 @@ export type Database = {
           invited_by: string | null
           org_id: string
           role: Database["public"]["Enums"]["org_role"]
+          scim_active: boolean
+          scim_external_id: string | null
+          scim_managed: boolean
           updated_at: string
           user_id: string
         }
@@ -3683,6 +3686,9 @@ export type Database = {
           invited_by?: string | null
           org_id: string
           role: Database["public"]["Enums"]["org_role"]
+          scim_active?: boolean
+          scim_external_id?: string | null
+          scim_managed?: boolean
           updated_at?: string
           user_id: string
         }
@@ -3693,6 +3699,9 @@ export type Database = {
           invited_by?: string | null
           org_id?: string
           role?: Database["public"]["Enums"]["org_role"]
+          scim_active?: boolean
+          scim_external_id?: string | null
+          scim_managed?: boolean
           updated_at?: string
           user_id?: string
         }
@@ -4246,6 +4255,134 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "permissions"
             referencedColumns: ["slug"]
+          },
+        ]
+      }
+      scim_group_members: {
+        Row: {
+          created_at: string
+          group_id: string
+          membership_id: string
+        }
+        Insert: {
+          created_at?: string
+          group_id: string
+          membership_id: string
+        }
+        Update: {
+          created_at?: string
+          group_id?: string
+          membership_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scim_group_members_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "scim_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "scim_group_members_membership_id_fkey"
+            columns: ["membership_id"]
+            isOneToOne: false
+            referencedRelation: "org_memberships"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      scim_groups: {
+        Row: {
+          created_at: string
+          display_name: string
+          external_id: string | null
+          id: string
+          org_id: string
+          team_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          display_name: string
+          external_id?: string | null
+          id?: string
+          org_id: string
+          team_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          external_id?: string | null
+          id?: string
+          org_id?: string
+          team_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scim_groups_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "scim_groups_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      scim_tokens: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          last_used_at: string | null
+          name: string
+          org_id: string
+          revoked_at: string | null
+          scopes: string[]
+          token_hash: string
+          token_prefix: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          last_used_at?: string | null
+          name: string
+          org_id: string
+          revoked_at?: string | null
+          scopes?: string[]
+          token_hash: string
+          token_prefix: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          last_used_at?: string | null
+          name?: string
+          org_id?: string
+          revoked_at?: string | null
+          scopes?: string[]
+          token_hash?: string
+          token_prefix?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scim_tokens_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
           },
         ]
       }
