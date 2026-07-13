@@ -404,6 +404,8 @@ const Credits = lazy(() => import("./pages/Credits"));
 const Billing = lazy(() => import("./pages/Billing"));
 const NotificationSettings = lazy(() => import("./pages/NotificationSettings"));
 const Assistant = lazy(() => import("./pages/Assistant"));
+const AdminConsole = lazy(() => import("./pages/admin/AdminConsole"));
+const OrgMembers = lazy(() => import("./pages/OrgMembers"));
 
 
 // Expansion tools - lazy imports
@@ -1075,6 +1077,8 @@ const App = () => (
               <Route path="/s/:code" element={<ShortLink />} />
               <Route path="/enterprise/on-premise" element={<OnPremise />} />
               <Route path="/admin/growth" element={<AdminRoute><AdminGrowth /></AdminRoute>} />
+              <Route path="/admin/console" element={<AdminRoute><AdminConsole /></AdminRoute>} />
+              <Route path="/orgs/:orgId/members" element={<ProtectedRoute><OrgMembers /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
