@@ -53,7 +53,7 @@ export function useAuthzBindings(orgId?: string | null) {
     queryFn: async () => {
       let q = supabase
         .from("authz_role_bindings")
-        .select("id, principal_id, role_id, scope_type, scope_id, org_id, valid_until, is_active, created_at, authz_roles:role_id (key, name)")
+        .select("id, principal_id, role_id, scope_type, scope_id, org_id, valid_until, revoked_at, created_at, justification, authz_roles:role_id (key, name)")
         .order("created_at", { ascending: false })
         .limit(200);
       if (orgId) q = q.eq("org_id", orgId);

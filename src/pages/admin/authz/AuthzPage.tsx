@@ -236,18 +236,33 @@ function BindingsPanel() {
               </TableHeader>
               <TableBody>
                 {isLoading && <TableRow><TableCell colSpan={6}><Loader2 className="h-4 w-4 animate-spin" /></TableCell></TableRow>}
-                {(bindings ?? []).map((b: any) => (
+                {(bindings ?? []).map((b: any) => {
+                  const active = !b.revoked_at && (!b.valid_until || new Date(b.valid_until) > new Date());
+                  return (
                   <TableRow key={b.id}>
                     <TableCell className="font-mono text-xs">{(b.principal_id ?? "").slice(0, 8)}…</TableCell>
                     <TableCell>{b.authz_roles?.name ?? b.role_id}</TableCell>
                     <TableCell>{b.scope_type}{b.scope_id ? ` : ${String(b.scope_id).slice(0, 8)}…` : ""}</TableCell>
-                    <TableCell>{b.is_active ? <Badge>active</Badge> : <Badge variant="secondary">inactive</Badge>}</TableCell>
+                    <TableCell>{active ? <Badge>active</Badge> : <Badge variant="secondary">revoked</Badge>}</TableCell>
                     <TableCell className="text-xs">{b.valid_until ?? "-"}</TableCell>
                     <TableCell className="text-right">
                       <Button
                         variant="ghost"
                         size="sm"
-                        disabled={revoke.isPending || !b.is_active}
+                        disabled={revoke.isPending || !active}
+                        onClick={async () => {
+                          try {
+                            await revoke.mutateAsync(b.id);
+                            toast({ title: "Binding revoked" });
+                          } catch (e: any) {
+                            toast({ title: "Revoke failed", description: e.message, variant: "destructive" });
+                          }
+                        }}
+                      >Revoke</Button>
+                    </TableCell>
+                  </TableRow>
+                  );
+                })}
                         onClick={async () => {
                           try {
                             await revoke.mutateAsync(b.id);
