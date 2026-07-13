@@ -63,3 +63,25 @@ Deno.test("openApiDoc declares bearer + apiKey security schemes", () => {
   assert("bearerAuth" in schemes);
   assert("apiKey" in schemes);
 });
+
+Deno.test("openApiDoc defines RFC 7807 Problem schema", () => {
+  const doc = openApiDoc();
+  const schemas = doc.components.schemas as Record<string, { properties: Record<string, unknown> }>;
+  assert("Problem" in schemas, "Problem schema missing");
+  for (const key of ["type", "title", "status", "detail", "correlation_id"]) {
+    assert(key in schemas.Problem.properties, `Problem.${key} missing`);
+  }
+});
+
+Deno.test("/v1/events documents problem+json errors and idempotency header", () => {
+  const doc = openApiDoc();
+  const events = (doc.paths as Record<string, any>)["/v1/events"].post;
+  const headerNames = (events.parameters ?? []).map((p: any) => p.name);
+  assert(headerNames.includes("X-Idempotency-Key"), "idempotency header not documented");
+  for (const status of ["400", "401", "409", "429"]) {
+    const resp = events.responses[status];
+    assert(resp, `missing ${status} response`);
+    assert(resp.content?.["application/problem+json"], `${status} not problem+json`);
+  }
+});
+
