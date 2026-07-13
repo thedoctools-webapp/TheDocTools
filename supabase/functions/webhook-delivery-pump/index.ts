@@ -40,11 +40,13 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const pumpSecret = Deno.env.get("PUMP_INVOKE_SECRET") ?? "";
   const auth = req.headers.get("authorization") ?? "";
   const token = auth.replace(/^Bearer\s+/i, "").trim();
-  if (!token || token !== serviceKey) {
+  const authorized = token && (token === serviceKey || (pumpSecret && token === pumpSecret));
+  if (!authorized) {
     return problemResponse(
-      { code: "unauthorized", detail: "webhook-delivery-pump requires service role" },
+      { code: "unauthorized", detail: "webhook-delivery-pump requires service role or pump secret" },
       corsHeaders,
     );
   }
