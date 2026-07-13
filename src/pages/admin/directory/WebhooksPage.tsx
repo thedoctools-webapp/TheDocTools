@@ -324,7 +324,14 @@ export default function WebhooksPage() {
                 {webhooks?.map((w) => (
                   <TableRow key={w.id}>
                     <TableCell className="max-w-xs truncate font-mono text-xs">{w.url}</TableCell>
-                    <TableCell className="text-xs text-muted-foreground">{w.events.length} events</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">
+                      {w.events.length} events
+                      {w.digest_mode !== "immediate" && (
+                        <Badge variant="secondary" className="ml-2">
+                          {w.digest_mode}
+                        </Badge>
+                      )}
+                    </TableCell>
                     <TableCell>
                       {w.is_active ? <Badge>Active</Badge> : <Badge variant="outline">Disabled</Badge>}
                     </TableCell>
