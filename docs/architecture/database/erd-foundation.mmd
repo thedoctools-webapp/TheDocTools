@@ -1,0 +1,29 @@
+erDiagram
+  USERS ||--|| PROFILES : "1:1"
+  USERS ||--o{ USER_ROLES : "has"
+  USERS ||--o{ REFRESH_TOKENS : "issues"
+  TENANTS ||--o{ WORKSPACES : "contains"
+  WORKSPACES ||--o{ WORKSPACE_MEMBERS : "includes"
+  USERS ||--o{ WORKSPACE_MEMBERS : "joins"
+  TENANTS ||--o{ TENANT_DOMAINS : "owns"
+  TENANTS ||--o{ TENANT_THEMES : "themes"
+  TENANTS ||--o{ SSO_CONFIGURATIONS : "sso"
+
+  TOOLS ||--o{ TOOL_VERSIONS : "versions"
+  TOOLS ||--o{ TOOL_CATEGORIES : "in"
+  CATEGORIES ||--o{ TOOL_CATEGORIES : "groups"
+  TOOLS ||--o{ TOOL_TAGS : "tagged"
+  TAGS ||--o{ TOOL_TAGS : "labels"
+
+  AI_PROMPTS ||--o{ AI_PROMPT_VERSIONS : "versions"
+  AI_PROMPT_VERSIONS ||--o{ AI_RUNS : "executes"
+  AI_RUNS ||--o{ AI_RUN_ARTIFACTS : "produces"
+  AI_RUNS ||--o{ AI_EVALUATIONS : "evaluated"
+  USERS ||--o{ AI_CREDIT_LEDGER : "debits"
+
+  PLANS ||--o{ SUBSCRIPTIONS : "sold_as"
+  SUBSCRIPTIONS ||--o{ INVOICES : "billed"
+  USERS ||--o{ SUBSCRIPTIONS : "owns"
+
+  ANY_ENTITY ||--o{ AUDIT_LOGS : "records"
+  ANY_ENTITY ||--o{ OUTBOX_EVENTS : "emits"
