@@ -425,6 +425,7 @@ const DirectoryDepartments = lazy(() => import("./pages/admin/directory/Departme
 const DirectoryInvitations = lazy(() => import("./pages/admin/directory/InvitationsPage"));
 const DirectoryAudit = lazy(() => import("./pages/admin/directory/AuditPage"));
 const DirectoryScim = lazy(() => import("./pages/admin/directory/ScimPage"));
+const DirectoryWebhooks = lazy(() => import("./pages/admin/directory/WebhooksPage"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 
 
