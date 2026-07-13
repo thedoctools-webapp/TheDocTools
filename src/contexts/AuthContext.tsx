@@ -89,7 +89,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) throw error;
+    if (error) {
+      reportSecurityEvent("login.failed", { email, reason: error.message });
+      throw error;
+    }
+    reportSecurityEvent("login.succeeded", { email, method: "password" });
     toast.success("Signed in successfully!");
   };
 
