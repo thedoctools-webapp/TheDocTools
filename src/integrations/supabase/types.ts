@@ -521,6 +521,647 @@ export type Database = {
         }
         Relationships: []
       }
+      authz_break_glass: {
+        Row: {
+          activated_at: string | null
+          approved_at: string | null
+          approver_id: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          justification: string
+          metadata: Json
+          org_id: string | null
+          permissions: string[]
+          requested_at: string
+          requestor_id: string
+          revoked_at: string | null
+          revoked_by: string | null
+          scope_id: string | null
+          scope_type: Database["public"]["Enums"]["authz_scope_type"]
+          status: Database["public"]["Enums"]["authz_break_glass_status"]
+          updated_at: string
+        }
+        Insert: {
+          activated_at?: string | null
+          approved_at?: string | null
+          approver_id?: string | null
+          created_at?: string
+          expires_at: string
+          id?: string
+          justification: string
+          metadata?: Json
+          org_id?: string | null
+          permissions?: string[]
+          requested_at?: string
+          requestor_id: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          scope_id?: string | null
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          status?: Database["public"]["Enums"]["authz_break_glass_status"]
+          updated_at?: string
+        }
+        Update: {
+          activated_at?: string | null
+          approved_at?: string | null
+          approver_id?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          justification?: string
+          metadata?: Json
+          org_id?: string | null
+          permissions?: string[]
+          requested_at?: string
+          requestor_id?: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          scope_id?: string | null
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          status?: Database["public"]["Enums"]["authz_break_glass_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authz_break_glass_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authz_decision_cache: {
+        Row: {
+          cache_key: string
+          created_at: string
+          decision: Json
+          expires_at: string
+          principal_id: string
+          tenant_id: string | null
+        }
+        Insert: {
+          cache_key: string
+          created_at?: string
+          decision: Json
+          expires_at: string
+          principal_id: string
+          tenant_id?: string | null
+        }
+        Update: {
+          cache_key?: string
+          created_at?: string
+          decision?: Json
+          expires_at?: string
+          principal_id?: string
+          tenant_id?: string | null
+        }
+        Relationships: []
+      }
+      authz_decision_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          attributes: Json
+          decision: Database["public"]["Enums"]["authz_effect"]
+          hash: string
+          id: number
+          latency_ms: number | null
+          matched_policy_ids: string[]
+          matched_role_ids: string[]
+          prev_hash: string | null
+          reason: string | null
+          request_id: string | null
+          resource_id: string | null
+          resource_type: string | null
+          tenant_id: string | null
+          ts: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          attributes?: Json
+          decision: Database["public"]["Enums"]["authz_effect"]
+          hash: string
+          id?: number
+          latency_ms?: number | null
+          matched_policy_ids?: string[]
+          matched_role_ids?: string[]
+          prev_hash?: string | null
+          reason?: string | null
+          request_id?: string | null
+          resource_id?: string | null
+          resource_type?: string | null
+          tenant_id?: string | null
+          ts?: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          attributes?: Json
+          decision?: Database["public"]["Enums"]["authz_effect"]
+          hash?: string
+          id?: number
+          latency_ms?: number | null
+          matched_policy_ids?: string[]
+          matched_role_ids?: string[]
+          prev_hash?: string | null
+          reason?: string | null
+          request_id?: string | null
+          resource_id?: string | null
+          resource_type?: string | null
+          tenant_id?: string | null
+          ts?: string
+        }
+        Relationships: []
+      }
+      authz_effective_permissions: {
+        Row: {
+          condition: Json | null
+          id: string
+          org_id: string | null
+          permission_key: string
+          principal_id: string
+          refreshed_at: string
+          scope_id: string | null
+          scope_type: Database["public"]["Enums"]["authz_scope_type"]
+          source_binding_id: string | null
+          source_role_id: string | null
+        }
+        Insert: {
+          condition?: Json | null
+          id?: string
+          org_id?: string | null
+          permission_key: string
+          principal_id: string
+          refreshed_at?: string
+          scope_id?: string | null
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          source_binding_id?: string | null
+          source_role_id?: string | null
+        }
+        Update: {
+          condition?: Json | null
+          id?: string
+          org_id?: string | null
+          permission_key?: string
+          principal_id?: string
+          refreshed_at?: string
+          scope_id?: string | null
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          source_binding_id?: string | null
+          source_role_id?: string | null
+        }
+        Relationships: []
+      }
+      authz_ownership_grants: {
+        Row: {
+          created_at: string
+          granted_by: string | null
+          id: string
+          org_id: string | null
+          principal_id: string
+          resource_id: string
+          resource_type: string
+          revoked_at: string | null
+          role: Database["public"]["Enums"]["authz_ownership_role"]
+          updated_at: string
+          valid_until: string | null
+        }
+        Insert: {
+          created_at?: string
+          granted_by?: string | null
+          id?: string
+          org_id?: string | null
+          principal_id: string
+          resource_id: string
+          resource_type: string
+          revoked_at?: string | null
+          role: Database["public"]["Enums"]["authz_ownership_role"]
+          updated_at?: string
+          valid_until?: string | null
+        }
+        Update: {
+          created_at?: string
+          granted_by?: string | null
+          id?: string
+          org_id?: string | null
+          principal_id?: string
+          resource_id?: string
+          resource_type?: string
+          revoked_at?: string | null
+          role?: Database["public"]["Enums"]["authz_ownership_role"]
+          updated_at?: string
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authz_ownership_grants_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authz_permissions: {
+        Row: {
+          action: string
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          is_dangerous: boolean
+          is_wildcard: boolean
+          key: string
+          resource: string
+          updated_at: string
+        }
+        Insert: {
+          action: string
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_dangerous?: boolean
+          is_wildcard?: boolean
+          key: string
+          resource: string
+          updated_at?: string
+        }
+        Update: {
+          action?: string
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_dangerous?: boolean
+          is_wildcard?: boolean
+          key?: string
+          resource?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      authz_policies: {
+        Row: {
+          action_match: Json
+          condition: Json | null
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          effect: Database["public"]["Enums"]["authz_effect"]
+          enabled: boolean
+          id: string
+          key: string
+          metadata: Json
+          name: string
+          org_id: string | null
+          priority: number
+          resource_match: Json
+          scope_type: Database["public"]["Enums"]["authz_scope_type"]
+          subject_match: Json
+          updated_at: string
+          updated_by: string | null
+          valid_from: string | null
+          valid_until: string | null
+          version: number
+        }
+        Insert: {
+          action_match?: Json
+          condition?: Json | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          effect?: Database["public"]["Enums"]["authz_effect"]
+          enabled?: boolean
+          id?: string
+          key: string
+          metadata?: Json
+          name: string
+          org_id?: string | null
+          priority?: number
+          resource_match?: Json
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          subject_match?: Json
+          updated_at?: string
+          updated_by?: string | null
+          valid_from?: string | null
+          valid_until?: string | null
+          version?: number
+        }
+        Update: {
+          action_match?: Json
+          condition?: Json | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          effect?: Database["public"]["Enums"]["authz_effect"]
+          enabled?: boolean
+          id?: string
+          key?: string
+          metadata?: Json
+          name?: string
+          org_id?: string | null
+          priority?: number
+          resource_match?: Json
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          subject_match?: Json
+          updated_at?: string
+          updated_by?: string | null
+          valid_from?: string | null
+          valid_until?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authz_policies_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authz_resource_attributes: {
+        Row: {
+          attributes: Json
+          classification: Database["public"]["Enums"]["authz_classification"]
+          created_at: string
+          id: string
+          org_id: string | null
+          owner_id: string | null
+          resource_id: string
+          resource_type: string
+          sensitivity: number
+          tags: string[]
+          updated_at: string
+          visibility: string
+        }
+        Insert: {
+          attributes?: Json
+          classification?: Database["public"]["Enums"]["authz_classification"]
+          created_at?: string
+          id?: string
+          org_id?: string | null
+          owner_id?: string | null
+          resource_id: string
+          resource_type: string
+          sensitivity?: number
+          tags?: string[]
+          updated_at?: string
+          visibility?: string
+        }
+        Update: {
+          attributes?: Json
+          classification?: Database["public"]["Enums"]["authz_classification"]
+          created_at?: string
+          id?: string
+          org_id?: string | null
+          owner_id?: string | null
+          resource_id?: string
+          resource_type?: string
+          sensitivity?: number
+          tags?: string[]
+          updated_at?: string
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authz_resource_attributes_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authz_role_bindings: {
+        Row: {
+          assigned_by: string | null
+          created_at: string
+          id: string
+          justification: string | null
+          metadata: Json
+          org_id: string | null
+          principal_id: string
+          principal_type: Database["public"]["Enums"]["authz_principal_type"]
+          revoked_at: string | null
+          revoked_by: string | null
+          role_id: string
+          scope_id: string | null
+          scope_type: Database["public"]["Enums"]["authz_scope_type"]
+          updated_at: string
+          valid_from: string
+          valid_until: string | null
+        }
+        Insert: {
+          assigned_by?: string | null
+          created_at?: string
+          id?: string
+          justification?: string | null
+          metadata?: Json
+          org_id?: string | null
+          principal_id: string
+          principal_type?: Database["public"]["Enums"]["authz_principal_type"]
+          revoked_at?: string | null
+          revoked_by?: string | null
+          role_id: string
+          scope_id?: string | null
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          updated_at?: string
+          valid_from?: string
+          valid_until?: string | null
+        }
+        Update: {
+          assigned_by?: string | null
+          created_at?: string
+          id?: string
+          justification?: string | null
+          metadata?: Json
+          org_id?: string | null
+          principal_id?: string
+          principal_type?: Database["public"]["Enums"]["authz_principal_type"]
+          revoked_at?: string | null
+          revoked_by?: string | null
+          role_id?: string
+          scope_id?: string | null
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          updated_at?: string
+          valid_from?: string
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authz_role_bindings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authz_role_bindings_role_id_fkey"
+            columns: ["role_id"]
+            isOneToOne: false
+            referencedRelation: "authz_roles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authz_role_conflicts: {
+        Row: {
+          created_at: string
+          id: string
+          reason: string
+          role_a_id: string
+          role_b_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reason: string
+          role_a_id: string
+          role_b_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reason?: string
+          role_a_id?: string
+          role_b_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authz_role_conflicts_role_a_id_fkey"
+            columns: ["role_a_id"]
+            isOneToOne: false
+            referencedRelation: "authz_roles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authz_role_conflicts_role_b_id_fkey"
+            columns: ["role_b_id"]
+            isOneToOne: false
+            referencedRelation: "authz_roles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authz_role_permissions: {
+        Row: {
+          condition: Json | null
+          created_at: string
+          id: string
+          permission_id: string
+          role_id: string
+        }
+        Insert: {
+          condition?: Json | null
+          created_at?: string
+          id?: string
+          permission_id: string
+          role_id: string
+        }
+        Update: {
+          condition?: Json | null
+          created_at?: string
+          id?: string
+          permission_id?: string
+          role_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authz_role_permissions_permission_id_fkey"
+            columns: ["permission_id"]
+            isOneToOne: false
+            referencedRelation: "authz_permissions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authz_role_permissions_role_id_fkey"
+            columns: ["role_id"]
+            isOneToOne: false
+            referencedRelation: "authz_roles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authz_roles: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          id: string
+          is_system: boolean
+          is_template: boolean
+          key: string
+          metadata: Json
+          name: string
+          org_id: string | null
+          parent_role_id: string | null
+          scope_type: Database["public"]["Enums"]["authz_scope_type"]
+          updated_at: string
+          updated_by: string | null
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_system?: boolean
+          is_template?: boolean
+          key: string
+          metadata?: Json
+          name: string
+          org_id?: string | null
+          parent_role_id?: string | null
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_system?: boolean
+          is_template?: boolean
+          key?: string
+          metadata?: Json
+          name?: string
+          org_id?: string | null
+          parent_role_id?: string | null
+          scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authz_roles_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authz_roles_parent_role_id_fkey"
+            columns: ["parent_role_id"]
+            isOneToOne: false
+            referencedRelation: "authz_roles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       badges: {
         Row: {
           created_at: string
@@ -6143,6 +6784,31 @@ export type Database = {
         Args: { _older_than_days?: number }
         Returns: number
       }
+      authz_assign_role: {
+        Args: {
+          _justification?: string
+          _org_id?: string
+          _principal: string
+          _role_id: string
+          _scope_id?: string
+          _scope_type?: Database["public"]["Enums"]["authz_scope_type"]
+          _valid_until?: string
+        }
+        Returns: string
+      }
+      authz_has_permission: {
+        Args: { _ctx?: Json; _perm: string; _resource?: Json; _user: string }
+        Returns: boolean
+      }
+      authz_list_permissions: {
+        Args: { _scope?: Json; _user: string }
+        Returns: string[]
+      }
+      authz_rebuild_effective_permissions: {
+        Args: { _principal: string }
+        Returns: number
+      }
+      authz_revoke_role: { Args: { _binding_id: string }; Returns: boolean }
       check_rate_limit: {
         Args: { _bucket: string; _limit: number; _window_seconds?: number }
         Returns: boolean
@@ -6667,6 +7333,34 @@ export type Database = {
         | "ai_manager"
         | "premium_user"
         | "enterprise"
+      authz_break_glass_status:
+        | "requested"
+        | "approved"
+        | "active"
+        | "expired"
+        | "revoked"
+        | "denied"
+      authz_classification:
+        | "public"
+        | "internal"
+        | "confidential"
+        | "restricted"
+        | "secret"
+      authz_effect: "allow" | "deny"
+      authz_ownership_role:
+        | "owner"
+        | "co_owner"
+        | "editor"
+        | "viewer"
+        | "delegate"
+      authz_principal_type: "user" | "group" | "service_account"
+      authz_scope_type:
+        | "global"
+        | "org"
+        | "workspace"
+        | "team"
+        | "department"
+        | "resource"
       org_role: "owner" | "editor" | "viewer" | "admin" | "member"
       search_doc_kind:
         | "tool"
@@ -6817,6 +7511,38 @@ export const Constants = {
         "ai_manager",
         "premium_user",
         "enterprise",
+      ],
+      authz_break_glass_status: [
+        "requested",
+        "approved",
+        "active",
+        "expired",
+        "revoked",
+        "denied",
+      ],
+      authz_classification: [
+        "public",
+        "internal",
+        "confidential",
+        "restricted",
+        "secret",
+      ],
+      authz_effect: ["allow", "deny"],
+      authz_ownership_role: [
+        "owner",
+        "co_owner",
+        "editor",
+        "viewer",
+        "delegate",
+      ],
+      authz_principal_type: ["user", "group", "service_account"],
+      authz_scope_type: [
+        "global",
+        "org",
+        "workspace",
+        "team",
+        "department",
+        "resource",
       ],
       org_role: ["owner", "editor", "viewer", "admin", "member"],
       search_doc_kind: [
