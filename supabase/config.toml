@@ -38,3 +38,9 @@ verify_jwt = false
 
 [functions.invitation-accept]
 verify_jwt = false
+
+[functions.scim-v2]
+verify_jwt = false
+
+[functions.scim-tokens]
+verify_jwt = false

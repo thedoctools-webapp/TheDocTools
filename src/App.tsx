@@ -424,6 +424,7 @@ const DirectoryTeams = lazy(() => import("./pages/admin/directory/TeamsPage"));
 const DirectoryDepartments = lazy(() => import("./pages/admin/directory/DepartmentsPage"));
 const DirectoryInvitations = lazy(() => import("./pages/admin/directory/InvitationsPage"));
 const DirectoryAudit = lazy(() => import("./pages/admin/directory/AuditPage"));
+const DirectoryScim = lazy(() => import("./pages/admin/directory/ScimPage"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 
 
@@ -1116,6 +1117,7 @@ const App = () => (
                 <Route path="orgs/:orgId/teams" element={<DirectoryTeams />} />
                 <Route path="orgs/:orgId/departments" element={<DirectoryDepartments />} />
                 <Route path="orgs/:orgId/invitations" element={<DirectoryInvitations />} />
+                <Route path="orgs/:orgId/scim" element={<DirectoryScim />} />
                 <Route path="orgs/:orgId/audit" element={<DirectoryAudit />} />
               </Route>
               <Route path="*" element={<NotFound />} />
