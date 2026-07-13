@@ -551,6 +551,42 @@ export type Database = {
         }
         Relationships: []
       }
+      billing_webhook_events: {
+        Row: {
+          event_id: string
+          event_type: string
+          id: string
+          payload: Json
+          process_error: string | null
+          processed_at: string | null
+          provider: string
+          received_at: string
+          signature: string | null
+        }
+        Insert: {
+          event_id: string
+          event_type: string
+          id?: string
+          payload: Json
+          process_error?: string | null
+          processed_at?: string | null
+          provider: string
+          received_at?: string
+          signature?: string | null
+        }
+        Update: {
+          event_id?: string
+          event_type?: string
+          id?: string
+          payload?: Json
+          process_error?: string | null
+          processed_at?: string | null
+          provider?: string
+          received_at?: string
+          signature?: string | null
+        }
+        Relationships: []
+      }
       blog_authors: {
         Row: {
           avatar_url: string | null
@@ -1417,6 +1453,116 @@ export type Database = {
           level?: string
           status?: string
           tool_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      coupon_redemptions: {
+        Row: {
+          coupon_id: string
+          id: string
+          invoice_id: string | null
+          redeemed_at: string
+          subscription_id: string | null
+          user_id: string | null
+          workspace_id: string | null
+        }
+        Insert: {
+          coupon_id: string
+          id?: string
+          invoice_id?: string | null
+          redeemed_at?: string
+          subscription_id?: string | null
+          user_id?: string | null
+          workspace_id?: string | null
+        }
+        Update: {
+          coupon_id?: string
+          id?: string
+          invoice_id?: string | null
+          redeemed_at?: string
+          subscription_id?: string | null
+          user_id?: string | null
+          workspace_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupon_redemptions_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupons: {
+        Row: {
+          active: boolean
+          amount_off_cents: number | null
+          code: string
+          created_at: string
+          currency: string | null
+          duration: string
+          duration_in_months: number | null
+          expires_at: string | null
+          id: string
+          max_redemptions: number | null
+          name: string | null
+          percent_off: number | null
+          redemptions: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          amount_off_cents?: number | null
+          code: string
+          created_at?: string
+          currency?: string | null
+          duration?: string
+          duration_in_months?: number | null
+          expires_at?: string | null
+          id?: string
+          max_redemptions?: number | null
+          name?: string | null
+          percent_off?: number | null
+          redemptions?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          amount_off_cents?: number | null
+          code?: string
+          created_at?: string
+          currency?: string | null
+          duration?: string
+          duration_in_months?: number | null
+          expires_at?: string | null
+          id?: string
+          max_redemptions?: number | null
+          name?: string | null
+          percent_off?: number | null
+          redemptions?: number
           updated_at?: string
         }
         Relationships: []
@@ -2594,6 +2740,81 @@ export type Database = {
         }
         Relationships: []
       }
+      invoices: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          currency: string
+          external_id: string | null
+          hosted_url: string | null
+          id: string
+          issued_at: string | null
+          metadata: Json
+          number: string | null
+          paid_at: string | null
+          pdf_url: string | null
+          provider: string
+          status: string
+          subscription_id: string | null
+          updated_at: string
+          user_id: string | null
+          workspace_id: string | null
+        }
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          currency?: string
+          external_id?: string | null
+          hosted_url?: string | null
+          id?: string
+          issued_at?: string | null
+          metadata?: Json
+          number?: string | null
+          paid_at?: string | null
+          pdf_url?: string | null
+          provider: string
+          status: string
+          subscription_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+          workspace_id?: string | null
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          currency?: string
+          external_id?: string | null
+          hosted_url?: string | null
+          id?: string
+          issued_at?: string | null
+          metadata?: Json
+          number?: string | null
+          paid_at?: string | null
+          pdf_url?: string | null
+          provider?: string
+          status?: string
+          subscription_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+          workspace_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       legal_holds: {
         Row: {
           citation: string | null
@@ -3364,6 +3585,54 @@ export type Database = {
         }
         Relationships: []
       }
+      plans: {
+        Row: {
+          code: string
+          created_at: string
+          credits_included: number
+          currency: string
+          description: string | null
+          features: Json
+          id: string
+          interval: string
+          is_active: boolean
+          name: string
+          price_cents: number
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          credits_included?: number
+          currency?: string
+          description?: string | null
+          features?: Json
+          id?: string
+          interval?: string
+          is_active?: boolean
+          name: string
+          price_cents?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          credits_included?: number
+          currency?: string
+          description?: string | null
+          features?: Json
+          id?: string
+          interval?: string
+          is_active?: boolean
+          name?: string
+          price_cents?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       platform_config_audit_log: {
         Row: {
           action: string
@@ -4071,6 +4340,75 @@ export type Database = {
           website?: string | null
         }
         Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          cancel_at: string | null
+          canceled_at: string | null
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string | null
+          external_id: string | null
+          id: string
+          metadata: Json
+          plan_id: string
+          provider: string
+          status: string
+          trial_end: string | null
+          updated_at: string
+          user_id: string | null
+          workspace_id: string | null
+        }
+        Insert: {
+          cancel_at?: string | null
+          canceled_at?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          external_id?: string | null
+          id?: string
+          metadata?: Json
+          plan_id: string
+          provider: string
+          status?: string
+          trial_end?: string | null
+          updated_at?: string
+          user_id?: string | null
+          workspace_id?: string | null
+        }
+        Update: {
+          cancel_at?: string | null
+          canceled_at?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          external_id?: string | null
+          id?: string
+          metadata?: Json
+          plan_id?: string
+          provider?: string
+          status?: string
+          trial_end?: string | null
+          updated_at?: string
+          user_id?: string | null
+          workspace_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscriptions_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       tags: {
         Row: {
@@ -5287,6 +5625,15 @@ export type Database = {
           total_pretty: string
         }[]
       }
+      debit_ai_credits: {
+        Args: {
+          _amount: number
+          _reason: string
+          _ref_id?: string
+          _user_id: string
+        }
+        Returns: number
+      }
       emit_service_event: {
         Args: {
           _actor_id?: string
@@ -5342,6 +5689,15 @@ export type Database = {
           status: string
           workspace_id: string
         }[]
+      }
+      grant_ai_credits: {
+        Args: {
+          _amount: number
+          _reason: string
+          _ref_id?: string
+          _user_id: string
+        }
+        Returns: number
       }
       has_api_scope: {
         Args: { _key_id: string; _slug: string }
