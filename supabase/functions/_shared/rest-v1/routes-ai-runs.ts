@@ -47,7 +47,7 @@ export async function handleListAIRuns(url: URL, caller: Caller) {
   }
   const { data, error } = await q;
   if (error) throw new ServiceException({ code: "internal", message: error.message });
-  const rows = (data ?? []) as Array<Record<string, unknown>>;
+  const rows = ((data ?? []) as unknown) as Array<Record<string, unknown>>;
   const hasMore = rows.length > limit;
   const page = hasMore ? rows.slice(0, limit) : rows;
   const last = page.at(-1);
@@ -80,12 +80,13 @@ export async function handleGetAIRun(id: string, url: URL, caller: Caller) {
   if (error) throw new ServiceException({ code: "internal", message: error.message });
   if (!data) throw new ServiceException({ code: "not_found", message: `AI run '${id}' not found` });
 
+  const row = (data as unknown) as Record<string, unknown>;
   // Strip input/output when retain=false, even if the caller asked for them.
   // This enforces the privacy invariant server-side, not just in the client.
-  if (!data.retain) {
-    for (const k of SENSITIVE_FIELDS) delete (data as Record<string, unknown>)[k];
+  if (!row.retain) {
+    for (const k of SENSITIVE_FIELDS) delete row[k];
   }
-  return data;
+  return row;
 }
 
 export function matchAIRunPath(path: string): string | null {
