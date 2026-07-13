@@ -111,7 +111,13 @@ export default function WebhooksPage() {
   const submit = async () => {
     if (!/^https:\/\//i.test(url) || selected.length === 0) return;
     try {
-      const res = await create.mutateAsync({ url, events: selected, description: desc || null });
+      const res = await create.mutateAsync({
+        url,
+        events: selected,
+        description: desc || null,
+        digest_mode: digestMode,
+        digest_topics: digestMode === "immediate" ? [] : digestTopics,
+      });
       setIssued({ secret: res.secret });
     } catch (err) {
       toast({
