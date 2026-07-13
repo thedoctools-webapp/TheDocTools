@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useParams } from "react-router-dom";
-import { Building2, Users, Layers, Network, Mail, ScrollText, Home } from "lucide-react";
+import { Building2, Users, Layers, Network, Mail, ScrollText, Home, KeyRound } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
