@@ -6181,7 +6181,7 @@ export type Database = {
         | "ai_manager"
         | "premium_user"
         | "enterprise"
-      org_role: "owner" | "editor" | "viewer"
+      org_role: "owner" | "editor" | "viewer" | "admin" | "member"
       search_doc_kind:
         | "tool"
         | "blog_post"
@@ -6332,7 +6332,7 @@ export const Constants = {
         "premium_user",
         "enterprise",
       ],
-      org_role: ["owner", "editor", "viewer"],
+      org_role: ["owner", "editor", "viewer", "admin", "member"],
       search_doc_kind: [
         "tool",
         "blog_post",
