@@ -399,6 +399,7 @@ const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
 const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
 const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
+const AdminDlq = lazy(() => import("./pages/admin/AdminDlq"));
 const Credits = lazy(() => import("./pages/Credits"));
 
 
@@ -1057,6 +1058,7 @@ const App = () => (
               <Route path="/pipelines" element={<ProtectedRoute><Pipelines /></ProtectedRoute>} />
               <Route path="/pipelines/:id" element={<ProtectedRoute><PipelineDetail /></ProtectedRoute>} />
               <Route path="/admin/webhooks" element={<AdminRoute><WebhooksAdmin /></AdminRoute>} />
+              <Route path="/admin/dlq" element={<AdminRoute><AdminDlq /></AdminRoute>} />
               <Route path="/pricing/enterprise" element={<EnterpriseQuote />} />
               <Route path="/admin/quotes" element={<AdminRoute><QuotesAdmin /></AdminRoute>} />
               

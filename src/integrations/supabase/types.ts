@@ -2063,6 +2063,39 @@ export type Database = {
         }
         Relationships: []
       }
+      event_catalog: {
+        Row: {
+          created_at: string
+          description: string | null
+          event_name: string
+          producer: string | null
+          schema: Json
+          status: string
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          event_name: string
+          producer?: string | null
+          schema?: Json
+          status?: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          event_name?: string
+          producer?: string | null
+          schema?: Json
+          status?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
       evidence_artifacts: {
         Row: {
           artifact_type: string
@@ -3188,6 +3221,7 @@ export type Database = {
           max_attempts: number
           next_attempt_at: string
           payload: Json
+          schema_version: number
           status: string
           topic: string
           updated_at: string
@@ -3204,6 +3238,7 @@ export type Database = {
           max_attempts?: number
           next_attempt_at?: string
           payload?: Json
+          schema_version?: number
           status?: string
           topic: string
           updated_at?: string
@@ -3220,6 +3255,7 @@ export type Database = {
           max_attempts?: number
           next_attempt_at?: string
           payload?: Json
+          schema_version?: number
           status?: string
           topic?: string
           updated_at?: string
@@ -5054,6 +5090,20 @@ export type Database = {
           },
         ]
       }
+      dead_letter_events: {
+        Row: {
+          attempts: number | null
+          created_at: string | null
+          id: string | null
+          last_error: string | null
+          last_failed_at: string | null
+          max_attempts: number | null
+          name: string | null
+          source: string | null
+          version: number | null
+        }
+        Relationships: []
+      }
       listing_review_stats: {
         Row: {
           avg_rating: number | null
@@ -5180,6 +5230,7 @@ export type Database = {
           max_attempts: number
           next_attempt_at: string
           payload: Json
+          schema_version: number
           status: string
           topic: string
           updated_at: string
@@ -5441,6 +5492,56 @@ export type Database = {
         Returns: string
       }
       redeem_referral: { Args: { _code: string }; Returns: Json }
+      redrive_outbox_event: {
+        Args: { _id: string }
+        Returns: {
+          aggregate_id: string | null
+          aggregate_type: string | null
+          attempts: number
+          created_at: string
+          dispatched_at: string | null
+          id: string
+          last_error: string | null
+          max_attempts: number
+          next_attempt_at: string
+          payload: Json
+          schema_version: number
+          status: string
+          topic: string
+          updated_at: string
+          workspace_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "outbox_events"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      redrive_webhook_delivery: {
+        Args: { _id: string }
+        Returns: {
+          attempts: number
+          created_at: string
+          delivered_at: string | null
+          event: string
+          id: string
+          last_error: string | null
+          max_attempts: number
+          next_retry_at: string | null
+          payload: Json
+          response_body: string | null
+          response_status: number | null
+          status: string
+          webhook_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "webhook_deliveries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       replay_webhook_delivery: {
         Args: { _actor?: string; _id: string }
         Returns: {

@@ -1,0 +1,1 @@
+ALTER VIEW public.dead_letter_events SET (security_invoker = true);
