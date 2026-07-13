@@ -409,6 +409,9 @@ const OrgMembers = lazy(() => import("./pages/OrgMembers"));
 const MarketplaceModeration = lazy(() => import("./pages/admin/MarketplaceModeration"));
 const FeatureFlagsAdmin = lazy(() => import("./pages/admin/FeatureFlagsAdmin"));
 const AuditLogsAdmin = lazy(() => import("./pages/admin/AuditLogsAdmin"));
+const BugReports = lazy(() => import("./pages/BugReports"));
+const BugReportsAdmin = lazy(() => import("./pages/admin/BugReportsAdmin"));
+const FeatureRequests = lazy(() => import("./pages/FeatureRequests"));
 
 
 // Expansion tools - lazy imports
@@ -1085,6 +1088,9 @@ const App = () => (
               <Route path="/admin/marketplace" element={<AdminRoute><MarketplaceModeration /></AdminRoute>} />
               <Route path="/admin/feature-flags" element={<AdminRoute><FeatureFlagsAdmin /></AdminRoute>} />
               <Route path="/admin/audit-logs" element={<AdminRoute><AuditLogsAdmin /></AdminRoute>} />
+              <Route path="/bugs" element={<BugReports />} />
+              <Route path="/feature-requests" element={<FeatureRequests />} />
+              <Route path="/admin/bugs" element={<AdminRoute><BugReportsAdmin /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
