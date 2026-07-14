@@ -6784,6 +6784,19 @@ export type Database = {
         Args: { _older_than_days?: number }
         Returns: number
       }
+      authz_active_break_glass: {
+        Args: never
+        Returns: {
+          created_at: string
+          expires_at: string
+          granted_by: string
+          id: string
+          reason: string
+          scope_id: string
+          scope_type: string
+          user_id: string
+        }[]
+      }
       authz_assign_role: {
         Args: {
           _justification?: string
@@ -6809,6 +6822,32 @@ export type Database = {
       authz_list_permissions: {
         Args: { _scope?: Json; _user: string }
         Returns: string[]
+      }
+      authz_metrics_can_view: { Args: never; Returns: boolean }
+      authz_metrics_daily_timeseries: {
+        Args: { _days?: number }
+        Returns: {
+          day: string
+          denies: number
+          permits: number
+        }[]
+      }
+      authz_metrics_summary: { Args: never; Returns: Json }
+      authz_metrics_top_actors: {
+        Args: { _limit?: number }
+        Returns: {
+          actor_id: string
+          decisions: number
+          denies: number
+        }[]
+      }
+      authz_metrics_top_denies: {
+        Args: { _limit?: number }
+        Returns: {
+          deny_count: number
+          last_seen: string
+          permission: string
+        }[]
       }
       authz_prune_decision_cache: { Args: never; Returns: number }
       authz_prune_decision_log: {
