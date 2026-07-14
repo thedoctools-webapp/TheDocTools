@@ -372,6 +372,7 @@ const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Profile = lazy(() => import("./pages/Profile"));
 const MyReviews = lazy(() => import("./pages/MyReviews"));
+const MyHub = lazy(() => import("./pages/MyHub"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
