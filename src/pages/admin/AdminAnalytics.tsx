@@ -57,15 +57,108 @@ export default function AdminAnalytics() {
         </Card>
       )}
 
-      <div className="grid gap-4 md:grid-cols-4 mb-6">
-        <Kpi label="Executions" value={totals?.executions ?? 0} icon={<Zap className="h-4 w-4" />} loading={isLoading} />
-        <Kpi label="Success rate" value={`${successRatePct}%`} icon={<TrendingUp className="h-4 w-4" />} loading={isLoading} />
-        <Kpi label="Failures" value={totals?.failures ?? 0} icon={<AlertTriangle className="h-4 w-4" />} loading={isLoading} tone={totals && totals.failures > 0 ? "warn" : "default"} />
-        <Kpi label="Credits consumed" value={totals?.credits ?? 0} icon={<Users className="h-4 w-4" />} loading={isLoading} />
+      <Tabs defaultValue="tools" className="space-y-6">
+        <TabsList>
+          <TabsTrigger value="tools"><Zap className="h-4 w-4 mr-2" />Tools</TabsTrigger>
+          <TabsTrigger value="marketplace"><Package className="h-4 w-4 mr-2" />Marketplace</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="tools" className="space-y-6">
+          <div className="grid gap-4 md:grid-cols-4">
+            <Kpi label="Executions" value={totals?.executions ?? 0} icon={<Zap className="h-4 w-4" />} loading={isLoading} />
+            <Kpi label="Success rate" value={`${successRatePct}%`} icon={<TrendingUp className="h-4 w-4" />} loading={isLoading} />
+            <Kpi label="Failures" value={totals?.failures ?? 0} icon={<AlertTriangle className="h-4 w-4" />} loading={isLoading} tone={totals && totals.failures > 0 ? "warn" : "default"} />
+            <Kpi label="Credits consumed" value={totals?.credits ?? 0} icon={<Users className="h-4 w-4" />} loading={isLoading} />
+          </div>
+
+          <Card>
+            <CardHeader><CardTitle>Executions over time</CardTitle></CardHeader>
+            <CardContent className="h-72">
+              {isLoading ? (
+                <Skeleton className="h-full w-full" />
+              ) : (
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={data?.timeseries ?? []}>
+                    <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+                    <XAxis dataKey="day" tick={{ fontSize: 12 }} />
+                    <YAxis tick={{ fontSize: 12 }} />
+                    <Tooltip />
+                    <Legend />
+                    <Line type="monotone" dataKey="executions" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="successes" stroke="hsl(var(--chart-2, 142 76% 36%))" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="failures" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader><CardTitle>Top tools</CardTitle></CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <div className="space-y-2">
+                  {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}
+                </div>
+              ) : (data?.rows ?? []).length === 0 ? (
+                <p className="text-sm text-muted-foreground">No rollup data yet. Click "Refresh rollup" to aggregate recent runs.</p>
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Tool</TableHead>
+                      <TableHead className="text-right">Executions</TableHead>
+                      <TableHead className="text-right">Success</TableHead>
+                      <TableHead className="text-right">Failures</TableHead>
+                      <TableHead className="text-right">Unique users</TableHead>
+                      <TableHead className="text-right">P95 latency</TableHead>
+                      <TableHead className="text-right">Credits</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {data!.rows.slice(0, 50).map((r) => (
+                      <TableRow key={r.tool_id}>
+                        <TableCell className="font-medium">{r.tool_title}</TableCell>
+                        <TableCell className="text-right">{r.executions.toLocaleString()}</TableCell>
+                        <TableCell className="text-right">{r.successes.toLocaleString()}</TableCell>
+                        <TableCell className="text-right">{r.failures.toLocaleString()}</TableCell>
+                        <TableCell className="text-right">{r.unique_users.toLocaleString()}</TableCell>
+                        <TableCell className="text-right">{r.avg_p95_latency_ms} ms</TableCell>
+                        <TableCell className="text-right">{r.credits_consumed.toLocaleString()}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="marketplace">
+          <MarketplaceInstallsPanel days={days} />
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+
+function MarketplaceInstallsPanel({ days }: { days: number }) {
+  const { data, isLoading, error } = useMarketplaceInstallAnalytics(days);
+  return (
+    <div className="space-y-6">
+      {error && (
+        <Card className="border-destructive">
+          <CardContent className="pt-6 text-destructive">Failed to load installs: {(error as Error).message}</CardContent>
+        </Card>
+      )}
+      <div className="grid gap-4 md:grid-cols-3">
+        <Kpi label="Total installs" value={data?.totals.installs ?? 0} icon={<Package className="h-4 w-4" />} loading={isLoading} />
+        <Kpi label="Listings installed" value={data?.totals.listings ?? 0} icon={<Zap className="h-4 w-4" />} loading={isLoading} />
+        <Kpi label="Window" value={`${days} days`} icon={<TrendingUp className="h-4 w-4" />} loading={isLoading} />
       </div>
 
-      <Card className="mb-6">
-        <CardHeader><CardTitle>Executions over time</CardTitle></CardHeader>
+      <Card>
+        <CardHeader><CardTitle>Installs over time</CardTitle></CardHeader>
         <CardContent className="h-72">
           {isLoading ? (
             <Skeleton className="h-full w-full" />
@@ -76,10 +169,7 @@ export default function AdminAnalytics() {
                 <XAxis dataKey="day" tick={{ fontSize: 12 }} />
                 <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip />
-                <Legend />
-                <Line type="monotone" dataKey="executions" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="successes" stroke="hsl(var(--chart-2, 142 76% 36%))" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="failures" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="installs" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           )}
@@ -87,37 +177,29 @@ export default function AdminAnalytics() {
       </Card>
 
       <Card>
-        <CardHeader><CardTitle>Top tools</CardTitle></CardHeader>
+        <CardHeader><CardTitle>Top listings</CardTitle></CardHeader>
         <CardContent>
           {isLoading ? (
             <div className="space-y-2">
               {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}
             </div>
-          ) : (data?.rows ?? []).length === 0 ? (
-            <p className="text-sm text-muted-foreground">No rollup data yet. Click "Refresh rollup" to aggregate recent runs.</p>
+          ) : (data?.listings ?? []).length === 0 ? (
+            <p className="text-sm text-muted-foreground">No installs in this window.</p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Tool</TableHead>
-                  <TableHead className="text-right">Executions</TableHead>
-                  <TableHead className="text-right">Success</TableHead>
-                  <TableHead className="text-right">Failures</TableHead>
-                  <TableHead className="text-right">Unique users</TableHead>
-                  <TableHead className="text-right">P95 latency</TableHead>
-                  <TableHead className="text-right">Credits</TableHead>
+                  <TableHead>Listing</TableHead>
+                  <TableHead className="text-right">Installs</TableHead>
+                  <TableHead className="text-right">Unique workspaces</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {data!.rows.slice(0, 50).map((r) => (
-                  <TableRow key={r.tool_id}>
-                    <TableCell className="font-medium">{r.tool_title}</TableCell>
-                    <TableCell className="text-right">{r.executions.toLocaleString()}</TableCell>
-                    <TableCell className="text-right">{r.successes.toLocaleString()}</TableCell>
-                    <TableCell className="text-right">{r.failures.toLocaleString()}</TableCell>
-                    <TableCell className="text-right">{r.unique_users.toLocaleString()}</TableCell>
-                    <TableCell className="text-right">{r.avg_p95_latency_ms} ms</TableCell>
-                    <TableCell className="text-right">{r.credits_consumed.toLocaleString()}</TableCell>
+                {data!.listings.slice(0, 50).map((r) => (
+                  <TableRow key={r.listing_id}>
+                    <TableCell className="font-medium">{r.title}</TableCell>
+                    <TableCell className="text-right">{r.installs.toLocaleString()}</TableCell>
+                    <TableCell className="text-right">{r.unique_workspaces.toLocaleString()}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
