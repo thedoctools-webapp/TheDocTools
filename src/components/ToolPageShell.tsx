@@ -72,6 +72,9 @@ const ToolPageShell = ({
 
       {children}
 
+      <ToolFeedback />
+
+
       {suggestions.length > 0 && (
         <section aria-labelledby="next-tools" className="mt-12 border-t pt-8">
           <h2 id="next-tools" className="font-display text-sm font-semibold uppercase tracking-wide text-muted-foreground">
