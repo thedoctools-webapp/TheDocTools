@@ -160,7 +160,7 @@ export function usePublicTools(filters: ToolDiscoveryFilters = {}) {
     queryKey: ["public-tools", filters],
     queryFn: async (): Promise<PublicTool[]> => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      let q: any = supabase
+      let q: any = (supabase as any)
         .from("tools")
         .select(
           "id, slug, title, description, category_id, icon_name, hero_image_url, is_featured, updated_at",
