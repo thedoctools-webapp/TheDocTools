@@ -1125,6 +1125,7 @@ const App = () => (
                 <Route path="orgs/:orgId/audit" element={<DirectoryAudit />} />
               </Route>
               <Route path="/admin/authz" element={<AdminRoute><AuthzAdmin /></AdminRoute>} />
+              <Route path="/admin/tools" element={<AdminRoute><AdminToolCatalog /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
