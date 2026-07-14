@@ -121,3 +121,78 @@ export function useAuthzSimulate() {
     },
   });
 }
+
+// Wave 6 | Observability hooks
+export function useAuthzMetricsSummary() {
+  return useQuery({
+    queryKey: ["authz", "metrics", "summary"],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("authz_metrics_summary");
+      if (error) throw error;
+      return data as {
+        window_24h: { total: number; permit: number; deny: number; avg_latency_ms: number };
+        window_7d: { total: number; permit: number; deny: number; avg_latency_ms: number };
+        cache_entries: number;
+        active_bindings: number;
+        active_break_glass: number;
+        policies_enabled: number;
+      };
+    },
+    refetchInterval: 30_000,
+  });
+}
+
+export function useAuthzTopDenies(limit = 10) {
+  return useQuery({
+    queryKey: ["authz", "metrics", "top-denies", limit],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("authz_metrics_top_denies", { _limit: limit });
+      if (error) throw error;
+      return (data ?? []) as Array<{ permission: string; deny_count: number; last_seen: string }>;
+    },
+  });
+}
+
+export function useAuthzTopActors(limit = 10) {
+  return useQuery({
+    queryKey: ["authz", "metrics", "top-actors", limit],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("authz_metrics_top_actors", { _limit: limit });
+      if (error) throw error;
+      return (data ?? []) as Array<{ actor_id: string; decisions: number; denies: number }>;
+    },
+  });
+}
+
+export function useAuthzDailyTimeseries(days = 14) {
+  return useQuery({
+    queryKey: ["authz", "metrics", "timeseries", days],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("authz_metrics_daily_timeseries", { _days: days });
+      if (error) throw error;
+      return (data ?? []) as Array<{ day: string; permits: number; denies: number }>;
+    },
+  });
+}
+
+export function useAuthzActiveBreakGlass() {
+  return useQuery({
+    queryKey: ["authz", "metrics", "break-glass"],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("authz_active_break_glass");
+      if (error) throw error;
+      return (data ?? []) as Array<{
+        id: string;
+        user_id: string;
+        granted_by: string | null;
+        reason: string | null;
+        scope_type: string | null;
+        scope_id: string | null;
+        expires_at: string | null;
+        created_at: string;
+      }>;
+    },
+    refetchInterval: 30_000,
+  });
+}
+
