@@ -2,6 +2,7 @@ import { ReactNode, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, LucideIcon } from "lucide-react";
 import ToolPageLayout from "./ToolPageLayout";
+import ToolFeedback from "./ToolFeedback";
 import { categories, ToolDef } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
 
