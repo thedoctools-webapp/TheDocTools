@@ -433,6 +433,7 @@ const AdminToolCatalog = lazy(() => import("./pages/admin/AdminToolCatalog"));
 const AdminToolPlatform = lazy(() => import("./pages/admin/AdminToolPlatform"));
 const AdminToolAiOps = lazy(() => import("./pages/admin/AdminToolAiOps"));
 const AdminRatingModeration = lazy(() => import("./pages/admin/AdminRatingModeration"));
+const AdminCuration = lazy(() => import("./pages/admin/AdminCuration"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 
 
@@ -1136,6 +1137,7 @@ const App = () => (
               <Route path="/admin/tools/platform" element={<AdminRoute><AdminToolPlatform /></AdminRoute>} />
               <Route path="/admin/tools/ai-ops" element={<AdminRoute><AdminToolAiOps /></AdminRoute>} />
               <Route path="/admin/ratings" element={<AdminRoute><AdminRatingModeration /></AdminRoute>} />
+              <Route path="/admin/curation" element={<AdminRoute><AdminCuration /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>

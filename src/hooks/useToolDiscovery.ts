@@ -1,4 +1,4 @@
-// Wave 6: Public tool discovery and ratings hooks.
+// Wave 6/12/13: Public tool discovery, ratings, category + tag facets, sort.
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -146,13 +146,20 @@ export interface PublicTool {
   hero_image_url: string | null;
   is_featured: boolean;
   updated_at: string;
+  tags?: string[] | null;
+  popularity_score?: number | null;
+  sort_order?: number | null;
 }
+
+export type DiscoverySort = "featured" | "newest" | "popular" | "az";
 
 export interface ToolDiscoveryFilters {
   categoryId?: string;
   featuredOnly?: boolean;
   q?: string;
   limit?: number;
+  tags?: string[];
+  sort?: DiscoverySort;
 }
 
 export function usePublicTools(filters: ToolDiscoveryFilters = {}) {
@@ -163,7 +170,7 @@ export function usePublicTools(filters: ToolDiscoveryFilters = {}) {
       let q: any = (supabase as any)
         .from("tools")
         .select(
-          "id, slug, title, description, category_id, icon_name, hero_image_url, is_featured, updated_at",
+          "id, slug, title, description, category_id, icon_name, hero_image_url, is_featured, updated_at, tags, popularity_score, sort_order",
         )
         .eq("is_published", true)
         .eq("visibility", "public")
@@ -171,13 +178,91 @@ export function usePublicTools(filters: ToolDiscoveryFilters = {}) {
       if (filters.categoryId) q = q.eq("category_id", filters.categoryId);
       if (filters.featuredOnly) q = q.eq("is_featured", true);
       if (filters.q) q = q.ilike("title", `%${filters.q}%`);
-      q = q.order("is_featured", { ascending: false })
-        .order("updated_at", { ascending: false })
-        .limit(filters.limit ?? 60);
+      if (filters.tags && filters.tags.length > 0) q = q.overlaps("tags", filters.tags);
+
+      const sort: DiscoverySort = filters.sort ?? "featured";
+      if (sort === "newest") {
+        q = q.order("updated_at", { ascending: false });
+      } else if (sort === "popular") {
+        q = q.order("popularity_score", { ascending: false, nullsFirst: false })
+          .order("updated_at", { ascending: false });
+      } else if (sort === "az") {
+        q = q.order("title", { ascending: true });
+      } else {
+        // featured: featured -> curated sort_order -> updated
+        q = q.order("is_featured", { ascending: false })
+          .order("sort_order", { ascending: true, nullsFirst: false })
+          .order("updated_at", { ascending: false });
+      }
+      q = q.limit(filters.limit ?? 60);
       const { data, error } = await q;
       if (error) throw error;
       return (data ?? []) as PublicTool[];
     },
+  });
+}
+
+/* ---------- Categories (public) ---------- */
+export interface PublicCategory {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  icon: string | null;
+  sort_order: number;
+}
+
+export function usePublicCategories() {
+  return useQuery({
+    queryKey: ["public-categories"],
+    queryFn: async (): Promise<PublicCategory[]> => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data, error } = await (supabase as any)
+        .from("categories")
+        .select("id, slug, name, description, icon, sort_order")
+        .eq("status", "published")
+        .order("sort_order", { ascending: true });
+      if (error) throw error;
+      return (data ?? []) as PublicCategory[];
+    },
+    staleTime: 5 * 60_000,
+  });
+}
+
+/* ---------- Tag facets (aggregated client-side) ---------- */
+export interface TagFacet {
+  tag: string;
+  count: number;
+}
+
+export function useToolTagFacets(categoryId?: string) {
+  return useQuery({
+    queryKey: ["public-tool-tag-facets", categoryId ?? "all"],
+    queryFn: async (): Promise<TagFacet[]> => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      let q: any = (supabase as any)
+        .from("tools")
+        .select("tags")
+        .eq("is_published", true)
+        .eq("visibility", "public")
+        .in("lifecycle_state", ["beta", "public"])
+        .limit(500);
+      if (categoryId) q = q.eq("category_id", categoryId);
+      const { data, error } = await q;
+      if (error) throw error;
+      const counts = new Map<string, number>();
+      for (const row of (data ?? []) as { tags: string[] | null }[]) {
+        for (const t of row.tags ?? []) {
+          if (!t) continue;
+          counts.set(t, (counts.get(t) ?? 0) + 1);
+        }
+      }
+      return [...counts.entries()]
+        .map(([tag, count]) => ({ tag, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 30);
+    },
+    staleTime: 5 * 60_000,
   });
 }
 
