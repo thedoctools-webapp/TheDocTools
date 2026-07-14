@@ -428,6 +428,7 @@ const DirectoryScim = lazy(() => import("./pages/admin/directory/ScimPage"));
 const DirectoryWebhooks = lazy(() => import("./pages/admin/directory/WebhooksPage"));
 const AuthzAdmin = lazy(() => import("./pages/admin/authz/AuthzPage"));
 const AdminToolCatalog = lazy(() => import("./pages/admin/AdminToolCatalog"));
+const AdminToolPlatform = lazy(() => import("./pages/admin/AdminToolPlatform"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 
 
@@ -1126,6 +1127,7 @@ const App = () => (
               </Route>
               <Route path="/admin/authz" element={<AdminRoute><AuthzAdmin /></AdminRoute>} />
               <Route path="/admin/tools" element={<AdminRoute><AdminToolCatalog /></AdminRoute>} />
+              <Route path="/admin/tools/platform" element={<AdminRoute><AdminToolPlatform /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
