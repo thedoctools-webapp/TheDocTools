@@ -1,10 +1,15 @@
-// Wave 7: Public discovery grid — featured + all published public tools with ratings badges.
+// Wave 7/13: Public discovery grid with filters + sort + tag facets.
 import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Star, Sparkles } from "lucide-react";
-import { usePublicTools, useToolRatingSummary, type PublicTool } from "@/hooks/useToolDiscovery";
+import {
+  usePublicTools,
+  useToolRatingSummary,
+  type PublicTool,
+  type DiscoverySort,
+} from "@/hooks/useToolDiscovery";
 
 interface ToolDiscoveryGridProps {
   categoryId?: string;
@@ -13,6 +18,8 @@ interface ToolDiscoveryGridProps {
   limit?: number;
   heading?: string;
   emptyLabel?: string;
+  tags?: string[];
+  sort?: DiscoverySort;
 }
 
 export default function ToolDiscoveryGrid({
@@ -22,8 +29,17 @@ export default function ToolDiscoveryGrid({
   limit = 24,
   heading,
   emptyLabel = "No tools available yet.",
+  tags,
+  sort,
 }: ToolDiscoveryGridProps) {
-  const { data, isLoading, error } = usePublicTools({ categoryId, featuredOnly, q, limit });
+  const { data, isLoading, error } = usePublicTools({
+    categoryId,
+    featuredOnly,
+    q,
+    limit,
+    tags,
+    sort,
+  });
 
   return (
     <section className="space-y-4">
@@ -72,6 +88,18 @@ function ToolCard({ tool }: { tool: PublicTool }) {
           </div>
           {tool.description && (
             <p className="text-sm text-muted-foreground line-clamp-2">{tool.description}</p>
+          )}
+          {tool.tags && tool.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1 pt-1">
+              {tool.tags.slice(0, 3).map((t) => (
+                <span
+                  key={t}
+                  className="text-[10px] uppercase tracking-wide text-muted-foreground border rounded px-1.5 py-0.5"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
           )}
           {summary && summary.count > 0 && (
             <div className="flex items-center gap-1 text-xs text-muted-foreground pt-1">
