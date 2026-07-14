@@ -373,6 +373,7 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Profile = lazy(() => import("./pages/Profile"));
 const MyReviews = lazy(() => import("./pages/MyReviews"));
 const MyHub = lazy(() => import("./pages/MyHub"));
+const Notifications = lazy(() => import("./pages/Notifications"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
@@ -1086,6 +1087,7 @@ const App = () => (
               <Route path="/credits" element={<Credits />} />
               <Route path="/billing" element={<ProtectedRoute><Billing /></ProtectedRoute>} />
               <Route path="/settings/notifications" element={<ProtectedRoute><NotificationSettings /></ProtectedRoute>} />
+              <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
               <Route path="/assistant" element={<Assistant />} />
               <Route path="/referral" element={<Referral />} />
               <Route path="/newsletter/confirm" element={<NewsletterConfirm />} />
