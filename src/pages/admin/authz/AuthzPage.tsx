@@ -479,30 +479,317 @@ function MetricsPanel() {
   );
 }
 
+function PoliciesPanel() {
+  const { data, isLoading } = useAuthzPolicies();
+  const upsert = useUpsertPolicy();
+  const toggle = useTogglePolicy();
+  const del = useDeletePolicy();
+  const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState<AuthzPolicyRow | null>(null);
+  const [form, setForm] = useState({
+    key: "", name: "", description: "", effect: "allow" as "allow" | "deny",
+    priority: 100, scope_type: "global" as AuthzPolicyRow["scope_type"],
+    subject_match: "{}", resource_match: "{}", action_match: "{}", condition: "",
+  });
+
+  const openNew = () => {
+    setEditing(null);
+    setForm({ key: "", name: "", description: "", effect: "allow", priority: 100, scope_type: "global", subject_match: "{}", resource_match: "{}", action_match: "{}", condition: "" });
+    setOpen(true);
+  };
+  const openEdit = (p: AuthzPolicyRow) => {
+    setEditing(p);
+    setForm({
+      key: p.key, name: p.name, description: p.description ?? "", effect: p.effect,
+      priority: p.priority, scope_type: p.scope_type,
+      subject_match: JSON.stringify(p.subject_match ?? {}, null, 2),
+      resource_match: JSON.stringify(p.resource_match ?? {}, null, 2),
+      action_match: JSON.stringify(p.action_match ?? {}, null, 2),
+      condition: p.condition ? JSON.stringify(p.condition, null, 2) : "",
+    });
+    setOpen(true);
+  };
+
+  const save = async () => {
+    let subject_match: any, resource_match: any, action_match: any, condition: any = null;
+    try {
+      subject_match = JSON.parse(form.subject_match || "{}");
+      resource_match = JSON.parse(form.resource_match || "{}");
+      action_match = JSON.parse(form.action_match || "{}");
+      if (form.condition.trim()) condition = JSON.parse(form.condition);
+    } catch (e: any) {
+      toast({ title: "Invalid JSON", description: e.message, variant: "destructive" });
+      return;
+    }
+    if (!form.key || !form.name) { toast({ title: "Key and name required", variant: "destructive" }); return; }
+    try {
+      await upsert.mutateAsync({
+        id: editing?.id,
+        key: form.key, name: form.name, description: form.description || null,
+        effect: form.effect, priority: form.priority, scope_type: form.scope_type,
+        subject_match, resource_match, action_match, condition,
+      });
+      toast({ title: editing ? "Policy updated" : "Policy created" });
+      setOpen(false);
+    } catch (e: any) {
+      toast({ title: "Save failed", description: e.message, variant: "destructive" });
+    }
+  };
+
+  return (
+    <Card>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <div>
+          <CardTitle>Policies</CardTitle>
+          <CardDescription>Declarative allow/deny policies evaluated by the decision engine.</CardDescription>
+        </div>
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogTrigger asChild><Button onClick={openNew}>New policy</Button></DialogTrigger>
+          <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+            <DialogHeader><DialogTitle>{editing ? "Edit policy" : "New policy"}</DialogTitle></DialogHeader>
+            <div className="grid gap-3">
+              <div className="grid gap-3 md:grid-cols-2">
+                <div className="space-y-1"><Label>Key</Label><Input value={form.key} onChange={(e) => setForm({ ...form, key: e.target.value })} placeholder="tools.publish.owner-only" /></div>
+                <div className="space-y-1"><Label>Name</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
+              </div>
+              <div className="space-y-1"><Label>Description</Label><Input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
+              <div className="grid gap-3 md:grid-cols-3">
+                <div className="space-y-1">
+                  <Label>Effect</Label>
+                  <Select value={form.effect} onValueChange={(v) => setForm({ ...form, effect: v as any })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent><SelectItem value="allow">allow</SelectItem><SelectItem value="deny">deny</SelectItem></SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-1"><Label>Priority</Label><Input type="number" value={form.priority} onChange={(e) => setForm({ ...form, priority: Number(e.target.value) })} /></div>
+                <div className="space-y-1">
+                  <Label>Scope</Label>
+                  <Select value={form.scope_type} onValueChange={(v) => setForm({ ...form, scope_type: v as any })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="global">global</SelectItem>
+                      <SelectItem value="org">org</SelectItem>
+                      <SelectItem value="workspace">workspace</SelectItem>
+                      <SelectItem value="team">team</SelectItem>
+                      <SelectItem value="resource">resource</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="space-y-1"><Label>Subject match (JSON)</Label><Textarea rows={3} className="font-mono text-xs" value={form.subject_match} onChange={(e) => setForm({ ...form, subject_match: e.target.value })} /></div>
+              <div className="space-y-1"><Label>Resource match (JSON)</Label><Textarea rows={3} className="font-mono text-xs" value={form.resource_match} onChange={(e) => setForm({ ...form, resource_match: e.target.value })} /></div>
+              <div className="space-y-1"><Label>Action match (JSON)</Label><Textarea rows={3} className="font-mono text-xs" value={form.action_match} onChange={(e) => setForm({ ...form, action_match: e.target.value })} /></div>
+              <div className="space-y-1"><Label>Condition (JSON, optional)</Label><Textarea rows={3} className="font-mono text-xs" value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })} placeholder='{"env.ip_country":"US"}' /></div>
+            </div>
+            <DialogFooter>
+              <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button onClick={save} disabled={upsert.isPending}>{upsert.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save"}</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </CardHeader>
+      <CardContent>
+        <div className="rounded-md border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Key</TableHead>
+                <TableHead>Effect</TableHead>
+                <TableHead>Scope</TableHead>
+                <TableHead>Priority</TableHead>
+                <TableHead>Enabled</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {isLoading && <TableRow><TableCell colSpan={6}><Loader2 className="h-4 w-4 animate-spin" /></TableCell></TableRow>}
+              {(data ?? []).map((p) => (
+                <TableRow key={p.id}>
+                  <TableCell>
+                    <div className="font-mono text-xs">{p.key}</div>
+                    <div className="text-xs text-muted-foreground">{p.name}</div>
+                  </TableCell>
+                  <TableCell>
+                    {p.effect === "allow"
+                      ? <Badge className="bg-green-600">allow</Badge>
+                      : <Badge variant="destructive">deny</Badge>}
+                  </TableCell>
+                  <TableCell><Badge variant="secondary">{p.scope_type}</Badge></TableCell>
+                  <TableCell>{p.priority}</TableCell>
+                  <TableCell>
+                    <Switch
+                      checked={p.enabled}
+                      onCheckedChange={(v) => toggle.mutate({ id: p.id, enabled: v })}
+                    />
+                  </TableCell>
+                  <TableCell className="text-right space-x-1">
+                    <Button size="sm" variant="ghost" onClick={() => openEdit(p)}>Edit</Button>
+                    <Button size="sm" variant="ghost" onClick={async () => {
+                      if (!confirm("Delete policy?")) return;
+                      try { await del.mutateAsync(p.id); toast({ title: "Policy deleted" }); }
+                      catch (e: any) { toast({ title: "Delete failed", description: e.message, variant: "destructive" }); }
+                    }}>Delete</Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+              {!isLoading && (data ?? []).length === 0 && (
+                <TableRow><TableCell colSpan={6} className="text-muted-foreground text-sm">No policies defined.</TableCell></TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function BreakGlassPanel() {
+  const { data, isLoading } = useBreakGlassRequests();
+  const { data: perms } = useAuthzPermissions();
+  const req = useRequestBreakGlass();
+  const approve = useApproveBreakGlass();
+  const deny = useDenyBreakGlass();
+  const revoke = useRevokeBreakGlass();
+
+  const [permission, setPermission] = useState("");
+  const [justification, setJustification] = useState("");
+  const [hours, setHours] = useState(4);
+
+  const submit = async () => {
+    if (!permission || !justification || justification.length < 20) {
+      toast({ title: "Permission and detailed justification (20+ chars) required", variant: "destructive" });
+      return;
+    }
+    const expiresAt = new Date(Date.now() + hours * 3600_000).toISOString();
+    try {
+      await req.mutateAsync({ permissions: [permission], justification, expiresAt });
+      toast({ title: "Break-glass requested", description: "Awaiting approval." });
+      setJustification(""); setPermission("");
+    } catch (e: any) {
+      toast({ title: "Request failed", description: e.message, variant: "destructive" });
+    }
+  };
+
+  const badgeFor = (s: string) => {
+    if (s === "active") return <Badge className="bg-green-600">active</Badge>;
+    if (s === "requested") return <Badge variant="secondary">pending</Badge>;
+    if (s === "denied") return <Badge variant="destructive">denied</Badge>;
+    if (s === "revoked") return <Badge variant="outline">revoked</Badge>;
+    if (s === "expired") return <Badge variant="outline">expired</Badge>;
+    return <Badge>{s}</Badge>;
+  };
+
+  return (
+    <div className="grid gap-4 md:grid-cols-[1fr_2fr]">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><ShieldAlert className="h-4 w-4" /> Request break-glass</CardTitle>
+          <CardDescription>Time-boxed elevated access. Requires admin approval and creates an audit trail.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="space-y-1">
+            <Label>Permission</Label>
+            <Select value={permission} onValueChange={setPermission}>
+              <SelectTrigger><SelectValue placeholder="Select permission" /></SelectTrigger>
+              <SelectContent>
+                {(perms ?? []).map((p) => (<SelectItem key={p.id} value={p.key}>{p.key}</SelectItem>))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1">
+            <Label>Justification</Label>
+            <Textarea rows={3} value={justification} onChange={(e) => setJustification(e.target.value)} placeholder="Incident ID, affected system, and why standard access is insufficient." />
+          </div>
+          <div className="space-y-1">
+            <Label>Duration (hours)</Label>
+            <Input type="number" min={1} max={24} value={hours} onChange={(e) => setHours(Math.max(1, Math.min(24, Number(e.target.value))))} />
+          </div>
+          <Button onClick={submit} disabled={req.isPending} className="w-full">
+            {req.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Request access"}
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Break-glass log</CardTitle>
+          <CardDescription>All emergency access requests across the platform.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="rounded-md border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Requestor</TableHead>
+                  <TableHead>Permissions</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Expires</TableHead>
+                  <TableHead>Justification</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {isLoading && <TableRow><TableCell colSpan={6}><Loader2 className="h-4 w-4 animate-spin" /></TableCell></TableRow>}
+                {(data ?? []).map((b) => (
+                  <TableRow key={b.id}>
+                    <TableCell className="font-mono text-xs">{b.requestor_id.slice(0, 8)}…</TableCell>
+                    <TableCell className="font-mono text-xs">{(b.permissions ?? []).join(", ")}</TableCell>
+                    <TableCell>{badgeFor(b.status)}</TableCell>
+                    <TableCell className="text-xs">{new Date(b.expires_at).toLocaleString()}</TableCell>
+                    <TableCell className="text-xs max-w-[240px] truncate" title={b.justification}>{b.justification}</TableCell>
+                    <TableCell className="text-right space-x-1">
+                      {b.status === "requested" && (
+                        <>
+                          <Button size="sm" onClick={() => approve.mutate(b.id)} disabled={approve.isPending}>Approve</Button>
+                          <Button size="sm" variant="ghost" onClick={() => deny.mutate(b.id)} disabled={deny.isPending}>Deny</Button>
+                        </>
+                      )}
+                      {b.status === "active" && (
+                        <Button size="sm" variant="destructive" onClick={() => revoke.mutate(b.id)} disabled={revoke.isPending}>Revoke</Button>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {!isLoading && (data ?? []).length === 0 && (
+                  <TableRow><TableCell colSpan={6} className="text-muted-foreground text-sm">No break-glass requests.</TableCell></TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 export default function AuthzPage() {
   return (
     <div className="container mx-auto py-8 space-y-6">
       <Helmet>
         <title>Authorization | Admin</title>
-        <meta name="description" content="Manage roles, permissions, bindings, and access simulations for the enterprise authorization platform." />
+        <meta name="description" content="Manage roles, permissions, policies, bindings, and break-glass access for the enterprise authorization platform." />
       </Helmet>
       <div>
         <h1 className="text-2xl font-semibold">Authorization</h1>
-        <p className="text-muted-foreground text-sm">RBAC + ABAC policies, role bindings, and access simulation.</p>
+        <p className="text-muted-foreground text-sm">RBAC + ABAC policies, role bindings, access simulation, and emergency access.</p>
       </div>
       <Tabs defaultValue="metrics">
-        <TabsList>
+        <TabsList className="flex-wrap h-auto">
           <TabsTrigger value="metrics">Metrics</TabsTrigger>
           <TabsTrigger value="permissions">Permissions</TabsTrigger>
           <TabsTrigger value="roles">Roles</TabsTrigger>
           <TabsTrigger value="bindings">Bindings</TabsTrigger>
+          <TabsTrigger value="policies">Policies</TabsTrigger>
           <TabsTrigger value="simulator">Simulator</TabsTrigger>
+          <TabsTrigger value="break-glass">Break-glass</TabsTrigger>
         </TabsList>
         <TabsContent value="metrics" className="mt-4"><MetricsPanel /></TabsContent>
         <TabsContent value="permissions" className="mt-4"><PermissionsPanel /></TabsContent>
         <TabsContent value="roles" className="mt-4"><RolesPanel /></TabsContent>
         <TabsContent value="bindings" className="mt-4"><BindingsPanel /></TabsContent>
+        <TabsContent value="policies" className="mt-4"><PoliciesPanel /></TabsContent>
         <TabsContent value="simulator" className="mt-4"><SimulatorPanel /></TabsContent>
+        <TabsContent value="break-glass" className="mt-4"><BreakGlassPanel /></TabsContent>
       </Tabs>
     </div>
   );
