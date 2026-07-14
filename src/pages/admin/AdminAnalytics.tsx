@@ -5,8 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { RefreshCw, TrendingUp, Users, Zap, AlertTriangle } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { RefreshCw, TrendingUp, Users, Zap, AlertTriangle, Package } from "lucide-react";
 import { useToolAnalytics, useRefreshToolMetrics } from "@/hooks/admin/useToolAnalytics";
+import { useMarketplaceInstallAnalytics } from "@/hooks/admin/useMarketplaceInstallAnalytics";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 
 export default function AdminAnalytics() {
