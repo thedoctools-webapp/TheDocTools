@@ -159,7 +159,8 @@ export function usePublicTools(filters: ToolDiscoveryFilters = {}) {
   return useQuery({
     queryKey: ["public-tools", filters],
     queryFn: async (): Promise<PublicTool[]> => {
-      const base = supabase
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      let q: any = supabase
         .from("tools")
         .select(
           "id, slug, title, description, category_id, icon_name, hero_image_url, is_featured, updated_at",
@@ -167,15 +168,15 @@ export function usePublicTools(filters: ToolDiscoveryFilters = {}) {
         .eq("is_published", true)
         .eq("visibility", "public")
         .in("lifecycle_state", ["beta", "public"]);
-      const f1 = filters.categoryId ? base.eq("category_id", filters.categoryId) : base;
-      const f2 = filters.featuredOnly ? f1.eq("is_featured", true) : f1;
-      const f3 = filters.q ? f2.ilike("title", `%${filters.q}%`) : f2;
-      const { data, error } = await f3
-        .order("is_featured", { ascending: false })
+      if (filters.categoryId) q = q.eq("category_id", filters.categoryId);
+      if (filters.featuredOnly) q = q.eq("is_featured", true);
+      if (filters.q) q = q.ilike("title", `%${filters.q}%`);
+      q = q.order("is_featured", { ascending: false })
         .order("updated_at", { ascending: false })
         .limit(filters.limit ?? 60);
+      const { data, error } = await q;
       if (error) throw error;
-      return (data ?? []) as unknown as PublicTool[];
+      return (data ?? []) as PublicTool[];
     },
   });
 }
