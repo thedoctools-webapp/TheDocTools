@@ -106,11 +106,11 @@ export function useRefreshToolMetrics() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (days = 30) => {
-      const { data, error } = await supabase.rpc("refresh_tool_metrics_daily", { _days: days });
+      const { data, error } = await (supabase as any).rpc("refresh_tool_metrics_daily", { _days: days });
       if (error) throw error;
-      return data as number;
+      return (data as number) ?? 0;
     },
-    onSuccess: (rows) => {
+    onSuccess: (rows: number) => {
       toast.success(`Rollup refreshed (${rows ?? 0} rows updated)`);
       qc.invalidateQueries({ queryKey: ["admin", "tool-analytics"] });
     },
