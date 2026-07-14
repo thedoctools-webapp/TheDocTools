@@ -1139,6 +1139,7 @@ const App = () => (
               <Route path="/admin/tools/ai-ops" element={<AdminRoute><AdminToolAiOps /></AdminRoute>} />
               <Route path="/admin/ratings" element={<AdminRoute><AdminRatingModeration /></AdminRoute>} />
               <Route path="/admin/curation" element={<AdminRoute><AdminCuration /></AdminRoute>} />
+              <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
