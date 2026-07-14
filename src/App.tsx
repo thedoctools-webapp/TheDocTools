@@ -427,6 +427,7 @@ const DirectoryAudit = lazy(() => import("./pages/admin/directory/AuditPage"));
 const DirectoryScim = lazy(() => import("./pages/admin/directory/ScimPage"));
 const DirectoryWebhooks = lazy(() => import("./pages/admin/directory/WebhooksPage"));
 const AuthzAdmin = lazy(() => import("./pages/admin/authz/AuthzPage"));
+const AdminToolCatalog = lazy(() => import("./pages/admin/AdminToolCatalog"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 
 
