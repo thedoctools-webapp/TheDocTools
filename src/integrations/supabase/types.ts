@@ -6800,6 +6800,8 @@ export type Database = {
         Args: { _perm: string; _resource?: Json }
         Returns: boolean
       }
+      authz_expire_break_glass: { Args: never; Returns: number }
+      authz_expire_role_bindings: { Args: never; Returns: number }
       authz_has_permission: {
         Args: { _ctx?: Json; _perm: string; _resource?: Json; _user: string }
         Returns: boolean
@@ -6807,6 +6809,11 @@ export type Database = {
       authz_list_permissions: {
         Args: { _scope?: Json; _user: string }
         Returns: string[]
+      }
+      authz_prune_decision_cache: { Args: never; Returns: number }
+      authz_prune_decision_log: {
+        Args: { _retain_days?: number }
+        Returns: number
       }
       authz_rebuild_effective_permissions: {
         Args: { _principal: string }

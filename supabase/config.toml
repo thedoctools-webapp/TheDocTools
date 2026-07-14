@@ -50,3 +50,6 @@ verify_jwt = false
 
 [functions.webhook-digest-pump]
 verify_jwt = false
+
+[functions.authz-maintenance]
+verify_jwt = false
