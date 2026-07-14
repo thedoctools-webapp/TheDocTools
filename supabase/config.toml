@@ -53,3 +53,9 @@ verify_jwt = false
 
 [functions.authz-maintenance]
 verify_jwt = false
+
+[functions.tool-lifecycle]
+verify_jwt = true
+
+[functions.tool-health-runner]
+verify_jwt = false
