@@ -196,3 +196,226 @@ export function useAuthzActiveBreakGlass() {
   });
 }
 
+// Wave 7 | Policies management
+export type AuthzPolicyRow = {
+  id: string;
+  key: string;
+  name: string;
+  description: string | null;
+  effect: "allow" | "deny";
+  priority: number;
+  scope_type: "global" | "org" | "workspace" | "team" | "resource";
+  org_id: string | null;
+  subject_match: Record<string, unknown>;
+  resource_match: Record<string, unknown>;
+  action_match: Record<string, unknown>;
+  condition: Record<string, unknown> | null;
+  enabled: boolean;
+  version: number;
+  valid_from: string | null;
+  valid_until: string | null;
+  metadata: Record<string, unknown>;
+  created_at: string;
+  updated_at: string;
+};
+
+export function useAuthzPolicies() {
+  return useQuery({
+    queryKey: ["authz", "policies"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("authz_policies")
+        .select("*")
+        .is("deleted_at", null)
+        .order("priority", { ascending: false })
+        .order("name", { ascending: true });
+      if (error) throw error;
+      return (data ?? []) as unknown as AuthzPolicyRow[];
+    },
+  });
+}
+
+export function useUpsertPolicy() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: Partial<AuthzPolicyRow> & { key: string; name: string; effect: "allow" | "deny" }) => {
+      const payload: any = {
+        key: input.key,
+        name: input.name,
+        description: input.description ?? null,
+        effect: input.effect,
+        priority: input.priority ?? 100,
+        scope_type: input.scope_type ?? "global",
+        org_id: input.org_id ?? null,
+        subject_match: input.subject_match ?? {},
+        resource_match: input.resource_match ?? {},
+        action_match: input.action_match ?? {},
+        condition: input.condition ?? null,
+        enabled: input.enabled ?? true,
+      };
+      const q = input.id
+        ? supabase.from("authz_policies").update(payload).eq("id", input.id).select().single()
+        : supabase.from("authz_policies").insert(payload).select().single();
+      const { data, error } = await q;
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () => {
+      clearAuthzCache();
+      qc.invalidateQueries({ queryKey: ["authz", "policies"] });
+    },
+  });
+}
+
+export function useTogglePolicy() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (args: { id: string; enabled: boolean }) => {
+      const { error } = await supabase.from("authz_policies").update({ enabled: args.enabled }).eq("id", args.id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      clearAuthzCache();
+      qc.invalidateQueries({ queryKey: ["authz", "policies"] });
+    },
+  });
+}
+
+export function useDeletePolicy() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from("authz_policies")
+        .update({ deleted_at: new Date().toISOString(), enabled: false })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      clearAuthzCache();
+      qc.invalidateQueries({ queryKey: ["authz", "policies"] });
+    },
+  });
+}
+
+// Wave 7 | Break-glass workflow
+export type BreakGlassRow = {
+  id: string;
+  requestor_id: string;
+  approver_id: string | null;
+  org_id: string | null;
+  scope_type: string;
+  scope_id: string | null;
+  permissions: string[];
+  justification: string;
+  status: "requested" | "approved" | "active" | "expired" | "revoked" | "denied";
+  requested_at: string;
+  approved_at: string | null;
+  activated_at: string | null;
+  expires_at: string;
+  revoked_at: string | null;
+  revoked_by: string | null;
+};
+
+export function useBreakGlassRequests() {
+  return useQuery({
+    queryKey: ["authz", "break-glass", "all"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("authz_break_glass")
+        .select("*")
+        .order("requested_at", { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      return (data ?? []) as unknown as BreakGlassRow[];
+    },
+    refetchInterval: 30_000,
+  });
+}
+
+export function useRequestBreakGlass() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (args: {
+      permissions: string[];
+      justification: string;
+      expiresAt: string;
+      orgId?: string;
+      scopeType?: "global" | "org" | "workspace" | "team" | "resource";
+      scopeId?: string;
+    }) => {
+      const { data: sess } = await supabase.auth.getUser();
+      const uid = sess.user?.id;
+      if (!uid) throw new Error("Not authenticated");
+      const { data, error } = await supabase
+        .from("authz_break_glass")
+        .insert({
+          requestor_id: uid,
+          permissions: args.permissions,
+          justification: args.justification,
+          expires_at: args.expiresAt,
+          org_id: args.orgId ?? null,
+          scope_type: args.scopeType ?? "global",
+          scope_id: args.scopeId ?? null,
+        })
+        .select()
+        .single();
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["authz", "break-glass"] }),
+  });
+}
+
+export function useApproveBreakGlass() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { data: sess } = await supabase.auth.getUser();
+      const now = new Date().toISOString();
+      const { error } = await supabase
+        .from("authz_break_glass")
+        .update({ status: "active", approver_id: sess.user?.id ?? null, approved_at: now, activated_at: now })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      clearAuthzCache();
+      qc.invalidateQueries({ queryKey: ["authz"] });
+    },
+  });
+}
+
+export function useDenyBreakGlass() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { data: sess } = await supabase.auth.getUser();
+      const { error } = await supabase
+        .from("authz_break_glass")
+        .update({ status: "denied", approver_id: sess.user?.id ?? null })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["authz", "break-glass"] }),
+  });
+}
+
+export function useRevokeBreakGlass() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { data: sess } = await supabase.auth.getUser();
+      const { error } = await supabase
+        .from("authz_break_glass")
+        .update({ status: "revoked", revoked_at: new Date().toISOString(), revoked_by: sess.user?.id ?? null })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      clearAuthzCache();
+      qc.invalidateQueries({ queryKey: ["authz"] });
+    },
+  });
+}
+
