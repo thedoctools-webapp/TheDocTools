@@ -372,6 +372,7 @@ const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Profile = lazy(() => import("./pages/Profile"));
 const MyReviews = lazy(() => import("./pages/MyReviews"));
+const MyHub = lazy(() => import("./pages/MyHub"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
@@ -1090,6 +1091,7 @@ const App = () => (
               <Route path="/newsletter/confirm" element={<NewsletterConfirm />} />
               {/* Legacy */}
               <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+              <Route path="/my" element={<ProtectedRoute><MyHub /></ProtectedRoute>} />
               <Route path="/my/reviews" element={<ProtectedRoute><MyReviews /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
               <Route path="/admin/debug" element={<AdminRoute><AdminDebug /></AdminRoute>} />
