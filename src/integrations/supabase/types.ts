@@ -3786,6 +3786,7 @@ export type Database = {
           description: string | null
           developer_id: string
           id: string
+          is_featured: boolean
           metadata: Json
           name: string
           price_cents: number
@@ -3802,6 +3803,7 @@ export type Database = {
           description?: string | null
           developer_id: string
           id?: string
+          is_featured?: boolean
           metadata?: Json
           name: string
           price_cents?: number
@@ -3818,6 +3820,7 @@ export type Database = {
           description?: string | null
           developer_id?: string
           id?: string
+          is_featured?: boolean
           metadata?: Json
           name?: string
           price_cents?: number
