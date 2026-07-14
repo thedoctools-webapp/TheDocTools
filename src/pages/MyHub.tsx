@@ -104,6 +104,7 @@ export default function MyHub() {
           <CardContent className="flex flex-wrap gap-2">
             <Button asChild variant="outline" size="sm"><Link to="/marketplace">Marketplace</Link></Button>
             <Button asChild variant="outline" size="sm"><Link to="/my/reviews">My reviews</Link></Button>
+            <Button asChild variant="outline" size="sm"><Link to="/my/bookmarks">Saved posts</Link></Button>
             <Button asChild variant="outline" size="sm"><Link to="/profile">Profile settings</Link></Button>
             <Button asChild variant="outline" size="sm"><Link to="/discover">Discover tools</Link></Button>
             <Button asChild variant="outline" size="sm"><Link to="/workspace">Workspace</Link></Button>
