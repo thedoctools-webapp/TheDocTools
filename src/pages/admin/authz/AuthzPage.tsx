@@ -346,6 +346,126 @@ function SimulatorPanel() {
   );
 }
 
+function MetricsPanel() {
+  const summary = useAuthzMetricsSummary();
+  const topDenies = useAuthzTopDenies(10);
+  const topActors = useAuthzTopActors(10);
+  const timeseries = useAuthzDailyTimeseries(14);
+  const bg = useAuthzActiveBreakGlass();
+
+  const s = summary.data;
+  const maxDay = Math.max(1, ...((timeseries.data ?? []).map((d) => d.permits + d.denies)));
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 md:grid-cols-4">
+        {[
+          { label: "Decisions (24h)", value: s?.window_24h?.total ?? 0 },
+          { label: "Deny rate (24h)", value: s ? `${Math.round(((s.window_24h.deny || 0) / Math.max(1, s.window_24h.total)) * 100)}%` : "0%" },
+          { label: "Avg latency (24h)", value: `${s?.window_24h?.avg_latency_ms ?? 0}ms` },
+          { label: "Cache entries", value: s?.cache_entries ?? 0 },
+          { label: "Active bindings", value: s?.active_bindings ?? 0 },
+          { label: "Break-glass active", value: s?.active_break_glass ?? 0 },
+          { label: "Policies enabled", value: s?.policies_enabled ?? 0 },
+          { label: "Decisions (7d)", value: s?.window_7d?.total ?? 0 },
+        ].map((k) => (
+          <Card key={k.label}>
+            <CardHeader className="pb-2"><CardDescription>{k.label}</CardDescription></CardHeader>
+            <CardContent><div className="text-2xl font-semibold">{k.value}</div></CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Daily decisions (14 days)</CardTitle>
+          <CardDescription>Permit (green) vs deny (red) volume per day.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-end gap-1 h-40">
+            {(timeseries.data ?? []).map((d) => {
+              const permitH = Math.round((d.permits / maxDay) * 100);
+              const denyH = Math.round((d.denies / maxDay) * 100);
+              return (
+                <div key={d.day} className="flex-1 flex flex-col items-center gap-0.5" title={`${d.day}: ${d.permits} permit / ${d.denies} deny`}>
+                  <div className="w-full bg-red-500/70" style={{ height: `${denyH}%` }} />
+                  <div className="w-full bg-green-500/70" style={{ height: `${permitH}%` }} />
+                </div>
+              );
+            })}
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card>
+          <CardHeader><CardTitle>Top denied permissions (7d)</CardTitle></CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader><TableRow><TableHead>Permission</TableHead><TableHead>Denies</TableHead><TableHead>Last seen</TableHead></TableRow></TableHeader>
+              <TableBody>
+                {(topDenies.data ?? []).map((r) => (
+                  <TableRow key={r.permission}>
+                    <TableCell className="font-mono text-xs">{r.permission}</TableCell>
+                    <TableCell>{r.deny_count}</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">{new Date(r.last_seen).toLocaleString()}</TableCell>
+                  </TableRow>
+                ))}
+                {!topDenies.isLoading && (topDenies.data ?? []).length === 0 && (
+                  <TableRow><TableCell colSpan={3} className="text-muted-foreground">No denies in the last 7 days.</TableCell></TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader><CardTitle>Top actors (7d)</CardTitle></CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader><TableRow><TableHead>Actor</TableHead><TableHead>Decisions</TableHead><TableHead>Denies</TableHead></TableRow></TableHeader>
+              <TableBody>
+                {(topActors.data ?? []).map((r) => (
+                  <TableRow key={r.actor_id}>
+                    <TableCell className="font-mono text-xs">{r.actor_id.slice(0, 8)}…</TableCell>
+                    <TableCell>{r.decisions}</TableCell>
+                    <TableCell>{r.denies}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><ShieldAlert className="h-4 w-4" /> Active break-glass grants</CardTitle>
+          <CardDescription>Elevated access currently in effect. Should always be short-lived and justified.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader><TableRow><TableHead>User</TableHead><TableHead>Scope</TableHead><TableHead>Reason</TableHead><TableHead>Expires</TableHead></TableRow></TableHeader>
+            <TableBody>
+              {(bg.data ?? []).map((g) => (
+                <TableRow key={g.id}>
+                  <TableCell className="font-mono text-xs">{g.user_id.slice(0, 8)}…</TableCell>
+                  <TableCell className="text-xs">{g.scope_type ?? "global"}</TableCell>
+                  <TableCell className="text-xs">{g.reason ?? "-"}</TableCell>
+                  <TableCell className="text-xs">{g.expires_at ? new Date(g.expires_at).toLocaleString() : "never"}</TableCell>
+                </TableRow>
+              ))}
+              {!bg.isLoading && (bg.data ?? []).length === 0 && (
+                <TableRow><TableCell colSpan={4} className="text-muted-foreground">No active break-glass grants.</TableCell></TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 export default function AuthzPage() {
   return (
     <div className="container mx-auto py-8 space-y-6">
@@ -357,13 +477,15 @@ export default function AuthzPage() {
         <h1 className="text-2xl font-semibold">Authorization</h1>
         <p className="text-muted-foreground text-sm">RBAC + ABAC policies, role bindings, and access simulation.</p>
       </div>
-      <Tabs defaultValue="permissions">
+      <Tabs defaultValue="metrics">
         <TabsList>
+          <TabsTrigger value="metrics">Metrics</TabsTrigger>
           <TabsTrigger value="permissions">Permissions</TabsTrigger>
           <TabsTrigger value="roles">Roles</TabsTrigger>
           <TabsTrigger value="bindings">Bindings</TabsTrigger>
           <TabsTrigger value="simulator">Simulator</TabsTrigger>
         </TabsList>
+        <TabsContent value="metrics" className="mt-4"><MetricsPanel /></TabsContent>
         <TabsContent value="permissions" className="mt-4"><PermissionsPanel /></TabsContent>
         <TabsContent value="roles" className="mt-4"><RolesPanel /></TabsContent>
         <TabsContent value="bindings" className="mt-4"><BindingsPanel /></TabsContent>
@@ -372,3 +494,4 @@ export default function AuthzPage() {
     </div>
   );
 }
+
