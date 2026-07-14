@@ -159,21 +159,21 @@ export function usePublicTools(filters: ToolDiscoveryFilters = {}) {
   return useQuery({
     queryKey: ["public-tools", filters],
     queryFn: async (): Promise<PublicTool[]> => {
-      let q = supabase
+      const base = supabase
         .from("tools")
         .select(
           "id, slug, title, description, category_id, icon_name, hero_image_url, is_featured, updated_at",
         )
         .eq("is_published", true)
         .eq("visibility", "public")
-        .in("lifecycle_state", ["beta", "public"])
+        .in("lifecycle_state", ["beta", "public"]);
+      const f1 = filters.categoryId ? base.eq("category_id", filters.categoryId) : base;
+      const f2 = filters.featuredOnly ? f1.eq("is_featured", true) : f1;
+      const f3 = filters.q ? f2.ilike("title", `%${filters.q}%`) : f2;
+      const { data, error } = await f3
         .order("is_featured", { ascending: false })
         .order("updated_at", { ascending: false })
         .limit(filters.limit ?? 60);
-      if (filters.categoryId) q = q.eq("category_id", filters.categoryId);
-      if (filters.featuredOnly) q = q.eq("is_featured", true);
-      if (filters.q) q = q.ilike("title", `%${filters.q}%`);
-      const { data, error } = await q;
       if (error) throw error;
       return (data ?? []) as unknown as PublicTool[];
     },
