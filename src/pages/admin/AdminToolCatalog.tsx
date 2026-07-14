@@ -1,0 +1,330 @@
+// Admin: Tool Catalog Console (Wave 3).
+// Browse, filter, edit, and transition lifecycle state for tools.
+import { useMemo, useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import SEOHead from "@/components/SEOHead";
+import {
+  useAdminTools,
+  useUpdateAdminTool,
+  type AdminTool,
+} from "@/hooks/admin/useToolCatalog";
+import {
+  useToolLifecycleEvents,
+  useTransitionToolLifecycle,
+  type LifecycleState,
+} from "@/hooks/admin/useToolLifecycle";
+import { toast } from "sonner";
+
+const LIFECYCLE_STATES: LifecycleState[] = [
+  "draft",
+  "internal",
+  "beta",
+  "public",
+  "deprecated",
+  "archived",
+];
+const VISIBILITY_STATES = ["private", "unlisted", "public"];
+
+const lifecycleTone: Record<string, string> = {
+  draft: "secondary",
+  internal: "secondary",
+  beta: "default",
+  public: "default",
+  deprecated: "outline",
+  archived: "outline",
+};
+
+function LifecyclePanel({ tool }: { tool: AdminTool }) {
+  const { data: events = [] } = useToolLifecycleEvents(tool.id);
+  const transition = useTransitionToolLifecycle();
+  const [target, setTarget] = useState<LifecycleState>("beta");
+  const [reason, setReason] = useState("");
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-end gap-2">
+        <div className="min-w-[180px]">
+          <Label>Transition to</Label>
+          <Select value={target} onValueChange={(v) => setTarget(v as LifecycleState)}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {LIFECYCLE_STATES.map((s) => (
+                <SelectItem key={s} value={s}>{s}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="flex-1 min-w-[220px]">
+          <Label>Reason (optional)</Label>
+          <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Why is this transition happening?" />
+        </div>
+        <Button
+          disabled={transition.isPending || target === tool.lifecycle_state}
+          onClick={async () => {
+            try {
+              await transition.mutateAsync({
+                tool_id: tool.id,
+                to_state: target,
+                reason: reason || undefined,
+              });
+              toast.success(`Transitioned to ${target}`);
+              setReason("");
+            } catch (e) {
+              toast.error((e as Error).message);
+            }
+          }}
+        >
+          Apply transition
+        </Button>
+      </div>
+
+      <div>
+        <div className="text-sm font-medium mb-2">Audit trail</div>
+        <div className="space-y-1 max-h-64 overflow-auto">
+          {events.length === 0 && (
+            <div className="text-xs text-muted-foreground">No lifecycle events yet.</div>
+          )}
+          {events.map((e) => (
+            <div key={e.id} className="flex items-center gap-2 text-xs border rounded px-2 py-1">
+              <span className="text-muted-foreground">{new Date(e.created_at).toLocaleString()}</span>
+              <Badge variant="outline">{e.from_state ?? "-"}</Badge>
+              <span>|</span>
+              <Badge>{e.to_state}</Badge>
+              {e.reason && <span className="text-muted-foreground truncate">{e.reason}</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ToolEditor({ tool, onClose }: { tool: AdminTool; onClose: () => void }) {
+  const update = useUpdateAdminTool();
+  const [draft, setDraft] = useState<Partial<AdminTool>>(tool);
+
+  const save = async () => {
+    try {
+      await update.mutateAsync({ id: tool.id, ...draft });
+      toast.success("Tool updated");
+      onClose();
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  };
+
+  return (
+    <Tabs defaultValue="details" className="w-full">
+      <TabsList>
+        <TabsTrigger value="details">Details</TabsTrigger>
+        <TabsTrigger value="lifecycle">Lifecycle</TabsTrigger>
+        <TabsTrigger value="metadata">Metadata</TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="details" className="space-y-3 pt-4">
+        <div>
+          <Label>Title</Label>
+          <Input value={draft.title ?? ""} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
+        </div>
+        <div>
+          <Label>Description</Label>
+          <Textarea rows={3} value={draft.description ?? ""} onChange={(e) => setDraft({ ...draft, description: e.target.value })} />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <Label>Icon name</Label>
+            <Input value={draft.icon_name ?? ""} onChange={(e) => setDraft({ ...draft, icon_name: e.target.value })} />
+          </div>
+          <div>
+            <Label>Hero image URL</Label>
+            <Input value={draft.hero_image_url ?? ""} onChange={(e) => setDraft({ ...draft, hero_image_url: e.target.value })} />
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <Label>Visibility</Label>
+            <Select value={draft.visibility ?? "private"} onValueChange={(v) => setDraft({ ...draft, visibility: v })}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {VISIBILITY_STATES.map((v) => <SelectItem key={v} value={v}>{v}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex items-end gap-4">
+            <div className="flex items-center gap-2">
+              <Switch checked={!!draft.is_published} onCheckedChange={(v) => setDraft({ ...draft, is_published: v })} />
+              <Label>Published</Label>
+            </div>
+            <div className="flex items-center gap-2">
+              <Switch checked={!!draft.is_featured} onCheckedChange={(v) => setDraft({ ...draft, is_featured: v })} />
+              <Label>Featured</Label>
+            </div>
+          </div>
+        </div>
+        <div className="flex justify-end gap-2 pt-2">
+          <Button variant="outline" onClick={onClose}>Cancel</Button>
+          <Button onClick={save} disabled={update.isPending}>Save changes</Button>
+        </div>
+      </TabsContent>
+
+      <TabsContent value="lifecycle" className="pt-4">
+        <LifecyclePanel tool={tool} />
+      </TabsContent>
+
+      <TabsContent value="metadata" className="pt-4">
+        <Label>metadata_jsonb</Label>
+        <Textarea
+          rows={12}
+          className="font-mono text-xs"
+          defaultValue={JSON.stringify(tool.metadata_jsonb ?? {}, null, 2)}
+          onBlur={(e) => {
+            try {
+              const parsed = JSON.parse(e.target.value || "{}");
+              setDraft({ ...draft, metadata_jsonb: parsed });
+            } catch {
+              toast.error("Invalid JSON - not saved to draft");
+            }
+          }}
+        />
+        <div className="flex justify-end gap-2 pt-3">
+          <Button variant="outline" onClick={onClose}>Cancel</Button>
+          <Button onClick={save} disabled={update.isPending}>Save metadata</Button>
+        </div>
+      </TabsContent>
+    </Tabs>
+  );
+}
+
+export default function AdminToolCatalog() {
+  const [q, setQ] = useState("");
+  const [lifecycle, setLifecycle] = useState<string>("");
+  const [visibility, setVisibility] = useState<string>("");
+  const [editing, setEditing] = useState<AdminTool | null>(null);
+
+  const { data: tools = [], isLoading } = useAdminTools({
+    q: q || undefined,
+    lifecycle: lifecycle || undefined,
+    visibility: visibility || undefined,
+  });
+
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const t of tools) c[t.lifecycle_state] = (c[t.lifecycle_state] ?? 0) + 1;
+    return c;
+  }, [tools]);
+
+  return (
+    <div className="container mx-auto py-8 space-y-6">
+      <SEOHead title="Tool Catalog | Admin" description="Manage the tool catalog, lifecycle, and publishing." />
+      <div>
+        <h1 className="text-3xl font-bold">Tool Catalog</h1>
+        <p className="text-muted-foreground">Manage lifecycle, visibility, and metadata for every tool.</p>
+      </div>
+
+      <Card className="p-4 space-y-3">
+        <div className="flex flex-wrap gap-3">
+          <div className="flex-1 min-w-[220px]">
+            <Label>Search</Label>
+            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by title" />
+          </div>
+          <div className="min-w-[180px]">
+            <Label>Lifecycle</Label>
+            <Select value={lifecycle || "all"} onValueChange={(v) => setLifecycle(v === "all" ? "" : v)}>
+              <SelectTrigger><SelectValue placeholder="All" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All</SelectItem>
+                {LIFECYCLE_STATES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="min-w-[180px]">
+            <Label>Visibility</Label>
+            <Select value={visibility || "all"} onValueChange={(v) => setVisibility(v === "all" ? "" : v)}>
+              <SelectTrigger><SelectValue placeholder="All" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All</SelectItem>
+                {VISIBILITY_STATES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {LIFECYCLE_STATES.map((s) => (
+            <Badge key={s} variant="outline">{s}: {counts[s] ?? 0}</Badge>
+          ))}
+        </div>
+      </Card>
+
+      <Card className="p-0 overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-muted/40">
+              <tr className="text-left">
+                <th className="p-3">Title</th>
+                <th className="p-3">Slug</th>
+                <th className="p-3">Lifecycle</th>
+                <th className="p-3">Visibility</th>
+                <th className="p-3">Published</th>
+                <th className="p-3">Updated</th>
+                <th className="p-3"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {isLoading && (
+                <tr><td className="p-4 text-muted-foreground" colSpan={7}>Loading...</td></tr>
+              )}
+              {!isLoading && tools.length === 0 && (
+                <tr><td className="p-4 text-muted-foreground" colSpan={7}>No tools match your filters.</td></tr>
+              )}
+              {tools.map((t) => (
+                <tr key={t.id} className="border-t">
+                  <td className="p-3 font-medium">{t.title}</td>
+                  <td className="p-3 text-muted-foreground">{t.slug}</td>
+                  <td className="p-3">
+                    <Badge variant={(lifecycleTone[t.lifecycle_state] as never) ?? "outline"}>{t.lifecycle_state}</Badge>
+                  </td>
+                  <td className="p-3">{t.visibility}</td>
+                  <td className="p-3">{t.is_published ? "Yes" : "No"}</td>
+                  <td className="p-3 text-muted-foreground">{new Date(t.updated_at).toLocaleDateString()}</td>
+                  <td className="p-3 text-right">
+                    <Button size="sm" variant="outline" onClick={() => setEditing(t)}>Manage</Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>{editing?.title}</DialogTitle>
+          </DialogHeader>
+          {editing && <ToolEditor tool={editing} onClose={() => setEditing(null)} />}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
