@@ -24,7 +24,20 @@ import {
   useAuthzTopActors,
   useAuthzDailyTimeseries,
   useAuthzActiveBreakGlass,
+  useAuthzPolicies,
+  useUpsertPolicy,
+  useTogglePolicy,
+  useDeletePolicy,
+  useBreakGlassRequests,
+  useRequestBreakGlass,
+  useApproveBreakGlass,
+  useDenyBreakGlass,
+  useRevokeBreakGlass,
+  type AuthzPolicyRow,
 } from "@/hooks/admin/useAuthz";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 
 function PermissionsPanel() {
   const { data, isLoading } = useAuthzPermissions();
