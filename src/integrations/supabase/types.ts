@@ -5805,6 +5805,154 @@ export type Database = {
         }
         Relationships: []
       }
+      tool_ai_configs: {
+        Row: {
+          created_at: string
+          credits_per_run: number
+          id: string
+          is_active: boolean
+          max_tokens: number | null
+          model_id: string | null
+          moderation_enabled: boolean
+          prompt_id: string | null
+          prompt_version_id: string | null
+          provider: string
+          routing: Json
+          safety: Json
+          temperature: number | null
+          tool_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          credits_per_run?: number
+          id?: string
+          is_active?: boolean
+          max_tokens?: number | null
+          model_id?: string | null
+          moderation_enabled?: boolean
+          prompt_id?: string | null
+          prompt_version_id?: string | null
+          provider?: string
+          routing?: Json
+          safety?: Json
+          temperature?: number | null
+          tool_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          credits_per_run?: number
+          id?: string
+          is_active?: boolean
+          max_tokens?: number | null
+          model_id?: string | null
+          moderation_enabled?: boolean
+          prompt_id?: string | null
+          prompt_version_id?: string | null
+          provider?: string
+          routing?: Json
+          safety?: Json
+          temperature?: number | null
+          tool_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_ai_configs_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "ai_models"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_ai_configs_prompt_id_fkey"
+            columns: ["prompt_id"]
+            isOneToOne: false
+            referencedRelation: "ai_prompts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_ai_configs_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "ai_prompt_versions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_ai_configs_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_api_endpoints: {
+        Row: {
+          auth_required: boolean
+          created_at: string
+          deprecated_at: string | null
+          description: string | null
+          id: string
+          is_deprecated: boolean
+          method: string
+          path: string
+          rate_limit_per_minute: number | null
+          request_schema: Json
+          response_schema: Json
+          scopes: string[]
+          tool_id: string
+          updated_at: string
+          version: string
+          visibility: string
+        }
+        Insert: {
+          auth_required?: boolean
+          created_at?: string
+          deprecated_at?: string | null
+          description?: string | null
+          id?: string
+          is_deprecated?: boolean
+          method: string
+          path: string
+          rate_limit_per_minute?: number | null
+          request_schema?: Json
+          response_schema?: Json
+          scopes?: string[]
+          tool_id: string
+          updated_at?: string
+          version?: string
+          visibility?: string
+        }
+        Update: {
+          auth_required?: boolean
+          created_at?: string
+          deprecated_at?: string | null
+          description?: string | null
+          id?: string
+          is_deprecated?: boolean
+          method?: string
+          path?: string
+          rate_limit_per_minute?: number | null
+          request_schema?: Json
+          response_schema?: Json
+          scopes?: string[]
+          tool_id?: string
+          updated_at?: string
+          version?: string
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_api_endpoints_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tool_categories: {
         Row: {
           category_id: string
@@ -5834,6 +5982,128 @@ export type Database = {
           },
           {
             foreignKeyName: "tool_categories_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_dependencies: {
+        Row: {
+          created_at: string
+          dependency_kind: string
+          depends_on_tool_id: string | null
+          external_name: string | null
+          id: string
+          is_required: boolean
+          notes: string | null
+          tool_id: string
+          updated_at: string
+          version_constraint: string | null
+        }
+        Insert: {
+          created_at?: string
+          dependency_kind?: string
+          depends_on_tool_id?: string | null
+          external_name?: string | null
+          id?: string
+          is_required?: boolean
+          notes?: string | null
+          tool_id: string
+          updated_at?: string
+          version_constraint?: string | null
+        }
+        Update: {
+          created_at?: string
+          dependency_kind?: string
+          depends_on_tool_id?: string | null
+          external_name?: string | null
+          id?: string
+          is_required?: boolean
+          notes?: string | null
+          tool_id?: string
+          updated_at?: string
+          version_constraint?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_dependencies_depends_on_tool_id_fkey"
+            columns: ["depends_on_tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_dependencies_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_execution_metrics_daily: {
+        Row: {
+          ai_tokens_in: number
+          ai_tokens_out: number
+          created_at: string
+          credits_consumed: number
+          day: string
+          executions: number
+          failures: number
+          id: string
+          metadata: Json
+          p50_latency_ms: number | null
+          p95_latency_ms: number | null
+          p99_latency_ms: number | null
+          revenue_cents: number
+          successes: number
+          tool_id: string
+          unique_users: number
+          updated_at: string
+        }
+        Insert: {
+          ai_tokens_in?: number
+          ai_tokens_out?: number
+          created_at?: string
+          credits_consumed?: number
+          day: string
+          executions?: number
+          failures?: number
+          id?: string
+          metadata?: Json
+          p50_latency_ms?: number | null
+          p95_latency_ms?: number | null
+          p99_latency_ms?: number | null
+          revenue_cents?: number
+          successes?: number
+          tool_id: string
+          unique_users?: number
+          updated_at?: string
+        }
+        Update: {
+          ai_tokens_in?: number
+          ai_tokens_out?: number
+          created_at?: string
+          credits_consumed?: number
+          day?: string
+          executions?: number
+          failures?: number
+          id?: string
+          metadata?: Json
+          p50_latency_ms?: number | null
+          p95_latency_ms?: number | null
+          p99_latency_ms?: number | null
+          revenue_cents?: number
+          successes?: number
+          tool_id?: string
+          unique_users?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_execution_metrics_daily_tool_id_fkey"
             columns: ["tool_id"]
             isOneToOne: false
             referencedRelation: "tools"
@@ -5872,6 +6142,214 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "tool_faqs_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_feature_flags: {
+        Row: {
+          created_at: string
+          feature_flag_id: string
+          id: string
+          is_enabled: boolean
+          metadata: Json
+          rollout_percentage: number
+          scope: string
+          scope_ref: string | null
+          tool_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          feature_flag_id: string
+          id?: string
+          is_enabled?: boolean
+          metadata?: Json
+          rollout_percentage?: number
+          scope?: string
+          scope_ref?: string | null
+          tool_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          feature_flag_id?: string
+          id?: string
+          is_enabled?: boolean
+          metadata?: Json
+          rollout_percentage?: number
+          scope?: string
+          scope_ref?: string | null
+          tool_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_feature_flags_feature_flag_id_fkey"
+            columns: ["feature_flag_id"]
+            isOneToOne: false
+            referencedRelation: "feature_flags"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_feature_flags_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_health_checks: {
+        Row: {
+          consecutive_failures: number
+          details: Json
+          error_rate: number
+          id: string
+          last_checked_at: string | null
+          latency_ms: number | null
+          status: string
+          tool_id: string
+          updated_at: string
+        }
+        Insert: {
+          consecutive_failures?: number
+          details?: Json
+          error_rate?: number
+          id?: string
+          last_checked_at?: string | null
+          latency_ms?: number | null
+          status?: string
+          tool_id: string
+          updated_at?: string
+        }
+        Update: {
+          consecutive_failures?: number
+          details?: Json
+          error_rate?: number
+          id?: string
+          last_checked_at?: string | null
+          latency_ms?: number | null
+          status?: string
+          tool_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_health_checks_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: true
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_lifecycle_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          from_state: string | null
+          id: string
+          metadata: Json
+          reason: string | null
+          to_state: string
+          tool_id: string
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          from_state?: string | null
+          id?: string
+          metadata?: Json
+          reason?: string | null
+          to_state: string
+          tool_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          from_state?: string | null
+          id?: string
+          metadata?: Json
+          reason?: string | null
+          to_state?: string
+          tool_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_lifecycle_events_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_pricing_rules: {
+        Row: {
+          created_at: string
+          credits_per_run: number
+          currency: string
+          hard_limit: number | null
+          id: string
+          is_active: boolean
+          metadata: Json
+          overage_price_cents: number | null
+          plan_id: string | null
+          pricing_model: string
+          quota_per_day: number | null
+          quota_per_month: number | null
+          tool_id: string
+          trial_days: number | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          credits_per_run?: number
+          currency?: string
+          hard_limit?: number | null
+          id?: string
+          is_active?: boolean
+          metadata?: Json
+          overage_price_cents?: number | null
+          plan_id?: string | null
+          pricing_model?: string
+          quota_per_day?: number | null
+          quota_per_month?: number | null
+          tool_id: string
+          trial_days?: number | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          credits_per_run?: number
+          currency?: string
+          hard_limit?: number | null
+          id?: string
+          is_active?: boolean
+          metadata?: Json
+          overage_price_cents?: number | null
+          plan_id?: string | null
+          pricing_model?: string
+          quota_per_day?: number | null
+          quota_per_month?: number | null
+          tool_id?: string
+          trial_days?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_pricing_rules_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_pricing_rules_tool_id_fkey"
             columns: ["tool_id"]
             isOneToOne: false
             referencedRelation: "tools"
@@ -6080,6 +6558,7 @@ export type Database = {
       tools: {
         Row: {
           author_id: string | null
+          banner_url: string | null
           category_id: string | null
           created_at: string
           deleted_at: string | null
@@ -6087,15 +6566,22 @@ export type Database = {
           description: string | null
           developer_id: string | null
           difficulty: string
+          display_name: string | null
+          docs_url: string | null
           faqs: Json
+          help_url: string | null
           icon: string | null
           id: string
+          internal_name: string | null
           is_ai: boolean
           is_featured: boolean
           is_new: boolean
           is_popular: boolean
           is_premium: boolean
+          lifecycle_state: string
+          logo_url: string | null
           long_description: string | null
+          metadata_jsonb: Json
           name: string
           og_image: string | null
           popularity_score: number
@@ -6110,9 +6596,11 @@ export type Database = {
           thumbnail: string | null
           updated_at: string
           version: string
+          visibility: string
         }
         Insert: {
           author_id?: string | null
+          banner_url?: string | null
           category_id?: string | null
           created_at?: string
           deleted_at?: string | null
@@ -6120,15 +6608,22 @@ export type Database = {
           description?: string | null
           developer_id?: string | null
           difficulty?: string
+          display_name?: string | null
+          docs_url?: string | null
           faqs?: Json
+          help_url?: string | null
           icon?: string | null
           id?: string
+          internal_name?: string | null
           is_ai?: boolean
           is_featured?: boolean
           is_new?: boolean
           is_popular?: boolean
           is_premium?: boolean
+          lifecycle_state?: string
+          logo_url?: string | null
           long_description?: string | null
+          metadata_jsonb?: Json
           name: string
           og_image?: string | null
           popularity_score?: number
@@ -6143,9 +6638,11 @@ export type Database = {
           thumbnail?: string | null
           updated_at?: string
           version?: string
+          visibility?: string
         }
         Update: {
           author_id?: string | null
+          banner_url?: string | null
           category_id?: string | null
           created_at?: string
           deleted_at?: string | null
@@ -6153,15 +6650,22 @@ export type Database = {
           description?: string | null
           developer_id?: string | null
           difficulty?: string
+          display_name?: string | null
+          docs_url?: string | null
           faqs?: Json
+          help_url?: string | null
           icon?: string | null
           id?: string
+          internal_name?: string | null
           is_ai?: boolean
           is_featured?: boolean
           is_new?: boolean
           is_popular?: boolean
           is_premium?: boolean
+          lifecycle_state?: string
+          logo_url?: string | null
           long_description?: string | null
+          metadata_jsonb?: Json
           name?: string
           og_image?: string | null
           popularity_score?: number
@@ -6176,6 +6680,7 @@ export type Database = {
           thumbnail?: string | null
           updated_at?: string
           version?: string
+          visibility?: string
         }
         Relationships: [
           {
