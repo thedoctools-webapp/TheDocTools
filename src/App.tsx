@@ -45,6 +45,7 @@ const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
 const Dpa = lazy(() => import("./pages/Dpa"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const AllTools = lazy(() => import("./pages/AllTools"));
+const DiscoverTools = lazy(() => import("./pages/DiscoverTools"));
 const ToolCategoryPage = lazy(() => import("./pages/ToolCategoryPage"));
 const Workspace = lazy(() => import("./pages/Workspace"));
 const InternalDesign = lazy(() => import("./pages/InternalDesign"));
@@ -615,6 +616,7 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/search" element={<SearchResults />} />
               <Route path="/tools" element={<AllTools />} />
+              <Route path="/discover" element={<DiscoverTools />} />
               <Route path="/tools/:categorySlug" element={<ToolCategoryPage />} />
               <Route path="/tools/:categorySlug/:toolSlug" element={<CanonicalToolRedirect />} />
               <Route path="/category/:slug" element={<CategoryHub />} />
