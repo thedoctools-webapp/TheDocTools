@@ -196,14 +196,14 @@ export function usePublicMarketplaceListings(q?: string) {
   return useQuery({
     queryKey: ["public-marketplace-listings", q ?? ""],
     queryFn: async (): Promise<PublicListing[]> => {
-      let query = supabase
+      const base = supabase
         .from("marketplace_listings")
         .select("id, slug, title, summary, icon_url, install_count, status, updated_at")
-        .eq("status", "published")
+        .eq("status", "published");
+      const filtered = q ? base.ilike("title", `%${q}%`) : base;
+      const { data, error } = await filtered
         .order("install_count", { ascending: false })
         .limit(60);
-      if (q) query = query.ilike("title", `%${q}%`);
-      const { data, error } = await query;
       if (error) throw error;
       return (data ?? []) as unknown as PublicListing[];
     },
