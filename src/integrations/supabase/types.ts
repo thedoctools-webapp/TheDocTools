@@ -7758,6 +7758,10 @@ export type Database = {
         }
       }
       refresh_tool_metrics_daily: { Args: { _days?: number }; Returns: number }
+      refresh_tool_metrics_daily_system: {
+        Args: { _days?: number }
+        Returns: number
+      }
       replay_webhook_delivery:
         | { Args: { _delivery_id: string }; Returns: string }
         | {
