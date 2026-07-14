@@ -19,6 +19,11 @@ import {
   useAssignRole,
   useRevokeRole,
   useAuthzSimulate,
+  useAuthzMetricsSummary,
+  useAuthzTopDenies,
+  useAuthzTopActors,
+  useAuthzDailyTimeseries,
+  useAuthzActiveBreakGlass,
 } from "@/hooks/admin/useAuthz";
 
 function PermissionsPanel() {
