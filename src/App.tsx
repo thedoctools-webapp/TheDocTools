@@ -434,6 +434,7 @@ const AdminToolPlatform = lazy(() => import("./pages/admin/AdminToolPlatform"));
 const AdminToolAiOps = lazy(() => import("./pages/admin/AdminToolAiOps"));
 const AdminRatingModeration = lazy(() => import("./pages/admin/AdminRatingModeration"));
 const AdminCuration = lazy(() => import("./pages/admin/AdminCuration"));
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 
 
