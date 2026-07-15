@@ -155,7 +155,34 @@ async function handleCreate(
   });
   if (!result.ok) return problem(result.error, correlationId);
 
-  const { tool, parsedInput, tenantId } = result.value;
+  const { tool, parsedInput, tenantId, cacheHit, cacheKey } = result.value;
+
+  // Cache hit short-circuit (Wave 6) — record a synthetic succeeded execution
+  if (cacheHit) {
+    const { data: exec } = await ctx.serviceClient
+      .from("tool_executions")
+      .insert({
+        tool_slug: tool.slug,
+        tool_version: tool_version ?? tool.version,
+        status: "succeeded",
+        priority: priority ?? "realtime",
+        params: parsedInput,
+        user_id: ctx.userId,
+        tenant_id: tenantId,
+        idempotency_key: idempKey,
+        correlation_id: correlationId,
+        result_ref: cacheHit.resultRef,
+        started_at: new Date().toISOString(),
+        finished_at: new Date().toISOString(),
+        metadata: { cache_hit: true, cache_key: cacheHit.cacheKey },
+      })
+      .select("id, status, tool_slug, tool_version, priority, created_at, result_ref")
+      .single();
+    return new Response(
+      JSON.stringify({ ...exec, cached: true, result: cacheHit.result }),
+      { status: 200, headers: withHeaders({ [HDR_CORR]: correlationId, "X-Cache": "HIT" }) },
+    );
+  }
 
   const { data: exec, error } = await ctx.serviceClient
     .from("tool_executions")
@@ -169,6 +196,7 @@ async function handleCreate(
       tenant_id: tenantId,
       idempotency_key: idempKey,
       correlation_id: correlationId,
+      metadata: cacheKey ? { cache_key: cacheKey } : {},
     })
     .select("id, status, tool_slug, tool_version, priority, created_at")
     .single();
@@ -189,12 +217,12 @@ async function handleCreate(
     queue: priority ?? "normal",
     priority: priority ?? "normal",
     status: "pending",
-    payload: { tool_slug: tool.slug, params: parsedInput },
+    payload: { tool_slug: tool.slug, params: parsedInput, cache_key: cacheKey ?? null },
   });
 
   return new Response(JSON.stringify(exec), {
     status: 201,
-    headers: withHeaders({ [HDR_CORR]: correlationId, Location: `/v1/executions/${exec.id}` }),
+    headers: withHeaders({ [HDR_CORR]: correlationId, Location: `/v1/executions/${exec.id}`, "X-Cache": "MISS" }),
   });
 }
 
