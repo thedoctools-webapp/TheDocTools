@@ -315,3 +315,57 @@ async function handleRetry(id: string, ctx: { serviceClient: any; userId: string
     headers: withHeaders({ [HDR_CORR]: ctx.corrId }),
   });
 }
+
+async function handleLogsStream(id: string, ctx: { serviceClient: any; userId: string; corrId: string }) {
+  const { data: exec } = await ctx.serviceClient
+    .from("tool_executions").select("id, status").eq("id", id).eq("user_id", ctx.userId).maybeSingle();
+  if (!exec) return problem({ code: "not_found", title: "Execution not found" }, ctx.corrId);
+
+  const stream = new ReadableStream({
+    async start(controller) {
+      const enc = new TextEncoder();
+      const send = (obj: unknown) => controller.enqueue(enc.encode(`data: ${JSON.stringify(obj)}\n\n`));
+      let lastSeen = new Date(0).toISOString();
+      let done = false;
+
+      const tick = async () => {
+        try {
+          const { data } = await ctx.serviceClient
+            .from("execution_events")
+            .select("id, event_type, payload, created_at")
+            .eq("execution_id", id)
+            .gt("created_at", lastSeen)
+            .order("created_at", { ascending: true })
+            .limit(100);
+          for (const row of data ?? []) {
+            send(row);
+            lastSeen = row.created_at;
+            if (["execution.succeeded","execution.canceled","execution.dead_lettered"].includes(row.event_type)) {
+              done = true;
+            }
+          }
+        } catch (e) {
+          send({ event_type: "stream.error", payload: { message: String(e) } });
+        }
+      };
+
+      send({ event_type: "stream.open", payload: { status: exec.status } });
+      const iv = setInterval(async () => {
+        if (done) { clearInterval(iv); controller.close(); return; }
+        await tick();
+      }, 1500);
+      // Safety timeout: 10 min
+      setTimeout(() => { clearInterval(iv); try { controller.close(); } catch {} }, 10 * 60_000);
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      ...corsHeaders,
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache",
+      "Connection": "keep-alive",
+      [HDR_CORR]: ctx.corrId,
+    },
+  });
+}
