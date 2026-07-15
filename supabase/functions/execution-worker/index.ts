@@ -178,6 +178,29 @@ function log(level: "info" | "warn" | "error", event: string, fields: Record<str
   if (level === "error") console.error(line); else if (level === "warn") console.warn(line); else console.log(line);
 }
 
+async function notify(sb: any, executionId: string, templateSlug: string, toolSlug: string, extra: Record<string, unknown> = {}) {
+  try {
+    const { data: exec } = await sb
+      .from("tool_executions")
+      .select("user_id, tool_slug, status, correlation_id")
+      .eq("id", executionId).maybeSingle();
+    if (!exec?.user_id) return;
+    await sb.from("notification_dispatch_jobs").insert({
+      user_id: exec.user_id,
+      template_slug: templateSlug,
+      channel: "inapp",
+      recipient: exec.user_id,
+      variables: { execution_id: executionId, tool_slug: toolSlug ?? exec.tool_slug, status: exec.status, ...extra },
+    });
+    await sb.from("outbox_events").insert({
+      topic: `execution.${templateSlug.replace("execution_", "")}`,
+      aggregate_type: "tool_execution",
+      aggregate_id: executionId,
+      payload: { execution_id: executionId, tool_slug: toolSlug ?? exec.tool_slug, user_id: exec.user_id, ...extra },
+    });
+  } catch (_) { /* non-fatal */ }
+}
+
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status, headers: { ...corsHeaders, "content-type": "application/json" },
