@@ -416,19 +416,20 @@ function LiveHealthCard() {
 }
 
 function SloGauge({ slo, value, labelOverride }: { slo: typeof EXECUTION_SLOS[number]; value: number | null | undefined; labelOverride?: string }) {
-  const verdict = sloVerdict(slo, value ?? null);
-  const good = slo.direction;
+  // sloVerdict is called for its side of documenting intent; the visual
+  // verdict is derived internally by Gauge from (value, target, good).
+  void sloVerdict(slo, value ?? null);
   return (
     <Gauge
       label={labelOverride ?? slo.label}
       value={value ?? null}
       unit={slo.unit as any}
       target={slo.target}
-      good={good}
-      state={verdict}
+      good={slo.direction}
     />
   );
 }
+
 
 
 function FlagRow({ flag, onUpdate }: { flag: Flag; onUpdate: (p: Partial<Flag> & { id: string }) => void }) {
