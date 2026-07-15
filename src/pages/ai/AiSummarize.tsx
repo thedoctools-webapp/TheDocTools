@@ -11,6 +11,7 @@ import { useAiRun, type AiMessage } from "@/hooks/useAiRun";
 import { useEngineTool } from "@/hooks/useEngineTool";
 import { useEngineToolEligibility } from "@/lib/execution/rollout";
 import { toast } from "sonner";
+import { ExecutionProgress } from "@/components/execution/ExecutionProgress";
 
 const MODELS = [
   { id: "google/gemini-3-flash-preview", label: "Gemini 3 Flash (default)" },
@@ -221,7 +222,10 @@ const AiSummarize = () => {
                   </Button>
                 )}
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-4">
+                {useEngine && engine.execution?.id && streaming && (
+                  <ExecutionProgress executionId={engine.execution.id} />
+                )}
                 <pre className="whitespace-pre-wrap break-words rounded-lg border bg-muted/30 p-4 text-sm text-foreground">
                   {output || "..."}
                 </pre>
