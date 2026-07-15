@@ -45,13 +45,20 @@ export interface CacheHit {
   expiresAt: string | null;
 }
 
+export interface DuplicateHit {
+  executionId: string;
+  status: string;
+}
+
 export interface ValidationOk {
   tool: ToolSchemaSpec;
   parsedInput: unknown;
   tenantId: string | null;
   priority: "realtime" | "high" | "normal" | "low" | "batch";
   cacheKey?: string;
+  paramsHash?: string;
   cacheHit?: CacheHit;
+  duplicate?: DuplicateHit;
 }
 
 export type ValidationResult =
