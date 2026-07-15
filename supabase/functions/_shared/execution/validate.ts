@@ -85,6 +85,22 @@ export async function validate(opts: ValidateOptions): Promise<ValidationResult>
   const tool = getToolSchema(ctx.toolSlug);
   if (!tool) return err("not_found", `Tool not registered: ${ctx.toolSlug}`);
 
+  // Wave 8: feature-flag gate (master + per-tool). Admins bypass.
+  const { data: isAdmin } = await ctx.serviceClient.rpc("has_role", { _user_id: ctx.userId, _role: "admin" });
+  if (!isAdmin) {
+    const { data: flags } = await ctx.serviceClient
+      .from("feature_flags")
+      .select("slug, is_enabled, rollout_percentage")
+      .in("slug", ["execution_engine.enabled", `execution_engine.tool.${tool.slug}`])
+      .is("deleted_at", null);
+    const master = (flags ?? []).find((f: any) => f.slug === "execution_engine.enabled");
+    const perTool = (flags ?? []).find((f: any) => f.slug === `execution_engine.tool.${tool.slug}`);
+    const allow = (f: any) => f?.is_enabled && (Number(f.rollout_percentage ?? 0) >= rolloutBucket(ctx.userId));
+    if (!allow(master) || !allow(perTool)) {
+      return err("forbidden", "Execution engine not enabled for this tool", { tool: tool.slug });
+    }
+  }
+
   const { data: toolRow } = await ctx.serviceClient
     .from("tools").select("id, is_active, status").eq("slug", ctx.toolSlug).maybeSingle();
   if (toolRow && (toolRow.is_active === false || toolRow.status === "archived")) {
