@@ -5543,6 +5543,7 @@ export type Database = {
           metadata: Json
           plan_id: string
           provider: string
+          seats: number
           status: string
           trial_end: string | null
           updated_at: string
@@ -5560,6 +5561,7 @@ export type Database = {
           metadata?: Json
           plan_id: string
           provider: string
+          seats?: number
           status?: string
           trial_end?: string | null
           updated_at?: string
@@ -5577,6 +5579,7 @@ export type Database = {
           metadata?: Json
           plan_id?: string
           provider?: string
+          seats?: number
           status?: string
           trial_end?: string | null
           updated_at?: string
@@ -7969,6 +7972,8 @@ export type Database = {
         }
         Returns: string
       }
+      workspace_seat_limit: { Args: { _workspace_id: string }; Returns: number }
+      workspace_seat_usage: { Args: { _workspace_id: string }; Returns: number }
     }
     Enums: {
       app_role:

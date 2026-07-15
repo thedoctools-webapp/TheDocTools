@@ -378,6 +378,7 @@ const MyInstalls = lazy(() => import("./pages/MyInstalls"));
 const Notifications = lazy(() => import("./pages/Notifications"));
 const PublicProfile = lazy(() => import("./pages/PublicProfile"));
 const ApiKeys = lazy(() => import("./pages/ApiKeys"));
+const WorkspaceBilling = lazy(() => import("./pages/WorkspaceBilling"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
@@ -1103,6 +1104,7 @@ const App = () => (
               <Route path="/my/bookmarks" element={<ProtectedRoute><MyBookmarks /></ProtectedRoute>} />
               <Route path="/my/installs" element={<ProtectedRoute><MyInstalls /></ProtectedRoute>} />
               <Route path="/my/api-keys" element={<ProtectedRoute><ApiKeys /></ProtectedRoute>} />
+              <Route path="/my/workspace-billing" element={<ProtectedRoute><WorkspaceBilling /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
               <Route path="/admin/debug" element={<AdminRoute><AdminDebug /></AdminRoute>} />
 
