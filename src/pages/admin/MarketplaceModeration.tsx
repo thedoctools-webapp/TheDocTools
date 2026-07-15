@@ -17,7 +17,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
-import { Star, TrendingUp, Package, CheckCircle2, XCircle, Clock, ExternalLink } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Star, TrendingUp, Package, CheckCircle2, XCircle, Clock, ExternalLink, GitCommit } from "lucide-react";
+import { useAdminListingVersions, useReviewListingVersion } from "@/hooks/useListingVersions";
 
 const statusVariant = (s: string): "default" | "secondary" | "destructive" | "outline" => {
   if (s === "published") return "default";
@@ -45,7 +47,7 @@ function MetricCard({ label, value, icon: Icon }: { label: string; value: number
 export default function MarketplaceModeration() {
   const { data: metrics } = useMarketplaceMetrics();
   const { data: pending, isLoading: pendingLoading } = usePendingListings();
-  const [tab, setTab] = useState<"overview" | "pending" | "published" | "rejected" | "analytics">("overview");
+  const [tab, setTab] = useState<"overview" | "pending" | "published" | "rejected" | "versions" | "analytics">("overview");
   const [statusFilter, setStatusFilter] = useState<ListingStatus | "all">("all");
   const [search, setSearch] = useState("");
   const { data: allListings, isLoading: allLoading } = useAllListings(statusFilter);
@@ -92,6 +94,7 @@ export default function MarketplaceModeration() {
           </TabsTrigger>
           <TabsTrigger value="published">Published</TabsTrigger>
           <TabsTrigger value="rejected">Rejected</TabsTrigger>
+          <TabsTrigger value="versions">Versions</TabsTrigger>
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
 
