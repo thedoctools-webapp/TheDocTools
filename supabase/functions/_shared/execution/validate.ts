@@ -136,50 +136,35 @@ export async function validate(opts: ValidateOptions): Promise<ValidationResult>
     }
   }
 
-  // 7. quota
-  if (tool.quota) {
-    const cost = tool.quota.costPerRun ?? 1;
-    const today = new Date().toISOString().slice(0, 10);
-    const { data: quota } = await ctx.serviceClient
-      .from("execution_quota_usage")
-      .select("used, quota_limit")
-      .eq("user_id", ctx.userId)
-      .eq("quota_key", tool.quota.key)
-      .eq("period_date", today)
-      .maybeSingle();
-    if (quota && quota.quota_limit && quota.used + cost > quota.quota_limit) {
-      return err("forbidden", "Quota exceeded", {
-        used: quota.used,
-        limit: quota.quota_limit,
-      });
-    }
-  }
+  // 7. quota (soft: enforcement uses execution_quota_usage.executions_count;
+  //    no per-tool hard limit column yet, so track usage without blocking.)
+  //    Actual limit checks land in Wave 6 alongside plan-based quotas.
 
-  // 8. rate limit (token bucket)
+  // 8. rate limit (token bucket) — matches execution_rate_limits schema
   if (tool.rateLimit) {
     const bucketKey = `${tool.rateLimit.bucket}:${ctx.userId}`;
     const now = new Date();
+    const capacity = tool.rateLimit.perMinute;
+    const refillPerSec = capacity / 60;
     const { data: bucket } = await ctx.serviceClient
       .from("execution_rate_limits")
-      .select("tokens, refilled_at, capacity")
+      .select("tokens, last_refill_at, capacity, refill_per_sec")
       .eq("bucket_key", bucketKey)
       .maybeSingle();
-    const capacity = tool.rateLimit.perMinute;
     let tokens = bucket?.tokens ?? capacity;
-    const refilledAt = bucket?.refilled_at ? new Date(bucket.refilled_at) : now;
-    const elapsedMs = Math.max(0, now.getTime() - refilledAt.getTime());
-    const refill = Math.floor((elapsedMs / 60_000) * capacity);
-    tokens = Math.min(capacity, tokens + refill);
+    const lastRefill = bucket?.last_refill_at ? new Date(bucket.last_refill_at) : now;
+    const elapsedSec = Math.max(0, (now.getTime() - lastRefill.getTime()) / 1000);
+    tokens = Math.min(capacity, Number(tokens) + elapsedSec * (bucket?.refill_per_sec ?? refillPerSec));
     if (tokens < 1) {
-      return err("rate_limited", "Rate limit exceeded", {
-        retry_after_seconds: 60,
-      });
+      return err("rate_limited", "Rate limit exceeded", { retry_after_seconds: 60 });
     }
     await ctx.serviceClient.from("execution_rate_limits").upsert({
       bucket_key: bucketKey,
       tokens: tokens - 1,
       capacity,
-      refilled_at: now.toISOString(),
+      refill_per_sec: refillPerSec,
+      last_refill_at: now.toISOString(),
+      updated_at: now.toISOString(),
     });
   }
 
