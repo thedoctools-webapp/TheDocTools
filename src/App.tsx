@@ -1098,6 +1098,7 @@ const App = () => (
               <Route path="/my" element={<ProtectedRoute><MyHub /></ProtectedRoute>} />
               <Route path="/my/reviews" element={<ProtectedRoute><MyReviews /></ProtectedRoute>} />
               <Route path="/my/bookmarks" element={<ProtectedRoute><MyBookmarks /></ProtectedRoute>} />
+              <Route path="/my/installs" element={<ProtectedRoute><MyInstalls /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
               <Route path="/admin/debug" element={<AdminRoute><AdminDebug /></AdminRoute>} />
 
