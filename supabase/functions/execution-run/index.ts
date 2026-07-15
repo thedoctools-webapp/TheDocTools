@@ -31,6 +31,7 @@ function problem(err: ValidationError, corrId: string) {
     rate_limited: "rate_limited",
     conflict: "conflict",
     bad_request: "bad_request",
+    quota_exceeded: "quota_exceeded",
   };
   return problemResponse(
     {
