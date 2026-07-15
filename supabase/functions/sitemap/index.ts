@@ -36,8 +36,9 @@ Deno.serve(async (req) => {
     entries.push({ loc: `${SITE}/docs/${d.slug}`, lastmod: d.updated_at, priority: "0.6" }),
   );
   // Dynamic category paths: convert materialized "root/child" path into /categories/<slug>
-  categories.data?.forEach((c: { path: string; updated_at: string }) => {
+  categories.data?.forEach((c: { path: string; updated_at: string; seo?: { indexable?: boolean } }) => {
     if (!c.path) return;
+    if (c.seo && c.seo.indexable === false) return;
     entries.push({
       loc: `${SITE}/categories/${c.path}`,
       lastmod: c.updated_at,
