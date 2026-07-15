@@ -3674,6 +3674,42 @@ export type Database = {
         }
         Relationships: []
       }
+      execution_admin_overrides: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          granted_by: string | null
+          id: string
+          multiplier: number | null
+          override_type: string
+          reason: string | null
+          scope_id: string
+          scope_type: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          granted_by?: string | null
+          id?: string
+          multiplier?: number | null
+          override_type: string
+          reason?: string | null
+          scope_id: string
+          scope_type: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          granted_by?: string | null
+          id?: string
+          multiplier?: number | null
+          override_type?: string
+          reason?: string | null
+          scope_id?: string
+          scope_type?: string
+        }
+        Relationships: []
+      }
       execution_artifacts: {
         Row: {
           bytes: number | null
@@ -8576,6 +8612,16 @@ export type Database = {
         Returns: number
       }
       authz_revoke_role: { Args: { _binding_id: string }; Returns: boolean }
+      check_and_consume_execution_quota: {
+        Args: {
+          _cost?: number
+          _monthly_limit?: number
+          _tenant_id: string
+          _tool_slug: string
+          _user_id: string
+        }
+        Returns: Json
+      }
       check_rate_limit: {
         Args: { _bucket: string; _limit: number; _window_seconds?: number }
         Returns: boolean
@@ -8756,6 +8802,28 @@ export type Database = {
       evaluate_flag: {
         Args: { _key: string; _user_id?: string; _workspace_id?: string }
         Returns: boolean
+      }
+      execution_cache_get: {
+        Args: { _cache_key: string }
+        Returns: {
+          expires_at: string
+          result: Json
+          result_ref: string
+        }[]
+      }
+      execution_cache_put: {
+        Args: {
+          _cache_key: string
+          _input_hash: string
+          _params_hash: string
+          _result: Json
+          _result_ref: string
+          _tenant_id: string
+          _tool_slug: string
+          _tool_version: string
+          _ttl_seconds?: number
+        }
+        Returns: undefined
       }
       finish_analytics_rollup_job: {
         Args: { _error?: string; _id: string; _rows?: number }
