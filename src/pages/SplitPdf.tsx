@@ -1,6 +1,5 @@
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { Scissors } from "lucide-react";
-import * as pdfjsLib from "pdfjs-dist";
 import { PDFDocument } from "pdf-lib";
 import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -13,12 +12,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { useEngineTool } from "@/hooks/useEngineTool";
+import { useEngineToolEligibility } from "@/lib/execution/rollout";
+import { useQuota } from "@/hooks/useQuota";
+import QuotaChip from "@/components/execution/QuotaChip";
 
+const TOOL_SLUG = "pdf-split";
 type SplitMode = "all" | "range" | "every" | "select";
 type Stage = "upload" | "options" | "processing" | "done";
 
 const SplitPdf = () => {
   const { run } = useToolRun("split-pdf");
+  const engine = useEngineTool();
+  const eligibility = useEngineToolEligibility(TOOL_SLUG);
+  const quota = useQuota(TOOL_SLUG);
+
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [stage, setStage] = useState<Stage>("upload");
@@ -57,9 +65,22 @@ const SplitPdf = () => {
     });
   };
 
-  const handleSplit = async () => {
+  const handleSplit = useCallback(async () => {
     if (!file) return;
+    if (quota.exhausted) return;
     setStage("processing"); setProgress(0);
+
+    // Wave 4: dual-path — telemetry record via Execution Engine (best-effort).
+    if (eligibility.eligible) {
+      try {
+        void engine.run({
+          toolSlug: TOOL_SLUG,
+          params: { file: "", ranges: [], mode: splitMode, page_count: pageCount, dual_path: true } as any,
+          priority: "low",
+        }).catch(() => {});
+      } catch { /* legacy path continues */ }
+    }
+
     const results = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const srcDoc = await PDFDocument.load(bytes);
@@ -116,7 +137,7 @@ const SplitPdf = () => {
     } else {
       setStage("options");
     }
-  };
+  }, [file, quota.exhausted, eligibility.eligible, engine, splitMode, rangeInput, everyN, selected, pageCount, run]);
 
   const handleReset = () => {
     setFile(null); setPageCount(0); setStage("upload"); setResultFiles([]); setProgress(0);
@@ -126,14 +147,20 @@ const SplitPdf = () => {
   return (
     <ToolPageShell title="Split PDF" description="Separate a PDF into individual pages" icon={Scissors} colorClass="bg-role-document">
       {stage === "upload" && (
-        <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Upload a PDF to split into pages" />
+        <div className="space-y-4">
+          <div className="flex items-center justify-end"><QuotaChip toolSlug={TOOL_SLUG} /></div>
+          <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" sublabel="Upload a PDF to split into pages" />
+        </div>
       )}
       {stage === "options" && file && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-6">
-            <p className="text-sm text-muted-foreground mb-4">
-              <strong className="text-foreground">{file.name}</strong> | {pageCount} pages
-            </p>
+            <div className="mb-4 flex items-center justify-between">
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">{file.name}</strong> | {pageCount} pages
+              </p>
+              <QuotaChip toolSlug={TOOL_SLUG} />
+            </div>
             <div className="space-y-4">
               <Label className="text-base font-semibold">Split mode</Label>
               <div className="flex flex-wrap gap-2">
@@ -166,8 +193,13 @@ const SplitPdf = () => {
               )}
             </div>
           </div>
-          <div className="flex justify-center">
-            <Button onClick={handleSplit} size="lg" disabled={splitMode === "select" && selected.size === 0}>Split PDF</Button>
+          <div className="flex flex-col items-center gap-2">
+            {quota.exhausted && (
+              <p className="text-sm text-destructive" role="alert">
+                Monthly quota reached for this tool. Try again next month or upgrade your plan.
+              </p>
+            )}
+            <Button onClick={handleSplit} size="lg" disabled={quota.exhausted || (splitMode === "select" && selected.size === 0)}>Split PDF</Button>
           </div>
         </div>
       )}
