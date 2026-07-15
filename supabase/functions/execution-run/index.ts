@@ -154,9 +154,31 @@ async function handleCreate(
     },
     getToolSchema,
   });
-  if (!result.ok) return problem(result.error, correlationId);
+  if (!result.ok) {
+    // Wave 2: notify user on quota_exceeded via in-app dispatch job
+    if (result.error.code === "quota_exceeded") {
+      try {
+        await ctx.serviceClient.from("notification_dispatch_jobs").insert({
+          user_id: ctx.userId,
+          template_slug: "execution_quota_exceeded",
+          channel: "inapp",
+          recipient: ctx.userId,
+          variables: { tool_slug, ...(result.error.extensions ?? {}) },
+        });
+      } catch (_) { /* non-fatal */ }
+    }
+    return problem(result.error, correlationId);
+  }
 
-  const { tool, parsedInput, tenantId, cacheHit, cacheKey } = result.value;
+  const { tool, parsedInput, tenantId, cacheHit, cacheKey, paramsHash, duplicate } = result.value;
+
+  // Wave 2: duplicate-detection short-circuit — reuse the existing execution
+  if (duplicate) {
+    return new Response(
+      JSON.stringify({ id: duplicate.executionId, status: duplicate.status, duplicate: true }),
+      { status: 200, headers: withHeaders({ [HDR_CORR]: correlationId, "X-Duplicate": "HIT" }) },
+    );
+  }
 
   // Cache hit short-circuit (Wave 6) — record a synthetic succeeded execution
   if (cacheHit) {
@@ -175,7 +197,7 @@ async function handleCreate(
         result_ref: cacheHit.resultRef,
         started_at: new Date().toISOString(),
         finished_at: new Date().toISOString(),
-        metadata: { cache_hit: true, cache_key: cacheHit.cacheKey },
+        metadata: { cache_hit: true, cache_key: cacheHit.cacheKey, params_hash: paramsHash },
       })
       .select("id, status, tool_slug, tool_version, priority, created_at, result_ref")
       .single();
@@ -197,7 +219,7 @@ async function handleCreate(
       tenant_id: tenantId,
       idempotency_key: idempKey,
       correlation_id: correlationId,
-      metadata: cacheKey ? { cache_key: cacheKey } : {},
+      metadata: { ...(cacheKey ? { cache_key: cacheKey } : {}), ...(paramsHash ? { params_hash: paramsHash } : {}) },
     })
     .select("id, status, tool_slug, tool_version, priority, created_at")
     .single();

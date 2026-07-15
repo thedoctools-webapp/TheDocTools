@@ -45,13 +45,20 @@ export interface CacheHit {
   expiresAt: string | null;
 }
 
+export interface DuplicateHit {
+  executionId: string;
+  status: string;
+}
+
 export interface ValidationOk {
   tool: ToolSchemaSpec;
   parsedInput: unknown;
   tenantId: string | null;
   priority: "realtime" | "high" | "normal" | "low" | "batch";
   cacheKey?: string;
+  paramsHash?: string;
   cacheHit?: CacheHit;
+  duplicate?: DuplicateHit;
 }
 
 export type ValidationResult =
@@ -107,6 +114,40 @@ export async function validate(opts: ValidateOptions): Promise<ValidationResult>
     return err("forbidden", "Tool disabled");
   }
 
+  // Wave 2: per-tool feature-flag gate (tool_feature_flags) + maintenance lifecycle gate
+  if (toolRow?.id && !isAdmin) {
+    const { data: tfs } = await ctx.serviceClient
+      .from("tool_feature_flags")
+      .select("is_enabled, rollout_percentage, scope, scope_ref")
+      .eq("tool_id", toolRow.id);
+    if (tfs && tfs.length > 0) {
+      const bucket = rolloutBucket(ctx.userId);
+      const applicable = tfs.filter((f: any) =>
+        f.scope === "global" ||
+        (f.scope === "tenant" && f.scope_ref === tenantId) ||
+        (f.scope === "user" && f.scope_ref === ctx.userId));
+      const blocked = applicable.find((f: any) =>
+        !f.is_enabled || Number(f.rollout_percentage ?? 0) < bucket);
+      if (blocked) return err("forbidden", "Tool disabled by feature flag", { tool: tool.slug });
+    }
+    const { data: lc } = await ctx.serviceClient
+      .from("tool_lifecycle_events")
+      .select("to_state, metadata")
+      .eq("tool_id", toolRow.id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (lc) {
+      const state = String(lc.to_state ?? "").toLowerCase();
+      if (["archived", "deprecated", "retired", "maintenance"].includes(state)) {
+        return err("forbidden", `Tool ${state}`, { tool: tool.slug, state });
+      }
+      if ((lc.metadata as any)?.maintenance === true) {
+        return err("forbidden", "Tool in maintenance", { tool: tool.slug });
+      }
+    }
+  }
+
   const parsed = tool.input.safeParse(ctx.params);
   if (!parsed.success) {
     return err("unprocessable", "Invalid input", { issues: parsed.error.flatten() });
@@ -120,17 +161,60 @@ export async function validate(opts: ValidateOptions): Promise<ValidationResult>
     }
     if (fileIds.length && (tool.files.maxBytes || tool.files.mimeAllowlist)) {
       const { data: assets } = await ctx.serviceClient
-        .from("media_assets").select("id, bytes, mime_type").in("id", fileIds);
-      const totalBytes = (assets ?? []).reduce((s, a) => s + (a.bytes ?? 0), 0);
+        .from("media_assets").select("id, bytes, mime, metadata").in("id", fileIds);
+      if (!assets || assets.length !== fileIds.length) {
+        return err("unprocessable", "One or more files missing or inaccessible");
+      }
+      const totalBytes = assets.reduce((s: number, a: any) => s + (a.bytes ?? 0), 0);
       if (tool.files.maxBytes && totalBytes > tool.files.maxBytes) {
         return err("unprocessable", "File size exceeds limit", { total_bytes: totalBytes, limit: tool.files.maxBytes });
       }
-      if (tool.files.mimeAllowlist) {
-        const bad = (assets ?? []).find((a) => a.mime_type && !tool.files!.mimeAllowlist!.includes(a.mime_type));
-        if (bad) return err("unprocessable", `Disallowed mime: ${bad.mime_type}`);
+      // Wave 2: strict MIME + magic-byte verification
+      for (const a of assets as any[]) {
+        if (!a.mime) {
+          return err("unprocessable", "File missing MIME type", { file_id: a.id });
+        }
+        if (tool.files.mimeAllowlist && !tool.files.mimeAllowlist.includes(a.mime)) {
+          return err("unprocessable", `Disallowed mime: ${a.mime}`, { file_id: a.id });
+        }
+        const meta = (a.metadata ?? {}) as Record<string, unknown>;
+        const detected = typeof meta.detected_mime === "string" ? meta.detected_mime : null;
+        if (detected && detected !== a.mime) {
+          return err("unprocessable", "MIME mismatch (magic-byte check failed)", {
+            file_id: a.id, declared: a.mime, detected,
+          });
+        }
       }
     }
   }
+
+  // Wave 2: duplicate detection short-circuit.
+  // If the same user submitted the same params to the same tool within the last 60s
+  // and that execution is still active or just completed, reuse it.
+  let paramsHash: string | undefined;
+  try {
+    const built = await buildCacheKey(tool.slug, tool.version, parsedInput, tenantId, "tenant");
+    paramsHash = built.paramsHash;
+    const sixtySecAgo = new Date(Date.now() - 60_000).toISOString();
+    const { data: dup } = await ctx.serviceClient
+      .from("tool_executions")
+      .select("id, status")
+      .eq("user_id", ctx.userId)
+      .eq("tool_slug", tool.slug)
+      .gte("created_at", sixtySecAgo)
+      .contains("metadata", { params_hash: paramsHash })
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (dup) {
+      await ctx.serviceClient.from("execution_events").insert({
+        execution_id: dup.id,
+        event_type: "execution.duplicate_detected",
+        payload: { user_id: ctx.userId, params_hash: paramsHash },
+      });
+      return { ok: true, value: { tool, parsedInput, tenantId, priority: "realtime", paramsHash, duplicate: { executionId: dup.id, status: dup.status } } };
+    }
+  } catch { /* non-fatal */ }
 
   // Cache lookup BEFORE quota/rate consumption to avoid double-charging on hit.
   let cacheKey: string | undefined;
@@ -147,7 +231,7 @@ export async function validate(opts: ValidateOptions): Promise<ValidationResult>
         resultRef: (hit as any).result_ref ?? null,
         expiresAt: (hit as any).expires_at ?? null,
       };
-      return { ok: true, value: { tool, parsedInput, tenantId, priority: "realtime", cacheKey, cacheHit } };
+      return { ok: true, value: { tool, parsedInput, tenantId, priority: "realtime", cacheKey, paramsHash, cacheHit } };
     }
   }
 
@@ -208,7 +292,7 @@ export async function validate(opts: ValidateOptions): Promise<ValidationResult>
     }
   }
 
-  return { ok: true, value: { tool, parsedInput, tenantId, priority: "normal", cacheKey } };
+  return { ok: true, value: { tool, parsedInput, tenantId, priority: "normal", cacheKey, paramsHash } };
 }
 
 function collectFileIds(input: Record<string, unknown>): string[] {
