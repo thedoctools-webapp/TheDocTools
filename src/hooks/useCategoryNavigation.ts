@@ -101,15 +101,18 @@ export function buildCategoryJsonLd(
   node: {
     display_name: string;
     short_description: string | null;
-    meta_description?: string | null;
+    seo?: Record<string, unknown> | null;
     path: string;
-    canonical_url?: string | null;
   },
-  trail: Array<{ display_name: string; path: string }>,
+  trail: Array<{ display_name: string; depth: number }>,
   siteOrigin = "https://thedoctools.lovable.app",
 ) {
+  const seo = (node.seo ?? {}) as {
+    meta_description?: string;
+    canonical_url?: string;
+  };
   const abs = (p: string) => `${siteOrigin}${p.startsWith("/") ? p : `/${p}`}`;
-  const canonical = node.canonical_url || abs(`${HREF_BASE}/${node.path}`);
+  const canonical = seo.canonical_url || abs(`${HREF_BASE}/${node.path}`);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -118,7 +121,7 @@ export function buildCategoryJsonLd(
         "@id": `${canonical}#page`,
         url: canonical,
         name: node.display_name,
-        description: node.meta_description || node.short_description || undefined,
+        description: seo.meta_description || node.short_description || undefined,
         publisher: { "@id": `${siteOrigin}/#organization` },
       },
       {
@@ -129,7 +132,6 @@ export function buildCategoryJsonLd(
             "@type": "ListItem",
             position: i + 2,
             name: t.display_name,
-            item: abs(`${HREF_BASE}/${t.path}`),
           })),
         ],
       },
