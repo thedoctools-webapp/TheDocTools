@@ -372,6 +372,65 @@ export default function AdminExecutionEngine() {
   );
 }
 
+function LiveHealthCard() {
+  const q = useQuery({
+    queryKey: ["exec-engine", "health"],
+    refetchInterval: 15_000,
+    queryFn: async () => {
+      const { data, error } = await sb.functions.invoke("execution-health", { method: "GET" });
+      if (error) throw error;
+      return data as Health;
+    },
+  });
+  const h = q.data;
+  const badge = h?.status === "ok" ? "default" : h?.status === "warn" ? "secondary" : "destructive";
+  return (
+    <Card className="mb-6">
+      <CardHeader className="flex flex-row items-center justify-between space-y-0">
+        <div>
+          <CardTitle className="text-lg flex items-center gap-2">
+            <Activity className="h-5 w-5" /> Live health
+          </CardTitle>
+          <CardDescription>
+            Fresh snapshot from <code>execution-health</code>. Auto-refreshes every 15s.
+          </CardDescription>
+        </div>
+        {h && <Badge variant={badge as any}>{h.status}</Badge>}
+      </CardHeader>
+      <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {q.isLoading || !h?.metrics ? (
+          <Skeleton className="h-16 w-full col-span-full" />
+        ) : (
+          <>
+            <Gauge label="Queue depth" value={h.metrics.queue_depth} unit="count" target={500} good="le" />
+            <Gauge label="Oldest pending" value={h.metrics.oldest_pending_age_seconds} unit="s" target={30} good="le" />
+            <Gauge label="Availability (24h)" value={h.metrics.availability_24h * 100} unit="%" target={99.9} good="ge" />
+            <Gauge label="Error rate (24h)" value={h.metrics.error_rate_24h * 100} unit="%" target={5} good="le" />
+            <Gauge label="Dead-letter (24h)" value={h.metrics.dead_letter_rate_24h * 100} unit="%" target={0.1} good="le" />
+            <Gauge label="Cache hit (24h)" value={h.metrics.cache_hit_ratio_24h * 100} unit="%" target={30} good="ge" />
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function SloGauge({ slo, value, labelOverride }: { slo: typeof EXECUTION_SLOS[number]; value: number | null | undefined; labelOverride?: string }) {
+  const verdict = sloVerdict(slo, value ?? null);
+  const good = slo.direction;
+  return (
+    <Gauge
+      label={labelOverride ?? slo.label}
+      value={value ?? null}
+      unit={slo.unit as any}
+      target={slo.target}
+      good={good}
+      state={verdict}
+    />
+  );
+}
+
+
 function FlagRow({ flag, onUpdate }: { flag: Flag; onUpdate: (p: Partial<Flag> & { id: string }) => void }) {
   const [pct, setPct] = useState(flag.rollout_percentage ?? 0);
   const dirty = pct !== (flag.rollout_percentage ?? 0);
