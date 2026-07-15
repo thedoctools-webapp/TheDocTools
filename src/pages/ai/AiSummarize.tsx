@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sparkles, Square, Copy, Check } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Sparkles, Square, Copy, Check, Cpu } from "lucide-react";
 import { useAiRun, type AiMessage } from "@/hooks/useAiRun";
+import { useEngineTool } from "@/hooks/useEngineTool";
+import { useEngineToolEligibility } from "@/lib/execution/rollout";
 import { toast } from "sonner";
 
 const MODELS = [
@@ -22,12 +25,43 @@ const LENGTHS = [
   { id: "long", label: "Long (detailed summary)" },
 ];
 
+// UI length -> engine style enum (bullet | paragraph | tldr).
+// long maps to paragraph (engine schema has no "detailed" variant; server prompt
+// treats paragraph as multi-paragraph when text is long).
+const LENGTH_TO_STYLE: Record<string, "bullet" | "paragraph" | "tldr"> = {
+  short: "bullet",
+  medium: "paragraph",
+  long: "paragraph",
+};
+
+const TERMINAL = new Set(["succeeded", "failed", "canceled", "dead_lettered", "timed_out"]);
+
 const AiSummarize = () => {
   const [input, setInput] = useState("");
   const [model, setModel] = useState(MODELS[0].id);
   const [length, setLength] = useState("medium");
   const [copied, setCopied] = useState(false);
-  const { run, cancel, streaming, output } = useAiRun();
+
+  const eligibility = useEngineToolEligibility("ai-summarize");
+  const useEngine = eligibility.eligible;
+
+  // Legacy path (client streaming via Lovable AI)
+  const legacy = useAiRun();
+  // Engine path
+  const engine = useEngineTool();
+
+  const streaming = useEngine
+    ? engine.loading || (!!engine.status && !TERMINAL.has(engine.status))
+    : legacy.streaming;
+
+  const engineOutput = useMemo(() => {
+    if (!engine.result) return "";
+    if (typeof engine.result === "string") return engine.result;
+    const r = engine.result as any;
+    return r?.summary ?? r?.text ?? r?.output ?? JSON.stringify(r, null, 2);
+  }, [engine.result]);
+
+  const output = useEngine ? engineOutput : legacy.output;
 
   const onSummarize = async () => {
     const trimmed = input.trim();
@@ -39,6 +73,20 @@ const AiSummarize = () => {
       toast.error("Text too long. Please trim to 40,000 characters.");
       return;
     }
+
+    if (useEngine) {
+      try {
+        await engine.run({
+          toolSlug: "ai-summarize",
+          params: { text: trimmed, style: LENGTH_TO_STYLE[length] ?? "paragraph" },
+          priority: "normal",
+        });
+      } catch {
+        // useEngineTool already toasts
+      }
+      return;
+    }
+
     const lengthInstruction =
       length === "short"
         ? "Produce exactly 3 concise bullet points capturing the key ideas."
@@ -53,7 +101,12 @@ const AiSummarize = () => {
       },
       { role: "user", content: trimmed },
     ];
-    await run(messages, { model });
+    await legacy.run(messages, { model });
+  };
+
+  const onCancel = () => {
+    if (useEngine) void engine.cancel();
+    else legacy.cancel();
   };
 
   const onCopy = async () => {
@@ -62,6 +115,18 @@ const AiSummarize = () => {
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
+
+  const statusLabel = useEngine
+    ? engine.cached
+      ? "Cached result"
+      : engine.status
+      ? engine.status === "succeeded"
+        ? "Complete"
+        : `${engine.status}...`
+      : "Ready"
+    : legacy.streaming
+    ? "Streaming..."
+    : "Complete";
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
@@ -76,6 +141,16 @@ const AiSummarize = () => {
             <p className="mt-3 text-muted-foreground">
               Paste any text and get a clean summary. Streams live from Lovable AI.
             </p>
+            {useEngine && (
+              <div className="mt-3 inline-flex items-center gap-2">
+                <Badge variant="secondary" className="gap-1">
+                  <Cpu className="h-3 w-3" /> Execution Engine
+                </Badge>
+                {eligibility.isAdmin && (
+                  <span className="text-xs text-muted-foreground">admin bypass</span>
+                )}
+              </div>
+            )}
           </div>
 
           <Card>
@@ -102,17 +177,19 @@ const AiSummarize = () => {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-muted-foreground">Model</label>
-                  <Select value={model} onValueChange={setModel}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      {MODELS.map((m) => (
-                        <SelectItem key={m.id} value={m.id}>{m.label}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+                {!useEngine && (
+                  <div className="space-y-1">
+                    <label className="text-xs font-medium text-muted-foreground">Model</label>
+                    <Select value={model} onValueChange={setModel}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {MODELS.map((m) => (
+                          <SelectItem key={m.id} value={m.id}>{m.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button onClick={onSummarize} disabled={streaming}>
@@ -120,7 +197,7 @@ const AiSummarize = () => {
                   {streaming ? "Summarizing..." : "Summarize"}
                 </Button>
                 {streaming && (
-                  <Button variant="outline" onClick={cancel}>
+                  <Button variant="outline" onClick={onCancel}>
                     <Square className="mr-2 h-4 w-4" /> Stop
                   </Button>
                 )}
@@ -136,9 +213,7 @@ const AiSummarize = () => {
               <CardHeader className="flex flex-row items-center justify-between space-y-0">
                 <div>
                   <CardTitle className="text-lg">Summary</CardTitle>
-                  <CardDescription>
-                    {streaming ? "Streaming..." : "Complete"}
-                  </CardDescription>
+                  <CardDescription>{statusLabel}</CardDescription>
                 </div>
                 {output && (
                   <Button size="sm" variant="ghost" onClick={onCopy}>
