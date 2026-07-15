@@ -227,21 +227,24 @@ export default function AdminExecutionEngine() {
         </CardContent>
       </Card>
 
+      {/* Live health (Wave 4) */}
+      <LiveHealthCard />
+
       {/* SLO gauges */}
       <Card className="mb-6">
         <CardHeader>
           <CardTitle className="text-lg">SLOs (last 24h)</CardTitle>
           <CardDescription>
-            Derived from <code>tool_executions</code>. Targets from <code>ops/slo/execution.yml</code>.
+            Derived from <code>tool_executions</code>. Targets from <code>ops/slo/execution.yml</code> (mirrored in <code>src/lib/execution/slo.ts</code>).
           </CardDescription>
         </CardHeader>
         <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          <Gauge label="Availability" value={slo.availability} unit="%" target={99.9} good="ge" />
-          <Gauge label="p95 queue -> start" value={slo.p95Start} unit="ms" target={400} good="le" />
+          <SloGauge slo={EXECUTION_SLOS[0]} value={slo.availability} />
+          <SloGauge slo={EXECUTION_SLOS[1]} value={slo.p95Start} labelOverride="p95 queue -> start" />
           <Gauge label="p95 duration" value={slo.p95Duration} unit="ms" target={5000} good="le" />
-          <Gauge label="Retry rate" value={slo.retryRate} unit="%" target={5} good="le" />
-          <Gauge label="Dead-letter rate" value={slo.dlqRate} unit="%" target={0.1} good="le" />
-          <Gauge label="Cache hit ratio" value={slo.cacheRatio} unit="%" target={30} good="ge" />
+          <SloGauge slo={EXECUTION_SLOS[4]} value={slo.retryRate} />
+          <SloGauge slo={EXECUTION_SLOS[5]} value={slo.dlqRate} />
+          <SloGauge slo={EXECUTION_SLOS[6]} value={slo.cacheRatio} />
           <div className="col-span-full text-xs text-muted-foreground">
             Sample: {slo.total} executions in the last 24h.
           </div>
