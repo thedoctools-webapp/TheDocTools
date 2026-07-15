@@ -1,0 +1,100 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TheDocTools Execution Engine",
+    "version": "1.0.0",
+    "description": "Unified execution API for all TheDocTools tools."
+  },
+  "servers": [{ "url": "https://thedoctools.lovable.app/functions/v1/execution-run" }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "title": { "type": "string" },
+          "status": { "type": "integer" },
+          "detail": { "type": "string" },
+          "extensions": { "type": "object" }
+        }
+      },
+      "ExecutionCreate": {
+        "type": "object",
+        "required": ["tool_slug", "params"],
+        "properties": {
+          "tool_slug": { "type": "string" },
+          "tool_version": { "type": "string" },
+          "params": { "type": "object" },
+          "priority": { "type": "string", "enum": ["realtime", "high", "normal", "low", "batch"] },
+          "tenant_id": { "type": "string", "format": "uuid" },
+          "correlation_id": { "type": "string" }
+        }
+      },
+      "Execution": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "tool_slug": { "type": "string" },
+          "tool_version": { "type": "string" },
+          "status": { "type": "string" },
+          "priority": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "finished_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  },
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/v1/executions": {
+      "post": {
+        "summary": "Create execution",
+        "parameters": [
+          { "in": "header", "name": "Idempotency-Key", "schema": { "type": "string" } },
+          { "in": "header", "name": "X-Correlation-Id", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ExecutionCreate" } } }
+        },
+        "responses": {
+          "201": { "description": "Created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Execution" } } } },
+          "400": { "description": "Bad request", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+          "401": { "description": "Unauthorized", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+          "403": { "description": "Forbidden / quota exceeded", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+          "422": { "description": "Validation failed", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+          "429": { "description": "Rate limited", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } }
+        }
+      },
+      "get": {
+        "summary": "List executions",
+        "parameters": [
+          { "in": "query", "name": "limit", "schema": { "type": "integer", "maximum": 100 } },
+          { "in": "query", "name": "cursor", "schema": { "type": "string" } },
+          { "in": "query", "name": "status", "schema": { "type": "string" } },
+          { "in": "query", "name": "tool_slug", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/executions/{id}": {
+      "get": { "summary": "Get execution status", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "OK" } } }
+    },
+    "/v1/executions/{id}/result": {
+      "get": { "summary": "Get execution result", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "OK" } } }
+    },
+    "/v1/executions/{id}/logs": {
+      "get": { "summary": "Get execution event log", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "OK" } } }
+    },
+    "/v1/executions/{id}/cancel": {
+      "post": { "summary": "Cancel execution", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "OK" } } }
+    },
+    "/v1/executions/{id}/retry": {
+      "post": { "summary": "Retry execution", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "201": { "description": "Retry queued" } } }
+    }
+  }
+}
