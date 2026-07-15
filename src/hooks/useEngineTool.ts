@@ -35,16 +35,6 @@ export function useEngineTool() {
 
   const patch = useCallback((p: Partial<RunState>) => setState((s) => ({ ...s, ...p })), []);
 
-  const rt = useExecutionRealtime(state.execution?.id);
-  useEffect(() => {
-    if (rt.record) patch({ status: rt.record.status });
-    const last = rt.events[rt.events.length - 1];
-    if (last) {
-      const short = last.event_type.replace("execution.", "");
-      if (TERMINAL.has(short)) void refreshResult(state.execution?.id ?? null);
-    }
-  }, [rt.record, rt.events, patch, state.execution?.id]);
-
   const refreshResult = useCallback(async (id: string | null) => {
     if (!id) return;
     try {
@@ -54,6 +44,16 @@ export function useEngineTool() {
       patch({ error: e, loading: false });
     }
   }, [patch]);
+
+  const rt = useExecutionRealtime(state.execution?.id);
+  useEffect(() => {
+    if (rt.record) patch({ status: rt.record.status });
+    const last = rt.events[rt.events.length - 1];
+    if (last) {
+      const short = last.event_type.replace("execution.", "");
+      if (TERMINAL.has(short)) void refreshResult(state.execution?.id ?? null);
+    }
+  }, [rt.record, rt.events, patch, state.execution?.id, refreshResult]);
 
   const run = useCallback(async (input: RunInput) => {
     patch({ loading: true, error: null, result: null, cached: false, status: "queued" });
