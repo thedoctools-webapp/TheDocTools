@@ -268,30 +268,29 @@ function NodeDetail({
   const { data: versions } = useCategoryVersions(node?.id ?? null);
   const [form, setForm] = useState<DetailFormState | null>(null);
 
-  const seedForm = (n: CategoryTreeNode) => {
+  useEffect(() => {
+    if (!node) {
+      setForm(null);
+      return;
+    }
+    const seo = (node as unknown as { seo?: Record<string, string> }).seo ?? {};
     setForm({
-      display_name: n.display_name,
-      slug: n.slug,
-      short_description: n.short_description ?? "",
+      display_name: node.display_name,
+      slug: node.slug,
+      short_description: node.short_description ?? "",
       full_description: "",
-      icon: n.icon ?? "",
-      emoji: n.emoji ?? "",
-      color: n.color ?? "",
-      status: n.status,
-      visibility: n.visibility,
-      is_featured: n.is_featured,
-      seo_title: "",
-      seo_description: "",
-      seo_canonical: "",
-      seo_og_image: "",
+      icon: node.icon ?? "",
+      emoji: node.emoji ?? "",
+      color: node.color ?? "",
+      status: node.status,
+      visibility: node.visibility,
+      is_featured: node.is_featured,
+      seo_title: seo.title ?? "",
+      seo_description: seo.description ?? "",
+      seo_canonical: seo.canonical ?? "",
+      seo_og_image: seo.og_image ?? "",
     });
-  };
-
-  // Reset form when node changes
-  if (node && (!form || (form as unknown as { _id?: string })._id !== node.id)) {
-    seedForm(node);
-    (form as unknown as { _id?: string } | null) && ((form as unknown as { _id?: string })._id = node.id);
-  }
+  }, [node?.id]);
 
   if (!node || !form) return null;
 
