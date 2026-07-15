@@ -2386,6 +2386,105 @@ export type Database = {
           },
         ]
       }
+      developer_payout_runs: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          id: string
+          notes: string | null
+          period_end: string
+          period_start: string
+          status: string
+          totals_cents: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          id?: string
+          notes?: string | null
+          period_end: string
+          period_start: string
+          status?: string
+          totals_cents?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          id?: string
+          notes?: string | null
+          period_end?: string
+          period_start?: string
+          status?: string
+          totals_cents?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      developer_payouts: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          currency: string
+          developer_id: string
+          external_ref: string | null
+          id: string
+          listing_id: string | null
+          notes: string | null
+          paid_at: string | null
+          run_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount_cents?: number
+          created_at?: string
+          currency?: string
+          developer_id: string
+          external_ref?: string | null
+          id?: string
+          listing_id?: string | null
+          notes?: string | null
+          paid_at?: string | null
+          run_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          currency?: string
+          developer_id?: string
+          external_ref?: string | null
+          id?: string
+          listing_id?: string | null
+          notes?: string | null
+          paid_at?: string | null
+          run_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "developer_payouts_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "developer_payouts_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "developer_payout_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       doc_feedback: {
         Row: {
           comment: string | null
@@ -7560,6 +7659,10 @@ export type Database = {
           _status?: string
         }
         Returns: undefined
+      }
+      compute_developer_payouts: {
+        Args: { p_period_end: string; p_period_start: string }
+        Returns: string
       }
       confirm_newsletter: { Args: { _token: string }; Returns: Json }
       consume_unsubscribe_token: {
