@@ -387,3 +387,103 @@ function RejectedList({ onRestore, pending }: { onRestore: (id: string) => void;
     </div>
   );
 }
+
+function VersionsQueue() {
+  const [statusFilter, setStatusFilter] = useState<"submitted" | "in_review" | "approved" | "rejected" | "all">("submitted");
+  const { data, isLoading } = useAdminListingVersions(statusFilter);
+  const review = useReviewListingVersion();
+  const [notesById, setNotesById] = useState<Record<string, string>>({});
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-2">
+        <GitCommit className="h-4 w-4 text-muted-foreground" />
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
+          className="h-9 rounded-md border bg-background px-3 text-sm"
+          aria-label="Version status"
+        >
+          <option value="submitted">Submitted</option>
+          <option value="in_review">In review</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="all">All</option>
+        </select>
+      </div>
+
+      {isLoading ? (
+        <Skeleton className="h-40 w-full" />
+      ) : !data?.length ? (
+        <p className="text-sm text-muted-foreground py-8 text-center">No versions match this filter.</p>
+      ) : (
+        data.map((v) => {
+          const listing = v.marketplace_listings;
+          const notes = notesById[v.id] ?? "";
+          const isPending = v.status === "submitted" || v.status === "in_review";
+          return (
+            <Card key={v.id}>
+              <CardHeader>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <CardTitle className="text-base truncate">
+                      {listing?.name ?? v.listing_id.slice(0, 8)}{" "}
+                      <span className="font-mono text-sm text-muted-foreground">v{v.version}</span>
+                    </CardTitle>
+                    <CardDescription className="mt-1">
+                      Submitted {v.submitted_at ? new Date(v.submitted_at).toLocaleString() : "|"}
+                    </CardDescription>
+                  </div>
+                  <Badge variant={statusVariant(v.status)}>{v.status}</Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {v.changelog && (
+                  <div className="rounded-md bg-muted/50 p-3 text-sm whitespace-pre-wrap">{v.changelog}</div>
+                )}
+                {v.review_notes && (
+                  <p className="text-sm">
+                    <span className="text-muted-foreground">Previous notes | </span>
+                    {v.review_notes}
+                  </p>
+                )}
+                {isPending && (
+                  <>
+                    <Textarea
+                      rows={2}
+                      placeholder="Reviewer notes (optional, shown to developer)"
+                      value={notes}
+                      onChange={(e) => setNotesById((m) => ({ ...m, [v.id]: e.target.value }))}
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      <Button size="sm" disabled={review.isPending}
+                        onClick={() => review.mutate({ id: v.id, status: "approved", notes: notes || undefined })}>
+                        Approve
+                      </Button>
+                      <Button size="sm" variant="secondary" disabled={review.isPending}
+                        onClick={() => review.mutate({ id: v.id, status: "in_review", notes: notes || undefined })}>
+                        Mark in review
+                      </Button>
+                      <Button size="sm" variant="destructive" disabled={review.isPending}
+                        onClick={() => review.mutate({ id: v.id, status: "rejected", notes: notes || undefined })}>
+                        Reject
+                      </Button>
+                      {listing?.slug && (
+                        <Button size="sm" variant="outline" asChild>
+                          <Link to={`/marketplace/${listing.slug}`} target="_blank" rel="noreferrer">
+                            <ExternalLink className="h-3.5 w-3.5 mr-1" /> Preview
+                          </Link>
+                        </Button>
+                      )}
+                    </div>
+                  </>
+                )}
+              </CardContent>
+            </Card>
+          );
+        })
+      )}
+    </div>
+  );
+}
+
