@@ -59,3 +59,13 @@ verify_jwt = true
 
 [functions.tool-health-runner]
 verify_jwt = false
+
+[functions.category-suggest]
+verify_jwt = true
+
+[functions.category-analytics-rollup]
+verify_jwt = false
+
+[functions.category-events-pump]
+verify_jwt = false
+
