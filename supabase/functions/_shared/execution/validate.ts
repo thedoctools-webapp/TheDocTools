@@ -235,3 +235,14 @@ export function makeClients(req: Request) {
   const serviceClient = createClient(url, service);
   return { supabase, serviceClient };
 }
+
+// Stable per-user bucket 0..99 for percentage rollout.
+export function rolloutBucket(userId: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < userId.length; i++) {
+    h ^= userId.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h) % 100;
+}
+
