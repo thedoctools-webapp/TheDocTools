@@ -8592,6 +8592,35 @@ export type Database = {
           id: string
         }[]
       }
+      claim_execution_jobs: {
+        Args: {
+          _batch?: number
+          _lease_seconds?: number
+          _queues?: string[]
+          _worker_id: string
+        }
+        Returns: {
+          attempt: number
+          available_at: string
+          claimed_at: string | null
+          claimed_by: string | null
+          created_at: string
+          execution_id: string
+          id: string
+          last_error: Json | null
+          payload: Json
+          priority: Database["public"]["Enums"]["execution_priority"]
+          queue: string
+          status: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "execution_jobs"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       claim_idempotency_key: {
         Args: {
           _key: string
@@ -8657,6 +8686,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      cleanup_expired_execution_artifacts: { Args: never; Returns: number }
       complete_idempotency_key: {
         Args: {
           _key: string
@@ -8897,6 +8927,14 @@ export type Database = {
         }
         Returns: string
       }
+      mark_execution_job_failure: {
+        Args: { _error: Json; _job_id: string; _max_attempts?: number }
+        Returns: undefined
+      }
+      mark_execution_job_success: {
+        Args: { _job_id: string; _result_ref?: string }
+        Returns: undefined
+      }
       mark_notification_dispatch_failed: {
         Args: { _error: string; _id: string }
         Returns: undefined
@@ -9020,6 +9058,7 @@ export type Database = {
           service: string
         }[]
       }
+      reclaim_stale_execution_jobs: { Args: never; Returns: number }
       record_usage: {
         Args: { _feature_slug: string; _metadata?: Json; _quantity?: number }
         Returns: string
