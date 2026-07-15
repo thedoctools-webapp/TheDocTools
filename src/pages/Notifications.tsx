@@ -27,6 +27,35 @@ export default function Notifications() {
   const markRead = useMarkNotificationRead();
   const markAll = useMarkAllRead();
   const del = useDeleteNotification();
+  const { user } = useAuth();
+  const qc = useQueryClient();
+
+  // Realtime: refresh queries and toast on new inbound notifications
+  useEffect(() => {
+    if (!user?.id) return;
+    const channel = supabase
+      .channel(`notifications:${user.id}`)
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` },
+        (payload) => {
+          const n = payload.new as { title?: string };
+          if (n?.title) toast(n.title, { description: "New notification" });
+          qc.invalidateQueries({ queryKey: ["notifications"] });
+          qc.invalidateQueries({ queryKey: ["notifications-unread-count"] });
+        },
+      )
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` },
+        () => {
+          qc.invalidateQueries({ queryKey: ["notifications"] });
+          qc.invalidateQueries({ queryKey: ["notifications-unread-count"] });
+        },
+      )
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [user?.id, qc]);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
