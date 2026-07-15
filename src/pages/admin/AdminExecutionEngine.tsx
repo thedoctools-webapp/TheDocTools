@@ -19,6 +19,20 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Cpu, Trash2, ShieldCheck, Activity } from "lucide-react";
 import { EXECUTION_SLOS, sloVerdict } from "@/lib/execution/slo";
+import { supabase as sb } from "@/integrations/supabase/client";
+
+type Health = {
+  service: string;
+  status: "ok" | "warn" | "degraded" | "error";
+  metrics?: {
+    queue_depth: number;
+    oldest_pending_age_seconds: number;
+    availability_24h: number;
+    error_rate_24h: number;
+    dead_letter_rate_24h: number;
+    cache_hit_ratio_24h: number;
+  };
+};
 
 type Flag = {
   id: string;
