@@ -1,0 +1,84 @@
+# Execution Engine SLOs (Wave 7)
+# Consumed by ops dashboards + alerting.
+
+service: execution-engine
+version: 1
+
+objectives:
+  - name: availability
+    description: Successful execution create requests / total create requests
+    metric: http.execution_run.success_ratio
+    target: 0.999
+    window: 30d
+    burn_rate_alerts:
+      - severity: page
+        long_window: 1h
+        short_window: 5m
+        burn_rate: 14.4
+      - severity: ticket
+        long_window: 6h
+        short_window: 30m
+        burn_rate: 6
+
+  - name: create_latency_p95
+    description: p95 latency for POST /v1/executions in ms
+    metric: http.execution_run.create.latency_ms.p95
+    target: 400
+    window: 30d
+
+  - name: worker_dispatch_lag
+    description: p95 seconds between execution_jobs.created_at and claim
+    metric: worker.dispatch_lag_seconds.p95
+    target: 5
+    window: 30d
+
+  - name: queue_saturation
+    description: Pending jobs older than 30s
+    metric: queue.pending_over_30s
+    target: 0
+    window: 5m
+
+  - name: retry_rate
+    description: Executions requiring one or more retries
+    metric: execution.retry_ratio
+    target_max: 0.05
+    window: 24h
+
+  - name: dead_letter_rate
+    description: Executions dead-lettered / total executions
+    metric: execution.dead_letter_ratio
+    target_max: 0.001
+    window: 24h
+
+  - name: cache_hit_ratio
+    description: Result cache hits / cacheable executions
+    metric: execution.cache_hit_ratio
+    target_min: 0.30
+    window: 24h
+
+alerts:
+  - name: DispatchLagBreach
+    condition: worker.dispatch_lag_seconds.p95 > 10 for 5m
+    severity: page
+  - name: DeadLetterSpike
+    condition: rate(execution.dead_lettered_total[15m]) > 5
+    severity: page
+  - name: WorkerHeartbeatMissing
+    condition: absent(worker.heartbeat[2m])
+    severity: page
+  - name: OutboxLag
+    condition: outbox.pending_over_60s > 100
+    severity: ticket
+
+dashboards:
+  - id: execution-engine-overview
+    panels:
+      - executions_per_minute
+      - status_distribution
+      - retry_rate
+      - dead_letter_rate
+      - cache_hit_ratio
+      - dispatch_lag_p50_p95_p99
+      - worker_throughput
+
+runbook: docs/runbooks/execution-engine.md
