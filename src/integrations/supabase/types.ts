@@ -1849,6 +1849,481 @@ export type Database = {
           },
         ]
       }
+      category_analytics_daily: {
+        Row: {
+          ai_uses: number
+          bounce: number
+          category_id: string
+          clicks: number
+          conversion: number
+          created_at: string
+          ctr: number
+          day: string
+          engagement: number
+          extra: Json
+          id: string
+          impressions: number
+          revenue_cents: number
+          updated_at: string
+          views: number
+        }
+        Insert: {
+          ai_uses?: number
+          bounce?: number
+          category_id: string
+          clicks?: number
+          conversion?: number
+          created_at?: string
+          ctr?: number
+          day: string
+          engagement?: number
+          extra?: Json
+          id?: string
+          impressions?: number
+          revenue_cents?: number
+          updated_at?: string
+          views?: number
+        }
+        Update: {
+          ai_uses?: number
+          bounce?: number
+          category_id?: string
+          clicks?: number
+          conversion?: number
+          created_at?: string
+          ctr?: number
+          day?: string
+          engagement?: number
+          extra?: Json
+          id?: string
+          impressions?: number
+          revenue_cents?: number
+          updated_at?: string
+          views?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_analytics_daily_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "category_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      category_assignments: {
+        Row: {
+          category_id: string
+          created_at: string
+          created_by: string | null
+          entity_id: string
+          entity_type: string
+          id: string
+          is_primary: boolean
+          metadata: Json
+          updated_at: string
+          weight: number
+        }
+        Insert: {
+          category_id: string
+          created_at?: string
+          created_by?: string | null
+          entity_id: string
+          entity_type: string
+          id?: string
+          is_primary?: boolean
+          metadata?: Json
+          updated_at?: string
+          weight?: number
+        }
+        Update: {
+          category_id?: string
+          created_at?: string
+          created_by?: string | null
+          entity_id?: string
+          entity_type?: string
+          id?: string
+          is_primary?: boolean
+          metadata?: Json
+          updated_at?: string
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_assignments_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "category_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      category_closure: {
+        Row: {
+          ancestor_id: string
+          depth: number
+          descendant_id: string
+        }
+        Insert: {
+          ancestor_id: string
+          depth: number
+          descendant_id: string
+        }
+        Update: {
+          ancestor_id?: string
+          depth?: number
+          descendant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_closure_ancestor_id_fkey"
+            columns: ["ancestor_id"]
+            isOneToOne: false
+            referencedRelation: "category_nodes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "category_closure_descendant_id_fkey"
+            columns: ["descendant_id"]
+            isOneToOne: false
+            referencedRelation: "category_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      category_events: {
+        Row: {
+          actor_id: string | null
+          attempts: number
+          category_id: string | null
+          created_at: string
+          delivered_at: string | null
+          event: string
+          id: string
+          last_error: string | null
+          payload: Json
+          taxonomy_id: string | null
+        }
+        Insert: {
+          actor_id?: string | null
+          attempts?: number
+          category_id?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          event: string
+          id?: string
+          last_error?: string | null
+          payload?: Json
+          taxonomy_id?: string | null
+        }
+        Update: {
+          actor_id?: string | null
+          attempts?: number
+          category_id?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          event?: string
+          id?: string
+          last_error?: string | null
+          payload?: Json
+          taxonomy_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_events_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "category_nodes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "category_events_taxonomy_id_fkey"
+            columns: ["taxonomy_id"]
+            isOneToOne: false
+            referencedRelation: "taxonomies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      category_nodes: {
+        Row: {
+          archived_at: string | null
+          banner_image: string | null
+          brand_assets: Json
+          color: string | null
+          cover_image: string | null
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          depth: number
+          display_name: string
+          emoji: string | null
+          full_description: string | null
+          icon: string | null
+          icon_library: string | null
+          id: string
+          internal_name: string
+          is_featured: boolean
+          is_system: boolean
+          keywords: string[]
+          metadata: Json
+          parent_id: string | null
+          path: string
+          published_at: string | null
+          seo: Json
+          short_description: string | null
+          slug: string
+          sort_mode: Database["public"]["Enums"]["category_sort_mode"]
+          sort_order: number
+          sort_weight: number
+          status: Database["public"]["Enums"]["category_status"]
+          summary: string | null
+          taxonomy_id: string
+          tenant_id: string | null
+          thumbnail: string | null
+          updated_at: string
+          updated_by: string | null
+          version: number
+          visibility: Database["public"]["Enums"]["category_visibility"]
+        }
+        Insert: {
+          archived_at?: string | null
+          banner_image?: string | null
+          brand_assets?: Json
+          color?: string | null
+          cover_image?: string | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          depth?: number
+          display_name: string
+          emoji?: string | null
+          full_description?: string | null
+          icon?: string | null
+          icon_library?: string | null
+          id?: string
+          internal_name: string
+          is_featured?: boolean
+          is_system?: boolean
+          keywords?: string[]
+          metadata?: Json
+          parent_id?: string | null
+          path?: string
+          published_at?: string | null
+          seo?: Json
+          short_description?: string | null
+          slug: string
+          sort_mode?: Database["public"]["Enums"]["category_sort_mode"]
+          sort_order?: number
+          sort_weight?: number
+          status?: Database["public"]["Enums"]["category_status"]
+          summary?: string | null
+          taxonomy_id: string
+          tenant_id?: string | null
+          thumbnail?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+          visibility?: Database["public"]["Enums"]["category_visibility"]
+        }
+        Update: {
+          archived_at?: string | null
+          banner_image?: string | null
+          brand_assets?: Json
+          color?: string | null
+          cover_image?: string | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          depth?: number
+          display_name?: string
+          emoji?: string | null
+          full_description?: string | null
+          icon?: string | null
+          icon_library?: string | null
+          id?: string
+          internal_name?: string
+          is_featured?: boolean
+          is_system?: boolean
+          keywords?: string[]
+          metadata?: Json
+          parent_id?: string | null
+          path?: string
+          published_at?: string | null
+          seo?: Json
+          short_description?: string | null
+          slug?: string
+          sort_mode?: Database["public"]["Enums"]["category_sort_mode"]
+          sort_order?: number
+          sort_weight?: number
+          status?: Database["public"]["Enums"]["category_status"]
+          summary?: string | null
+          taxonomy_id?: string
+          tenant_id?: string | null
+          thumbnail?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+          visibility?: Database["public"]["Enums"]["category_visibility"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_nodes_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "category_nodes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "category_nodes_taxonomy_id_fkey"
+            columns: ["taxonomy_id"]
+            isOneToOne: false
+            referencedRelation: "taxonomies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      category_permissions: {
+        Row: {
+          action: Database["public"]["Enums"]["category_permission_action"]
+          category_id: string
+          created_at: string
+          created_by: string | null
+          effect: Database["public"]["Enums"]["category_permission_effect"]
+          id: string
+          subject_id: string
+          subject_type: Database["public"]["Enums"]["category_permission_subject"]
+          updated_at: string
+        }
+        Insert: {
+          action: Database["public"]["Enums"]["category_permission_action"]
+          category_id: string
+          created_at?: string
+          created_by?: string | null
+          effect?: Database["public"]["Enums"]["category_permission_effect"]
+          id?: string
+          subject_id: string
+          subject_type: Database["public"]["Enums"]["category_permission_subject"]
+          updated_at?: string
+        }
+        Update: {
+          action?: Database["public"]["Enums"]["category_permission_action"]
+          category_id?: string
+          created_at?: string
+          created_by?: string | null
+          effect?: Database["public"]["Enums"]["category_permission_effect"]
+          id?: string
+          subject_id?: string
+          subject_type?: Database["public"]["Enums"]["category_permission_subject"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_permissions_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "category_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      category_translations: {
+        Row: {
+          category_id: string
+          created_at: string
+          display_name: string | null
+          full_description: string | null
+          id: string
+          keywords: string[]
+          locale: string
+          meta_description: string | null
+          meta_title: string | null
+          name: string | null
+          short_description: string | null
+          slug: string | null
+          summary: string | null
+          updated_at: string
+        }
+        Insert: {
+          category_id: string
+          created_at?: string
+          display_name?: string | null
+          full_description?: string | null
+          id?: string
+          keywords?: string[]
+          locale: string
+          meta_description?: string | null
+          meta_title?: string | null
+          name?: string | null
+          short_description?: string | null
+          slug?: string | null
+          summary?: string | null
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string
+          created_at?: string
+          display_name?: string | null
+          full_description?: string | null
+          id?: string
+          keywords?: string[]
+          locale?: string
+          meta_description?: string | null
+          meta_title?: string | null
+          name?: string | null
+          short_description?: string | null
+          slug?: string | null
+          summary?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_translations_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "category_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      category_versions: {
+        Row: {
+          category_id: string
+          change_reason: string | null
+          changed_by: string | null
+          created_at: string
+          id: string
+          snapshot: Json
+          version: number
+        }
+        Insert: {
+          category_id: string
+          change_reason?: string | null
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          snapshot: Json
+          version: number
+        }
+        Update: {
+          category_id?: string
+          change_reason?: string | null
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          snapshot?: Json
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_versions_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "category_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       changelog_entries: {
         Row: {
           body_mdx: string | null
@@ -5747,6 +6222,69 @@ export type Database = {
         }
         Relationships: []
       }
+      taxonomies: {
+        Row: {
+          allow_multi_parent: boolean
+          code: string
+          created_at: string
+          created_by: string | null
+          default_locale: string
+          description: string | null
+          id: string
+          is_system: boolean
+          kind: Database["public"]["Enums"]["taxonomy_kind"]
+          max_depth: number
+          metadata_schema: Json
+          name: string
+          settings: Json
+          slug_prefix: string | null
+          status: Database["public"]["Enums"]["category_status"]
+          supported_locales: string[]
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          allow_multi_parent?: boolean
+          code: string
+          created_at?: string
+          created_by?: string | null
+          default_locale?: string
+          description?: string | null
+          id?: string
+          is_system?: boolean
+          kind?: Database["public"]["Enums"]["taxonomy_kind"]
+          max_depth?: number
+          metadata_schema?: Json
+          name: string
+          settings?: Json
+          slug_prefix?: string | null
+          status?: Database["public"]["Enums"]["category_status"]
+          supported_locales?: string[]
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          allow_multi_parent?: boolean
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          default_locale?: string
+          description?: string | null
+          id?: string
+          is_system?: boolean
+          kind?: Database["public"]["Enums"]["taxonomy_kind"]
+          max_depth?: number
+          metadata_schema?: Json
+          name?: string
+          settings?: Json
+          slug_prefix?: string | null
+          status?: Database["public"]["Enums"]["category_status"]
+          supported_locales?: string[]
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       team_members: {
         Row: {
           id: string
@@ -8134,6 +8672,36 @@ export type Database = {
         | "team"
         | "department"
         | "resource"
+      category_permission_action: "view" | "edit" | "delete" | "publish"
+      category_permission_effect: "allow" | "deny"
+      category_permission_subject:
+        | "role"
+        | "user"
+        | "team"
+        | "organization"
+        | "tenant"
+      category_sort_mode:
+        | "manual"
+        | "alphabetical"
+        | "popularity"
+        | "newest"
+        | "updated"
+        | "ai"
+        | "featured"
+        | "trending"
+        | "custom"
+        | "weighted"
+      category_status: "draft" | "published" | "archived"
+      category_visibility:
+        | "public"
+        | "private"
+        | "organization"
+        | "team"
+        | "internal"
+        | "hidden"
+        | "beta"
+        | "experimental"
+        | "archived"
       org_role: "owner" | "editor" | "viewer" | "admin" | "member"
       search_doc_kind:
         | "tool"
@@ -8142,6 +8710,17 @@ export type Database = {
         | "changelog_entry"
         | "collection"
         | "developer"
+      taxonomy_kind:
+        | "tool"
+        | "content"
+        | "ai"
+        | "doc"
+        | "blog"
+        | "api"
+        | "marketplace"
+        | "internal"
+        | "system"
+        | "custom"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -8317,6 +8896,39 @@ export const Constants = {
         "department",
         "resource",
       ],
+      category_permission_action: ["view", "edit", "delete", "publish"],
+      category_permission_effect: ["allow", "deny"],
+      category_permission_subject: [
+        "role",
+        "user",
+        "team",
+        "organization",
+        "tenant",
+      ],
+      category_sort_mode: [
+        "manual",
+        "alphabetical",
+        "popularity",
+        "newest",
+        "updated",
+        "ai",
+        "featured",
+        "trending",
+        "custom",
+        "weighted",
+      ],
+      category_status: ["draft", "published", "archived"],
+      category_visibility: [
+        "public",
+        "private",
+        "organization",
+        "team",
+        "internal",
+        "hidden",
+        "beta",
+        "experimental",
+        "archived",
+      ],
       org_role: ["owner", "editor", "viewer", "admin", "member"],
       search_doc_kind: [
         "tool",
@@ -8325,6 +8937,18 @@ export const Constants = {
         "changelog_entry",
         "collection",
         "developer",
+      ],
+      taxonomy_kind: [
+        "tool",
+        "content",
+        "ai",
+        "doc",
+        "blog",
+        "api",
+        "marketplace",
+        "internal",
+        "system",
+        "custom",
       ],
     },
   },
