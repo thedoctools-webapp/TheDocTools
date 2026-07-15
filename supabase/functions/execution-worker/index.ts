@@ -109,6 +109,9 @@ Deno.serve(async (req) => {
         }
       }
 
+      // Wave 2: enqueue in-app notification on completion
+      await notify(sb, job.execution_id, "execution_completed", slug);
+
       log("info", "job_succeeded", corrLog);
       results.push({ id: job.id, status: "succeeded" });
     } catch (e) {
@@ -117,6 +120,13 @@ Deno.serve(async (req) => {
       const err = { code, message };
       const maxAttempts = getToolSchema(job.payload?.tool_slug as string)?.retry?.maxAttempts ?? 5;
       await sb.rpc("mark_execution_job_failure", { _job_id: job.id, _error: err, _max_attempts: maxAttempts });
+      // Wave 2: notify on terminal failure only (when attempts exhausted)
+      try {
+        const { data: j } = await sb.from("execution_jobs").select("status, attempts").eq("id", job.id).maybeSingle();
+        if (j && (j.status === "dead_lettered" || j.attempts >= maxAttempts)) {
+          await notify(sb, job.execution_id, "execution_failed", job.payload?.tool_slug as string, { code, message });
+        }
+      } catch { /* non-fatal */ }
       log("error", "job_failed", { ...corrLog, code, message });
       results.push({ id: job.id, status: "failed", error: err });
     }
