@@ -40,6 +40,7 @@ const WebhooksAdmin = lazy(() => import("./pages/admin/WebhooksAdmin"));
 const EnterpriseQuote = lazy(() => import("./pages/EnterpriseQuote"));
 const QuotesAdmin = lazy(() => import("./pages/admin/QuotesAdmin"));
 const PayoutsAdmin = lazy(() => import("./pages/admin/PayoutsAdmin"));
+const CategoriesAdmin = lazy(() => import("./pages/admin/CategoriesAdmin"));
 const SsoAdmin = lazy(() => import("./pages/admin/SsoAdmin"));
 const DevelopersPortal = lazy(() => import("./pages/Developers"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
