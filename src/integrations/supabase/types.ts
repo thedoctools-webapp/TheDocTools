@@ -3674,6 +3674,355 @@ export type Database = {
         }
         Relationships: []
       }
+      execution_artifacts: {
+        Row: {
+          bytes: number | null
+          checksum: string | null
+          created_at: string
+          encryption: string | null
+          execution_id: string
+          expires_at: string | null
+          id: string
+          kind: Database["public"]["Enums"]["execution_artifact_kind"]
+          metadata: Json
+          mime: string | null
+          storage_bucket: string | null
+          storage_key: string
+        }
+        Insert: {
+          bytes?: number | null
+          checksum?: string | null
+          created_at?: string
+          encryption?: string | null
+          execution_id: string
+          expires_at?: string | null
+          id?: string
+          kind: Database["public"]["Enums"]["execution_artifact_kind"]
+          metadata?: Json
+          mime?: string | null
+          storage_bucket?: string | null
+          storage_key: string
+        }
+        Update: {
+          bytes?: number | null
+          checksum?: string | null
+          created_at?: string
+          encryption?: string | null
+          execution_id?: string
+          expires_at?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["execution_artifact_kind"]
+          metadata?: Json
+          mime?: string | null
+          storage_bucket?: string | null
+          storage_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_artifacts_execution_id_fkey"
+            columns: ["execution_id"]
+            isOneToOne: false
+            referencedRelation: "tool_executions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      execution_events: {
+        Row: {
+          correlation_id: string | null
+          created_at: string
+          event_type: string
+          execution_id: string
+          id: string
+          payload: Json
+        }
+        Insert: {
+          correlation_id?: string | null
+          created_at?: string
+          event_type: string
+          execution_id: string
+          id?: string
+          payload?: Json
+        }
+        Update: {
+          correlation_id?: string | null
+          created_at?: string
+          event_type?: string
+          execution_id?: string
+          id?: string
+          payload?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_events_execution_id_fkey"
+            columns: ["execution_id"]
+            isOneToOne: false
+            referencedRelation: "tool_executions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      execution_jobs: {
+        Row: {
+          attempt: number
+          available_at: string
+          claimed_at: string | null
+          claimed_by: string | null
+          created_at: string
+          execution_id: string
+          id: string
+          last_error: Json | null
+          payload: Json
+          priority: Database["public"]["Enums"]["execution_priority"]
+          queue: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          attempt?: number
+          available_at?: string
+          claimed_at?: string | null
+          claimed_by?: string | null
+          created_at?: string
+          execution_id: string
+          id?: string
+          last_error?: Json | null
+          payload?: Json
+          priority?: Database["public"]["Enums"]["execution_priority"]
+          queue?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          attempt?: number
+          available_at?: string
+          claimed_at?: string | null
+          claimed_by?: string | null
+          created_at?: string
+          execution_id?: string
+          id?: string
+          last_error?: Json | null
+          payload?: Json
+          priority?: Database["public"]["Enums"]["execution_priority"]
+          queue?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_jobs_execution_id_fkey"
+            columns: ["execution_id"]
+            isOneToOne: false
+            referencedRelation: "tool_executions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      execution_quota_usage: {
+        Row: {
+          ai_credits_used: number
+          bytes_processed: number
+          executions_count: number
+          id: string
+          ms_processed: number
+          period_day: string
+          period_month: string
+          tenant_id: string | null
+          tool_slug: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          ai_credits_used?: number
+          bytes_processed?: number
+          executions_count?: number
+          id?: string
+          ms_processed?: number
+          period_day: string
+          period_month: string
+          tenant_id?: string | null
+          tool_slug?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          ai_credits_used?: number
+          bytes_processed?: number
+          executions_count?: number
+          id?: string
+          ms_processed?: number
+          period_day?: string
+          period_month?: string
+          tenant_id?: string | null
+          tool_slug?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      execution_rate_limits: {
+        Row: {
+          bucket_key: string
+          capacity: number
+          last_refill_at: string
+          metadata: Json
+          refill_per_sec: number
+          tokens: number
+          updated_at: string
+        }
+        Insert: {
+          bucket_key: string
+          capacity: number
+          last_refill_at?: string
+          metadata?: Json
+          refill_per_sec: number
+          tokens?: number
+          updated_at?: string
+        }
+        Update: {
+          bucket_key?: string
+          capacity?: number
+          last_refill_at?: string
+          metadata?: Json
+          refill_per_sec?: number
+          tokens?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      execution_result_cache: {
+        Row: {
+          cache_key: string
+          created_at: string
+          expires_at: string | null
+          hits: number
+          input_hash: string
+          params_hash: string
+          result: Json | null
+          result_ref: string
+          tenant_id: string | null
+          tool_slug: string
+          tool_version: string | null
+          updated_at: string
+        }
+        Insert: {
+          cache_key: string
+          created_at?: string
+          expires_at?: string | null
+          hits?: number
+          input_hash: string
+          params_hash: string
+          result?: Json | null
+          result_ref: string
+          tenant_id?: string | null
+          tool_slug: string
+          tool_version?: string | null
+          updated_at?: string
+        }
+        Update: {
+          cache_key?: string
+          created_at?: string
+          expires_at?: string | null
+          hits?: number
+          input_hash?: string
+          params_hash?: string
+          result?: Json | null
+          result_ref?: string
+          tenant_id?: string | null
+          tool_slug?: string
+          tool_version?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      execution_retries: {
+        Row: {
+          attempt: number
+          backoff_ms: number | null
+          created_at: string
+          error: Json | null
+          execution_id: string
+          id: string
+          reason: string | null
+          scheduled_at: string | null
+        }
+        Insert: {
+          attempt: number
+          backoff_ms?: number | null
+          created_at?: string
+          error?: Json | null
+          execution_id: string
+          id?: string
+          reason?: string | null
+          scheduled_at?: string | null
+        }
+        Update: {
+          attempt?: number
+          backoff_ms?: number | null
+          created_at?: string
+          error?: Json | null
+          execution_id?: string
+          id?: string
+          reason?: string | null
+          scheduled_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_retries_execution_id_fkey"
+            columns: ["execution_id"]
+            isOneToOne: false
+            referencedRelation: "tool_executions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      execution_stages: {
+        Row: {
+          created_at: string
+          data: Json
+          ended_at: string | null
+          execution_id: string
+          id: string
+          message: string | null
+          pct: number
+          stage: string
+          started_at: string
+          status: Database["public"]["Enums"]["execution_status"]
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          ended_at?: string | null
+          execution_id: string
+          id?: string
+          message?: string | null
+          pct?: number
+          stage: string
+          started_at?: string
+          status?: Database["public"]["Enums"]["execution_status"]
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          ended_at?: string | null
+          execution_id?: string
+          id?: string
+          message?: string | null
+          pct?: number
+          stage?: string
+          started_at?: string
+          status?: Database["public"]["Enums"]["execution_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_stages_execution_id_fkey"
+            columns: ["execution_id"]
+            isOneToOne: false
+            referencedRelation: "tool_executions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       faqs: {
         Row: {
           answer: string
@@ -6861,6 +7210,98 @@ export type Database = {
           },
         ]
       }
+      tool_executions: {
+        Row: {
+          attempt: number
+          correlation_id: string
+          created_at: string
+          duration_ms: number | null
+          error: Json | null
+          finished_at: string | null
+          id: string
+          idempotency_key: string | null
+          input_ref: string | null
+          max_attempts: number
+          metadata: Json
+          params: Json
+          parent_execution_id: string | null
+          priority: Database["public"]["Enums"]["execution_priority"]
+          queued_at: string
+          result_ref: string | null
+          started_at: string | null
+          status: Database["public"]["Enums"]["execution_status"]
+          tenant_id: string | null
+          tool_id: string | null
+          tool_slug: string
+          tool_version: string | null
+          ttl_at: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          attempt?: number
+          correlation_id?: string
+          created_at?: string
+          duration_ms?: number | null
+          error?: Json | null
+          finished_at?: string | null
+          id?: string
+          idempotency_key?: string | null
+          input_ref?: string | null
+          max_attempts?: number
+          metadata?: Json
+          params?: Json
+          parent_execution_id?: string | null
+          priority?: Database["public"]["Enums"]["execution_priority"]
+          queued_at?: string
+          result_ref?: string | null
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["execution_status"]
+          tenant_id?: string | null
+          tool_id?: string | null
+          tool_slug: string
+          tool_version?: string | null
+          ttl_at?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          attempt?: number
+          correlation_id?: string
+          created_at?: string
+          duration_ms?: number | null
+          error?: Json | null
+          finished_at?: string | null
+          id?: string
+          idempotency_key?: string | null
+          input_ref?: string | null
+          max_attempts?: number
+          metadata?: Json
+          params?: Json
+          parent_execution_id?: string | null
+          priority?: Database["public"]["Enums"]["execution_priority"]
+          queued_at?: string
+          result_ref?: string | null
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["execution_status"]
+          tenant_id?: string | null
+          tool_id?: string | null
+          tool_slug?: string
+          tool_version?: string | null
+          ttl_at?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_executions_parent_execution_id_fkey"
+            columns: ["parent_execution_id"]
+            isOneToOne: false
+            referencedRelation: "tool_executions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tool_faqs: {
         Row: {
           answer: string
@@ -8856,6 +9297,17 @@ export type Database = {
         | "beta"
         | "experimental"
         | "archived"
+      execution_artifact_kind: "input" | "output" | "intermediate" | "log"
+      execution_priority: "realtime" | "high" | "normal" | "low" | "batch"
+      execution_status:
+        | "queued"
+        | "validating"
+        | "running"
+        | "succeeded"
+        | "failed"
+        | "canceled"
+        | "timed_out"
+        | "dead_lettered"
       org_role: "owner" | "editor" | "viewer" | "admin" | "member"
       search_doc_kind:
         | "tool"
@@ -9082,6 +9534,18 @@ export const Constants = {
         "beta",
         "experimental",
         "archived",
+      ],
+      execution_artifact_kind: ["input", "output", "intermediate", "log"],
+      execution_priority: ["realtime", "high", "normal", "low", "batch"],
+      execution_status: [
+        "queued",
+        "validating",
+        "running",
+        "succeeded",
+        "failed",
+        "canceled",
+        "timed_out",
+        "dead_lettered",
       ],
       org_role: ["owner", "editor", "viewer", "admin", "member"],
       search_doc_kind: [
