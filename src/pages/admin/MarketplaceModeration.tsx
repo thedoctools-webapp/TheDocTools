@@ -289,6 +289,11 @@ export default function MarketplaceModeration() {
           <RejectedList onRestore={(id) => moderate.mutate({ id, status: "in_review" })} pending={moderate.isPending} />
         </TabsContent>
 
+        <TabsContent value="versions" className="space-y-3">
+          <VersionsQueue />
+        </TabsContent>
+
+
         <TabsContent value="analytics" className="space-y-6">
           <Card>
             <CardHeader>
