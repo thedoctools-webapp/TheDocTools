@@ -53,6 +53,7 @@ const ToolCategoryPage = lazy(() => import("./pages/ToolCategoryPage"));
 const Workspace = lazy(() => import("./pages/Workspace"));
 const InternalDesign = lazy(() => import("./pages/InternalDesign"));
 const History = lazy(() => import("./pages/History"));
+const Executions = lazy(() => import("./pages/Executions"));
 const Trust = lazy(() => import("./pages/Trust"));
 const StatusPage = lazy(() => import("./pages/Status"));
 const MergePdf = lazy(() => import("./pages/MergePdf"));
