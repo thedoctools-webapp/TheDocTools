@@ -2,13 +2,21 @@
   "openapi": "3.1.0",
   "info": {
     "title": "TheDocTools Execution Engine",
-    "version": "1.0.0",
-    "description": "Unified execution API for all TheDocTools tools."
+    "version": "1.1.0",
+    "description": "Unified execution API for all TheDocTools tools. Every request carries an X-Correlation-Id; errors follow RFC 7807 (application/problem+json). Client tools record telemetry-only executions per ADR 0004."
   },
-  "servers": [{ "url": "https://thedoctools.lovable.app/functions/v1/execution-run" }],
+  "servers": [
+    { "url": "https://thedoctools.lovable.app/functions/v1/execution-run" }
+  ],
   "components": {
     "securitySchemes": {
       "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "parameters": {
+      "IdempotencyKey": { "in": "header", "name": "Idempotency-Key", "schema": { "type": "string" }, "description": "Replay-safe key; identical body + key returns the original execution id." },
+      "CorrelationId": { "in": "header", "name": "X-Correlation-Id", "schema": { "type": "string" }, "description": "Free-form id propagated through logs, events, and outbox." },
+      "Traceparent":   { "in": "header", "name": "traceparent",     "schema": { "type": "string" }, "description": "W3C traceparent for OTel propagation." },
+      "ExecutionId":   { "in": "path",   "name": "id",              "required": true, "schema": { "type": "string", "format": "uuid" } }
     },
     "schemas": {
       "Problem": {
@@ -18,34 +26,113 @@
           "title": { "type": "string" },
           "status": { "type": "integer" },
           "detail": { "type": "string" },
-          "extensions": { "type": "object" }
+          "extensions": { "type": "object", "additionalProperties": true }
         }
       },
       "ExecutionCreate": {
         "type": "object",
         "required": ["tool_slug", "params"],
         "properties": {
-          "tool_slug": { "type": "string" },
+          "tool_slug":    { "type": "string" },
           "tool_version": { "type": "string" },
-          "params": { "type": "object" },
-          "priority": { "type": "string", "enum": ["realtime", "high", "normal", "low", "batch"] },
-          "tenant_id": { "type": "string", "format": "uuid" },
+          "params":       { "type": "object", "additionalProperties": true },
+          "priority":     { "type": "string", "enum": ["realtime", "high", "normal", "low", "batch"] },
+          "tenant_id":    { "type": "string", "format": "uuid" },
           "correlation_id": { "type": "string" }
         }
       },
       "Execution": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "format": "uuid" },
-          "tool_slug": { "type": "string" },
+          "id":           { "type": "string", "format": "uuid" },
+          "tool_slug":    { "type": "string" },
           "tool_version": { "type": "string" },
-          "status": { "type": "string" },
-          "priority": { "type": "string" },
-          "created_at": { "type": "string", "format": "date-time" },
-          "updated_at": { "type": "string", "format": "date-time" },
-          "finished_at": { "type": "string", "format": "date-time" }
+          "status":       { "type": "string", "enum": ["queued","validating","running","succeeded","failed","canceled","timed_out","dead_lettered"] },
+          "priority":     { "type": "string" },
+          "created_at":   { "type": "string", "format": "date-time" },
+          "updated_at":   { "type": "string", "format": "date-time" },
+          "finished_at":  { "type": "string", "format": "date-time", "nullable": true },
+          "result_ref":   { "type": "string", "nullable": true },
+          "cached":       { "type": "boolean", "description": "True when returned from the result cache." },
+          "duplicate":    { "type": "boolean", "description": "True when short-circuited to an existing in-flight execution (60s window)." }
+        }
+      },
+      "ExecutionResult": {
+        "type": "object",
+        "properties": {
+          "status":     { "type": "string" },
+          "result_ref": { "type": "string", "nullable": true },
+          "error":      { "type": "object", "nullable": true },
+          "artifacts":  { "type": "array", "items": { "$ref": "#/components/schemas/Artifact" } }
+        }
+      },
+      "Artifact": {
+        "type": "object",
+        "properties": {
+          "id":             { "type": "string", "format": "uuid" },
+          "kind":           { "type": "string" },
+          "storage_bucket": { "type": "string" },
+          "storage_key":    { "type": "string" },
+          "mime":           { "type": "string" },
+          "bytes":          { "type": "integer" },
+          "checksum":       { "type": "string" },
+          "expires_at":     { "type": "string", "format": "date-time", "nullable": true }
+        }
+      },
+      "EventLog": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id":         { "type": "string", "format": "uuid" },
+                "event_type": { "type": "string" },
+                "payload":    { "type": "object", "additionalProperties": true },
+                "created_at": { "type": "string", "format": "date-time" }
+              }
+            }
+          }
+        }
+      },
+      "ExecutionList": {
+        "type": "object",
+        "properties": {
+          "items":       { "type": "array", "items": { "$ref": "#/components/schemas/Execution" } },
+          "next_cursor": { "type": "string", "nullable": true }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "service": { "type": "string" },
+          "status":  { "type": "string", "enum": ["ok","warn","degraded","error"] },
+          "version": { "type": "string" },
+          "time":    { "type": "string", "format": "date-time" },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "queue_depth":                 { "type": "integer" },
+              "oldest_pending_age_seconds":  { "type": "integer" },
+              "sample_size_24h":             { "type": "integer" },
+              "availability_24h":            { "type": "number", "format": "float" },
+              "error_rate_24h":              { "type": "number", "format": "float" },
+              "dead_letter_rate_24h":        { "type": "number", "format": "float" },
+              "cache_hit_ratio_24h":         { "type": "number", "format": "float" }
+            }
+          }
         }
       }
+    },
+    "responses": {
+      "Problem400": { "description": "Bad request",            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+      "Problem401": { "description": "Unauthorized",           "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+      "Problem403": { "description": "Forbidden / quota exceeded", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+      "Problem404": { "description": "Not found",              "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+      "Problem409": { "description": "Conflict",               "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+      "Problem422": { "description": "Validation failed",      "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
+      "Problem429": { "description": "Rate limited",           "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } }
     }
   },
   "security": [{ "bearerAuth": [] }],
@@ -54,47 +141,109 @@
       "post": {
         "summary": "Create execution",
         "parameters": [
-          { "in": "header", "name": "Idempotency-Key", "schema": { "type": "string" } },
-          { "in": "header", "name": "X-Correlation-Id", "schema": { "type": "string" } }
+          { "$ref": "#/components/parameters/IdempotencyKey" },
+          { "$ref": "#/components/parameters/CorrelationId" },
+          { "$ref": "#/components/parameters/Traceparent" }
         ],
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ExecutionCreate" } } }
         },
         "responses": {
-          "201": { "description": "Created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Execution" } } } },
-          "400": { "description": "Bad request", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
-          "401": { "description": "Unauthorized", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
-          "403": { "description": "Forbidden / quota exceeded", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
-          "422": { "description": "Validation failed", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } },
-          "429": { "description": "Rate limited", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } }
+          "201": {
+            "description": "Created",
+            "headers": {
+              "X-Cache":     { "schema": { "type": "string", "enum": ["HIT","MISS"] } },
+              "X-Duplicate": { "schema": { "type": "string", "enum": ["HIT"] } },
+              "Location":    { "schema": { "type": "string" } }
+            },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Execution" } } }
+          },
+          "200": { "description": "Cache or duplicate hit", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Execution" } } } },
+          "400": { "$ref": "#/components/responses/Problem400" },
+          "401": { "$ref": "#/components/responses/Problem401" },
+          "403": { "$ref": "#/components/responses/Problem403" },
+          "422": { "$ref": "#/components/responses/Problem422" },
+          "429": { "$ref": "#/components/responses/Problem429" }
         }
       },
       "get": {
         "summary": "List executions",
         "parameters": [
-          { "in": "query", "name": "limit", "schema": { "type": "integer", "maximum": 100 } },
-          { "in": "query", "name": "cursor", "schema": { "type": "string" } },
-          { "in": "query", "name": "status", "schema": { "type": "string" } },
+          { "in": "query", "name": "limit",     "schema": { "type": "integer", "maximum": 100 } },
+          { "in": "query", "name": "cursor",    "schema": { "type": "string" } },
+          { "in": "query", "name": "status",    "schema": { "type": "string" } },
           { "in": "query", "name": "tool_slug", "schema": { "type": "string" } }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ExecutionList" } } } },
+          "401": { "$ref": "#/components/responses/Problem401" }
+        }
       }
     },
     "/v1/executions/{id}": {
-      "get": { "summary": "Get execution status", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "OK" } } }
+      "get": {
+        "summary": "Get execution status",
+        "parameters": [{ "$ref": "#/components/parameters/ExecutionId" }],
+        "responses": {
+          "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Execution" } } } },
+          "404": { "$ref": "#/components/responses/Problem404" }
+        }
+      }
     },
     "/v1/executions/{id}/result": {
-      "get": { "summary": "Get execution result", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "OK" } } }
+      "get": {
+        "summary": "Get execution result",
+        "parameters": [{ "$ref": "#/components/parameters/ExecutionId" }],
+        "responses": {
+          "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ExecutionResult" } } } },
+          "404": { "$ref": "#/components/responses/Problem404" },
+          "409": { "$ref": "#/components/responses/Problem409" }
+        }
+      }
     },
     "/v1/executions/{id}/logs": {
-      "get": { "summary": "Get execution event log", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "OK" } } }
+      "get": {
+        "summary": "Get execution event log",
+        "parameters": [{ "$ref": "#/components/parameters/ExecutionId" }],
+        "responses": {
+          "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EventLog" } } } },
+          "404": { "$ref": "#/components/responses/Problem404" }
+        }
+      }
+    },
+    "/v1/executions/{id}/logs/stream": {
+      "get": {
+        "summary": "Stream execution events via SSE",
+        "parameters": [{ "$ref": "#/components/parameters/ExecutionId" }],
+        "responses": { "200": { "description": "text/event-stream" } }
+      }
     },
     "/v1/executions/{id}/cancel": {
-      "post": { "summary": "Cancel execution", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "OK" } } }
+      "post": {
+        "summary": "Cancel execution",
+        "parameters": [{ "$ref": "#/components/parameters/ExecutionId" }],
+        "responses": {
+          "200": { "description": "Canceled" },
+          "409": { "$ref": "#/components/responses/Problem409" }
+        }
+      }
     },
     "/v1/executions/{id}/retry": {
-      "post": { "summary": "Retry execution", "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "201": { "description": "Retry queued" } } }
+      "post": {
+        "summary": "Retry execution",
+        "parameters": [{ "$ref": "#/components/parameters/ExecutionId" }],
+        "responses": {
+          "201": { "description": "Retry queued", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Execution" } } } },
+          "409": { "$ref": "#/components/responses/Problem409" }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Liveness probe",
+        "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Health" } } } } }
+      }
     }
   }
 }
