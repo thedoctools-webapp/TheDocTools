@@ -1118,6 +1118,7 @@ const App = () => (
               <Route path="/admin/dlq" element={<AdminRoute><AdminDlq /></AdminRoute>} />
               <Route path="/pricing/enterprise" element={<EnterpriseQuote />} />
               <Route path="/admin/quotes" element={<AdminRoute><QuotesAdmin /></AdminRoute>} />
+              <Route path="/admin/payouts" element={<AdminRoute><PayoutsAdmin /></AdminRoute>} />
               
               <Route path="/admin/sso" element={<AdminRoute><SsoAdmin /></AdminRoute>} />
               <Route path="/developers/api" element={<DevelopersPortal />} />
