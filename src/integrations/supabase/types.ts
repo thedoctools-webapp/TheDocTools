@@ -7535,6 +7535,7 @@ export type Database = {
         Returns: Json
       }
       get_public_config: { Args: { _key: string }; Returns: Json }
+      get_public_profile: { Args: { _user_id: string }; Returns: Json }
       get_public_status_snapshot: { Args: never; Returns: Json }
       get_workspace_invite: {
         Args: { _token: string }
