@@ -376,6 +376,7 @@ const MyHub = lazy(() => import("./pages/MyHub"));
 const MyBookmarks = lazy(() => import("./pages/MyBookmarks"));
 const MyInstalls = lazy(() => import("./pages/MyInstalls"));
 const Notifications = lazy(() => import("./pages/Notifications"));
+const PublicProfile = lazy(() => import("./pages/PublicProfile"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
