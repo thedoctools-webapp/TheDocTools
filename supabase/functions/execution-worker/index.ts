@@ -5,6 +5,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { getToolSchema, buildCacheKey } from "../_shared/execution/registry.ts";
+import { emitStage, withStage } from "../_shared/execution/progress.ts";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -55,14 +56,29 @@ Deno.serve(async (req) => {
       let resultRef: string | null = null;
       let resultData: unknown = null;
 
+      await withStage(sb, { executionId: job.execution_id, stage: "validate", pct: 10 }, async () => {
+        // Validation happened at enqueue time; this stage records the checkpoint.
+      });
+
       if (SERVER_ONLY.has(slug)) {
-        const out = await dispatchServerTool(slug, params);
+        const out = await withStage(
+          sb,
+          { executionId: job.execution_id, stage: "process", pct: 60, message: `Running ${slug}` },
+          () => dispatchServerTool(slug, params),
+        );
         resultRef = out.resultRef;
         resultData = out.data;
       } else {
         // Client-side tool: worker acknowledges only.
         resultRef = null;
       }
+
+      await emitStage(sb, {
+        executionId: job.execution_id,
+        stage: "finalize",
+        pct: 100,
+        status: "succeeded",
+      });
 
       await sb.rpc("mark_execution_job_success", { _job_id: job.id, _result_ref: resultRef });
 
