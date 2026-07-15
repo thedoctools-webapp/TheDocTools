@@ -421,6 +421,7 @@ const AdminConsole = lazy(() => import("./pages/admin/AdminConsole"));
 const OrgMembers = lazy(() => import("./pages/OrgMembers"));
 const MarketplaceModeration = lazy(() => import("./pages/admin/MarketplaceModeration"));
 const FeatureFlagsAdmin = lazy(() => import("./pages/admin/FeatureFlagsAdmin"));
+const AdminExecutionEngine = lazy(() => import("./pages/admin/AdminExecutionEngine"));
 const AuditLogsAdmin = lazy(() => import("./pages/admin/AuditLogsAdmin"));
 const BugReports = lazy(() => import("./pages/BugReports"));
 const BugReportsAdmin = lazy(() => import("./pages/admin/BugReportsAdmin"));
@@ -1136,6 +1137,7 @@ const App = () => (
               <Route path="/orgs/:orgId/members" element={<ProtectedRoute><OrgMembers /></ProtectedRoute>} />
               <Route path="/admin/marketplace" element={<AdminRoute><MarketplaceModeration /></AdminRoute>} />
               <Route path="/admin/feature-flags" element={<AdminRoute><FeatureFlagsAdmin /></AdminRoute>} />
+              <Route path="/admin/execution" element={<AdminRoute><AdminExecutionEngine /></AdminRoute>} />
               <Route path="/admin/audit-logs" element={<AdminRoute><AuditLogsAdmin /></AdminRoute>} />
               <Route path="/bugs" element={<BugReports />} />
               <Route path="/feature-requests" element={<FeatureRequests />} />
