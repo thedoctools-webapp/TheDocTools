@@ -8033,6 +8033,27 @@ export type Database = {
         Args: { _older_than_days?: number }
         Returns: number
       }
+      assign_tool_to_category: {
+        Args: { _category_id: string; _is_primary?: boolean; _tool_id: string }
+        Returns: {
+          category_id: string
+          created_at: string
+          created_by: string | null
+          entity_id: string
+          entity_type: string
+          id: string
+          is_primary: boolean
+          metadata: Json
+          updated_at: string
+          weight: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "category_assignments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       authz_active_break_glass: {
         Args: never
         Returns: {
@@ -8274,6 +8295,35 @@ export type Database = {
           flushed: number
         }[]
       }
+      get_category_path: {
+        Args: { _node_id: string }
+        Returns: {
+          depth: number
+          display_name: string
+          id: string
+          slug: string
+        }[]
+      }
+      get_category_tree: {
+        Args: { _taxonomy_code?: string }
+        Returns: {
+          child_count: number
+          color: string
+          depth: number
+          display_name: string
+          emoji: string
+          icon: string
+          id: string
+          is_featured: boolean
+          parent_id: string
+          path: string
+          short_description: string
+          slug: string
+          sort_order: number
+          status: Database["public"]["Enums"]["category_status"]
+          visibility: Database["public"]["Enums"]["category_visibility"]
+        }[]
+      }
       get_config: { Args: { _key: string }; Returns: Json }
       get_env_config: {
         Args: { _environment?: string; _key: string }
@@ -8395,6 +8445,55 @@ export type Database = {
         Args: { _id: string; _response_body: string; _response_status: number }
         Returns: undefined
       }
+      move_node: {
+        Args: { _new_parent_id: string; _node_id: string }
+        Returns: {
+          archived_at: string | null
+          banner_image: string | null
+          brand_assets: Json
+          color: string | null
+          cover_image: string | null
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          depth: number
+          display_name: string
+          emoji: string | null
+          full_description: string | null
+          icon: string | null
+          icon_library: string | null
+          id: string
+          internal_name: string
+          is_featured: boolean
+          is_system: boolean
+          keywords: string[]
+          metadata: Json
+          parent_id: string | null
+          path: string
+          published_at: string | null
+          seo: Json
+          short_description: string | null
+          slug: string
+          sort_mode: Database["public"]["Enums"]["category_sort_mode"]
+          sort_order: number
+          sort_weight: number
+          status: Database["public"]["Enums"]["category_status"]
+          summary: string | null
+          taxonomy_id: string
+          tenant_id: string | null
+          thumbnail: string | null
+          updated_at: string
+          updated_by: string | null
+          version: number
+          visibility: Database["public"]["Enums"]["category_visibility"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "category_nodes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       page_vitals_daily: {
         Args: { _from?: string; _to?: string }
         Returns: {
@@ -8506,6 +8605,10 @@ export type Database = {
       refresh_tool_metrics_daily: { Args: { _days?: number }; Returns: number }
       refresh_tool_metrics_daily_system: {
         Args: { _days?: number }
+        Returns: number
+      }
+      reorder_siblings: {
+        Args: { _ordered_ids: string[]; _parent_id: string }
         Returns: number
       }
       replay_webhook_delivery:
