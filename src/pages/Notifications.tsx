@@ -74,15 +74,22 @@ export default function Notifications() {
             </p>
           </div>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => markAll.mutate()}
-          disabled={unread === 0 || markAll.isPending}
-        >
-          <CheckCheck className="h-4 w-4 mr-2" aria-hidden="true" />
-          Mark all read
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="ghost" size="sm">
+            <Link to="/settings/notifications">
+              <Settings className="h-4 w-4 mr-2" aria-hidden="true" /> Preferences
+            </Link>
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => markAll.mutate()}
+            disabled={unread === 0 || markAll.isPending}
+          >
+            <CheckCheck className="h-4 w-4 mr-2" aria-hidden="true" />
+            Mark all read
+          </Button>
+        </div>
       </div>
 
       <Tabs value={filter} onValueChange={(v) => setFilter(v as "all" | "unread")} className="mb-4">
