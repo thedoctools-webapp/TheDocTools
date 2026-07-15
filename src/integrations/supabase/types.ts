@@ -3836,7 +3836,11 @@ export type Database = {
           id: string
           listing_id: string
           manifest: Json
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           status: string
+          submitted_at: string | null
           version: string
         }
         Insert: {
@@ -3845,7 +3849,11 @@ export type Database = {
           id?: string
           listing_id: string
           manifest?: Json
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           status?: string
+          submitted_at?: string | null
           version: string
         }
         Update: {
@@ -3854,7 +3862,11 @@ export type Database = {
           id?: string
           listing_id?: string
           manifest?: Json
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           status?: string
+          submitted_at?: string | null
           version?: string
         }
         Relationships: [

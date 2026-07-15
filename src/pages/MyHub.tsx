@@ -110,6 +110,7 @@ export default function MyHub() {
             <Button asChild variant="outline" size="sm"><Link to="/workspace">Workspace</Link></Button>
             <Button asChild variant="outline" size="sm"><Link to="/my/api-keys">API keys</Link></Button>
             <Button asChild variant="outline" size="sm"><Link to="/my/workspace-billing">Workspace billing</Link></Button>
+            <Button asChild variant="outline" size="sm"><Link to="/my/listings">My listings</Link></Button>
           </CardContent>
         </Card>
       </div>

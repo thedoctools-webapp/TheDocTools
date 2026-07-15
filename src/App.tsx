@@ -387,6 +387,7 @@ const Community = lazy(() => import("./pages/community/Community"));
 const CommunityThread = lazy(() => import("./pages/community/ThreadDetail"));
 const Marketplace = lazy(() => import("./pages/marketplace/Marketplace"));
 const MarketplaceListing = lazy(() => import("./pages/marketplace/ListingDetail"));
+const MyListings = lazy(() => import("./pages/MyListings"));
 const ContactSales = lazy(() => import("./pages/marketing/ContactSales"));
 const AdminEnterprise = lazy(() => import("./pages/admin/AdminEnterprise"));
 const Developers = lazy(() => import("./pages/developer/Developers"));
@@ -1105,6 +1106,7 @@ const App = () => (
               <Route path="/my/installs" element={<ProtectedRoute><MyInstalls /></ProtectedRoute>} />
               <Route path="/my/api-keys" element={<ProtectedRoute><ApiKeys /></ProtectedRoute>} />
               <Route path="/my/workspace-billing" element={<ProtectedRoute><WorkspaceBilling /></ProtectedRoute>} />
+              <Route path="/my/listings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
               <Route path="/admin/debug" element={<AdminRoute><AdminDebug /></AdminRoute>} />
 
