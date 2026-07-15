@@ -17,10 +17,9 @@ Deno.serve(async (req) => {
     supabase.from("doc_pages").select("slug, updated_at").eq("status", "published"),
     supabase
       .from("category_nodes")
-      .select("path, updated_at, status, visibility, is_indexable, deleted_at")
+      .select("path, updated_at, seo")
       .eq("status", "published")
       .eq("visibility", "public")
-      .eq("is_indexable", true)
       .is("deleted_at", null),
   ]);
 
