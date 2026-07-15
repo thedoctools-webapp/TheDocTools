@@ -52,7 +52,7 @@ export default function MyHub() {
       <div className="grid gap-4 md:grid-cols-4 mb-8">
         <StatCard label="Favorites" value={favorites.length} icon={<Heart className="h-4 w-4" />} to="/discover" />
         <StatCard label="Recent tools" value={recentHrefs.length} icon={<Clock className="h-4 w-4" />} to="/history" />
-        <StatCard label="My reviews" value={stats?.reviews ?? 0} icon={<Star className="h-4 w-4" />} to="/my/reviews" loading={isLoading} />
+        <StatCard label="Installs" value={stats?.installs ?? 0} icon={<Package className="h-4 w-4" />} to="/my/installs" loading={isLoading} />
         <StatCard label="Unread notifications" value={stats?.unread ?? 0} icon={<Bell className="h-4 w-4" />} to="/notifications" loading={isLoading} tone={stats && stats.unread > 0 ? "accent" : "default"} />
       </div>
 
