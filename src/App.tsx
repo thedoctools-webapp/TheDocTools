@@ -376,6 +376,7 @@ const MyHub = lazy(() => import("./pages/MyHub"));
 const MyBookmarks = lazy(() => import("./pages/MyBookmarks"));
 const MyInstalls = lazy(() => import("./pages/MyInstalls"));
 const Notifications = lazy(() => import("./pages/Notifications"));
+const PublicProfile = lazy(() => import("./pages/PublicProfile"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
 
@@ -1055,6 +1056,7 @@ const App = () => (
               <Route path="/blog" element={<Blog />} />
               <Route path="/community" element={<Community />} />
               <Route path="/community/:slug" element={<CommunityThread />} />
+              <Route path="/u/:userId" element={<PublicProfile />} />
               <Route path="/marketplace" element={<Marketplace />} />
               <Route path="/marketplace/:slug" element={<MarketplaceListing />} />
               <Route path="/contact-sales" element={<ContactSales />} />
