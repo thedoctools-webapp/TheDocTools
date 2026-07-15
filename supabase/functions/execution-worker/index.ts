@@ -1,14 +1,10 @@
-// Wave 4 | Execution Worker
+// Wave 4 | Execution Worker (Wave 6 additions: per-tool retry policy + result cache)
 // Invoked by pg_cron every N seconds. Claims a batch of pending jobs across
 // priority lanes, dispatches each based on tool_slug, and reports success or
-// failure back through mark_execution_job_success / _failure RPCs (which
-// handle backoff, dead-lettering, and event emission).
-//
-// Client-side tools (browser processing) are auto-succeeded here as a signal
-// that the queue accepted the job — the browser reports the real result via
-// a separate PATCH from src/lib/execution/client.ts.
+// failure back through mark_execution_job_success / _failure RPCs.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { getToolSchema, buildCacheKey } from "../_shared/execution/registry.ts";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -23,65 +19,89 @@ const SERVER_ONLY = new Set(["ai-summarize"]);
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
-  // Only allow service_role or the cron pump secret
   const auth = req.headers.get("authorization") ?? "";
   if (!auth.includes(serviceKey) && auth !== `Bearer ${Deno.env.get("PUMP_INVOKE_SECRET") ?? ""}`) {
     return new Response(JSON.stringify({ error: "unauthorized" }), {
-      status: 401,
-      headers: { ...corsHeaders, "content-type": "application/json" },
+      status: 401, headers: { ...corsHeaders, "content-type": "application/json" },
     });
   }
 
   const sb = createClient(url, serviceKey);
-  // Reclaim expired leases so crashed workers don't strand jobs
   await sb.rpc("reclaim_stale_execution_jobs");
 
   const { data: jobs, error } = await sb.rpc("claim_execution_jobs", {
-    _worker_id: WORKER_ID,
-    _batch: BATCH,
-    _lease_seconds: LEASE_SECONDS,
+    _worker_id: WORKER_ID, _batch: BATCH, _lease_seconds: LEASE_SECONDS,
   });
   if (error) {
-    console.error("[execution-worker] claim failed", error);
+    log("error", "claim_failed", { message: error.message });
     return json({ error: error.message }, 500);
   }
 
   const results: unknown[] = [];
   for (const job of jobs ?? []) {
+    const corrLog = { worker_id: WORKER_ID, job_id: job.id, execution_id: job.execution_id, attempt: job.attempt };
     try {
       await sb.from("tool_executions").update({
-        status: "running",
-        started_at: new Date().toISOString(),
+        status: "running", started_at: new Date().toISOString(),
       }).eq("id", job.execution_id);
       await sb.from("execution_events").insert({
-        execution_id: job.execution_id,
-        event_type: "execution.running",
+        execution_id: job.execution_id, event_type: "execution.running",
         payload: { worker_id: WORKER_ID, attempt: job.attempt },
       });
 
       const slug = job.payload?.tool_slug as string;
+      const params = (job.payload?.params ?? {}) as Record<string, unknown>;
+      const schema = getToolSchema(slug);
       let resultRef: string | null = null;
+      let resultData: unknown = null;
 
       if (SERVER_ONLY.has(slug)) {
-        resultRef = await dispatchServerTool(slug, job.payload?.params ?? {});
+        const out = await dispatchServerTool(slug, params);
+        resultRef = out.resultRef;
+        resultData = out.data;
       } else {
-        // Client-side tool: worker just acknowledges. The browser posts the
-        // real artifact via /v1/executions/:id/artifacts (Wave 5 endpoint).
+        // Client-side tool: worker acknowledges only.
         resultRef = null;
       }
 
-      await sb.rpc("mark_execution_job_success", {
-        _job_id: job.id,
-        _result_ref: resultRef,
-      });
+      await sb.rpc("mark_execution_job_success", { _job_id: job.id, _result_ref: resultRef });
+
+      // Wave 6: cache write on success for cacheable tools
+      if (schema?.cache?.enabled && resultData !== null) {
+        try {
+          const { data: exec } = await sb
+            .from("tool_executions")
+            .select("tenant_id, tool_version")
+            .eq("id", job.execution_id).maybeSingle();
+          const built = await buildCacheKey(
+            slug, exec?.tool_version ?? schema.version, params,
+            exec?.tenant_id ?? null, schema.cache.scope,
+          );
+          await sb.rpc("execution_cache_put", {
+            _cache_key: built.cacheKey,
+            _tool_slug: slug,
+            _tool_version: exec?.tool_version ?? schema.version,
+            _input_hash: built.inputHash,
+            _params_hash: built.paramsHash,
+            _tenant_id: exec?.tenant_id ?? null,
+            _result: resultData as any,
+            _result_ref: resultRef,
+            _ttl_seconds: schema.cache.ttlSeconds,
+          });
+        } catch (cacheErr) {
+          log("warn", "cache_write_failed", { ...corrLog, error: String(cacheErr) });
+        }
+      }
+
+      log("info", "job_succeeded", corrLog);
       results.push({ id: job.id, status: "succeeded" });
     } catch (e) {
-      const err = { code: "worker_error", message: e instanceof Error ? e.message : String(e) };
-      await sb.rpc("mark_execution_job_failure", {
-        _job_id: job.id,
-        _error: err,
-        _max_attempts: 5,
-      });
+      const message = e instanceof Error ? e.message : String(e);
+      const code = classifyError(message);
+      const err = { code, message };
+      const maxAttempts = getToolSchema(job.payload?.tool_slug as string)?.retry?.maxAttempts ?? 5;
+      await sb.rpc("mark_execution_job_failure", { _job_id: job.id, _error: err, _max_attempts: maxAttempts });
+      log("error", "job_failed", { ...corrLog, code, message });
       results.push({ id: job.id, status: "failed", error: err });
     }
   }
@@ -89,17 +109,14 @@ Deno.serve(async (req) => {
   return json({ worker: WORKER_ID, claimed: jobs?.length ?? 0, results });
 });
 
-async function dispatchServerTool(slug: string, params: Record<string, unknown>): Promise<string | null> {
+async function dispatchServerTool(slug: string, params: Record<string, unknown>): Promise<{ resultRef: string | null; data: unknown }> {
   if (slug === "ai-summarize") {
     if (!lovableKey) throw new Error("LOVABLE_API_KEY not configured");
     const style = (params.style as string) ?? "bullet";
     const text = String(params.text ?? "");
     const r = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
-      headers: {
-        "authorization": `Bearer ${lovableKey}`,
-        "content-type": "application/json",
-      },
+      headers: { "authorization": `Bearer ${lovableKey}`, "content-type": "application/json" },
       body: JSON.stringify({
         model: "google/gemini-2.5-flash",
         messages: [
@@ -108,16 +125,35 @@ async function dispatchServerTool(slug: string, params: Record<string, unknown>)
         ],
       }),
     });
-    if (!r.ok) throw new Error(`AI gateway ${r.status}: ${await r.text()}`);
+    if (!r.ok) {
+      const body = await r.text();
+      const code = r.status >= 500 ? "upstream_5xx" : r.status === 429 ? "rate_limited" : "upstream_4xx";
+      const e = new Error(`AI gateway ${r.status}: ${body}`);
+      (e as any).code = code;
+      throw e;
+    }
     const data = await r.json();
-    return data?.choices?.[0]?.message?.content ?? null;
+    const content = data?.choices?.[0]?.message?.content ?? null;
+    return { resultRef: content, data: { text: content, style, model: "google/gemini-2.5-flash" } };
   }
   throw new Error(`Unknown server tool: ${slug}`);
 }
 
+function classifyError(msg: string): string {
+  if (/timeout/i.test(msg)) return "timeout";
+  if (/5\d\d/.test(msg)) return "upstream_5xx";
+  if (/429|rate/i.test(msg)) return "rate_limited";
+  if (/network|fetch/i.test(msg)) return "network_error";
+  return "worker_error";
+}
+
+function log(level: "info" | "warn" | "error", event: string, fields: Record<string, unknown>) {
+  const line = JSON.stringify({ level, event, service: "execution-worker", ts: new Date().toISOString(), ...fields });
+  if (level === "error") console.error(line); else if (level === "warn") console.warn(line); else console.log(line);
+}
+
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, "content-type": "application/json" },
+    status, headers: { ...corsHeaders, "content-type": "application/json" },
   });
 }
