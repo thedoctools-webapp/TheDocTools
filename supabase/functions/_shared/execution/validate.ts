@@ -292,7 +292,7 @@ export async function validate(opts: ValidateOptions): Promise<ValidationResult>
     }
   }
 
-  return { ok: true, value: { tool, parsedInput, tenantId, priority: "normal", cacheKey } };
+  return { ok: true, value: { tool, parsedInput, tenantId, priority: "normal", cacheKey, paramsHash } };
 }
 
 function collectFileIds(input: Record<string, unknown>): string[] {
