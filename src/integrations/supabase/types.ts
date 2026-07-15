@@ -2070,6 +2070,7 @@ export type Database = {
           parent_id: string | null
           path: string
           published_at: string | null
+          search_tsv: unknown
           seo: Json
           short_description: string | null
           slug: string
@@ -2110,6 +2111,7 @@ export type Database = {
           parent_id?: string | null
           path?: string
           published_at?: string | null
+          search_tsv?: unknown
           seo?: Json
           short_description?: string | null
           slug: string
@@ -2150,6 +2152,7 @@ export type Database = {
           parent_id?: string | null
           path?: string
           published_at?: string | null
+          search_tsv?: unknown
           seo?: Json
           short_description?: string | null
           slug?: string
@@ -2239,6 +2242,7 @@ export type Database = {
           meta_description: string | null
           meta_title: string | null
           name: string | null
+          search_tsv: unknown
           short_description: string | null
           slug: string | null
           summary: string | null
@@ -2255,6 +2259,7 @@ export type Database = {
           meta_description?: string | null
           meta_title?: string | null
           name?: string | null
+          search_tsv?: unknown
           short_description?: string | null
           slug?: string | null
           summary?: string | null
@@ -2271,6 +2276,7 @@ export type Database = {
           meta_description?: string | null
           meta_title?: string | null
           name?: string | null
+          search_tsv?: unknown
           short_description?: string | null
           slug?: string | null
           summary?: string | null
@@ -8332,6 +8338,32 @@ export type Database = {
       get_public_config: { Args: { _key: string }; Returns: Json }
       get_public_profile: { Args: { _user_id: string }; Returns: Json }
       get_public_status_snapshot: { Args: never; Returns: Json }
+      get_trending_categories: {
+        Args: { _days?: number; _limit?: number }
+        Returns: {
+          ai_uses: number
+          avg_ctr: number
+          category_id: string
+          display_name: string
+          path: string
+          slug: string
+          total_clicks: number
+          total_views: number
+          trend_score: number
+        }[]
+      }
+      get_underperforming_categories: {
+        Args: { _days?: number; _limit?: number }
+        Returns: {
+          avg_ctr: number
+          category_id: string
+          display_name: string
+          path: string
+          slug: string
+          total_clicks: number
+          total_views: number
+        }[]
+      }
       get_workspace_invite: {
         Args: { _token: string }
         Returns: {
@@ -8471,6 +8503,7 @@ export type Database = {
           parent_id: string | null
           path: string
           published_at: string | null
+          search_tsv: unknown
           seo: Json
           short_description: string | null
           slug: string
@@ -8646,6 +8679,12 @@ export type Database = {
         }
         Returns: undefined
       }
+      rollup_category_analytics: {
+        Args: { _day?: string }
+        Returns: {
+          rolled: number
+        }[]
+      }
       rollup_events_daily: { Args: { target_day?: string }; Returns: undefined }
       rollup_page_views_daily: {
         Args: { target_day?: string }
@@ -8675,6 +8714,18 @@ export type Database = {
         }[]
       }
       run_rls_self_test_service: { Args: never; Returns: undefined }
+      search_categories: {
+        Args: { _limit?: number; _query: string; _taxonomy_code?: string }
+        Returns: {
+          depth: number
+          display_name: string
+          id: string
+          path: string
+          rank: number
+          short_description: string
+          slug: string
+        }[]
+      }
       search_ctr: {
         Args: { _limit?: number; _since?: string }
         Returns: {
