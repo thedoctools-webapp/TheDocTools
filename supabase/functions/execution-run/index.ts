@@ -54,6 +54,14 @@ Deno.serve(async (req) => {
   const corrId = req.headers.get(HDR_CORR) ?? newCorrId();
   const path = url.pathname.replace(/^.*\/execution-run/, "") || "/";
 
+  // Public health endpoint (Wave 7)
+  if (req.method === "GET" && (path === "/health" || path === "/v1/health")) {
+    return new Response(
+      JSON.stringify({ status: "ok", service: "execution-engine", version: "1.0.0", time: new Date().toISOString() }),
+      { headers: withHeaders({ [HDR_CORR]: corrId }) },
+    );
+  }
+
   try {
     const { supabase, serviceClient } = makeClients(req);
     const { data: auth } = await supabase.auth.getUser();
