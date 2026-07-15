@@ -75,7 +75,7 @@ export function useCategoryByPath(pathSlug: string | null | undefined) {
       const { data: node, error } = await supabase
         .from("category_nodes")
         .select(
-          "id, slug, display_name, short_description, meta_title, meta_description, canonical_url, og_image_url, icon, emoji, color, depth, path, status, visibility, is_indexable",
+          "id, slug, display_name, short_description, seo, icon, emoji, color, depth, path, status, visibility",
         )
         .eq("path", pathSlug)
         .maybeSingle();
@@ -85,7 +85,10 @@ export function useCategoryByPath(pathSlug: string | null | undefined) {
       const { data: trail } = await supabase.rpc("get_category_path", {
         _node_id: node.id,
       });
-      return { node, trail: (trail ?? []) as Array<{ id: string; slug: string; display_name: string; path: string }> };
+      return {
+        node,
+        trail: (trail ?? []) as Array<{ id: string; slug: string; display_name: string; depth: number }>,
+      };
     },
   });
 }
