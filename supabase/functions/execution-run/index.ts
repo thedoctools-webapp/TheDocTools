@@ -288,11 +288,13 @@ async function handleRetry(id: string, ctx: { serviceClient: any; userId: string
       user_id: ctx.userId,
       tenant_id: exec.tenant_id,
       correlation_id: exec.correlation_id,
+      parent_execution_id: exec.id,
+      attempt: (exec.attempt ?? 1) + 1,
     })
     .select("id").single();
   await ctx.serviceClient.from("execution_retries").insert({
     execution_id: exec.id,
-    retry_execution_id: retry.id,
+    attempt: (exec.attempt ?? 1) + 1,
     reason: "manual",
   });
   await ctx.serviceClient.from("execution_jobs").insert({
