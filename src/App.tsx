@@ -643,6 +643,8 @@ const App = () => (
               <Route path="/convert/:pair" element={<ConvertPair />} />
               <Route path="/workspace" element={<Workspace />} />
               <Route path="/history" element={<History />} />
+              <Route path="/executions" element={<ProtectedRoute><Executions /></ProtectedRoute>} />
+              <Route path="/executions/:id" element={<ProtectedRoute><Executions /></ProtectedRoute>} />
               <Route path="/trust" element={<Trust />} />
               <Route path="/status" element={<StatusPage />} />
               <Route path="/internal/design" element={<InternalDesign />} />
