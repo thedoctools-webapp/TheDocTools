@@ -17,7 +17,8 @@ import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Cpu, Trash2, ShieldCheck } from "lucide-react";
+import { Cpu, Trash2, ShieldCheck, Activity } from "lucide-react";
+import { EXECUTION_SLOS, sloVerdict } from "@/lib/execution/slo";
 
 type Flag = {
   id: string;
