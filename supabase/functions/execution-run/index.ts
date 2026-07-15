@@ -70,6 +70,12 @@ Deno.serve(async (req) => {
       return await handleList(url, { serviceClient, userId, corrId });
     }
 
+    // --- SSE stream route ---
+    const sm = path.match(/^\/v1\/executions\/([0-9a-f-]{36})\/logs\/stream$/i);
+    if (req.method === "GET" && sm) {
+      return handleLogsStream(sm[1], { serviceClient, userId, corrId });
+    }
+
     // --- item routes ---
     const m = path.match(/^\/v1\/executions\/([0-9a-f-]{36})(\/(result|logs|cancel|retry))?$/i);
     if (m) {
