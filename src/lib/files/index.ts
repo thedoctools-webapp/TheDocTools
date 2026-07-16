@@ -20,3 +20,15 @@ export {
 } from "./client";
 export { sha256Hex } from "./checksum";
 export { getPreviewDataUrl, previewKind, clearPreviewCache } from "./preview";
+export { searchFiles, getAssetTags, setAssetTags, type FileSearchParams } from "./search";
+export {
+  listLifecycleRules,
+  upsertLifecycleRule,
+  setLifecycleRuleActive,
+  deleteLifecycleRule,
+  runLifecycleTick,
+  type FileLifecycleRule,
+  type LifecycleRuleInput,
+  type LifecycleAction,
+  type LifecycleScope,
+} from "./lifecycle";
