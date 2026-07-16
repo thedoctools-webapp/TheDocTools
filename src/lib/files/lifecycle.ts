@@ -41,7 +41,7 @@ export async function upsertLifecycleRule(input: LifecycleRuleInput): Promise<Fi
     ...(input.id ? { id: input.id } : {}),
     name: input.name.trim(),
     scope: input.scope,
-    match: input.match ?? {},
+    match: (input.match ?? {}) as never,
     action: input.action,
     after_days: Math.max(1, Math.floor(input.after_days)),
     is_active: input.is_active ?? true,
