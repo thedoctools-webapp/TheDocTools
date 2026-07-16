@@ -415,6 +415,7 @@ const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
 const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const AdminDlq = lazy(() => import("./pages/admin/AdminDlq"));
+const AdminNotifications = lazy(() => import("./pages/admin/AdminNotifications"));
 const Credits = lazy(() => import("./pages/Credits"));
 const Billing = lazy(() => import("./pages/Billing"));
 const NotificationSettings = lazy(() => import("./pages/NotificationSettings"));
