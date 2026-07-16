@@ -1,4 +1,6 @@
-// @vitest-environment node
+/**
+ * @vitest-environment node
+ */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Mock the supabase client BEFORE importing SUT
