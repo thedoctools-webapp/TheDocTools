@@ -17,6 +17,11 @@ export {
   listVersions,
   restoreVersion,
   uploadNewVersion,
+  moveFile,
+  moveFolder,
+  getFolderPath,
+  rescanFile,
+  listQuarantined,
 } from "./client";
 export { sha256Hex } from "./checksum";
 export { getPreviewDataUrl, previewKind, clearPreviewCache } from "./preview";
