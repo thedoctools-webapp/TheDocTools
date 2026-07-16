@@ -14,5 +14,8 @@ export {
   listShares,
   revokeShare,
   shareUrl,
+  listVersions,
+  restoreVersion,
+  uploadNewVersion,
 } from "./client";
 export { sha256Hex } from "./checksum";
