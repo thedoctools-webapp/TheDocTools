@@ -84,6 +84,9 @@ verify_jwt = false
 [functions.file-version-restore]
 verify_jwt = true
 
+[functions.notification-dispatch]
+verify_jwt = false
+
 
 
 
