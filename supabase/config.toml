@@ -90,6 +90,10 @@ verify_jwt = false
 [functions.notification-unsubscribe]
 verify_jwt = false
 
+[functions.notification-digest]
+verify_jwt = false
+
+
 
 
 
