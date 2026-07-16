@@ -12,23 +12,40 @@ export default function SeoOverrides() {
   const { pathname } = useLocation();
   useEffect(() => {
     let cancelled = false;
+    const host = typeof window !== "undefined" ? window.location.hostname : "";
+    if (isPreviewOrLocalHost(host)) return () => { cancelled = true; };
+
     (async () => {
-      const { data } = await supabase
-        .from("seo_metadata")
-        .select("title, description, canonical_url, robots, og_image")
-        .eq("path", pathname)
-        .eq("is_active", true)
-        .maybeSingle();
-      if (cancelled || !data) return;
-      if (data.title) document.title = data.title;
-      if (data.description) setMeta("name", "description", data.description);
-      if (data.robots) setMeta("name", "robots", data.robots);
-      if (data.canonical_url) setLink("canonical", data.canonical_url);
-      if (data.og_image) setMeta("property", "og:image", data.og_image);
+      try {
+        const { data } = await supabase
+          .from("seo_metadata")
+          .select("title, description, canonical_url, robots, og_image")
+          .eq("path", pathname)
+          .eq("is_active", true)
+          .maybeSingle();
+        if (cancelled || !data) return;
+        if (data.title) document.title = data.title;
+        if (data.description) setMeta("name", "description", data.description);
+        if (data.robots) setMeta("name", "robots", data.robots);
+        if (data.canonical_url) setLink("canonical", data.canonical_url);
+        if (data.og_image) setMeta("property", "og:image", data.og_image);
+      } catch {
+        // CMS SEO overrides are optional. Keep code-defined metadata on any
+        // network failure instead of producing an unhandled startup error.
+      }
     })();
     return () => { cancelled = true; };
   }, [pathname]);
   return null;
+}
+
+function isPreviewOrLocalHost(host: string) {
+  return (
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host.endsWith(".lovableproject.com") ||
+    host.includes("id-preview--")
+  );
 }
 
 function setMeta(attr: "name" | "property", key: string, content: string) {

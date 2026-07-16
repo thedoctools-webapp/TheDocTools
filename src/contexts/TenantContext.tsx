@@ -31,6 +31,25 @@ interface TenantContextValue {
 
 const DEFAULT_TENANT_SLUG = "doctools";
 
+const DEFAULT_TENANT: Tenant = {
+  id: "default-doctools",
+  slug: DEFAULT_TENANT_SLUG,
+  name: "DocTools",
+  plan: "enterprise",
+  status: "active",
+  theme: null,
+};
+
+function isFirstPartyRuntimeHost(host: string) {
+  return (
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "thedoctools.lovable.app" ||
+    host.endsWith(".lovable.app") ||
+    host.endsWith(".lovableproject.com")
+  );
+}
+
 const TenantContext = createContext<TenantContextValue>({
   tenant: null,
   loading: true,
@@ -106,16 +125,22 @@ export function TenantProvider({ children }: { children: ReactNode }) {
     async function resolve() {
       try {
         const host = typeof window !== "undefined" ? window.location.hostname : "";
-        // 1) exact host match via tenant_domains
-        let tenantId: string | null = null;
-        if (host) {
-          const { data: dom } = await supabase
-            .from("tenant_domains")
-            .select("tenant_id, is_verified")
-            .eq("domain", host)
-            .maybeSingle();
-          if (dom?.is_verified) tenantId = dom.tenant_id;
+        if (!host || isFirstPartyRuntimeHost(host)) {
+          if (!cancelled) {
+            setTenant(DEFAULT_TENANT);
+            applyTheme(null);
+          }
+          return;
         }
+
+        // 1) exact custom-domain match via tenant_domains
+        let tenantId: string | null = null;
+        const { data: dom } = await supabase
+          .from("tenant_domains")
+          .select("tenant_id, is_verified")
+          .eq("domain", host)
+          .maybeSingle();
+        if (dom?.is_verified) tenantId = dom.tenant_id;
 
         // 2) fallback to default tenant slug
         const query = supabase.from("tenants").select("id, slug, name, plan, status");
@@ -124,7 +149,7 @@ export function TenantProvider({ children }: { children: ReactNode }) {
           : await query.eq("slug", DEFAULT_TENANT_SLUG).maybeSingle();
 
         if (!row) {
-          if (!cancelled) setLoading(false);
+          if (!cancelled) setTenant(DEFAULT_TENANT);
           return;
         }
 
@@ -138,6 +163,11 @@ export function TenantProvider({ children }: { children: ReactNode }) {
         const resolved: Tenant = { ...row, theme: theme ?? null };
         setTenant(resolved);
         applyTheme(resolved.theme);
+      } catch {
+        if (!cancelled) {
+          setTenant(DEFAULT_TENANT);
+          applyTheme(null);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
