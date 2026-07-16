@@ -104,3 +104,102 @@ export async function getQuota(): Promise<FileQuota> {
     file_count: Number(row?.files_count ?? 0),
   };
 }
+
+// ---------- Folders ----------
+
+export async function listFolders(parentId: string | null = null): Promise<FileFolder[]> {
+  let q = supabase
+    .from("file_folders")
+    .select("id, owner_id, parent_id, name, path, is_system, created_at, updated_at")
+    .order("name", { ascending: true });
+  q = parentId === null ? q.is("parent_id", null) : q.eq("parent_id", parentId);
+  const { data, error } = await q;
+  if (error) throw error;
+  return (data ?? []) as unknown as FileFolder[];
+}
+
+export async function createFolder(name: string, parentId: string | null = null): Promise<FileFolder> {
+  const { data: userRes } = await supabase.auth.getUser();
+  const uid = userRes.user?.id;
+  if (!uid) throw new Error("not_authenticated");
+  const trimmed = name.trim();
+  if (!trimmed) throw new Error("name_required");
+
+  let parentPath = "";
+  if (parentId) {
+    const { data: parent } = await supabase
+      .from("file_folders")
+      .select("path")
+      .eq("id", parentId)
+      .maybeSingle();
+    parentPath = (parent?.path as string) ?? "";
+  }
+  const path = parentPath ? `${parentPath}/${trimmed}` : trimmed;
+
+  const { data, error } = await supabase
+    .from("file_folders")
+    .insert({ owner_id: uid, parent_id: parentId, name: trimmed, path })
+    .select("id, owner_id, parent_id, name, path, is_system, created_at, updated_at")
+    .single();
+  if (error) throw error;
+  return data as unknown as FileFolder;
+}
+
+export async function renameFolder(id: string, name: string): Promise<void> {
+  const trimmed = name.trim();
+  if (!trimmed) throw new Error("name_required");
+  const { error } = await supabase.from("file_folders").update({ name: trimmed }).eq("id", id);
+  if (error) throw error;
+}
+
+export async function deleteFolder(id: string): Promise<void> {
+  const { error } = await supabase.from("file_folders").delete().eq("id", id);
+  if (error) throw error;
+}
+
+// ---------- Shares ----------
+
+async function invokeShare<T>(fn: string, body: unknown): Promise<T> {
+  const { data, error } = await supabase.functions.invoke(fn, { body });
+  if (error) throw new Error(error.message);
+  if (data && typeof data === "object" && "error" in (data as Record<string, unknown>)) {
+    throw new Error(String((data as Record<string, unknown>).error));
+  }
+  return data as T;
+}
+
+export async function createShare(assetId: string, opts: CreateShareOptions = {}): Promise<FileShare> {
+  const res = await invokeShare<{ share: FileShare }>("file-share-create", {
+    asset_id: assetId,
+    permission: opts.permission ?? "viewer",
+    password: opts.password ?? null,
+    expires_at: opts.expiresAt ?? null,
+    max_downloads: opts.maxDownloads ?? null,
+    watermark: !!opts.watermark,
+  });
+  return res.share;
+}
+
+export async function listShares(assetId: string): Promise<FileShare[]> {
+  const { data, error } = await supabase
+    .from("file_shares")
+    .select("id, file_id, token, permission, expires_at, max_downloads, download_count, watermark, revoked_at, created_at")
+    .eq("file_id", assetId)
+    .is("revoked_at", null)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as unknown as FileShare[];
+}
+
+export async function revokeShare(shareId: string): Promise<void> {
+  const { error } = await supabase
+    .from("file_shares")
+    .update({ revoked_at: new Date().toISOString() })
+    .eq("id", shareId);
+  if (error) throw error;
+}
+
+export function shareUrl(token: string): string {
+  const base = typeof window !== "undefined" ? window.location.origin : "";
+  return `${base}/s/${token}`;
+}
