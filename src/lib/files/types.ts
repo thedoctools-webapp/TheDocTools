@@ -52,3 +52,37 @@ export interface FileQuota {
   quota_bytes: number;
   file_count: number;
 }
+
+export interface FileFolder {
+  id: string;
+  owner_id: string;
+  parent_id: string | null;
+  name: string;
+  path: string;
+  is_system: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export type SharePermission = "viewer" | "commenter" | "editor";
+
+export interface FileShare {
+  id: string;
+  file_id: string;
+  token: string;
+  permission: SharePermission;
+  expires_at: string | null;
+  max_downloads: number | null;
+  download_count: number;
+  watermark: boolean;
+  revoked_at: string | null;
+  created_at: string;
+}
+
+export interface CreateShareOptions {
+  permission?: SharePermission;
+  password?: string | null;
+  expiresAt?: string | null;
+  maxDownloads?: number | null;
+  watermark?: boolean;
+}
