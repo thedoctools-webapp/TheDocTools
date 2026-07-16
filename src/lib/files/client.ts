@@ -4,9 +4,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { sha256Hex } from "./checksum";
 import { withTiming } from "./telemetry";
 import type {
+  CreateShareOptions,
   FileAsset,
   FileBucket,
+  FileFolder,
   FileQuota,
+  FileShare,
   UploadInitResponse,
   UploadOptions,
   UploadResult,
