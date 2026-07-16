@@ -1,0 +1,74 @@
+// File Download: verifies access and returns a signed download URL.
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders } from "../_shared/cors.ts";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  try {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) return json({ error: "Unauthorized" }, 401);
+    const userClient = createClient(SUPABASE_URL, ANON, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const token = authHeader.replace("Bearer ", "");
+    const { data: claims, error: claimsErr } = await userClient.auth.getClaims(token);
+    if (claimsErr || !claims?.claims) return json({ error: "Unauthorized" }, 401);
+    const userId = claims.claims.sub as string;
+
+    const url = new URL(req.url);
+    const assetId = url.searchParams.get("asset_id") ?? (await req.json().catch(() => ({}))).asset_id;
+    if (!assetId) return json({ error: "asset_id required" }, 400);
+
+    const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
+    const { data: asset, error } = await admin
+      .from("file_assets")
+      .select("id, owner_id, bucket, storage_path, filename, deleted_at, scan_status")
+      .eq("id", assetId)
+      .maybeSingle();
+    if (error) throw error;
+    if (!asset || asset.deleted_at) return json({ error: "not found" }, 404);
+
+    // Access: owner, explicit permission, or active share
+    let allowed = asset.owner_id === userId;
+    if (!allowed) {
+      const { data: perm } = await admin
+        .from("file_permissions")
+        .select("id")
+        .eq("asset_id", assetId)
+        .eq("grantee_id", userId)
+        .limit(1);
+      allowed = !!perm?.length;
+    }
+    if (!allowed) return json({ error: "forbidden" }, 403);
+    if (asset.scan_status === "infected") return json({ error: "file quarantined" }, 423);
+
+    const { data: signed, error: signErr } = await admin.storage
+      .from(asset.bucket)
+      .createSignedUrl(asset.storage_path, 300, { download: asset.filename });
+    if (signErr) throw signErr;
+
+    await admin.from("file_events").insert({
+      asset_id: assetId,
+      actor_id: userId,
+      event_type: "file.downloaded",
+      payload: {},
+    });
+
+    return json({ download_url: signed.signedUrl, expires_in: 300 });
+  } catch (err) {
+    console.error("file-download error", err);
+    return json({ error: (err as Error).message }, 500);
+  }
+});
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}

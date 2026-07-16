@@ -72,4 +72,9 @@ verify_jwt = false
 [functions.execution-rollout-guard]
 verify_jwt = false
 
+[functions.file-lifecycle-tick]
+verify_jwt = false
+
+
+
 
