@@ -1,180 +1,204 @@
-import { useState, useEffect } from "react";
+// Full notifications list. Linked from the header bell.
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns";
-import { Bell, CheckCheck, Trash2, ExternalLink, Settings } from "lucide-react";
-import { useQueryClient } from "@tanstack/react-query";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Bell, Check, Trash2, CheckCheck, Settings } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { toast } from "sonner";
-import {
-  useNotifications,
-  useMarkNotificationRead,
-  useMarkAllRead,
-  useDeleteNotification,
-  useUnreadCount,
-} from "@/hooks/useNotifications";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { toast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Navigate } from "react-router-dom";
+
+type Notification = {
+  id: string;
+  type: string;
+  title: string | null;
+  body: string | null;
+  link: string | null;
+  read_at: string | null;
+  created_at: string;
+};
 
 export default function Notifications() {
-  const [filter, setFilter] = useState<"all" | "unread">("all");
-  const { data: items, isLoading } = useNotifications(filter);
-  const { data: unread = 0 } = useUnreadCount();
-  const markRead = useMarkNotificationRead();
-  const markAll = useMarkAllRead();
-  const del = useDeleteNotification();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const qc = useQueryClient();
+  const [filter, setFilter] = useState<"all" | "unread">("all");
 
-  // Realtime: refresh queries and toast on new inbound notifications
-  useEffect(() => {
-    if (!user?.id) return;
-    const channel = supabase
-      .channel(`notifications:${user.id}`)
-      .on(
-        "postgres_changes",
-        { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` },
-        (payload) => {
-          const n = payload.new as { title?: string };
-          if (n?.title) toast(n.title, { description: "New notification" });
-          qc.invalidateQueries({ queryKey: ["notifications"] });
-          qc.invalidateQueries({ queryKey: ["notifications-unread-count"] });
-        },
-      )
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` },
-        () => {
-          qc.invalidateQueries({ queryKey: ["notifications"] });
-          qc.invalidateQueries({ queryKey: ["notifications-unread-count"] });
-        },
-      )
-      .subscribe();
-    return () => { supabase.removeChannel(channel); };
-  }, [user?.id, qc]);
+  const { data: items = [], isLoading } = useQuery({
+    queryKey: ["notifications-page", user?.id, filter],
+    enabled: !!user,
+    queryFn: async () => {
+      let q = supabase
+        .from("notifications")
+        .select("id, type, title, body, link, read_at, created_at")
+        .eq("user_id", user!.id)
+        .order("created_at", { ascending: false })
+        .limit(100);
+      if (filter === "unread") q = q.is("read_at", null);
+      const { data, error } = await q;
+      if (error) throw error;
+      return (data ?? []) as Notification[];
+    },
+  });
+
+  const invalidate = () => {
+    qc.invalidateQueries({ queryKey: ["notifications-page"] });
+    qc.invalidateQueries({ queryKey: ["notifications"] });
+  };
+
+  const markRead = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from("notifications")
+        .update({ read_at: new Date().toISOString() })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+
+  const markAll = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase
+        .from("notifications")
+        .update({ read_at: new Date().toISOString() })
+        .eq("user_id", user!.id)
+        .is("read_at", null);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast({ title: "All marked as read" });
+      invalidate();
+    },
+  });
+
+  const remove = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("notifications").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+
+  if (authLoading) return null;
+  if (!user) return <Navigate to="/auth" replace />;
+
+  const unreadCount = items.filter((n) => !n.read_at).length;
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <Helmet>
-        <title>Notifications | DocTools</title>
-        <meta name="description" content="Your DocTools notifications inbox: activity, updates, and alerts." />
-      </Helmet>
-
-      <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
+    <div className="container max-w-3xl py-8 space-y-6">
+      <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3">
-          <Bell className="h-6 w-6 text-primary" aria-hidden="true" />
+          <Bell className="h-6 w-6 text-primary" />
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Notifications</h1>
-            <p className="text-sm text-muted-foreground">
-              {unread > 0 ? `${unread} unread` : "You are all caught up"}
+            <h1 className="text-3xl font-semibold tracking-tight">Notifications</h1>
+            <p className="text-muted-foreground text-sm mt-1">
+              {unreadCount > 0 ? `${unreadCount} unread` : "You're all caught up"}
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex gap-2">
+          {unreadCount > 0 && (
+            <Button variant="outline" size="sm" onClick={() => markAll.mutate()} disabled={markAll.isPending}>
+              <CheckCheck className="h-4 w-4 mr-2" /> Mark all read
+            </Button>
+          )}
           <Button asChild variant="ghost" size="sm">
             <Link to="/settings/notifications">
-              <Settings className="h-4 w-4 mr-2" aria-hidden="true" /> Preferences
+              <Settings className="h-4 w-4 mr-2" /> Preferences
             </Link>
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => markAll.mutate()}
-            disabled={unread === 0 || markAll.isPending}
-          >
-            <CheckCheck className="h-4 w-4 mr-2" aria-hidden="true" />
-            Mark all read
           </Button>
         </div>
       </div>
 
-      <Tabs value={filter} onValueChange={(v) => setFilter(v as "all" | "unread")} className="mb-4">
+      <Tabs value={filter} onValueChange={(v) => setFilter(v as "all" | "unread")}>
         <TabsList>
           <TabsTrigger value="all">All</TabsTrigger>
           <TabsTrigger value="unread">
-            Unread {unread > 0 && <Badge variant="secondary" className="ml-2">{unread}</Badge>}
+            Unread {unreadCount > 0 && <Badge variant="secondary" className="ml-2">{unreadCount}</Badge>}
           </TabsTrigger>
         </TabsList>
       </Tabs>
 
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base">Inbox</CardTitle>
-        </CardHeader>
-        <CardContent className="p-0">
-          {isLoading ? (
-            <div className="p-4 space-y-3">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <Skeleton key={i} className="h-16 w-full" />
-              ))}
+      <div className="space-y-2">
+        {isLoading &&
+          Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-20 w-full rounded-lg" />)}
+
+        {!isLoading && items.length === 0 && (
+          <Card className="p-12 text-center">
+            <Bell className="h-8 w-8 mx-auto text-muted-foreground mb-3" />
+            <p className="text-muted-foreground">
+              {filter === "unread" ? "No unread notifications." : "No notifications yet."}
+            </p>
+          </Card>
+        )}
+
+        {items.map((n) => {
+          const inner = (
+            <div className={`flex-1 min-w-0 ${n.read_at ? "opacity-70" : ""}`}>
+              <div className="flex items-center gap-2">
+                {!n.read_at && <span className="h-2 w-2 rounded-full bg-primary flex-shrink-0" aria-hidden />}
+                <div className="font-medium truncate">{n.title ?? n.type}</div>
+                <Badge variant="outline" className="text-[10px] uppercase tracking-wide flex-shrink-0">
+                  {n.type}
+                </Badge>
+              </div>
+              {n.body && <div className="text-sm text-muted-foreground mt-1 line-clamp-2">{n.body}</div>}
+              <div className="text-xs text-muted-foreground mt-2">
+                {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
+              </div>
             </div>
-          ) : !items || items.length === 0 ? (
-            <div className="p-10 text-center text-sm text-muted-foreground">
-              <Bell className="h-8 w-8 mx-auto mb-2 opacity-40" aria-hidden="true" />
-              No notifications {filter === "unread" ? "unread" : "yet"}.
-            </div>
-          ) : (
-            <ul className="divide-y divide-border">
-              {items.map((n) => {
-                const isUnread = !n.read_at;
-                return (
-                  <li
-                    key={n.id}
-                    className={`p-4 flex items-start gap-3 ${isUnread ? "bg-muted/30" : ""}`}
+          );
+
+          return (
+            <Card
+              key={n.id}
+              className={`p-4 flex items-start gap-3 transition-colors ${n.read_at ? "" : "border-primary/30 bg-primary/5"}`}
+            >
+              {n.link ? (
+                <Link
+                  to={n.link}
+                  onClick={() => !n.read_at && markRead.mutate(n.id)}
+                  className="flex-1 min-w-0"
+                >
+                  {inner}
+                </Link>
+              ) : (
+                inner
+              )}
+              <div className="flex flex-col gap-1">
+                {!n.read_at && (
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="h-8 w-8"
+                    aria-label="Mark as read"
+                    onClick={() => markRead.mutate(n.id)}
+                    disabled={markRead.isPending}
                   >
-                    <div className={`h-2 w-2 mt-2 rounded-full flex-shrink-0 ${isUnread ? "bg-primary" : "bg-transparent"}`} aria-hidden="true" />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-medium truncate">{n.title}</span>
-                        <Badge variant="outline" className="text-xs">{n.type}</Badge>
-                      </div>
-                      {n.body && (
-                        <p className="text-sm text-muted-foreground mt-1 whitespace-pre-wrap">{n.body}</p>
-                      )}
-                      <div className="text-xs text-muted-foreground mt-1">
-                        {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
-                      </div>
-                      {n.link && (
-                        <Button asChild variant="link" size="sm" className="px-0 h-auto mt-1">
-                          <Link to={n.link}>
-                            Open <ExternalLink className="h-3 w-3 ml-1" aria-hidden="true" />
-                          </Link>
-                        </Button>
-                      )}
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      {isUnread && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => markRead.mutate(n.id)}
-                          disabled={markRead.isPending}
-                          aria-label="Mark as read"
-                        >
-                          <CheckCheck className="h-4 w-4" aria-hidden="true" />
-                        </Button>
-                      )}
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => del.mutate(n.id)}
-                        disabled={del.isPending}
-                        aria-label="Delete notification"
-                      >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                      </Button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
+                    <Check className="h-4 w-4" />
+                  </Button>
+                )}
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                  aria-label="Delete"
+                  onClick={() => remove.mutate(n.id)}
+                  disabled={remove.isPending}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            </Card>
+          );
+        })}
+      </div>
     </div>
   );
 }
