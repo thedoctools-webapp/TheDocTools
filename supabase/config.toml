@@ -87,6 +87,10 @@ verify_jwt = true
 [functions.notification-dispatch]
 verify_jwt = false
 
+[functions.notification-unsubscribe]
+verify_jwt = false
+
+
 
 
 
