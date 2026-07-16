@@ -10,4 +10,7 @@ export { LifecycleRulesPanel } from "./LifecycleRulesPanel";
 export { FolderTree } from "./FolderTree";
 export { FolderBreadcrumb } from "./FolderBreadcrumb";
 export { QuarantinePanel } from "./QuarantinePanel";
+export { BulkActionsBar } from "./BulkActionsBar";
+export { TrashPanel } from "./TrashPanel";
+
 
