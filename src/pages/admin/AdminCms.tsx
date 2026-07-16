@@ -4,6 +4,7 @@ import CrudPanel from "@/components/admin/CrudPanel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import CatalogSyncCard from "@/components/admin/CatalogSyncCard";
 import ObservabilityDashboard from "@/components/admin/ObservabilityDashboard";
+import FilePlatformPanel from "@/components/admin/FilePlatformPanel";
 
 export default function AdminCms() {
   return (
@@ -490,6 +491,8 @@ export default function AdminCms() {
 
           <TabsContent value="observability">
             <ObservabilityDashboard />
+            <div className="h-4" />
+            <FilePlatformPanel />
             <div className="h-4" />
             <Panel title="Service logs">
               <CrudPanel

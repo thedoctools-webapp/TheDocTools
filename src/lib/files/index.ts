@@ -47,3 +47,5 @@ export {
   restoreFile,
   purgeFile,
 } from "./bulk";
+export { FILE_PLATFORM_SLOS, evaluateSlo, type FilePlatformSlo } from "./slo";
+export { trackFileOp, withTiming, type FileOp, type FileEventPayload } from "./telemetry";
