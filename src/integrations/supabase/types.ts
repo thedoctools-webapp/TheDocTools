@@ -4283,6 +4283,506 @@ export type Database = {
         }
         Relationships: []
       }
+      file_assets: {
+        Row: {
+          ai_metadata: Json
+          archived_at: string | null
+          bucket: string
+          created_at: string
+          current_version_id: string | null
+          deleted_at: string | null
+          display_name: string | null
+          download_count: number
+          expires_at: string | null
+          extension: string | null
+          folder_id: string | null
+          id: string
+          last_accessed_at: string | null
+          metadata: Json
+          mime_type: string
+          ocr_text: string | null
+          original_name: string
+          owner_id: string
+          preview_path: string | null
+          sha256: string | null
+          size_bytes: number
+          status: Database["public"]["Enums"]["file_status"]
+          storage_path: string
+          thumbnail_path: string | null
+          updated_at: string
+          virus_scan_result: Json | null
+          virus_scan_status: Database["public"]["Enums"]["file_virus_status"]
+          visibility: Database["public"]["Enums"]["file_visibility"]
+          workspace_id: string | null
+        }
+        Insert: {
+          ai_metadata?: Json
+          archived_at?: string | null
+          bucket: string
+          created_at?: string
+          current_version_id?: string | null
+          deleted_at?: string | null
+          display_name?: string | null
+          download_count?: number
+          expires_at?: string | null
+          extension?: string | null
+          folder_id?: string | null
+          id?: string
+          last_accessed_at?: string | null
+          metadata?: Json
+          mime_type: string
+          ocr_text?: string | null
+          original_name: string
+          owner_id: string
+          preview_path?: string | null
+          sha256?: string | null
+          size_bytes?: number
+          status?: Database["public"]["Enums"]["file_status"]
+          storage_path: string
+          thumbnail_path?: string | null
+          updated_at?: string
+          virus_scan_result?: Json | null
+          virus_scan_status?: Database["public"]["Enums"]["file_virus_status"]
+          visibility?: Database["public"]["Enums"]["file_visibility"]
+          workspace_id?: string | null
+        }
+        Update: {
+          ai_metadata?: Json
+          archived_at?: string | null
+          bucket?: string
+          created_at?: string
+          current_version_id?: string | null
+          deleted_at?: string | null
+          display_name?: string | null
+          download_count?: number
+          expires_at?: string | null
+          extension?: string | null
+          folder_id?: string | null
+          id?: string
+          last_accessed_at?: string | null
+          metadata?: Json
+          mime_type?: string
+          ocr_text?: string | null
+          original_name?: string
+          owner_id?: string
+          preview_path?: string | null
+          sha256?: string | null
+          size_bytes?: number
+          status?: Database["public"]["Enums"]["file_status"]
+          storage_path?: string
+          thumbnail_path?: string | null
+          updated_at?: string
+          virus_scan_result?: Json | null
+          virus_scan_status?: Database["public"]["Enums"]["file_virus_status"]
+          visibility?: Database["public"]["Enums"]["file_visibility"]
+          workspace_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "file_assets_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "file_folders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_current_version"
+            columns: ["current_version_id"]
+            isOneToOne: false
+            referencedRelation: "file_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      file_events: {
+        Row: {
+          actor_id: string | null
+          event_type: string
+          file_id: string | null
+          id: string
+          occurred_at: string
+          payload: Json
+        }
+        Insert: {
+          actor_id?: string | null
+          event_type: string
+          file_id?: string | null
+          id?: string
+          occurred_at?: string
+          payload?: Json
+        }
+        Update: {
+          actor_id?: string | null
+          event_type?: string
+          file_id?: string | null
+          id?: string
+          occurred_at?: string
+          payload?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "file_events_file_id_fkey"
+            columns: ["file_id"]
+            isOneToOne: false
+            referencedRelation: "file_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      file_folder_closure: {
+        Row: {
+          ancestor_id: string
+          depth: number
+          descendant_id: string
+        }
+        Insert: {
+          ancestor_id: string
+          depth: number
+          descendant_id: string
+        }
+        Update: {
+          ancestor_id?: string
+          depth?: number
+          descendant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "file_folder_closure_ancestor_id_fkey"
+            columns: ["ancestor_id"]
+            isOneToOne: false
+            referencedRelation: "file_folders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "file_folder_closure_descendant_id_fkey"
+            columns: ["descendant_id"]
+            isOneToOne: false
+            referencedRelation: "file_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      file_folders: {
+        Row: {
+          created_at: string
+          id: string
+          is_system: boolean
+          metadata: Json
+          name: string
+          owner_id: string
+          parent_id: string | null
+          path: string
+          updated_at: string
+          workspace_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_system?: boolean
+          metadata?: Json
+          name: string
+          owner_id: string
+          parent_id?: string | null
+          path?: string
+          updated_at?: string
+          workspace_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_system?: boolean
+          metadata?: Json
+          name?: string
+          owner_id?: string
+          parent_id?: string | null
+          path?: string
+          updated_at?: string
+          workspace_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "file_folders_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "file_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      file_lifecycle_rules: {
+        Row: {
+          action: string
+          after_days: number
+          created_at: string
+          id: string
+          is_active: boolean
+          match: Json
+          name: string
+          scope: string
+          updated_at: string
+        }
+        Insert: {
+          action: string
+          after_days: number
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          match?: Json
+          name: string
+          scope: string
+          updated_at?: string
+        }
+        Update: {
+          action?: string
+          after_days?: number
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          match?: Json
+          name?: string
+          scope?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      file_permissions: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          file_id: string | null
+          folder_id: string | null
+          granted_by: string | null
+          id: string
+          principal_id: string | null
+          principal_type: Database["public"]["Enums"]["file_principal_type"]
+          role: Database["public"]["Enums"]["file_permission_role"]
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          file_id?: string | null
+          folder_id?: string | null
+          granted_by?: string | null
+          id?: string
+          principal_id?: string | null
+          principal_type: Database["public"]["Enums"]["file_principal_type"]
+          role: Database["public"]["Enums"]["file_permission_role"]
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          file_id?: string | null
+          folder_id?: string | null
+          granted_by?: string | null
+          id?: string
+          principal_id?: string | null
+          principal_type?: Database["public"]["Enums"]["file_principal_type"]
+          role?: Database["public"]["Enums"]["file_permission_role"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "file_permissions_file_id_fkey"
+            columns: ["file_id"]
+            isOneToOne: false
+            referencedRelation: "file_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "file_permissions_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "file_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      file_quota_usage: {
+        Row: {
+          bytes_limit: number
+          bytes_used: number
+          files_count: number
+          id: string
+          owner_id: string
+          updated_at: string
+          workspace_id: string | null
+        }
+        Insert: {
+          bytes_limit?: number
+          bytes_used?: number
+          files_count?: number
+          id?: string
+          owner_id: string
+          updated_at?: string
+          workspace_id?: string | null
+        }
+        Update: {
+          bytes_limit?: number
+          bytes_used?: number
+          files_count?: number
+          id?: string
+          owner_id?: string
+          updated_at?: string
+          workspace_id?: string | null
+        }
+        Relationships: []
+      }
+      file_shares: {
+        Row: {
+          created_at: string
+          created_by: string
+          download_count: number
+          expires_at: string | null
+          file_id: string
+          id: string
+          max_downloads: number | null
+          password_hash: string | null
+          permission: Database["public"]["Enums"]["file_permission_role"]
+          revoked_at: string | null
+          token: string
+          updated_at: string
+          watermark: boolean
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          download_count?: number
+          expires_at?: string | null
+          file_id: string
+          id?: string
+          max_downloads?: number | null
+          password_hash?: string | null
+          permission?: Database["public"]["Enums"]["file_permission_role"]
+          revoked_at?: string | null
+          token: string
+          updated_at?: string
+          watermark?: boolean
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          download_count?: number
+          expires_at?: string | null
+          file_id?: string
+          id?: string
+          max_downloads?: number | null
+          password_hash?: string | null
+          permission?: Database["public"]["Enums"]["file_permission_role"]
+          revoked_at?: string | null
+          token?: string
+          updated_at?: string
+          watermark?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "file_shares_file_id_fkey"
+            columns: ["file_id"]
+            isOneToOne: false
+            referencedRelation: "file_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      file_upload_sessions: {
+        Row: {
+          chunk_map: Json
+          chunk_size: number | null
+          created_at: string
+          expires_at: string
+          id: string
+          mime_type: string | null
+          original_name: string
+          status: string
+          target_bucket: string
+          target_path: string
+          total_bytes: number
+          updated_at: string
+          uploaded_bytes: number
+          user_id: string
+        }
+        Insert: {
+          chunk_map?: Json
+          chunk_size?: number | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          mime_type?: string | null
+          original_name: string
+          status?: string
+          target_bucket: string
+          target_path: string
+          total_bytes: number
+          updated_at?: string
+          uploaded_bytes?: number
+          user_id: string
+        }
+        Update: {
+          chunk_map?: Json
+          chunk_size?: number | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          mime_type?: string | null
+          original_name?: string
+          status?: string
+          target_bucket?: string
+          target_path?: string
+          total_bytes?: number
+          updated_at?: string
+          uploaded_bytes?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      file_versions: {
+        Row: {
+          comment: string | null
+          created_at: string
+          created_by: string | null
+          file_id: string
+          id: string
+          is_current: boolean
+          mime_type: string | null
+          sha256: string | null
+          size_bytes: number
+          storage_path: string
+          version_no: number
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          created_by?: string | null
+          file_id: string
+          id?: string
+          is_current?: boolean
+          mime_type?: string | null
+          sha256?: string | null
+          size_bytes: number
+          storage_path: string
+          version_no: number
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          created_by?: string | null
+          file_id?: string
+          id?: string
+          is_current?: boolean
+          mime_type?: string | null
+          sha256?: string | null
+          size_bytes?: number
+          storage_path?: string
+          version_no?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "file_versions_file_id_fkey"
+            columns: ["file_id"]
+            isOneToOne: false
+            referencedRelation: "file_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       follows: {
         Row: {
           created_at: string
@@ -9445,6 +9945,16 @@ export type Database = {
         | "canceled"
         | "timed_out"
         | "dead_lettered"
+      file_permission_role: "owner" | "editor" | "viewer" | "commenter"
+      file_principal_type: "user" | "workspace" | "team" | "role" | "public"
+      file_status:
+        | "uploading"
+        | "active"
+        | "quarantined"
+        | "archived"
+        | "deleted"
+      file_virus_status: "pending" | "clean" | "infected" | "error" | "skipped"
+      file_visibility: "private" | "workspace" | "public" | "shared"
       org_role: "owner" | "editor" | "viewer" | "admin" | "member"
       search_doc_kind:
         | "tool"
@@ -9684,6 +10194,17 @@ export const Constants = {
         "timed_out",
         "dead_lettered",
       ],
+      file_permission_role: ["owner", "editor", "viewer", "commenter"],
+      file_principal_type: ["user", "workspace", "team", "role", "public"],
+      file_status: [
+        "uploading",
+        "active",
+        "quarantined",
+        "archived",
+        "deleted",
+      ],
+      file_virus_status: ["pending", "clean", "infected", "error", "skipped"],
+      file_visibility: ["private", "workspace", "public", "shared"],
       org_role: ["owner", "editor", "viewer", "admin", "member"],
       search_doc_kind: [
         "tool",
