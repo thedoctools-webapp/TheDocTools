@@ -101,20 +101,60 @@ Deno.serve(async (req) => {
           if (!RESEND_API_KEY) throw new Error("resend_not_configured");
           const to = job.recipient;
           if (!to) throw new Error("recipient_required");
-          const html = render(tpl.html_body, vars);
-          const text = tpl.text_body ? render(tpl.text_body, vars) : undefined;
+
+          // Mint one-click unsubscribe token for non-mandatory categories.
+          let unsubUrl: string | null = null;
+          if (!MANDATORY_CATEGORIES.has(category) && job.user_id) {
+            const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+            const expiresAt = new Date(Date.now() + 90 * 24 * 3600 * 1000).toISOString();
+            const { error: tokErr } = await admin.from("notification_unsubscribe_tokens").insert({
+              user_id: job.user_id,
+              token,
+              category,
+              expires_at: expiresAt,
+            });
+            if (!tokErr) {
+              const appUrl = Deno.env.get("APP_URL") ?? "https://thedoctools.lovable.app";
+              const fnBase = `${Deno.env.get("SUPABASE_URL")}/functions/v1/notification-unsubscribe`;
+              unsubUrl = `${fnBase}?token=${token}`;
+              void appUrl;
+            }
+          }
+
+          const varsWithUnsub = { ...vars, unsubscribe_url: unsubUrl ?? "" };
+          let htmlBody = render(tpl.html_body, varsWithUnsub);
+          const text = tpl.text_body ? render(tpl.text_body, varsWithUnsub) : undefined;
+          if (unsubUrl && !/unsubscribe_url|{{\s*unsubscribe/i.test(tpl.html_body)) {
+            htmlBody += `<hr style="margin-top:32px;border:none;border-top:1px solid #E5E7EB"/>
+<p style="font:12px Inter,sans-serif;color:#6B7280;text-align:center;margin:16px 0">
+You received this because you're subscribed to ${category} emails from DocTools.
+<a href="${unsubUrl}" style="color:#5B8CFF">Unsubscribe</a>.
+</p>`;
+          }
+
+          const headers: Record<string, string> = {
+            Authorization: `Bearer ${RESEND_API_KEY}`,
+            "Content-Type": "application/json",
+          };
+          if (unsubUrl) {
+            headers["List-Unsubscribe"] = `<${unsubUrl}>`;
+            headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click";
+          }
           const res = await fetch("https://api.resend.com/emails", {
             method: "POST",
-            headers: {
-              Authorization: `Bearer ${RESEND_API_KEY}`,
-              "Content-Type": "application/json",
-            },
+            headers,
             body: JSON.stringify({
               from: "DocTools <no-reply@doctools.app>",
               to: [to],
               subject,
-              html,
+              html: htmlBody,
               text,
+              headers: unsubUrl
+                ? {
+                    "List-Unsubscribe": `<${unsubUrl}>`,
+                    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+                  }
+                : undefined,
             }),
           });
           const json = await res.json();
@@ -127,7 +167,8 @@ Deno.serve(async (req) => {
             provider: "resend",
             provider_message_id: json?.id ?? null,
             error: res.ok ? null : JSON.stringify(json),
-            variables: vars,
+            variables: varsWithUnsub,
+            user_id: job.user_id ?? null,
             sent_at: res.ok ? new Date().toISOString() : null,
           });
           if (!res.ok) throw new Error(`resend_${res.status}`);
