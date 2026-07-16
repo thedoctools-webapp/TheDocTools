@@ -43,6 +43,8 @@ export interface UploadResult {
 export interface UploadOptions {
   bucket?: FileBucket;
   folderId?: string | null;
+  fileId?: string | null;
+  comment?: string | null;
   onProgress?: (pct: number) => void;
   signal?: AbortSignal;
 }
@@ -85,4 +87,18 @@ export interface CreateShareOptions {
   expiresAt?: string | null;
   maxDownloads?: number | null;
   watermark?: boolean;
+}
+
+export interface FileVersion {
+  id: string;
+  file_id: string;
+  version_no: number;
+  storage_path: string;
+  size_bytes: number;
+  sha256: string | null;
+  mime_type: string | null;
+  comment: string | null;
+  created_by: string | null;
+  is_current: boolean;
+  created_at: string;
 }

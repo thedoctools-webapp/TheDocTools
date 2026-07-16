@@ -10,6 +10,7 @@ import type {
   FileFolder,
   FileQuota,
   FileShare,
+  FileVersion,
   UploadInitResponse,
   UploadOptions,
   UploadResult,
@@ -57,8 +58,39 @@ export async function uploadFile(file: File, opts: UploadOptions = {}): Promise<
       session_id: init.session_id,
       checksum_sha256: checksum,
       folder_id: opts.folderId ?? null,
+      file_id: opts.fileId ?? null,
+      comment: opts.comment ?? null,
     });
   }, { bucket, bytes: file.size });
+}
+
+// ---------- Versions ----------
+
+export async function listVersions(fileId: string): Promise<FileVersion[]> {
+  const { data, error } = await supabase
+    .from("file_versions")
+    .select("id, file_id, version_no, storage_path, size_bytes, sha256, mime_type, comment, created_by, is_current, created_at")
+    .eq("file_id", fileId)
+    .order("version_no", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as unknown as FileVersion[];
+}
+
+export async function restoreVersion(versionId: string): Promise<void> {
+  await invoke("file-version-restore", { version_id: versionId });
+}
+
+export async function uploadNewVersion(
+  fileId: string,
+  file: File,
+  opts: { comment?: string | null; onProgress?: (pct: number) => void; signal?: AbortSignal } = {},
+): Promise<UploadResult> {
+  return uploadFile(file, {
+    fileId,
+    comment: opts.comment ?? null,
+    onProgress: opts.onProgress,
+    signal: opts.signal,
+  });
 }
 
 export async function getDownloadUrl(assetId: string): Promise<string> {

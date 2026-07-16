@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
     if (claimsErr || !claims?.claims) return json({ error: "Unauthorized" }, 401);
     const userId = claims.claims.sub as string;
 
-    const { session_id, checksum_sha256 = null, folder_id = null } = await req.json();
+    const { session_id, checksum_sha256 = null, folder_id = null, file_id: existingFileId = null, comment = null } = await req.json();
     if (!session_id) return json({ error: "session_id required" }, 400);
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
@@ -46,45 +46,108 @@ Deno.serve(async (req) => {
 
     const ext = (session.original_name.includes(".") ? session.original_name.split(".").pop() : "") || null;
 
-    // Create file_asset
-    const { data: asset, error: aErr } = await admin
-      .from("file_assets")
-      .insert({
-        owner_id: userId,
-        folder_id,
-        bucket: session.target_bucket,
-        storage_path: session.target_path,
-        original_name: session.original_name,
-        display_name: session.original_name,
-        mime_type: session.mime_type,
-        extension: ext,
-        size_bytes: session.total_bytes,
-        sha256: checksum_sha256,
-        status: "active",
-        virus_scan_status: "pending",
-      })
-      .select("*")
-      .single();
-    if (aErr) throw aErr;
+    let asset: Record<string, unknown> | null = null;
+    let versionId: string;
+    let isNewVersion = false;
 
-    // Create initial version
-    const { data: version, error: vErr } = await admin
-      .from("file_versions")
-      .insert({
-        file_id: asset.id,
-        version_no: 1,
-        storage_path: session.target_path,
-        size_bytes: session.total_bytes,
-        sha256: checksum_sha256,
-        mime_type: session.mime_type,
-        is_current: true,
-        created_by: userId,
-      })
-      .select("id")
-      .single();
-    if (vErr) throw vErr;
+    if (existingFileId) {
+      // New version of an existing asset
+      const { data: existing, error: exErr } = await admin
+        .from("file_assets")
+        .select("*")
+        .eq("id", existingFileId)
+        .eq("owner_id", userId)
+        .maybeSingle();
+      if (exErr) throw exErr;
+      if (!existing) return json({ error: "asset not found" }, 404);
 
-    await admin.from("file_assets").update({ current_version_id: version.id }).eq("id", asset.id);
+      const { data: maxRow } = await admin
+        .from("file_versions")
+        .select("version_no")
+        .eq("file_id", existingFileId)
+        .order("version_no", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      const nextNo = Number(maxRow?.version_no ?? 0) + 1;
+
+      await admin.from("file_versions").update({ is_current: false }).eq("file_id", existingFileId);
+
+      const { data: version, error: vErr } = await admin
+        .from("file_versions")
+        .insert({
+          file_id: existingFileId,
+          version_no: nextNo,
+          storage_path: session.target_path,
+          size_bytes: session.total_bytes,
+          sha256: checksum_sha256,
+          mime_type: session.mime_type,
+          comment,
+          is_current: true,
+          created_by: userId,
+        })
+        .select("id")
+        .single();
+      if (vErr) throw vErr;
+      versionId = version.id;
+      isNewVersion = true;
+
+      const { data: updated } = await admin
+        .from("file_assets")
+        .update({
+          current_version_id: versionId,
+          storage_path: session.target_path,
+          size_bytes: session.total_bytes,
+          sha256: checksum_sha256,
+          mime_type: session.mime_type,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", existingFileId)
+        .select("*")
+        .single();
+      asset = updated as Record<string, unknown>;
+    } else {
+      // Create file_asset
+      const { data: created, error: aErr } = await admin
+        .from("file_assets")
+        .insert({
+          owner_id: userId,
+          folder_id,
+          bucket: session.target_bucket,
+          storage_path: session.target_path,
+          original_name: session.original_name,
+          display_name: session.original_name,
+          mime_type: session.mime_type,
+          extension: ext,
+          size_bytes: session.total_bytes,
+          sha256: checksum_sha256,
+          status: "active",
+          virus_scan_status: "pending",
+        })
+        .select("*")
+        .single();
+      if (aErr) throw aErr;
+      asset = created as Record<string, unknown>;
+
+      const { data: version, error: vErr } = await admin
+        .from("file_versions")
+        .insert({
+          file_id: asset.id as string,
+          version_no: 1,
+          storage_path: session.target_path,
+          size_bytes: session.total_bytes,
+          sha256: checksum_sha256,
+          mime_type: session.mime_type,
+          comment,
+          is_current: true,
+          created_by: userId,
+        })
+        .select("id")
+        .single();
+      if (vErr) throw vErr;
+      versionId = version.id;
+
+      await admin.from("file_assets").update({ current_version_id: versionId }).eq("id", asset.id as string);
+    }
 
     // Update quota
     const { data: q } = await admin
@@ -98,27 +161,25 @@ Deno.serve(async (req) => {
       {
         owner_id: userId,
         bytes_used: currentBytes + Number(session.total_bytes),
-        files_count: currentCount + 1,
+        files_count: isNewVersion ? currentCount : currentCount + 1,
         bytes_limit: Number(q?.bytes_limit ?? 5 * 1024 * 1024 * 1024),
       },
       { onConflict: "owner_id" },
     );
 
-    // Mark session completed
     await admin
       .from("file_upload_sessions")
       .update({ status: "completed", uploaded_bytes: session.total_bytes })
       .eq("id", session_id);
 
-    // Emit event
     await admin.from("file_events").insert({
-      file_id: asset.id,
+      file_id: asset!.id as string,
       actor_id: userId,
-      event_type: "file.uploaded",
-      payload: { bucket: session.target_bucket, size_bytes: session.total_bytes },
+      event_type: isNewVersion ? "file.version.created" : "file.uploaded",
+      payload: { bucket: session.target_bucket, size_bytes: session.total_bytes, version_id: versionId },
     });
 
-    return json({ asset: { ...asset, current_version_id: version.id }, version_id: version.id });
+    return json({ asset: { ...asset, current_version_id: versionId }, version_id: versionId });
   } catch (err) {
     console.error("file-upload-complete error", err);
     return json({ error: (err as Error).message }, 500);
