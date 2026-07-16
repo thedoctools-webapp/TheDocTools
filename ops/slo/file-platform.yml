@@ -1,0 +1,34 @@
+# File Platform SLOs
+# Mirror of src/lib/files/slo.ts. Consumed by ops dashboards + alerting.
+service: file-platform
+window: 30d
+objectives:
+  - name: upload_success_rate
+    op: upload
+    target: 0.99
+    error_budget_pct: 1.0
+    query: |
+      sum(rate(file_events{event_type=~"file.upload.success|upload.completed"}[5m]))
+      /
+      sum(rate(file_events{event_type=~"file.upload.*|upload.completed|upload.failed"}[5m]))
+  - name: upload_latency_p95
+    op: upload
+    target_ms: 8000
+  - name: download_success_rate
+    op: download
+    target: 0.995
+    error_budget_pct: 0.5
+  - name: download_latency_p95
+    op: download
+    target_ms: 1500
+  - name: delete_success_rate
+    op: delete
+    target: 0.995
+    error_budget_pct: 0.5
+alerts:
+  - name: quarantine_backlog
+    condition: file_assets.virus_scan_status='pending' count > 25 for 15m
+    severity: warning
+  - name: infected_assets_present
+    condition: file_assets.virus_scan_status='infected' count > 0
+    severity: page
