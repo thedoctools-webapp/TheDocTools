@@ -491,6 +491,8 @@ export default function AdminCms() {
           <TabsContent value="observability">
             <ObservabilityDashboard />
             <div className="h-4" />
+            <FilePlatformPanel />
+            <div className="h-4" />
             <Panel title="Service logs">
               <CrudPanel
                 table="service_logs"
