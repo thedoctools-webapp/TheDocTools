@@ -69,3 +69,7 @@ verify_jwt = false
 [functions.category-events-pump]
 verify_jwt = false
 
+[functions.execution-rollout-guard]
+verify_jwt = false
+
+
