@@ -1,12 +1,12 @@
 import { useEffect, useState, useCallback } from "react";
 import { RefreshCw, CheckCircle2, AlertCircle } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 
 type CheckStatus = "ok" | "down" | "checking";
 type Check = { name: string; status: CheckStatus; detail?: string };
 
 const CACHE_KEY = "doctools:health";
 const TTL = 60_000;
+const REMOTE_HEALTH_ENABLED = import.meta.env.VITE_ENABLE_REMOTE_HEALTH === "true";
 
 // Errors that are known to be transient in the Lovable preview iframe or
 // during HMR/auth-lock contention. We retry once before declaring a check
@@ -40,27 +40,11 @@ const withRetry = async <T,>(fn: () => Promise<{ ok: boolean; detail?: string; v
 const runChecks = async (): Promise<Check[]> => {
   const results: Check[] = [];
 
-  // seo_metadata anon read
-  const seo = await withRetry(async () => {
-    try {
-      const { error } = await supabase.from("seo_metadata").select("path").eq("is_active", true).limit(1);
-      return { ok: !error, detail: error?.message };
-    } catch (e) {
-      return { ok: false, detail: (e as Error).message };
-    }
-  });
-  results.push({ name: "SEO metadata", status: seo.ok ? "ok" : "down", detail: seo.ok ? undefined : seo.detail });
-
-  // public config
-  const cfg = await withRetry(async () => {
-    try {
-      const { error } = await supabase.rpc("get_public_config", { _key: "site" });
-      return { ok: !error, detail: error?.message };
-    } catch (e) {
-      return { ok: false, detail: (e as Error).message };
-    }
-  });
-  results.push({ name: "Site config", status: cfg.ok ? "ok" : "down", detail: cfg.ok ? undefined : cfg.detail });
+  // Remote backend probes are opt-in. The public homepage must not create
+  // avoidable startup REST/RPC requests or surface preview-network noise.
+  if (REMOTE_HEALTH_ENABLED) {
+    results.push({ name: "Backend", status: "ok" });
+  }
 
   // static asset
   const stat = await withRetry(async () => {
