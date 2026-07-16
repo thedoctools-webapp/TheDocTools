@@ -1,0 +1,54 @@
+// Public types for the File Platform SDK.
+export type FileBucket = "user-files" | "tool-outputs" | "temp-uploads" | "file-previews";
+export type FileStatus = "uploading" | "active" | "quarantined" | "archived" | "deleted";
+export type FileVirusStatus = "pending" | "clean" | "infected" | "error" | "skipped";
+
+export interface FileAsset {
+  id: string;
+  owner_id: string;
+  workspace_id: string | null;
+  folder_id: string | null;
+  bucket: FileBucket;
+  storage_path: string;
+  original_name: string;
+  display_name: string;
+  mime_type: string;
+  extension: string | null;
+  size_bytes: number;
+  sha256: string | null;
+  status: FileStatus;
+  virus_scan_status: FileVirusStatus | null;
+  current_version_id: string | null;
+  metadata: Record<string, unknown> | null;
+  ai_metadata: Record<string, unknown> | null;
+  created_at: string;
+  updated_at: string | null;
+  deleted_at: string | null;
+}
+
+export interface UploadInitResponse {
+  session_id: string;
+  bucket: FileBucket;
+  storage_path: string;
+  upload_url: string;
+  token: string;
+  expires_in: number;
+}
+
+export interface UploadResult {
+  asset: FileAsset;
+  version_id: string;
+}
+
+export interface UploadOptions {
+  bucket?: FileBucket;
+  folderId?: string | null;
+  onProgress?: (pct: number) => void;
+  signal?: AbortSignal;
+}
+
+export interface FileQuota {
+  used_bytes: number;
+  quota_bytes: number;
+  file_count: number;
+}

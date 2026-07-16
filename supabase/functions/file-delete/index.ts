@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
     const { data: asset, error } = await admin
       .from("file_assets")
-      .select("id, owner_id, bucket, storage_path, size_bytes, deleted_at")
+      .select("id, owner_id, bucket, storage_path, size_bytes, status, deleted_at")
       .eq("id", asset_id)
       .maybeSingle();
     if (error) throw error;
@@ -36,28 +36,31 @@ Deno.serve(async (req) => {
     if (hard) {
       await admin.storage.from(asset.bucket).remove([asset.storage_path]);
       await admin.from("file_assets").delete().eq("id", asset_id);
-      // Decrement quota
       const { data: q } = await admin
         .from("file_quota_usage")
-        .select("used_bytes")
+        .select("bytes_used, files_count, bytes_limit")
         .eq("owner_id", userId)
         .maybeSingle();
-      const current = Number(q?.used_bytes ?? 0);
-      await admin
-        .from("file_quota_usage")
-        .upsert(
-          { owner_id: userId, used_bytes: Math.max(0, current - Number(asset.size_bytes ?? 0)) },
-          { onConflict: "owner_id" },
-        );
-    } else if (!asset.deleted_at) {
+      const currentBytes = Number(q?.bytes_used ?? 0);
+      const currentCount = Number(q?.files_count ?? 0);
+      await admin.from("file_quota_usage").upsert(
+        {
+          owner_id: userId,
+          bytes_used: Math.max(0, currentBytes - Number(asset.size_bytes ?? 0)),
+          files_count: Math.max(0, currentCount - 1),
+          bytes_limit: Number(q?.bytes_limit ?? 5 * 1024 * 1024 * 1024),
+        },
+        { onConflict: "owner_id" },
+      );
+    } else if (asset.status !== "deleted") {
       await admin
         .from("file_assets")
-        .update({ deleted_at: new Date().toISOString() })
+        .update({ status: "deleted", deleted_at: new Date().toISOString() })
         .eq("id", asset_id);
     }
 
     await admin.from("file_events").insert({
-      asset_id,
+      file_id: asset_id,
       actor_id: userId,
       event_type: hard ? "file.hard_deleted" : "file.deleted",
       payload: {},
