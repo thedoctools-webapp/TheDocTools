@@ -235,3 +235,68 @@ export function shareUrl(token: string): string {
   const base = typeof window !== "undefined" ? window.location.origin : "";
   return `${base}/s/${token}`;
 }
+
+// ---------- Move ----------
+
+export async function moveFile(assetId: string, folderId: string | null): Promise<void> {
+  const { error } = await supabase
+    .from("file_assets")
+    .update({ folder_id: folderId })
+    .eq("id", assetId);
+  if (error) throw error;
+}
+
+export async function moveFolder(folderId: string, parentId: string | null): Promise<void> {
+  if (folderId === parentId) throw new Error("cannot_move_into_self");
+  // Load new parent path (if any) to recompute path
+  let parentPath = "";
+  if (parentId) {
+    const { data: parent } = await supabase.from("file_folders").select("path").eq("id", parentId).maybeSingle();
+    parentPath = (parent?.path as string) ?? "";
+  }
+  const { data: cur } = await supabase.from("file_folders").select("name").eq("id", folderId).maybeSingle();
+  const name = (cur?.name as string) ?? "";
+  const path = parentPath ? `${parentPath}/${name}` : name;
+  const { error } = await supabase
+    .from("file_folders")
+    .update({ parent_id: parentId, path })
+    .eq("id", folderId);
+  if (error) throw error;
+}
+
+export async function getFolderPath(folderId: string | null): Promise<FileFolder[]> {
+  if (!folderId) return [];
+  const chain: FileFolder[] = [];
+  let current: string | null = folderId;
+  // Walk parents (safety cap at 32 levels)
+  for (let i = 0; i < 32 && current; i++) {
+    const { data } = await supabase
+      .from("file_folders")
+      .select("id, owner_id, parent_id, name, path, is_system, created_at, updated_at")
+      .eq("id", current)
+      .maybeSingle();
+    if (!data) break;
+    chain.unshift(data as unknown as FileFolder);
+    current = (data.parent_id as string | null) ?? null;
+  }
+  return chain;
+}
+
+// ---------- Virus scan (admin) ----------
+
+export async function rescanFile(assetId: string): Promise<{ status: string }> {
+  return await invoke<{ status: string }>("file-virus-scan", { asset_id: assetId, action: "rescan" });
+}
+
+export async function listQuarantined(): Promise<FileAsset[]> {
+  const { data, error } = await supabase
+    .from("file_assets")
+    .select("*")
+    .or("virus_scan_status.eq.infected,status.eq.quarantined")
+    .neq("status", "deleted")
+    .order("updated_at", { ascending: false })
+    .limit(200);
+  if (error) throw error;
+  return (data ?? []) as unknown as FileAsset[];
+}
+
