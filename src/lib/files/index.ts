@@ -37,3 +37,13 @@ export {
   type LifecycleAction,
   type LifecycleScope,
 } from "./lifecycle";
+export {
+  bulkDelete,
+  bulkMove,
+  bulkTag,
+  bulkRestore,
+  bulkPurge,
+  listTrash,
+  restoreFile,
+  purgeFile,
+} from "./bulk";
