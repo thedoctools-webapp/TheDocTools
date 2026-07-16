@@ -38,7 +38,7 @@ export async function enqueueNotification(opts: EnqueueOptions): Promise<Enqueue
       template_slug: opts.template,
       channel,
       recipient: channel === "email" ? t.recipient ?? null : null,
-      variables: opts.variables ?? {},
+      variables: (opts.variables ?? {}) as never,
       status: "queued",
       scheduled_for: opts.scheduled_for ?? new Date().toISOString(),
     })),
