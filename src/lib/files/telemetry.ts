@@ -20,9 +20,9 @@ export function trackFileOp(payload: FileEventPayload): void {
   const { outcome, op, ...rest } = payload;
   const msg = `file.${op}.${outcome}`;
   if (outcome === "error") {
-    logger.warn(msg, { code: `file_${op}_error`, context: rest });
+    void logger.warn(msg, { code: `file_${op}_error`, ...rest });
   } else {
-    logger.info(msg, { context: rest });
+    void logger.info(msg, rest);
   }
 }
 
