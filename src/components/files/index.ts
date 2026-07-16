@@ -4,3 +4,6 @@ export { QuotaMeter } from "./QuotaMeter";
 export { ShareDialog } from "./ShareDialog";
 export { VersionHistory } from "./VersionHistory";
 export { FilePreview } from "./FilePreview";
+export { FileSearchBar } from "./FileSearchBar";
+export { TagEditor } from "./TagEditor";
+export { LifecycleRulesPanel } from "./LifecycleRulesPanel";
