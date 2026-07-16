@@ -4012,6 +4012,36 @@ export type Database = {
           },
         ]
       }
+      execution_rollout_rollbacks: {
+        Row: {
+          created_at: string
+          flag_slug: string
+          id: string
+          metrics: Json
+          new_percentage: number
+          previous_percentage: number
+          reason: string
+        }
+        Insert: {
+          created_at?: string
+          flag_slug: string
+          id?: string
+          metrics?: Json
+          new_percentage: number
+          previous_percentage: number
+          reason: string
+        }
+        Update: {
+          created_at?: string
+          flag_slug?: string
+          id?: string
+          metrics?: Json
+          new_percentage?: number
+          previous_percentage?: number
+          reason?: string
+        }
+        Relationships: []
+      }
       execution_stages: {
         Row: {
           created_at: string
