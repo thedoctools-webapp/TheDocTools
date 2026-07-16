@@ -49,7 +49,7 @@ async function renderPdfFirstPage(url: string): Promise<string> {
     canvas.height = Math.ceil(viewport.height);
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("no_canvas_ctx");
-    await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+    await page.render({ canvasContext: ctx, viewport }).promise;
     return canvas.toDataURL("image/jpeg", 0.8);
   } finally {
     doc.destroy();
