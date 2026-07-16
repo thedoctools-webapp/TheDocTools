@@ -49,7 +49,7 @@ export async function upsertLifecycleRule(input: LifecycleRuleInput): Promise<Fi
   if (!payload.name) throw new Error("name_required");
   const { data, error } = await supabase
     .from("file_lifecycle_rules")
-    .upsert(payload)
+    .upsert([payload])
     .select("id, name, scope, match, action, after_days, is_active, created_at, updated_at")
     .single();
   if (error) throw error;
