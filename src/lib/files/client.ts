@@ -2,6 +2,7 @@
 // supabase.storage directly, so quotas, versioning, and audit events stay consistent.
 import { supabase } from "@/integrations/supabase/client";
 import { sha256Hex } from "./checksum";
+import { withTiming } from "./telemetry";
 import type {
   FileAsset,
   FileBucket,
@@ -40,31 +41,34 @@ function putWithProgress(url: string, file: File, onProgress?: (pct: number) => 
 
 export async function uploadFile(file: File, opts: UploadOptions = {}): Promise<UploadResult> {
   const bucket: FileBucket = opts.bucket ?? "user-files";
-  const checksum = await sha256Hex(file);
-
-  const init = await invoke<UploadInitResponse>("file-upload-init", {
-    bucket,
-    filename: file.name,
-    content_type: file.type || "application/octet-stream",
-    size_bytes: file.size,
-  });
-
-  await putWithProgress(init.upload_url, file, opts.onProgress, opts.signal);
-
-  return await invoke<UploadResult>("file-upload-complete", {
-    session_id: init.session_id,
-    checksum_sha256: checksum,
-    folder_id: opts.folderId ?? null,
-  });
+  return withTiming("upload", async () => {
+    const checksum = await sha256Hex(file);
+    const init = await invoke<UploadInitResponse>("file-upload-init", {
+      bucket,
+      filename: file.name,
+      content_type: file.type || "application/octet-stream",
+      size_bytes: file.size,
+    });
+    await putWithProgress(init.upload_url, file, opts.onProgress, opts.signal);
+    return await invoke<UploadResult>("file-upload-complete", {
+      session_id: init.session_id,
+      checksum_sha256: checksum,
+      folder_id: opts.folderId ?? null,
+    });
+  }, { bucket, bytes: file.size });
 }
 
 export async function getDownloadUrl(assetId: string): Promise<string> {
-  const res = await invoke<{ download_url: string }>("file-download", { asset_id: assetId });
-  return res.download_url;
+  return withTiming("download", async () => {
+    const res = await invoke<{ download_url: string }>("file-download", { asset_id: assetId });
+    return res.download_url;
+  }, { asset_id: assetId });
 }
 
 export async function deleteFile(assetId: string, hard = false): Promise<void> {
-  await invoke("file-delete", { asset_id: assetId, hard });
+  await withTiming("delete", async () => {
+    await invoke("file-delete", { asset_id: assetId, hard });
+  }, { asset_id: assetId });
 }
 
 export async function listFiles(params: { folderId?: string | null; limit?: number; offset?: number } = {}): Promise<FileAsset[]> {
