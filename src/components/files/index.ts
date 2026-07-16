@@ -7,3 +7,7 @@ export { FilePreview } from "./FilePreview";
 export { FileSearchBar } from "./FileSearchBar";
 export { TagEditor } from "./TagEditor";
 export { LifecycleRulesPanel } from "./LifecycleRulesPanel";
+export { FolderTree } from "./FolderTree";
+export { FolderBreadcrumb } from "./FolderBreadcrumb";
+export { QuarantinePanel } from "./QuarantinePanel";
+
