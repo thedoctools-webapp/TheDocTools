@@ -24,17 +24,18 @@ Deno.serve(async (req) => {
     const { data: rules } = await admin
       .from("file_lifecycle_rules")
       .select("*")
-      .eq("enabled", true);
+      .eq("is_active", true);
 
     for (const rule of rules ?? []) {
       try {
-        const cutoff = new Date(Date.now() - Number(rule.max_age_days) * 86400_000).toISOString();
+        const cutoff = new Date(Date.now() - Number(rule.after_days) * 86400_000).toISOString();
+        const match = (rule.match ?? {}) as { bucket?: string };
 
         if (rule.action === "purge_temp") {
           const { data: victims } = await admin
             .from("file_assets")
             .select("id, bucket, storage_path")
-            .eq("bucket", rule.bucket ?? "temp-uploads")
+            .eq("bucket", match.bucket ?? "temp-uploads")
             .lt("created_at", cutoff)
             .limit(500);
           for (const v of victims ?? []) {
@@ -46,7 +47,7 @@ Deno.serve(async (req) => {
           const { data: victims } = await admin
             .from("file_assets")
             .select("id, owner_id, bucket, storage_path, size_bytes")
-            .not("deleted_at", "is", null)
+            .eq("status", "deleted")
             .lt("deleted_at", cutoff)
             .limit(500);
           for (const v of victims ?? []) {
@@ -54,16 +55,20 @@ Deno.serve(async (req) => {
             await admin.from("file_assets").delete().eq("id", v.id);
             const { data: q } = await admin
               .from("file_quota_usage")
-              .select("used_bytes")
+              .select("bytes_used, files_count, bytes_limit")
               .eq("owner_id", v.owner_id)
               .maybeSingle();
-            const current = Number(q?.used_bytes ?? 0);
-            await admin
-              .from("file_quota_usage")
-              .upsert(
-                { owner_id: v.owner_id, used_bytes: Math.max(0, current - Number(v.size_bytes ?? 0)) },
-                { onConflict: "owner_id" },
-              );
+            const currentBytes = Number(q?.bytes_used ?? 0);
+            const currentCount = Number(q?.files_count ?? 0);
+            await admin.from("file_quota_usage").upsert(
+              {
+                owner_id: v.owner_id,
+                bytes_used: Math.max(0, currentBytes - Number(v.size_bytes ?? 0)),
+                files_count: Math.max(0, currentCount - 1),
+                bytes_limit: Number(q?.bytes_limit ?? 5 * 1024 * 1024 * 1024),
+              },
+              { onConflict: "owner_id" },
+            );
             summary.hard_deleted++;
           }
         }

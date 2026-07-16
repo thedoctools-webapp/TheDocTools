@@ -27,37 +27,44 @@ Deno.serve(async (req) => {
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
     const { data: asset, error } = await admin
       .from("file_assets")
-      .select("id, owner_id, bucket, storage_path, filename, deleted_at, scan_status")
+      .select("id, owner_id, bucket, storage_path, display_name, status, deleted_at, virus_scan_status")
       .eq("id", assetId)
       .maybeSingle();
     if (error) throw error;
-    if (!asset || asset.deleted_at) return json({ error: "not found" }, 404);
+    if (!asset || asset.status === "deleted" || asset.deleted_at) return json({ error: "not found" }, 404);
 
-    // Access: owner, explicit permission, or active share
+    // Access: owner, or explicit permission
     let allowed = asset.owner_id === userId;
     if (!allowed) {
       const { data: perm } = await admin
         .from("file_permissions")
         .select("id")
-        .eq("asset_id", assetId)
-        .eq("grantee_id", userId)
+        .eq("file_id", assetId)
+        .eq("principal_type", "user")
+        .eq("principal_id", userId)
         .limit(1);
       allowed = !!perm?.length;
     }
     if (!allowed) return json({ error: "forbidden" }, 403);
-    if (asset.scan_status === "infected") return json({ error: "file quarantined" }, 423);
+    if (asset.virus_scan_status === "infected" || asset.status === "quarantined") {
+      return json({ error: "file quarantined" }, 423);
+    }
 
     const { data: signed, error: signErr } = await admin.storage
       .from(asset.bucket)
-      .createSignedUrl(asset.storage_path, 300, { download: asset.filename });
+      .createSignedUrl(asset.storage_path, 300, { download: asset.display_name });
     if (signErr) throw signErr;
 
     await admin.from("file_events").insert({
-      asset_id: assetId,
+      file_id: assetId,
       actor_id: userId,
       event_type: "file.downloaded",
       payload: {},
     });
+    await admin
+      .from("file_assets")
+      .update({ last_accessed_at: new Date().toISOString() })
+      .eq("id", assetId);
 
     return json({ download_url: signed.signedUrl, expires_in: 300 });
   } catch (err) {

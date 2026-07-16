@@ -14,9 +14,7 @@ Deno.serve(async (req) => {
 
   try {
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader?.startsWith("Bearer ")) {
-      return json({ error: "Unauthorized" }, 401);
-    }
+    if (!authHeader?.startsWith("Bearer ")) return json({ error: "Unauthorized" }, 401);
     const userClient = createClient(SUPABASE_URL, ANON, {
       global: { headers: { Authorization: authHeader } },
     });
@@ -31,8 +29,6 @@ Deno.serve(async (req) => {
       filename,
       content_type = "application/octet-stream",
       size_bytes,
-      folder_id = null,
-      checksum_sha256 = null,
     } = body ?? {};
 
     if (!filename || typeof filename !== "string") return json({ error: "filename required" }, 400);
@@ -45,11 +41,11 @@ Deno.serve(async (req) => {
     // Quota check
     const { data: quota } = await admin
       .from("file_quota_usage")
-      .select("used_bytes, quota_bytes")
+      .select("bytes_used, bytes_limit")
       .eq("owner_id", userId)
       .maybeSingle();
-    const used = Number(quota?.used_bytes ?? 0);
-    const limit = Number(quota?.quota_bytes ?? 5 * 1024 * 1024 * 1024); // default 5GB
+    const used = Number(quota?.bytes_used ?? 0);
+    const limit = Number(quota?.bytes_limit ?? 5 * 1024 * 1024 * 1024); // default 5GB
     if (used + size_bytes > limit) {
       return json({ error: "quota_exceeded", used, limit }, 402);
     }
@@ -62,14 +58,12 @@ Deno.serve(async (req) => {
     const { data: session, error: sessErr } = await admin
       .from("file_upload_sessions")
       .insert({
-        owner_id: userId,
-        bucket,
-        storage_path,
-        filename: safeName,
-        content_type,
-        size_bytes,
-        folder_id,
-        checksum_sha256,
+        user_id: userId,
+        target_bucket: bucket,
+        target_path: storage_path,
+        original_name: safeName,
+        mime_type: content_type,
+        total_bytes: size_bytes,
         status: "pending",
         expires_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
       })

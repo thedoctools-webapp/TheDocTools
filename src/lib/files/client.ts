@@ -47,17 +47,15 @@ export async function uploadFile(file: File, opts: UploadOptions = {}): Promise<
     filename: file.name,
     content_type: file.type || "application/octet-stream",
     size_bytes: file.size,
-    folder_id: opts.folderId ?? null,
-    checksum_sha256: checksum,
   });
 
   await putWithProgress(init.upload_url, file, opts.onProgress, opts.signal);
 
-  const complete = await invoke<{ asset: FileAsset; version_id: string }>("file-upload-complete", {
+  return await invoke<UploadResult>("file-upload-complete", {
     session_id: init.session_id,
     checksum_sha256: checksum,
+    folder_id: opts.folderId ?? null,
   });
-  return complete;
 }
 
 export async function getDownloadUrl(assetId: string): Promise<string> {
@@ -80,7 +78,7 @@ export async function listFiles(params: { folderId?: string | null; limit?: numb
   else q = q.eq("folder_id", params.folderId);
   const { data, error } = await q;
   if (error) throw error;
-  return (data ?? []) as FileAsset[];
+  return (data ?? []) as unknown as FileAsset[];
 }
 
 export async function getQuota(): Promise<FileQuota> {
@@ -89,12 +87,13 @@ export async function getQuota(): Promise<FileQuota> {
   if (!uid) throw new Error("not_authenticated");
   const { data } = await supabase
     .from("file_quota_usage")
-    .select("used_bytes, quota_bytes, file_count")
+    .select("bytes_used, bytes_limit, files_count")
     .eq("owner_id", uid)
     .maybeSingle();
+  const row = (data ?? null) as { bytes_used?: number; bytes_limit?: number; files_count?: number } | null;
   return {
-    used_bytes: Number(data?.used_bytes ?? 0),
-    quota_bytes: Number(data?.quota_bytes ?? 5 * 1024 * 1024 * 1024),
-    file_count: Number(data?.file_count ?? 0),
+    used_bytes: Number(row?.bytes_used ?? 0),
+    quota_bytes: Number(row?.bytes_limit ?? 5 * 1024 * 1024 * 1024),
+    file_count: Number(row?.files_count ?? 0),
   };
 }
