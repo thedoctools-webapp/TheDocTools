@@ -32,6 +32,7 @@ import Index from "./pages/Index";
 
 // Lazy load all other pages
 const NotFound = lazy(() => import("./pages/NotFound"));
+const SharePage = lazy(() => import("./pages/SharePage"));
 const ConvertPair = lazy(() => import("./pages/ConvertPair"));
 const InviteAccept = lazy(() => import("./pages/InviteAccept"));
 const Pipelines = lazy(() => import("./pages/Pipelines"));
@@ -1168,6 +1169,7 @@ const App = () => (
               <Route path="/admin/ratings" element={<AdminRoute><AdminRatingModeration /></AdminRoute>} />
               <Route path="/admin/curation" element={<AdminRoute><AdminCuration /></AdminRoute>} />
               <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
+              <Route path="/s/:token" element={<SharePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
