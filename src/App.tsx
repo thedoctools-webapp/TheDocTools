@@ -419,7 +419,6 @@ const AdminNotifications = lazy(() => import("./pages/admin/AdminNotifications")
 const Credits = lazy(() => import("./pages/Credits"));
 const Billing = lazy(() => import("./pages/Billing"));
 const NotificationSettings = lazy(() => import("./pages/NotificationSettings"));
-const Notifications = lazy(() => import("./pages/Notifications"));
 const Assistant = lazy(() => import("./pages/Assistant"));
 const AdminConsole = lazy(() => import("./pages/admin/AdminConsole"));
 const OrgMembers = lazy(() => import("./pages/OrgMembers"));
