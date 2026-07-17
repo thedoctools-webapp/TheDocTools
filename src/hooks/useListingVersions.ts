@@ -114,3 +114,48 @@ export function useMyListings() {
     },
   });
 }
+
+/** Developer: create a new marketplace listing (starts in `draft`). */
+export function useCreateListing() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: {
+      name: string;
+      slug: string;
+      description?: string;
+      category?: string;
+      tags?: string[];
+      price_cents?: number;
+    }) => {
+      const user = (await supabase.auth.getUser()).data.user;
+      if (!user?.id) throw new Error("Sign in to create a listing");
+      const slug = v.slug
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+      if (!slug) throw new Error("Slug is required");
+      const { data, error } = await supabase
+        .from("marketplace_listings")
+        .insert({
+          name: v.name.trim(),
+          slug,
+          description: v.description?.trim() || null,
+          category: v.category?.trim() || null,
+          tags: v.tags ?? [],
+          price_cents: v.price_cents ?? 0,
+          developer_id: user.id,
+          status: "draft",
+        })
+        .select("id, slug")
+        .single();
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () => {
+      toast.success("Listing created | submit a version to enter review");
+      qc.invalidateQueries({ queryKey: ["marketplace", "my-listings"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+}
