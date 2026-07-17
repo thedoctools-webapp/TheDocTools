@@ -398,6 +398,7 @@ const MyListings = lazy(() => import("./pages/MyListings"));
 const ContactSales = lazy(() => import("./pages/marketing/ContactSales"));
 const AdminEnterprise = lazy(() => import("./pages/admin/AdminEnterprise"));
 const Developers = lazy(() => import("./pages/developer/Developers"));
+const DeveloperEarnings = lazy(() => import("./pages/developer/DeveloperEarnings"));
 const AdminPerformance = lazy(() => import("./pages/admin/AdminPerformance"));
 
 
