@@ -218,11 +218,14 @@ export default function MyListings() {
             <Skeleton className="h-40 w-full" />
           ) : !listings?.length ? (
             <Card>
-              <CardContent className="py-12 text-center space-y-2">
+              <CardContent className="py-12 text-center space-y-3">
                 <p className="text-muted-foreground">You don't own any listings yet.</p>
-                <Button asChild variant="outline">
-                  <Link to="/marketplace">Browse marketplace</Link>
-                </Button>
+                <div className="flex items-center justify-center gap-2">
+                  <NewListingDialog />
+                  <Button asChild variant="outline">
+                    <Link to="/marketplace">Browse marketplace</Link>
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           ) : (
