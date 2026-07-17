@@ -1,7 +1,5 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/contexts/AuthContext";
-import { toast } from "sonner";
 
 export interface ApiKey {
   id: string;
@@ -14,81 +12,50 @@ export interface ApiKey {
   created_at: string;
 }
 
-export function useMyApiKeys() {
-  const { user } = useAuth();
-  return useQuery({
-    queryKey: ["api_keys", user?.id],
-    enabled: !!user?.id,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("api_keys")
-        .select("id,name,prefix,scopes,rate_limit_per_min,last_used_at,revoked_at,created_at")
-        .eq("user_id", user!.id)
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return (data ?? []) as ApiKey[];
-    },
-  });
-}
+export function useApiKeys() {
+  const [keys, setKeys] = useState<ApiKey[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-export function useCreateApiKey() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: { name: string; scopes?: string[] }) => {
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from("api_keys")
+      .select("id, name, prefix, scopes, rate_limit_per_min, last_used_at, revoked_at, created_at")
+      .order("created_at", { ascending: false });
+    if (error) setError(error.message);
+    else setKeys((data ?? []) as ApiKey[]);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  const createKey = useCallback(
+    async (name: string, scopes: string[]): Promise<{ key: ApiKey; raw: string }> => {
       const { data, error } = await supabase.functions.invoke("api-keys?action=create", {
-        body: input,
+        body: { name, scopes },
       });
       if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      await refresh();
       return data as { key: ApiKey; raw: string };
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["api_keys"] });
-      toast.success("API key created");
-    },
-    onError: (e: unknown) => toast.error((e as Error).message),
-  });
-}
+    [refresh],
+  );
 
-export function useRevokeApiKey() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.functions.invoke("api-keys?action=revoke", {
+  const revokeKey = useCallback(
+    async (id: string) => {
+      const { data, error } = await supabase.functions.invoke("api-keys?action=revoke", {
         body: { id },
       });
       if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      await refresh();
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["api_keys"] });
-      toast.success("API key revoked");
-    },
-    onError: (e: unknown) => toast.error((e as Error).message),
-  });
-}
+    [refresh],
+  );
 
-export interface ApiRequestLogRow {
-  id: string;
-  path: string;
-  method: string;
-  status: number;
-  latency_ms: number | null;
-  created_at: string;
-}
-
-export function useMyApiRequestLogs(limit = 50) {
-  const { user } = useAuth();
-  return useQuery({
-    queryKey: ["api_request_logs", user?.id, limit],
-    enabled: !!user?.id,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("api_request_logs")
-        .select("id,path,method,status,latency_ms,created_at")
-        .eq("user_id", user!.id)
-        .order("created_at", { ascending: false })
-        .limit(limit);
-      if (error) throw error;
-      return (data ?? []) as ApiRequestLogRow[];
-    },
-  });
+  return { keys, loading, error, refresh, createKey, revokeKey };
 }
