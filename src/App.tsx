@@ -52,6 +52,7 @@ const AllTools = lazy(() => import("./pages/AllTools"));
 const DiscoverTools = lazy(() => import("./pages/DiscoverTools"));
 const ToolCategoryPage = lazy(() => import("./pages/ToolCategoryPage"));
 const Workspace = lazy(() => import("./pages/Workspace"));
+const TeamSettings = lazy(() => import("./pages/TeamSettings"));
 const InternalDesign = lazy(() => import("./pages/InternalDesign"));
 const History = lazy(() => import("./pages/History"));
 const Executions = lazy(() => import("./pages/Executions"));
@@ -644,6 +645,7 @@ const App = () => (
               <Route path="/workflows/:slug" element={<WorkflowHub />} />
               <Route path="/convert/:pair" element={<ConvertPair />} />
               <Route path="/workspace" element={<Workspace />} />
+              <Route path="/team" element={<TeamSettings />} />
               <Route path="/history" element={<History />} />
               <Route path="/executions" element={<ProtectedRoute><Executions /></ProtectedRoute>} />
               <Route path="/executions/:id" element={<ProtectedRoute><Executions /></ProtectedRoute>} />
