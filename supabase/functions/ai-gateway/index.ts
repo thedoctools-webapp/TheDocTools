@@ -2,9 +2,9 @@
 //
 // Every AI request in TheDocTools SHOULD flow through this function.
 // For Wave A the gateway is deliberately minimal: it authenticates,
-// deducts one AI credit, dispatches to Lovable AI Gateway, and logs
-// the full request lifecycle to `ai_requests` with an OTel-shaped
-// trace. Routing, moderation, and caching are wired in later waves.
+// deducts AI credits, dispatches to Lovable AI Gateway, and logs
+// the full request lifecycle to `ai_runs` with an OTel-shaped trace.
+// Routing, moderation, and semantic caching land in later waves.
 
 import { generateText, streamText, convertToModelMessages, type UIMessage } from "npm:ai@4.3.19";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -23,7 +23,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-request-id, traceparent",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Expose-Headers":
-    "X-Request-Id, X-AI-Request-Id, X-Lovable-AIG-Run-ID",
+    "X-Request-Id, X-AI-Run-Id, X-Lovable-AIG-Run-ID",
 };
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -52,9 +52,7 @@ function json(body: unknown, init: ResponseInit = {}) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") {
-    return json({ error: "method_not_allowed" }, { status: 405 });
-  }
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, { status: 405 });
 
   const traceCtx = parseTraceparent(req.headers.get("traceparent"));
   const requestId = req.headers.get("x-request-id") ?? crypto.randomUUID();
@@ -71,26 +69,17 @@ Deno.serve(async (req) => {
     return json({ error: "missing_lovable_api_key" }, { status: 500 });
   }
 
-  // ── AuthN ────────────────────────────────────────────────────────────────
+  // ── AuthN ──────────────────────────────────────────────────────────────
   const authHeader = req.headers.get("Authorization");
-  if (!authHeader?.startsWith("Bearer ")) {
-    return json({ error: "unauthorized" }, { status: 401 });
-  }
+  if (!authHeader?.startsWith("Bearer ")) return json({ error: "unauthorized" }, { status: 401 });
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-  const token = authHeader.slice(7);
-  const { data: authData, error: authErr } = await admin.auth.getUser(token);
-  if (authErr || !authData.user) {
-    return json({ error: "unauthorized" }, { status: 401 });
-  }
+  const { data: authData, error: authErr } = await admin.auth.getUser(authHeader.slice(7));
+  if (authErr || !authData.user) return json({ error: "unauthorized" }, { status: 401 });
   const userId = authData.user.id;
 
-  // ── Parse body ──────────────────────────────────────────────────────────
+  // ── Parse body ────────────────────────────────────────────────────────
   let body: GatewayRequestBody;
-  try {
-    body = await req.json();
-  } catch {
-    return json({ error: "invalid_json" }, { status: 400 });
-  }
+  try { body = await req.json(); } catch { return json({ error: "invalid_json" }, { status: 400 }); }
   const operation = body.operation ?? (body.messages ? "chat" : "generate");
   if (operation === "chat" && (!Array.isArray(body.messages) || body.messages.length === 0)) {
     return json({ error: "messages_required" }, { status: 400 });
@@ -103,84 +92,66 @@ Deno.serve(async (req) => {
   const stream = body.stream ?? operation === "chat";
   const toolSlug = body.tool_slug ?? "ai.gateway.generic";
 
-  // ── Credit reservation (Wave A: simple pre-check + immediate debit) ─────
+  // ── Credit pre-check ──────────────────────────────────────────────────
   const { data: balanceRow } = await admin
-    .from("ai_credits")
-    .select("balance")
-    .eq("user_id", userId)
-    .maybeSingle();
-  const balance = balanceRow?.balance ?? 0;
+    .from("ai_credits").select("balance").eq("user_id", userId).maybeSingle();
+  const balance = Number(balanceRow?.balance ?? 0);
   if (balance < CREDIT_COST_PER_REQUEST) {
     logger.warn("credits_exhausted", { user_id: userId, balance });
-    return json(
-      { error: "credits_exhausted", balance, required: CREDIT_COST_PER_REQUEST },
-      { status: 402 },
-    );
+    return json({ error: "credits_exhausted", balance, required: CREDIT_COST_PER_REQUEST }, { status: 402 });
   }
 
-  // ── Log request row (pending) ───────────────────────────────────────────
-  const aiRequestId = crypto.randomUUID();
+  // ── Log ai_runs row (pending) ─────────────────────────────────────────
+  const aiRunId = crypto.randomUUID();
   const startedAt = Date.now();
-  await admin.from("ai_requests").insert({
-    id: aiRequestId,
+  await admin.from("ai_runs").insert({
+    id: aiRunId,
     user_id: userId,
-    tool_slug: toolSlug,
     model: modelId,
-    provider: modelId.split("/")[0] ?? "unknown",
-    operation,
     status: "pending",
-    trace_id: traceCtx.traceId,
-    request_id: requestId,
-    stream,
-    metadata: body.metadata ?? {},
-  }).then(() => undefined, (e) => logger.warn("ai_request_insert_failed", { error: String(e) }));
+    input: {
+      operation, tool_slug: toolSlug, stream,
+      trace_id: traceCtx.traceId, request_id: requestId,
+      metadata: body.metadata ?? {},
+    },
+  }).then(() => undefined, (e) => logger.warn("ai_run_insert_failed", { error: String(e) }));
 
   logger.info("ai_request_started", {
-    ai_request_id: aiRequestId,
-    user_id: userId,
-    tool_slug: toolSlug,
-    model: modelId,
-    operation,
-    stream,
+    ai_run_id: aiRunId, user_id: userId, tool_slug: toolSlug, model: modelId, operation, stream,
   });
 
-  // ── Dispatch via Lovable AI Gateway ─────────────────────────────────────
   const initialRunId = getLovableAiGatewayRunId(req);
   const gateway = createLovableAiGatewayProvider(apiKey, initialRunId);
   const model = gateway(modelId);
 
   async function finalize(
     status: "completed" | "failed",
-    fields: {
-      tokens_in?: number;
-      tokens_out?: number;
-      cost_credits?: number;
-      error?: string;
-    },
+    fields: { tokens_in?: number; tokens_out?: number; cost_credits?: number; error?: string; output?: unknown },
   ) {
-    const latency = Date.now() - startedAt;
-    await Promise.all([
-      admin.from("ai_requests").update({
-        status,
-        latency_ms: latency,
-        tokens_in: fields.tokens_in ?? null,
-        tokens_out: fields.tokens_out ?? null,
-        cost_credits: fields.cost_credits ?? null,
-        error_message: fields.error ?? null,
-        completed_at: new Date().toISOString(),
-      }).eq("id", aiRequestId),
-      status === "completed"
-        ? admin.rpc("debit_ai_credits", {
-            _user_id: userId,
-            _amount: fields.cost_credits ?? CREDIT_COST_PER_REQUEST,
-            _reason: `ai.gateway:${toolSlug}`,
-            _ref: aiRequestId,
-          })
-        : Promise.resolve(),
-    ]);
+    const duration = Date.now() - startedAt;
+    await admin.from("ai_runs").update({
+      status,
+      duration_ms: duration,
+      tokens_in: fields.tokens_in ?? null,
+      tokens_out: fields.tokens_out ?? null,
+      cost_credits: fields.cost_credits ?? null,
+      error: fields.error ?? null,
+      output: fields.output ?? null,
+    }).eq("id", aiRunId);
+
+    if (status === "completed") {
+      const { error: debitErr } = await admin.rpc("debit_ai_credits", {
+        _user_id: userId,
+        _amount: fields.cost_credits ?? CREDIT_COST_PER_REQUEST,
+        _reason: `ai.gateway:${toolSlug}`,
+        _ref_id: aiRunId,
+      });
+      if (debitErr) logger.warn("credit_debit_failed", { error: debitErr.message });
+    }
+
     logger[status === "completed" ? "info" : "error"](
       status === "completed" ? "ai_request_completed" : "ai_request_failed",
-      { ai_request_id: aiRequestId, latency_ms: latency, ...fields },
+      { ai_run_id: aiRunId, duration_ms: duration, ...fields, output: undefined },
     );
   }
 
@@ -203,14 +174,13 @@ Deno.serve(async (req) => {
         headers: getLovableAiGatewayResponseHeaders(undefined, {
           ...corsHeaders,
           "X-Request-Id": requestId,
-          "X-AI-Request-Id": aiRequestId,
+          "X-AI-Run-Id": aiRunId,
           ...(initialRunId ? { [LOVABLE_AIG_RUN_ID_HEADER]: initialRunId } : {}),
         }),
       });
       return withLovableAiGatewayRunIdHeader(response, gateway, corsHeaders);
     }
 
-    // Non-streaming: chat or one-shot generate
     const result = await generateText({
       model,
       system: body.system,
@@ -222,28 +192,21 @@ Deno.serve(async (req) => {
       tokens_in: result.usage?.promptTokens,
       tokens_out: result.usage?.completionTokens,
       cost_credits: CREDIT_COST_PER_REQUEST,
+      output: { text: result.text, finish_reason: result.finishReason },
     });
     return json(
-      {
-        ai_request_id: aiRequestId,
-        text: result.text,
-        usage: result.usage,
-        finish_reason: result.finishReason,
-      },
+      { ai_run_id: aiRunId, text: result.text, usage: result.usage, finish_reason: result.finishReason },
       {
         headers: {
           ...getLovableAiGatewayResponseHeaders(result.response.headers),
           "X-Request-Id": requestId,
-          "X-AI-Request-Id": aiRequestId,
+          "X-AI-Run-Id": aiRunId,
         },
       },
     );
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     await finalize("failed", { error: message });
-    return json(
-      { error: "ai_gateway_failed", details: message, ai_request_id: aiRequestId },
-      { status: 502 },
-    );
+    return json({ error: "ai_gateway_failed", details: message, ai_run_id: aiRunId }, { status: 502 });
   }
 });
