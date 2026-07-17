@@ -398,6 +398,7 @@ const MyListings = lazy(() => import("./pages/MyListings"));
 const ContactSales = lazy(() => import("./pages/marketing/ContactSales"));
 const AdminEnterprise = lazy(() => import("./pages/admin/AdminEnterprise"));
 const Developers = lazy(() => import("./pages/developer/Developers"));
+const DeveloperEarnings = lazy(() => import("./pages/developer/DeveloperEarnings"));
 const AdminPerformance = lazy(() => import("./pages/admin/AdminPerformance"));
 
 
@@ -1120,6 +1121,7 @@ const App = () => (
               <Route path="/settings/api-keys" element={<ProtectedRoute><ApiKeys /></ProtectedRoute>} />
               <Route path="/my/workspace-billing" element={<ProtectedRoute><WorkspaceBilling /></ProtectedRoute>} />
               <Route path="/my/listings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
+              <Route path="/my/earnings" element={<ProtectedRoute><DeveloperEarnings /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
               <Route path="/admin/debug" element={<AdminRoute><AdminDebug /></AdminRoute>} />
 
