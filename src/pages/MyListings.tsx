@@ -16,8 +16,81 @@ import {
   useMyListings,
   useListingVersions,
   useSubmitListingVersion,
+  useCreateListing,
   type ListingVersionRow,
 } from "@/hooks/useListingVersions";
+
+function NewListingDialog() {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [slug, setSlug] = useState("");
+  const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("");
+  const [tags, setTags] = useState("");
+  const create = useCreateListing();
+
+  const onCreate = async () => {
+    if (!name.trim() || !slug.trim()) return;
+    await create.mutateAsync({
+      name: name.trim(),
+      slug: slug.trim(),
+      description: description.trim() || undefined,
+      category: category.trim() || undefined,
+      tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
+    });
+    setName(""); setSlug(""); setDescription(""); setCategory(""); setTags("");
+    setOpen(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button size="sm">
+          <Plus className="h-4 w-4 mr-1" /> New listing
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Create marketplace listing</DialogTitle>
+          <DialogDescription>Draft a new listing. Submit a version to enter admin review.</DialogDescription>
+        </DialogHeader>
+        <div className="space-y-3">
+          <div className="space-y-1.5">
+            <Label htmlFor="l-name">Name</Label>
+            <Input id="l-name" value={name} onChange={(e) => {
+              setName(e.target.value);
+              if (!slug) setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""));
+            }} placeholder="My Awesome Tool" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="l-slug">Slug</Label>
+            <Input id="l-slug" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="my-awesome-tool" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="l-desc">Description</Label>
+            <Textarea id="l-desc" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What does this tool do?" />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="l-cat">Category</Label>
+              <Input id="l-cat" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="pdf" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="l-tags">Tags (comma)</Label>
+              <Input id="l-tags" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="ai, ocr" />
+            </div>
+          </div>
+        </div>
+        <DialogFooter>
+          <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+          <Button onClick={onCreate} disabled={create.isPending || !name.trim() || !slug.trim()}>
+            {create.isPending ? "Creating..." : "Create draft"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 const badge = (s: string): "default" | "secondary" | "destructive" | "outline" => {
   if (s === "approved" || s === "published") return "default";
