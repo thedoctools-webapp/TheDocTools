@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -164,8 +164,7 @@ function ThemePanel({ tenantId }: { tenantId: string }) {
     css_overrides: theme?.css_overrides ?? "",
   });
 
-  // reset when theme loads
-  useState(() => {
+  useEffect(() => {
     if (theme) setForm({
       primary_color: theme.primary_color ?? "#5B8CFF",
       accent_color: theme.accent_color ?? "#7C3AED",
@@ -175,7 +174,7 @@ function ThemePanel({ tenantId }: { tenantId: string }) {
       font_pair: theme.font_pair ?? "space-grotesk-inter",
       css_overrides: theme.css_overrides ?? "",
     });
-  });
+  }, [theme]);
 
   return (
     <div className="space-y-4">
