@@ -44,6 +44,7 @@ const PayoutsAdmin = lazy(() => import("./pages/admin/PayoutsAdmin"));
 const CategoriesAdmin = lazy(() => import("./pages/admin/CategoriesAdmin"));
 const CategoriesInsights = lazy(() => import("./pages/admin/CategoriesInsights"));
 const SsoAdmin = lazy(() => import("./pages/admin/SsoAdmin"));
+const TenantsAdmin = lazy(() => import("./pages/admin/TenantsAdmin"));
 const DevelopersPortal = lazy(() => import("./pages/Developers"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
 const Dpa = lazy(() => import("./pages/Dpa"));
@@ -1135,6 +1136,7 @@ const App = () => (
               
               
               <Route path="/admin/sso" element={<AdminRoute><SsoAdmin /></AdminRoute>} />
+              <Route path="/admin/tenants" element={<AdminRoute><TenantsAdmin /></AdminRoute>} />
               <Route path="/developers/api" element={<DevelopersPortal />} />
               <Route path="/embed" element={<EmbedDocs />} />
               <Route path="/dpa" element={<Dpa />} />
