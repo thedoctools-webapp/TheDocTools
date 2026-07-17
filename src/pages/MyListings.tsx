@@ -201,14 +201,17 @@ export default function MyListings() {
       <Header />
       <main className="flex-1 py-10">
         <div className="container max-w-4xl">
-          <header className="mb-8 flex items-center gap-3">
-            <div className="rounded-lg bg-primary/10 p-2">
-              <Package className="h-6 w-6 text-primary" />
+          <header className="mb-8 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="rounded-lg bg-primary/10 p-2">
+                <Package className="h-6 w-6 text-primary" />
+              </div>
+              <div>
+                <h1 className="font-display text-3xl font-bold tracking-tight">My marketplace listings</h1>
+                <p className="text-muted-foreground text-sm">Submit new versions and track their review status.</p>
+              </div>
             </div>
-            <div>
-              <h1 className="font-display text-3xl font-bold tracking-tight">My marketplace listings</h1>
-              <p className="text-muted-foreground text-sm">Submit new versions and track their review status.</p>
-            </div>
+            <NewListingDialog />
           </header>
 
           {isLoading ? (
