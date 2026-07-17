@@ -12,6 +12,7 @@ import { useEngineTool } from "@/hooks/useEngineTool";
 import { useEngineToolEligibility } from "@/lib/execution/rollout";
 import { toast } from "sonner";
 import { ExecutionProgress } from "@/components/execution/ExecutionProgress";
+import AiCreditsBanner, { useHasAiCredits } from "@/components/billing/AiCreditsBanner";
 
 const MODELS = [
   { id: "google/gemini-3-flash-preview", label: "Gemini 3 Flash (default)" },
@@ -63,6 +64,7 @@ const AiSummarize = () => {
   }, [engine.result]);
 
   const output = useEngine ? engineOutput : legacy.output;
+  const hasCredits = useHasAiCredits();
 
   const onSummarize = async () => {
     const trimmed = input.trim();
@@ -72,6 +74,10 @@ const AiSummarize = () => {
     }
     if (trimmed.length > 40000) {
       toast.error("Text too long. Please trim to 40,000 characters.");
+      return;
+    }
+    if (!hasCredits) {
+      toast.error("You're out of AI credits. Upgrade or top up to continue.");
       return;
     }
 
@@ -154,6 +160,10 @@ const AiSummarize = () => {
             )}
           </div>
 
+          <div className="mb-4">
+            <AiCreditsBanner />
+          </div>
+
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">Input</CardTitle>
@@ -193,9 +203,9 @@ const AiSummarize = () => {
                 )}
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button onClick={onSummarize} disabled={streaming}>
+                <Button onClick={onSummarize} disabled={streaming || !hasCredits}>
                   <Sparkles className="mr-2 h-4 w-4" />
-                  {streaming ? "Summarizing..." : "Summarize"}
+                  {streaming ? "Summarizing..." : !hasCredits ? "Out of credits" : "Summarize"}
                 </Button>
                 {streaming && (
                   <Button variant="outline" onClick={onCancel}>
