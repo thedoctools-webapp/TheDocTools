@@ -1121,6 +1121,7 @@ const App = () => (
               <Route path="/settings/api-keys" element={<ProtectedRoute><ApiKeys /></ProtectedRoute>} />
               <Route path="/my/workspace-billing" element={<ProtectedRoute><WorkspaceBilling /></ProtectedRoute>} />
               <Route path="/my/listings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
+              <Route path="/my/earnings" element={<ProtectedRoute><DeveloperEarnings /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
               <Route path="/admin/debug" element={<AdminRoute><AdminDebug /></AdminRoute>} />
 
