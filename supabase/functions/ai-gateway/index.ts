@@ -282,6 +282,16 @@ Deno.serve(async (req) => {
       cost_credits: CREDIT_COST_PER_REQUEST,
       output: { text: result.text, finish_reason: result.finishReason },
     });
+    if (cacheKey) {
+      await writeCache(
+        admin,
+        cacheKey,
+        cacheLookup,
+        { text: result.text, finish_reason: result.finishReason },
+        result.usage?.promptTokens ?? null,
+        result.usage?.completionTokens ?? null,
+      );
+    }
     return json(
       { ai_run_id: aiRunId, text: result.text, usage: result.usage, finish_reason: result.finishReason },
       {
