@@ -163,8 +163,10 @@ Deno.serve(async (req) => {
   }
 
   // ── Semantic cache lookup (Wave C, generate-only) ─────────────────────
+  // Cache keys are computed against the primary model of the routing chain
+  // so a fallback response is never served on a subsequent primary-model hit.
   const cacheLookup = {
-    model: modelId,
+    model: primaryModel,
     toolSlug,
     promptSlug: body.prompt_slug ?? null,
     promptVersion: promptVersion,
@@ -205,7 +207,7 @@ Deno.serve(async (req) => {
   await admin.from("ai_runs").insert({
     id: aiRunId,
     user_id: userId,
-    model: modelId,
+    model: primaryModel,
     status: "pending",
     input: {
       operation, tool_slug: toolSlug, stream,
@@ -213,26 +215,37 @@ Deno.serve(async (req) => {
       prompt_slug: body.prompt_slug ?? null,
       prompt_registry_id: promptRegistryId,
       prompt_version: promptVersion,
+      tenant_id: tenantId,
+      routing: {
+        chain: modelChain,
+        policy_id: routing.policyId,
+        source: routing.source,
+      },
       metadata: body.metadata ?? {},
     },
   }).then(() => undefined, (e) => logger.warn("ai_run_insert_failed", { error: String(e) }));
 
   logger.info("ai_request_started", {
-    ai_run_id: aiRunId, user_id: userId, tool_slug: toolSlug, model: modelId, operation, stream,
+    ai_run_id: aiRunId, user_id: userId, tool_slug: toolSlug,
+    model: primaryModel, model_chain: modelChain,
+    routing_policy_id: routing.policyId, operation, stream,
   });
 
   const initialRunId = getLovableAiGatewayRunId(req);
   const gateway = createLovableAiGatewayProvider(apiKey, initialRunId);
-  const model = gateway(modelId);
 
   async function finalize(
     status: "completed" | "failed",
-    fields: { tokens_in?: number; tokens_out?: number; cost_credits?: number; error?: string; output?: unknown },
+    fields: {
+      tokens_in?: number; tokens_out?: number; cost_credits?: number;
+      error?: string; output?: unknown; model_used?: string; attempts?: unknown[];
+    },
   ) {
     const duration = Date.now() - startedAt;
     await admin.from("ai_runs").update({
       status,
       duration_ms: duration,
+      model: fields.model_used ?? primaryModel,
       tokens_in: fields.tokens_in ?? null,
       tokens_out: fields.tokens_out ?? null,
       cost_credits: fields.cost_credits ?? null,
@@ -256,10 +269,11 @@ Deno.serve(async (req) => {
     );
   }
 
-  try {
-    if (operation === "chat" && stream) {
+  // ── Stream path: no fallback (would corrupt in-flight token stream) ───
+  if (operation === "chat" && stream) {
+    try {
       const result = streamText({
-        model,
+        model: gateway(primaryModel),
         system: resolvedSystem,
         messages: await convertToModelMessages(body.messages!),
         onFinish: async ({ usage }) => {
@@ -267,6 +281,7 @@ Deno.serve(async (req) => {
             tokens_in: usage?.promptTokens,
             tokens_out: usage?.completionTokens,
             cost_credits: CREDIT_COST_PER_REQUEST,
+            model_used: primaryModel,
           });
         },
       });
@@ -276,48 +291,83 @@ Deno.serve(async (req) => {
           ...corsHeaders,
           "X-Request-Id": requestId,
           "X-AI-Run-Id": aiRunId,
+          "X-AI-Model": primaryModel,
           ...(initialRunId ? { [LOVABLE_AIG_RUN_ID_HEADER]: initialRunId } : {}),
         }),
       });
       return withLovableAiGatewayRunIdHeader(response, gateway, corsHeaders);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      await finalize("failed", { error: message, model_used: primaryModel });
+      return json({ error: "ai_gateway_failed", details: message, ai_run_id: aiRunId }, { status: 502 });
     }
-
-    const result = await generateText({
-      model,
-      system: resolvedSystem,
-      ...(operation === "chat"
-        ? { messages: await convertToModelMessages(body.messages!) }
-        : { prompt: resolvedPrompt! }),
-    });
-    await finalize("completed", {
-      tokens_in: result.usage?.promptTokens,
-      tokens_out: result.usage?.completionTokens,
-      cost_credits: CREDIT_COST_PER_REQUEST,
-      output: { text: result.text, finish_reason: result.finishReason },
-    });
-    if (cacheKey) {
-      await writeCache(
-        admin,
-        cacheKey,
-        cacheLookup,
-        { text: result.text, finish_reason: result.finishReason },
-        result.usage?.promptTokens ?? null,
-        result.usage?.completionTokens ?? null,
-      );
-    }
-    return json(
-      { ai_run_id: aiRunId, text: result.text, usage: result.usage, finish_reason: result.finishReason },
-      {
-        headers: {
-          ...getLovableAiGatewayResponseHeaders(result.response.headers),
-          "X-Request-Id": requestId,
-          "X-AI-Run-Id": aiRunId,
-        },
-      },
-    );
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    await finalize("failed", { error: message });
-    return json({ error: "ai_gateway_failed", details: message, ai_run_id: aiRunId }, { status: 502 });
   }
+
+  // ── Non-stream path: iterate the routing chain on retryable errors ────
+  const attempts: Array<{ model: string; error: string; retryable: boolean }> = [];
+  for (let i = 0; i < modelChain.length; i++) {
+    const modelId = modelChain[i];
+    try {
+      const result = await generateText({
+        model: gateway(modelId),
+        system: resolvedSystem,
+        ...(operation === "chat"
+          ? { messages: await convertToModelMessages(body.messages!) }
+          : { prompt: resolvedPrompt! }),
+      });
+      await finalize("completed", {
+        tokens_in: result.usage?.promptTokens,
+        tokens_out: result.usage?.completionTokens,
+        cost_credits: CREDIT_COST_PER_REQUEST,
+        output: { text: result.text, finish_reason: result.finishReason, attempts },
+        model_used: modelId,
+      });
+      if (cacheKey) {
+        await writeCache(
+          admin,
+          cacheKey,
+          cacheLookup,
+          { text: result.text, finish_reason: result.finishReason },
+          result.usage?.promptTokens ?? null,
+          result.usage?.completionTokens ?? null,
+        );
+      }
+      return json(
+        {
+          ai_run_id: aiRunId,
+          text: result.text,
+          usage: result.usage,
+          finish_reason: result.finishReason,
+          model: modelId,
+          routing: { chain: modelChain, attempts, policy_id: routing.policyId },
+        },
+        {
+          headers: {
+            ...getLovableAiGatewayResponseHeaders(result.response.headers),
+            "X-Request-Id": requestId,
+            "X-AI-Run-Id": aiRunId,
+            "X-AI-Model": modelId,
+            "X-AI-Fallback-Depth": String(i),
+          },
+        },
+      );
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      const retryable = isRetryableAiError(err);
+      attempts.push({ model: modelId, error: message, retryable });
+      logger.warn("ai_model_attempt_failed", { model: modelId, retryable, error: message });
+      if (!retryable || i === modelChain.length - 1) {
+        await finalize("failed", { error: message, model_used: modelId, attempts });
+        return json(
+          { error: "ai_gateway_failed", details: message, ai_run_id: aiRunId, attempts },
+          { status: 502 },
+        );
+      }
+      // else: fall through to the next model in the chain
+    }
+  }
+
+  // Unreachable, but keeps TypeScript honest.
+  await finalize("failed", { error: "no_models_in_chain", attempts });
+  return json({ error: "no_models_in_chain", ai_run_id: aiRunId }, { status: 500 });
 });
