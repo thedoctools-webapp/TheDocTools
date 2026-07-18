@@ -21,6 +21,7 @@ import { computeCacheKey, isCacheable, readCache, writeCache } from "../_shared/
 import { resolveModelChain, isRetryableAiError } from "../_shared/ai/router.ts";
 import { enforceTenantBudget } from "../_shared/ai/budget.ts";
 import { resolveExperiment, type ExperimentAssignment } from "../_shared/ai/experiments.ts";
+import { retrieveContext, type RetrievedChunk } from "../_shared/ai/rag.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -51,6 +52,13 @@ interface GatewayRequestBody {
   prompt_slug?: string;
   prompt_version?: number;
   variables?: Record<string, string | number | boolean | null>;
+  /** Wave G: retrieval-augmented generation. */
+  rag?: {
+    collection_slug: string;
+    query?: string;
+    top_k?: number;
+    min_similarity?: number;
+  };
 }
 
 /** Substitute `{{name}}` placeholders. Missing variables become empty strings. */
@@ -140,6 +148,41 @@ Deno.serve(async (req) => {
   if (operation === "generate" && !resolvedPrompt) {
     return json({ error: "prompt_required" }, { status: 400 });
   }
+
+  // ── Wave G: retrieval-augmented grounding ─────────────────────────────
+  let ragChunks: RetrievedChunk[] = [];
+  let ragCollectionId: string | null = null;
+  if (body.rag?.collection_slug) {
+    try {
+      const queryText =
+        body.rag.query ??
+        resolvedPrompt ??
+        (Array.isArray(body.messages)
+          ? String(body.messages[body.messages.length - 1]?.content ?? "")
+          : "");
+      if (queryText && queryText.trim().length > 0) {
+        const retrieved = await retrieveContext(admin, apiKey, {
+          collection_slug: body.rag.collection_slug,
+          query: queryText,
+          top_k: body.rag.top_k,
+          min_similarity: body.rag.min_similarity,
+        });
+        ragChunks = retrieved.chunks;
+        ragCollectionId = retrieved.collection_id;
+        if (retrieved.context_block) {
+          resolvedSystem = resolvedSystem
+            ? `${retrieved.context_block}\n\n---\n\n${resolvedSystem}`
+            : retrieved.context_block;
+        }
+      }
+    } catch (err) {
+      logger.warn("rag_retrieval_failed", {
+        collection: body.rag.collection_slug,
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
+  }
+
 
   const requestedModel = body.model ?? null;
   const stream = body.stream ?? operation === "chat";
@@ -260,6 +303,15 @@ Deno.serve(async (req) => {
         policy_id: routing.policyId,
         source: routing.source,
       },
+      rag: body.rag
+        ? {
+            collection_slug: body.rag.collection_slug,
+            collection_id: ragCollectionId,
+            top_k: body.rag.top_k ?? 5,
+            chunks_retrieved: ragChunks.length,
+            top_similarity: ragChunks[0]?.similarity ?? null,
+          }
+        : null,
       metadata: body.metadata ?? {},
     },
   }).then(() => undefined, (e) => logger.warn("ai_run_insert_failed", { error: String(e) }));

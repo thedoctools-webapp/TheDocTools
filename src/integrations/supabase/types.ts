@@ -182,6 +182,101 @@ export type Database = {
           },
         ]
       }
+      ai_knowledge_chunks: {
+        Row: {
+          collection_id: string
+          content: string
+          created_at: string
+          embedding: string
+          id: string
+          metadata: Json
+          source_id: string | null
+          source_title: string | null
+          token_count: number | null
+        }
+        Insert: {
+          collection_id: string
+          content: string
+          created_at?: string
+          embedding: string
+          id?: string
+          metadata?: Json
+          source_id?: string | null
+          source_title?: string | null
+          token_count?: number | null
+        }
+        Update: {
+          collection_id?: string
+          content?: string
+          created_at?: string
+          embedding?: string
+          id?: string
+          metadata?: Json
+          source_id?: string | null
+          source_title?: string | null
+          token_count?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_knowledge_chunks_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "ai_knowledge_collections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_knowledge_collections: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          embedding_model: string
+          id: string
+          name: string
+          slug: string
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          embedding_model?: string
+          id?: string
+          name: string
+          slug: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          embedding_model?: string
+          id?: string
+          name?: string
+          slug?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_knowledge_collections_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_knowledge_collections_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_models: {
         Row: {
           config: Json
@@ -9788,6 +9883,17 @@ export type Database = {
       mark_webhook_delivery_success: {
         Args: { _id: string; _response_body: string; _response_status: number }
         Returns: undefined
+      }
+      match_ai_knowledge: {
+        Args: { p_collection_id: string; p_query: string; p_top_k?: number }
+        Returns: {
+          content: string
+          id: string
+          metadata: Json
+          similarity: number
+          source_id: string
+          source_title: string
+        }[]
       }
       move_node: {
         Args: { _new_parent_id: string; _node_id: string }
