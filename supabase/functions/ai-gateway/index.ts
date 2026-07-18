@@ -43,6 +43,7 @@ interface GatewayRequestBody {
   model?: string;
   stream?: boolean;
   tool_slug?: string;
+  tenant_id?: string;
   metadata?: Record<string, unknown>;
   /** Wave B: resolve system + user prompt from ai_prompts registry. */
   prompt_slug?: string;
@@ -127,9 +128,20 @@ Deno.serve(async (req) => {
     return json({ error: "prompt_required" }, { status: 400 });
   }
 
-  const modelId = body.model ?? DEFAULT_MODEL;
+  const requestedModel = body.model ?? null;
   const stream = body.stream ?? operation === "chat";
   const toolSlug = body.tool_slug ?? "ai.gateway.generic";
+  const tenantId = body.tenant_id ?? null;
+
+  // ── Wave D: resolve routing chain ─────────────────────────────────────
+  const routing = await resolveModelChain(admin, {
+    tenantId,
+    toolSlug,
+    requestedModel,
+    fallbackDefault: DEFAULT_MODEL,
+  });
+  const modelChain = routing.chain.length > 0 ? routing.chain : [DEFAULT_MODEL];
+  const primaryModel = modelChain[0];
 
   // ── Moderation (Wave C) ───────────────────────────────────────────────
   const mod = moderatePrompt({
