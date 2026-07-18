@@ -22,6 +22,7 @@ import { resolveModelChain, isRetryableAiError } from "../_shared/ai/router.ts";
 import { enforceTenantBudget } from "../_shared/ai/budget.ts";
 import { resolveExperiment, type ExperimentAssignment } from "../_shared/ai/experiments.ts";
 import { retrieveContext, type RetrievedChunk } from "../_shared/ai/rag.ts";
+import { redactPii, type PiiFinding } from "../_shared/ai/redact.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
