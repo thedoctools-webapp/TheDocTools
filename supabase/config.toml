@@ -93,6 +93,9 @@ verify_jwt = false
 [functions.notification-digest]
 verify_jwt = false
 
+[functions.evaluate-prompt]
+verify_jwt = true
+
 
 
 
