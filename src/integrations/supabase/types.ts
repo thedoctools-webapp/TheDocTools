@@ -449,6 +449,51 @@ export type Database = {
           },
         ]
       }
+      ai_mcp_servers: {
+        Row: {
+          allowed_tools: string[]
+          auth_header_name: string | null
+          auth_token: string | null
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          tenant_id: string | null
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          allowed_tools?: string[]
+          auth_header_name?: string | null
+          auth_token?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          tenant_id?: string | null
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          allowed_tools?: string[]
+          auth_header_name?: string | null
+          auth_token?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          tenant_id?: string | null
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       ai_models: {
         Row: {
           config: Json

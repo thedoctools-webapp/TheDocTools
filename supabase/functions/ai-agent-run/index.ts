@@ -13,6 +13,7 @@ import {
 } from "../_shared/ai-gateway.ts";
 import { createOtelLogger, parseTraceparent } from "../_shared/logger.ts";
 import { buildAgentTools } from "../_shared/ai/agent-tools.ts";
+import { buildMcpAgentTools, type McpServerRow } from "../_shared/ai/mcp.ts";
 import { moderatePrompt } from "../_shared/ai/moderation.ts";
 
 const corsHeaders = {
@@ -120,9 +121,34 @@ Deno.serve(async (req) => {
   });
 
   const gateway = createLovableAiGatewayProvider(apiKey);
-  const tools = buildAgentTools(agent.allowed_tools ?? [], {
-    admin, apiKey, userId, tenantId: body.tenant_id ?? agent.tenant_id ?? null,
+  const runTenantId = body.tenant_id ?? agent.tenant_id ?? null;
+  const builtInTools = buildAgentTools(agent.allowed_tools ?? [], {
+    admin, apiKey, userId, tenantId: runTenantId,
   });
+
+  // ── Wave K | Federate external MCP servers (tenant-scoped + globals) ──
+  let mcpServers: McpServerRow[] = [];
+  {
+    const { data } = await admin
+      .from("ai_mcp_servers")
+      .select("id, slug, name, url, auth_header_name, auth_token, allowed_tools, is_active, tenant_id")
+      .eq("is_active", true)
+      .or(runTenantId ? `tenant_id.is.null,tenant_id.eq.${runTenantId}` : "tenant_id.is.null");
+    mcpServers = (data ?? []) as McpServerRow[];
+  }
+  const mcp = mcpServers.length > 0
+    ? await buildMcpAgentTools(mcpServers)
+    : { tools: {}, errors: [], connected: [] };
+  if (mcp.errors.length > 0) {
+    logger.warn("mcp_discovery_errors", { errors: mcp.errors });
+  }
+  if (mcp.connected.length > 0) {
+    logger.info("mcp_connected", { connected: mcp.connected });
+  }
+  const tools: Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>> = {
+    ...builtInTools,
+    ...mcp.tools,
+  };
 
   let stepCounter = 0;
   async function persistStep(step: StepResult<Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>>>) {
