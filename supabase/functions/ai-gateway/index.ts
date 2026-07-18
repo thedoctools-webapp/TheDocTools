@@ -21,6 +21,7 @@ import { computeCacheKey, isCacheable, readCache, writeCache } from "../_shared/
 import { resolveModelChain, isRetryableAiError } from "../_shared/ai/router.ts";
 import { enforceTenantBudget } from "../_shared/ai/budget.ts";
 import { resolveExperiment, type ExperimentAssignment } from "../_shared/ai/experiments.ts";
+import { retrieveContext, type RetrievedChunk } from "../_shared/ai/rag.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -51,6 +52,13 @@ interface GatewayRequestBody {
   prompt_slug?: string;
   prompt_version?: number;
   variables?: Record<string, string | number | boolean | null>;
+  /** Wave G: retrieval-augmented generation. */
+  rag?: {
+    collection_slug: string;
+    query?: string;
+    top_k?: number;
+    min_similarity?: number;
+  };
 }
 
 /** Substitute `{{name}}` placeholders. Missing variables become empty strings. */
