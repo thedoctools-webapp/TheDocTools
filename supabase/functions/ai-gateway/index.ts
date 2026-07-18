@@ -41,6 +41,18 @@ interface GatewayRequestBody {
   stream?: boolean;
   tool_slug?: string;
   metadata?: Record<string, unknown>;
+  /** Wave B: resolve system + user prompt from ai_prompts registry. */
+  prompt_slug?: string;
+  prompt_version?: number;
+  variables?: Record<string, string | number | boolean | null>;
+}
+
+/** Substitute `{{name}}` placeholders. Missing variables become empty strings. */
+function renderTemplate(tpl: string, vars: Record<string, unknown>): string {
+  return tpl.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, k) => {
+    const v = vars[k];
+    return v === undefined || v === null ? "" : String(v);
+  });
 }
 
 function json(body: unknown, init: ResponseInit = {}) {
