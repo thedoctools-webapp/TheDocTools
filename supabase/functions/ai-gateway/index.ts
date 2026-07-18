@@ -148,6 +148,9 @@ Deno.serve(async (req) => {
     input: {
       operation, tool_slug: toolSlug, stream,
       trace_id: traceCtx.traceId, request_id: requestId,
+      prompt_slug: body.prompt_slug ?? null,
+      prompt_registry_id: promptRegistryId,
+      prompt_version: promptVersion,
       metadata: body.metadata ?? {},
     },
   }).then(() => undefined, (e) => logger.warn("ai_run_insert_failed", { error: String(e) }));
