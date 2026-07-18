@@ -193,6 +193,24 @@ Deno.serve(async (req) => {
     }
   }
 
+  // ── Wave E: tenant budget + rate limit enforcement ────────────────────
+  const budget = await enforceTenantBudget(admin, {
+    tenantId,
+    toolSlug,
+    credits: CREDIT_COST_PER_REQUEST,
+  });
+  if (!budget.allowed) {
+    logger.warn("tenant_budget_denied", { tenant_id: tenantId, reason: budget.reason });
+    return json(
+      {
+        error: budget.reason ?? "tenant_budget_exceeded",
+        limit: budget.limit,
+        used: budget.used,
+      },
+      { status: budget.reason?.startsWith("rate_limit") ? 429 : 402 },
+    );
+  }
+
   // ── Credit pre-check ──────────────────────────────────────────────────
   const { data: balanceRow } = await admin
     .from("ai_credits").select("balance").eq("user_id", userId).maybeSingle();
