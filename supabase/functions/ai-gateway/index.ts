@@ -93,10 +93,34 @@ Deno.serve(async (req) => {
   let body: GatewayRequestBody;
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, { status: 400 }); }
   const operation = body.operation ?? (body.messages ? "chat" : "generate");
+
+  // ── Wave B: resolve prompt from ai_prompts registry ───────────────────
+  let resolvedSystem = body.system;
+  let resolvedPrompt = body.prompt;
+  let promptRegistryId: string | null = null;
+  let promptVersion: number | null = null;
+  if (body.prompt_slug) {
+    const q = admin
+      .from("ai_prompts")
+      .select("id, version, system_prompt, user_template, is_active")
+      .eq("slug", body.prompt_slug);
+    const { data: promptRow, error: promptErr } = body.prompt_version
+      ? await q.eq("version", body.prompt_version).maybeSingle()
+      : await q.eq("is_active", true).order("version", { ascending: false }).limit(1).maybeSingle();
+    if (promptErr || !promptRow) {
+      return json({ error: "prompt_not_found", slug: body.prompt_slug }, { status: 404 });
+    }
+    const vars = body.variables ?? {};
+    if (promptRow.system_prompt) resolvedSystem = renderTemplate(promptRow.system_prompt, vars);
+    resolvedPrompt = renderTemplate(promptRow.user_template, vars);
+    promptRegistryId = promptRow.id;
+    promptVersion = promptRow.version;
+  }
+
   if (operation === "chat" && (!Array.isArray(body.messages) || body.messages.length === 0)) {
     return json({ error: "messages_required" }, { status: 400 });
   }
-  if (operation === "generate" && !body.prompt) {
+  if (operation === "generate" && !resolvedPrompt) {
     return json({ error: "prompt_required" }, { status: 400 });
   }
 
