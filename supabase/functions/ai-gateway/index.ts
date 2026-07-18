@@ -16,6 +16,8 @@ import {
   LOVABLE_AIG_RUN_ID_HEADER,
 } from "../_shared/ai-gateway.ts";
 import { createOtelLogger, parseTraceparent } from "../_shared/logger.ts";
+import { moderatePrompt } from "../_shared/ai/moderation.ts";
+import { computeCacheKey, isCacheable, readCache, writeCache } from "../_shared/ai/cache.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -127,6 +129,53 @@ Deno.serve(async (req) => {
   const modelId = body.model ?? DEFAULT_MODEL;
   const stream = body.stream ?? operation === "chat";
   const toolSlug = body.tool_slug ?? "ai.gateway.generic";
+
+  // ── Moderation (Wave C) ───────────────────────────────────────────────
+  const mod = moderatePrompt({
+    system: resolvedSystem,
+    prompt: resolvedPrompt,
+    messages: body.messages as Array<{ role?: string; content?: unknown }> | undefined,
+  });
+  if (!mod.allowed) {
+    await admin.from("ai_moderation_events").insert({
+      user_id: userId,
+      tool_slug: toolSlug,
+      reason: mod.reason ?? "policy_violation",
+      matched_rule: mod.matched_rule ?? null,
+      sample: mod.sample ?? null,
+      severity: mod.severity ?? "block",
+    }).then(() => undefined, () => undefined);
+    logger.warn("moderation_blocked", { rule: mod.matched_rule, reason: mod.reason });
+    return json({ error: "moderation_blocked", reason: mod.reason }, { status: 451 });
+  }
+
+  // ── Semantic cache lookup (Wave C, generate-only) ─────────────────────
+  const cacheLookup = {
+    model: modelId,
+    toolSlug,
+    promptSlug: body.prompt_slug ?? null,
+    promptVersion: promptVersion,
+    system: resolvedSystem ?? null,
+    prompt: resolvedPrompt ?? null,
+  };
+  const cacheable = operation === "generate" && !stream && isCacheable(cacheLookup);
+  const cacheKey = cacheable ? await computeCacheKey(cacheLookup) : null;
+  if (cacheKey) {
+    const hit = await readCache(admin, cacheKey);
+    if (hit) {
+      logger.info("ai_cache_hit", { cache_key: cacheKey, tool_slug: toolSlug });
+      return json(
+        {
+          ai_run_id: null,
+          cached: true,
+          text: hit.output.text,
+          usage: { promptTokens: hit.tokens_in, completionTokens: hit.tokens_out },
+          finish_reason: hit.output.finish_reason,
+        },
+        { headers: { "X-Request-Id": requestId, "X-AI-Cache": "hit" } },
+      );
+    }
+  }
 
   // ── Credit pre-check ──────────────────────────────────────────────────
   const { data: balanceRow } = await admin
