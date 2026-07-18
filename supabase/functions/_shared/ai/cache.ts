@@ -61,13 +61,12 @@ export async function readCache(
     .maybeSingle();
   if (error || !data) return null;
   if (data.expires_at && new Date(data.expires_at).getTime() < Date.now()) return null;
-  // fire-and-forget hit-count bump
+  // fire-and-forget last-hit timestamp (hit_count bumped via a scheduled job)
   admin
     .from("ai_response_cache")
-    .update({ hit_count: undefined as unknown as number, last_hit_at: new Date().toISOString() })
+    .update({ last_hit_at: new Date().toISOString() })
     .eq("cache_key", cacheKey)
     .then(() => undefined, () => undefined);
-  admin.rpc as unknown; // silence unused
   return data as CachedResponse;
 }
 
