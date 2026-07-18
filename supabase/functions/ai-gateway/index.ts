@@ -101,17 +101,28 @@ Deno.serve(async (req) => {
   const operation = body.operation ?? (body.messages ? "chat" : "generate");
 
   // ── Wave B: resolve prompt from ai_prompts registry ───────────────────
+  // ── Wave F: honor active A/B experiments when no explicit version given
   let resolvedSystem = body.system;
   let resolvedPrompt = body.prompt;
   let promptRegistryId: string | null = null;
   let promptVersion: number | null = null;
+  let experiment: ExperimentAssignment | null = null;
   if (body.prompt_slug) {
+    let versionOverride = body.prompt_version ?? null;
+    if (!versionOverride) {
+      experiment = await resolveExperiment(admin, {
+        promptSlug: body.prompt_slug,
+        tenantId: body.tenant_id ?? null,
+        userId,
+      });
+      if (experiment) versionOverride = experiment.version;
+    }
     const q = admin
       .from("ai_prompts")
       .select("id, version, system_prompt, user_template, is_active")
       .eq("slug", body.prompt_slug);
-    const { data: promptRow, error: promptErr } = body.prompt_version
-      ? await q.eq("version", body.prompt_version).maybeSingle()
+    const { data: promptRow, error: promptErr } = versionOverride
+      ? await q.eq("version", versionOverride).maybeSingle()
       : await q.eq("is_active", true).order("version", { ascending: false }).limit(1).maybeSingle();
     if (promptErr || !promptRow) {
       return json({ error: "prompt_not_found", slug: body.prompt_slug }, { status: 404 });
