@@ -375,6 +375,45 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_routing_policies: {
+        Row: {
+          created_at: string
+          fallback_models: string[]
+          id: string
+          is_active: boolean
+          notes: string | null
+          primary_model: string
+          priority: number
+          tenant_id: string | null
+          tool_slug: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          fallback_models?: string[]
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          primary_model: string
+          priority?: number
+          tenant_id?: string | null
+          tool_slug?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          fallback_models?: string[]
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          primary_model?: string
+          priority?: number
+          tenant_id?: string | null
+          tool_slug?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ai_run_artifacts: {
         Row: {
           content: Json | null
