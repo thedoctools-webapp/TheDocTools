@@ -60,6 +60,15 @@ interface GatewayRequestBody {
     top_k?: number;
     min_similarity?: number;
   };
+  /** Wave J: PII guardrails. */
+  safety?: {
+    /** Redact PII in system+prompt/messages before sending upstream. Default true. */
+    redact_input?: boolean;
+    /** Redact PII in the model's response text before returning. Default false. */
+    redact_output?: boolean;
+    /** Reject the request when PII is detected. Default false. */
+    block_on_pii?: boolean;
+  };
 }
 
 /** Substitute `{{name}}` placeholders. Missing variables become empty strings. */
