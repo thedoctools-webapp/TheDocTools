@@ -416,6 +416,7 @@ const OnPremise = lazy(() => import("./pages/enterprise/OnPremise"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
 const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
 const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
+const AdminAiRouting = lazy(() => import("./pages/admin/AdminAiRouting"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const AdminDlq = lazy(() => import("./pages/admin/AdminDlq"));
 const AdminNotifications = lazy(() => import("./pages/admin/AdminNotifications"));
@@ -1102,6 +1103,8 @@ const App = () => (
               <Route path="/admin/blog-calendar" element={<AdminRoute><AdminBlogCalendar /></AdminRoute>} />
               <Route path="/admin/ai/models" element={<AdminRoute><AdminAiModels /></AdminRoute>} />
               <Route path="/admin/ai/prompts" element={<AdminRoute><AdminAiPrompts /></AdminRoute>} />
+              <Route path="/admin/ai/routing" element={<AdminRoute><AdminAiRouting /></AdminRoute>} />
+
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
               <Route path="/admin/performance" element={<AdminRoute><AdminPerformance /></AdminRoute>} />
               <Route path="/credits" element={<Credits />} />
