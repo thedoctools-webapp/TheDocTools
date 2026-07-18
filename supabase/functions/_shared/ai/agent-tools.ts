@@ -1,0 +1,150 @@
+// Wave H | Built-in tools available to the agent runtime.
+//
+// Each tool is a plain AI SDK `tool()` factory that closes over a
+// SupabaseClient (service role) and the caller's user id. Tools are
+// authorized centrally by `ai_agents.allowed_tools`; the runtime only
+// wires up tools whose slugs appear in that array.
+
+import { tool } from "npm:ai@4.3.19";
+import { z } from "npm:zod@3.23.8";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { retrieveContext } from "./rag.ts";
+
+export interface AgentToolContext {
+  admin: SupabaseClient;
+  apiKey: string;
+  userId: string;
+  tenantId: string | null;
+}
+
+/** knowledge_search: RAG lookup against an ai_knowledge_collections slug. */
+export function knowledgeSearchTool(ctx: AgentToolContext) {
+  return tool({
+    description:
+      "Search the knowledge base for facts, docs, or policies. Returns numbered snippets with source titles. Use this before answering factual questions.",
+    inputSchema: z.object({
+      collection_slug: z
+        .string()
+        .describe("Slug of the ai_knowledge_collections collection to search."),
+      query: z.string().describe("Natural-language question or phrase."),
+      top_k: z.number().int().min(1).max(10).optional().default(5),
+    }),
+    execute: async ({ collection_slug, query, top_k }) => {
+      try {
+        const r = await retrieveContext(ctx.admin, ctx.apiKey, {
+          collection_slug,
+          query,
+          top_k,
+        });
+        return {
+          collection_id: r.collection_id,
+          count: r.chunks.length,
+          chunks: r.chunks.map((c) => ({
+            title: c.title,
+            similarity: c.similarity,
+            content: c.content,
+          })),
+        };
+      } catch (err) {
+        return { error: err instanceof Error ? err.message : String(err) };
+      }
+    },
+  });
+}
+
+/** http_fetch: bounded, safe GET against public HTTPS URLs. */
+export function httpFetchTool(_ctx: AgentToolContext) {
+  return tool({
+    description:
+      "Fetch a public HTTPS URL and return its text body (truncated to 8000 chars). Only GET is supported. Do not use for private or internal hosts.",
+    inputSchema: z.object({
+      url: z.string().url(),
+    }),
+    execute: async ({ url }) => {
+      try {
+        const u = new URL(url);
+        if (u.protocol !== "https:") return { error: "https_required" };
+        // Block obvious internal targets.
+        const host = u.hostname.toLowerCase();
+        if (
+          host === "localhost" ||
+          host.endsWith(".internal") ||
+          host.endsWith(".local") ||
+          /^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/.test(host)
+        ) {
+          return { error: "blocked_host" };
+        }
+        const ac = new AbortController();
+        const t = setTimeout(() => ac.abort(), 8000);
+        const res = await fetch(u.toString(), { signal: ac.signal });
+        clearTimeout(t);
+        const text = (await res.text()).slice(0, 8000);
+        return { status: res.status, url: u.toString(), text };
+      } catch (err) {
+        return { error: err instanceof Error ? err.message : String(err) };
+      }
+    },
+  });
+}
+
+/** list_recent_executions: give the agent visibility into the caller's history. */
+export function listRecentExecutionsTool(ctx: AgentToolContext) {
+  return tool({
+    description:
+      "List the caller's 10 most recent tool executions with status and tool slug. Useful for referring back to prior runs.",
+    inputSchema: z.object({}).strict(),
+    execute: async () => {
+      const { data, error } = await ctx.admin
+        .from("executions")
+        .select("id, tool_slug, status, created_at")
+        .eq("user_id", ctx.userId)
+        .order("created_at", { ascending: false })
+        .limit(10);
+      if (error) return { error: error.message };
+      return { executions: data ?? [] };
+    },
+  });
+}
+
+const REGISTRY = {
+  knowledge_search: knowledgeSearchTool,
+  http_fetch: httpFetchTool,
+  list_recent_executions: listRecentExecutionsTool,
+} as const;
+
+export type AgentToolSlug = keyof typeof REGISTRY;
+
+export const AGENT_TOOL_CATALOG: Array<{
+  slug: AgentToolSlug;
+  label: string;
+  description: string;
+}> = [
+  {
+    slug: "knowledge_search",
+    label: "Knowledge search",
+    description: "RAG lookup against ai_knowledge_collections.",
+  },
+  {
+    slug: "http_fetch",
+    label: "HTTP fetch",
+    description: "Fetch a public HTTPS URL (GET, 8s timeout).",
+  },
+  {
+    slug: "list_recent_executions",
+    label: "Recent executions",
+    description: "List the caller's 10 most recent tool executions.",
+  },
+];
+
+/** Build the AI SDK tools object for the tool slugs the agent is allowed to use. */
+export function buildAgentTools(
+  allowed: string[],
+  ctx: AgentToolContext,
+): Record<string, ReturnType<typeof tool>> {
+  const out: Record<string, ReturnType<typeof tool>> = {};
+  for (const slug of allowed) {
+    const factory = REGISTRY[slug as AgentToolSlug];
+    if (factory) out[slug] = factory(ctx);
+  }
+  return out;
+}
