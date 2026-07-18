@@ -41,6 +41,18 @@ interface GatewayRequestBody {
   stream?: boolean;
   tool_slug?: string;
   metadata?: Record<string, unknown>;
+  /** Wave B: resolve system + user prompt from ai_prompts registry. */
+  prompt_slug?: string;
+  prompt_version?: number;
+  variables?: Record<string, string | number | boolean | null>;
+}
+
+/** Substitute `{{name}}` placeholders. Missing variables become empty strings. */
+function renderTemplate(tpl: string, vars: Record<string, unknown>): string {
+  return tpl.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, k) => {
+    const v = vars[k];
+    return v === undefined || v === null ? "" : String(v);
+  });
 }
 
 function json(body: unknown, init: ResponseInit = {}) {
@@ -81,10 +93,34 @@ Deno.serve(async (req) => {
   let body: GatewayRequestBody;
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, { status: 400 }); }
   const operation = body.operation ?? (body.messages ? "chat" : "generate");
+
+  // ── Wave B: resolve prompt from ai_prompts registry ───────────────────
+  let resolvedSystem = body.system;
+  let resolvedPrompt = body.prompt;
+  let promptRegistryId: string | null = null;
+  let promptVersion: number | null = null;
+  if (body.prompt_slug) {
+    const q = admin
+      .from("ai_prompts")
+      .select("id, version, system_prompt, user_template, is_active")
+      .eq("slug", body.prompt_slug);
+    const { data: promptRow, error: promptErr } = body.prompt_version
+      ? await q.eq("version", body.prompt_version).maybeSingle()
+      : await q.eq("is_active", true).order("version", { ascending: false }).limit(1).maybeSingle();
+    if (promptErr || !promptRow) {
+      return json({ error: "prompt_not_found", slug: body.prompt_slug }, { status: 404 });
+    }
+    const vars = body.variables ?? {};
+    if (promptRow.system_prompt) resolvedSystem = renderTemplate(promptRow.system_prompt, vars);
+    resolvedPrompt = renderTemplate(promptRow.user_template, vars);
+    promptRegistryId = promptRow.id;
+    promptVersion = promptRow.version;
+  }
+
   if (operation === "chat" && (!Array.isArray(body.messages) || body.messages.length === 0)) {
     return json({ error: "messages_required" }, { status: 400 });
   }
-  if (operation === "generate" && !body.prompt) {
+  if (operation === "generate" && !resolvedPrompt) {
     return json({ error: "prompt_required" }, { status: 400 });
   }
 
@@ -112,6 +148,9 @@ Deno.serve(async (req) => {
     input: {
       operation, tool_slug: toolSlug, stream,
       trace_id: traceCtx.traceId, request_id: requestId,
+      prompt_slug: body.prompt_slug ?? null,
+      prompt_registry_id: promptRegistryId,
+      prompt_version: promptVersion,
       metadata: body.metadata ?? {},
     },
   }).then(() => undefined, (e) => logger.warn("ai_run_insert_failed", { error: String(e) }));
@@ -159,7 +198,7 @@ Deno.serve(async (req) => {
     if (operation === "chat" && stream) {
       const result = streamText({
         model,
-        system: body.system,
+        system: resolvedSystem,
         messages: await convertToModelMessages(body.messages!),
         onFinish: async ({ usage }) => {
           await finalize("completed", {
@@ -183,10 +222,10 @@ Deno.serve(async (req) => {
 
     const result = await generateText({
       model,
-      system: body.system,
+      system: resolvedSystem,
       ...(operation === "chat"
         ? { messages: await convertToModelMessages(body.messages!) }
-        : { prompt: body.prompt! }),
+        : { prompt: resolvedPrompt! }),
     });
     await finalize("completed", {
       tokens_in: result.usage?.promptTokens,

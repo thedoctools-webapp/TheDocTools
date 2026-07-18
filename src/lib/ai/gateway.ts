@@ -7,11 +7,15 @@
 import { supabase } from "@/integrations/supabase/client";
 
 export interface AiGatewayGenerateInput {
-  prompt: string;
+  prompt?: string;
   system?: string;
   model?: string;
   toolSlug?: string;
   metadata?: Record<string, unknown>;
+  /** Wave B: resolve prompt from ai_prompts registry by slug. */
+  promptSlug?: string;
+  promptVersion?: number;
+  variables?: Record<string, string | number | boolean | null>;
 }
 
 export interface AiGatewayGenerateResult {
@@ -34,6 +38,9 @@ export async function aiGatewayGenerate(input: AiGatewayGenerateInput): Promise<
       model: input.model,
       tool_slug: input.toolSlug,
       metadata: input.metadata,
+      prompt_slug: input.promptSlug,
+      prompt_version: input.promptVersion,
+      variables: input.variables,
       stream: false,
     },
   });

@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Sparkles, Square, Copy, Check, Cpu } from "lucide-react";
 import { useAiRun, type AiMessage } from "@/hooks/useAiRun";
+import { loadPrompt } from "@/lib/ai/prompts";
 import { useEngineTool } from "@/hooks/useEngineTool";
 import { useEngineToolEligibility } from "@/lib/execution/rollout";
 import { toast } from "sonner";
@@ -94,19 +95,29 @@ const AiSummarize = () => {
       return;
     }
 
-    const lengthInstruction =
-      length === "short"
-        ? "Produce exactly 3 concise bullet points capturing the key ideas."
-        : length === "long"
-        ? "Produce a detailed multi-paragraph summary that preserves nuance and structure."
-        : "Produce a single tight paragraph that captures the essential points.";
+    // Wave B: source the summarization prompt from the ai_prompts registry
+    // (ai-summarize.short | .medium | .long). Fall back to inline copy if the
+    // registry read fails so a schema outage never blocks the user.
+    let systemPrompt: string;
+    let userPrompt: string;
+    try {
+      const p = await loadPrompt(`ai-summarize.${length}`, { text: trimmed });
+      systemPrompt = p.system ?? "You are an expert summarizer. Never invent facts. Match the source language.";
+      userPrompt = p.user;
+    } catch {
+      const lengthInstruction =
+        length === "short"
+          ? "Produce exactly 3 concise bullet points capturing the key ideas."
+          : length === "long"
+          ? "Produce a detailed multi-paragraph summary that preserves nuance and structure."
+          : "Produce a single tight paragraph that captures the essential points.";
+      systemPrompt = `You are an expert summarizer. ${lengthInstruction} Never invent facts. Match the source language.`;
+      userPrompt = trimmed;
+    }
 
     const messages: AiMessage[] = [
-      {
-        role: "system",
-        content: `You are an expert summarizer. ${lengthInstruction} Never invent facts. Match the source language.`,
-      },
-      { role: "user", content: trimmed },
+      { role: "system", content: systemPrompt },
+      { role: "user", content: userPrompt },
     ];
     await legacy.run(messages, { model });
   };
