@@ -149,6 +149,41 @@ Deno.serve(async (req) => {
     return json({ error: "prompt_required" }, { status: 400 });
   }
 
+  // ── Wave G: retrieval-augmented grounding ─────────────────────────────
+  let ragChunks: RetrievedChunk[] = [];
+  let ragCollectionId: string | null = null;
+  if (body.rag?.collection_slug) {
+    try {
+      const queryText =
+        body.rag.query ??
+        resolvedPrompt ??
+        (Array.isArray(body.messages)
+          ? String(body.messages[body.messages.length - 1]?.content ?? "")
+          : "");
+      if (queryText && queryText.trim().length > 0) {
+        const retrieved = await retrieveContext(admin, apiKey, {
+          collection_slug: body.rag.collection_slug,
+          query: queryText,
+          top_k: body.rag.top_k,
+          min_similarity: body.rag.min_similarity,
+        });
+        ragChunks = retrieved.chunks;
+        ragCollectionId = retrieved.collection_id;
+        if (retrieved.context_block) {
+          resolvedSystem = resolvedSystem
+            ? `${retrieved.context_block}\n\n---\n\n${resolvedSystem}`
+            : retrieved.context_block;
+        }
+      }
+    } catch (err) {
+      logger.warn("rag_retrieval_failed", {
+        collection: body.rag.collection_slug,
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
+  }
+
+
   const requestedModel = body.model ?? null;
   const stream = body.stream ?? operation === "chat";
   const toolSlug = body.tool_slug ?? "ai.gateway.generic";
