@@ -303,6 +303,15 @@ Deno.serve(async (req) => {
         policy_id: routing.policyId,
         source: routing.source,
       },
+      rag: body.rag
+        ? {
+            collection_slug: body.rag.collection_slug,
+            collection_id: ragCollectionId,
+            top_k: body.rag.top_k ?? 5,
+            chunks_retrieved: ragChunks.length,
+            top_similarity: ragChunks[0]?.similarity ?? null,
+          }
+        : null,
       metadata: body.metadata ?? {},
     },
   }).then(() => undefined, (e) => logger.warn("ai_run_insert_failed", { error: String(e) }));
