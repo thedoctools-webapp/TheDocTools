@@ -19,6 +19,7 @@ import { createOtelLogger, parseTraceparent } from "../_shared/logger.ts";
 import { moderatePrompt } from "../_shared/ai/moderation.ts";
 import { computeCacheKey, isCacheable, readCache, writeCache } from "../_shared/ai/cache.ts";
 import { resolveModelChain, isRetryableAiError } from "../_shared/ai/router.ts";
+import { enforceTenantBudget } from "../_shared/ai/budget.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -190,6 +191,24 @@ Deno.serve(async (req) => {
         { headers: { "X-Request-Id": requestId, "X-AI-Cache": "hit" } },
       );
     }
+  }
+
+  // ── Wave E: tenant budget + rate limit enforcement ────────────────────
+  const budget = await enforceTenantBudget(admin, {
+    tenantId,
+    toolSlug,
+    credits: CREDIT_COST_PER_REQUEST,
+  });
+  if (!budget.allowed) {
+    logger.warn("tenant_budget_denied", { tenant_id: tenantId, reason: budget.reason });
+    return json(
+      {
+        error: budget.reason ?? "tenant_budget_exceeded",
+        limit: budget.limit,
+        used: budget.used,
+      },
+      { status: budget.reason?.startsWith("rate_limit") ? 429 : 402 },
+    );
   }
 
   // ── Credit pre-check ──────────────────────────────────────────────────

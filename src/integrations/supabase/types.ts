@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_budget_usage: {
+        Row: {
+          credits_used: number
+          id: string
+          requests_count: number
+          tenant_id: string
+          tool_slug: string
+          updated_at: string
+          usage_date: string
+        }
+        Insert: {
+          credits_used?: number
+          id?: string
+          requests_count?: number
+          tenant_id: string
+          tool_slug?: string
+          updated_at?: string
+          usage_date?: string
+        }
+        Update: {
+          credits_used?: number
+          id?: string
+          requests_count?: number
+          tenant_id?: string
+          tool_slug?: string
+          updated_at?: string
+          usage_date?: string
+        }
+        Relationships: []
+      }
       ai_credit_ledger: {
         Row: {
           created_at: string
@@ -532,6 +562,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      ai_tenant_budgets: {
+        Row: {
+          created_at: string
+          daily_credit_limit: number
+          id: string
+          is_active: boolean
+          notes: string | null
+          requests_per_hour: number
+          requests_per_minute: number
+          tenant_id: string
+          tool_slug: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          daily_credit_limit?: number
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          requests_per_hour?: number
+          requests_per_minute?: number
+          tenant_id: string
+          tool_slug?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          daily_credit_limit?: number
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          requests_per_hour?: number
+          requests_per_minute?: number
+          tenant_id?: string
+          tool_slug?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       api_keys: {
         Row: {
@@ -9259,6 +9328,10 @@ export type Database = {
         Returns: number
       }
       authz_revoke_role: { Args: { _binding_id: string }; Returns: boolean }
+      check_and_consume_ai_budget: {
+        Args: { _credits?: number; _tenant_id: string; _tool_slug: string }
+        Returns: Json
+      }
       check_and_consume_execution_quota: {
         Args: {
           _cost?: number
