@@ -486,7 +486,7 @@ Deno.serve(async (req) => {
           admin,
           cacheKey,
           cacheLookup,
-          { text: result.text, finish_reason: result.finishReason },
+          { text: outText, finish_reason: result.finishReason },
           result.usage?.promptTokens ?? null,
           result.usage?.completionTokens ?? null,
         );
@@ -494,7 +494,7 @@ Deno.serve(async (req) => {
       return json(
         {
           ai_run_id: aiRunId,
-          text: result.text,
+          text: outText,
           usage: result.usage,
           finish_reason: result.finishReason,
           model: modelId,
