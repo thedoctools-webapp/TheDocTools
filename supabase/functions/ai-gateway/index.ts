@@ -374,6 +374,11 @@ Deno.serve(async (req) => {
             top_similarity: ragChunks[0]?.similarity ?? null,
           }
         : null,
+      safety: {
+        input_redacted: safetyCfg.redact_input && piiFindings.length > 0,
+        output_redaction: safetyCfg.redact_output,
+        pii_findings: piiFindings.map((f) => ({ type: f.type, count: f.count })),
+      },
       metadata: body.metadata ?? {},
     },
   }).then(() => undefined, (e) => logger.warn("ai_run_insert_failed", { error: String(e) }));
