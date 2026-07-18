@@ -418,6 +418,8 @@ const AdminAiModels = lazy(() => import("./pages/admin/AdminAiModels"));
 const AdminAiPrompts = lazy(() => import("./pages/admin/AdminAiPrompts"));
 const AdminAiRouting = lazy(() => import("./pages/admin/AdminAiRouting"));
 const AdminAiBudgets = lazy(() => import("./pages/admin/AdminAiBudgets"));
+const AdminAiExperiments = lazy(() => import("./pages/admin/AdminAiExperiments"));
+const AdminAiEvaluations = lazy(() => import("./pages/admin/AdminAiEvaluations"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const AdminDlq = lazy(() => import("./pages/admin/AdminDlq"));
 const AdminNotifications = lazy(() => import("./pages/admin/AdminNotifications"));
@@ -1106,6 +1108,8 @@ const App = () => (
               <Route path="/admin/ai/prompts" element={<AdminRoute><AdminAiPrompts /></AdminRoute>} />
               <Route path="/admin/ai/routing" element={<AdminRoute><AdminAiRouting /></AdminRoute>} />
               <Route path="/admin/ai/budgets" element={<AdminRoute><AdminAiBudgets /></AdminRoute>} />
+              <Route path="/admin/ai/experiments" element={<AdminRoute><AdminAiExperiments /></AdminRoute>} />
+              <Route path="/admin/ai/evaluations" element={<AdminRoute><AdminAiEvaluations /></AdminRoute>} />
 
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
               <Route path="/admin/performance" element={<AdminRoute><AdminPerformance /></AdminRoute>} />
