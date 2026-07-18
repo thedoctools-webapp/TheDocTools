@@ -228,6 +228,58 @@ Deno.serve(async (req) => {
     return json({ error: "moderation_blocked", reason: mod.reason }, { status: 451 });
   }
 
+  // ── Wave J: PII redaction guardrail ───────────────────────────────────
+  const safetyCfg = {
+    redact_input: body.safety?.redact_input ?? true,
+    redact_output: body.safety?.redact_output ?? false,
+    block_on_pii: body.safety?.block_on_pii ?? false,
+  };
+  const piiFindings: PiiFinding[] = [];
+  const scan = (s: string | undefined | null) => {
+    if (!s) return s;
+    const r = redactPii(s);
+    if (r.redacted) piiFindings.push(...r.findings);
+    return safetyCfg.redact_input ? r.text : s;
+  };
+  resolvedSystem = scan(resolvedSystem) ?? undefined;
+  resolvedPrompt = scan(resolvedPrompt) ?? undefined;
+  if (Array.isArray(body.messages)) {
+    body.messages = body.messages.map((m) => {
+      if (typeof m?.content === "string") {
+        return { ...m, content: scan(m.content) ?? "" } as UIMessage;
+      }
+      return m;
+    });
+  }
+  if (piiFindings.length > 0) {
+    const merged = new Map<string, PiiFinding>();
+    for (const f of piiFindings) {
+      const cur = merged.get(f.type);
+      if (cur) cur.count += f.count;
+      else merged.set(f.type, { ...f });
+    }
+    const summary = [...merged.values()];
+    // Fire-and-forget audit entry per finding type.
+    for (const f of summary) {
+      admin.from("ai_moderation_events").insert({
+        user_id: userId,
+        tool_slug: toolSlug,
+        reason: safetyCfg.block_on_pii ? "pii_blocked" : "pii_detected",
+        matched_rule: `pii.${f.type}`,
+        sample: f.sample ?? null,
+        severity: safetyCfg.block_on_pii ? "block" : "info",
+      }).then(() => undefined, () => undefined);
+    }
+    logger.info("pii_detected", { findings: summary, blocked: safetyCfg.block_on_pii });
+    if (safetyCfg.block_on_pii) {
+      return json(
+        { error: "pii_detected", findings: summary },
+        { status: 451 },
+      );
+    }
+  }
+
+
   // ── Semantic cache lookup (Wave C, generate-only) ─────────────────────
   // Cache keys are computed against the primary model of the routing chain
   // so a fallback response is never served on a subsequent primary-model hit.
