@@ -473,11 +473,12 @@ Deno.serve(async (req) => {
           ? { messages: await convertToModelMessages(body.messages!) }
           : { prompt: resolvedPrompt! }),
       });
+      const outText = safetyCfg.redact_output ? redactPii(result.text).text : result.text;
       await finalize("completed", {
         tokens_in: result.usage?.promptTokens,
         tokens_out: result.usage?.completionTokens,
         cost_credits: CREDIT_COST_PER_REQUEST,
-        output: { text: result.text, finish_reason: result.finishReason, attempts },
+        output: { text: outText, finish_reason: result.finishReason, attempts },
         model_used: modelId,
       });
       if (cacheKey) {
