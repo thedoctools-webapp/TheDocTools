@@ -38,6 +38,9 @@ export async function aiGatewayGenerate(input: AiGatewayGenerateInput): Promise<
       model: input.model,
       tool_slug: input.toolSlug,
       metadata: input.metadata,
+      prompt_slug: input.promptSlug,
+      prompt_version: input.promptVersion,
+      variables: input.variables,
       stream: false,
     },
   });
