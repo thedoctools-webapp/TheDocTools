@@ -13,6 +13,7 @@ import {
 } from "../_shared/ai-gateway.ts";
 import { createOtelLogger, parseTraceparent } from "../_shared/logger.ts";
 import { buildAgentTools } from "../_shared/ai/agent-tools.ts";
+import { buildMcpAgentTools, type McpServerRow } from "../_shared/ai/mcp.ts";
 import { moderatePrompt } from "../_shared/ai/moderation.ts";
 
 const corsHeaders = {
