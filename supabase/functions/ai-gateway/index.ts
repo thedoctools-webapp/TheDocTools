@@ -247,6 +247,14 @@ Deno.serve(async (req) => {
       prompt_registry_id: promptRegistryId,
       prompt_version: promptVersion,
       tenant_id: tenantId,
+      experiment: experiment
+        ? {
+            id: experiment.experimentId,
+            name: experiment.name,
+            variant: experiment.variant,
+            version: experiment.version,
+          }
+        : null,
       routing: {
         chain: modelChain,
         policy_id: routing.policyId,
