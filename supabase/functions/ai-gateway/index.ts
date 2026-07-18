@@ -19,6 +19,7 @@ import { createOtelLogger, parseTraceparent } from "../_shared/logger.ts";
 import { moderatePrompt } from "../_shared/ai/moderation.ts";
 import { computeCacheKey, isCacheable, readCache, writeCache } from "../_shared/ai/cache.ts";
 import { resolveModelChain, isRetryableAiError } from "../_shared/ai/router.ts";
+import { enforceTenantBudget } from "../_shared/ai/budget.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
