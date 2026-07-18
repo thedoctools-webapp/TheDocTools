@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Sparkles, Square, Copy, Check, Cpu } from "lucide-react";
 import { useAiRun, type AiMessage } from "@/hooks/useAiRun";
+import { loadPrompt } from "@/lib/ai/prompts";
 import { useEngineTool } from "@/hooks/useEngineTool";
 import { useEngineToolEligibility } from "@/lib/execution/rollout";
 import { toast } from "sonner";
