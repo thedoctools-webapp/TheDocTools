@@ -222,10 +222,10 @@ Deno.serve(async (req) => {
 
     const result = await generateText({
       model,
-      system: body.system,
+      system: resolvedSystem,
       ...(operation === "chat"
         ? { messages: await convertToModelMessages(body.messages!) }
-        : { prompt: body.prompt! }),
+        : { prompt: resolvedPrompt! }),
     });
     await finalize("completed", {
       tokens_in: result.usage?.promptTokens,
