@@ -266,6 +266,51 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_prompt_experiments: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          name: string
+          notes: string | null
+          prompt_slug: string
+          split_percent: number
+          tenant_id: string | null
+          updated_at: string
+          variant_a_version: number
+          variant_b_version: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          notes?: string | null
+          prompt_slug: string
+          split_percent?: number
+          tenant_id?: string | null
+          updated_at?: string
+          variant_a_version: number
+          variant_b_version: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          notes?: string | null
+          prompt_slug?: string
+          split_percent?: number
+          tenant_id?: string | null
+          updated_at?: string
+          variant_a_version?: number
+          variant_b_version?: number
+        }
+        Relationships: []
+      }
       ai_prompt_versions: {
         Row: {
           created_at: string
