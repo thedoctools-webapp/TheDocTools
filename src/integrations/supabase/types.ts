@@ -203,6 +203,39 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_moderation_events: {
+        Row: {
+          created_at: string
+          id: string
+          matched_rule: string | null
+          reason: string
+          sample: string | null
+          severity: string
+          tool_slug: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          matched_rule?: string | null
+          reason: string
+          sample?: string | null
+          severity?: string
+          tool_slug?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          matched_rule?: string | null
+          reason?: string
+          sample?: string | null
+          severity?: string
+          tool_slug?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       ai_prompt_versions: {
         Row: {
           created_at: string
@@ -296,6 +329,51 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      ai_response_cache: {
+        Row: {
+          cache_key: string
+          created_at: string
+          expires_at: string
+          hit_count: number
+          last_hit_at: string | null
+          model: string
+          output: Json
+          prompt_slug: string | null
+          prompt_version: number | null
+          tokens_in: number | null
+          tokens_out: number | null
+          tool_slug: string
+        }
+        Insert: {
+          cache_key: string
+          created_at?: string
+          expires_at?: string
+          hit_count?: number
+          last_hit_at?: string | null
+          model: string
+          output: Json
+          prompt_slug?: string | null
+          prompt_version?: number | null
+          tokens_in?: number | null
+          tokens_out?: number | null
+          tool_slug: string
+        }
+        Update: {
+          cache_key?: string
+          created_at?: string
+          expires_at?: string
+          hit_count?: number
+          last_hit_at?: string | null
+          model?: string
+          output?: Json
+          prompt_slug?: string | null
+          prompt_version?: number | null
+          tokens_in?: number | null
+          tokens_out?: number | null
+          tool_slug?: string
+        }
+        Relationships: []
       }
       ai_run_artifacts: {
         Row: {
