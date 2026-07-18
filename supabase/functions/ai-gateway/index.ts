@@ -198,7 +198,7 @@ Deno.serve(async (req) => {
     if (operation === "chat" && stream) {
       const result = streamText({
         model,
-        system: body.system,
+        system: resolvedSystem,
         messages: await convertToModelMessages(body.messages!),
         onFinish: async ({ usage }) => {
           await finalize("completed", {
