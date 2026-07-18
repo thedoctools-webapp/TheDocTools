@@ -1,0 +1,234 @@
+// Wave H | Enterprise AI Agent Runtime.
+//
+// Executes an ai_agents definition against a user input using AI SDK
+// tool-calling. Records the run + every step to ai_agent_runs / ai_agent_steps.
+// Enforces max-steps (`stopWhen: stepCountIs(...)`), moderation via ai-gateway
+// budgets/credits are enforced upstream by whichever tools the model invokes.
+
+import { generateText, stepCountIs, type StepResult } from "npm:ai@4.3.19";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  createLovableAiGatewayProvider,
+  getLovableAiGatewayResponseHeaders,
+} from "../_shared/ai-gateway.ts";
+import { createOtelLogger, parseTraceparent } from "../_shared/logger.ts";
+import { buildAgentTools } from "../_shared/ai/agent-tools.ts";
+import { moderatePrompt } from "../_shared/ai/moderation.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-request-id, traceparent",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Expose-Headers": "X-Request-Id, X-Agent-Run-Id",
+};
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+const CREDIT_COST_PER_RUN = 2; // Agent runs are more expensive than single-shot.
+
+interface AgentRunRequest {
+  agent_slug: string;
+  input: string;
+  tenant_id?: string | null;
+  metadata?: Record<string, unknown>;
+}
+
+function json(body: unknown, init: ResponseInit = {}) {
+  return new Response(JSON.stringify(body), {
+    ...init,
+    headers: { ...corsHeaders, "Content-Type": "application/json", ...(init.headers ?? {}) },
+  });
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, { status: 405 });
+
+  const traceCtx = parseTraceparent(req.headers.get("traceparent"));
+  const requestId = req.headers.get("x-request-id") ?? crypto.randomUUID();
+  const logger = createOtelLogger({
+    serviceName: "ai-agent-run",
+    traceId: traceCtx.traceId,
+    spanId: traceCtx.spanId,
+    attributes: { request_id: requestId },
+  });
+
+  const apiKey = Deno.env.get("LOVABLE_API_KEY");
+  if (!apiKey) return json({ error: "missing_lovable_api_key" }, { status: 500 });
+
+  const authHeader = req.headers.get("Authorization");
+  if (!authHeader?.startsWith("Bearer ")) return json({ error: "unauthorized" }, { status: 401 });
+  const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
+  const { data: authData, error: authErr } = await admin.auth.getUser(authHeader.slice(7));
+  if (authErr || !authData.user) return json({ error: "unauthorized" }, { status: 401 });
+  const userId = authData.user.id;
+
+  let body: AgentRunRequest;
+  try { body = await req.json(); } catch { return json({ error: "invalid_json" }, { status: 400 }); }
+
+  if (!body.agent_slug || typeof body.agent_slug !== "string") {
+    return json({ error: "agent_slug_required" }, { status: 400 });
+  }
+  if (!body.input || typeof body.input !== "string") {
+    return json({ error: "input_required" }, { status: 400 });
+  }
+
+  // ── Load agent definition ─────────────────────────────────────────────
+  const { data: agent, error: agentErr } = await admin
+    .from("ai_agents")
+    .select("id, slug, name, system_prompt, model, temperature, max_steps, allowed_tools, tenant_id, is_active")
+    .eq("slug", body.agent_slug)
+    .maybeSingle();
+  if (agentErr || !agent) return json({ error: "agent_not_found" }, { status: 404 });
+  if (!agent.is_active) return json({ error: "agent_inactive" }, { status: 403 });
+  if (agent.tenant_id && body.tenant_id && agent.tenant_id !== body.tenant_id) {
+    return json({ error: "agent_tenant_mismatch" }, { status: 403 });
+  }
+
+  // ── Moderation ────────────────────────────────────────────────────────
+  const mod = moderatePrompt({ prompt: body.input });
+  if (!mod.allowed) {
+    return json({ error: "moderation_blocked", reason: mod.reason }, { status: 451 });
+  }
+
+  // ── Credit pre-check ──────────────────────────────────────────────────
+  const { data: balanceRow } = await admin
+    .from("ai_credits").select("balance").eq("user_id", userId).maybeSingle();
+  const balance = Number(balanceRow?.balance ?? 0);
+  if (balance < CREDIT_COST_PER_RUN) {
+    return json({ error: "credits_exhausted", balance, required: CREDIT_COST_PER_RUN }, { status: 402 });
+  }
+
+  // ── Insert run row ────────────────────────────────────────────────────
+  const runId = crypto.randomUUID();
+  const startedAt = Date.now();
+  await admin.from("ai_agent_runs").insert({
+    id: runId,
+    agent_id: agent.id,
+    user_id: userId,
+    tenant_id: body.tenant_id ?? agent.tenant_id ?? null,
+    status: "running",
+    input: { input: body.input, metadata: body.metadata ?? {} },
+    trace_id: traceCtx.traceId,
+  });
+
+  logger.info("agent_run_started", {
+    run_id: runId, agent_slug: agent.slug, model: agent.model,
+    allowed_tools: agent.allowed_tools, max_steps: agent.max_steps,
+  });
+
+  const gateway = createLovableAiGatewayProvider(apiKey);
+  const tools = buildAgentTools(agent.allowed_tools ?? [], {
+    admin, apiKey, userId, tenantId: body.tenant_id ?? agent.tenant_id ?? null,
+  });
+
+  let stepCounter = 0;
+  async function persistStep(step: StepResult<Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>>>) {
+    // Persist text output as a `text` step.
+    const rows: Array<Record<string, unknown>> = [];
+    if (step.text && step.text.trim().length > 0) {
+      rows.push({
+        run_id: runId,
+        step_number: ++stepCounter,
+        step_type: "text",
+        output: { text: step.text, finish_reason: step.finishReason },
+        tokens_in: step.usage?.promptTokens ?? null,
+        tokens_out: step.usage?.completionTokens ?? null,
+      });
+    }
+    for (const call of step.toolCalls ?? []) {
+      rows.push({
+        run_id: runId,
+        step_number: ++stepCounter,
+        step_type: "tool_call",
+        tool_name: call.toolName,
+        input: call.args ?? null,
+      });
+    }
+    for (const result of step.toolResults ?? []) {
+      rows.push({
+        run_id: runId,
+        step_number: ++stepCounter,
+        step_type: "tool_result",
+        tool_name: result.toolName,
+        output: (result as { result?: unknown }).result ?? null,
+      });
+    }
+    if (rows.length > 0) {
+      await admin.from("ai_agent_steps").insert(rows).then(() => undefined, () => undefined);
+    }
+  }
+
+  try {
+    const result = await generateText({
+      model: gateway(agent.model),
+      system: agent.system_prompt,
+      prompt: body.input,
+      tools,
+      temperature: Number(agent.temperature ?? 0.2),
+      stopWhen: stepCountIs(Math.max(1, Math.min(50, agent.max_steps ?? 10))),
+      onStepFinish: persistStep,
+    });
+
+    const durationMs = Date.now() - startedAt;
+    const tokensIn = result.usage?.promptTokens ?? null;
+    const tokensOut = result.usage?.completionTokens ?? null;
+
+    await admin.from("ai_agent_runs").update({
+      status: "completed",
+      output: { text: result.text, finish_reason: result.finishReason },
+      final_text: result.text,
+      steps_used: result.steps?.length ?? stepCounter,
+      tokens_in: tokensIn,
+      tokens_out: tokensOut,
+      cost_credits: CREDIT_COST_PER_RUN,
+      duration_ms: durationMs,
+    }).eq("id", runId);
+
+    await admin.rpc("debit_ai_credits", {
+      _user_id: userId,
+      _amount: CREDIT_COST_PER_RUN,
+      _reason: `ai.agent:${agent.slug}`,
+      _ref_id: runId,
+    }).then(() => undefined, (e) => logger.warn("credit_debit_failed", { error: String(e) }));
+
+    logger.info("agent_run_completed", { run_id: runId, duration_ms: durationMs, steps: result.steps?.length });
+
+    return json(
+      {
+        run_id: runId,
+        agent_slug: agent.slug,
+        final_text: result.text,
+        finish_reason: result.finishReason,
+        steps_used: result.steps?.length ?? stepCounter,
+        usage: result.usage,
+      },
+      {
+        headers: {
+          ...getLovableAiGatewayResponseHeaders(result.response?.headers),
+          "X-Request-Id": requestId,
+          "X-Agent-Run-Id": runId,
+        },
+      },
+    );
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    const durationMs = Date.now() - startedAt;
+    await admin.from("ai_agent_runs").update({
+      status: "failed",
+      error: message,
+      duration_ms: durationMs,
+      steps_used: stepCounter,
+    }).eq("id", runId);
+    await admin.from("ai_agent_steps").insert({
+      run_id: runId,
+      step_number: ++stepCounter,
+      step_type: "error",
+      output: { error: message },
+    }).then(() => undefined, () => undefined);
+    logger.error("agent_run_failed", { run_id: runId, error: message });
+    return json({ error: "agent_run_failed", run_id: runId, details: message }, { status: 502 });
+  }
+});

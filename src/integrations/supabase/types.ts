@@ -14,6 +14,178 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_agent_runs: {
+        Row: {
+          agent_id: string
+          cost_credits: number | null
+          created_at: string
+          duration_ms: number | null
+          error: string | null
+          final_text: string | null
+          id: string
+          input: Json
+          output: Json | null
+          status: string
+          steps_used: number
+          tenant_id: string | null
+          tokens_in: number | null
+          tokens_out: number | null
+          trace_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          agent_id: string
+          cost_credits?: number | null
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          final_text?: string | null
+          id?: string
+          input?: Json
+          output?: Json | null
+          status?: string
+          steps_used?: number
+          tenant_id?: string | null
+          tokens_in?: number | null
+          tokens_out?: number | null
+          trace_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          agent_id?: string
+          cost_credits?: number | null
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          final_text?: string | null
+          id?: string
+          input?: Json
+          output?: Json | null
+          status?: string
+          steps_used?: number
+          tenant_id?: string | null
+          tokens_in?: number | null
+          tokens_out?: number | null
+          trace_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_agent_runs_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "ai_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_agent_steps: {
+        Row: {
+          created_at: string
+          duration_ms: number | null
+          id: string
+          input: Json | null
+          output: Json | null
+          run_id: string
+          step_number: number
+          step_type: string
+          tokens_in: number | null
+          tokens_out: number | null
+          tool_name: string | null
+        }
+        Insert: {
+          created_at?: string
+          duration_ms?: number | null
+          id?: string
+          input?: Json | null
+          output?: Json | null
+          run_id: string
+          step_number: number
+          step_type: string
+          tokens_in?: number | null
+          tokens_out?: number | null
+          tool_name?: string | null
+        }
+        Update: {
+          created_at?: string
+          duration_ms?: number | null
+          id?: string
+          input?: Json | null
+          output?: Json | null
+          run_id?: string
+          step_number?: number
+          step_type?: string
+          tokens_in?: number | null
+          tokens_out?: number | null
+          tool_name?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_agent_steps_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_agent_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_agents: {
+        Row: {
+          allowed_tools: string[]
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          is_active: boolean
+          max_steps: number
+          metadata: Json
+          model: string
+          name: string
+          slug: string
+          system_prompt: string
+          temperature: number
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          allowed_tools?: string[]
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          max_steps?: number
+          metadata?: Json
+          model?: string
+          name: string
+          slug: string
+          system_prompt: string
+          temperature?: number
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          allowed_tools?: string[]
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          max_steps?: number
+          metadata?: Json
+          model?: string
+          name?: string
+          slug?: string
+          system_prompt?: string
+          temperature?: number
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ai_budget_usage: {
         Row: {
           credits_used: number
