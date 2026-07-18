@@ -22,6 +22,7 @@ import { resolveModelChain, isRetryableAiError } from "../_shared/ai/router.ts";
 import { enforceTenantBudget } from "../_shared/ai/budget.ts";
 import { resolveExperiment, type ExperimentAssignment } from "../_shared/ai/experiments.ts";
 import { retrieveContext, type RetrievedChunk } from "../_shared/ai/rag.ts";
+import { redactPii, type PiiFinding } from "../_shared/ai/redact.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -58,6 +59,15 @@ interface GatewayRequestBody {
     query?: string;
     top_k?: number;
     min_similarity?: number;
+  };
+  /** Wave J: PII guardrails. */
+  safety?: {
+    /** Redact PII in system+prompt/messages before sending upstream. Default true. */
+    redact_input?: boolean;
+    /** Redact PII in the model's response text before returning. Default false. */
+    redact_output?: boolean;
+    /** Reject the request when PII is detected. Default false. */
+    block_on_pii?: boolean;
   };
 }
 
@@ -218,6 +228,58 @@ Deno.serve(async (req) => {
     return json({ error: "moderation_blocked", reason: mod.reason }, { status: 451 });
   }
 
+  // ── Wave J: PII redaction guardrail ───────────────────────────────────
+  const safetyCfg = {
+    redact_input: body.safety?.redact_input ?? true,
+    redact_output: body.safety?.redact_output ?? false,
+    block_on_pii: body.safety?.block_on_pii ?? false,
+  };
+  const piiFindings: PiiFinding[] = [];
+  const scan = (s: string | undefined | null) => {
+    if (!s) return s;
+    const r = redactPii(s);
+    if (r.redacted) piiFindings.push(...r.findings);
+    return safetyCfg.redact_input ? r.text : s;
+  };
+  resolvedSystem = scan(resolvedSystem) ?? undefined;
+  resolvedPrompt = scan(resolvedPrompt) ?? undefined;
+  if (Array.isArray(body.messages)) {
+    body.messages = body.messages.map((m) => {
+      if (typeof m?.content === "string") {
+        return { ...m, content: scan(m.content) ?? "" } as UIMessage;
+      }
+      return m;
+    });
+  }
+  if (piiFindings.length > 0) {
+    const merged = new Map<string, PiiFinding>();
+    for (const f of piiFindings) {
+      const cur = merged.get(f.type);
+      if (cur) cur.count += f.count;
+      else merged.set(f.type, { ...f });
+    }
+    const summary = [...merged.values()];
+    // Fire-and-forget audit entry per finding type.
+    for (const f of summary) {
+      admin.from("ai_moderation_events").insert({
+        user_id: userId,
+        tool_slug: toolSlug,
+        reason: safetyCfg.block_on_pii ? "pii_blocked" : "pii_detected",
+        matched_rule: `pii.${f.type}`,
+        sample: f.sample ?? null,
+        severity: safetyCfg.block_on_pii ? "block" : "info",
+      }).then(() => undefined, () => undefined);
+    }
+    logger.info("pii_detected", { findings: summary, blocked: safetyCfg.block_on_pii });
+    if (safetyCfg.block_on_pii) {
+      return json(
+        { error: "pii_detected", findings: summary },
+        { status: 451 },
+      );
+    }
+  }
+
+
   // ── Semantic cache lookup (Wave C, generate-only) ─────────────────────
   // Cache keys are computed against the primary model of the routing chain
   // so a fallback response is never served on a subsequent primary-model hit.
@@ -312,6 +374,11 @@ Deno.serve(async (req) => {
             top_similarity: ragChunks[0]?.similarity ?? null,
           }
         : null,
+      safety: {
+        input_redacted: safetyCfg.redact_input && piiFindings.length > 0,
+        output_redaction: safetyCfg.redact_output,
+        pii_findings: piiFindings.map((f) => ({ type: f.type, count: f.count })),
+      },
       metadata: body.metadata ?? {},
     },
   }).then(() => undefined, (e) => logger.warn("ai_run_insert_failed", { error: String(e) }));
@@ -406,11 +473,12 @@ Deno.serve(async (req) => {
           ? { messages: await convertToModelMessages(body.messages!) }
           : { prompt: resolvedPrompt! }),
       });
+      const outText = safetyCfg.redact_output ? redactPii(result.text).text : result.text;
       await finalize("completed", {
         tokens_in: result.usage?.promptTokens,
         tokens_out: result.usage?.completionTokens,
         cost_credits: CREDIT_COST_PER_REQUEST,
-        output: { text: result.text, finish_reason: result.finishReason, attempts },
+        output: { text: outText, finish_reason: result.finishReason, attempts },
         model_used: modelId,
       });
       if (cacheKey) {
@@ -418,7 +486,7 @@ Deno.serve(async (req) => {
           admin,
           cacheKey,
           cacheLookup,
-          { text: result.text, finish_reason: result.finishReason },
+          { text: outText, finish_reason: result.finishReason },
           result.usage?.promptTokens ?? null,
           result.usage?.completionTokens ?? null,
         );
@@ -426,7 +494,7 @@ Deno.serve(async (req) => {
       return json(
         {
           ai_run_id: aiRunId,
-          text: result.text,
+          text: outText,
           usage: result.usage,
           finish_reason: result.finishReason,
           model: modelId,
