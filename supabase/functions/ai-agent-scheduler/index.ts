@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
 
   const { data: due, error } = await admin
     .from("ai_agent_schedules")
-    .select("id, agent_slug, cron_expression, input_template, tenant_id, next_run_at")
+    .select("id, agent_slug, cron_expression, input_template, tenant_id, next_run_at, created_by")
     .eq("is_active", true)
     .lte("next_run_at", now.toISOString())
     .limit(25);
