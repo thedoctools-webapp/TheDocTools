@@ -117,9 +117,17 @@ export default function AdminAlertWebhooks() {
   }
 
   async function toggle(row: Hook) {
+    // Wave AB | re-enabling a webhook clears the auto-disable audit trail
+    // and resets the consecutive-dead streak so it starts fresh.
+    const patch: Record<string, unknown> = { enabled: !row.enabled };
+    if (!row.enabled) {
+      patch.consecutive_dead = 0;
+      patch.disabled_reason = null;
+      patch.disabled_at = null;
+    }
     const { error } = await supabase
       .from("admin_alert_webhooks")
-      .update({ enabled: !row.enabled })
+      .update(patch)
       .eq("id", row.id);
     if (error) return toast.error(error.message);
     load();
