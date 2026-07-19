@@ -280,13 +280,24 @@ export default function AdminAlertWebhooks() {
               {rows.map((r) => (
                 <div key={r.id} className="flex items-center gap-3 rounded border p-3">
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-medium">{r.name}</span>
                       <Badge variant={r.kind === "slack" ? "default" : "secondary"}>{r.kind}</Badge>
                       <Badge variant="outline">{r.min_level}</Badge>
                       {!r.enabled && <Badge variant="destructive">disabled</Badge>}
+                      {(r.consecutive_dead ?? 0) > 0 && r.enabled && (
+                        <Badge variant="outline" title="Consecutive dead deliveries">
+                          streak {r.consecutive_dead}/{r.auto_disable_threshold ?? 5}
+                        </Badge>
+                      )}
                     </div>
                     <div className="truncate text-xs text-muted-foreground">{r.url}</div>
+                    {!r.enabled && r.disabled_reason && (
+                      <div className="text-xs text-destructive mt-1">
+                        {r.disabled_reason}
+                        {r.disabled_at ? ` | ${new Date(r.disabled_at).toLocaleString()}` : ""}
+                      </div>
+                    )}
                   </div>
                   <Button size="sm" variant="outline" onClick={() => test(r)}>Test</Button>
                   <Button size="sm" variant="outline" onClick={() => replayAllForHook(r.id, r.name)}>
