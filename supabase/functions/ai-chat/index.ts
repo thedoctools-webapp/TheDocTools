@@ -75,16 +75,35 @@ Deno.serve(async (req) => {
   const modelId = body.model ?? "google/gemini-2.5-flash";
   const model = gateway(modelId);
 
-  // Wave M | Lazy import PII redactor so the chat path degrades gracefully.
+  // Wave M/N | Lazy import PII redactor + streaming transform.
   const { redactPii } = await import("../_shared/ai/redact.ts");
+  const { piiRedactionTransform } = await import("../_shared/ai/stream-transform.ts");
 
   const result = streamText({
     model,
     system: SYSTEM_PROMPT,
     messages: await convertToModelMessages(body.messages),
+    // Wave N | Redact PII from live tokens before they reach the client.
+    experimental_transform: piiRedactionTransform({
+      windowChars: 160,
+      onFindings: (findings) => {
+        if (findings.length === 0) return;
+        const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
+        const rows = findings.map((f) => ({
+          user_id: userId,
+          tool_slug: "ai-chat",
+          reason: "pii_redacted_in_stream",
+          matched_rule: f.type,
+          sample: f.sample ?? null,
+          severity: "audit",
+        }));
+        admin.from("ai_moderation_events").insert(rows)
+          .then(() => undefined, () => undefined);
+      },
+    }),
     onFinish: async (event: { text?: string }) => {
       const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-      // Wave M | Audit assistant output for PII and log any findings.
+      // Wave M | Audit completed output for any PII that slipped past the window.
       try {
         const out = redactPii(event.text ?? "");
         if (out.findings.length > 0) {

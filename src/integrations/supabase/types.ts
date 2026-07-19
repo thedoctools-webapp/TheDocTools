@@ -77,6 +77,39 @@ export type Database = {
           },
         ]
       }
+      ai_agent_digest_log: {
+        Row: {
+          created_at: string
+          credits: number
+          digest_day: string
+          failed_runs: number
+          id: string
+          owner_id: string
+          tokens: number
+          total_runs: number
+        }
+        Insert: {
+          created_at?: string
+          credits?: number
+          digest_day: string
+          failed_runs?: number
+          id?: string
+          owner_id: string
+          tokens?: number
+          total_runs?: number
+        }
+        Update: {
+          created_at?: string
+          credits?: number
+          digest_day?: string
+          failed_runs?: number
+          id?: string
+          owner_id?: string
+          tokens?: number
+          total_runs?: number
+        }
+        Relationships: []
+      }
       ai_agent_runs: {
         Row: {
           agent_id: string
