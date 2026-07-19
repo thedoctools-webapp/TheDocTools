@@ -189,7 +189,11 @@ Deno.serve(async (req) => {
                   console.warn("alert_webhook_failed", h.id, errorMsg);
                 }
                 // Wave X | log delivery for admin visibility
+                // Wave Y | on failure schedule an exponential-backoff retry
                 try {
+                  const nextRetryAt = status === "failed"
+                    ? new Date(Date.now() + 60_000).toISOString() // first retry in 60s
+                    : null;
                   await supabase.from("admin_alert_webhook_deliveries").insert({
                     webhook_id: h.id,
                     group_id: notify!.groupId,
@@ -200,6 +204,11 @@ Deno.serve(async (req) => {
                     response_status: responseStatus,
                     error: errorMsg,
                     duration_ms: Date.now() - startedAt,
+                    attempt: 1,
+                    max_attempts: 5,
+                    next_retry_at: nextRetryAt,
+                    last_attempt_at: new Date().toISOString(),
+                    payload: status === "failed" ? payload : null,
                   });
                 } catch (err) {
                   console.warn("alert_delivery_log_failed", (err as Error).message);
