@@ -1,0 +1,207 @@
+// Wave W | /admin/alerts/webhooks - Slack / generic webhook fan-out targets
+// for critical error-group alerts. Admin-only via RLS + AdminRoute.
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { toast } from "sonner";
+
+type Hook = {
+  id: string;
+  name: string;
+  url: string;
+  kind: "slack" | "generic";
+  enabled: boolean;
+  min_level: "error" | "critical";
+  secret_header: string | null;
+  secret_value: string | null;
+  created_at: string;
+};
+
+const EMPTY = {
+  name: "",
+  url: "",
+  kind: "slack" as const,
+  enabled: true,
+  min_level: "critical" as const,
+  secret_header: "",
+  secret_value: "",
+};
+
+export default function AdminAlertWebhooks() {
+  const [rows, setRows] = useState<Hook[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [form, setForm] = useState(EMPTY);
+  const [saving, setSaving] = useState(false);
+
+  async function load() {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from("admin_alert_webhooks")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) toast.error(error.message);
+    else setRows((data ?? []) as Hook[]);
+    setLoading(false);
+  }
+
+  useEffect(() => { load(); }, []);
+
+  async function create() {
+    if (!form.name.trim() || !form.url.trim()) {
+      toast.error("Name and URL required");
+      return;
+    }
+    setSaving(true);
+    const { error } = await supabase.from("admin_alert_webhooks").insert({
+      name: form.name.trim(),
+      url: form.url.trim(),
+      kind: form.kind,
+      enabled: form.enabled,
+      min_level: form.min_level,
+      secret_header: form.secret_header.trim() || null,
+      secret_value: form.secret_value.trim() || null,
+    });
+    setSaving(false);
+    if (error) return toast.error(error.message);
+    toast.success("Webhook added");
+    setForm(EMPTY);
+    load();
+  }
+
+  async function toggle(row: Hook) {
+    const { error } = await supabase
+      .from("admin_alert_webhooks")
+      .update({ enabled: !row.enabled })
+      .eq("id", row.id);
+    if (error) return toast.error(error.message);
+    load();
+  }
+
+  async function remove(row: Hook) {
+    if (!confirm(`Delete webhook "${row.name}"?`)) return;
+    const { error } = await supabase.from("admin_alert_webhooks").delete().eq("id", row.id);
+    if (error) return toast.error(error.message);
+    toast.success("Deleted");
+    load();
+  }
+
+  async function test(row: Hook) {
+    try {
+      const payload = row.kind === "slack"
+        ? { text: `:white_check_mark: DocTools test alert from "${row.name}"` }
+        : { source: "doctools.alerts", kind: "test", message: `Test from "${row.name}"` };
+      const res = await fetch(row.url, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          ...(row.secret_header && row.secret_value
+            ? { [row.secret_header]: row.secret_value }
+            : {}),
+        },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) toast.success("Test delivered");
+      else toast.error(`Failed: HTTP ${res.status}`);
+    } catch (err) {
+      toast.error((err as Error).message);
+    }
+  }
+
+  return (
+    <div className="container mx-auto max-w-5xl p-6 space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold">Alert Webhooks</h1>
+        <p className="text-sm text-muted-foreground">
+          Fan out critical error-group alerts to Slack or a generic HTTPS endpoint.
+        </p>
+      </div>
+
+      <Card>
+        <CardHeader><CardTitle>Add destination</CardTitle></CardHeader>
+        <CardContent className="grid gap-3 md:grid-cols-2">
+          <div className="space-y-1">
+            <Label>Name</Label>
+            <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="On-call Slack" />
+          </div>
+          <div className="space-y-1">
+            <Label>URL</Label>
+            <Input value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://hooks.slack.com/services/..." />
+          </div>
+          <div className="space-y-1">
+            <Label>Kind</Label>
+            <Select value={form.kind} onValueChange={(v) => setForm({ ...form, kind: v as "slack" | "generic" })}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="slack">Slack (incoming webhook)</SelectItem>
+                <SelectItem value="generic">Generic JSON POST</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1">
+            <Label>Minimum level</Label>
+            <Select value={form.min_level} onValueChange={(v) => setForm({ ...form, min_level: v as "error" | "critical" })}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="critical">Critical only</SelectItem>
+                <SelectItem value="error">Error and above</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1">
+            <Label>Secret header (optional)</Label>
+            <Input value={form.secret_header} onChange={(e) => setForm({ ...form, secret_header: e.target.value })} placeholder="Authorization" />
+          </div>
+          <div className="space-y-1">
+            <Label>Secret value (optional)</Label>
+            <Input value={form.secret_value} onChange={(e) => setForm({ ...form, secret_value: e.target.value })} placeholder="Bearer ..." />
+          </div>
+          <div className="flex items-center gap-2">
+            <Switch checked={form.enabled} onCheckedChange={(v) => setForm({ ...form, enabled: v })} />
+            <Label>Enabled</Label>
+          </div>
+          <div className="md:col-span-2">
+            <Button onClick={create} disabled={saving}>{saving ? "Saving..." : "Add webhook"}</Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader><CardTitle>Destinations</CardTitle></CardHeader>
+        <CardContent>
+          {loading ? (
+            <div className="text-sm text-muted-foreground">Loading...</div>
+          ) : rows.length === 0 ? (
+            <div className="text-sm text-muted-foreground">No webhooks configured.</div>
+          ) : (
+            <div className="space-y-2">
+              {rows.map((r) => (
+                <div key={r.id} className="flex items-center gap-3 rounded border p-3">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium">{r.name}</span>
+                      <Badge variant={r.kind === "slack" ? "default" : "secondary"}>{r.kind}</Badge>
+                      <Badge variant="outline">{r.min_level}</Badge>
+                      {!r.enabled && <Badge variant="destructive">disabled</Badge>}
+                    </div>
+                    <div className="truncate text-xs text-muted-foreground">{r.url}</div>
+                  </div>
+                  <Button size="sm" variant="outline" onClick={() => test(r)}>Test</Button>
+                  <Button size="sm" variant="outline" onClick={() => toggle(r)}>
+                    {r.enabled ? "Disable" : "Enable"}
+                  </Button>
+                  <Button size="sm" variant="destructive" onClick={() => remove(r)}>Delete</Button>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
