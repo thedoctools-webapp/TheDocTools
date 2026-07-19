@@ -34,6 +34,9 @@ type Delivery = {
   error: string | null;
   duration_ms: number | null;
   created_at: string;
+  attempt: number | null;
+  max_attempts: number | null;
+  next_retry_at: string | null;
 };
 
 const EMPTY: {
@@ -259,8 +262,13 @@ export default function AdminAlertWebhooks() {
                     <span className="text-xs w-24">{d.level}</span>
                     <span className="text-xs w-24">{d.response_status ?? "-"}</span>
                     <span className="text-xs w-20">{d.duration_ms ? `${d.duration_ms}ms` : "-"}</span>
+                    <span className="text-xs w-16 text-muted-foreground">
+                      {d.attempt && d.max_attempts ? `${d.attempt}/${d.max_attempts}` : "-"}
+                    </span>
                     <span className="flex-1 truncate text-xs text-muted-foreground">
-                      {d.error ?? d.service ?? ""}
+                      {d.next_retry_at && d.status === "failed"
+                        ? `retry ${new Date(d.next_retry_at).toLocaleTimeString()}`
+                        : (d.error ?? d.service ?? "")}
                     </span>
                     <span className="text-xs text-muted-foreground">
                       {new Date(d.created_at).toLocaleString()}

@@ -16,39 +16,54 @@ export type Database = {
     Tables: {
       admin_alert_webhook_deliveries: {
         Row: {
+          attempt: number
           created_at: string
           duration_ms: number | null
           error: string | null
           group_id: string | null
           id: string
           kind: string
+          last_attempt_at: string | null
           level: string
+          max_attempts: number
+          next_retry_at: string | null
+          payload: Json | null
           response_status: number | null
           service: string | null
           status: string
           webhook_id: string
         }
         Insert: {
+          attempt?: number
           created_at?: string
           duration_ms?: number | null
           error?: string | null
           group_id?: string | null
           id?: string
           kind: string
+          last_attempt_at?: string | null
           level: string
+          max_attempts?: number
+          next_retry_at?: string | null
+          payload?: Json | null
           response_status?: number | null
           service?: string | null
           status: string
           webhook_id: string
         }
         Update: {
+          attempt?: number
           created_at?: string
           duration_ms?: number | null
           error?: string | null
           group_id?: string | null
           id?: string
           kind?: string
+          last_attempt_at?: string | null
           level?: string
+          max_attempts?: number
+          next_retry_at?: string | null
+          payload?: Json | null
           response_status?: number | null
           service?: string | null
           status?: string
