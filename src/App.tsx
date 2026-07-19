@@ -428,6 +428,7 @@ const AdminAiApprovals = lazy(() => import("./pages/admin/AdminAiApprovals"));
 const AdminAiSchedules = lazy(() => import("./pages/admin/AdminAiSchedules"));
 const AdminAiObservability = lazy(() => import("./pages/admin/AdminAiObservability"));
 const AdminErrorGroups = lazy(() => import("./pages/admin/AdminErrorGroups"));
+const AdminAiMemory = lazy(() => import("./pages/admin/AdminAiMemory"));
 const Agents = lazy(() => import("./pages/Agents"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const AdminDlq = lazy(() => import("./pages/admin/AdminDlq"));
@@ -1126,6 +1127,7 @@ const App = () => (
               <Route path="/admin/ai/schedules" element={<AdminRoute><AdminAiSchedules /></AdminRoute>} />
               <Route path="/admin/ai/observability" element={<AdminRoute><AdminAiObservability /></AdminRoute>} />
               <Route path="/admin/errors" element={<AdminRoute><AdminErrorGroups /></AdminRoute>} />
+              <Route path="/admin/ai/memory" element={<AdminRoute><AdminAiMemory /></AdminRoute>} />
               <Route path="/agents" element={<ProtectedRoute><Agents /></ProtectedRoute>} />
 
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
