@@ -182,6 +182,8 @@ export default function AdminAlertWebhooks() {
     if (error) return toast.error(error.message);
     toast.success(`Requeued ${data?.length ?? 0} for "${hookName}"`);
     loadDeliveries();
+  }
+
 
   return (
     <div className="container mx-auto max-w-5xl p-6 space-y-6">
