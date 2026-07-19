@@ -14,6 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_agent_approvals: {
+        Row: {
+          agent_id: string
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_notes: string | null
+          id: string
+          requested_by: string | null
+          run_id: string
+          status: string
+          tenant_id: string | null
+          tool_input: Json
+          tool_name: string
+          updated_at: string
+        }
+        Insert: {
+          agent_id: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_notes?: string | null
+          id?: string
+          requested_by?: string | null
+          run_id: string
+          status?: string
+          tenant_id?: string | null
+          tool_input?: Json
+          tool_name: string
+          updated_at?: string
+        }
+        Update: {
+          agent_id?: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_notes?: string | null
+          id?: string
+          requested_by?: string | null
+          run_id?: string
+          status?: string
+          tenant_id?: string | null
+          tool_input?: Json
+          tool_name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_agent_approvals_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "ai_agents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_agent_approvals_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_agent_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_agent_runs: {
         Row: {
           agent_id: string
@@ -82,6 +145,57 @@ export type Database = {
           },
         ]
       }
+      ai_agent_schedules: {
+        Row: {
+          agent_slug: string
+          created_at: string
+          created_by: string | null
+          cron_expression: string
+          id: string
+          input_template: string
+          is_active: boolean
+          last_run_at: string | null
+          last_run_id: string | null
+          last_status: string | null
+          name: string
+          next_run_at: string
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          agent_slug: string
+          created_at?: string
+          created_by?: string | null
+          cron_expression: string
+          id?: string
+          input_template: string
+          is_active?: boolean
+          last_run_at?: string | null
+          last_run_id?: string | null
+          last_status?: string | null
+          name: string
+          next_run_at?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          agent_slug?: string
+          created_at?: string
+          created_by?: string | null
+          cron_expression?: string
+          id?: string
+          input_template?: string
+          is_active?: boolean
+          last_run_at?: string | null
+          last_run_id?: string | null
+          last_status?: string | null
+          name?: string
+          next_run_at?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ai_agent_steps: {
         Row: {
           created_at: string
@@ -135,6 +249,7 @@ export type Database = {
       ai_agents: {
         Row: {
           allowed_tools: string[]
+          approval_required_tools: string[]
           created_at: string
           created_by: string | null
           description: string | null
@@ -152,6 +267,7 @@ export type Database = {
         }
         Insert: {
           allowed_tools?: string[]
+          approval_required_tools?: string[]
           created_at?: string
           created_by?: string | null
           description?: string | null
@@ -169,6 +285,7 @@ export type Database = {
         }
         Update: {
           allowed_tools?: string[]
+          approval_required_tools?: string[]
           created_at?: string
           created_by?: string | null
           description?: string | null

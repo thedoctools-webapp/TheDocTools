@@ -15,6 +15,8 @@ import { createOtelLogger, parseTraceparent } from "../_shared/logger.ts";
 import { buildAgentTools } from "../_shared/ai/agent-tools.ts";
 import { buildMcpAgentTools, type McpServerRow } from "../_shared/ai/mcp.ts";
 import { moderatePrompt } from "../_shared/ai/moderation.ts";
+import { redactPii } from "../_shared/ai/redact.ts";
+import { wrapToolWithApproval, isApprovalPending } from "../_shared/ai/approval.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -59,12 +61,22 @@ Deno.serve(async (req) => {
   const apiKey = Deno.env.get("LOVABLE_API_KEY");
   if (!apiKey) return json({ error: "missing_lovable_api_key" }, { status: 500 });
 
-  const authHeader = req.headers.get("Authorization");
-  if (!authHeader?.startsWith("Bearer ")) return json({ error: "unauthorized" }, { status: 401 });
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-  const { data: authData, error: authErr } = await admin.auth.getUser(authHeader.slice(7));
-  if (authErr || !authData.user) return json({ error: "unauthorized" }, { status: 401 });
-  const userId = authData.user.id;
+  let userId: string;
+  const internalKey = req.headers.get("x-internal-invoker");
+  if (internalKey && internalKey === SERVICE_ROLE) {
+    // Trusted server-to-server call (scheduler). user_id must be in body.
+    const preview = await req.clone().json().catch(() => ({} as Record<string, unknown>));
+    const uid = (preview as { user_id?: string }).user_id;
+    if (!uid) return json({ error: "user_id_required_for_internal" }, { status: 400 });
+    userId = uid;
+  } else {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) return json({ error: "unauthorized" }, { status: 401 });
+    const { data: authData, error: authErr } = await admin.auth.getUser(authHeader.slice(7));
+    if (authErr || !authData.user) return json({ error: "unauthorized" }, { status: 401 });
+    userId = authData.user.id;
+  }
 
   let body: AgentRunRequest;
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, { status: 400 }); }
@@ -79,7 +91,7 @@ Deno.serve(async (req) => {
   // ── Load agent definition ─────────────────────────────────────────────
   const { data: agent, error: agentErr } = await admin
     .from("ai_agents")
-    .select("id, slug, name, system_prompt, model, temperature, max_steps, allowed_tools, tenant_id, is_active")
+    .select("id, slug, name, system_prompt, model, temperature, max_steps, allowed_tools, approval_required_tools, tenant_id, is_active")
     .eq("slug", body.agent_slug)
     .maybeSingle();
   if (agentErr || !agent) return json({ error: "agent_not_found" }, { status: 404 });
@@ -145,10 +157,21 @@ Deno.serve(async (req) => {
   if (mcp.connected.length > 0) {
     logger.info("mcp_connected", { connected: mcp.connected });
   }
-  const tools: Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>> = {
+  const combinedTools: Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>> = {
     ...builtInTools,
     ...mcp.tools,
   };
+
+  // Wave L | Wrap approval-gated tools before handing them to the model.
+  const approvalList = new Set<string>(agent.approval_required_tools ?? []);
+  const tools: Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>> = {};
+  for (const [name, t] of Object.entries(combinedTools)) {
+    tools[name] = approvalList.has(name)
+      ? wrapToolWithApproval(name, t, {
+          admin, runId, agentId: agent.id, userId, tenantId: runTenantId,
+        })
+      : t;
+  }
 
   let stepCounter = 0;
   async function persistStep(step: StepResult<Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>>>) {
@@ -202,10 +225,17 @@ Deno.serve(async (req) => {
     const tokensIn = result.usage?.promptTokens ?? null;
     const tokensOut = result.usage?.completionTokens ?? null;
 
+    // Wave L | Output-side PII redaction before persistence.
+    const outSafety = redactPii(result.text ?? "");
+    const safeText = outSafety.text;
+    if (outSafety.findings.length > 0) {
+      logger.warn("output_pii_redacted", { run_id: runId, findings: outSafety.findings });
+    }
+
     await admin.from("ai_agent_runs").update({
       status: "completed",
-      output: { text: result.text, finish_reason: result.finishReason },
-      final_text: result.text,
+      output: { text: safeText, finish_reason: result.finishReason, pii_findings: outSafety.findings },
+      final_text: safeText,
       steps_used: result.steps?.length ?? stepCounter,
       tokens_in: tokensIn,
       tokens_out: tokensOut,
@@ -226,10 +256,11 @@ Deno.serve(async (req) => {
       {
         run_id: runId,
         agent_slug: agent.slug,
-        final_text: result.text,
+        final_text: safeText,
         finish_reason: result.finishReason,
         steps_used: result.steps?.length ?? stepCounter,
         usage: result.usage,
+        pii_findings: outSafety.findings,
       },
       {
         headers: {
@@ -242,6 +273,22 @@ Deno.serve(async (req) => {
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     const durationMs = Date.now() - startedAt;
+
+    // Wave L | Approval pending is a graceful pause, not a failure.
+    if (isApprovalPending(err)) {
+      await admin.from("ai_agent_runs").update({
+        status: "awaiting_approval",
+        error: null,
+        duration_ms: durationMs,
+        steps_used: stepCounter,
+      }).eq("id", runId);
+      logger.info("agent_run_paused_for_approval", { run_id: runId });
+      return json(
+        { run_id: runId, agent_slug: agent.slug, status: "awaiting_approval" },
+        { status: 202, headers: { "X-Request-Id": requestId, "X-Agent-Run-Id": runId } },
+      );
+    }
+
     await admin.from("ai_agent_runs").update({
       status: "failed",
       error: message,
