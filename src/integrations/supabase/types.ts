@@ -81,8 +81,12 @@ export type Database = {
       }
       admin_alert_webhooks: {
         Row: {
+          auto_disable_threshold: number
+          consecutive_dead: number
           created_at: string
           created_by: string | null
+          disabled_at: string | null
+          disabled_reason: string | null
           enabled: boolean
           id: string
           kind: string
@@ -94,8 +98,12 @@ export type Database = {
           url: string
         }
         Insert: {
+          auto_disable_threshold?: number
+          consecutive_dead?: number
           created_at?: string
           created_by?: string | null
+          disabled_at?: string | null
+          disabled_reason?: string | null
           enabled?: boolean
           id?: string
           kind?: string
@@ -107,8 +115,12 @@ export type Database = {
           url: string
         }
         Update: {
+          auto_disable_threshold?: number
+          consecutive_dead?: number
           created_at?: string
           created_by?: string | null
+          disabled_at?: string | null
+          disabled_reason?: string | null
           enabled?: boolean
           id?: string
           kind?: string

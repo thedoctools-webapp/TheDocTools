@@ -21,6 +21,10 @@ type Hook = {
   secret_header: string | null;
   secret_value: string | null;
   created_at: string;
+  auto_disable_threshold: number | null;
+  consecutive_dead: number | null;
+  disabled_reason: string | null;
+  disabled_at: string | null;
 };
 
 type Delivery = {
@@ -47,6 +51,7 @@ const EMPTY: {
   min_level: "error" | "critical";
   secret_header: string;
   secret_value: string;
+  auto_disable_threshold: number;
 } = {
   name: "",
   url: "",
@@ -55,6 +60,7 @@ const EMPTY: {
   min_level: "critical",
   secret_header: "",
   secret_value: "",
+  auto_disable_threshold: 5,
 };
 
 export default function AdminAlertWebhooks() {
@@ -104,6 +110,7 @@ export default function AdminAlertWebhooks() {
       min_level: form.min_level,
       secret_header: form.secret_header.trim() || null,
       secret_value: form.secret_value.trim() || null,
+      auto_disable_threshold: Math.max(0, form.auto_disable_threshold | 0),
     });
     setSaving(false);
     if (error) return toast.error(error.message);
@@ -113,9 +120,17 @@ export default function AdminAlertWebhooks() {
   }
 
   async function toggle(row: Hook) {
+    // Wave AB | re-enabling a webhook clears the auto-disable audit trail
+    // and resets the consecutive-dead streak so it starts fresh.
+    const patch: Record<string, unknown> = { enabled: !row.enabled };
+    if (!row.enabled) {
+      patch.consecutive_dead = 0;
+      patch.disabled_reason = null;
+      patch.disabled_at = null;
+    }
     const { error } = await supabase
       .from("admin_alert_webhooks")
-      .update({ enabled: !row.enabled })
+      .update(patch)
       .eq("id", row.id);
     if (error) return toast.error(error.message);
     load();
@@ -233,6 +248,16 @@ export default function AdminAlertWebhooks() {
             <Label>Secret value (optional)</Label>
             <Input value={form.secret_value} onChange={(e) => setForm({ ...form, secret_value: e.target.value })} placeholder="Bearer ..." />
           </div>
+          <div className="space-y-1">
+            <Label>Auto-disable after N consecutive dead deliveries</Label>
+            <Input
+              type="number"
+              min={0}
+              value={form.auto_disable_threshold}
+              onChange={(e) => setForm({ ...form, auto_disable_threshold: Number(e.target.value) || 0 })}
+              placeholder="5 (0 to disable)"
+            />
+          </div>
           <div className="flex items-center gap-2">
             <Switch checked={form.enabled} onCheckedChange={(v) => setForm({ ...form, enabled: v })} />
             <Label>Enabled</Label>
@@ -255,13 +280,24 @@ export default function AdminAlertWebhooks() {
               {rows.map((r) => (
                 <div key={r.id} className="flex items-center gap-3 rounded border p-3">
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-medium">{r.name}</span>
                       <Badge variant={r.kind === "slack" ? "default" : "secondary"}>{r.kind}</Badge>
                       <Badge variant="outline">{r.min_level}</Badge>
                       {!r.enabled && <Badge variant="destructive">disabled</Badge>}
+                      {(r.consecutive_dead ?? 0) > 0 && r.enabled && (
+                        <Badge variant="outline" title="Consecutive dead deliveries">
+                          streak {r.consecutive_dead}/{r.auto_disable_threshold ?? 5}
+                        </Badge>
+                      )}
                     </div>
                     <div className="truncate text-xs text-muted-foreground">{r.url}</div>
+                    {!r.enabled && r.disabled_reason && (
+                      <div className="text-xs text-destructive mt-1">
+                        {r.disabled_reason}
+                        {r.disabled_at ? ` | ${new Date(r.disabled_at).toLocaleString()}` : ""}
+                      </div>
+                    )}
                   </div>
                   <Button size="sm" variant="outline" onClick={() => test(r)}>Test</Button>
                   <Button size="sm" variant="outline" onClick={() => replayAllForHook(r.id, r.name)}>
