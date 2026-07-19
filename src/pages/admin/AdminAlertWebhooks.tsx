@@ -23,6 +23,19 @@ type Hook = {
   created_at: string;
 };
 
+type Delivery = {
+  id: string;
+  webhook_id: string;
+  service: string | null;
+  kind: string;
+  level: string;
+  status: string;
+  response_status: number | null;
+  error: string | null;
+  duration_ms: number | null;
+  created_at: string;
+};
+
 const EMPTY: {
   name: string;
   url: string;
