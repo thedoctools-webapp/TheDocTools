@@ -64,9 +64,21 @@ Deno.serve(async (req) => {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) return json({ error: "unauthorized" }, { status: 401 });
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-  const { data: authData, error: authErr } = await admin.auth.getUser(authHeader.slice(7));
-  if (authErr || !authData.user) return json({ error: "unauthorized" }, { status: 401 });
-  const userId = authData.user.id;
+  let userId: string;
+  const internalKey = req.headers.get("x-internal-invoker");
+  if (internalKey && internalKey === SERVICE_ROLE) {
+    // Trusted server-to-server call (scheduler). user_id must be in body.
+    const preview = await req.clone().json().catch(() => ({} as Record<string, unknown>));
+    const uid = (preview as { user_id?: string }).user_id;
+    if (!uid) return json({ error: "user_id_required_for_internal" }, { status: 400 });
+    userId = uid;
+  } else {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) return json({ error: "unauthorized" }, { status: 401 });
+    const { data: authData, error: authErr } = await admin.auth.getUser(authHeader.slice(7));
+    if (authErr || !authData.user) return json({ error: "unauthorized" }, { status: 401 });
+    userId = authData.user.id;
+  }
 
   let body: AgentRunRequest;
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, { status: 400 }); }
