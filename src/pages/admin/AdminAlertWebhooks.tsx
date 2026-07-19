@@ -23,6 +23,19 @@ type Hook = {
   created_at: string;
 };
 
+type Delivery = {
+  id: string;
+  webhook_id: string;
+  service: string | null;
+  kind: string;
+  level: string;
+  status: string;
+  response_status: number | null;
+  error: string | null;
+  duration_ms: number | null;
+  created_at: string;
+};
+
 const EMPTY: {
   name: string;
   url: string;
@@ -46,6 +59,8 @@ export default function AdminAlertWebhooks() {
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
+  const [deliveries, setDeliveries] = useState<Delivery[]>([]);
+  const [loadingDeliveries, setLoadingDeliveries] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -58,7 +73,19 @@ export default function AdminAlertWebhooks() {
     setLoading(false);
   }
 
-  useEffect(() => { load(); }, []);
+  async function loadDeliveries() {
+    setLoadingDeliveries(true);
+    const { data, error } = await supabase
+      .from("admin_alert_webhook_deliveries")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (error) toast.error(error.message);
+    else setDeliveries((data ?? []) as Delivery[]);
+    setLoadingDeliveries(false);
+  }
+
+  useEffect(() => { load(); loadDeliveries(); }, []);
 
   async function create() {
     if (!form.name.trim() || !form.url.trim()) {
@@ -206,6 +233,41 @@ export default function AdminAlertWebhooks() {
                   <Button size="sm" variant="destructive" onClick={() => remove(r)}>Delete</Button>
                 </div>
               ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <CardTitle>Recent deliveries</CardTitle>
+          <Button size="sm" variant="outline" onClick={loadDeliveries} disabled={loadingDeliveries}>
+            {loadingDeliveries ? "Loading..." : "Refresh"}
+          </Button>
+        </CardHeader>
+        <CardContent>
+          {deliveries.length === 0 ? (
+            <div className="text-sm text-muted-foreground">No deliveries yet.</div>
+          ) : (
+            <div className="space-y-1 text-sm">
+              {deliveries.map((d) => {
+                const hook = rows.find((r) => r.id === d.webhook_id);
+                return (
+                  <div key={d.id} className="flex items-center gap-3 rounded border px-3 py-2">
+                    <Badge variant={d.status === "ok" ? "default" : "destructive"}>{d.status}</Badge>
+                    <span className="text-xs text-muted-foreground w-40 truncate">{hook?.name ?? d.webhook_id.slice(0, 8)}</span>
+                    <span className="text-xs w-24">{d.level}</span>
+                    <span className="text-xs w-24">{d.response_status ?? "-"}</span>
+                    <span className="text-xs w-20">{d.duration_ms ? `${d.duration_ms}ms` : "-"}</span>
+                    <span className="flex-1 truncate text-xs text-muted-foreground">
+                      {d.error ?? d.service ?? ""}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {new Date(d.created_at).toLocaleString()}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           )}
         </CardContent>

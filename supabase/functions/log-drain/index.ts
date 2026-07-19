@@ -162,8 +162,12 @@ Deno.serve(async (req) => {
                   : { source: "doctools.alerts", kind: notify!.kind, level: r.level,
                       service: notify!.service, message: notify!.message,
                       group_id: notify!.groupId, link: "/admin/errors" };
+                const startedAt = Date.now();
+                let status: string = "ok";
+                let responseStatus: number | null = null;
+                let errorMsg: string | null = null;
                 try {
-                  await fetch(h.url, {
+                  const res = await fetch(h.url, {
                     method: "POST",
                     headers: {
                       "content-type": "application/json",
@@ -174,8 +178,31 @@ Deno.serve(async (req) => {
                     body: JSON.stringify(payload),
                     signal: controller.signal,
                   }).finally(() => clearTimeout(t));
+                  responseStatus = res.status;
+                  if (!res.ok) {
+                    status = "failed";
+                    errorMsg = `HTTP ${res.status}`;
+                  }
                 } catch (err) {
-                  console.warn("alert_webhook_failed", h.id, (err as Error).message);
+                  status = "failed";
+                  errorMsg = (err as Error).message;
+                  console.warn("alert_webhook_failed", h.id, errorMsg);
+                }
+                // Wave X | log delivery for admin visibility
+                try {
+                  await supabase.from("admin_alert_webhook_deliveries").insert({
+                    webhook_id: h.id,
+                    group_id: notify!.groupId,
+                    service: notify!.service,
+                    kind: notify!.kind,
+                    level: r.level,
+                    status,
+                    response_status: responseStatus,
+                    error: errorMsg,
+                    duration_ms: Date.now() - startedAt,
+                  });
+                } catch (err) {
+                  console.warn("alert_delivery_log_failed", (err as Error).message);
                 }
               }));
             } catch (err) {
