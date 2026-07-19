@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_alert_webhook_deliveries: {
+        Row: {
+          created_at: string
+          duration_ms: number | null
+          error: string | null
+          group_id: string | null
+          id: string
+          kind: string
+          level: string
+          response_status: number | null
+          service: string | null
+          status: string
+          webhook_id: string
+        }
+        Insert: {
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          group_id?: string | null
+          id?: string
+          kind: string
+          level: string
+          response_status?: number | null
+          service?: string | null
+          status: string
+          webhook_id: string
+        }
+        Update: {
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          group_id?: string | null
+          id?: string
+          kind?: string
+          level?: string
+          response_status?: number | null
+          service?: string | null
+          status?: string
+          webhook_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_alert_webhook_deliveries_webhook_id_fkey"
+            columns: ["webhook_id"]
+            isOneToOne: false
+            referencedRelation: "admin_alert_webhooks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       admin_alert_webhooks: {
         Row: {
           created_at: string
