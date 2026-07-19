@@ -110,6 +110,50 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_agent_memory: {
+        Row: {
+          agent_id: string
+          created_at: string
+          id: string
+          importance: number
+          last_accessed_at: string
+          memory_key: string
+          memory_value: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          agent_id: string
+          created_at?: string
+          id?: string
+          importance?: number
+          last_accessed_at?: string
+          memory_key: string
+          memory_value: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          agent_id?: string
+          created_at?: string
+          id?: string
+          importance?: number
+          last_accessed_at?: string
+          memory_key?: string
+          memory_value?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_agent_memory_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "ai_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_agent_runs: {
         Row: {
           agent_id: string
@@ -4253,6 +4297,48 @@ export type Database = {
           resolved_from?: string
           resolver?: string | null
           value?: Json | null
+        }
+        Relationships: []
+      }
+      error_groups: {
+        Row: {
+          created_at: string
+          event_count: number
+          fingerprint: string
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          level: string
+          message: string
+          resolved_at: string | null
+          sample: Json | null
+          service: string | null
+        }
+        Insert: {
+          created_at?: string
+          event_count?: number
+          fingerprint: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          level?: string
+          message: string
+          resolved_at?: string | null
+          sample?: Json | null
+          service?: string | null
+        }
+        Update: {
+          created_at?: string
+          event_count?: number
+          fingerprint?: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          level?: string
+          message?: string
+          resolved_at?: string | null
+          sample?: Json | null
+          service?: string | null
         }
         Relationships: []
       }
