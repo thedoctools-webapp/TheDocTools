@@ -61,6 +61,53 @@ Deno.serve(async (req) => {
 
     if (rows.length) await supabase.from("service_logs").insert(rows);
 
+    // Wave O | Sentry-style error grouping: fingerprint error/critical rows
+    // and roll them up into public.error_groups so admins can triage without
+    // scanning raw log lines.
+    const errorRows = rows.filter((r) => r.level === "error" || r.level === "critical");
+    if (errorRows.length > 0) {
+      for (const r of errorRows) {
+        try {
+          const normalized = r.message
+            .replace(/0x[0-9a-f]+/gi, "0x*")
+            .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "<uuid>")
+            .replace(/\b\d{3,}\b/g, "<n>")
+            .slice(0, 240);
+          const fpSource = `${r.name}::${normalized}`;
+          const buf = new TextEncoder().encode(fpSource);
+          const hash = await crypto.subtle.digest("SHA-256", buf);
+          const fingerprint = Array.from(new Uint8Array(hash))
+            .slice(0, 12)
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+
+          const { data: existing } = await supabase
+            .from("error_groups")
+            .select("id, event_count")
+            .eq("fingerprint", fingerprint)
+            .maybeSingle();
+
+          if (existing) {
+            await supabase.from("error_groups").update({
+              event_count: (existing.event_count ?? 0) + 1,
+              last_seen_at: new Date().toISOString(),
+              resolved_at: null,
+            }).eq("id", existing.id);
+          } else {
+            await supabase.from("error_groups").insert({
+              fingerprint,
+              service: r.name,
+              message: r.message,
+              level: r.level,
+              sample: r.meta as Record<string, unknown>,
+            });
+          }
+        } catch (err) {
+          console.warn("error_group_upsert_failed", (err as Error).message);
+        }
+      }
+    }
+
     // Fan out to an external observability sink (Better Stack / Datadog /
     // Grafana Loki HTTP push / generic webhook). Failures are logged but
     // never surfaced — the primary write already succeeded.

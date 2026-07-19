@@ -135,8 +135,33 @@ Deno.serve(async (req) => {
   const gateway = createLovableAiGatewayProvider(apiKey);
   const runTenantId = body.tenant_id ?? agent.tenant_id ?? null;
   const builtInTools = buildAgentTools(agent.allowed_tools ?? [], {
-    admin, apiKey, userId, tenantId: runTenantId,
+    admin, apiKey, userId, tenantId: runTenantId, agentId: agent.id,
   });
+
+  // ── Wave O | Load durable agent memory for (agent, user) ─────────────
+  let memoryPreamble = "";
+  try {
+    const { data: mem } = await admin
+      .from("ai_agent_memory")
+      .select("memory_key, memory_value, importance")
+      .eq("agent_id", agent.id)
+      .eq("user_id", userId)
+      .order("importance", { ascending: false })
+      .order("last_accessed_at", { ascending: false })
+      .limit(20);
+    if (mem && mem.length > 0) {
+      memoryPreamble = "\n\nKnown facts about this user (from prior conversations):\n" +
+        mem.map((m) => `- ${m.memory_key}: ${m.memory_value}`).join("\n");
+      // Touch access timestamps (fire-and-forget).
+      admin.from("ai_agent_memory")
+        .update({ last_accessed_at: new Date().toISOString() })
+        .eq("agent_id", agent.id)
+        .eq("user_id", userId)
+        .then(() => undefined, () => undefined);
+    }
+  } catch (err) {
+    logger.warn("agent_memory_load_failed", { error: String(err) });
+  }
 
   // ── Wave K | Federate external MCP servers (tenant-scoped + globals) ──
   let mcpServers: McpServerRow[] = [];
@@ -213,7 +238,7 @@ Deno.serve(async (req) => {
   try {
     const result = await generateText({
       model: gateway(agent.model),
-      system: agent.system_prompt,
+      system: (agent.system_prompt ?? "") + memoryPreamble,
       prompt: body.input,
       tools,
       temperature: Number(agent.temperature ?? 0.2),
