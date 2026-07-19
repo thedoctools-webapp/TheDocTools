@@ -289,6 +289,11 @@ export default function AdminAlertWebhooks() {
                     <span className="text-xs text-muted-foreground">
                       {new Date(d.created_at).toLocaleString()}
                     </span>
+                    {(d.status === "failed" || d.status === "dead") && (
+                      <Button size="sm" variant="outline" onClick={() => replay(d)}>
+                        Replay
+                      </Button>
+                    )}
                   </div>
                 );
               })}
