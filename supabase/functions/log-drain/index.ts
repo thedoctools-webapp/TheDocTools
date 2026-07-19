@@ -83,24 +83,56 @@ Deno.serve(async (req) => {
 
           const { data: existing } = await supabase
             .from("error_groups")
-            .select("id, event_count")
+            .select("id, event_count, resolved_at")
             .eq("fingerprint", fingerprint)
             .maybeSingle();
 
+          // Wave S | notify admins on new error groups or reopens after resolve
+          let notify: { kind: "new" | "reopen"; groupId: string; message: string; service: string } | null = null;
+
           if (existing) {
+            const wasResolved = !!existing.resolved_at;
             await supabase.from("error_groups").update({
               event_count: (existing.event_count ?? 0) + 1,
               last_seen_at: new Date().toISOString(),
               resolved_at: null,
             }).eq("id", existing.id);
+            if (wasResolved) {
+              notify = { kind: "reopen", groupId: existing.id, message: r.message, service: r.name };
+            }
           } else {
-            await supabase.from("error_groups").insert({
+            const { data: inserted } = await supabase.from("error_groups").insert({
               fingerprint,
               service: r.name,
               message: r.message,
               level: r.level,
               sample: r.meta as Record<string, unknown>,
-            });
+            }).select("id").maybeSingle();
+            if (inserted?.id) {
+              notify = { kind: "new", groupId: inserted.id, message: r.message, service: r.name };
+            }
+          }
+
+          if (notify && r.level === "critical") {
+            try {
+              const { data: admins } = await supabase
+                .from("user_roles")
+                .select("user_id")
+                .eq("role", "admin");
+              const rows = (admins ?? []).map((a: { user_id: string }) => ({
+                user_id: a.user_id,
+                type: notify!.kind === "new" ? "error_group_new" : "error_group_reopened",
+                title: notify!.kind === "new"
+                  ? `New critical error: ${notify!.service}`
+                  : `Error reopened: ${notify!.service}`,
+                body: notify!.message.slice(0, 240),
+                link: "/admin/errors",
+                payload: { group_id: notify!.groupId, service: notify!.service },
+              }));
+              if (rows.length) await supabase.from("notifications").insert(rows);
+            } catch (err) {
+              console.warn("error_group_notify_failed", (err as Error).message);
+            }
           }
         } catch (err) {
           console.warn("error_group_upsert_failed", (err as Error).message);
