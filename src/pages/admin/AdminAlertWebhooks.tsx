@@ -21,6 +21,10 @@ type Hook = {
   secret_header: string | null;
   secret_value: string | null;
   created_at: string;
+  auto_disable_threshold: number | null;
+  consecutive_dead: number | null;
+  disabled_reason: string | null;
+  disabled_at: string | null;
 };
 
 type Delivery = {
