@@ -1,0 +1,6 @@
+
+ALTER TABLE public.admin_alert_webhooks
+  ADD COLUMN IF NOT EXISTS auto_disable_threshold INTEGER NOT NULL DEFAULT 5,
+  ADD COLUMN IF NOT EXISTS consecutive_dead INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS disabled_reason TEXT,
+  ADD COLUMN IF NOT EXISTS disabled_at TIMESTAMPTZ;
