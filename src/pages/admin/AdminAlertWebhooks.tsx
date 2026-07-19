@@ -59,6 +59,8 @@ export default function AdminAlertWebhooks() {
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
+  const [deliveries, setDeliveries] = useState<Delivery[]>([]);
+  const [loadingDeliveries, setLoadingDeliveries] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -71,7 +73,19 @@ export default function AdminAlertWebhooks() {
     setLoading(false);
   }
 
-  useEffect(() => { load(); }, []);
+  async function loadDeliveries() {
+    setLoadingDeliveries(true);
+    const { data, error } = await supabase
+      .from("admin_alert_webhook_deliveries")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (error) toast.error(error.message);
+    else setDeliveries((data ?? []) as Delivery[]);
+    setLoadingDeliveries(false);
+  }
+
+  useEffect(() => { load(); loadDeliveries(); }, []);
 
   async function create() {
     if (!form.name.trim() || !form.url.trim()) {
