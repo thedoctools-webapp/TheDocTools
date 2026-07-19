@@ -74,24 +74,27 @@ Deno.serve(async (req) => {
     let lastStatus = "invoked";
     let runId: string | null = null;
     try {
-      const resp = await fetch(`${SUPABASE_URL}/functions/v1/ai-agent-run`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": ANON_KEY,
-          "Authorization": `Bearer ${ANON_KEY}`,
-          "x-scheduler": "1",
-        },
-        body: JSON.stringify({
-          agent_slug: s.agent_slug,
-          input: s.input_template,
-          tenant_id: s.tenant_id,
-          metadata: { scheduled: true, schedule_id: s.id },
-        }),
-      });
-      const payload = await resp.json().catch(() => ({}));
-      runId = (payload && (payload.run_id ?? null)) as string | null;
-      lastStatus = resp.ok ? "invoked" : `error_${resp.status}`;
+      if (!s.created_by) {
+        lastStatus = "skipped_no_creator";
+      } else {
+        const resp = await fetch(`${SUPABASE_URL}/functions/v1/ai-agent-run`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-internal-invoker": SERVICE_ROLE,
+          },
+          body: JSON.stringify({
+            agent_slug: s.agent_slug,
+            input: s.input_template,
+            tenant_id: s.tenant_id,
+            user_id: s.created_by,
+            metadata: { scheduled: true, schedule_id: s.id },
+          }),
+        });
+        const payload = await resp.json().catch(() => ({}));
+        runId = (payload && (payload.run_id ?? null)) as string | null;
+        lastStatus = resp.ok || resp.status === 202 ? "invoked" : `error_${resp.status}`;
+      }
     } catch (e) {
       lastStatus = `error:${e instanceof Error ? e.message : String(e)}`;
     }
