@@ -133,6 +133,54 @@ Deno.serve(async (req) => {
             } catch (err) {
               console.warn("error_group_notify_failed", (err as Error).message);
             }
+
+            // Wave W | fan out to registered Slack / generic webhooks so on-call
+            // engineers get pinged outside the app. Failures are logged; the
+            // primary in-app notification is already written above.
+            try {
+              const { data: hooks } = await supabase
+                .from("admin_alert_webhooks")
+                .select("id,url,kind,secret_header,secret_value,min_level")
+                .eq("enabled", true);
+              const targets = (hooks ?? []).filter((h) => {
+                if (h.min_level === "error") return true;
+                return r.level === "critical";
+              });
+              const title = notify.kind === "new"
+                ? `:rotating_light: New critical error in ${notify.service}`
+                : `:warning: Error reopened in ${notify.service}`;
+              const text = `${title}\n${notify.message.slice(0, 500)}`;
+              await Promise.all(targets.map(async (h) => {
+                const controller = new AbortController();
+                const t = setTimeout(() => controller.abort(), 2500);
+                const payload = h.kind === "slack"
+                  ? { text, attachments: [{ color: r.level === "critical" ? "#dc2626" : "#f59e0b", fields: [
+                      { title: "Service", value: notify!.service, short: true },
+                      { title: "Level", value: r.level, short: true },
+                      { title: "Group", value: notify!.groupId, short: false },
+                    ] }] }
+                  : { source: "doctools.alerts", kind: notify!.kind, level: r.level,
+                      service: notify!.service, message: notify!.message,
+                      group_id: notify!.groupId, link: "/admin/errors" };
+                try {
+                  await fetch(h.url, {
+                    method: "POST",
+                    headers: {
+                      "content-type": "application/json",
+                      ...(h.secret_header && h.secret_value
+                        ? { [h.secret_header]: h.secret_value }
+                        : {}),
+                    },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal,
+                  }).finally(() => clearTimeout(t));
+                } catch (err) {
+                  console.warn("alert_webhook_failed", h.id, (err as Error).message);
+                }
+              }));
+            } catch (err) {
+              console.warn("alert_webhook_fanout_failed", (err as Error).message);
+            }
           }
         } catch (err) {
           console.warn("error_group_upsert_failed", (err as Error).message);
