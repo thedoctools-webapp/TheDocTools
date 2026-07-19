@@ -429,6 +429,7 @@ const AdminAiSchedules = lazy(() => import("./pages/admin/AdminAiSchedules"));
 const AdminAiObservability = lazy(() => import("./pages/admin/AdminAiObservability"));
 const AdminErrorGroups = lazy(() => import("./pages/admin/AdminErrorGroups"));
 const AdminAiMemory = lazy(() => import("./pages/admin/AdminAiMemory"));
+const AdminAiCosts = lazy(() => import("./pages/admin/AdminAiCosts"));
 const Agents = lazy(() => import("./pages/Agents"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const AdminDlq = lazy(() => import("./pages/admin/AdminDlq"));
