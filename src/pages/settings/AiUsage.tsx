@@ -49,8 +49,8 @@ export default function AiUsage() {
   const totals = useMemo(() => {
     let tokens = 0, credits = 0, failed = 0;
     for (const r of runs) {
-      tokens += (r.input_tokens ?? 0) + (r.output_tokens ?? 0);
-      credits += Number(r.credits ?? 0);
+      tokens += (r.tokens_in ?? 0) + (r.tokens_out ?? 0);
+      credits += Number(r.cost_credits ?? 0);
       if (r.status === "failed" || r.status === "error") failed += 1;
     }
     return { tokens, credits, failed, total: runs.length };
@@ -62,8 +62,8 @@ export default function AiUsage() {
       const day = r.created_at.slice(0, 10);
       const cur = map.get(day) ?? { runs: 0, tokens: 0, credits: 0 };
       cur.runs += 1;
-      cur.tokens += (r.input_tokens ?? 0) + (r.output_tokens ?? 0);
-      cur.credits += Number(r.credits ?? 0);
+      cur.tokens += (r.tokens_in ?? 0) + (r.tokens_out ?? 0);
+      cur.cost_credits += Number(r.cost_credits ?? 0);
       map.set(day, cur);
     }
     return Array.from(map.entries()).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, 14);
@@ -75,8 +75,8 @@ export default function AiUsage() {
       const key = r.model ?? "unknown";
       const cur = map.get(key) ?? { runs: 0, tokens: 0, credits: 0 };
       cur.runs += 1;
-      cur.tokens += (r.input_tokens ?? 0) + (r.output_tokens ?? 0);
-      cur.credits += Number(r.credits ?? 0);
+      cur.tokens += (r.tokens_in ?? 0) + (r.tokens_out ?? 0);
+      cur.cost_credits += Number(r.cost_credits ?? 0);
       map.set(key, cur);
     }
     return Array.from(map.entries()).sort((a, b) => b[1].credits - a[1].credits).slice(0, 6);
@@ -154,11 +154,11 @@ export default function AiUsage() {
                     <Badge variant={r.status === "completed" ? "secondary" : r.status === "failed" ? "destructive" : "outline"}>
                       {r.status ?? "unknown"}
                     </Badge>
-                    <span className="font-mono text-xs truncate">{r.operation ?? "chat"} | {r.model ?? "-"}</span>
+                    <span className="font-mono text-xs truncate">{r.tool_id ?? "chat"} | {r.model ?? "-"}</span>
                   </div>
                   <div className="flex gap-3 text-xs text-muted-foreground">
-                    <span>{(r.input_tokens ?? 0) + (r.output_tokens ?? 0)} tok</span>
-                    <span>{Number(r.credits ?? 0).toFixed(2)} cr</span>
+                    <span>{(r.tokens_in ?? 0) + (r.tokens_out ?? 0)} tok</span>
+                    <span>{Number(r.cost_credits ?? 0).toFixed(2)} cr</span>
                     <span className="font-mono">{new Date(r.created_at).toLocaleString()}</span>
                   </div>
                 </div>
