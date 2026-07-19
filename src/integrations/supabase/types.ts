@@ -380,6 +380,39 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_budget_alerts: {
+        Row: {
+          created_at: string
+          credits_used: number
+          daily_credit_limit: number
+          id: string
+          tenant_id: string
+          threshold_pct: number
+          tool_slug: string
+          usage_date: string
+        }
+        Insert: {
+          created_at?: string
+          credits_used: number
+          daily_credit_limit: number
+          id?: string
+          tenant_id: string
+          threshold_pct: number
+          tool_slug?: string
+          usage_date: string
+        }
+        Update: {
+          created_at?: string
+          credits_used?: number
+          daily_credit_limit?: number
+          id?: string
+          tenant_id?: string
+          threshold_pct?: number
+          tool_slug?: string
+          usage_date?: string
+        }
+        Relationships: []
+      }
       ai_budget_usage: {
         Row: {
           credits_used: number
