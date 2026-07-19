@@ -215,10 +215,17 @@ Deno.serve(async (req) => {
     const tokensIn = result.usage?.promptTokens ?? null;
     const tokensOut = result.usage?.completionTokens ?? null;
 
+    // Wave L | Output-side PII redaction before persistence.
+    const outSafety = redactPii(result.text ?? "");
+    const safeText = outSafety.text;
+    if (outSafety.findings.length > 0) {
+      logger.warn("output_pii_redacted", { run_id: runId, findings: outSafety.findings });
+    }
+
     await admin.from("ai_agent_runs").update({
       status: "completed",
-      output: { text: result.text, finish_reason: result.finishReason },
-      final_text: result.text,
+      output: { text: safeText, finish_reason: result.finishReason, pii_findings: outSafety.findings },
+      final_text: safeText,
       steps_used: result.steps?.length ?? stepCounter,
       tokens_in: tokensIn,
       tokens_out: tokensOut,
