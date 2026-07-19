@@ -63,7 +63,7 @@ export default function AiUsage() {
       const cur = map.get(day) ?? { runs: 0, tokens: 0, credits: 0 };
       cur.runs += 1;
       cur.tokens += (r.tokens_in ?? 0) + (r.tokens_out ?? 0);
-      cur.cost_credits += Number(r.cost_credits ?? 0);
+      cur.credits += Number(r.cost_credits ?? 0);
       map.set(day, cur);
     }
     return Array.from(map.entries()).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, 14);
@@ -76,7 +76,7 @@ export default function AiUsage() {
       const cur = map.get(key) ?? { runs: 0, tokens: 0, credits: 0 };
       cur.runs += 1;
       cur.tokens += (r.tokens_in ?? 0) + (r.tokens_out ?? 0);
-      cur.cost_credits += Number(r.cost_credits ?? 0);
+      cur.credits += Number(r.cost_credits ?? 0);
       map.set(key, cur);
     }
     return Array.from(map.entries()).sort((a, b) => b[1].credits - a[1].credits).slice(0, 6);
