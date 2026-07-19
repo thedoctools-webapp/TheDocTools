@@ -120,6 +120,37 @@ export default function AdminAiCosts() {
           </SelectContent>
         </Select>
         <Button variant="outline" onClick={load}>Refresh</Button>
+        <Button
+          variant="outline"
+          disabled={buckets.length === 0}
+          onClick={() => {
+            const header = ["workspace_id", "name", "runs", "credits", "tokens_in", "tokens_out", "errors", "top_models"];
+            const esc = (v: unknown) => {
+              const s = String(v ?? "");
+              return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+            };
+            const lines = [header.join(",")];
+            for (const b of buckets) {
+              const topModels = Object.entries(b.models)
+                .sort((a, z) => z[1].credits - a[1].credits)
+                .map(([m, v]) => `${m}:${v.runs}:${v.credits.toFixed(2)}`)
+                .join("|");
+              lines.push([b.workspace_id, b.name, b.runs, b.credits.toFixed(4), b.tokens_in, b.tokens_out, b.errors, topModels].map(esc).join(","));
+            }
+            const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `ai-costs-${win}-${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            toast.success(`Exported ${buckets.length} tenants`);
+          }}
+        >
+          Export CSV
+        </Button>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
