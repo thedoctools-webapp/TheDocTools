@@ -264,6 +264,9 @@ export default function AdminAlertWebhooks() {
                     <div className="truncate text-xs text-muted-foreground">{r.url}</div>
                   </div>
                   <Button size="sm" variant="outline" onClick={() => test(r)}>Test</Button>
+                  <Button size="sm" variant="outline" onClick={() => replayAllForHook(r.id, r.name)}>
+                    Replay failed
+                  </Button>
                   <Button size="sm" variant="outline" onClick={() => toggle(r)}>
                     {r.enabled ? "Disable" : "Enable"}
                   </Button>
