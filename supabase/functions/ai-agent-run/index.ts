@@ -61,8 +61,6 @@ Deno.serve(async (req) => {
   const apiKey = Deno.env.get("LOVABLE_API_KEY");
   if (!apiKey) return json({ error: "missing_lovable_api_key" }, { status: 500 });
 
-  const authHeader = req.headers.get("Authorization");
-  if (!authHeader?.startsWith("Bearer ")) return json({ error: "unauthorized" }, { status: 401 });
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
   let userId: string;
   const internalKey = req.headers.get("x-internal-invoker");
