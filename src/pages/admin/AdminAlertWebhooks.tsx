@@ -23,12 +23,20 @@ type Hook = {
   created_at: string;
 };
 
-const EMPTY = {
+const EMPTY: {
+  name: string;
+  url: string;
+  kind: "slack" | "generic";
+  enabled: boolean;
+  min_level: "error" | "critical";
+  secret_header: string;
+  secret_value: string;
+} = {
   name: "",
   url: "",
-  kind: "slack" as const,
+  kind: "slack",
   enabled: true,
-  min_level: "critical" as const,
+  min_level: "critical",
   secret_header: "",
   secret_value: "",
 };
