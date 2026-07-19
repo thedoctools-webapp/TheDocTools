@@ -147,10 +147,21 @@ Deno.serve(async (req) => {
   if (mcp.connected.length > 0) {
     logger.info("mcp_connected", { connected: mcp.connected });
   }
-  const tools: Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>> = {
+  const combinedTools: Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>> = {
     ...builtInTools,
     ...mcp.tools,
   };
+
+  // Wave L | Wrap approval-gated tools before handing them to the model.
+  const approvalList = new Set<string>(agent.approval_required_tools ?? []);
+  const tools: Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>> = {};
+  for (const [name, t] of Object.entries(combinedTools)) {
+    tools[name] = approvalList.has(name)
+      ? wrapToolWithApproval(name, t, {
+          admin, runId, agentId: agent.id, userId, tenantId: runTenantId,
+        })
+      : t;
+  }
 
   let stepCounter = 0;
   async function persistStep(step: StepResult<Record<string, ReturnType<typeof import("npm:ai@4.3.19").tool>>>) {
