@@ -151,6 +151,22 @@ export default function AdminAlertWebhooks() {
     }
   }
 
+  async function replay(d: Delivery) {
+    // Wave Z | requeue a dead/failed delivery so the retry pump picks it up
+    // on its next tick. Resets attempt so it gets fresh backoff budget.
+    const { error } = await supabase
+      .from("admin_alert_webhook_deliveries")
+      .update({
+        status: "failed",
+        attempt: 0,
+        next_retry_at: new Date().toISOString(),
+      })
+      .eq("id", d.id);
+    if (error) return toast.error(error.message);
+    toast.success("Requeued for retry");
+    loadDeliveries();
+  }
+
   return (
     <div className="container mx-auto max-w-5xl p-6 space-y-6">
       <div>
