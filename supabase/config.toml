@@ -102,6 +102,10 @@ verify_jwt = false
 [functions.ai-agent-resume]
 verify_jwt = true
 
+[functions.ai-budget-alerts]
+verify_jwt = false
+
+
 
 
 
