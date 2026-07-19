@@ -12,11 +12,11 @@ import { Helmet } from "react-helmet-async";
 interface AiRunRow {
   id: string;
   model: string | null;
-  operation: string | null;
+  tool_id: string | null;
   status: string | null;
-  input_tokens: number | null;
-  output_tokens: number | null;
-  credits: number | null;
+  tokens_in: number | null;
+  tokens_out: number | null;
+  cost_credits: number | null;
   created_at: string;
 }
 
@@ -32,7 +32,7 @@ export default function AiUsage() {
       const [runsRes, credRes] = await Promise.all([
         supabase
           .from("ai_runs")
-          .select("id, model, operation, status, input_tokens, output_tokens, credits, created_at")
+          .select("id, model, tool_id, status, tokens_in, tokens_out, cost_credits, created_at")
           .gte("created_at", since)
           .order("created_at", { ascending: false })
           .limit(200),
