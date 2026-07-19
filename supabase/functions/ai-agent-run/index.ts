@@ -15,6 +15,8 @@ import { createOtelLogger, parseTraceparent } from "../_shared/logger.ts";
 import { buildAgentTools } from "../_shared/ai/agent-tools.ts";
 import { buildMcpAgentTools, type McpServerRow } from "../_shared/ai/mcp.ts";
 import { moderatePrompt } from "../_shared/ai/moderation.ts";
+import { redactPii } from "../_shared/ai/redact.ts";
+import { wrapToolWithApproval, isApprovalPending } from "../_shared/ai/approval.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
