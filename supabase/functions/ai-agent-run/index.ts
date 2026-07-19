@@ -238,7 +238,7 @@ Deno.serve(async (req) => {
   try {
     const result = await generateText({
       model: gateway(agent.model),
-      system: agent.system_prompt,
+      system: (agent.system_prompt ?? "") + memoryPreamble,
       prompt: body.input,
       tools,
       temperature: Number(agent.temperature ?? 0.2),
