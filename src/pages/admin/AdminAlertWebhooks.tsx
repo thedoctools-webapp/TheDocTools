@@ -51,6 +51,7 @@ const EMPTY: {
   min_level: "error" | "critical";
   secret_header: string;
   secret_value: string;
+  auto_disable_threshold: number;
 } = {
   name: "",
   url: "",
@@ -59,6 +60,7 @@ const EMPTY: {
   min_level: "critical",
   secret_header: "",
   secret_value: "",
+  auto_disable_threshold: 5,
 };
 
 export default function AdminAlertWebhooks() {
