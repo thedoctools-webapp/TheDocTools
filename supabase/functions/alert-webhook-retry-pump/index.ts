@@ -83,6 +83,10 @@ Deno.serve(async (req) => {
         last_attempt_at: new Date().toISOString(),
         next_retry_at: null,
       }).eq("id", row.id);
+      // Wave AB: recovery resets the consecutive-dead streak.
+      await supabase.from("admin_alert_webhooks")
+        .update({ consecutive_dead: 0 })
+        .eq("id", row.webhook_id);
     } else if (attempt >= max) {
       dead++;
       await supabase.from("admin_alert_webhook_deliveries").update({
@@ -94,6 +98,39 @@ Deno.serve(async (req) => {
         last_attempt_at: new Date().toISOString(),
         next_retry_at: null,
       }).eq("id", row.id);
+      // Wave AB: bump streak; auto-disable webhook if threshold reached.
+      const { data: hookRow } = await supabase
+        .from("admin_alert_webhooks")
+        .select("consecutive_dead, auto_disable_threshold, name")
+        .eq("id", row.webhook_id)
+        .maybeSingle();
+      const streak = (hookRow?.consecutive_dead ?? 0) + 1;
+      const threshold = hookRow?.auto_disable_threshold ?? 5;
+      const shouldDisable = threshold > 0 && streak >= threshold;
+      await supabase.from("admin_alert_webhooks").update({
+        consecutive_dead: streak,
+        ...(shouldDisable
+          ? {
+              enabled: false,
+              disabled_at: new Date().toISOString(),
+              disabled_reason: `Auto-disabled after ${streak} consecutive dead deliveries`,
+            }
+          : {}),
+      }).eq("id", row.webhook_id);
+      if (shouldDisable) {
+        // Notify admins via notifications table.
+        const { data: admins } = await supabase
+          .from("user_roles").select("user_id").eq("role", "admin");
+        for (const a of admins ?? []) {
+          await supabase.from("notifications").insert({
+            user_id: a.user_id,
+            kind: "webhook_auto_disabled",
+            title: `Webhook auto-disabled: ${hookRow?.name ?? row.webhook_id}`,
+            body: `Reached ${streak} consecutive dead deliveries. Review at /admin/alerts/webhooks.`,
+            data: { webhook_id: row.webhook_id, streak },
+          });
+        }
+      }
     } else {
       const backoff = BACKOFF_MS[Math.min(attempt - 1, BACKOFF_MS.length - 1)];
       await supabase.from("admin_alert_webhook_deliveries").update({
