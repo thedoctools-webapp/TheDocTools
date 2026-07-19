@@ -55,6 +55,32 @@ export default function AdminAiApprovals() {
     onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Failed"),
   });
 
+  const resume = useMutation({
+    mutationFn: async (runId: string) => {
+      const { data: sess } = await supabase.auth.getSession();
+      const token = sess.session?.access_token;
+      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-agent-resume`;
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ run_id: runId }),
+      });
+      if (!resp.ok) {
+        const err = await resp.json().catch(() => ({}));
+        throw new Error((err as { error?: string }).error ?? "resume_failed");
+      }
+      return resp.json();
+    },
+    onSuccess: () => {
+      toast.success("Run resumed");
+      qc.invalidateQueries({ queryKey: ["ai-agent-approvals"] });
+    },
+    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Failed"),
+  });
+
   return (
     <div className="mx-auto max-w-6xl p-6 space-y-6">
       <SEOHead title="AI Tool Approvals" description="Human-in-the-loop approvals for agent tool calls." />
@@ -92,6 +118,11 @@ export default function AdminAiApprovals() {
                       Reject
                     </Button>
                   </div>
+                )}
+                {(a.status === "approved" || a.status === "rejected") && (
+                  <Button size="sm" variant="outline" onClick={() => resume.mutate(a.run_id)} disabled={resume.isPending}>
+                    Resume run
+                  </Button>
                 )}
               </div>
               <pre className="rounded bg-muted p-2 text-xs overflow-auto max-h-48">

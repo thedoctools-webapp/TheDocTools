@@ -88,14 +88,16 @@ Deno.serve(async (req) => {
       try {
         const out = redactPii(event.text ?? "");
         if (out.findings.length > 0) {
-          await admin.from("ai_moderation_events").insert({
+          const rows = out.findings.map((f) => ({
             user_id: userId,
-            surface: "ai-chat",
-            model: modelId,
-            action: "audit",
+            tool_slug: "ai-chat",
             reason: "pii_detected_in_output",
-            findings: out.findings,
-          }).then(() => undefined, () => undefined);
+            matched_rule: f.type,
+            sample: f.sample ?? null,
+            severity: "audit",
+          }));
+          await admin.from("ai_moderation_events").insert(rows)
+            .then(() => undefined, () => undefined);
         }
       } catch (err) {
         console.error("chat_pii_audit_failed", err);
