@@ -246,10 +246,11 @@ Deno.serve(async (req) => {
       {
         run_id: runId,
         agent_slug: agent.slug,
-        final_text: result.text,
+        final_text: safeText,
         finish_reason: result.finishReason,
         steps_used: result.steps?.length ?? stepCounter,
         usage: result.usage,
+        pii_findings: outSafety.findings,
       },
       {
         headers: {
