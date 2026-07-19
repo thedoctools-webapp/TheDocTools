@@ -116,3 +116,6 @@ verify_jwt = false
 
 [functions.error-groups-digest]
 verify_jwt = false
+
+[functions.alert-webhook-retry-pump]
+verify_jwt = false
