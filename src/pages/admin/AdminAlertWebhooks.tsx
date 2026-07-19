@@ -248,6 +248,16 @@ export default function AdminAlertWebhooks() {
             <Label>Secret value (optional)</Label>
             <Input value={form.secret_value} onChange={(e) => setForm({ ...form, secret_value: e.target.value })} placeholder="Bearer ..." />
           </div>
+          <div className="space-y-1">
+            <Label>Auto-disable after N consecutive dead deliveries</Label>
+            <Input
+              type="number"
+              min={0}
+              value={form.auto_disable_threshold}
+              onChange={(e) => setForm({ ...form, auto_disable_threshold: Number(e.target.value) || 0 })}
+              placeholder="5 (0 to disable)"
+            />
+          </div>
           <div className="flex items-center gap-2">
             <Switch checked={form.enabled} onCheckedChange={(v) => setForm({ ...form, enabled: v })} />
             <Label>Enabled</Label>
