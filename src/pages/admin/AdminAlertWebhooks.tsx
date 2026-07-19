@@ -34,6 +34,9 @@ type Delivery = {
   error: string | null;
   duration_ms: number | null;
   created_at: string;
+  attempt: number | null;
+  max_attempts: number | null;
+  next_retry_at: string | null;
 };
 
 const EMPTY: {
