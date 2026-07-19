@@ -167,6 +167,24 @@ export default function AdminAlertWebhooks() {
     loadDeliveries();
   }
 
+  async function replayAllForHook(hookId: string, hookName: string) {
+    // Wave AA | bulk requeue every failed / dead delivery for a webhook.
+    const { data, error } = await supabase
+      .from("admin_alert_webhook_deliveries")
+      .update({
+        status: "failed",
+        attempt: 0,
+        next_retry_at: new Date().toISOString(),
+      })
+      .eq("webhook_id", hookId)
+      .in("status", ["failed", "dead"])
+      .select("id");
+    if (error) return toast.error(error.message);
+    toast.success(`Requeued ${data?.length ?? 0} for "${hookName}"`);
+    loadDeliveries();
+  }
+
+
   return (
     <div className="container mx-auto max-w-5xl p-6 space-y-6">
       <div>
@@ -246,6 +264,9 @@ export default function AdminAlertWebhooks() {
                     <div className="truncate text-xs text-muted-foreground">{r.url}</div>
                   </div>
                   <Button size="sm" variant="outline" onClick={() => test(r)}>Test</Button>
+                  <Button size="sm" variant="outline" onClick={() => replayAllForHook(r.id, r.name)}>
+                    Replay failed
+                  </Button>
                   <Button size="sm" variant="outline" onClick={() => toggle(r)}>
                     {r.enabled ? "Disable" : "Enable"}
                   </Button>
