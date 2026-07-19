@@ -201,12 +201,15 @@ export const AGENT_TOOL_CATALOG: Array<{
 /** Build the AI SDK tools object for the tool slugs the agent is allowed to use. */
 export function buildAgentTools(
   allowed: string[],
-  ctx: AgentToolContext,
+  ctx: AgentToolContext & { agentId?: string },
 ): Record<string, ReturnType<typeof tool>> {
   const out: Record<string, ReturnType<typeof tool>> = {};
   for (const slug of allowed) {
     const factory = REGISTRY[slug as AgentToolSlug];
-    if (factory) out[slug] = factory(ctx);
+    if (!factory) continue;
+    // Memory tools need agentId; skip silently if agent context is missing.
+    if ((slug === "memory_remember" || slug === "memory_recall") && !ctx.agentId) continue;
+    out[slug] = factory(ctx as AgentToolContext & { agentId: string });
   }
   return out;
 }
