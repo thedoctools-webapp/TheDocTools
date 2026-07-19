@@ -1125,6 +1125,7 @@ const App = () => (
               <Route path="/admin/ai/approvals" element={<AdminRoute><AdminAiApprovals /></AdminRoute>} />
               <Route path="/admin/ai/schedules" element={<AdminRoute><AdminAiSchedules /></AdminRoute>} />
               <Route path="/admin/ai/observability" element={<AdminRoute><AdminAiObservability /></AdminRoute>} />
+              <Route path="/admin/errors" element={<AdminRoute><AdminErrorGroups /></AdminRoute>} />
               <Route path="/agents" element={<ProtectedRoute><Agents /></ProtectedRoute>} />
 
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
