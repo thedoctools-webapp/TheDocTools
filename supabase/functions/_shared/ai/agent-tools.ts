@@ -106,10 +106,62 @@ export function listRecentExecutionsTool(ctx: AgentToolContext) {
   });
 }
 
+/** memory_remember: store or update a long-term memory scoped to (agent, user). */
+export function memoryRememberTool(ctx: AgentToolContext & { agentId: string }) {
+  return tool({
+    description:
+      "Save a durable fact about the user or task so future runs of this agent can recall it. Use short, factual keys (e.g. 'preferred_name', 'timezone', 'project:acme:goal'). Overwrites the same key.",
+    inputSchema: z.object({
+      key: z.string().min(1).max(120),
+      value: z.string().min(1).max(2000),
+      importance: z.number().int().min(1).max(5).optional(),
+    }),
+    execute: async ({ key, value, importance }) => {
+      const { error } = await ctx.admin.from("ai_agent_memory").upsert({
+        agent_id: ctx.agentId,
+        user_id: ctx.userId,
+        memory_key: key,
+        memory_value: value,
+        importance: importance ?? 1,
+        last_accessed_at: new Date().toISOString(),
+      }, { onConflict: "agent_id,user_id,memory_key" });
+      if (error) return { ok: false, error: error.message };
+      return { ok: true, key };
+    },
+  });
+}
+
+/** memory_recall: fetch previously stored memories for this (agent, user). */
+export function memoryRecallTool(ctx: AgentToolContext & { agentId: string }) {
+  return tool({
+    description:
+      "Look up previously saved memories for this user. Returns top matches by importance and recency. Prefer this over asking the user again.",
+    inputSchema: z.object({
+      key_prefix: z.string().optional().describe("Optional exact prefix match on memory keys."),
+      limit: z.number().int().min(1).max(20).optional(),
+    }),
+    execute: async ({ key_prefix, limit }) => {
+      let q = ctx.admin.from("ai_agent_memory")
+        .select("memory_key, memory_value, importance, last_accessed_at")
+        .eq("agent_id", ctx.agentId)
+        .eq("user_id", ctx.userId)
+        .order("importance", { ascending: false })
+        .order("last_accessed_at", { ascending: false })
+        .limit(limit ?? 10);
+      if (key_prefix) q = q.like("memory_key", `${key_prefix}%`);
+      const { data, error } = await q;
+      if (error) return { error: error.message };
+      return { memories: data ?? [] };
+    },
+  });
+}
+
 const REGISTRY = {
   knowledge_search: knowledgeSearchTool,
   http_fetch: httpFetchTool,
   list_recent_executions: listRecentExecutionsTool,
+  memory_remember: memoryRememberTool as (ctx: AgentToolContext) => ReturnType<typeof tool>,
+  memory_recall: memoryRecallTool as (ctx: AgentToolContext) => ReturnType<typeof tool>,
 } as const;
 
 export type AgentToolSlug = keyof typeof REGISTRY;
@@ -133,6 +185,16 @@ export const AGENT_TOOL_CATALOG: Array<{
     slug: "list_recent_executions",
     label: "Recent executions",
     description: "List the caller's 10 most recent tool executions.",
+  },
+  {
+    slug: "memory_remember",
+    label: "Remember fact",
+    description: "Persist a long-term memory scoped to (agent, user).",
+  },
+  {
+    slug: "memory_recall",
+    label: "Recall memories",
+    description: "Read back previously saved (agent, user) memories.",
   },
 ];
 
