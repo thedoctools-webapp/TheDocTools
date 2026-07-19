@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
   // ── Load agent definition ─────────────────────────────────────────────
   const { data: agent, error: agentErr } = await admin
     .from("ai_agents")
-    .select("id, slug, name, system_prompt, model, temperature, max_steps, allowed_tools, tenant_id, is_active")
+    .select("id, slug, name, system_prompt, model, temperature, max_steps, allowed_tools, approval_required_tools, tenant_id, is_active")
     .eq("slug", body.agent_slug)
     .maybeSingle();
   if (agentErr || !agent) return json({ error: "agent_not_found" }, { status: 404 });
