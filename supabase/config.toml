@@ -99,6 +99,9 @@ verify_jwt = true
 [functions.ai-agent-scheduler]
 verify_jwt = false
 
+[functions.ai-agent-resume]
+verify_jwt = true
+
 
 
 

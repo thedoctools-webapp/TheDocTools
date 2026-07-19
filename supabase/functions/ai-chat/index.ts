@@ -75,14 +75,35 @@ Deno.serve(async (req) => {
   const modelId = body.model ?? "google/gemini-2.5-flash";
   const model = gateway(modelId);
 
+  // Wave M | Lazy import PII redactor so the chat path degrades gracefully.
+  const { redactPii } = await import("../_shared/ai/redact.ts");
+
   const result = streamText({
     model,
     system: SYSTEM_PROMPT,
     messages: await convertToModelMessages(body.messages),
-    onFinish: async () => {
+    onFinish: async (event: { text?: string }) => {
+      const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
+      // Wave M | Audit assistant output for PII and log any findings.
+      try {
+        const out = redactPii(event.text ?? "");
+        if (out.findings.length > 0) {
+          const rows = out.findings.map((f) => ({
+            user_id: userId,
+            tool_slug: "ai-chat",
+            reason: "pii_detected_in_output",
+            matched_rule: f.type,
+            sample: f.sample ?? null,
+            severity: "audit",
+          }));
+          await admin.from("ai_moderation_events").insert(rows)
+            .then(() => undefined, () => undefined);
+        }
+      } catch (err) {
+        console.error("chat_pii_audit_failed", err);
+      }
       if (!userId) return;
       try {
-        const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
         await admin.rpc("debit_ai_credits", {
           _user_id: userId,
           _amount: 1,
