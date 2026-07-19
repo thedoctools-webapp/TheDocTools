@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_alert_webhooks: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          enabled: boolean
+          id: string
+          kind: string
+          min_level: string
+          name: string
+          secret_header: string | null
+          secret_value: string | null
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          id?: string
+          kind?: string
+          min_level?: string
+          name: string
+          secret_header?: string | null
+          secret_value?: string | null
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          id?: string
+          kind?: string
+          min_level?: string
+          name?: string
+          secret_header?: string | null
+          secret_value?: string | null
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       ai_agent_approvals: {
         Row: {
           agent_id: string
