@@ -110,6 +110,7 @@ export default function AdminAlertWebhooks() {
       min_level: form.min_level,
       secret_header: form.secret_header.trim() || null,
       secret_value: form.secret_value.trim() || null,
+      auto_disable_threshold: Math.max(0, form.auto_disable_threshold | 0),
     });
     setSaving(false);
     if (error) return toast.error(error.message);
