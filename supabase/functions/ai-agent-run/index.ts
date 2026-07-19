@@ -263,6 +263,22 @@ Deno.serve(async (req) => {
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     const durationMs = Date.now() - startedAt;
+
+    // Wave L | Approval pending is a graceful pause, not a failure.
+    if (isApprovalPending(err)) {
+      await admin.from("ai_agent_runs").update({
+        status: "awaiting_approval",
+        error: null,
+        duration_ms: durationMs,
+        steps_used: stepCounter,
+      }).eq("id", runId);
+      logger.info("agent_run_paused_for_approval", { run_id: runId });
+      return json(
+        { run_id: runId, agent_slug: agent.slug, status: "awaiting_approval" },
+        { status: 202, headers: { "X-Request-Id": requestId, "X-Agent-Run-Id": runId } },
+      );
+    }
+
     await admin.from("ai_agent_runs").update({
       status: "failed",
       error: message,
