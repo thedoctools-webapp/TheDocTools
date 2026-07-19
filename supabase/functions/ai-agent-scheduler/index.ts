@@ -23,6 +23,7 @@ interface Schedule {
   input_template: string;
   tenant_id: string | null;
   next_run_at: string;
+  created_by: string | null;
 }
 
 /**
