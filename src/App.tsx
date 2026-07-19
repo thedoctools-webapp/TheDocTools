@@ -385,6 +385,7 @@ const MyInstalls = lazy(() => import("./pages/MyInstalls"));
 const Notifications = lazy(() => import("./pages/Notifications"));
 const PublicProfile = lazy(() => import("./pages/PublicProfile"));
 const ApiKeys = lazy(() => import("./pages/ApiKeys"));
+const AiUsage = lazy(() => import("./pages/settings/AiUsage"));
 const WorkspaceBilling = lazy(() => import("./pages/WorkspaceBilling"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
