@@ -113,3 +113,6 @@ verify_jwt = false
 
 
 
+
+[functions.error-groups-digest]
+verify_jwt = false
