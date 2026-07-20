@@ -1202,6 +1202,7 @@ const App = () => (
               <Route path="/developers/api" element={<DevelopersPortal />} />
               <Route path="/developers/oauth-apps" element={<ProtectedRoute><OAuthApps /></ProtectedRoute>} />
               <Route path="/developers/oauth-apps/:id/analytics" element={<ProtectedRoute><OAuthAppAnalytics /></ProtectedRoute>} />
+              <Route path="/developers/signin-button" element={<SignInButtonGenerator />} />
 
 
               <Route path="/embed" element={<EmbedDocs />} />
