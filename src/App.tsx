@@ -1182,6 +1182,8 @@ const App = () => (
               <Route path="/admin/sso" element={<AdminRoute><SsoAdmin /></AdminRoute>} />
               <Route path="/admin/tenants" element={<AdminRoute><TenantsAdmin /></AdminRoute>} />
               <Route path="/developers/api" element={<DevelopersPortal />} />
+              <Route path="/developers/oauth-apps" element={<ProtectedRoute><OAuthApps /></ProtectedRoute>} />
+
               <Route path="/embed" element={<EmbedDocs />} />
               <Route path="/dpa" element={<Dpa />} />
               <Route path="/s/:code" element={<ShortLink />} />
