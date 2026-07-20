@@ -55,6 +55,13 @@ const OAuthAuthorize = () => {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
+  // Wave AY: granular scope selection. openid stays required, others opt-out.
+  const REQUIRED = new Set(["openid"]);
+  const [grantedScopes, setGrantedScopes] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    setGrantedScopes(new Set(requestedScopes));
+  }, [requestedScopes]);
 
   useEffect(() => {
     if (authLoading) return;
