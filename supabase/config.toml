@@ -122,3 +122,6 @@ verify_jwt = false
 
 [functions.webhook-health-digest]
 verify_jwt = false
+
+[functions.ai-cost-monthly-digest]
+verify_jwt = false
