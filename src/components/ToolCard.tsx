@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import { LucideIcon, Sparkles, ArrowRight } from "lucide-react";
+import { LucideIcon, Sparkles, ArrowRight, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
+import { getAiCost } from "@/lib/aiToolCosts";
+import { useMyCredits } from "@/hooks/useAiCredits";
 
 interface ToolCardProps {
   title: string;
@@ -20,6 +22,10 @@ const cssVarFromClass = (colorClass: string) =>
 
 const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0, isPopular, isNew }: ToolCardProps) => {
   const cssVar = cssVarFromClass(colorClass);
+  const aiCost = getAiCost(href);
+  const { data: credits } = useMyCredits();
+  const balance = credits?.balance ?? 0;
+  const insufficient = aiCost != null && balance < aiCost;
 
   return (
     <motion.div
@@ -48,8 +54,21 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0,
           />
 
           {/* Badges */}
-          {(isNew || isPopular) && (
+          {(isNew || isPopular || aiCost != null) && (
             <div className="absolute right-3 top-3 z-10 flex gap-1.5">
+              {aiCost != null && (
+                <Badge
+                  className={`text-[10px] px-1.5 py-0 border ${
+                    insufficient
+                      ? "border-destructive/40 bg-destructive/10 text-destructive"
+                      : "border-primary/40 bg-primary/10 text-primary"
+                  }`}
+                  title={insufficient ? `Needs ${aiCost} AI credit${aiCost > 1 ? "s" : ""} (balance ${balance})` : `Uses ${aiCost} AI credit${aiCost > 1 ? "s" : ""} per run`}
+                >
+                  <Zap className="mr-0.5 h-2.5 w-2.5" aria-hidden="true" />
+                  {aiCost} cr
+                </Badge>
+              )}
               {isNew && (
                 <Badge className="border border-success-border bg-success-subtle text-success text-[10px] px-1.5 py-0">
                   <span aria-hidden="true" className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-success" />
