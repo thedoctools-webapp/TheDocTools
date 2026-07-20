@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Download, Chrome, Code2 } from "lucide-react";
+import { Download, Chrome, Code2, Flame, Compass } from "lucide-react";
 
 export default function ChromeExtensionAndEmbed() {
   const [tool, setTool] = useState("merge-pdf");
@@ -33,8 +33,8 @@ export default function ChromeExtensionAndEmbed() {
     toast.success(`${label} copied`);
   };
 
-  const downloadExtension = () => {
-    fetch("/doctools-signin-extension.zip")
+  const downloadZip = (path: string, filename: string) => {
+    fetch(path)
       .then((res) => {
         if (!res.ok) throw new Error(`Download failed: ${res.status}`);
         return res.blob();
@@ -42,12 +42,14 @@ export default function ChromeExtensionAndEmbed() {
       .then((blob) => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "doctools-signin-extension.zip";
+        a.download = filename;
         a.click();
         URL.revokeObjectURL(a.href);
       })
       .catch((err) => toast.error(err.message));
   };
+  const downloadExtension = () => downloadZip("/doctools-signin-extension.zip", "doctools-signin-extension.zip");
+  const downloadFirefox = () => downloadZip("/doctools-signin-firefox.zip", "doctools-signin-firefox.zip");
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
@@ -67,9 +69,51 @@ export default function ChromeExtensionAndEmbed() {
 
         <Tabs defaultValue="extension" className="space-y-6">
           <TabsList>
-            <TabsTrigger value="extension"><Chrome className="mr-2 h-4 w-4" />Chrome extension</TabsTrigger>
+            <TabsTrigger value="extension"><Chrome className="mr-2 h-4 w-4" />Chrome</TabsTrigger>
+            <TabsTrigger value="firefox"><Flame className="mr-2 h-4 w-4" />Firefox / Safari</TabsTrigger>
             <TabsTrigger value="embed"><Code2 className="mr-2 h-4 w-4" />Iframe embed</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="firefox" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Compass className="h-5 w-5" />Firefox & Safari extension</CardTitle>
+                <CardDescription>
+                  WebExtension port using the standard <code>browser.*</code> namespace. One source, two browsers.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Button onClick={downloadFirefox}>
+                  <Download className="mr-2 h-4 w-4" />
+                  Download Firefox / Safari extension (.zip)
+                </Button>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Firefox (temporary install)</h3>
+                  <ol className="list-decimal list-inside text-sm text-muted-foreground space-y-1">
+                    <li>Unzip the downloaded file.</li>
+                    <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
+                    <li>Click <strong>Load Temporary Add-on</strong> and pick <code>manifest.json</code>.</li>
+                    <li>For permanent installs, submit the zip to <a className="underline" href="https://addons.mozilla.org/developers/" target="_blank" rel="noreferrer">addons.mozilla.org</a> for signing.</li>
+                  </ol>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Safari (macOS 13+ / iOS 16.4+)</h3>
+                  <p className="text-sm text-muted-foreground mb-2">
+                    Safari runs the same WebExtension source but needs a native app wrapper. Convert with Apple's tooling:
+                  </p>
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4 text-xs"><code>{`xcrun safari-web-extension-converter ./extension-firefox \\
+  --bundle-identifier app.doctools.signin \\
+  --project-location ./safari-build \\
+  --swift --no-open`}</code></pre>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Open the generated Xcode project, enable your signing team, and run. The popup, PKCE flow, and token storage all work unchanged.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
           <TabsContent value="extension" className="space-y-4">
             <Card>
