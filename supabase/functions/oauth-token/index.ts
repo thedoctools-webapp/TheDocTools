@@ -1,16 +1,27 @@
-// OAuth 2.0 token endpoint. Supports authorization_code (with PKCE) and
-// refresh_token grants. Refresh tokens rotate on each use with reuse detection.
+// OAuth 2.0 token endpoint. Supports authorization_code (with PKCE),
+// refresh_token, and RFC 8628 device_code grants. Refresh tokens rotate on
+// each use with reuse detection. id_tokens use ES256/RS256 when a signing key
+// is configured (Wave AW) and can be DPoP-bound (Wave AX / RFC 9449).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logOAuthEvent, reqMeta } from "../_shared/oauth-audit.ts";
-import { signHs256Jwt } from "../_shared/jwt.ts";
+import { signIdTokenBestEffort } from "../_shared/jwks.ts";
+import { verifyDpop } from "../_shared/dpop.ts";
 
 const ISSUER = Deno.env.get("OAUTH_ISSUER") ?? "https://thedoctools.lovable.app";
 const ID_TOKEN_FALLBACK_SECRET =
   Deno.env.get("OAUTH_ID_TOKEN_SECRET") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "dev-secret";
 
+const admin = createClient(
+  Deno.env.get("SUPABASE_URL")!,
+  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+);
+
+const ACCESS_TTL_SECONDS = 3600;
+const REFRESH_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
+
 async function maybeIssueIdToken(opts: {
-  scopes: string[]; userId: string; clientId: string; clientSecret?: string | null;
+  scopes: string[]; userId: string; clientId: string;
 }): Promise<string | null> {
   if (!opts.scopes.includes("openid")) return null;
   const { data: user } = await admin.auth.admin.getUserById(opts.userId);
@@ -29,20 +40,8 @@ async function maybeIssueIdToken(opts: {
     if (meta.full_name) payload.name = meta.full_name;
     if (meta.avatar_url) payload.picture = meta.avatar_url;
   }
-  // Per OIDC HS256: sign with client_secret when confidential; else server secret.
-  const key = opts.clientSecret && opts.clientSecret.length >= 32
-    ? opts.clientSecret
-    : ID_TOKEN_FALLBACK_SECRET;
-  return await signHs256Jwt(payload, key);
+  return await signIdTokenBestEffort(payload, admin, ID_TOKEN_FALLBACK_SECRET);
 }
-
-const admin = createClient(
-  Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-);
-
-const ACCESS_TTL_SECONDS = 3600;
-const REFRESH_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
 async function sha256Hex(input: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
