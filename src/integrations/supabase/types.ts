@@ -10343,6 +10343,18 @@ export type Database = {
           visibility: Database["public"]["Enums"]["category_visibility"]
         }[]
       }
+      get_community_leaderboard: {
+        Args: { _limit?: number }
+        Returns: {
+          avatar_url: string
+          badge_count: number
+          full_name: string
+          points: number
+          rank: number
+          trust_level: number
+          user_id: string
+        }[]
+      }
       get_config: { Args: { _key: string }; Returns: Json }
       get_env_config: {
         Args: { _environment?: string; _key: string }

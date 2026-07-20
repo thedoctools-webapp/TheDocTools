@@ -393,6 +393,7 @@ const Blog = lazy(() => import("./pages/Blog"));
 const AiSummarize = lazy(() => import("./pages/ai/AiSummarize"));
 const Community = lazy(() => import("./pages/community/Community"));
 const CommunityThread = lazy(() => import("./pages/community/ThreadDetail"));
+const CommunityLeaderboard = lazy(() => import("./pages/community/Leaderboard"));
 const Marketplace = lazy(() => import("./pages/marketplace/Marketplace"));
 const MarketplaceListing = lazy(() => import("./pages/marketplace/ListingDetail"));
 const MyListings = lazy(() => import("./pages/MyListings"));
@@ -1089,6 +1090,7 @@ const App = () => (
               <Route path="/tools" element={<Navigate to="/#tools" replace />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/community" element={<Community />} />
+              <Route path="/community/leaderboard" element={<CommunityLeaderboard />} />
               <Route path="/community/:slug" element={<CommunityThread />} />
               <Route path="/u/:userId" element={<PublicProfile />} />
               <Route path="/marketplace" element={<Marketplace />} />
