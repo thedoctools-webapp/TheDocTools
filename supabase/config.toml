@@ -168,3 +168,9 @@ verify_jwt = false
 
 [functions.ai-cost-monthly-digest]
 verify_jwt = false
+
+[functions.audit-export]
+verify_jwt = true
+
+[functions.siem-stream]
+verify_jwt = false
