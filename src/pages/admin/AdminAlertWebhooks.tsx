@@ -262,6 +262,16 @@ export default function AdminAlertWebhooks() {
               placeholder="5 (0 to disable)"
             />
           </div>
+          <div className="space-y-1">
+            <Label>Rate limit (alerts per minute, 0 = unlimited)</Label>
+            <Input
+              type="number"
+              min={0}
+              value={form.rate_limit_per_minute}
+              onChange={(e) => setForm({ ...form, rate_limit_per_minute: Number(e.target.value) || 0 })}
+              placeholder="0"
+            />
+          </div>
           <div className="flex items-center gap-2">
             <Switch checked={form.enabled} onCheckedChange={(v) => setForm({ ...form, enabled: v })} />
             <Label>Enabled</Label>
