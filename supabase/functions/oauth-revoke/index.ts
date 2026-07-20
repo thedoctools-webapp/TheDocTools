@@ -44,19 +44,50 @@ Deno.serve(async (req) => {
   }
 
   const tokenHash = await sha256Hex(token);
-  const { data: row } = await admin.from("oauth_access_tokens")
-    .select("id, user_id, app_id, revoked_at")
-    .eq("token_hash", tokenHash).maybeSingle();
+  const hint = (params.token_type_hint || "").toLowerCase();
+  const meta = reqMeta(req);
 
-  // RFC 7009: always 200 even if the token was invalid or already revoked.
-  if (row && row.app_id === app.id && !row.revoked_at) {
-    await admin.from("oauth_access_tokens")
-      .update({ revoked_at: new Date().toISOString() }).eq("id", row.id);
-    const meta = reqMeta(req);
-    await logOAuthEvent(admin, {
-      actor_id: row.user_id, action: "oauth.token.revoked", entity_type: "oauth_app",
-      entity_id: app.id, diff: { by: "client" }, ip: meta.ip, ua: meta.ua,
-    });
+  const tryAccess = async () => {
+    const { data: row } = await admin.from("oauth_access_tokens")
+      .select("id, user_id, app_id, revoked_at")
+      .eq("token_hash", tokenHash).maybeSingle();
+    if (row && row.app_id === app.id && !row.revoked_at) {
+      await admin.from("oauth_access_tokens")
+        .update({ revoked_at: new Date().toISOString() }).eq("id", row.id);
+      await logOAuthEvent(admin, {
+        actor_id: row.user_id, action: "oauth.token.revoked", entity_type: "oauth_app",
+        entity_id: app.id, diff: { by: "client", kind: "access" }, ip: meta.ip, ua: meta.ua,
+      });
+      return true;
+    }
+    return false;
+  };
+  const tryRefresh = async () => {
+    const { data: row } = await admin.from("oauth_refresh_tokens")
+      .select("id, user_id, app_id, revoked_at, access_token_id")
+      .eq("token_hash", tokenHash).maybeSingle();
+    if (row && row.app_id === app.id && !row.revoked_at) {
+      await admin.from("oauth_refresh_tokens")
+        .update({ revoked_at: new Date().toISOString() }).eq("id", row.id);
+      if (row.access_token_id) {
+        await admin.from("oauth_access_tokens")
+          .update({ revoked_at: new Date().toISOString() })
+          .eq("id", row.access_token_id).is("revoked_at", null);
+      }
+      await logOAuthEvent(admin, {
+        actor_id: row.user_id, action: "oauth.token.revoked", entity_type: "oauth_app",
+        entity_id: app.id, diff: { by: "client", kind: "refresh" }, ip: meta.ip, ua: meta.ua,
+      });
+      return true;
+    }
+    return false;
+  };
+
+  if (hint === "refresh_token") {
+    if (!(await tryRefresh())) await tryAccess();
+  } else {
+    if (!(await tryAccess())) await tryRefresh();
   }
   return new Response(null, { status: 200, headers: corsHeaders });
 });
+
