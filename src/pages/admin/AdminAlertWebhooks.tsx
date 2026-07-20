@@ -299,6 +299,11 @@ export default function AdminAlertWebhooks() {
                       <Badge variant={r.kind === "slack" ? "default" : "secondary"}>{r.kind}</Badge>
                       <Badge variant="outline">{r.min_level}</Badge>
                       {!r.enabled && <Badge variant="destructive">disabled</Badge>}
+                      {(r.rate_limit_per_minute ?? 0) > 0 && (
+                        <Badge variant="outline" title="Max alerts per minute">
+                          {r.rate_limit_per_minute}/min
+                        </Badge>
+                      )}
                       {(r.consecutive_dead ?? 0) > 0 && r.enabled && (
                         <Badge variant="outline" title="Consecutive dead deliveries">
                           streak {r.consecutive_dead}/{r.auto_disable_threshold ?? 5}
