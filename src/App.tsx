@@ -1090,6 +1090,7 @@ const App = () => (
               <Route path="/tools" element={<Navigate to="/#tools" replace />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/community" element={<Community />} />
+              <Route path="/community/leaderboard" element={<CommunityLeaderboard />} />
               <Route path="/community/:slug" element={<CommunityThread />} />
               <Route path="/u/:userId" element={<PublicProfile />} />
               <Route path="/marketplace" element={<Marketplace />} />
