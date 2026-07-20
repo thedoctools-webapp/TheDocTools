@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <!-- Callback activity. Host apps override with their own scheme / App Link. -->
+        <activity
+            android:name="dev.doctools.auth.DocToolsAuthCallbackActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- Universal / App Link for Android -->
+                <data android:scheme="https"
+                      android:host="thedoctools.lovable.app"
+                      android:pathPrefix="/oauth/callback" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

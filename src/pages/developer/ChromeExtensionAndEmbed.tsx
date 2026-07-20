@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Download, Chrome, Code2, Flame, Compass, Apple } from "lucide-react";
+import { Download, Chrome, Code2, Flame, Compass, Apple, Smartphone } from "lucide-react";
 
 export default function ChromeExtensionAndEmbed() {
   const [tool, setTool] = useState("merge-pdf");
@@ -72,6 +72,7 @@ export default function ChromeExtensionAndEmbed() {
             <TabsTrigger value="extension"><Chrome className="mr-2 h-4 w-4" />Chrome</TabsTrigger>
             <TabsTrigger value="firefox"><Flame className="mr-2 h-4 w-4" />Firefox / Safari</TabsTrigger>
             <TabsTrigger value="native"><Apple className="mr-2 h-4 w-4" />iOS / macOS</TabsTrigger>
+            <TabsTrigger value="android"><Smartphone className="mr-2 h-4 w-4" />Android</TabsTrigger>
             <TabsTrigger value="embed"><Code2 className="mr-2 h-4 w-4" />Iframe embed</TabsTrigger>
           </TabsList>
 
@@ -124,6 +125,70 @@ let tokens = try await auth.signIn(from: window)`}</code></pre>
                   <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                     <li>PKCE S256 verifier via <code>SecRandomCopyBytes</code>; state + nonce validated on callback.</li>
                     <li>Persist tokens in the Keychain, not <code>UserDefaults</code>.</li>
+                    <li>Revoke from <a className="underline" href="/settings/connected-apps">Connected apps</a>.</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="android" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Smartphone className="h-5 w-5" />DocToolsAuth Android library</CardTitle>
+                <CardDescription>
+                  Native "Sign in with DocTools" for Android 7.0+ (API 24). OAuth 2.1 + PKCE (S256) over Chrome Custom Tabs, per RFC 8252 (no WebView).
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h3 className="font-semibold mb-2">Gradle</h3>
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4 text-xs"><code>{`implementation("dev.doctools:doctools-auth:1.0.0")`}</code></pre>
+                  <p className="text-xs text-muted-foreground mt-1">Source lives at <code>sdks/android/</code> in the DocTools repo.</p>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Sign in (Kotlin)</h3>
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4 text-xs"><code>{`import dev.doctools.auth.DocToolsAuth
+
+val auth = DocToolsAuth(
+    context = applicationContext,
+    clientId = "dtc_your_client_id",
+    redirectUri = "https://thedoctools.lovable.app/oauth/callback",
+    scope = "openid profile email"
+)
+
+val deferred = auth.startSignIn(this)
+// In your redirect Activity:
+lifecycleScope.launch {
+    val tokens = auth.handleRedirect(intent.data)
+}`}</code></pre>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">App Links (recommended)</h3>
+                  <p className="text-sm text-muted-foreground mb-2">
+                    DocTools serves <a className="underline" href="/.well-known/assetlinks.json">assetlinks.json</a>. Register your package name + SHA-256 cert fingerprint on your <a className="underline" href="/developers/oauth-apps">OAuth app</a> so Android auto-verifies the App Link and returns directly to your Activity.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Custom scheme (fastest)</h3>
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4 text-xs"><code>{`<intent-filter>
+  <action android:name="android.intent.action.VIEW"/>
+  <category android:name="android.intent.category.DEFAULT"/>
+  <category android:name="android.intent.category.BROWSABLE"/>
+  <data android:scheme="doctools-yourapp" android:host="cb"/>
+</intent-filter>`}</code></pre>
+                  <p className="text-xs text-muted-foreground mt-1">Register <code>doctools-yourapp://cb</code> as a redirect URI.</p>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Security</h3>
+                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                    <li>PKCE S256 verifier via <code>SecureRandom</code>; state validated on callback.</li>
+                    <li>Never use a <code>WebView</code> for OAuth (violates RFC 8252 + Google policy).</li>
+                    <li>Store tokens with <code>androidx.security:security-crypto</code> (EncryptedSharedPreferences).</li>
                     <li>Revoke from <a className="underline" href="/settings/connected-apps">Connected apps</a>.</li>
                   </ul>
                 </div>
