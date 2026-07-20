@@ -62,6 +62,7 @@ const EMPTY: {
   secret_header: "",
   secret_value: "",
   auto_disable_threshold: 5,
+  rate_limit_per_minute: 0,
 };
 
 export default function AdminAlertWebhooks() {
