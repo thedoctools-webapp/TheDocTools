@@ -427,6 +427,8 @@ const Referral = lazy(() => import("./pages/Referral"));
 const AdminGrowth = lazy(() => import("./pages/admin/AdminGrowth"));
 const AdminOAuthApps = lazy(() => import("./pages/admin/AdminOAuthApps"));
 const AdminOAuthAnalytics = lazy(() => import("./pages/admin/AdminOAuthAnalytics"));
+const AdminEnterpriseSso = lazy(() => import("./pages/admin/AdminEnterpriseSso"));
+const Passkeys = lazy(() => import("./pages/Passkeys"));
 const ShortLink = lazy(() => import("./pages/ShortLink"));
 const OnPremise = lazy(() => import("./pages/enterprise/OnPremise"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
@@ -1217,6 +1219,8 @@ const App = () => (
               <Route path="/admin/growth" element={<AdminRoute><AdminGrowth /></AdminRoute>} />
               <Route path="/admin/oauth-apps" element={<AdminRoute><AdminOAuthApps /></AdminRoute>} />
               <Route path="/admin/oauth-analytics" element={<AdminRoute><AdminOAuthAnalytics /></AdminRoute>} />
+              <Route path="/admin/enterprise-sso" element={<AdminRoute><AdminEnterpriseSso /></AdminRoute>} />
+              <Route path="/settings/passkeys" element={<ProtectedRoute><Passkeys /></ProtectedRoute>} />
 
               <Route path="/admin/console" element={<AdminRoute><AdminConsole /></AdminRoute>} />
               <Route path="/orgs/:orgId/members" element={<ProtectedRoute><OrgMembers /></ProtectedRoute>} />

@@ -1,0 +1,10 @@
+{
+  "name": "@doctools/cli",
+  "version": "1.0.0",
+  "description": "DocTools CLI — sign in via OAuth 2.1 device-code flow.",
+  "type": "module",
+  "bin": { "doctools": "bin/doctools.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "keywords": ["doctools", "cli", "oauth", "device-code", "ci"]
+}
