@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import { LucideIcon, Sparkles, ArrowRight } from "lucide-react";
+import { LucideIcon, Sparkles, ArrowRight, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
+import { getAiCost } from "@/lib/aiToolCosts";
+import { useMyCredits } from "@/hooks/useAiCredits";
 
 interface ToolCardProps {
   title: string;
@@ -20,6 +22,10 @@ const cssVarFromClass = (colorClass: string) =>
 
 const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0, isPopular, isNew }: ToolCardProps) => {
   const cssVar = cssVarFromClass(colorClass);
+  const aiCost = getAiCost(href);
+  const { data: credits } = useMyCredits();
+  const balance = credits?.balance ?? 0;
+  const insufficient = aiCost != null && balance < aiCost;
 
   return (
     <motion.div
