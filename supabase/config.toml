@@ -119,3 +119,6 @@ verify_jwt = false
 
 [functions.alert-webhook-retry-pump]
 verify_jwt = false
+
+[functions.webhook-health-digest]
+verify_jwt = false
