@@ -140,12 +140,34 @@ Deno.serve(async (req) => {
             try {
               const { data: hooks } = await supabase
                 .from("admin_alert_webhooks")
-                .select("id,url,kind,secret_header,secret_value,min_level")
+                .select("id,url,kind,secret_header,secret_value,min_level,rate_limit_per_minute,rate_window_start,rate_window_count")
                 .eq("enabled", true);
-              const targets = (hooks ?? []).filter((h) => {
-                if (h.min_level === "error") return true;
-                return r.level === "critical";
-              });
+              const nowMs = Date.now();
+              const targets: typeof hooks = [];
+              for (const h of hooks ?? []) {
+                if (h.min_level !== "error" && r.level !== "critical") continue;
+                // Wave AF | per-endpoint rate limit (rolling 60s window)
+                const limit = h.rate_limit_per_minute ?? 0;
+                if (limit > 0) {
+                  const winStart = h.rate_window_start ? new Date(h.rate_window_start).getTime() : 0;
+                  const withinWindow = nowMs - winStart < 60_000;
+                  const count = withinWindow ? (h.rate_window_count ?? 0) : 0;
+                  if (withinWindow && count >= limit) {
+                    await supabase.from("admin_alert_webhook_deliveries").insert({
+                      webhook_id: h.id, group_id: notify!.groupId, service: notify!.service,
+                      kind: notify!.kind, level: r.level, status: "rate_limited",
+                      error: `Skipped: ${count}/${limit} in current 60s window`,
+                      attempt: 0, max_attempts: 0, last_attempt_at: new Date().toISOString(),
+                    });
+                    continue;
+                  }
+                  await supabase.from("admin_alert_webhooks").update({
+                    rate_window_start: withinWindow ? h.rate_window_start : new Date(nowMs).toISOString(),
+                    rate_window_count: count + 1,
+                  }).eq("id", h.id);
+                }
+                targets.push(h);
+              }
               const title = notify.kind === "new"
                 ? `:rotating_light: New critical error in ${notify.service}`
                 : `:warning: Error reopened in ${notify.service}`;

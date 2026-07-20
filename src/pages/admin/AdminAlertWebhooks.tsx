@@ -25,6 +25,7 @@ type Hook = {
   consecutive_dead: number | null;
   disabled_reason: string | null;
   disabled_at: string | null;
+  rate_limit_per_minute: number | null;
 };
 
 type Delivery = {
@@ -52,6 +53,7 @@ const EMPTY: {
   secret_header: string;
   secret_value: string;
   auto_disable_threshold: number;
+  rate_limit_per_minute: number;
 } = {
   name: "",
   url: "",
@@ -61,6 +63,7 @@ const EMPTY: {
   secret_header: "",
   secret_value: "",
   auto_disable_threshold: 5,
+  rate_limit_per_minute: 0,
 };
 
 export default function AdminAlertWebhooks() {
@@ -111,6 +114,7 @@ export default function AdminAlertWebhooks() {
       secret_header: form.secret_header.trim() || null,
       secret_value: form.secret_value.trim() || null,
       auto_disable_threshold: Math.max(0, form.auto_disable_threshold | 0),
+      rate_limit_per_minute: Math.max(0, form.rate_limit_per_minute | 0),
     });
     setSaving(false);
     if (error) return toast.error(error.message);
@@ -258,6 +262,16 @@ export default function AdminAlertWebhooks() {
               placeholder="5 (0 to disable)"
             />
           </div>
+          <div className="space-y-1">
+            <Label>Rate limit (alerts per minute, 0 = unlimited)</Label>
+            <Input
+              type="number"
+              min={0}
+              value={form.rate_limit_per_minute}
+              onChange={(e) => setForm({ ...form, rate_limit_per_minute: Number(e.target.value) || 0 })}
+              placeholder="0"
+            />
+          </div>
           <div className="flex items-center gap-2">
             <Switch checked={form.enabled} onCheckedChange={(v) => setForm({ ...form, enabled: v })} />
             <Label>Enabled</Label>
@@ -285,6 +299,11 @@ export default function AdminAlertWebhooks() {
                       <Badge variant={r.kind === "slack" ? "default" : "secondary"}>{r.kind}</Badge>
                       <Badge variant="outline">{r.min_level}</Badge>
                       {!r.enabled && <Badge variant="destructive">disabled</Badge>}
+                      {(r.rate_limit_per_minute ?? 0) > 0 && (
+                        <Badge variant="outline" title="Max alerts per minute">
+                          {r.rate_limit_per_minute}/min
+                        </Badge>
+                      )}
                       {(r.consecutive_dead ?? 0) > 0 && r.enabled && (
                         <Badge variant="outline" title="Consecutive dead deliveries">
                           streak {r.consecutive_dead}/{r.auto_disable_threshold ?? 5}
@@ -330,7 +349,7 @@ export default function AdminAlertWebhooks() {
                 const hook = rows.find((r) => r.id === d.webhook_id);
                 return (
                   <div key={d.id} className="flex items-center gap-3 rounded border px-3 py-2">
-                    <Badge variant={d.status === "ok" ? "default" : "destructive"}>{d.status}</Badge>
+                    <Badge variant={d.status === "ok" ? "default" : d.status === "rate_limited" ? "secondary" : "destructive"}>{d.status}</Badge>
                     <span className="text-xs text-muted-foreground w-40 truncate">{hook?.name ?? d.webhook_id.slice(0, 8)}</span>
                     <span className="text-xs w-24">{d.level}</span>
                     <span className="text-xs w-24">{d.response_status ?? "-"}</span>
