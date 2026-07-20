@@ -53,6 +53,7 @@ const EMPTY: {
   secret_header: string;
   secret_value: string;
   auto_disable_threshold: number;
+  rate_limit_per_minute: number;
 } = {
   name: "",
   url: "",
