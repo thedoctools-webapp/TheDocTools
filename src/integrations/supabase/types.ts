@@ -10604,6 +10604,17 @@ export type Database = {
         Args: { _environment?: string; _key: string }
         Returns: Json
       }
+      get_my_oauth_events: {
+        Args: { _limit?: number }
+        Returns: {
+          action: string
+          created_at: string
+          diff: Json
+          entity_id: string
+          entity_type: string
+          id: string
+        }[]
+      }
       get_public_config: { Args: { _key: string }; Returns: Json }
       get_public_profile: { Args: { _user_id: string }; Returns: Json }
       get_public_status_snapshot: { Args: never; Returns: Json }

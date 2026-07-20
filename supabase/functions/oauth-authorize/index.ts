@@ -3,6 +3,7 @@
 // supabase.functions.invoke() so the caller's JWT is present.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { logOAuthEvent, reqMeta } from "../_shared/oauth-audit.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -80,6 +81,11 @@ Deno.serve(async (req) => {
     }, { onConflict: "app_id,user_id" });
 
     await bumpUsage(app.id, "authorizations");
+    const meta = reqMeta(req);
+    await logOAuthEvent(admin, {
+      actor_id: userId, action: "oauth.authorize", entity_type: "oauth_app",
+      entity_id: app.id, diff: { scopes: finalScopes, redirect_uri }, ip: meta.ip, ua: meta.ua,
+    });
     return json({ code, expires_in: 600 });
   } catch (e) {
     return json({ error: "server_error", error_description: (e as Error).message }, 500);
