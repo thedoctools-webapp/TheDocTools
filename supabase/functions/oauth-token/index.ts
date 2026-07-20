@@ -158,10 +158,15 @@ Deno.serve(async (req) => {
         entity_id: app.id, diff: { scopes: codeRow.scopes, expires_in: ACCESS_TTL_SECONDS }, ip: meta.ip, ua: meta.ua,
       });
 
+      const idToken = await maybeIssueIdToken({
+        scopes: codeRow.scopes, userId: codeRow.user_id,
+        clientId: client_id, clientSecret: client_secret,
+      });
       return json({
         access_token: accessRaw, token_type: "Bearer",
         expires_in: ACCESS_TTL_SECONDS, refresh_token: refreshRaw,
         scope: (codeRow.scopes ?? []).join(" "),
+        ...(idToken ? { id_token: idToken } : {}),
       });
     }
 
