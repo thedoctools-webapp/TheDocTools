@@ -187,14 +187,34 @@ const OAuthAuthorize = () => {
                   Redirect: <span className="font-mono">{redirectUri}</span>
                 </div>
                 <div>
-                  <p className="text-sm font-medium mb-2">This will let {app.name}:</p>
-                  <ul className="space-y-1 text-sm">
-                    {requestedScopes.map((s) => (
-                      <li key={s} className="flex gap-2">
-                        <span aria-hidden>•</span>
-                        <span>{scopeLabel(s)}</span>
-                      </li>
-                    ))}
+                  <p className="text-sm font-medium mb-2">Choose what {app.name} can do:</p>
+                  <ul className="space-y-2 text-sm">
+                    {requestedScopes.map((s) => {
+                      const required = REQUIRED.has(s);
+                      const checked = grantedScopes.has(s);
+                      return (
+                        <li key={s} className="flex items-start gap-3">
+                          <Checkbox
+                            id={`scope-${s}`}
+                            checked={checked}
+                            disabled={required}
+                            onCheckedChange={(v) => {
+                              setGrantedScopes((prev) => {
+                                const next = new Set(prev);
+                                if (v) next.add(s); else next.delete(s);
+                                return next;
+                              });
+                            }}
+                          />
+                          <label htmlFor={`scope-${s}`} className="flex-1 cursor-pointer">
+                            <span className="block">{scopeLabel(s)}</span>
+                            <span className="block text-xs text-muted-foreground font-mono">
+                              {s}{required ? " · required" : ""}
+                            </span>
+                          </label>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
                 <p className="text-xs text-muted-foreground">
