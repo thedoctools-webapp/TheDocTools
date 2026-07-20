@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Download, Chrome, Code2, Flame, Compass, Apple, Smartphone } from "lucide-react";
+import { Download, Chrome, Code2, Flame, Compass, Apple, Smartphone, Atom } from "lucide-react";
 
 export default function ChromeExtensionAndEmbed() {
   const [tool, setTool] = useState("merge-pdf");
@@ -73,6 +73,7 @@ export default function ChromeExtensionAndEmbed() {
             <TabsTrigger value="firefox"><Flame className="mr-2 h-4 w-4" />Firefox / Safari</TabsTrigger>
             <TabsTrigger value="native"><Apple className="mr-2 h-4 w-4" />iOS / macOS</TabsTrigger>
             <TabsTrigger value="android"><Smartphone className="mr-2 h-4 w-4" />Android</TabsTrigger>
+            <TabsTrigger value="expo"><Atom className="mr-2 h-4 w-4" />Expo / RN</TabsTrigger>
             <TabsTrigger value="embed"><Code2 className="mr-2 h-4 w-4" />Iframe embed</TabsTrigger>
           </TabsList>
 
@@ -195,6 +196,66 @@ lifecycleScope.launch {
               </CardContent>
             </Card>
           </TabsContent>
+
+          <TabsContent value="expo" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Atom className="h-5 w-5" />@doctools/expo-auth</CardTitle>
+                <CardDescription>
+                  Sign in with DocTools for React Native + Expo. OAuth 2.1 + PKCE (S256) via <code>expo-auth-session</code>. iOS, Android, and Expo web.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h3 className="font-semibold mb-2">Install</h3>
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4 text-xs"><code>{`npx expo install @doctools/expo-auth expo-auth-session expo-crypto expo-web-browser`}</code></pre>
+                  <p className="text-xs text-muted-foreground mt-1">Source lives at <code>sdks/expo/</code> in the DocTools repo.</p>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Configure the scheme (app.json)</h3>
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4 text-xs"><code>{`{ "expo": { "scheme": "doctools-yourapp" } }`}</code></pre>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Register <code>doctools-yourapp://oauth/callback</code> and <code>https://auth.expo.io/@owner/slug</code> as redirect URIs on your <a className="underline" href="/developers/oauth-apps">OAuth app</a>.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Sign in (React Native)</h3>
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4 text-xs"><code>{`import { Button } from "react-native";
+import { useDocToolsAuth, fetchUserInfo } from "@doctools/expo-auth";
+
+export default function SignIn() {
+  const { signIn, request } = useDocToolsAuth({
+    clientId: "dtc_your_client_id",
+    scheme: "doctools-yourapp",
+  });
+  return (
+    <Button
+      disabled={!request}
+      title="Sign in with DocTools"
+      onPress={async () => {
+        const tokens = await signIn();
+        const me = await fetchUserInfo(tokens.accessToken);
+      }}
+    />
+  );
+}`}</code></pre>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Security</h3>
+                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                    <li>PKCE S256 verifier generated on device via <code>expo-crypto</code>.</li>
+                    <li>Uses <code>ASWebAuthenticationSession</code> on iOS and Chrome Custom Tabs on Android (no WebView, per RFC 8252).</li>
+                    <li>Persist tokens in <code>expo-secure-store</code>, never plain <code>AsyncStorage</code>.</li>
+                    <li>Revoke from <a className="underline" href="/settings/connected-apps">Connected apps</a>.</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
 
           <TabsContent value="firefox" className="space-y-4">
             <Card>
