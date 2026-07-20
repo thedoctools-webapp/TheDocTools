@@ -154,6 +154,8 @@ const Profile = () => {
               </div>
             </CardContent>
           </Card>
+
+          <MyBadges />
         </motion.div>
       </div>
       </main>
