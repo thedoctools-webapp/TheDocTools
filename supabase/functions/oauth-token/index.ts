@@ -89,6 +89,11 @@ Deno.serve(async (req) => {
       .update({ consumed_at: new Date().toISOString() }).eq("code", code);
     await admin.from("oauth_apps").update({ last_used_at: new Date().toISOString() }).eq("id", app.id);
     await bumpUsage(app.id, "token_exchanges");
+    const meta = reqMeta(req);
+    await logOAuthEvent(admin, {
+      actor_id: codeRow.user_id, action: "oauth.token.issued", entity_type: "oauth_app",
+      entity_id: app.id, diff: { scopes: codeRow.scopes, expires_in: expiresIn }, ip: meta.ip, ua: meta.ua,
+    });
 
     return json({
       access_token: raw, token_type: "Bearer",
