@@ -50,6 +50,7 @@ const OAuthApps = lazy(() => import("./pages/developer/OAuthApps"));
 const OAuthAppAnalytics = lazy(() => import("./pages/developer/OAuthAppAnalytics"));
 const SignInButtonGenerator = lazy(() => import("./pages/developer/SignInButtonGenerator"));
 const LoginPlugins = lazy(() => import("./pages/developer/LoginPlugins"));
+const ChromeExtensionAndEmbed = lazy(() => import("./pages/developer/ChromeExtensionAndEmbed"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
 const Dpa = lazy(() => import("./pages/Dpa"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
