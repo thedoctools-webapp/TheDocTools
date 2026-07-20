@@ -12,6 +12,9 @@ verify_jwt = false
 [functions.oauth-revoke]
 verify_jwt = false
 
+[functions.oauth-discovery]
+verify_jwt = false
+
 
 [functions.send-email]
 verify_jwt = false
