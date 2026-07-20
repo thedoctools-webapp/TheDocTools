@@ -414,6 +414,7 @@ const AdminOpenApi = lazy(() => import("./pages/admin/AdminOpenApi"));
 const AdminBlogCalendar = lazy(() => import("./pages/admin/AdminBlogCalendar"));
 const Referral = lazy(() => import("./pages/Referral"));
 const AdminGrowth = lazy(() => import("./pages/admin/AdminGrowth"));
+const AdminOAuthApps = lazy(() => import("./pages/admin/AdminOAuthApps"));
 const ShortLink = lazy(() => import("./pages/ShortLink"));
 const OnPremise = lazy(() => import("./pages/enterprise/OnPremise"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
