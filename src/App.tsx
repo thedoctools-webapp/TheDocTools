@@ -428,6 +428,7 @@ const AdminGrowth = lazy(() => import("./pages/admin/AdminGrowth"));
 const AdminOAuthApps = lazy(() => import("./pages/admin/AdminOAuthApps"));
 const AdminOAuthAnalytics = lazy(() => import("./pages/admin/AdminOAuthAnalytics"));
 const AdminEnterpriseSso = lazy(() => import("./pages/admin/AdminEnterpriseSso"));
+const AdminAuditExport = lazy(() => import("./pages/admin/AdminAuditExport"));
 const Passkeys = lazy(() => import("./pages/Passkeys"));
 const ShortLink = lazy(() => import("./pages/ShortLink"));
 const OnPremise = lazy(() => import("./pages/enterprise/OnPremise"));
@@ -1220,6 +1221,7 @@ const App = () => (
               <Route path="/admin/oauth-apps" element={<AdminRoute><AdminOAuthApps /></AdminRoute>} />
               <Route path="/admin/oauth-analytics" element={<AdminRoute><AdminOAuthAnalytics /></AdminRoute>} />
               <Route path="/admin/enterprise-sso" element={<AdminRoute><AdminEnterpriseSso /></AdminRoute>} />
+              <Route path="/admin/audit-export" element={<AdminRoute><AdminAuditExport /></AdminRoute>} />
               <Route path="/settings/passkeys" element={<ProtectedRoute><Passkeys /></ProtectedRoute>} />
 
               <Route path="/admin/console" element={<AdminRoute><AdminConsole /></AdminRoute>} />
