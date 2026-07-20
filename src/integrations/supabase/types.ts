@@ -6845,6 +6845,60 @@ export type Database = {
         }
         Relationships: []
       }
+      oauth_apps: {
+        Row: {
+          client_id: string
+          client_secret_hash: string
+          client_secret_prefix: string
+          created_at: string
+          description: string | null
+          homepage_url: string | null
+          id: string
+          last_used_at: string | null
+          logo_url: string | null
+          name: string
+          owner_id: string
+          redirect_uris: string[]
+          scopes: string[]
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          client_id: string
+          client_secret_hash: string
+          client_secret_prefix: string
+          created_at?: string
+          description?: string | null
+          homepage_url?: string | null
+          id?: string
+          last_used_at?: string | null
+          logo_url?: string | null
+          name: string
+          owner_id: string
+          redirect_uris?: string[]
+          scopes?: string[]
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          client_secret_hash?: string
+          client_secret_prefix?: string
+          created_at?: string
+          description?: string | null
+          homepage_url?: string | null
+          id?: string
+          last_used_at?: string | null
+          logo_url?: string | null
+          name?: string
+          owner_id?: string
+          redirect_uris?: string[]
+          scopes?: string[]
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       org_memberships: {
         Row: {
           accepted_at: string | null
@@ -10228,6 +10282,20 @@ export type Database = {
           user_id: string
         }[]
       }
+      create_oauth_app: {
+        Args: {
+          _description?: string
+          _homepage_url?: string
+          _name: string
+          _redirect_uris?: string[]
+          _scopes?: string[]
+        }
+        Returns: {
+          client_id: string
+          client_secret: string
+          id: string
+        }[]
+      }
       current_tenant_id: { Args: never; Returns: string }
       db_table_stats: {
         Args: never
@@ -10738,6 +10806,12 @@ export type Database = {
       rollup_tool_usage_daily: {
         Args: { target_day?: string }
         Returns: undefined
+      }
+      rotate_oauth_app_secret: {
+        Args: { _app_id: string }
+        Returns: {
+          client_secret: string
+        }[]
       }
       rotate_refresh_token: {
         Args: {
