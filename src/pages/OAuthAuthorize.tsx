@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -54,6 +55,13 @@ const OAuthAuthorize = () => {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
+  // Wave AY: granular scope selection. openid stays required, others opt-out.
+  const REQUIRED = new Set(["openid"]);
+  const [grantedScopes, setGrantedScopes] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    setGrantedScopes(new Set(requestedScopes));
+  }, [requestedScopes]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -117,7 +125,7 @@ const OAuthAuthorize = () => {
         body: {
           client_id: clientId,
           redirect_uri: redirectUri,
-          scopes: requestedScopes,
+          scopes: Array.from(grantedScopes),
           code_challenge: codeChallenge || null,
           code_challenge_method: codeChallengeMethod || null,
         },
@@ -179,14 +187,34 @@ const OAuthAuthorize = () => {
                   Redirect: <span className="font-mono">{redirectUri}</span>
                 </div>
                 <div>
-                  <p className="text-sm font-medium mb-2">This will let {app.name}:</p>
-                  <ul className="space-y-1 text-sm">
-                    {requestedScopes.map((s) => (
-                      <li key={s} className="flex gap-2">
-                        <span aria-hidden>•</span>
-                        <span>{scopeLabel(s)}</span>
-                      </li>
-                    ))}
+                  <p className="text-sm font-medium mb-2">Choose what {app.name} can do:</p>
+                  <ul className="space-y-2 text-sm">
+                    {requestedScopes.map((s) => {
+                      const required = REQUIRED.has(s);
+                      const checked = grantedScopes.has(s);
+                      return (
+                        <li key={s} className="flex items-start gap-3">
+                          <Checkbox
+                            id={`scope-${s}`}
+                            checked={checked}
+                            disabled={required}
+                            onCheckedChange={(v) => {
+                              setGrantedScopes((prev) => {
+                                const next = new Set(prev);
+                                if (v) next.add(s); else next.delete(s);
+                                return next;
+                              });
+                            }}
+                          />
+                          <label htmlFor={`scope-${s}`} className="flex-1 cursor-pointer">
+                            <span className="block">{scopeLabel(s)}</span>
+                            <span className="block text-xs text-muted-foreground font-mono">
+                              {s}{required ? " · required" : ""}
+                            </span>
+                          </label>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
                 <p className="text-xs text-muted-foreground">

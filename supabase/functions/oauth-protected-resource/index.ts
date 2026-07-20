@@ -7,7 +7,7 @@ Deno.serve((req) => {
   const projectRef = Deno.env.get("SUPABASE_URL")?.match(/https:\/\/([^.]+)\./)?.[1];
   const base = `https://${projectRef}.functions.supabase.co`;
   const body = {
-    resource: `${base}/mcp`,
+    resource: `${base}/mcp-resource`,
     authorization_servers: [`${base}/oauth-discovery`],
     bearer_methods_supported: ["header"],
     dpop_bound_access_tokens_supported: true,
