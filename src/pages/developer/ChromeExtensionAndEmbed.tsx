@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Download, Chrome, Code2 } from "lucide-react";
+import { Download, Chrome, Code2, Flame, Compass } from "lucide-react";
 
 export default function ChromeExtensionAndEmbed() {
   const [tool, setTool] = useState("merge-pdf");
@@ -33,8 +33,8 @@ export default function ChromeExtensionAndEmbed() {
     toast.success(`${label} copied`);
   };
 
-  const downloadExtension = () => {
-    fetch("/doctools-signin-extension.zip")
+  const downloadZip = (path: string, filename: string) => {
+    fetch(path)
       .then((res) => {
         if (!res.ok) throw new Error(`Download failed: ${res.status}`);
         return res.blob();
@@ -42,12 +42,14 @@ export default function ChromeExtensionAndEmbed() {
       .then((blob) => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "doctools-signin-extension.zip";
+        a.download = filename;
         a.click();
         URL.revokeObjectURL(a.href);
       })
       .catch((err) => toast.error(err.message));
   };
+  const downloadExtension = () => downloadZip("/doctools-signin-extension.zip", "doctools-signin-extension.zip");
+  const downloadFirefox = () => downloadZip("/doctools-signin-firefox.zip", "doctools-signin-firefox.zip");
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
