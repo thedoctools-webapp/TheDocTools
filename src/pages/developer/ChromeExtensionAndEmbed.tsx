@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Download, Chrome, Code2, Flame, Compass, Apple, Smartphone } from "lucide-react";
+import { Download, Chrome, Code2, Flame, Compass, Apple, Smartphone, Atom } from "lucide-react";
 
 export default function ChromeExtensionAndEmbed() {
   const [tool, setTool] = useState("merge-pdf");
@@ -73,6 +73,7 @@ export default function ChromeExtensionAndEmbed() {
             <TabsTrigger value="firefox"><Flame className="mr-2 h-4 w-4" />Firefox / Safari</TabsTrigger>
             <TabsTrigger value="native"><Apple className="mr-2 h-4 w-4" />iOS / macOS</TabsTrigger>
             <TabsTrigger value="android"><Smartphone className="mr-2 h-4 w-4" />Android</TabsTrigger>
+            <TabsTrigger value="expo"><Atom className="mr-2 h-4 w-4" />Expo / RN</TabsTrigger>
             <TabsTrigger value="embed"><Code2 className="mr-2 h-4 w-4" />Iframe embed</TabsTrigger>
           </TabsList>
 
