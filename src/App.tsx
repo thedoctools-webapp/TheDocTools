@@ -1190,6 +1190,8 @@ const App = () => (
               <Route path="/s/:code" element={<ShortLink />} />
               <Route path="/enterprise/on-premise" element={<OnPremise />} />
               <Route path="/admin/growth" element={<AdminRoute><AdminGrowth /></AdminRoute>} />
+              <Route path="/admin/oauth-apps" element={<AdminRoute><AdminOAuthApps /></AdminRoute>} />
+
               <Route path="/admin/console" element={<AdminRoute><AdminConsole /></AdminRoute>} />
               <Route path="/orgs/:orgId/members" element={<ProtectedRoute><OrgMembers /></ProtectedRoute>} />
               <Route path="/admin/marketplace" element={<AdminRoute><MarketplaceModeration /></AdminRoute>} />
