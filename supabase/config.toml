@@ -18,6 +18,23 @@ verify_jwt = false
 [functions.oauth-userinfo]
 verify_jwt = false
 
+[functions.oauth-jwks]
+verify_jwt = false
+
+[functions.oauth-jwks-rotate]
+verify_jwt = false
+
+[functions.oauth-device-authorize]
+verify_jwt = false
+
+[functions.oauth-device-verify]
+verify_jwt = false
+
+[functions.oauth-par]
+verify_jwt = false
+
+
+
 
 
 [functions.send-email]
