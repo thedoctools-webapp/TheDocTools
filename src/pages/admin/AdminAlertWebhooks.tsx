@@ -349,7 +349,7 @@ export default function AdminAlertWebhooks() {
                 const hook = rows.find((r) => r.id === d.webhook_id);
                 return (
                   <div key={d.id} className="flex items-center gap-3 rounded border px-3 py-2">
-                    <Badge variant={d.status === "ok" ? "default" : "destructive"}>{d.status}</Badge>
+                    <Badge variant={d.status === "ok" ? "default" : d.status === "rate_limited" ? "secondary" : "destructive"}>{d.status}</Badge>
                     <span className="text-xs text-muted-foreground w-40 truncate">{hook?.name ?? d.webhook_id.slice(0, 8)}</span>
                     <span className="text-xs w-24">{d.level}</span>
                     <span className="text-xs w-24">{d.response_status ?? "-"}</span>
