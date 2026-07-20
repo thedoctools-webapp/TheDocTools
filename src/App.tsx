@@ -48,6 +48,7 @@ const TenantsAdmin = lazy(() => import("./pages/admin/TenantsAdmin"));
 const DevelopersPortal = lazy(() => import("./pages/Developers"));
 const OAuthApps = lazy(() => import("./pages/developer/OAuthApps"));
 const OAuthAppAnalytics = lazy(() => import("./pages/developer/OAuthAppAnalytics"));
+const SignInButtonGenerator = lazy(() => import("./pages/developer/SignInButtonGenerator"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
 const Dpa = lazy(() => import("./pages/Dpa"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
@@ -1201,6 +1202,7 @@ const App = () => (
               <Route path="/developers/api" element={<DevelopersPortal />} />
               <Route path="/developers/oauth-apps" element={<ProtectedRoute><OAuthApps /></ProtectedRoute>} />
               <Route path="/developers/oauth-apps/:id/analytics" element={<ProtectedRoute><OAuthAppAnalytics /></ProtectedRoute>} />
+              <Route path="/developers/signin-button" element={<SignInButtonGenerator />} />
 
 
               <Route path="/embed" element={<EmbedDocs />} />
