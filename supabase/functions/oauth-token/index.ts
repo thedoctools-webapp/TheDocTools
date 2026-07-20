@@ -235,8 +235,8 @@ Deno.serve(async (req) => {
         scopes = requested;
       }
 
-      const { accessRaw, refreshRaw } = await issueTokenPair({
-        appId: app.id, userId: rRow.user_id, scopes, parentRefreshId: rRow.id,
+      const { accessRaw, refreshRaw, tokenType } = await issueTokenPair({
+        appId: app.id, userId: rRow.user_id, scopes, parentRefreshId: rRow.id, dpopJkt,
       });
 
       await admin.from("oauth_refresh_tokens")
@@ -251,17 +251,61 @@ Deno.serve(async (req) => {
       await bumpUsage(app.id, "token_exchanges");
       await logOAuthEvent(admin, {
         actor_id: rRow.user_id, action: "oauth.token.refreshed", entity_type: "oauth_app",
-        entity_id: app.id, diff: { scopes, expires_in: ACCESS_TTL_SECONDS }, ip: meta.ip, ua: meta.ua,
+        entity_id: app.id, diff: { scopes, expires_in: ACCESS_TTL_SECONDS, dpop: !!dpopJkt }, ip: meta.ip, ua: meta.ua,
       });
 
       const idToken = await maybeIssueIdToken({
-        scopes, userId: rRow.user_id,
-        clientId: client_id, clientSecret: client_secret,
+        scopes, userId: rRow.user_id, clientId: client_id,
       });
       return json({
-        access_token: accessRaw, token_type: "Bearer",
+        access_token: accessRaw, token_type: tokenType,
         expires_in: ACCESS_TTL_SECONDS, refresh_token: refreshRaw,
         scope: scopes.join(" "),
+        ...(idToken ? { id_token: idToken } : {}),
+      });
+    }
+
+    // RFC 8628: device_code grant
+    if (grant_type === "urn:ietf:params:oauth:grant-type:device_code") {
+      const { device_code } = params;
+      if (!device_code) return json({ error: "invalid_request" }, 400);
+      const { data: dev } = await admin.from("oauth_device_codes")
+        .select("*").eq("device_code", device_code).maybeSingle();
+      if (!dev || dev.app_id !== app.id) { await bumpUsage(app.id, "errors"); return json({ error: "invalid_grant" }, 400); }
+      if (new Date(dev.expires_at).getTime() < Date.now()) {
+        await admin.from("oauth_device_codes").update({ status: "expired" }).eq("id", dev.id);
+        await bumpUsage(app.id, "errors");
+        return json({ error: "expired_token" }, 400);
+      }
+      // Rate-limit polling to configured interval.
+      if (dev.last_polled_at) {
+        const gapMs = Date.now() - new Date(dev.last_polled_at).getTime();
+        if (gapMs < (dev.interval_seconds ?? 5) * 1000) {
+          await admin.from("oauth_device_codes").update({ last_polled_at: new Date().toISOString() }).eq("id", dev.id);
+          return json({ error: "slow_down" }, 400);
+        }
+      }
+      await admin.from("oauth_device_codes").update({ last_polled_at: new Date().toISOString() }).eq("id", dev.id);
+      if (dev.status === "pending") return json({ error: "authorization_pending" }, 400);
+      if (dev.status === "denied") return json({ error: "access_denied" }, 400);
+      if (dev.status !== "approved" || !dev.approved_user_id) return json({ error: "invalid_grant" }, 400);
+
+      const { accessRaw, refreshRaw, tokenType } = await issueTokenPair({
+        appId: app.id, userId: dev.approved_user_id, scopes: dev.scopes ?? [], dpopJkt,
+      });
+      await admin.from("oauth_device_codes").update({ status: "consumed" }).eq("id", dev.id);
+      await bumpUsage(app.id, "token_exchanges");
+      await logOAuthEvent(admin, {
+        actor_id: dev.approved_user_id, action: "oauth.token.device_issued", entity_type: "oauth_app",
+        entity_id: app.id, diff: { scopes: dev.scopes, dpop: !!dpopJkt }, ip: meta.ip, ua: meta.ua,
+      });
+      const idToken = await maybeIssueIdToken({
+        scopes: dev.scopes ?? [], userId: dev.approved_user_id, clientId: client_id,
+      });
+      return json({
+        access_token: accessRaw, token_type: tokenType,
+        expires_in: ACCESS_TTL_SECONDS, refresh_token: refreshRaw,
+        scope: (dev.scopes ?? []).join(" "),
         ...(idToken ? { id_token: idToken } : {}),
       });
     }
