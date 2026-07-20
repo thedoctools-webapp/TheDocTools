@@ -1,0 +1,1 @@
+CREATE POLICY "users revoke own tokens" ON public.oauth_access_tokens FOR UPDATE USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
