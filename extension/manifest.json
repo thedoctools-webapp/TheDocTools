@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Sign in with DocTools",
+  "version": "1.0.0",
+  "description": "One-click Sign in with DocTools (OAuth 2.1 + PKCE) from any Chromium browser.",
+  "permissions": ["storage", "identity", "tabs"],
+  "host_permissions": ["https://thedoctools.lovable.app/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png",
+    "default_title": "Sign in with DocTools"
+  },
+  "icons": { "48": "icon.png", "128": "icon.png" }
+}
