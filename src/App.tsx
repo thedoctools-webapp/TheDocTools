@@ -48,6 +48,7 @@ const TenantsAdmin = lazy(() => import("./pages/admin/TenantsAdmin"));
 const DevelopersPortal = lazy(() => import("./pages/Developers"));
 const OAuthApps = lazy(() => import("./pages/developer/OAuthApps"));
 const OAuthAppAnalytics = lazy(() => import("./pages/developer/OAuthAppAnalytics"));
+const SignInButtonGenerator = lazy(() => import("./pages/developer/SignInButtonGenerator"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
 const Dpa = lazy(() => import("./pages/Dpa"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
