@@ -118,13 +118,13 @@ export default function ForumModeration() {
   };
 
   const writeAudit = async (action: string, entity_type: string, entity_id: string, diff: Record<string, unknown>) => {
-    await supabase.from("audit_logs").insert({
+    await supabase.from("audit_logs").insert([{
       action,
       entity_type,
       entity_id,
       actor_id: user?.id ?? null,
-      diff,
-    });
+      diff: diff as never,
+    }]);
   };
 
   const resolve = useMutation({
