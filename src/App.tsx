@@ -414,6 +414,7 @@ const AdminOpenApi = lazy(() => import("./pages/admin/AdminOpenApi"));
 const AdminBlogCalendar = lazy(() => import("./pages/admin/AdminBlogCalendar"));
 const Referral = lazy(() => import("./pages/Referral"));
 const AdminGrowth = lazy(() => import("./pages/admin/AdminGrowth"));
+const AdminOAuthApps = lazy(() => import("./pages/admin/AdminOAuthApps"));
 const ShortLink = lazy(() => import("./pages/ShortLink"));
 const OnPremise = lazy(() => import("./pages/enterprise/OnPremise"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
@@ -1189,6 +1190,8 @@ const App = () => (
               <Route path="/s/:code" element={<ShortLink />} />
               <Route path="/enterprise/on-premise" element={<OnPremise />} />
               <Route path="/admin/growth" element={<AdminRoute><AdminGrowth /></AdminRoute>} />
+              <Route path="/admin/oauth-apps" element={<AdminRoute><AdminOAuthApps /></AdminRoute>} />
+
               <Route path="/admin/console" element={<AdminRoute><AdminConsole /></AdminRoute>} />
               <Route path="/orgs/:orgId/members" element={<ProtectedRoute><OrgMembers /></ProtectedRoute>} />
               <Route path="/admin/marketplace" element={<AdminRoute><MarketplaceModeration /></AdminRoute>} />
