@@ -12,6 +12,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTelemetryConsent } from "@/hooks/useTelemetryConsent";
 import { User, Mail, FileText, BarChart3 } from "lucide-react";
+import MyBadges from "@/components/community/MyBadges";
 
 const Profile = () => {
   const { profile, user, updateProfile } = useAuth();
