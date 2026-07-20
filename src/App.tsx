@@ -1185,6 +1185,8 @@ const App = () => (
               <Route path="/admin/tenants" element={<AdminRoute><TenantsAdmin /></AdminRoute>} />
               <Route path="/developers/api" element={<DevelopersPortal />} />
               <Route path="/developers/oauth-apps" element={<ProtectedRoute><OAuthApps /></ProtectedRoute>} />
+              <Route path="/developers/oauth-apps/:id/analytics" element={<ProtectedRoute><OAuthAppAnalytics /></ProtectedRoute>} />
+
 
               <Route path="/embed" element={<EmbedDocs />} />
               <Route path="/dpa" element={<Dpa />} />
