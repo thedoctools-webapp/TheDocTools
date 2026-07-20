@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Sign in with DocTools</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0; padding: 16px; width: 280px;
+        background: #0B1220; color: #E6ECFF;
+        font: 14px/1.4 -apple-system, "Space Grotesk", Inter, Segoe UI, sans-serif;
+      }
+      h1 { font-size: 15px; margin: 0 0 4px; }
+      p { margin: 0 0 12px; color: #94a3b8; font-size: 12px; }
+      label { display: block; font-size: 11px; color: #94a3b8; margin-top: 8px; }
+      input {
+        width: 100%; box-sizing: border-box; margin-top: 4px;
+        background: #111a2e; color: #E6ECFF; border: 1px solid #1f2a44;
+        border-radius: 8px; padding: 8px 10px; font: inherit;
+      }
+      button {
+        margin-top: 12px; width: 100%; padding: 10px 12px;
+        background: #5B8CFF; color: #0B1220; border: 0; border-radius: 10px;
+        font-weight: 600; cursor: pointer;
+      }
+      button.secondary { background: transparent; color: #E6ECFF; border: 1px solid #1f2a44; }
+      .row { display: flex; gap: 8px; }
+      .row button { flex: 1; }
+      .status { margin-top: 10px; font-size: 12px; color: #94a3b8; word-break: break-all; }
+      .ok { color: #4ade80; }
+      .err { color: #f87171; }
+    </style>
+  </head>
+  <body>
+    <h1>Sign in with DocTools</h1>
+    <p>OAuth 2.1 + PKCE via your DocTools account.</p>
+
+    <label>Client ID</label>
+    <input id="clientId" placeholder="dtc_..." />
+    <label>Scope</label>
+    <input id="scope" value="openid profile email" />
+
+    <button id="signin">Sign in</button>
+    <div class="row">
+      <button id="copy" class="secondary">Copy token</button>
+      <button id="clear" class="secondary">Sign out</button>
+    </div>
+    <div id="status" class="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

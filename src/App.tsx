@@ -50,6 +50,7 @@ const OAuthApps = lazy(() => import("./pages/developer/OAuthApps"));
 const OAuthAppAnalytics = lazy(() => import("./pages/developer/OAuthAppAnalytics"));
 const SignInButtonGenerator = lazy(() => import("./pages/developer/SignInButtonGenerator"));
 const LoginPlugins = lazy(() => import("./pages/developer/LoginPlugins"));
+const ChromeExtensionAndEmbed = lazy(() => import("./pages/developer/ChromeExtensionAndEmbed"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
 const Dpa = lazy(() => import("./pages/Dpa"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
@@ -1205,6 +1206,8 @@ const App = () => (
               <Route path="/developers/oauth-apps/:id/analytics" element={<ProtectedRoute><OAuthAppAnalytics /></ProtectedRoute>} />
               <Route path="/developers/signin-button" element={<SignInButtonGenerator />} />
               <Route path="/developers/login-plugins" element={<LoginPlugins />} />
+              <Route path="/developers/chrome-extension" element={<ChromeExtensionAndEmbed />} />
+              <Route path="/developers/embed" element={<ChromeExtensionAndEmbed />} />
 
 
               <Route path="/embed" element={<EmbedDocs />} />
