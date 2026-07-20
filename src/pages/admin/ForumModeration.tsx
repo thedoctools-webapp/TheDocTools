@@ -117,8 +117,18 @@ export default function ForumModeration() {
     qc.invalidateQueries({ queryKey: ["admin", "forum-reports"] });
   };
 
+  const writeAudit = async (action: string, entity_type: string, entity_id: string, diff: Record<string, unknown>) => {
+    await supabase.from("audit_logs").insert({
+      action,
+      entity_type,
+      entity_id,
+      actor_id: user?.id ?? null,
+      diff,
+    });
+  };
+
   const resolve = useMutation({
-    mutationFn: async ({ id, status, note }: { id: string; status: string; note?: string }) => {
+    mutationFn: async ({ id, status, note, target_type, target_id }: { id: string; status: string; note?: string; target_type?: string; target_id?: string }) => {
       const { error } = await supabase
         .from("forum_reports")
         .update({
@@ -129,6 +139,7 @@ export default function ForumModeration() {
         })
         .eq("id", id);
       if (error) throw error;
+      await writeAudit(`forum_report.${status}`, "forum_report", id, { note, target_type, target_id });
     },
     onSuccess: () => {
       toast.success("Report resolved");
@@ -142,9 +153,11 @@ export default function ForumModeration() {
       if (target.kind === "thread") {
         const { error } = await supabase.from("forum_threads").update({ status: "hidden" }).eq("id", target.id);
         if (error) throw error;
+        await writeAudit("forum_thread.hidden", "forum_thread", target.id, { title: target.title });
       } else if (target.kind === "post") {
         const { error } = await supabase.from("forum_posts").update({ status: "hidden" }).eq("id", target.id);
         if (error) throw error;
+        await writeAudit("forum_post.hidden", "forum_post", target.id, { thread_id: target.thread_id });
       }
     },
     onSuccess: () => {
@@ -158,6 +171,7 @@ export default function ForumModeration() {
     mutationFn: async ({ id }: { id: string }) => {
       const { error } = await supabase.from("forum_threads").update({ is_locked: true }).eq("id", id);
       if (error) throw error;
+      await writeAudit("forum_thread.locked", "forum_thread", id, {});
     },
     onSuccess: () => {
       toast.success("Thread locked");
