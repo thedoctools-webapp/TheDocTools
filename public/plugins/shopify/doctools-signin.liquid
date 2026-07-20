@@ -1,0 +1,29 @@
+{%- comment -%}
+  Sign in with DocTools | Shopify snippet
+  Usage:
+    1. Copy this file to snippets/doctools-signin.liquid
+    2. In Theme settings → add:
+         - doctools_client_id      (text)
+         - doctools_redirect_uri   (text)
+         - doctools_scope          (text, default: "openid profile email")
+    3. Render anywhere:
+         {% render 'doctools-signin', label: 'Sign in with DocTools', theme: 'dark' %}
+{%- endcomment -%}
+
+{%- assign client_id    = settings.doctools_client_id -%}
+{%- assign redirect_uri = settings.doctools_redirect_uri | default: shop.url | append: '/pages/doctools-callback' -%}
+{%- assign scope        = settings.doctools_scope | default: 'openid profile email' -%}
+{%- assign btn_label    = label | default: 'Sign in with DocTools' -%}
+{%- assign btn_theme    = theme | default: 'dark' -%}
+
+{% if client_id != blank %}
+  <div id="doctools-signin-{{ 'now' | date: '%s%N' }}" data-doctools-theme="{{ btn_theme }}"></div>
+  <script src="https://thedoctools.lovable.app/sdk/signin.js"
+    data-client-id="{{ client_id }}"
+    data-redirect-uri="{{ redirect_uri }}"
+    data-scope="{{ scope }}"
+    data-selector="[data-doctools-theme='{{ btn_theme }}']:last-of-type"
+    data-label="{{ btn_label | escape }}"></script>
+{% else %}
+  <em>DocTools SSO not configured. Set doctools_client_id in theme settings.</em>
+{% endif %}
