@@ -8,7 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
-import { Download, Trash2, Copy } from "lucide-react";
+import { Download, Trash2, Copy, Send } from "lucide-react";
+import { PushConnectorsCard } from "@/components/admin/PushConnectorsCard";
 
 type SiemToken = {
   id: string;
@@ -248,6 +249,8 @@ export default function AdminAuditExport() {
           </Table>
         </CardContent>
       </Card>
+      <PushConnectorsCard />
+
 
       <Card>
         <CardHeader>

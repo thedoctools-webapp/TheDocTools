@@ -8340,6 +8340,60 @@ export type Database = {
         }
         Relationships: []
       }
+      siem_push_connectors: {
+        Row: {
+          active: boolean
+          auth_token_encrypted: string
+          created_at: string
+          created_by: string | null
+          endpoint_url: string
+          extra_headers: Json
+          id: string
+          index_or_source: string | null
+          kind: string
+          last_batch_size: number | null
+          last_cursor: string
+          last_error: string | null
+          last_pushed_at: string | null
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          auth_token_encrypted: string
+          created_at?: string
+          created_by?: string | null
+          endpoint_url: string
+          extra_headers?: Json
+          id?: string
+          index_or_source?: string | null
+          kind: string
+          last_batch_size?: number | null
+          last_cursor?: string
+          last_error?: string | null
+          last_pushed_at?: string | null
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          auth_token_encrypted?: string
+          created_at?: string
+          created_by?: string | null
+          endpoint_url?: string
+          extra_headers?: Json
+          id?: string
+          index_or_source?: string | null
+          kind?: string
+          last_batch_size?: number | null
+          last_cursor?: string
+          last_error?: string | null
+          last_pushed_at?: string | null
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       siem_tokens: {
         Row: {
           created_at: string
