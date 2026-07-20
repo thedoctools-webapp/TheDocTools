@@ -1,16 +1,17 @@
 // Wave AG | DAM expiring-share-link analytics.
-// Aggregates public.file_shares to show active/expired/revoked link volume,
-// downloads consumed vs cap, top links by usage, and imminent expirations.
-import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+// Wave AH | Adds bulk-revoke for expired links + per-row revoke actions.
+import { useMemo, useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Helmet } from "react-helmet-async";
-import { Share2, Clock, Ban, Download, AlertTriangle } from "lucide-react";
+import { Share2, Clock, Ban, Download, AlertTriangle, Trash2, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 type Share = {
   id: string;
@@ -31,6 +32,9 @@ function classify(s: Share, now: number) {
 }
 
 export default function AdminShareAnalytics() {
+  const qc = useQueryClient();
+  const [bulking, setBulking] = useState(false);
+
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "share-analytics"],
     queryFn: async () => {
@@ -45,37 +49,68 @@ export default function AdminShareAnalytics() {
     refetchInterval: 30_000,
   });
 
+  const revokeOne = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from("file_shares")
+        .update({ revoked_at: new Date().toISOString() })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Share revoked");
+      qc.invalidateQueries({ queryKey: ["admin", "share-analytics"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
   const stats = useMemo(() => {
     const now = Date.now();
     const rows = data ?? [];
     const byStatus = { active: 0, expired: 0, revoked: 0, exhausted: 0 } as Record<string, number>;
     let downloads = 0;
-    let capped = 0;
-    let capTotal = 0;
     const soon: Share[] = [];
+    const cleanupable: Share[] = [];
     for (const s of rows) {
-      byStatus[classify(s, now)]++;
+      const c = classify(s, now);
+      byStatus[c]++;
       downloads += s.download_count || 0;
-      if (s.max_downloads != null) {
-        capped++;
-        capTotal += s.max_downloads;
-      }
       if (s.expires_at && !s.revoked_at) {
         const t = new Date(s.expires_at).getTime();
         if (t > now && t - now < 72 * 3600 * 1000) soon.push(s);
       }
+      if (!s.revoked_at && (c === "expired" || c === "exhausted")) cleanupable.push(s);
     }
     const top = [...rows].sort((a, b) => b.download_count - a.download_count).slice(0, 10);
     return {
       total: rows.length,
       byStatus,
       downloads,
-      capped,
-      capTotal,
       soon: soon.sort((a, b) => (a.expires_at! < b.expires_at! ? -1 : 1)).slice(0, 10),
       top,
+      cleanupable,
     };
   }, [data]);
+
+  const bulkCleanup = async () => {
+    if (!stats.cleanupable.length) return;
+    if (!confirm(`Revoke ${stats.cleanupable.length} expired/exhausted share link(s)?`)) return;
+    setBulking(true);
+    try {
+      const ids = stats.cleanupable.map((s) => s.id);
+      const { error } = await supabase
+        .from("file_shares")
+        .update({ revoked_at: new Date().toISOString() })
+        .in("id", ids);
+      if (error) throw error;
+      toast.success(`Revoked ${ids.length} share link(s)`);
+      qc.invalidateQueries({ queryKey: ["admin", "share-analytics"] });
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setBulking(false);
+    }
+  };
 
   if (isLoading) {
     return <div className="p-6"><Skeleton className="h-96 w-full" /></div>;
@@ -88,11 +123,21 @@ export default function AdminShareAnalytics() {
         <meta name="description" content="Analytics for expiring file share links: active, expired, revoked, and usage." />
       </Helmet>
 
-      <div>
-        <h1 className="text-3xl font-bold">Share Link Analytics</h1>
-        <p className="text-muted-foreground">
-          Expiring shareable links across the file platform. Last 1,000 shares.
-        </p>
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h1 className="text-3xl font-bold">Share Link Analytics</h1>
+          <p className="text-muted-foreground">
+            Expiring shareable links across the file platform. Last 1,000 shares.
+          </p>
+        </div>
+        <Button
+          variant="destructive"
+          onClick={bulkCleanup}
+          disabled={bulking || stats.cleanupable.length === 0}
+        >
+          {bulking ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Trash2 className="mr-2 h-4 w-4" />}
+          Cleanup expired ({stats.cleanupable.length})
+        </Button>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -121,6 +166,7 @@ export default function AdminShareAnalytics() {
                   <TableHead>Permission</TableHead>
                   <TableHead>Downloads</TableHead>
                   <TableHead>Expires</TableHead>
+                  <TableHead className="text-right">Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -132,6 +178,16 @@ export default function AdminShareAnalytics() {
                     <TableCell><Badge variant="outline">{s.permission}</Badge></TableCell>
                     <TableCell>{s.download_count}{s.max_downloads != null && ` / ${s.max_downloads}`}</TableCell>
                     <TableCell>{new Date(s.expires_at!).toLocaleString()}</TableCell>
+                    <TableCell className="text-right">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => revokeOne.mutate(s.id)}
+                        disabled={revokeOne.isPending}
+                      >
+                        <Ban className="h-3.5 w-3.5 mr-1" /> Revoke
+                      </Button>
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -151,11 +207,13 @@ export default function AdminShareAnalytics() {
                 <TableHead>Downloads</TableHead>
                 <TableHead>Cap</TableHead>
                 <TableHead>Created</TableHead>
+                <TableHead className="text-right">Action</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {stats.top.map((s) => {
                 const status = classify(s, Date.now());
+                const canRevoke = !s.revoked_at;
                 return (
                   <TableRow key={s.id}>
                     <TableCell className="font-mono text-xs">
@@ -165,6 +223,18 @@ export default function AdminShareAnalytics() {
                     <TableCell>{s.download_count}</TableCell>
                     <TableCell>{s.max_downloads ?? "-"}</TableCell>
                     <TableCell className="text-xs text-muted-foreground">{new Date(s.created_at).toLocaleDateString()}</TableCell>
+                    <TableCell className="text-right">
+                      {canRevoke && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => revokeOne.mutate(s.id)}
+                          disabled={revokeOne.isPending}
+                        >
+                          <Ban className="h-3.5 w-3.5 mr-1" /> Revoke
+                        </Button>
+                      )}
+                    </TableCell>
                   </TableRow>
                 );
               })}
