@@ -25,6 +25,7 @@ type Hook = {
   consecutive_dead: number | null;
   disabled_reason: string | null;
   disabled_at: string | null;
+  rate_limit_per_minute: number | null;
 };
 
 type Delivery = {
