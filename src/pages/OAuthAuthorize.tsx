@@ -125,7 +125,7 @@ const OAuthAuthorize = () => {
         body: {
           client_id: clientId,
           redirect_uri: redirectUri,
-          scopes: requestedScopes,
+          scopes: Array.from(grantedScopes),
           code_challenge: codeChallenge || null,
           code_challenge_method: codeChallengeMethod || null,
         },
