@@ -124,6 +124,20 @@ Deno.serve(async (req) => {
 
     const meta = reqMeta(req);
 
+    // Optional DPoP proof (RFC 9449). When present, bind the access token
+    // to the presented JWK thumbprint. Verified against the token URL.
+    let dpopJkt: string | null = null;
+    const dpopHeader = req.headers.get("DPoP") ?? req.headers.get("dpop");
+    if (dpopHeader) {
+      const dp = await verifyDpop({
+        header: dpopHeader, httpMethod: "POST",
+        httpUrl: new URL(req.url).toString(), admin,
+      });
+      if (!dp.ok) return json({ error: "invalid_dpop_proof", error_description: dp.error }, 400);
+      dpopJkt = dp.jkt ?? null;
+    }
+
+
     if (grant_type === "authorization_code") {
       const { code, redirect_uri, code_verifier } = params;
       if (!code) return json({ error: "invalid_request" }, 400);
