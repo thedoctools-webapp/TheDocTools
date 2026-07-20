@@ -1093,6 +1093,7 @@ const App = () => (
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path="/oauth/authorize" element={<OAuthAuthorize />} />
+              <Route path="/settings/connected-apps" element={<ProtectedRoute><ConnectedApps /></ProtectedRoute>} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/tools" element={<Navigate to="/#tools" replace />} />
