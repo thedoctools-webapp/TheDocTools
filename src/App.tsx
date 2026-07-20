@@ -393,6 +393,7 @@ const Blog = lazy(() => import("./pages/Blog"));
 const AiSummarize = lazy(() => import("./pages/ai/AiSummarize"));
 const Community = lazy(() => import("./pages/community/Community"));
 const CommunityThread = lazy(() => import("./pages/community/ThreadDetail"));
+const CommunityLeaderboard = lazy(() => import("./pages/community/Leaderboard"));
 const Marketplace = lazy(() => import("./pages/marketplace/Marketplace"));
 const MarketplaceListing = lazy(() => import("./pages/marketplace/ListingDetail"));
 const MyListings = lazy(() => import("./pages/MyListings"));
