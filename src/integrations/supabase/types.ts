@@ -1442,6 +1442,45 @@ export type Database = {
         }
         Relationships: []
       }
+      audit_export_jobs: {
+        Row: {
+          bytes: number | null
+          created_at: string
+          format: string
+          id: string
+          range_end: string
+          range_start: string
+          requested_by: string
+          row_count: number | null
+          status: string
+          storage_key: string | null
+        }
+        Insert: {
+          bytes?: number | null
+          created_at?: string
+          format: string
+          id?: string
+          range_end: string
+          range_start: string
+          requested_by: string
+          row_count?: number | null
+          status?: string
+          storage_key?: string | null
+        }
+        Update: {
+          bytes?: number | null
+          created_at?: string
+          format?: string
+          id?: string
+          range_end?: string
+          range_start?: string
+          requested_by?: string
+          row_count?: number | null
+          status?: string
+          storage_key?: string | null
+        }
+        Relationships: []
+      }
       audit_log_archives: {
         Row: {
           created_at: string
@@ -8298,6 +8337,39 @@ export type Database = {
           robots?: string
           title?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      siem_tokens: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          last_used_at: string | null
+          name: string
+          revoked_at: string | null
+          token_hash: string
+          token_prefix: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          last_used_at?: string | null
+          name: string
+          revoked_at?: string | null
+          token_hash: string
+          token_prefix: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          last_used_at?: string | null
+          name?: string
+          revoked_at?: string | null
+          token_hash?: string
+          token_prefix?: string
         }
         Relationships: []
       }
