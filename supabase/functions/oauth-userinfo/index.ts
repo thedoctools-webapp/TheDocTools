@@ -3,6 +3,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logOAuthEvent, reqMeta } from "../_shared/oauth-audit.ts";
+import { verifyDpop } from "../_shared/dpop.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -36,16 +37,31 @@ Deno.serve(async (req) => {
   }
 
   const auth = req.headers.get("Authorization") ?? "";
-  if (!auth.toLowerCase().startsWith("bearer ")) return unauthorized("missing bearer token");
-  const token = auth.slice(7).trim();
+  const scheme = auth.toLowerCase().startsWith("dpop ") ? "DPoP"
+    : auth.toLowerCase().startsWith("bearer ") ? "Bearer" : null;
+  if (!scheme) return unauthorized("missing bearer token");
+  const token = auth.slice(scheme.length + 1).trim();
   const hash = await sha256Hex(token);
 
   const { data: row } = await admin.from("oauth_access_tokens")
-    .select("app_id, user_id, scopes, expires_at, revoked_at")
+    .select("app_id, user_id, scopes, expires_at, revoked_at, dpop_jkt")
     .eq("token_hash", hash).maybeSingle();
   if (!row) return unauthorized("token not found");
   if (row.revoked_at) return unauthorized("token revoked");
   if (new Date(row.expires_at).getTime() < Date.now()) return unauthorized("token expired");
+
+  // Wave AX+: enforce DPoP when the token is sender-constrained.
+  if (row.dpop_jkt) {
+    if (scheme !== "DPoP") return unauthorized("DPoP required");
+    const dpop = await verifyDpop({
+      header: req.headers.get("DPoP"),
+      httpMethod: req.method,
+      httpUrl: req.url,
+      admin,
+    });
+    if (!dpop.ok) return unauthorized(`DPoP invalid: ${dpop.error}`);
+    if (dpop.jkt !== row.dpop_jkt) return unauthorized("DPoP jkt mismatch");
+  }
 
   const scopes: string[] = row.scopes ?? [];
   if (!scopes.includes("openid")) return unauthorized("openid scope required");
