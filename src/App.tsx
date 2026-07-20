@@ -1198,6 +1198,7 @@ const App = () => (
               <Route path="/newsletter" element={<NewsletterSignup />} />
               <Route path="/privacy/requests" element={<DsrRequests />} />
               <Route path="/admin/forum-moderation" element={<AdminRoute><ForumModeration /></AdminRoute>} />
+              <Route path="/admin/moderation-audit" element={<AdminRoute><ModerationAuditLog /></AdminRoute>} />
               <Route path="/invite/:token" element={<InvitationAccept />} />
               <Route path="/admin/directory" element={<AdminRoute><DirectoryLayout /></AdminRoute>}>
                 <Route index element={<DirectoryOrgsList />} />
