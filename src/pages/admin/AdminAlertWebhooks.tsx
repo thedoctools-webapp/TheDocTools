@@ -114,6 +114,7 @@ export default function AdminAlertWebhooks() {
       secret_header: form.secret_header.trim() || null,
       secret_value: form.secret_value.trim() || null,
       auto_disable_threshold: Math.max(0, form.auto_disable_threshold | 0),
+      rate_limit_per_minute: Math.max(0, form.rate_limit_per_minute | 0),
     });
     setSaving(false);
     if (error) return toast.error(error.message);
