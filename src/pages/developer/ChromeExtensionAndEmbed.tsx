@@ -195,6 +195,8 @@ lifecycleScope.launch {
               </CardContent>
             </Card>
           </TabsContent>
+
+          <TabsContent value="firefox" className="space-y-4">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2"><Compass className="h-5 w-5" />Firefox & Safari extension</CardTitle>
