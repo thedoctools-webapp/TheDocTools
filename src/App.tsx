@@ -454,6 +454,7 @@ const FeatureRequests = lazy(() => import("./pages/FeatureRequests"));
 const NewsletterSignup = lazy(() => import("./pages/NewsletterSignup"));
 const DsrRequests = lazy(() => import("./pages/DsrRequests"));
 const ForumModeration = lazy(() => import("./pages/admin/ForumModeration"));
+const ModerationAuditLog = lazy(() => import("./pages/admin/ModerationAuditLog"));
 const DirectoryLayout = lazy(() => import("./pages/admin/directory/DirectoryLayout"));
 const DirectoryOrgsList = lazy(() => import("./pages/admin/directory/OrgsList"));
 const DirectoryOrgOverview = lazy(() => import("./pages/admin/directory/OrgOverview"));
