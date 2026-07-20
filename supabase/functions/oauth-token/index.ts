@@ -1,16 +1,27 @@
-// OAuth 2.0 token endpoint. Supports authorization_code (with PKCE) and
-// refresh_token grants. Refresh tokens rotate on each use with reuse detection.
+// OAuth 2.0 token endpoint. Supports authorization_code (with PKCE),
+// refresh_token, and RFC 8628 device_code grants. Refresh tokens rotate on
+// each use with reuse detection. id_tokens use ES256/RS256 when a signing key
+// is configured (Wave AW) and can be DPoP-bound (Wave AX / RFC 9449).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logOAuthEvent, reqMeta } from "../_shared/oauth-audit.ts";
-import { signHs256Jwt } from "../_shared/jwt.ts";
+import { signIdTokenBestEffort } from "../_shared/jwks.ts";
+import { verifyDpop } from "../_shared/dpop.ts";
 
 const ISSUER = Deno.env.get("OAUTH_ISSUER") ?? "https://thedoctools.lovable.app";
 const ID_TOKEN_FALLBACK_SECRET =
   Deno.env.get("OAUTH_ID_TOKEN_SECRET") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "dev-secret";
 
+const admin = createClient(
+  Deno.env.get("SUPABASE_URL")!,
+  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+);
+
+const ACCESS_TTL_SECONDS = 3600;
+const REFRESH_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
+
 async function maybeIssueIdToken(opts: {
-  scopes: string[]; userId: string; clientId: string; clientSecret?: string | null;
+  scopes: string[]; userId: string; clientId: string;
 }): Promise<string | null> {
   if (!opts.scopes.includes("openid")) return null;
   const { data: user } = await admin.auth.admin.getUserById(opts.userId);
@@ -29,20 +40,8 @@ async function maybeIssueIdToken(opts: {
     if (meta.full_name) payload.name = meta.full_name;
     if (meta.avatar_url) payload.picture = meta.avatar_url;
   }
-  // Per OIDC HS256: sign with client_secret when confidential; else server secret.
-  const key = opts.clientSecret && opts.clientSecret.length >= 32
-    ? opts.clientSecret
-    : ID_TOKEN_FALLBACK_SECRET;
-  return await signHs256Jwt(payload, key);
+  return await signIdTokenBestEffort(payload, admin, ID_TOKEN_FALLBACK_SECRET);
 }
-
-const admin = createClient(
-  Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-);
-
-const ACCESS_TTL_SECONDS = 3600;
-const REFRESH_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
 async function sha256Hex(input: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
@@ -81,13 +80,15 @@ async function issueTokenPair(params: {
   userId: string;
   scopes: string[];
   parentRefreshId?: string | null;
+  dpopJkt?: string | null;
 }) {
-  const { appId, userId, scopes, parentRefreshId } = params;
+  const { appId, userId, scopes, parentRefreshId, dpopJkt } = params;
   const accessRaw = "dtoa_" + randomToken(24);
   const accessHash = await sha256Hex(accessRaw);
   const { data: accessRow, error: accErr } = await admin.from("oauth_access_tokens").insert({
     token_hash: accessHash, app_id: appId, user_id: userId,
     scopes, expires_at: new Date(Date.now() + ACCESS_TTL_SECONDS * 1000).toISOString(),
+    ...(dpopJkt ? { dpop_jkt: dpopJkt } : {}),
   }).select("id").single();
   if (accErr) throw accErr;
 
@@ -100,7 +101,7 @@ async function issueTokenPair(params: {
   });
   if (rErr) throw rErr;
 
-  return { accessRaw, refreshRaw };
+  return { accessRaw, refreshRaw, tokenType: dpopJkt ? "DPoP" : "Bearer" };
 }
 
 Deno.serve(async (req) => {
@@ -122,6 +123,20 @@ Deno.serve(async (req) => {
     if (!app || app.status !== "active") return json({ error: "invalid_client" }, 401);
 
     const meta = reqMeta(req);
+
+    // Optional DPoP proof (RFC 9449). When present, bind the access token
+    // to the presented JWK thumbprint. Verified against the token URL.
+    let dpopJkt: string | null = null;
+    const dpopHeader = req.headers.get("DPoP") ?? req.headers.get("dpop");
+    if (dpopHeader) {
+      const dp = await verifyDpop({
+        header: dpopHeader, httpMethod: "POST",
+        httpUrl: new URL(req.url).toString(), admin,
+      });
+      if (!dp.ok) return json({ error: "invalid_dpop_proof", error_description: dp.error }, 400);
+      dpopJkt = dp.jkt ?? null;
+    }
+
 
     if (grant_type === "authorization_code") {
       const { code, redirect_uri, code_verifier } = params;
@@ -145,8 +160,8 @@ Deno.serve(async (req) => {
         if (secretHash !== app.client_secret_hash) { await bumpUsage(app.id, "errors"); return json({ error: "invalid_client" }, 401); }
       }
 
-      const { accessRaw, refreshRaw } = await issueTokenPair({
-        appId: app.id, userId: codeRow.user_id, scopes: codeRow.scopes,
+      const { accessRaw, refreshRaw, tokenType } = await issueTokenPair({
+        appId: app.id, userId: codeRow.user_id, scopes: codeRow.scopes, dpopJkt,
       });
 
       await admin.from("oauth_authorization_codes")
@@ -155,20 +170,20 @@ Deno.serve(async (req) => {
       await bumpUsage(app.id, "token_exchanges");
       await logOAuthEvent(admin, {
         actor_id: codeRow.user_id, action: "oauth.token.issued", entity_type: "oauth_app",
-        entity_id: app.id, diff: { scopes: codeRow.scopes, expires_in: ACCESS_TTL_SECONDS }, ip: meta.ip, ua: meta.ua,
+        entity_id: app.id, diff: { scopes: codeRow.scopes, expires_in: ACCESS_TTL_SECONDS, dpop: !!dpopJkt }, ip: meta.ip, ua: meta.ua,
       });
 
       const idToken = await maybeIssueIdToken({
-        scopes: codeRow.scopes, userId: codeRow.user_id,
-        clientId: client_id, clientSecret: client_secret,
+        scopes: codeRow.scopes, userId: codeRow.user_id, clientId: client_id,
       });
       return json({
-        access_token: accessRaw, token_type: "Bearer",
+        access_token: accessRaw, token_type: tokenType,
         expires_in: ACCESS_TTL_SECONDS, refresh_token: refreshRaw,
         scope: (codeRow.scopes ?? []).join(" "),
         ...(idToken ? { id_token: idToken } : {}),
       });
     }
+
 
     if (grant_type === "refresh_token") {
       const { refresh_token, scope } = params;
@@ -220,8 +235,8 @@ Deno.serve(async (req) => {
         scopes = requested;
       }
 
-      const { accessRaw, refreshRaw } = await issueTokenPair({
-        appId: app.id, userId: rRow.user_id, scopes, parentRefreshId: rRow.id,
+      const { accessRaw, refreshRaw, tokenType } = await issueTokenPair({
+        appId: app.id, userId: rRow.user_id, scopes, parentRefreshId: rRow.id, dpopJkt,
       });
 
       await admin.from("oauth_refresh_tokens")
@@ -236,17 +251,61 @@ Deno.serve(async (req) => {
       await bumpUsage(app.id, "token_exchanges");
       await logOAuthEvent(admin, {
         actor_id: rRow.user_id, action: "oauth.token.refreshed", entity_type: "oauth_app",
-        entity_id: app.id, diff: { scopes, expires_in: ACCESS_TTL_SECONDS }, ip: meta.ip, ua: meta.ua,
+        entity_id: app.id, diff: { scopes, expires_in: ACCESS_TTL_SECONDS, dpop: !!dpopJkt }, ip: meta.ip, ua: meta.ua,
       });
 
       const idToken = await maybeIssueIdToken({
-        scopes, userId: rRow.user_id,
-        clientId: client_id, clientSecret: client_secret,
+        scopes, userId: rRow.user_id, clientId: client_id,
       });
       return json({
-        access_token: accessRaw, token_type: "Bearer",
+        access_token: accessRaw, token_type: tokenType,
         expires_in: ACCESS_TTL_SECONDS, refresh_token: refreshRaw,
         scope: scopes.join(" "),
+        ...(idToken ? { id_token: idToken } : {}),
+      });
+    }
+
+    // RFC 8628: device_code grant
+    if (grant_type === "urn:ietf:params:oauth:grant-type:device_code") {
+      const { device_code } = params;
+      if (!device_code) return json({ error: "invalid_request" }, 400);
+      const { data: dev } = await admin.from("oauth_device_codes")
+        .select("*").eq("device_code", device_code).maybeSingle();
+      if (!dev || dev.app_id !== app.id) { await bumpUsage(app.id, "errors"); return json({ error: "invalid_grant" }, 400); }
+      if (new Date(dev.expires_at).getTime() < Date.now()) {
+        await admin.from("oauth_device_codes").update({ status: "expired" }).eq("id", dev.id);
+        await bumpUsage(app.id, "errors");
+        return json({ error: "expired_token" }, 400);
+      }
+      // Rate-limit polling to configured interval.
+      if (dev.last_polled_at) {
+        const gapMs = Date.now() - new Date(dev.last_polled_at).getTime();
+        if (gapMs < (dev.interval_seconds ?? 5) * 1000) {
+          await admin.from("oauth_device_codes").update({ last_polled_at: new Date().toISOString() }).eq("id", dev.id);
+          return json({ error: "slow_down" }, 400);
+        }
+      }
+      await admin.from("oauth_device_codes").update({ last_polled_at: new Date().toISOString() }).eq("id", dev.id);
+      if (dev.status === "pending") return json({ error: "authorization_pending" }, 400);
+      if (dev.status === "denied") return json({ error: "access_denied" }, 400);
+      if (dev.status !== "approved" || !dev.approved_user_id) return json({ error: "invalid_grant" }, 400);
+
+      const { accessRaw, refreshRaw, tokenType } = await issueTokenPair({
+        appId: app.id, userId: dev.approved_user_id, scopes: dev.scopes ?? [], dpopJkt,
+      });
+      await admin.from("oauth_device_codes").update({ status: "consumed" }).eq("id", dev.id);
+      await bumpUsage(app.id, "token_exchanges");
+      await logOAuthEvent(admin, {
+        actor_id: dev.approved_user_id, action: "oauth.token.device_issued", entity_type: "oauth_app",
+        entity_id: app.id, diff: { scopes: dev.scopes, dpop: !!dpopJkt }, ip: meta.ip, ua: meta.ua,
+      });
+      const idToken = await maybeIssueIdToken({
+        scopes: dev.scopes ?? [], userId: dev.approved_user_id, clientId: client_id,
+      });
+      return json({
+        access_token: accessRaw, token_type: tokenType,
+        expires_in: ACCESS_TTL_SECONDS, refresh_token: refreshRaw,
+        scope: (dev.scopes ?? []).join(" "),
         ...(idToken ? { id_token: idToken } : {}),
       });
     }

@@ -379,6 +379,10 @@ const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 const OAuthAuthorize = lazy(() => import("./pages/OAuthAuthorize"));
 const ConnectedApps = lazy(() => import("./pages/ConnectedApps"));
 const OAuthEvents = lazy(() => import("./pages/OAuthEvents"));
+const OAuthDevice = lazy(() => import("./pages/OAuthDevice"));
+const AdminOAuthSigningKeys = lazy(() => import("./pages/admin/AdminOAuthSigningKeys"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const CustomerPortal = lazy(() => import("./pages/CustomerPortal"));
 const Register = lazy(() => import("./pages/Register"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
@@ -1096,6 +1100,10 @@ const App = () => (
               <Route path="/oauth/authorize" element={<OAuthAuthorize />} />
               <Route path="/settings/connected-apps" element={<ProtectedRoute><ConnectedApps /></ProtectedRoute>} />
               <Route path="/settings/oauth-events" element={<ProtectedRoute><OAuthEvents /></ProtectedRoute>} />
+              <Route path="/device" element={<OAuthDevice />} />
+              <Route path="/admin/oauth-signing-keys" element={<ProtectedRoute><AdminOAuthSigningKeys /></ProtectedRoute>} />
+              <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+              <Route path="/settings/portal" element={<ProtectedRoute><CustomerPortal /></ProtectedRoute>} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/tools" element={<Navigate to="/#tools" replace />} />

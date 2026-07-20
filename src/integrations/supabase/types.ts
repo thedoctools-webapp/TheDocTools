@@ -6849,33 +6849,39 @@ export type Database = {
         Row: {
           app_id: string
           created_at: string
+          dpop_jkt: string | null
           expires_at: string
           id: string
           last_used_at: string | null
           revoked_at: string | null
           scopes: string[]
+          token_binding_kid: string | null
           token_hash: string
           user_id: string
         }
         Insert: {
           app_id: string
           created_at?: string
+          dpop_jkt?: string | null
           expires_at: string
           id?: string
           last_used_at?: string | null
           revoked_at?: string | null
           scopes?: string[]
+          token_binding_kid?: string | null
           token_hash: string
           user_id: string
         }
         Update: {
           app_id?: string
           created_at?: string
+          dpop_jkt?: string | null
           expires_at?: string
           id?: string
           last_used_at?: string | null
           revoked_at?: string | null
           scopes?: string[]
+          token_binding_kid?: string | null
           token_hash?: string
           user_id?: string
         }
@@ -7037,6 +7043,80 @@ export type Database = {
           },
         ]
       }
+      oauth_device_codes: {
+        Row: {
+          app_id: string
+          approved_user_id: string | null
+          created_at: string
+          device_code: string
+          expires_at: string
+          id: string
+          interval_seconds: number
+          last_polled_at: string | null
+          scopes: string[]
+          status: string
+          user_code: string
+        }
+        Insert: {
+          app_id: string
+          approved_user_id?: string | null
+          created_at?: string
+          device_code: string
+          expires_at: string
+          id?: string
+          interval_seconds?: number
+          last_polled_at?: string | null
+          scopes?: string[]
+          status?: string
+          user_code: string
+        }
+        Update: {
+          app_id?: string
+          approved_user_id?: string | null
+          created_at?: string
+          device_code?: string
+          expires_at?: string
+          id?: string
+          interval_seconds?: number
+          last_polled_at?: string | null
+          scopes?: string[]
+          status?: string
+          user_code?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oauth_device_codes_app_id_fkey"
+            columns: ["app_id"]
+            isOneToOne: false
+            referencedRelation: "oauth_apps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      oauth_dpop_nonces: {
+        Row: {
+          expires_at: string
+          id: string
+          jkt: string
+          jti: string
+          seen_at: string
+        }
+        Insert: {
+          expires_at: string
+          id?: string
+          jkt: string
+          jti: string
+          seen_at?: string
+        }
+        Update: {
+          expires_at?: string
+          id?: string
+          jkt?: string
+          jti?: string
+          seen_at?: string
+        }
+        Relationships: []
+      }
       oauth_grants: {
         Row: {
           app_id: string
@@ -7068,6 +7148,44 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "oauth_grants_app_id_fkey"
+            columns: ["app_id"]
+            isOneToOne: false
+            referencedRelation: "oauth_apps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      oauth_par_requests: {
+        Row: {
+          app_id: string
+          consumed_at: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          params: Json
+          request_uri: string
+        }
+        Insert: {
+          app_id: string
+          consumed_at?: string | null
+          created_at?: string
+          expires_at: string
+          id?: string
+          params: Json
+          request_uri: string
+        }
+        Update: {
+          app_id?: string
+          consumed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          params?: Json
+          request_uri?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oauth_par_requests_app_id_fkey"
             columns: ["app_id"]
             isOneToOne: false
             referencedRelation: "oauth_apps"
@@ -7141,6 +7259,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      oauth_signing_keys: {
+        Row: {
+          activated_at: string
+          alg: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kid: string
+          private_key_pem: string
+          public_jwk: Json
+          retired_at: string | null
+          status: string
+        }
+        Insert: {
+          activated_at?: string
+          alg: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kid: string
+          private_key_pem: string
+          public_jwk: Json
+          retired_at?: string | null
+          status?: string
+        }
+        Update: {
+          activated_at?: string
+          alg?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kid?: string
+          private_key_pem?: string
+          public_jwk?: Json
+          retired_at?: string | null
+          status?: string
+        }
+        Relationships: []
       }
       org_memberships: {
         Row: {
