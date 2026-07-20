@@ -1,0 +1,20 @@
+name: doctools_auth
+description: Sign in with DocTools for Flutter and Dart. OAuth 2.1 + PKCE via flutter_web_auth_2.
+version: 1.0.0
+homepage: https://thedoctools.lovable.app
+repository: https://github.com/your-org/doctools
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_web_auth_2: ^3.1.2
+  crypto: ^3.0.3
+  http: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

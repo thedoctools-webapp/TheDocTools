@@ -69,6 +69,30 @@ const Login = () => {
                 Continue with Google
               </Button>
 
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={async () => {
+                  try {
+                    const { tryPasskeySignIn } = await import("@/components/auth/PasskeysCard");
+                    const link = await tryPasskeySignIn();
+                    if (link) window.location.href = link;
+                  } catch (e: any) {
+                    const { toast } = await import("sonner");
+                    toast.error(e?.message ?? "Passkey sign-in failed");
+                  }
+                }}
+              >
+                <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                  <path d="M12 13v9"/>
+                  <path d="M9 19h3"/>
+                </svg>
+                Sign in with a passkey
+              </Button>
+
+
+
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <Separator />
