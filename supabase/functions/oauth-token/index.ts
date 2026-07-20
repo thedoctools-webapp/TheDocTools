@@ -2,6 +2,7 @@
 // Public: no JWT required. Called server-to-server by third-party apps.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { logOAuthEvent, reqMeta } from "../_shared/oauth-audit.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
