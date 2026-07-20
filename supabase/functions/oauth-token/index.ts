@@ -80,13 +80,15 @@ async function issueTokenPair(params: {
   userId: string;
   scopes: string[];
   parentRefreshId?: string | null;
+  dpopJkt?: string | null;
 }) {
-  const { appId, userId, scopes, parentRefreshId } = params;
+  const { appId, userId, scopes, parentRefreshId, dpopJkt } = params;
   const accessRaw = "dtoa_" + randomToken(24);
   const accessHash = await sha256Hex(accessRaw);
   const { data: accessRow, error: accErr } = await admin.from("oauth_access_tokens").insert({
     token_hash: accessHash, app_id: appId, user_id: userId,
     scopes, expires_at: new Date(Date.now() + ACCESS_TTL_SECONDS * 1000).toISOString(),
+    ...(dpopJkt ? { dpop_jkt: dpopJkt } : {}),
   }).select("id").single();
   if (accErr) throw accErr;
 
@@ -99,7 +101,7 @@ async function issueTokenPair(params: {
   });
   if (rErr) throw rErr;
 
-  return { accessRaw, refreshRaw };
+  return { accessRaw, refreshRaw, tokenType: dpopJkt ? "DPoP" : "Bearer" };
 }
 
 Deno.serve(async (req) => {
