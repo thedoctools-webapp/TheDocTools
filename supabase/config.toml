@@ -1,5 +1,12 @@
 project_id = "lwplvpprnsbsytdljmwu"
 
+[functions.oauth-token]
+verify_jwt = false
+
+[functions.oauth-authorize]
+verify_jwt = true
+
+
 [functions.send-email]
 verify_jwt = false
 
