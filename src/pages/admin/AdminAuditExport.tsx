@@ -249,6 +249,8 @@ export default function AdminAuditExport() {
           </Table>
         </CardContent>
       </Card>
+      <PushConnectorsCard />
+
 
       <Card>
         <CardHeader>
