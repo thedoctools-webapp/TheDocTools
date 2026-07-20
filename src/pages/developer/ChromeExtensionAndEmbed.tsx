@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Download, Chrome, Code2, Flame, Compass } from "lucide-react";
+import { Download, Chrome, Code2, Flame, Compass, Apple } from "lucide-react";
 
 export default function ChromeExtensionAndEmbed() {
   const [tool, setTool] = useState("merge-pdf");
@@ -71,8 +71,65 @@ export default function ChromeExtensionAndEmbed() {
           <TabsList>
             <TabsTrigger value="extension"><Chrome className="mr-2 h-4 w-4" />Chrome</TabsTrigger>
             <TabsTrigger value="firefox"><Flame className="mr-2 h-4 w-4" />Firefox / Safari</TabsTrigger>
+            <TabsTrigger value="native"><Apple className="mr-2 h-4 w-4" />iOS / macOS</TabsTrigger>
             <TabsTrigger value="embed"><Code2 className="mr-2 h-4 w-4" />Iframe embed</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="native" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Apple className="h-5 w-5" />DocToolsAuth Swift package</CardTitle>
+                <CardDescription>
+                  Native "Sign in with DocTools" for iOS 14+, macOS 11+, visionOS 1+, and Mac Catalyst. Uses <code>ASWebAuthenticationSession</code> with OAuth 2.1 + PKCE.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h3 className="font-semibold mb-2">Swift Package Manager</h3>
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4 text-xs"><code>{`.package(url: "https://github.com/your-org/doctools-swift", from: "1.0.0")`}</code></pre>
+                  <p className="text-xs text-muted-foreground mt-1">Source lives at <code>sdks/swift/</code> in the DocTools repo.</p>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Custom URL scheme (fastest)</h3>
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4 text-xs"><code>{`import DocToolsAuth
+import AuthenticationServices
+
+let auth = DocToolsAuth(
+    clientID: "dtc_your_client_id",
+    redirectURI: URL(string: "doctools-yourapp://cb")!,
+    scope: "openid profile email"
+)
+let tokens = try await auth.signIn(from: window)`}</code></pre>
+                  <ol className="list-decimal list-inside text-sm text-muted-foreground mt-2 space-y-1">
+                    <li>Add URL Type <code>doctools-yourapp</code> in your target's <strong>Info</strong> tab.</li>
+                    <li>Register <code>doctools-yourapp://cb</code> as a redirect URI on your <a className="underline" href="/developers/oauth-apps">OAuth app</a>.</li>
+                  </ol>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Universal Links (recommended)</h3>
+                  <p className="text-sm text-muted-foreground mb-2">
+                    DocTools serves <a className="underline" href="/.well-known/apple-app-site-association">apple-app-site-association</a> so your app can catch <code>https://thedoctools.lovable.app/oauth/callback</code> directly. Register your bundle + Team ID with the DocTools team to be added to <code>appIDs</code>.
+                  </p>
+                  <ol className="list-decimal list-inside text-sm text-muted-foreground space-y-1">
+                    <li>Enable <strong>Associated Domains</strong> capability in Xcode.</li>
+                    <li>Add entitlements: <code>applinks:thedoctools.lovable.app</code>, <code>webcredentials:thedoctools.lovable.app</code>.</li>
+                    <li>Register <code>https://thedoctools.lovable.app/oauth/callback</code> on your OAuth app.</li>
+                  </ol>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold mb-2">Security</h3>
+                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                    <li>PKCE S256 verifier via <code>SecRandomCopyBytes</code>; state + nonce validated on callback.</li>
+                    <li>Persist tokens in the Keychain, not <code>UserDefaults</code>.</li>
+                    <li>Revoke from <a className="underline" href="/settings/connected-apps">Connected apps</a>.</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
           <TabsContent value="firefox" className="space-y-4">
             <Card>

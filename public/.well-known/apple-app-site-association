@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["*.app.doctools.signin", "*.app.doctools.ios"],
+        "components": [
+          { "/": "/oauth/callback", "comment": "OAuth 2.1 authorization code redirect" },
+          { "/": "/oauth/callback/*", "comment": "OAuth callback with subpath" },
+          { "/": "/signin/native", "comment": "Native sign-in deep link" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["*.app.doctools.signin", "*.app.doctools.ios"]
+  }
+}
