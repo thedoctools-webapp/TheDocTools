@@ -1100,6 +1100,10 @@ const App = () => (
               <Route path="/oauth/authorize" element={<OAuthAuthorize />} />
               <Route path="/settings/connected-apps" element={<ProtectedRoute><ConnectedApps /></ProtectedRoute>} />
               <Route path="/settings/oauth-events" element={<ProtectedRoute><OAuthEvents /></ProtectedRoute>} />
+              <Route path="/device" element={<OAuthDevice />} />
+              <Route path="/admin/oauth-signing-keys" element={<ProtectedRoute><AdminOAuthSigningKeys /></ProtectedRoute>} />
+              <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+              <Route path="/settings/portal" element={<ProtectedRoute><CustomerPortal /></ProtectedRoute>} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/tools" element={<Navigate to="/#tools" replace />} />
