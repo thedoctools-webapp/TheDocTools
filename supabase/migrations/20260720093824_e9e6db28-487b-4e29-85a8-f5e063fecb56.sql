@@ -1,0 +1,4 @@
+ALTER TABLE public.admin_alert_webhooks
+  ADD COLUMN IF NOT EXISTS rate_limit_per_minute INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS rate_window_start TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS rate_window_count INTEGER NOT NULL DEFAULT 0;

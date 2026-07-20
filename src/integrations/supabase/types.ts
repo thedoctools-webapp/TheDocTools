@@ -92,6 +92,9 @@ export type Database = {
           kind: string
           min_level: string
           name: string
+          rate_limit_per_minute: number
+          rate_window_count: number
+          rate_window_start: string | null
           secret_header: string | null
           secret_value: string | null
           updated_at: string
@@ -109,6 +112,9 @@ export type Database = {
           kind?: string
           min_level?: string
           name: string
+          rate_limit_per_minute?: number
+          rate_window_count?: number
+          rate_window_start?: string | null
           secret_header?: string | null
           secret_value?: string | null
           updated_at?: string
@@ -126,6 +132,9 @@ export type Database = {
           kind?: string
           min_level?: string
           name?: string
+          rate_limit_per_minute?: number
+          rate_window_count?: number
+          rate_window_start?: string | null
           secret_header?: string | null
           secret_value?: string | null
           updated_at?: string
