@@ -3,6 +3,38 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logOAuthEvent, reqMeta } from "../_shared/oauth-audit.ts";
+import { signHs256Jwt } from "../_shared/jwt.ts";
+
+const ISSUER = Deno.env.get("OAUTH_ISSUER") ?? "https://thedoctools.lovable.app";
+const ID_TOKEN_FALLBACK_SECRET =
+  Deno.env.get("OAUTH_ID_TOKEN_SECRET") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "dev-secret";
+
+async function maybeIssueIdToken(opts: {
+  scopes: string[]; userId: string; clientId: string; clientSecret?: string | null;
+}): Promise<string | null> {
+  if (!opts.scopes.includes("openid")) return null;
+  const { data: user } = await admin.auth.admin.getUserById(opts.userId);
+  const email = user?.user?.email ?? null;
+  const now = Math.floor(Date.now() / 1000);
+  const payload: Record<string, unknown> = {
+    iss: ISSUER, sub: opts.userId, aud: opts.clientId,
+    iat: now, exp: now + ACCESS_TTL_SECONDS,
+  };
+  if (opts.scopes.includes("email") && email) {
+    payload.email = email;
+    payload.email_verified = !!user?.user?.email_confirmed_at;
+  }
+  if (opts.scopes.includes("profile")) {
+    const meta = (user?.user?.user_metadata ?? {}) as Record<string, unknown>;
+    if (meta.full_name) payload.name = meta.full_name;
+    if (meta.avatar_url) payload.picture = meta.avatar_url;
+  }
+  // Per OIDC HS256: sign with client_secret when confidential; else server secret.
+  const key = opts.clientSecret && opts.clientSecret.length >= 32
+    ? opts.clientSecret
+    : ID_TOKEN_FALLBACK_SECRET;
+  return await signHs256Jwt(payload, key);
+}
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -126,10 +158,15 @@ Deno.serve(async (req) => {
         entity_id: app.id, diff: { scopes: codeRow.scopes, expires_in: ACCESS_TTL_SECONDS }, ip: meta.ip, ua: meta.ua,
       });
 
+      const idToken = await maybeIssueIdToken({
+        scopes: codeRow.scopes, userId: codeRow.user_id,
+        clientId: client_id, clientSecret: client_secret,
+      });
       return json({
         access_token: accessRaw, token_type: "Bearer",
         expires_in: ACCESS_TTL_SECONDS, refresh_token: refreshRaw,
         scope: (codeRow.scopes ?? []).join(" "),
+        ...(idToken ? { id_token: idToken } : {}),
       });
     }
 
@@ -202,10 +239,15 @@ Deno.serve(async (req) => {
         entity_id: app.id, diff: { scopes, expires_in: ACCESS_TTL_SECONDS }, ip: meta.ip, ua: meta.ua,
       });
 
+      const idToken = await maybeIssueIdToken({
+        scopes, userId: rRow.user_id,
+        clientId: client_id, clientSecret: client_secret,
+      });
       return json({
         access_token: accessRaw, token_type: "Bearer",
         expires_in: ACCESS_TTL_SECONDS, refresh_token: refreshRaw,
         scope: scopes.join(" "),
+        ...(idToken ? { id_token: idToken } : {}),
       });
     }
 
