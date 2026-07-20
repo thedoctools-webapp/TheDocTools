@@ -162,6 +162,11 @@ export default function OAuthApps() {
                       {a.description && <CardDescription className="mt-1">{a.description}</CardDescription>}
                     </div>
                     <div className="flex gap-2">
+                      <Button asChild size="sm" variant="outline">
+                        <Link to={`/developers/oauth-apps/${a.id}/analytics`}>
+                          <BarChart3 className="h-4 w-4 mr-1" />Analytics
+                        </Link>
+                      </Button>
                       <Button size="sm" variant="outline" onClick={() => rotate.mutate(a.id)} disabled={rotate.isPending}>
                         <RefreshCw className="h-4 w-4 mr-1" />Rotate secret
                       </Button>
