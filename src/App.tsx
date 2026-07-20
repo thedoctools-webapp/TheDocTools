@@ -46,6 +46,7 @@ const CategoriesInsights = lazy(() => import("./pages/admin/CategoriesInsights")
 const SsoAdmin = lazy(() => import("./pages/admin/SsoAdmin"));
 const TenantsAdmin = lazy(() => import("./pages/admin/TenantsAdmin"));
 const DevelopersPortal = lazy(() => import("./pages/Developers"));
+const OAuthApps = lazy(() => import("./pages/developer/OAuthApps"));
 const EmbedDocs = lazy(() => import("./pages/EmbedDocs"));
 const Dpa = lazy(() => import("./pages/Dpa"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
