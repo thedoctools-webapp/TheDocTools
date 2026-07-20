@@ -431,6 +431,7 @@ const AdminErrorGroups = lazy(() => import("./pages/admin/AdminErrorGroups"));
 const AdminAiMemory = lazy(() => import("./pages/admin/AdminAiMemory"));
 const AdminAiCosts = lazy(() => import("./pages/admin/AdminAiCosts"));
 const AdminAlertWebhooks = lazy(() => import("./pages/admin/AdminAlertWebhooks"));
+const AdminShareAnalytics = lazy(() => import("./pages/admin/AdminShareAnalytics"));
 const Agents = lazy(() => import("./pages/Agents"));
 const ContentHealth = lazy(() => import("./pages/admin/ContentHealth"));
 const AdminDlq = lazy(() => import("./pages/admin/AdminDlq"));
@@ -1132,6 +1133,7 @@ const App = () => (
               <Route path="/admin/ai/memory" element={<AdminRoute><AdminAiMemory /></AdminRoute>} />
               <Route path="/admin/ai/costs" element={<AdminRoute><AdminAiCosts /></AdminRoute>} />
               <Route path="/admin/alerts/webhooks" element={<AdminRoute><AdminAlertWebhooks /></AdminRoute>} />
+              <Route path="/admin/files/shares" element={<AdminRoute><AdminShareAnalytics /></AdminRoute>} />
               <Route path="/agents" element={<ProtectedRoute><Agents /></ProtectedRoute>} />
 
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
