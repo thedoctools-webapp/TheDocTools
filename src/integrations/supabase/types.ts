@@ -6845,6 +6845,53 @@ export type Database = {
         }
         Relationships: []
       }
+      oauth_app_usage_daily: {
+        Row: {
+          active_users: number
+          api_calls: number
+          app_id: string
+          authorizations: number
+          created_at: string
+          day: string
+          errors: number
+          id: string
+          token_exchanges: number
+          updated_at: string
+        }
+        Insert: {
+          active_users?: number
+          api_calls?: number
+          app_id: string
+          authorizations?: number
+          created_at?: string
+          day: string
+          errors?: number
+          id?: string
+          token_exchanges?: number
+          updated_at?: string
+        }
+        Update: {
+          active_users?: number
+          api_calls?: number
+          app_id?: string
+          authorizations?: number
+          created_at?: string
+          day?: string
+          errors?: number
+          id?: string
+          token_exchanges?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oauth_app_usage_daily_app_id_fkey"
+            columns: ["app_id"]
+            isOneToOne: false
+            referencedRelation: "oauth_apps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       oauth_apps: {
         Row: {
           client_id: string
@@ -10692,6 +10739,16 @@ export type Database = {
         }[]
       }
       reclaim_stale_execution_jobs: { Args: never; Returns: number }
+      record_oauth_app_usage: {
+        Args: {
+          _api_calls?: number
+          _app_id: string
+          _authorizations?: number
+          _errors?: number
+          _token_exchanges?: number
+        }
+        Returns: undefined
+      }
       record_usage: {
         Args: { _feature_slug: string; _metadata?: Json; _quantity?: number }
         Returns: string
