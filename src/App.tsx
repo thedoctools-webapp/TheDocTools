@@ -376,6 +376,7 @@ const Pricing = lazy(() => import("./pages/Pricing"));
 
 const Login = lazy(() => import("./pages/Login"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
+const OAuthAuthorize = lazy(() => import("./pages/OAuthAuthorize"));
 const Register = lazy(() => import("./pages/Register"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
