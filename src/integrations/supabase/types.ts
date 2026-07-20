@@ -7075,6 +7075,73 @@ export type Database = {
           },
         ]
       }
+      oauth_refresh_tokens: {
+        Row: {
+          access_token_id: string | null
+          app_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          parent_id: string | null
+          reuse_detected_at: string | null
+          revoked_at: string | null
+          rotated_at: string | null
+          scopes: string[]
+          token_hash: string
+          user_id: string
+        }
+        Insert: {
+          access_token_id?: string | null
+          app_id: string
+          created_at?: string
+          expires_at: string
+          id?: string
+          parent_id?: string | null
+          reuse_detected_at?: string | null
+          revoked_at?: string | null
+          rotated_at?: string | null
+          scopes?: string[]
+          token_hash: string
+          user_id: string
+        }
+        Update: {
+          access_token_id?: string | null
+          app_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          parent_id?: string | null
+          reuse_detected_at?: string | null
+          revoked_at?: string | null
+          rotated_at?: string | null
+          scopes?: string[]
+          token_hash?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oauth_refresh_tokens_access_token_id_fkey"
+            columns: ["access_token_id"]
+            isOneToOne: false
+            referencedRelation: "oauth_access_tokens"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oauth_refresh_tokens_app_id_fkey"
+            columns: ["app_id"]
+            isOneToOne: false
+            referencedRelation: "oauth_apps"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oauth_refresh_tokens_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "oauth_refresh_tokens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       org_memberships: {
         Row: {
           accepted_at: string | null
