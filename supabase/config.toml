@@ -142,6 +142,12 @@ verify_jwt = true
 [functions.ai-budget-alerts]
 verify_jwt = false
 
+[functions.mcp]
+verify_jwt = false
+
+[functions.oauth-protected-resource]
+verify_jwt = false
+
 
 
 
