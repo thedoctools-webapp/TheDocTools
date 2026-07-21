@@ -36,6 +36,12 @@ verify_jwt = false
 [functions.finops-rollup]
 verify_jwt = false
 
+[functions.web-vitals-ingest]
+verify_jwt = false
+
+[functions.web-vitals-rollup]
+verify_jwt = false
+
 
 
 
