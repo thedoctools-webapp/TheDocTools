@@ -496,6 +496,8 @@ const DeveloperPayouts = lazy(() => import("./pages/developers/DeveloperPayouts"
 const AdminCuration = lazy(() => import("./pages/admin/AdminCuration"));
 const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
+const AdminSre = lazy(() => import("./pages/admin/AdminSre"));
+const StatusPage = lazy(() => import("./pages/StatusPage"));
 
 
 // Expansion tools - lazy imports
