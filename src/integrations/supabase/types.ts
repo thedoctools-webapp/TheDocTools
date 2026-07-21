@@ -3903,6 +3903,63 @@ export type Database = {
           },
         ]
       }
+      developer_tax_forms: {
+        Row: {
+          business_name: string | null
+          country: string | null
+          created_at: string
+          developer_id: string
+          expires_at: string | null
+          file_url: string | null
+          form_type: string
+          id: string
+          legal_name: string | null
+          notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          submitted_at: string
+          tax_id_last4: string | null
+          updated_at: string
+        }
+        Insert: {
+          business_name?: string | null
+          country?: string | null
+          created_at?: string
+          developer_id: string
+          expires_at?: string | null
+          file_url?: string | null
+          form_type: string
+          id?: string
+          legal_name?: string | null
+          notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          tax_id_last4?: string | null
+          updated_at?: string
+        }
+        Update: {
+          business_name?: string | null
+          country?: string | null
+          created_at?: string
+          developer_id?: string
+          expires_at?: string | null
+          file_url?: string | null
+          form_type?: string
+          id?: string
+          legal_name?: string | null
+          notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          tax_id_last4?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       doc_feedback: {
         Row: {
           comment: string | null
@@ -6265,6 +6322,38 @@ export type Database = {
         }
         Relationships: []
       }
+      listing_install_daily: {
+        Row: {
+          created_at: string
+          day: string
+          installs: number
+          listing_id: string
+          unique_workspaces: number
+        }
+        Insert: {
+          created_at?: string
+          day: string
+          installs?: number
+          listing_id: string
+          unique_workspaces?: number
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          installs?: number
+          listing_id?: string
+          unique_workspaces?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listing_install_daily_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       listing_installs: {
         Row: {
           id: string
@@ -6303,6 +6392,54 @@ export type Database = {
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      listing_moderation_actions: {
+        Row: {
+          action: string
+          created_at: string
+          id: string
+          listing_id: string
+          moderator_id: string | null
+          notes: string | null
+          reason: string | null
+          version_id: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: string
+          listing_id: string
+          moderator_id?: string | null
+          notes?: string | null
+          reason?: string | null
+          version_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: string
+          listing_id?: string
+          moderator_id?: string | null
+          notes?: string | null
+          reason?: string | null
+          version_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listing_moderation_actions_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listing_moderation_actions_version_id_fkey"
+            columns: ["version_id"]
+            isOneToOne: false
+            referencedRelation: "listing_versions"
             referencedColumns: ["id"]
           },
         ]
@@ -7969,6 +8106,119 @@ export type Database = {
           triggered_by?: string | null
         }
         Relationships: []
+      }
+      revenue_share_config: {
+        Row: {
+          created_at: string
+          developer_bps: number
+          effective_from: string
+          id: string
+          listing_id: string | null
+          notes: string | null
+          platform_bps: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          developer_bps?: number
+          effective_from?: string
+          id?: string
+          listing_id?: string | null
+          notes?: string | null
+          platform_bps?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          developer_bps?: number
+          effective_from?: string
+          id?: string
+          listing_id?: string | null
+          notes?: string | null
+          platform_bps?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "revenue_share_config_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: true
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      revenue_share_ledger: {
+        Row: {
+          created_at: string
+          currency: string
+          developer_bps: number
+          developer_id: string
+          developer_share_cents: number
+          gross_cents: number
+          id: string
+          installs: number
+          listing_id: string
+          notes: string | null
+          payout_run_id: string | null
+          period_end: string
+          period_start: string
+          platform_share_cents: number
+          reconciled_at: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          developer_bps?: number
+          developer_id: string
+          developer_share_cents?: number
+          gross_cents?: number
+          id?: string
+          installs?: number
+          listing_id: string
+          notes?: string | null
+          payout_run_id?: string | null
+          period_end: string
+          period_start: string
+          platform_share_cents?: number
+          reconciled_at?: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          developer_bps?: number
+          developer_id?: string
+          developer_share_cents?: number
+          gross_cents?: number
+          id?: string
+          installs?: number
+          listing_id?: string
+          notes?: string | null
+          payout_run_id?: string | null
+          period_end?: string
+          period_start?: string
+          platform_share_cents?: number
+          reconciled_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "revenue_share_ledger_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "revenue_share_ledger_payout_run_id_fkey"
+            columns: ["payout_run_id"]
+            isOneToOne: false
+            referencedRelation: "developer_payout_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       roadmap_items: {
         Row: {
