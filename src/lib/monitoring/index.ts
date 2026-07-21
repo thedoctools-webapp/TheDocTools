@@ -62,14 +62,11 @@ export function recordRouteAlert(alert: RouteAlert): void {
   const trace = getTraceId();
   // eslint-disable-next-line no-console
   console.warn(`[monitoring] ${alert.kind}`, { ...alert, traceId: trace });
-  // Persist to error_reports for admin observability. reportClientError is a
-  // fire-and-forget upsert that already dedupes by fingerprint.
-  reportClientError({
-    service: "web",
-    message: `${alert.kind} ${alert.status ?? ""} ${alert.pathname}`.trim(),
-    stack: null,
-    metadata: { ...alert.metadata, traceId: trace, pathname: alert.pathname, kind: alert.kind },
-  }).catch(() => {});
+  // Persist via the existing error reporter so admin observability picks it up.
+  const err = new Error(`${alert.kind} ${alert.status ?? ""} ${alert.pathname}`.trim());
+  reportError(err, { ...alert.metadata, traceId: trace, pathname: alert.pathname, kind: alert.kind, status: alert.status }).catch(
+    () => {}
+  );
 }
 
 export function getRecentAlerts(): RouteAlert[] {
