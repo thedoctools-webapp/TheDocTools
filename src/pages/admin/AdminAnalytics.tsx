@@ -1,232 +1,208 @@
-import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { useEffect, useMemo, useState } from "react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { RefreshCw, TrendingUp, Users, Zap, AlertTriangle, Package } from "lucide-react";
-import { useToolAnalytics, useRefreshToolMetrics } from "@/hooks/admin/useToolAnalytics";
-import { useMarketplaceInstallAnalytics } from "@/hooks/admin/useMarketplaceInstallAnalytics";
-import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { BarChart3, RefreshCw, Play } from "lucide-react";
+
+interface DailyRow {
+  day: string; event_name: string; count: number;
+  unique_users: number; unique_sessions: number;
+}
+interface EventRow {
+  id: string; event_name: string; path: string | null;
+  user_id: string | null; device: string | null; ts: string;
+}
+interface FunnelRow {
+  id: string; name: string; steps: string[]; window_days: number;
+}
 
 export default function AdminAnalytics() {
-  const [days, setDays] = useState(30);
-  const { data, isLoading, error } = useToolAnalytics(days);
-  const refresh = useRefreshToolMetrics();
+  const [daily, setDaily] = useState<DailyRow[]>([]);
+  const [live, setLive] = useState<EventRow[]>([]);
+  const [funnels, setFunnels] = useState<FunnelRow[]>([]);
+  const [rolling, setRolling] = useState(false);
+  const [newFunnel, setNewFunnel] = useState({ name: "", steps: "" });
 
-  const totals = data?.totals;
-  const successRatePct = totals ? Math.round(totals.successRate * 1000) / 10 : 0;
+  async function load() {
+    const [{ data: d }, { data: l }, { data: f }] = await Promise.all([
+      supabase.from("analytics_daily").select("*").order("day", { ascending: false }).limit(200),
+      supabase.from("analytics_events").select("id,event_name,path,user_id,device,ts").order("ts", { ascending: false }).limit(50),
+      supabase.from("analytics_funnels").select("*").order("created_at", { ascending: false }),
+    ]);
+    setDaily((d as DailyRow[]) ?? []);
+    setLive((l as EventRow[]) ?? []);
+    setFunnels(((f ?? []) as FunnelRow[]));
+  }
+  useEffect(() => { load(); }, []);
+
+  async function runRollup() {
+    setRolling(true);
+    try {
+      const { error } = await supabase.functions.invoke("analytics-rollup", { body: {} });
+      if (error) throw error;
+      toast.success("Rollup complete");
+      await load();
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setRolling(false);
+    }
+  }
+
+  async function createFunnel() {
+    const steps = newFunnel.steps.split(",").map(s => s.trim()).filter(Boolean);
+    if (!newFunnel.name || steps.length < 2) {
+      toast.error("Provide a name and at least 2 steps");
+      return;
+    }
+    const { error } = await supabase.from("analytics_funnels").insert({
+      name: newFunnel.name, steps, window_days: 7,
+    });
+    if (error) { toast.error(error.message); return; }
+    toast.success("Funnel created");
+    setNewFunnel({ name: "", steps: "" });
+    await load();
+  }
+
+  const topEvents = useMemo(() => {
+    const totals = new Map<string, number>();
+    for (const r of daily) totals.set(r.event_name, (totals.get(r.event_name) ?? 0) + r.count);
+    return [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  }, [daily]);
+
+  const totalEvents = daily.reduce((s, r) => s + r.count, 0);
+  const totalUsers = daily.reduce((s, r) => s + r.unique_users, 0);
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-7xl">
-      <Helmet>
-        <title>Tool Analytics | Admin | DocTools</title>
-        <meta name="description" content="Daily rollup analytics for tool executions, credits, and reliability." />
-      </Helmet>
-
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div>
-          <h1 className="text-3xl font-bold">Tool Analytics</h1>
-          <p className="text-muted-foreground mt-1">Daily rollups of executions, latency, and credit usage.</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Select value={String(days)} onValueChange={(v) => setDays(Number(v))}>
-            <SelectTrigger className="w-32"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="7">Last 7 days</SelectItem>
-              <SelectItem value="30">Last 30 days</SelectItem>
-              <SelectItem value="90">Last 90 days</SelectItem>
-            </SelectContent>
-          </Select>
-          <Button
-            variant="outline"
-            onClick={() => refresh.mutate(days)}
-            disabled={refresh.isPending}
-          >
-            <RefreshCw className={`h-4 w-4 mr-2 ${refresh.isPending ? "animate-spin" : ""}`} />
-            Refresh rollup
+    <div className="min-h-screen bg-background flex flex-col">
+      <Header />
+      <main className="flex-1 container mx-auto px-4 py-8 space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-heading flex items-center gap-2">
+              <BarChart3 className="w-7 h-7 text-primary" /> Product Analytics
+            </h1>
+            <p className="text-muted-foreground">Events, funnels, and retention cohorts.</p>
+          </div>
+          <Button onClick={runRollup} disabled={rolling}>
+            {rolling ? <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> : <Play className="w-4 h-4 mr-2" />}
+            Run daily rollup
           </Button>
         </div>
-      </div>
 
-      {error && (
-        <Card className="mb-6 border-destructive">
-          <CardContent className="pt-6 text-destructive">Failed to load analytics: {(error as Error).message}</CardContent>
-        </Card>
-      )}
-
-      <Tabs defaultValue="tools" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="tools"><Zap className="h-4 w-4 mr-2" />Tools</TabsTrigger>
-          <TabsTrigger value="marketplace"><Package className="h-4 w-4 mr-2" />Marketplace</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="tools" className="space-y-6">
-          <div className="grid gap-4 md:grid-cols-4">
-            <Kpi label="Executions" value={totals?.executions ?? 0} icon={<Zap className="h-4 w-4" />} loading={isLoading} />
-            <Kpi label="Success rate" value={`${successRatePct}%`} icon={<TrendingUp className="h-4 w-4" />} loading={isLoading} />
-            <Kpi label="Failures" value={totals?.failures ?? 0} icon={<AlertTriangle className="h-4 w-4" />} loading={isLoading} tone={totals && totals.failures > 0 ? "warn" : "default"} />
-            <Kpi label="Credits consumed" value={totals?.credits ?? 0} icon={<Users className="h-4 w-4" />} loading={isLoading} />
-          </div>
-
-          <Card>
-            <CardHeader><CardTitle>Executions over time</CardTitle></CardHeader>
-            <CardContent className="h-72">
-              {isLoading ? (
-                <Skeleton className="h-full w-full" />
-              ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={data?.timeseries ?? []}>
-                    <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                    <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-                    <YAxis tick={{ fontSize: 12 }} />
-                    <Tooltip />
-                    <Legend />
-                    <Line type="monotone" dataKey="executions" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="successes" stroke="hsl(var(--chart-2, 142 76% 36%))" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="failures" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
-                  </LineChart>
-                </ResponsiveContainer>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader><CardTitle>Top tools</CardTitle></CardHeader>
-            <CardContent>
-              {isLoading ? (
-                <div className="space-y-2">
-                  {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}
-                </div>
-              ) : (data?.rows ?? []).length === 0 ? (
-                <p className="text-sm text-muted-foreground">No rollup data yet. Click "Refresh rollup" to aggregate recent runs.</p>
-              ) : (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Tool</TableHead>
-                      <TableHead className="text-right">Executions</TableHead>
-                      <TableHead className="text-right">Success</TableHead>
-                      <TableHead className="text-right">Failures</TableHead>
-                      <TableHead className="text-right">Unique users</TableHead>
-                      <TableHead className="text-right">P95 latency</TableHead>
-                      <TableHead className="text-right">Credits</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {data!.rows.slice(0, 50).map((r) => (
-                      <TableRow key={r.tool_id}>
-                        <TableCell className="font-medium">{r.tool_title}</TableCell>
-                        <TableCell className="text-right">{r.executions.toLocaleString()}</TableCell>
-                        <TableCell className="text-right">{r.successes.toLocaleString()}</TableCell>
-                        <TableCell className="text-right">{r.failures.toLocaleString()}</TableCell>
-                        <TableCell className="text-right">{r.unique_users.toLocaleString()}</TableCell>
-                        <TableCell className="text-right">{r.avg_p95_latency_ms} ms</TableCell>
-                        <TableCell className="text-right">{r.credits_consumed.toLocaleString()}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="marketplace">
-          <MarketplaceInstallsPanel days={days} />
-        </TabsContent>
-      </Tabs>
-    </div>
-  );
-}
-
-function MarketplaceInstallsPanel({ days }: { days: number }) {
-  const { data, isLoading, error } = useMarketplaceInstallAnalytics(days);
-  return (
-    <div className="space-y-6">
-      {error && (
-        <Card className="border-destructive">
-          <CardContent className="pt-6 text-destructive">Failed to load installs: {(error as Error).message}</CardContent>
-        </Card>
-      )}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Kpi label="Total installs" value={data?.totals.installs ?? 0} icon={<Package className="h-4 w-4" />} loading={isLoading} />
-        <Kpi label="Listings installed" value={data?.totals.listings ?? 0} icon={<Zap className="h-4 w-4" />} loading={isLoading} />
-        <Kpi label="Window" value={`${days} days`} icon={<TrendingUp className="h-4 w-4" />} loading={isLoading} />
-      </div>
-
-      <Card>
-        <CardHeader><CardTitle>Installs over time</CardTitle></CardHeader>
-        <CardContent className="h-72">
-          {isLoading ? (
-            <Skeleton className="h-full w-full" />
-          ) : (
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data?.timeseries ?? []}>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} />
-                <Tooltip />
-                <Line type="monotone" dataKey="installs" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
-              </LineChart>
-            </ResponsiveContainer>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader><CardTitle>Top listings</CardTitle></CardHeader>
-        <CardContent>
-          {isLoading ? (
-            <div className="space-y-2">
-              {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}
-            </div>
-          ) : (data?.listings ?? []).length === 0 ? (
-            <p className="text-sm text-muted-foreground">No installs in this window.</p>
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Listing</TableHead>
-                  <TableHead className="text-right">Installs</TableHead>
-                  <TableHead className="text-right">Unique workspaces</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {data!.listings.slice(0, 50).map((r) => (
-                  <TableRow key={r.listing_id}>
-                    <TableCell className="font-medium">{r.title}</TableCell>
-                    <TableCell className="text-right">{r.installs.toLocaleString()}</TableCell>
-                    <TableCell className="text-right">{r.unique_workspaces.toLocaleString()}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
-
-function Kpi({ label, value, icon, loading, tone = "default" }: {
-  label: string; value: number | string; icon: React.ReactNode; loading?: boolean; tone?: "default" | "warn";
-}) {
-  return (
-    <Card>
-      <CardContent className="pt-6">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-sm text-muted-foreground">{label}</span>
-          <span className={tone === "warn" ? "text-destructive" : "text-muted-foreground"}>{icon}</span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card><CardHeader><CardTitle className="text-sm">Events (rolled up)</CardTitle></CardHeader>
+            <CardContent className="text-2xl font-semibold">{totalEvents.toLocaleString()}</CardContent></Card>
+          <Card><CardHeader><CardTitle className="text-sm">Unique users</CardTitle></CardHeader>
+            <CardContent className="text-2xl font-semibold">{totalUsers.toLocaleString()}</CardContent></Card>
+          <Card><CardHeader><CardTitle className="text-sm">Funnels defined</CardTitle></CardHeader>
+            <CardContent className="text-2xl font-semibold">{funnels.length}</CardContent></Card>
         </div>
-        {loading ? <Skeleton className="h-8 w-24" /> : (
-          <div className={`text-2xl font-bold ${tone === "warn" ? "text-destructive" : ""}`}>
-            {typeof value === "number" ? value.toLocaleString() : value}
-          </div>
-        )}
-      </CardContent>
-    </Card>
+
+        <Tabs defaultValue="daily">
+          <TabsList>
+            <TabsTrigger value="daily">Daily</TabsTrigger>
+            <TabsTrigger value="top">Top events</TabsTrigger>
+            <TabsTrigger value="live">Live feed</TabsTrigger>
+            <TabsTrigger value="funnels">Funnels</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="daily">
+            <Card><CardContent className="pt-4">
+              <Table>
+                <TableHeader><TableRow>
+                  <TableHead>Day</TableHead><TableHead>Event</TableHead>
+                  <TableHead>Count</TableHead><TableHead>Users</TableHead><TableHead>Sessions</TableHead>
+                </TableRow></TableHeader>
+                <TableBody>
+                  {daily.map(r => (
+                    <TableRow key={`${r.day}-${r.event_name}`}>
+                      <TableCell>{r.day}</TableCell>
+                      <TableCell><code className="text-xs">{r.event_name}</code></TableCell>
+                      <TableCell>{r.count.toLocaleString()}</TableCell>
+                      <TableCell>{r.unique_users}</TableCell>
+                      <TableCell>{r.unique_sessions}</TableCell>
+                    </TableRow>
+                  ))}
+                  {!daily.length && <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground py-8">No rollups yet | run the daily rollup.</TableCell></TableRow>}
+                </TableBody>
+              </Table>
+            </CardContent></Card>
+          </TabsContent>
+
+          <TabsContent value="top">
+            <Card><CardContent className="pt-4 space-y-2">
+              {topEvents.map(([name, count]) => (
+                <div key={name} className="flex items-center justify-between border-b py-2">
+                  <code className="text-sm">{name}</code>
+                  <Badge variant="secondary">{count.toLocaleString()}</Badge>
+                </div>
+              ))}
+              {!topEvents.length && <p className="text-center text-muted-foreground py-8">No events yet.</p>}
+            </CardContent></Card>
+          </TabsContent>
+
+          <TabsContent value="live">
+            <Card><CardContent className="pt-4">
+              <Table>
+                <TableHeader><TableRow>
+                  <TableHead>Time</TableHead><TableHead>Event</TableHead>
+                  <TableHead>Path</TableHead><TableHead>Device</TableHead><TableHead>User</TableHead>
+                </TableRow></TableHeader>
+                <TableBody>
+                  {live.map(e => (
+                    <TableRow key={e.id}>
+                      <TableCell className="text-xs">{new Date(e.ts).toLocaleTimeString()}</TableCell>
+                      <TableCell><code className="text-xs">{e.event_name}</code></TableCell>
+                      <TableCell className="text-xs">{e.path ?? "-"}</TableCell>
+                      <TableCell>{e.device ?? "-"}</TableCell>
+                      <TableCell className="text-xs">{e.user_id ? e.user_id.slice(0, 8) : "anon"}</TableCell>
+                    </TableRow>
+                  ))}
+                  {!live.length && <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground py-8">No events yet.</TableCell></TableRow>}
+                </TableBody>
+              </Table>
+            </CardContent></Card>
+          </TabsContent>
+
+          <TabsContent value="funnels">
+            <Card><CardHeader><CardTitle>Create funnel</CardTitle></CardHeader>
+              <CardContent className="space-y-3">
+                <Input placeholder="Funnel name (e.g., Signup to Upgrade)"
+                  value={newFunnel.name} onChange={e => setNewFunnel({ ...newFunnel, name: e.target.value })} />
+                <Input placeholder="Steps (comma-separated event names)"
+                  value={newFunnel.steps} onChange={e => setNewFunnel({ ...newFunnel, steps: e.target.value })} />
+                <Button onClick={createFunnel}>Create funnel</Button>
+              </CardContent></Card>
+
+            <Card className="mt-4"><CardContent className="pt-4">
+              <Table>
+                <TableHeader><TableRow>
+                  <TableHead>Name</TableHead><TableHead>Steps</TableHead><TableHead>Window</TableHead>
+                </TableRow></TableHeader>
+                <TableBody>
+                  {funnels.map(f => (
+                    <TableRow key={f.id}>
+                      <TableCell>{f.name}</TableCell>
+                      <TableCell className="text-xs"><code>{(f.steps ?? []).join(" | ")}</code></TableCell>
+                      <TableCell>{f.window_days}d</TableCell>
+                    </TableRow>
+                  ))}
+                  {!funnels.length && <TableRow><TableCell colSpan={3} className="text-center text-muted-foreground py-8">No funnels defined.</TableCell></TableRow>}
+                </TableBody>
+              </Table>
+            </CardContent></Card>
+          </TabsContent>
+        </Tabs>
+      </main>
+      <Footer />
+    </div>
   );
 }

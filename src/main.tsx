@@ -14,11 +14,13 @@ import { installGlobalErrorHandlers } from "./lib/logger";
 import { installDiagnostics } from "./lib/diagnostics";
 import { installWebVitals } from "./lib/webVitals";
 import { initSentry } from "./lib/sentry";
+import { installAnalytics } from "./lib/analytics/track";
 
 installErrorReporter();
 installGlobalErrorHandlers();
 installDiagnostics();
 installWebVitals();
+installAnalytics();
 initSentry();
 
 // Cache-busting: purge any stale service workers & caches from prior deploys
