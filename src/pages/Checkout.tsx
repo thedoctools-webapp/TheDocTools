@@ -1,7 +1,8 @@
-// Phase 4b: Checkout page shell. Payment provider integration was deferred |
-// this page collects intent and creates a pending subscription record.
-// When a provider (Paddle/Stripe) is enabled it will hand off here.
-import { useEffect, useState } from "react";
+// Phase 4b: Checkout page | placeholder payment flow. Collects intent, applies
+// a coupon, records a "paid" subscription + invoice locally so the rest of the
+// billing UX (portal, invoices, dunning) can be exercised end-to-end. Swap the
+// mockCharge() call for a real Stripe/Paddle checkout session when ready.
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,12 +13,27 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { usePlansCatalog, formatFeatureValue } from "@/hooks/usePlans";
+import { useValidateCoupon } from "@/hooks/useBilling";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Check, Lock, ShieldCheck } from "lucide-react";
+import { Check, Lock, ShieldCheck, TicketPercent, X } from "lucide-react";
 
 type Cycle = "monthly" | "yearly";
+type AppliedCoupon = {
+  code: string;
+  percent_off: number | null;
+  amount_off_cents: number | null;
+  currency: string | null;
+};
+
+function computeDiscount(subtotal: number, coupon: AppliedCoupon | null): number {
+  if (!coupon) return 0;
+  if (coupon.percent_off) return Math.round((subtotal * coupon.percent_off) / 100);
+  if (coupon.amount_off_cents) return Math.min(subtotal, coupon.amount_off_cents);
+  return 0;
+}
 
 export default function Checkout() {
   const [sp] = useSearchParams();
@@ -26,6 +42,9 @@ export default function Checkout() {
   const initialCycle = (sp.get("cycle") as Cycle) ?? "monthly";
   const [cycle, setCycle] = useState<Cycle>(initialCycle);
   const [submitting, setSubmitting] = useState(false);
+  const [couponInput, setCouponInput] = useState("");
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+  const validate = useValidateCoupon();
   const { plans, features, planFeatures, loading } = usePlansCatalog();
   const plan = plans.find((p) => (p as any).slug === planSlug || (p as any).id === planSlug);
 
@@ -46,15 +65,33 @@ export default function Checkout() {
             planFeatures.find((pf) => pf.plan_id === (plan as any).id && pf.feature_id === (f as any).id),
           ),
         }))
-        .filter((r) => r.value && r.value !== "—")
+        .filter((r) => r.value && r.value !== "-")
     : [];
 
-  const price = plan
+  const subtotal = plan
     ? cycle === "yearly"
       ? (plan as any).price_yearly_cents ?? 0
       : (plan as any).price_monthly_cents ?? 0
     : 0;
   const currency = ((plan as any)?.currency ?? "USD").toUpperCase();
+  const discount = useMemo(() => computeDiscount(subtotal, coupon), [subtotal, coupon]);
+  const total = Math.max(0, subtotal - discount);
+  const fmt = (c: number) => new Intl.NumberFormat("en-US", { style: "currency", currency }).format(c / 100);
+
+  const applyCoupon = async () => {
+    try {
+      const c = await validate.mutateAsync(couponInput);
+      setCoupon({
+        code: c.code,
+        percent_off: c.percent_off ?? null,
+        amount_off_cents: c.amount_off_cents ?? null,
+        currency: c.currency ?? null,
+      });
+      toast.success(`Coupon ${c.code} applied`);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Invalid coupon");
+    }
+  };
 
   const proceed = async () => {
     if (!plan) return;
@@ -62,16 +99,50 @@ export default function Checkout() {
     try {
       const { data: userData } = await supabase.auth.getUser();
       if (!userData.user) throw new Error("Not signed in");
-      // Provider-agnostic: record intent so we can hand off when a provider is wired.
-      await supabase.from("subscriptions").insert({
+
+      // Placeholder charge: simulate provider redirect + success. Replace with
+      // a real Stripe/Paddle checkout session hand-off when a provider is wired.
+      const now = new Date();
+      const periodEnd = new Date(now);
+      if (cycle === "yearly") periodEnd.setFullYear(periodEnd.getFullYear() + 1);
+      else periodEnd.setMonth(periodEnd.getMonth() + 1);
+
+      const { data: subRow, error: subErr } = await supabase
+        .from("subscriptions")
+        .insert({
+          user_id: userData.user.id,
+          plan_id: (plan as any).id,
+          provider: "placeholder",
+          status: "active",
+          billing_cycle: cycle,
+          current_period_end: periodEnd.toISOString(),
+        } as any)
+        .select("id")
+        .maybeSingle();
+      if (subErr) throw subErr;
+
+      // Persist a matching paid invoice so the portal/invoices page has data.
+      await supabase.from("invoices").insert({
         user_id: userData.user.id,
-        plan_id: (plan as any).id,
-        provider: "manual",
-        status: "incomplete",
-        billing_cycle: cycle,
+        subscription_id: subRow?.id ?? null,
+        amount_cents: total,
+        currency,
+        status: "paid",
+        number: `INV-${Date.now().toString(36).toUpperCase()}`,
+        issued_at: now.toISOString(),
+        paid_at: now.toISOString(),
       } as any);
-      toast.success("Order recorded. Payments will activate soon.");
-      nav("/billing");
+
+      // Best-effort coupon redemption counter bump.
+      if (coupon) {
+        await supabase.rpc("increment_coupon_redemption" as any, { _code: coupon.code }).then(
+          () => {},
+          () => {},
+        );
+      }
+
+      toast.success("Payment simulated. Your plan is active.");
+      nav("/settings/portal");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Failed to record order");
     } finally {
@@ -81,15 +152,12 @@ export default function Checkout() {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead
-        title="Checkout | DocTools"
-        description="Complete your DocTools plan upgrade."
-      />
+      <SEOHead title="Checkout | DocTools" description="Complete your DocTools plan upgrade." />
       <Header />
       <main className="container mx-auto px-4 py-10 max-w-4xl">
         <h1 className="text-3xl font-bold tracking-tight mb-2">Checkout</h1>
         <p className="text-muted-foreground mb-6">
-          Confirm your plan. Payments are handled by our secure provider.
+          This is a placeholder checkout. No card is charged | activation is recorded locally.
         </p>
 
         <div className="grid gap-6 md:grid-cols-[1fr,360px]">
@@ -118,21 +186,41 @@ export default function Checkout() {
                   <div>
                     <Label className="text-sm mb-2 block">Billing cycle</Label>
                     <RadioGroup value={cycle} onValueChange={(v) => setCycle(v as Cycle)} className="grid grid-cols-2 gap-2">
-                      <label
-                        htmlFor="c-monthly"
-                        className={`flex items-center gap-2 rounded-md border p-3 cursor-pointer ${cycle === "monthly" ? "border-primary" : "border-border"}`}
-                      >
+                      <label htmlFor="c-monthly" className={`flex items-center gap-2 rounded-md border p-3 cursor-pointer ${cycle === "monthly" ? "border-primary" : "border-border"}`}>
                         <RadioGroupItem id="c-monthly" value="monthly" />
                         <span className="text-sm">Monthly</span>
                       </label>
-                      <label
-                        htmlFor="c-yearly"
-                        className={`flex items-center gap-2 rounded-md border p-3 cursor-pointer ${cycle === "yearly" ? "border-primary" : "border-border"}`}
-                      >
+                      <label htmlFor="c-yearly" className={`flex items-center gap-2 rounded-md border p-3 cursor-pointer ${cycle === "yearly" ? "border-primary" : "border-border"}`}>
                         <RadioGroupItem id="c-yearly" value="yearly" />
-                        <span className="text-sm">Yearly · save ~20%</span>
+                        <span className="text-sm">Yearly | save ~20%</span>
                       </label>
                     </RadioGroup>
+                  </div>
+
+                  <div>
+                    <Label className="text-sm mb-2 block flex items-center gap-1">
+                      <TicketPercent className="h-3 w-3" /> Coupon
+                    </Label>
+                    {coupon ? (
+                      <div className="flex items-center justify-between rounded-md border border-primary/40 bg-primary/5 px-3 py-2">
+                        <div className="text-sm">
+                          <span className="font-medium">{coupon.code}</span>
+                          <span className="text-muted-foreground ml-2">
+                            {coupon.percent_off ? `-${coupon.percent_off}%` : coupon.amount_off_cents ? `-${fmt(coupon.amount_off_cents)}` : ""}
+                          </span>
+                        </div>
+                        <Button size="sm" variant="ghost" onClick={() => setCoupon(null)}>
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <div className="flex gap-2">
+                        <Input value={couponInput} onChange={(e) => setCouponInput(e.target.value)} placeholder="Enter code" className="uppercase" />
+                        <Button variant="outline" onClick={applyCoupon} disabled={validate.isPending || !couponInput.trim()}>
+                          Apply
+                        </Button>
+                      </div>
+                    )}
                   </div>
 
                   {highlights.length > 0 && (
@@ -159,18 +247,30 @@ export default function Checkout() {
                 <CardTitle>Total due</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
+                <div className="space-y-1 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Subtotal</span>
+                    <span>{fmt(subtotal)}</span>
+                  </div>
+                  {discount > 0 && (
+                    <div className="flex justify-between text-primary">
+                      <span>Discount ({coupon?.code})</span>
+                      <span>-{fmt(discount)}</span>
+                    </div>
+                  )}
+                </div>
                 <div className="text-3xl font-bold tracking-tight">
-                  {new Intl.NumberFormat("en-US", { style: "currency", currency }).format((price ?? 0) / 100)}
+                  {fmt(total)}
                   <span className="text-sm text-muted-foreground font-normal ml-1">
                     /{cycle === "yearly" ? "yr" : "mo"}
                   </span>
                 </div>
                 <Button className="w-full" onClick={proceed} disabled={submitting || !plan}>
-                  {submitting ? "Processing…" : "Confirm order"}
+                  {submitting ? "Processing..." : "Confirm order"}
                 </Button>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <ShieldCheck className="h-3 w-3" />
-                  Secured checkout. Cancel anytime from the customer portal.
+                  Placeholder checkout | payment provider not yet enabled.
                 </div>
               </CardContent>
             </Card>
