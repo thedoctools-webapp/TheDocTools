@@ -8,7 +8,7 @@
 // This is intentionally additive | it does not replace Sentry or the DB-side
 // error_reports pipeline, only stitches them together with a consistent id.
 
-import { reportClientError } from "@/lib/errorReporter";
+import { reportError } from "@/lib/errorReporter";
 
 const STORAGE_KEY = "doctools.trace_id";
 
