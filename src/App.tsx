@@ -499,6 +499,7 @@ const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 const AdminSre = lazy(() => import("./pages/admin/AdminSre"));
 const AdminFinOps = lazy(() => import("./pages/admin/AdminFinOps"));
 const AdminWebVitals = lazy(() => import("./pages/admin/AdminWebVitals"));
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const PublicStatusPage = lazy(() => import("./pages/StatusPage"));
 
 
@@ -1274,6 +1275,7 @@ const App = () => (
               <Route path="/admin/sre" element={<AdminRoute><AdminSre /></AdminRoute>} />
               <Route path="/admin/finops" element={<AdminRoute><AdminFinOps /></AdminRoute>} />
               <Route path="/admin/web-vitals" element={<AdminRoute><AdminWebVitals /></AdminRoute>} />
+              <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
               <Route path="/system-status" element={<PublicStatusPage />} />
               <Route path="/s/:token" element={<SharePage />} />
               <Route path="*" element={<NotFound />} />
