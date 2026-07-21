@@ -447,6 +447,7 @@ const AdminAiApprovals = lazy(() => import("./pages/admin/AdminAiApprovals"));
 const AdminAiSchedules = lazy(() => import("./pages/admin/AdminAiSchedules"));
 const AdminAiObservability = lazy(() => import("./pages/admin/AdminAiObservability"));
 const AdminErrorGroups = lazy(() => import("./pages/admin/AdminErrorGroups"));
+const AdminErrorInspector = lazy(() => import("./pages/admin/AdminErrorInspector"));
 const AdminAiMemory = lazy(() => import("./pages/admin/AdminAiMemory"));
 const AdminAiCosts = lazy(() => import("./pages/admin/AdminAiCosts"));
 const AdminAlertWebhooks = lazy(() => import("./pages/admin/AdminAlertWebhooks"));
@@ -1175,6 +1176,7 @@ const App = () => (
               <Route path="/admin/ai/schedules" element={<AdminRoute><AdminAiSchedules /></AdminRoute>} />
               <Route path="/admin/ai/observability" element={<AdminRoute><AdminAiObservability /></AdminRoute>} />
               <Route path="/admin/errors" element={<AdminRoute><AdminErrorGroups /></AdminRoute>} />
+              <Route path="/admin/errors/inspector" element={<AdminRoute><AdminErrorInspector /></AdminRoute>} />
               <Route path="/admin/ai/memory" element={<AdminRoute><AdminAiMemory /></AdminRoute>} />
               <Route path="/admin/ai/costs" element={<AdminRoute><AdminAiCosts /></AdminRoute>} />
               <Route path="/admin/alerts/webhooks" element={<AdminRoute><AdminAlertWebhooks /></AdminRoute>} />
