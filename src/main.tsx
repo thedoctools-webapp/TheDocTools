@@ -15,6 +15,7 @@ import { installDiagnostics } from "./lib/diagnostics";
 import { installWebVitals } from "./lib/webVitals";
 import { initSentry } from "./lib/sentry";
 import { installAnalytics } from "./lib/analytics/track";
+import { initI18n } from "./lib/i18n";
 
 installErrorReporter();
 installGlobalErrorHandlers();
@@ -22,6 +23,7 @@ installDiagnostics();
 installWebVitals();
 installAnalytics();
 initSentry();
+initI18n().catch(() => {});
 
 // Cache-busting: purge any stale service workers & caches from prior deploys
 // (a common cause of "blank white page" after updates).
