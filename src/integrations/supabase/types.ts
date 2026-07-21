@@ -4255,6 +4255,48 @@ export type Database = {
           },
         ]
       }
+      dr_failover_events: {
+        Row: {
+          created_at: string
+          finished_at: string | null
+          from_region: string
+          id: string
+          notes: string | null
+          rpo_seconds: number | null
+          rto_seconds: number | null
+          started_at: string
+          status: string
+          to_region: string
+          triggered_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          finished_at?: string | null
+          from_region: string
+          id?: string
+          notes?: string | null
+          rpo_seconds?: number | null
+          rto_seconds?: number | null
+          started_at?: string
+          status?: string
+          to_region: string
+          triggered_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          finished_at?: string | null
+          from_region?: string
+          id?: string
+          notes?: string | null
+          rpo_seconds?: number | null
+          rto_seconds?: number | null
+          started_at?: string
+          status?: string
+          to_region?: string
+          triggered_by?: string | null
+        }
+        Relationships: []
+      }
       dsr_exports: {
         Row: {
           created_at: string
@@ -7880,6 +7922,54 @@ export type Database = {
         }
         Relationships: []
       }
+      restore_drills: {
+        Row: {
+          artifact_url: string | null
+          checksum: string | null
+          created_at: string
+          drill_type: string
+          duration_ms: number | null
+          finished_at: string | null
+          id: string
+          notes: string | null
+          region: string | null
+          row_counts: Json
+          started_at: string
+          status: string
+          triggered_by: string | null
+        }
+        Insert: {
+          artifact_url?: string | null
+          checksum?: string | null
+          created_at?: string
+          drill_type?: string
+          duration_ms?: number | null
+          finished_at?: string | null
+          id?: string
+          notes?: string | null
+          region?: string | null
+          row_counts?: Json
+          started_at?: string
+          status?: string
+          triggered_by?: string | null
+        }
+        Update: {
+          artifact_url?: string | null
+          checksum?: string | null
+          created_at?: string
+          drill_type?: string
+          duration_ms?: number | null
+          finished_at?: string | null
+          id?: string
+          notes?: string | null
+          region?: string | null
+          row_counts?: Json
+          started_at?: string
+          status?: string
+          triggered_by?: string | null
+        }
+        Relationships: []
+      }
       roadmap_items: {
         Row: {
           created_at: string
@@ -8857,34 +8947,49 @@ export type Database = {
       }
       tenant_domains: {
         Row: {
+          attempts: number
           created_at: string
           domain: string
           id: string
           is_primary: boolean
           is_verified: boolean
+          last_checked_at: string | null
+          last_error: string | null
           tenant_id: string
           updated_at: string
+          verification_status: string
           verification_token: string | null
+          verified_at: string | null
         }
         Insert: {
+          attempts?: number
           created_at?: string
           domain: string
           id?: string
           is_primary?: boolean
           is_verified?: boolean
+          last_checked_at?: string | null
+          last_error?: string | null
           tenant_id: string
           updated_at?: string
+          verification_status?: string
           verification_token?: string | null
+          verified_at?: string | null
         }
         Update: {
+          attempts?: number
           created_at?: string
           domain?: string
           id?: string
           is_primary?: boolean
           is_verified?: boolean
+          last_checked_at?: string | null
+          last_error?: string | null
           tenant_id?: string
           updated_at?: string
+          verification_status?: string
           verification_token?: string | null
+          verified_at?: string | null
         }
         Relationships: [
           {
@@ -8995,6 +9100,7 @@ export type Database = {
           metadata: Json
           name: string
           plan: string
+          scim_enabled: boolean
           slug: string
           status: string
           updated_at: string
@@ -9006,6 +9112,7 @@ export type Database = {
           metadata?: Json
           name: string
           plan?: string
+          scim_enabled?: boolean
           slug: string
           status?: string
           updated_at?: string
@@ -9017,6 +9124,7 @@ export type Database = {
           metadata?: Json
           name?: string
           plan?: string
+          scim_enabled?: boolean
           slug?: string
           status?: string
           updated_at?: string
