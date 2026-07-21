@@ -189,6 +189,14 @@ export default function CustomerPortal() {
                     <div className="flex items-center gap-3">
                       <span className="text-sm">{formatMoney(inv.amount_cents, inv.currency)}</span>
                       <Badge variant={inv.status === "paid" ? "default" : "secondary"}>{inv.status}</Badge>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        title="Download PDF"
+                        onClick={() => downloadInvoicePdf({ invoice: inv })}
+                      >
+                        <Download className="h-3 w-3" />
+                      </Button>
                       {inv.hosted_url && (
                         <Button asChild size="sm" variant="ghost">
                           <a href={inv.hosted_url} target="_blank" rel="noopener noreferrer">
