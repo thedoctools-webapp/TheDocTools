@@ -6132,6 +6132,86 @@ export type Database = {
         }
         Relationships: []
       }
+      incident_updates: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          incident_id: string
+          posted_by: string | null
+          status: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          incident_id: string
+          posted_by?: string | null
+          status: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          incident_id?: string
+          posted_by?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "incident_updates_incident_id_fkey"
+            columns: ["incident_id"]
+            isOneToOne: false
+            referencedRelation: "incidents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      incidents: {
+        Row: {
+          affected_services: string[]
+          commander_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          is_public: boolean
+          resolved_at: string | null
+          severity: string
+          started_at: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          affected_services?: string[]
+          commander_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_public?: boolean
+          resolved_at?: string | null
+          severity: string
+          started_at?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          affected_services?: string[]
+          commander_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_public?: boolean
+          resolved_at?: string | null
+          severity?: string
+          started_at?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       invitations: {
         Row: {
           accepted_at: string | null
@@ -7517,6 +7597,71 @@ export type Database = {
         }
         Relationships: []
       }
+      oncall_rotations: {
+        Row: {
+          created_at: string
+          handoff_day: number
+          handoff_hour: number
+          id: string
+          name: string
+          timezone: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          handoff_day?: number
+          handoff_hour?: number
+          id?: string
+          name: string
+          timezone?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          handoff_day?: number
+          handoff_hour?: number
+          id?: string
+          name?: string
+          timezone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      oncall_shifts: {
+        Row: {
+          created_at: string
+          ends_at: string
+          id: string
+          rotation_id: string
+          starts_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          ends_at: string
+          id?: string
+          rotation_id: string
+          starts_at: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          rotation_id?: string
+          starts_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oncall_shifts_rotation_id_fkey"
+            columns: ["rotation_id"]
+            isOneToOne: false
+            referencedRelation: "oncall_rotations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       org_memberships: {
         Row: {
           accepted_at: string | null
@@ -7849,6 +7994,53 @@ export type Database = {
           reason?: string | null
         }
         Relationships: []
+      }
+      postmortems: {
+        Row: {
+          action_items: Json
+          authored_by: string | null
+          created_at: string
+          id: string
+          incident_id: string
+          published: boolean
+          root_cause: string | null
+          summary: string
+          timeline: string | null
+          updated_at: string
+        }
+        Insert: {
+          action_items?: Json
+          authored_by?: string | null
+          created_at?: string
+          id?: string
+          incident_id: string
+          published?: boolean
+          root_cause?: string | null
+          summary: string
+          timeline?: string | null
+          updated_at?: string
+        }
+        Update: {
+          action_items?: Json
+          authored_by?: string | null
+          created_at?: string
+          id?: string
+          incident_id?: string
+          published?: boolean
+          root_cause?: string | null
+          summary?: string
+          timeline?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "postmortems_incident_id_fkey"
+            columns: ["incident_id"]
+            isOneToOne: true
+            referencedRelation: "incidents"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -8844,6 +9036,83 @@ export type Database = {
           old_version?: number | null
         }
         Relationships: []
+      }
+      slo_definitions: {
+        Row: {
+          created_at: string
+          enabled: boolean
+          id: string
+          indicator: string
+          name: string
+          objective: number
+          service: string
+          updated_at: string
+          window_days: number
+        }
+        Insert: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          indicator?: string
+          name: string
+          objective: number
+          service: string
+          updated_at?: string
+          window_days?: number
+        }
+        Update: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          indicator?: string
+          name?: string
+          objective?: number
+          service?: string
+          updated_at?: string
+          window_days?: number
+        }
+        Relationships: []
+      }
+      slo_measurements: {
+        Row: {
+          attainment: number
+          created_at: string
+          error_budget_remaining: number
+          good_events: number
+          id: string
+          measured_at: string
+          slo_id: string
+          total_events: number
+        }
+        Insert: {
+          attainment?: number
+          created_at?: string
+          error_budget_remaining?: number
+          good_events?: number
+          id?: string
+          measured_at?: string
+          slo_id: string
+          total_events?: number
+        }
+        Update: {
+          attainment?: number
+          created_at?: string
+          error_budget_remaining?: number
+          good_events?: number
+          id?: string
+          measured_at?: string
+          slo_id?: string
+          total_events?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "slo_measurements_slo_id_fkey"
+            columns: ["slo_id"]
+            isOneToOne: false
+            referencedRelation: "slo_definitions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sso_configurations: {
         Row: {
