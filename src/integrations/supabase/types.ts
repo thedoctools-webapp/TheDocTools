@@ -3984,6 +3984,96 @@ export type Database = {
           },
         ]
       }
+      developer_applications: {
+        Row: {
+          categories: string[]
+          country: string
+          created_at: string
+          display_name: string
+          id: string
+          legal_name: string
+          motivation: string
+          portfolio_url: string | null
+          reviewed_at: string | null
+          reviewer_id: string | null
+          reviewer_notes: string | null
+          status: string
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          categories?: string[]
+          country: string
+          created_at?: string
+          display_name: string
+          id?: string
+          legal_name: string
+          motivation: string
+          portfolio_url?: string | null
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          reviewer_notes?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          categories?: string[]
+          country?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          legal_name?: string
+          motivation?: string
+          portfolio_url?: string | null
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          reviewer_notes?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      developer_payout_methods: {
+        Row: {
+          created_at: string
+          details: Json
+          developer_id: string
+          id: string
+          is_default: boolean
+          kind: string
+          label: string
+          updated_at: string
+          verified: boolean
+        }
+        Insert: {
+          created_at?: string
+          details?: Json
+          developer_id: string
+          id?: string
+          is_default?: boolean
+          kind: string
+          label: string
+          updated_at?: string
+          verified?: boolean
+        }
+        Update: {
+          created_at?: string
+          details?: Json
+          developer_id?: string
+          id?: string
+          is_default?: boolean
+          kind?: string
+          label?: string
+          updated_at?: string
+          verified?: boolean
+        }
+        Relationships: []
+      }
       developer_payout_runs: {
         Row: {
           created_at: string
@@ -11933,6 +12023,10 @@ export type Database = {
     Functions: {
       accept_workspace_invite: { Args: { _token: string }; Returns: string }
       ai_runs_last_24h: { Args: { _user_id: string }; Returns: number }
+      approve_developer_application: {
+        Args: { p_app_id: string; p_notes?: string }
+        Returns: undefined
+      }
       archive_old_audit_logs: {
         Args: { _older_than_days?: number }
         Returns: number
@@ -12675,6 +12769,10 @@ export type Database = {
       refresh_tool_metrics_daily_system: {
         Args: { _days?: number }
         Returns: number
+      }
+      reject_developer_application: {
+        Args: { p_app_id: string; p_notes?: string; p_status?: string }
+        Returns: undefined
       }
       reorder_siblings: {
         Args: { _ordered_ids: string[]; _parent_id: string }
