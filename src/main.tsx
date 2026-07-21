@@ -16,6 +16,8 @@ import { installWebVitals } from "./lib/webVitals";
 import { initSentry } from "./lib/sentry";
 import { installAnalytics } from "./lib/analytics/track";
 import { initI18n } from "./lib/i18n";
+import { initMonitoring } from "./lib/monitoring";
+import { validateToolsSchema } from "./lib/monitoring/schemaValidator";
 
 installErrorReporter();
 installGlobalErrorHandlers();
@@ -23,7 +25,10 @@ installDiagnostics();
 installWebVitals();
 installAnalytics();
 initSentry();
+initMonitoring();
 initI18n().catch(() => {});
+// Fire-and-forget: surfaces schema drift to the admin banner on boot.
+validateToolsSchema().catch(() => {});
 
 // Cache-busting: purge any stale service workers & caches from prior deploys
 // (a common cause of "blank white page" after updates).
