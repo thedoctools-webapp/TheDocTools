@@ -849,6 +849,45 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_memory_store: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          id: string
+          key: string
+          scope: string
+          scope_key: string
+          tenant_id: string | null
+          updated_at: string
+          user_id: string | null
+          value: Json
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          key: string
+          scope: string
+          scope_key: string
+          tenant_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+          value?: Json
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          key?: string
+          scope?: string
+          scope_key?: string
+          tenant_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+          value?: Json
+        }
+        Relationships: []
+      }
       ai_models: {
         Row: {
           config: Json
@@ -1313,6 +1352,278 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      ai_workflow_definitions: {
+        Row: {
+          active: boolean
+          created_at: string
+          created_by: string | null
+          description: string | null
+          graph: Json
+          id: string
+          name: string
+          slug: string
+          tenant_id: string | null
+          triggers: Json
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          graph?: Json
+          id?: string
+          name: string
+          slug: string
+          tenant_id?: string | null
+          triggers?: Json
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          graph?: Json
+          id?: string
+          name?: string
+          slug?: string
+          tenant_id?: string | null
+          triggers?: Json
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      ai_workflow_events: {
+        Row: {
+          created_at: string
+          id: string
+          payload: Json
+          run_id: string
+          step_id: string | null
+          type: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          payload?: Json
+          run_id: string
+          step_id?: string | null
+          type: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          payload?: Json
+          run_id?: string
+          step_id?: string | null
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_workflow_events_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_workflow_events_step_id_fkey"
+            columns: ["step_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_steps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_workflow_queue: {
+        Row: {
+          attempts: number
+          available_at: string
+          created_at: string
+          id: string
+          last_error: string | null
+          lease_expires_at: string | null
+          max_attempts: number
+          priority: number
+          run_id: string
+          status: string
+          step_id: string
+          worker_id: string | null
+        }
+        Insert: {
+          attempts?: number
+          available_at?: string
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          lease_expires_at?: string | null
+          max_attempts?: number
+          priority?: number
+          run_id: string
+          status?: string
+          step_id: string
+          worker_id?: string | null
+        }
+        Update: {
+          attempts?: number
+          available_at?: string
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          lease_expires_at?: string | null
+          max_attempts?: number
+          priority?: number
+          run_id?: string
+          status?: string
+          step_id?: string
+          worker_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_workflow_queue_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_workflow_queue_step_id_fkey"
+            columns: ["step_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_steps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_workflow_runs: {
+        Row: {
+          checkpoint: Json
+          correlation_id: string | null
+          created_at: string
+          definition_id: string
+          error: Json | null
+          finished_at: string | null
+          id: string
+          idempotency_key: string | null
+          input: Json
+          output: Json | null
+          parent_run_id: string | null
+          started_at: string | null
+          status: string
+          tenant_id: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          checkpoint?: Json
+          correlation_id?: string | null
+          created_at?: string
+          definition_id: string
+          error?: Json | null
+          finished_at?: string | null
+          id?: string
+          idempotency_key?: string | null
+          input?: Json
+          output?: Json | null
+          parent_run_id?: string | null
+          started_at?: string | null
+          status?: string
+          tenant_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          checkpoint?: Json
+          correlation_id?: string | null
+          created_at?: string
+          definition_id?: string
+          error?: Json | null
+          finished_at?: string | null
+          id?: string
+          idempotency_key?: string | null
+          input?: Json
+          output?: Json | null
+          parent_run_id?: string | null
+          started_at?: string | null
+          status?: string
+          tenant_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_workflow_runs_definition_id_fkey"
+            columns: ["definition_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_definitions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_workflow_runs_parent_run_id_fkey"
+            columns: ["parent_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_workflow_steps: {
+        Row: {
+          attempt: number
+          created_at: string
+          error: Json | null
+          finished_at: string | null
+          id: string
+          input: Json | null
+          node_id: string
+          output: Json | null
+          run_id: string
+          started_at: string | null
+          status: string
+          type: string
+        }
+        Insert: {
+          attempt?: number
+          created_at?: string
+          error?: Json | null
+          finished_at?: string | null
+          id?: string
+          input?: Json | null
+          node_id: string
+          output?: Json | null
+          run_id: string
+          started_at?: string | null
+          status?: string
+          type: string
+        }
+        Update: {
+          attempt?: number
+          created_at?: string
+          error?: Json | null
+          finished_at?: string | null
+          id?: string
+          input?: Json | null
+          node_id?: string
+          output?: Json | null
+          run_id?: string
+          started_at?: string | null
+          status?: string
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_workflow_steps_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       analytics_cohorts: {
         Row: {
@@ -12145,6 +12456,29 @@ export type Database = {
         Args: { _bucket: string; _limit: number; _window_seconds?: number }
         Returns: boolean
       }
+      claim_ai_workflow_jobs: {
+        Args: { _lease_seconds?: number; _limit?: number; _worker_id: string }
+        Returns: {
+          attempts: number
+          available_at: string
+          created_at: string
+          id: string
+          last_error: string | null
+          lease_expires_at: string | null
+          max_attempts: number
+          priority: number
+          run_id: string
+          status: string
+          step_id: string
+          worker_id: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "ai_workflow_queue"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       claim_billing_webhook_event: {
         Args: {
           _event_type: string
@@ -12713,6 +13047,7 @@ export type Database = {
         Args: { _feature_slug: string; _metadata?: Json; _quantity?: number }
         Returns: string
       }
+      recover_ai_workflow_leases: { Args: never; Returns: number }
       redeem_referral: { Args: { _code: string }; Returns: Json }
       redrive_outbox_event: {
         Args: { _id: string }
