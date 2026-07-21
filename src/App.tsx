@@ -1273,6 +1273,7 @@ const App = () => (
               <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
               <Route path="/admin/sre" element={<AdminRoute><AdminSre /></AdminRoute>} />
               <Route path="/admin/finops" element={<AdminRoute><AdminFinOps /></AdminRoute>} />
+              <Route path="/admin/web-vitals" element={<AdminRoute><AdminWebVitals /></AdminRoute>} />
               <Route path="/system-status" element={<PublicStatusPage />} />
               <Route path="/s/:token" element={<SharePage />} />
               <Route path="*" element={<NotFound />} />
