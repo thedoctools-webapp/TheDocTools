@@ -1237,6 +1237,8 @@ const App = () => (
               <Route path="/admin/bugs" element={<AdminRoute><BugReportsAdmin /></AdminRoute>} />
               <Route path="/newsletter" element={<NewsletterSignup />} />
               <Route path="/privacy/requests" element={<DsrRequests />} />
+              <Route path="/privacy/verify" element={<DsrVerify />} />
+              <Route path="/admin/compliance" element={<AdminCompliance />} />
               <Route path="/admin/forum-moderation" element={<AdminRoute><ForumModeration /></AdminRoute>} />
               <Route path="/admin/moderation-audit" element={<AdminRoute><ModerationAuditLog /></AdminRoute>} />
               <Route path="/invite/:token" element={<InvitationAccept />} />
