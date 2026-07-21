@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import DeveloperPayoutMethods from "@/components/developer/DeveloperPayoutMethods";
 
 interface Payout {
   id: string; run_id: string; amount_cents: number; currency: string; status: string; paid_at: string | null; created_at: string;
@@ -86,9 +87,14 @@ export default function DeveloperPayouts() {
       <Tabs defaultValue="payouts">
         <TabsList>
           <TabsTrigger value="payouts">Payouts</TabsTrigger>
+          <TabsTrigger value="methods">Methods</TabsTrigger>
           <TabsTrigger value="ledger">Ledger</TabsTrigger>
           <TabsTrigger value="tax">Tax forms</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="methods">
+          <DeveloperPayoutMethods />
+        </TabsContent>
 
         <TabsContent value="payouts">
           <Card>
