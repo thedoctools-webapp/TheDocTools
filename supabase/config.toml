@@ -42,6 +42,12 @@ verify_jwt = false
 [functions.web-vitals-rollup]
 verify_jwt = false
 
+[functions.analytics-ingest]
+verify_jwt = false
+
+[functions.analytics-rollup]
+verify_jwt = false
+
 
 
 
