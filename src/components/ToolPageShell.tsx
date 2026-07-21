@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, LucideIcon } from "lucide-react";
 import ToolPageLayout from "./ToolPageLayout";
 import ToolFeedback from "./ToolFeedback";
+import ToolAvailabilityGate from "./ToolAvailabilityGate";
 import { categories, ToolDef } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
 
@@ -71,9 +72,10 @@ const ToolPageShell = ({
         </dl>
       )}
 
-      {children}
+      <ToolAvailabilityGate>{children}</ToolAvailabilityGate>
 
       <ToolFeedback />
+
 
 
       {suggestions.length > 0 && (
