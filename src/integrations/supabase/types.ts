@@ -12435,16 +12435,21 @@ export type Database = {
         }
         Returns: string
       }
-      log_search_query: {
-        Args: {
-          _filters?: Json
-          _query_hash: string
-          _query_text?: string
-          _results_count?: number
-          _session_hash?: string
-        }
-        Returns: string
-      }
+      log_search_query:
+        | {
+            Args: { _q: string; _results: number; _session?: string }
+            Returns: string
+          }
+        | {
+            Args: {
+              _filters?: Json
+              _query_hash: string
+              _query_text?: string
+              _results_count?: number
+              _session_hash?: string
+            }
+            Returns: string
+          }
       mark_execution_job_failure: {
         Args: { _error: Json; _job_id: string; _max_attempts?: number }
         Returns: undefined
@@ -12758,6 +12763,20 @@ export type Database = {
           ctr: number
           query_hash: string
           searches: number
+        }[]
+      }
+      search_query: {
+        Args: { _kind?: string; _limit?: number; _offset?: number; _q: string }
+        Returns: {
+          excerpt: string
+          id: string
+          kind: string
+          popularity: number
+          score: number
+          slug: string
+          tags: string[]
+          title: string
+          url: string
         }[]
       }
       show_limit: { Args: never; Returns: number }
