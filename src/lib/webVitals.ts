@@ -72,7 +72,7 @@ function flush() {
   }
 }
 
-export function initWebVitals() {
+export function installWebVitals() {
   if (typeof window === "undefined" || !("PerformanceObserver" in window)) return;
 
   // TTFB & FCP via Navigation/Paint timings
