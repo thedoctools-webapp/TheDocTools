@@ -6445,6 +6445,149 @@ export type Database = {
           },
         ]
       }
+      i18n_locales: {
+        Row: {
+          code: string
+          created_at: string
+          direction: string
+          is_default: boolean
+          is_enabled: boolean
+          name: string
+          native_name: string
+          updated_at: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          direction?: string
+          is_default?: boolean
+          is_enabled?: boolean
+          name: string
+          native_name: string
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          direction?: string
+          is_default?: boolean
+          is_enabled?: boolean
+          name?: string
+          native_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      i18n_namespaces: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      i18n_strings: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          key: string
+          namespace_id: string
+          source_value: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          key: string
+          namespace_id: string
+          source_value: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          key?: string
+          namespace_id?: string
+          source_value?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "i18n_strings_namespace_id_fkey"
+            columns: ["namespace_id"]
+            isOneToOne: false
+            referencedRelation: "i18n_namespaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      i18n_translations: {
+        Row: {
+          created_at: string
+          id: string
+          locale_code: string
+          status: string
+          string_id: string
+          updated_at: string
+          updated_by: string | null
+          value: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          locale_code: string
+          status?: string
+          string_id: string
+          updated_at?: string
+          updated_by?: string | null
+          value: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          locale_code?: string
+          status?: string
+          string_id?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "i18n_translations_locale_code_fkey"
+            columns: ["locale_code"]
+            isOneToOne: false
+            referencedRelation: "i18n_locales"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "i18n_translations_string_id_fkey"
+            columns: ["string_id"]
+            isOneToOne: false
+            referencedRelation: "i18n_strings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       idempotency_keys: {
         Row: {
           created_at: string
