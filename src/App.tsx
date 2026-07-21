@@ -683,6 +683,7 @@ const App = () => (
           <PWAInstallPrompt />
           <RedirectGate />
           <SeoOverrides />
+          <SchemaDriftBanner />
 
           <Suspense fallback={<RouteSkeleton />}>
             <RouteErrorBoundary scope="app-routes">
