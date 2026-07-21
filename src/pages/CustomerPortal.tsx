@@ -13,10 +13,12 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Link } from "react-router-dom";
-import { CreditCard, Receipt, RefreshCw, X, ExternalLink } from "lucide-react";
+import { AlertTriangle, CreditCard, Download, Receipt, RefreshCw, X, ExternalLink } from "lucide-react";
 import { useMySubscription, useMyInvoices, formatMoney } from "@/hooks/useBilling";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { resolveDunning } from "@/lib/billing/dunning";
+import { downloadInvoicePdf } from "@/lib/billing/invoicePdf";
 
 export default function CustomerPortal() {
   const sub = useMySubscription();
