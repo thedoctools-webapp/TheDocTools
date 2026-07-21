@@ -5347,6 +5347,98 @@ export type Database = {
           },
         ]
       }
+      experiment_assignments: {
+        Row: {
+          assigned_at: string
+          experiment_id: string
+          id: string
+          session_id: string
+          user_id: string | null
+          variant: string
+        }
+        Insert: {
+          assigned_at?: string
+          experiment_id: string
+          id?: string
+          session_id: string
+          user_id?: string | null
+          variant: string
+        }
+        Update: {
+          assigned_at?: string
+          experiment_id?: string
+          id?: string
+          session_id?: string
+          user_id?: string | null
+          variant?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "experiment_assignments_experiment_id_fkey"
+            columns: ["experiment_id"]
+            isOneToOne: false
+            referencedRelation: "experiments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      experiments: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          end_at: string | null
+          id: string
+          key: string
+          name: string
+          notes: string | null
+          primary_metric: string
+          secondary_metrics: string[]
+          start_at: string | null
+          status: string
+          traffic_allocation: number
+          updated_at: string
+          variants: Json
+          winner_variant: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          end_at?: string | null
+          id?: string
+          key: string
+          name: string
+          notes?: string | null
+          primary_metric?: string
+          secondary_metrics?: string[]
+          start_at?: string | null
+          status?: string
+          traffic_allocation?: number
+          updated_at?: string
+          variants?: Json
+          winner_variant?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          end_at?: string | null
+          id?: string
+          key?: string
+          name?: string
+          notes?: string | null
+          primary_metric?: string
+          secondary_metrics?: string[]
+          start_at?: string | null
+          status?: string
+          traffic_allocation?: number
+          updated_at?: string
+          variants?: Json
+          winner_variant?: string | null
+        }
+        Relationships: []
+      }
       faqs: {
         Row: {
           answer: string
