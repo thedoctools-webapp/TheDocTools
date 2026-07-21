@@ -1314,6 +1314,144 @@ export type Database = {
         }
         Relationships: []
       }
+      analytics_cohorts: {
+        Row: {
+          cohort_week: string
+          created_at: string
+          id: string
+          retained: number
+          users: number
+          week_offset: number
+        }
+        Insert: {
+          cohort_week: string
+          created_at?: string
+          id?: string
+          retained?: number
+          users?: number
+          week_offset: number
+        }
+        Update: {
+          cohort_week?: string
+          created_at?: string
+          id?: string
+          retained?: number
+          users?: number
+          week_offset?: number
+        }
+        Relationships: []
+      }
+      analytics_daily: {
+        Row: {
+          count: number
+          created_at: string
+          day: string
+          event_name: string
+          id: string
+          properties: Json
+          unique_sessions: number
+          unique_users: number
+        }
+        Insert: {
+          count?: number
+          created_at?: string
+          day: string
+          event_name: string
+          id?: string
+          properties?: Json
+          unique_sessions?: number
+          unique_users?: number
+        }
+        Update: {
+          count?: number
+          created_at?: string
+          day?: string
+          event_name?: string
+          id?: string
+          properties?: Json
+          unique_sessions?: number
+          unique_users?: number
+        }
+        Relationships: []
+      }
+      analytics_events: {
+        Row: {
+          country: string | null
+          created_at: string
+          device: string | null
+          event_name: string
+          id: string
+          path: string | null
+          properties: Json
+          referrer: string | null
+          session_id: string | null
+          tenant_id: string | null
+          ts: string
+          user_id: string | null
+          utm: Json
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          event_name: string
+          id?: string
+          path?: string | null
+          properties?: Json
+          referrer?: string | null
+          session_id?: string | null
+          tenant_id?: string | null
+          ts?: string
+          user_id?: string | null
+          utm?: Json
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          event_name?: string
+          id?: string
+          path?: string | null
+          properties?: Json
+          referrer?: string | null
+          session_id?: string | null
+          tenant_id?: string | null
+          ts?: string
+          user_id?: string | null
+          utm?: Json
+        }
+        Relationships: []
+      }
+      analytics_funnels: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          steps: Json
+          updated_at: string
+          window_days: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          steps: Json
+          updated_at?: string
+          window_days?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          steps?: Json
+          updated_at?: string
+          window_days?: number
+        }
+        Relationships: []
+      }
       api_keys: {
         Row: {
           created_at: string
