@@ -2727,6 +2727,48 @@ export type Database = {
         }
         Relationships: []
       }
+      capacity_forecasts: {
+        Row: {
+          computed_at: string
+          id: string
+          intercept: number
+          metric: string
+          notes: string | null
+          projected_30d: number
+          projected_60d: number
+          projected_90d: number
+          slope_per_day: number
+          tenant_id: string | null
+          window_days: number
+        }
+        Insert: {
+          computed_at?: string
+          id?: string
+          intercept: number
+          metric: string
+          notes?: string | null
+          projected_30d: number
+          projected_60d: number
+          projected_90d: number
+          slope_per_day: number
+          tenant_id?: string | null
+          window_days: number
+        }
+        Update: {
+          computed_at?: string
+          id?: string
+          intercept?: number
+          metric?: string
+          notes?: string | null
+          projected_30d?: number
+          projected_60d?: number
+          projected_90d?: number
+          slope_per_day?: number
+          tenant_id?: string | null
+          window_days?: number
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -5860,6 +5902,86 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      finops_budget_alerts: {
+        Row: {
+          budget_id: string
+          fired_at: string
+          id: string
+          period_month: string
+          tenant_id: string | null
+          threshold_pct: number
+          usd_budget: number
+          usd_spent: number
+        }
+        Insert: {
+          budget_id: string
+          fired_at?: string
+          id?: string
+          period_month: string
+          tenant_id?: string | null
+          threshold_pct: number
+          usd_budget: number
+          usd_spent: number
+        }
+        Update: {
+          budget_id?: string
+          fired_at?: string
+          id?: string
+          period_month?: string
+          tenant_id?: string | null
+          threshold_pct?: number
+          usd_budget?: number
+          usd_spent?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finops_budget_alerts_budget_id_fkey"
+            columns: ["budget_id"]
+            isOneToOne: false
+            referencedRelation: "finops_budgets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      finops_budgets: {
+        Row: {
+          active: boolean
+          alert_thresholds: number[]
+          created_at: string
+          created_by: string | null
+          id: string
+          monthly_usd: number
+          name: string
+          notify_emails: string[]
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          alert_thresholds?: number[]
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          monthly_usd: number
+          name: string
+          notify_emails?: string[]
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          alert_thresholds?: number[]
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          monthly_usd?: number
+          name?: string
+          notify_emails?: string[]
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       follows: {
         Row: {
@@ -9463,6 +9585,57 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      tenant_cost_daily: {
+        Row: {
+          ai_cost_usd: number
+          ai_tokens_in: number
+          ai_tokens_out: number
+          created_at: string
+          date: string
+          execution_cost_usd: number
+          execution_count: number
+          execution_seconds: number
+          id: string
+          run_count: number
+          storage_cost_usd: number
+          storage_gb: number
+          tenant_id: string | null
+          total_usd: number
+        }
+        Insert: {
+          ai_cost_usd?: number
+          ai_tokens_in?: number
+          ai_tokens_out?: number
+          created_at?: string
+          date: string
+          execution_cost_usd?: number
+          execution_count?: number
+          execution_seconds?: number
+          id?: string
+          run_count?: number
+          storage_cost_usd?: number
+          storage_gb?: number
+          tenant_id?: string | null
+          total_usd?: number
+        }
+        Update: {
+          ai_cost_usd?: number
+          ai_tokens_in?: number
+          ai_tokens_out?: number
+          created_at?: string
+          date?: string
+          execution_cost_usd?: number
+          execution_count?: number
+          execution_seconds?: number
+          id?: string
+          run_count?: number
+          storage_cost_usd?: number
+          storage_gb?: number
+          tenant_id?: string | null
+          total_usd?: number
+        }
+        Relationships: []
       }
       tenant_domains: {
         Row: {
