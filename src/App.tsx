@@ -507,6 +507,7 @@ const AdminWebVitals = lazy(() => import("./pages/admin/AdminWebVitals"));
 const AdminI18n = lazy(() => import("./pages/admin/AdminI18n"));
 const AdminSearch = lazy(() => import("./pages/admin/AdminSearch"));
 const AdminWorkflows = lazy(() => import("./pages/admin/AdminWorkflows"));
+const AdminAiWorkflows = lazy(() => import("./pages/admin/AdminAiWorkflows"));
 const WorkflowInbox = lazy(() => import("./pages/WorkflowInbox"));
 const SearchPage = lazy(() => import("./pages/Search"));
 const PublicStatusPage = lazy(() => import("./pages/StatusPage"));
@@ -1292,6 +1293,7 @@ const App = () => (
               <Route path="/admin/i18n" element={<AdminRoute><AdminI18n /></AdminRoute>} />
               <Route path="/admin/search" element={<AdminRoute><AdminSearch /></AdminRoute>} />
               <Route path="/admin/workflows" element={<AdminRoute><AdminWorkflows /></AdminRoute>} />
+              <Route path="/admin/ai-workflows" element={<AdminRoute><AdminAiWorkflows /></AdminRoute>} />
               <Route path="/inbox" element={<ProtectedRoute><WorkflowInbox /></ProtectedRoute>} />
               <Route path="/search" element={<SearchPage />} />
               <Route path="/system-status" element={<PublicStatusPage />} />
