@@ -24,6 +24,7 @@ import TelemetryConsentBanner from "@/components/TelemetryConsentBanner";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
+import SchemaDriftBanner from "@/components/SchemaDriftBanner";
 import GlobalCommandPalette from "@/components/GlobalCommandPalette";
 const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
@@ -683,6 +684,7 @@ const App = () => (
           <PWAInstallPrompt />
           <RedirectGate />
           <SeoOverrides />
+          <SchemaDriftBanner />
 
           <Suspense fallback={<RouteSkeleton />}>
             <RouteErrorBoundary scope="app-routes">
