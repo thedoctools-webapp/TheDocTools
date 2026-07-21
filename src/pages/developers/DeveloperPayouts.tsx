@@ -87,9 +87,14 @@ export default function DeveloperPayouts() {
       <Tabs defaultValue="payouts">
         <TabsList>
           <TabsTrigger value="payouts">Payouts</TabsTrigger>
+          <TabsTrigger value="methods">Methods</TabsTrigger>
           <TabsTrigger value="ledger">Ledger</TabsTrigger>
           <TabsTrigger value="tax">Tax forms</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="methods">
+          <DeveloperPayoutMethods />
+        </TabsContent>
 
         <TabsContent value="payouts">
           <Card>
