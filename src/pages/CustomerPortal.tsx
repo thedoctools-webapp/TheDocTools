@@ -84,6 +84,26 @@ export default function CustomerPortal() {
           <p className="text-muted-foreground mt-2">Update your plan, payment method, and billing details.</p>
         </div>
 
+        {dunning.banner && (
+          <Card className={`mb-6 border-l-4 ${dunning.state === "delinquent" ? "border-l-destructive" : "border-l-primary"}`}>
+            <CardContent className="flex items-center justify-between gap-3 py-4">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className={`h-4 w-4 mt-0.5 ${dunning.state === "delinquent" ? "text-destructive" : "text-primary"}`} />
+                <div>
+                  <p className="text-sm font-medium">{dunning.banner}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">State: {dunning.state}</p>
+                </div>
+              </div>
+              {dunning.cta && (
+                <Button size="sm" variant={dunning.cta.variant} onClick={retryPayment} disabled={busy}>
+                  {dunning.cta.label}
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
+
         <Card className="mb-6">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
