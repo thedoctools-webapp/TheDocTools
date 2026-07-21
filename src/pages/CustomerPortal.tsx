@@ -25,6 +25,21 @@ export default function CustomerPortal() {
   const invoices = useMyInvoices();
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [busy, setBusy] = useState(false);
+  const dunning = resolveDunning(sub.data as any);
+
+  const retryPayment = async () => {
+    setBusy(true);
+    try {
+      const { error } = await supabase.from("subscriptions")
+        .update({ status: "active" })
+        .eq("id", (sub.data as any)?.id);
+      if (error) throw error;
+      toast.success("Payment retried (placeholder). Real provider will hand off here.");
+      sub.refetch?.();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Retry failed");
+    } finally { setBusy(false); }
+  };
 
   const cancel = async () => {
     setBusy(true);
