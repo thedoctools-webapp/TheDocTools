@@ -87,7 +87,7 @@ export async function transition(instanceId: string, action: string, reason?: st
     .eq("id", instanceId)
     .single();
   if (e1) throw e1;
-  const def = (inst as { workflow_definitions: WorkflowDefinition }).workflow_definitions;
+  const def = (inst as unknown as { workflow_definitions: WorkflowDefinition }).workflow_definitions;
   const from = (inst as unknown as WorkflowInstance).current_state;
   const t = (def.transitions ?? []).find((x) => x.from === from && x.action === action);
   if (!t) throw new Error(`Action "${action}" not allowed from "${from}"`);
