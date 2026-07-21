@@ -498,6 +498,7 @@ const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 const AdminSre = lazy(() => import("./pages/admin/AdminSre"));
 const AdminFinOps = lazy(() => import("./pages/admin/AdminFinOps"));
+const AdminWebVitals = lazy(() => import("./pages/admin/AdminWebVitals"));
 const PublicStatusPage = lazy(() => import("./pages/StatusPage"));
 
 
