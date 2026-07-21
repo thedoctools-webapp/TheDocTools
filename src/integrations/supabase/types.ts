@@ -11053,7 +11053,9 @@ export type Database = {
           docs_url: string | null
           faqs: Json
           help_url: string | null
+          hero_image_url: string | null
           icon: string | null
+          icon_name: string | null
           id: string
           internal_name: string | null
           is_ai: boolean
@@ -11061,6 +11063,7 @@ export type Database = {
           is_new: boolean
           is_popular: boolean
           is_premium: boolean
+          is_published: boolean
           lifecycle_state: string
           logo_url: string | null
           long_description: string | null
@@ -11077,6 +11080,7 @@ export type Database = {
           status: string
           tags: string[]
           thumbnail: string | null
+          title: string | null
           updated_at: string
           version: string
           visibility: string
@@ -11095,7 +11099,9 @@ export type Database = {
           docs_url?: string | null
           faqs?: Json
           help_url?: string | null
+          hero_image_url?: string | null
           icon?: string | null
+          icon_name?: string | null
           id?: string
           internal_name?: string | null
           is_ai?: boolean
@@ -11103,6 +11109,7 @@ export type Database = {
           is_new?: boolean
           is_popular?: boolean
           is_premium?: boolean
+          is_published?: boolean
           lifecycle_state?: string
           logo_url?: string | null
           long_description?: string | null
@@ -11119,6 +11126,7 @@ export type Database = {
           status?: string
           tags?: string[]
           thumbnail?: string | null
+          title?: string | null
           updated_at?: string
           version?: string
           visibility?: string
@@ -11137,7 +11145,9 @@ export type Database = {
           docs_url?: string | null
           faqs?: Json
           help_url?: string | null
+          hero_image_url?: string | null
           icon?: string | null
+          icon_name?: string | null
           id?: string
           internal_name?: string | null
           is_ai?: boolean
@@ -11145,6 +11155,7 @@ export type Database = {
           is_new?: boolean
           is_popular?: boolean
           is_premium?: boolean
+          is_published?: boolean
           lifecycle_state?: string
           logo_url?: string | null
           long_description?: string | null
@@ -11161,6 +11172,7 @@ export type Database = {
           status?: string
           tags?: string[]
           thumbnail?: string | null
+          title?: string | null
           updated_at?: string
           version?: string
           visibility?: string
