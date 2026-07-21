@@ -10903,6 +10903,93 @@ export type Database = {
         }
         Relationships: []
       }
+      web_vitals_daily: {
+        Row: {
+          created_at: string
+          date: string
+          device: string | null
+          good_pct: number | null
+          id: string
+          metric: string
+          p50: number | null
+          p75: number | null
+          p95: number | null
+          path: string
+          poor_pct: number | null
+          sample_count: number
+        }
+        Insert: {
+          created_at?: string
+          date: string
+          device?: string | null
+          good_pct?: number | null
+          id?: string
+          metric: string
+          p50?: number | null
+          p75?: number | null
+          p95?: number | null
+          path: string
+          poor_pct?: number | null
+          sample_count?: number
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          device?: string | null
+          good_pct?: number | null
+          id?: string
+          metric?: string
+          p50?: number | null
+          p75?: number | null
+          p95?: number | null
+          path?: string
+          poor_pct?: number | null
+          sample_count?: number
+        }
+        Relationships: []
+      }
+      web_vitals_events: {
+        Row: {
+          created_at: string
+          device: string | null
+          id: string
+          metric: string
+          path: string
+          rating: string | null
+          session_id: string | null
+          tenant_id: string | null
+          user_agent: string | null
+          user_id: string | null
+          value: number
+        }
+        Insert: {
+          created_at?: string
+          device?: string | null
+          id?: string
+          metric: string
+          path: string
+          rating?: string | null
+          session_id?: string | null
+          tenant_id?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+          value: number
+        }
+        Update: {
+          created_at?: string
+          device?: string | null
+          id?: string
+          metric?: string
+          path?: string
+          rating?: string | null
+          session_id?: string | null
+          tenant_id?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+          value?: number
+        }
+        Relationships: []
+      }
       webauthn_challenges: {
         Row: {
           challenge: string
