@@ -491,6 +491,8 @@ const AdminToolCatalog = lazy(() => import("./pages/admin/AdminToolCatalog"));
 const AdminToolPlatform = lazy(() => import("./pages/admin/AdminToolPlatform"));
 const AdminToolAiOps = lazy(() => import("./pages/admin/AdminToolAiOps"));
 const AdminRatingModeration = lazy(() => import("./pages/admin/AdminRatingModeration"));
+const AdminMarketplace = lazy(() => import("./pages/admin/AdminMarketplace"));
+const DeveloperPayouts = lazy(() => import("./pages/developers/DeveloperPayouts"));
 const AdminCuration = lazy(() => import("./pages/admin/AdminCuration"));
 const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
@@ -1261,6 +1263,8 @@ const App = () => (
               <Route path="/admin/tools/platform" element={<AdminRoute><AdminToolPlatform /></AdminRoute>} />
               <Route path="/admin/tools/ai-ops" element={<AdminRoute><AdminToolAiOps /></AdminRoute>} />
               <Route path="/admin/ratings" element={<AdminRoute><AdminRatingModeration /></AdminRoute>} />
+              <Route path="/admin/marketplace" element={<AdminRoute><AdminMarketplace /></AdminRoute>} />
+              <Route path="/developers/payouts" element={<ProtectedRoute><DeveloperPayouts /></ProtectedRoute>} />
               <Route path="/admin/curation" element={<AdminRoute><AdminCuration /></AdminRoute>} />
               <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
               <Route path="/s/:token" element={<SharePage />} />
