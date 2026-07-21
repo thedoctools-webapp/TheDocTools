@@ -72,12 +72,11 @@ export function installAnalytics() {
   window.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush() })
   // SPA route changes
   const push = history.pushState
-  history.pushState = function (...args: any[]) {
-    // @ts-expect-error passthrough
+  history.pushState = function (this: History, ...args: Parameters<typeof history.pushState>) {
     const r = push.apply(this, args)
     setTimeout(() => track("page_view"), 0)
     return r
-  }
+  } as typeof history.pushState
   window.addEventListener("popstate", () => track("page_view"))
   setInterval(flush, 15000)
 }
