@@ -13,16 +13,33 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Link } from "react-router-dom";
-import { CreditCard, Receipt, RefreshCw, X, ExternalLink } from "lucide-react";
+import { AlertTriangle, CreditCard, Download, Receipt, RefreshCw, X, ExternalLink } from "lucide-react";
 import { useMySubscription, useMyInvoices, formatMoney } from "@/hooks/useBilling";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { resolveDunning } from "@/lib/billing/dunning";
+import { downloadInvoicePdf } from "@/lib/billing/invoicePdf";
 
 export default function CustomerPortal() {
   const sub = useMySubscription();
   const invoices = useMyInvoices();
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [busy, setBusy] = useState(false);
+  const dunning = resolveDunning(sub.data as any);
+
+  const retryPayment = async () => {
+    setBusy(true);
+    try {
+      const { error } = await supabase.from("subscriptions")
+        .update({ status: "active" })
+        .eq("id", (sub.data as any)?.id);
+      if (error) throw error;
+      toast.success("Payment retried (placeholder). Real provider will hand off here.");
+      sub.refetch?.();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Retry failed");
+    } finally { setBusy(false); }
+  };
 
   const cancel = async () => {
     setBusy(true);
@@ -66,6 +83,26 @@ export default function CustomerPortal() {
           <h1 className="text-3xl font-bold tracking-tight">Customer portal</h1>
           <p className="text-muted-foreground mt-2">Update your plan, payment method, and billing details.</p>
         </div>
+
+        {dunning.banner && (
+          <Card className={`mb-6 border-l-4 ${dunning.state === "delinquent" ? "border-l-destructive" : "border-l-primary"}`}>
+            <CardContent className="flex items-center justify-between gap-3 py-4">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className={`h-4 w-4 mt-0.5 ${dunning.state === "delinquent" ? "text-destructive" : "text-primary"}`} />
+                <div>
+                  <p className="text-sm font-medium">{dunning.banner}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">State: {dunning.state}</p>
+                </div>
+              </div>
+              {dunning.cta && (
+                <Button size="sm" variant={dunning.cta.variant} onClick={retryPayment} disabled={busy}>
+                  {dunning.cta.label}
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
 
         <Card className="mb-6">
           <CardHeader>
@@ -152,6 +189,14 @@ export default function CustomerPortal() {
                     <div className="flex items-center gap-3">
                       <span className="text-sm">{formatMoney(inv.amount_cents, inv.currency)}</span>
                       <Badge variant={inv.status === "paid" ? "default" : "secondary"}>{inv.status}</Badge>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        title="Download PDF"
+                        onClick={() => downloadInvoicePdf({ invoice: inv })}
+                      >
+                        <Download className="h-3 w-3" />
+                      </Button>
                       {inv.hosted_url && (
                         <Button asChild size="sm" variant="ghost">
                           <a href={inv.hosted_url} target="_blank" rel="noopener noreferrer">
