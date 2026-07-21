@@ -472,6 +472,7 @@ const NewsletterSignup = lazy(() => import("./pages/NewsletterSignup"));
 const DsrRequests = lazy(() => import("./pages/DsrRequests"));
 const DsrVerify = lazy(() => import("./pages/DsrVerify"));
 const AdminCompliance = lazy(() => import("./pages/admin/AdminCompliance"));
+const AdminDr = lazy(() => import("./pages/admin/AdminDr"));
 const ForumModeration = lazy(() => import("./pages/admin/ForumModeration"));
 const ModerationAuditLog = lazy(() => import("./pages/admin/ModerationAuditLog"));
 const DirectoryLayout = lazy(() => import("./pages/admin/directory/DirectoryLayout"));
@@ -1239,6 +1240,7 @@ const App = () => (
               <Route path="/privacy/requests" element={<DsrRequests />} />
               <Route path="/privacy/verify" element={<DsrVerify />} />
               <Route path="/admin/compliance" element={<AdminCompliance />} />
+              <Route path="/admin/dr" element={<AdminRoute><AdminDr /></AdminRoute>} />
               <Route path="/admin/forum-moderation" element={<AdminRoute><ForumModeration /></AdminRoute>} />
               <Route path="/admin/moderation-audit" element={<AdminRoute><ModerationAuditLog /></AdminRoute>} />
               <Route path="/invite/:token" element={<InvitationAccept />} />
