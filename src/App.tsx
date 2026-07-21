@@ -1269,6 +1269,8 @@ const App = () => (
               <Route path="/developers/payouts" element={<ProtectedRoute><DeveloperPayouts /></ProtectedRoute>} />
               <Route path="/admin/curation" element={<AdminRoute><AdminCuration /></AdminRoute>} />
               <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
+              <Route path="/admin/sre" element={<AdminRoute><AdminSre /></AdminRoute>} />
+              <Route path="/system-status" element={<PublicStatusPage />} />
               <Route path="/s/:token" element={<SharePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
