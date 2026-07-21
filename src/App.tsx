@@ -501,6 +501,8 @@ const AdminFinOps = lazy(() => import("./pages/admin/AdminFinOps"));
 const AdminExperiments = lazy(() => import("./pages/admin/AdminExperiments"));
 const AdminWebVitals = lazy(() => import("./pages/admin/AdminWebVitals"));
 const AdminI18n = lazy(() => import("./pages/admin/AdminI18n"));
+const AdminSearch = lazy(() => import("./pages/admin/AdminSearch"));
+const SearchPage = lazy(() => import("./pages/Search"));
 const PublicStatusPage = lazy(() => import("./pages/StatusPage"));
 
 
@@ -1278,6 +1280,8 @@ const App = () => (
               <Route path="/admin/web-vitals" element={<AdminRoute><AdminWebVitals /></AdminRoute>} />
               <Route path="/admin/experiments" element={<AdminRoute><AdminExperiments /></AdminRoute>} />
               <Route path="/admin/i18n" element={<AdminRoute><AdminI18n /></AdminRoute>} />
+              <Route path="/admin/search" element={<AdminRoute><AdminSearch /></AdminRoute>} />
+              <Route path="/search" element={<SearchPage />} />
               <Route path="/system-status" element={<PublicStatusPage />} />
               <Route path="/s/:token" element={<SharePage />} />
               <Route path="*" element={<NotFound />} />
