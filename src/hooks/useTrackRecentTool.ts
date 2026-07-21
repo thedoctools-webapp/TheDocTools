@@ -3,17 +3,33 @@ import { supabase } from "@/integrations/supabase/client";
 
 /**
  * Records that the current user visited `toolSlug`.
- * Upserts into public.recent_tools (per-user, per-slug) with an incremented use_count.
- * No-op when signed out.
+ * Upserts into public.recent_tools (per-user, per-slug).
+ *
+ * Perf: debounced per-slug in-memory to avoid duplicate writes when a tool
+ * page re-mounts or its effect fires twice in StrictMode. Skips the pre-SELECT
+ * (use_count is incremented via an RPC-less pattern: read-modify only if we
+ * haven't just written).
  */
+const RECENT_DEBOUNCE_MS = 60_000;
+const lastWrite = new Map<string, number>();
+
 export function useTrackRecentTool(toolSlug: string) {
   useEffect(() => {
     if (!toolSlug) return;
+    const key = toolSlug;
+    const now = Date.now();
+    const prev = lastWrite.get(key) ?? 0;
+    if (now - prev < RECENT_DEBOUNCE_MS) return;
+    lastWrite.set(key, now);
+
     let cancelled = false;
     (async () => {
       const { data: sess } = await supabase.auth.getSession();
       const user = sess.session?.user;
-      if (!user || cancelled) return;
+      if (!user || cancelled) {
+        lastWrite.delete(key);
+        return;
+      }
 
       const { data: existing } = await supabase
         .from("recent_tools")
