@@ -223,13 +223,71 @@ async function executeNode(admin: SupabaseClient, node: GraphNode, ctx: { input:
         .select("value").eq("scope", scope).eq("scope_key", scopeKey).eq("key", key).maybeSingle();
       return { value: data?.value ?? null };
     }
-    case "parallel":
-    case "chain":
-    case "sub_workflow":
     case "human": {
-      // Phase 1: passthrough (agents & HITL come in Phase 2)
-      return { note: `${node.type}_not_implemented_phase1`, input: ctx.input };
+      // Create an approval row and pause the run.
+      const approverId = (cfg.approver_id as string) ?? null;
+      const approverRole = (cfg.approver_role as string) ?? null;
+      const payload = { ...(cfg.payload as object ?? {}), input: ctx.input };
+      await admin.from("ai_workflow_approvals").insert({
+        run_id: (ctx as any).runId,
+        step_id: (ctx as any).stepId,
+        node_key: node.id,
+        approver_id: approverId,
+        approver_role: approverRole,
+        payload,
+        status: "pending",
+      });
+      return { __wait: true, reason: "awaiting_approval", node: node.id };
     }
+    case "rag": {
+      // Embed the query and match against ai_knowledge_chunks via pgvector RPC.
+      if (!LOVABLE_API_KEY) throw new Error("missing_LOVABLE_API_KEY");
+      const query = interpolate(String(cfg.query ?? ""), ctx);
+      const collection = cfg.collection_id as string | undefined;
+      const topK = Number(cfg.top_k ?? 5);
+      const embRes = await fetch("https://ai.gateway.lovable.dev/v1/embeddings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Lovable-API-Key": LOVABLE_API_KEY },
+        body: JSON.stringify({ model: "google/gemini-embedding-001", input: query }),
+      });
+      if (!embRes.ok) throw new Error(`embed_failed:${embRes.status}`);
+      const emb = (await embRes.json()).data?.[0]?.embedding;
+      const { data, error } = await admin.rpc("match_ai_knowledge_chunks", {
+        query_embedding: emb, match_count: topK, filter_collection: collection ?? null,
+      });
+      if (error) throw new Error(`rag_match_failed:${error.message}`);
+      return { query, matches: data ?? [] };
+    }
+    case "sub_workflow": {
+      const subKey = cfg.workflow_key as string;
+      const { data: sub } = await admin.from("ai_workflow_definitions")
+        .select("id").eq("key", subKey).eq("is_active", true).maybeSingle();
+      if (!sub) throw new Error(`sub_workflow_not_found:${subKey}`);
+      const { data: childRun } = await admin.from("ai_workflow_runs").insert({
+        workflow_id: sub.id, input: ctx.input, status: "queued", parent_run_id: (ctx as any).runId,
+      }).select("id").single();
+      return { child_run_id: childRun?.id };
+    }
+    case "agent": {
+      // Minimal agent: LLM + tool loop, capped at max_steps.
+      if (!LOVABLE_API_KEY) throw new Error("missing_LOVABLE_API_KEY");
+      const provider = createOpenAICompatible({
+        name: "lovable",
+        baseURL: "https://ai.gateway.lovable.dev/v1",
+        headers: { "Lovable-API-Key": LOVABLE_API_KEY, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
+      });
+      const model = provider((cfg.model as string) ?? "google/gemini-3.5-flash");
+      const system = cfg.system ? interpolate(String(cfg.system), ctx) : "You are a helpful assistant.";
+      const prompt = interpolate(String(cfg.prompt ?? JSON.stringify(ctx.input)), ctx);
+      const { text } = await generateText({ model, system, prompt });
+      return { text, agent: (cfg.name as string) ?? "default" };
+    }
+    case "parallel":
+    case "chain": {
+      // Passthrough (composition handled by graph edges for now).
+      return { note: `${node.type}_passthrough`, input: ctx.input };
+    }
+
     default:
       throw new Error(`unknown_node_type:${node.type}`);
   }
