@@ -12,7 +12,7 @@ const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
 
 interface GraphNode {
   id: string;
-  type: "llm" | "tool" | "http" | "branch" | "parallel" | "delay" | "memory" | "human" | "sub_workflow" | "chain";
+  type: "llm" | "tool" | "http" | "branch" | "parallel" | "delay" | "memory" | "human" | "sub_workflow" | "chain" | "rag" | "agent";
   config?: Record<string, unknown>;
   next?: string[];
   // branch: { condition: string, true_next: string, false_next: string }
