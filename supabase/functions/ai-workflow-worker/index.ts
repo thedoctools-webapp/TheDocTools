@@ -240,10 +240,10 @@ async function executeNode(admin: SupabaseClient, node: GraphNode, ctx: { input:
       return { __wait: true, reason: "awaiting_approval", node: node.id };
     }
     case "rag": {
-      // Embed the query and match against ai_knowledge_chunks via pgvector RPC.
       if (!LOVABLE_API_KEY) throw new Error("missing_LOVABLE_API_KEY");
       const query = interpolate(String(cfg.query ?? ""), ctx);
       const collection = cfg.collection_id as string | undefined;
+      if (!collection) throw new Error("rag_missing_collection_id");
       const topK = Number(cfg.top_k ?? 5);
       const embRes = await fetch("https://ai.gateway.lovable.dev/v1/embeddings", {
         method: "POST",
@@ -252,8 +252,8 @@ async function executeNode(admin: SupabaseClient, node: GraphNode, ctx: { input:
       });
       if (!embRes.ok) throw new Error(`embed_failed:${embRes.status}`);
       const emb = (await embRes.json()).data?.[0]?.embedding;
-      const { data, error } = await admin.rpc("match_ai_knowledge_chunks", {
-        query_embedding: emb, match_count: topK, filter_collection: collection ?? null,
+      const { data, error } = await admin.rpc("match_ai_knowledge", {
+        p_collection_id: collection, p_query: emb, p_top_k: topK,
       });
       if (error) throw new Error(`rag_match_failed:${error.message}`);
       return { query, matches: data ?? [] };
@@ -264,10 +264,11 @@ async function executeNode(admin: SupabaseClient, node: GraphNode, ctx: { input:
         .select("id").eq("key", subKey).eq("is_active", true).maybeSingle();
       if (!sub) throw new Error(`sub_workflow_not_found:${subKey}`);
       const { data: childRun } = await admin.from("ai_workflow_runs").insert({
-        workflow_id: sub.id, input: ctx.input, status: "queued", parent_run_id: (ctx as any).runId,
+        definition_id: sub.id, input: ctx.input, status: "queued", parent_run_id: (ctx as any).runId,
       }).select("id").single();
       return { child_run_id: childRun?.id };
     }
+
     case "agent": {
       // Minimal agent: LLM + tool loop, capped at max_steps.
       if (!LOVABLE_API_KEY) throw new Error("missing_LOVABLE_API_KEY");
