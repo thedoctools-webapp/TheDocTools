@@ -84,8 +84,20 @@ async function processJob(admin: SupabaseClient, job: Record<string, unknown>) {
   });
 
   // Execute node
-  const ctx = { input: step.input ?? {}, runInput: run.input ?? {}, checkpoint: run.checkpoint ?? {} };
+  const ctx = { input: step.input ?? {}, runInput: run.input ?? {}, checkpoint: run.checkpoint ?? {}, runId, stepId };
   const output = await executeNode(admin, node, ctx);
+
+  // Waiting nodes (human approval, delayed sub-workflow) pause here.
+  if (output && typeof output === "object" && (output as any).__wait) {
+    await admin.from("ai_workflow_steps").update({
+      status: "waiting", output,
+    }).eq("id", stepId);
+    await admin.from("ai_workflow_events").insert({
+      run_id: runId, step_id: stepId, type: "step.waiting", payload: { node: node.id, reason: (output as any).reason },
+    });
+    await admin.from("ai_workflow_queue").update({ status: "done" }).eq("id", job.id as string);
+    return;
+  }
 
   // Determine successors
   let successors: string[] = [];
@@ -142,6 +154,7 @@ async function processJob(admin: SupabaseClient, job: Record<string, unknown>) {
   // Mark queue done
   await admin.from("ai_workflow_queue").update({ status: "done" }).eq("id", job.id as string);
 }
+
 
 async function executeNode(admin: SupabaseClient, node: GraphNode, ctx: { input: unknown; runInput: unknown; checkpoint: unknown }): Promise<any> {
   const cfg = (node.config ?? {}) as Record<string, unknown>;
