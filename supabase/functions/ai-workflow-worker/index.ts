@@ -261,13 +261,14 @@ async function executeNode(admin: SupabaseClient, node: GraphNode, ctx: { input:
     case "sub_workflow": {
       const subKey = cfg.workflow_key as string;
       const { data: sub } = await admin.from("ai_workflow_definitions")
-        .select("id").eq("key", subKey).eq("is_active", true).maybeSingle();
+        .select("id").eq("slug", subKey).eq("active", true).maybeSingle();
       if (!sub) throw new Error(`sub_workflow_not_found:${subKey}`);
       const { data: childRun } = await admin.from("ai_workflow_runs").insert({
         definition_id: sub.id, input: ctx.input, status: "queued", parent_run_id: (ctx as any).runId,
       }).select("id").single();
       return { child_run_id: childRun?.id };
     }
+
 
     case "agent": {
       // Minimal agent: LLM + tool loop, capped at max_steps.
