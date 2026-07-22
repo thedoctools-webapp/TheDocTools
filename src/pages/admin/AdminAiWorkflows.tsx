@@ -155,6 +155,135 @@ export default function AdminAiWorkflows() {
           </CardContent>
         </Card>
       </div>
+
+      <ApprovalsAndTriggers />
     </div>
   );
 }
+
+function ApprovalsAndTriggers() {
+  const [approvals, setApprovals] = useState<AiWorkflowApproval[]>([]);
+  const [triggers, setTriggers] = useState<any[]>([]);
+  const [defs, setDefs] = useState<Def[]>([]);
+  const [reason, setReason] = useState<Record<string, string>>({});
+  const [eventType, setEventType] = useState("");
+  const [eventPayload, setEventPayload] = useState("{}");
+  const [newTrig, setNewTrig] = useState({ workflow_id: "", event_type: "", filter: "{}", input_template: "{}" });
+
+  const load = async () => {
+    setApprovals(await listMyPendingApprovals());
+    const [{ data: t }, { data: d }] = await Promise.all([
+      supabase.from("ai_workflow_triggers").select("*").order("created_at", { ascending: false }),
+      supabase.from("ai_workflow_definitions").select("id,slug,name,version,active").eq("active", true).order("slug"),
+    ]);
+    setTriggers(t ?? []);
+    setDefs((d ?? []) as Def[]);
+  };
+  useEffect(() => { load(); }, []);
+
+  const decide = async (id: string, decision: "approve" | "reject") => {
+    try {
+      await decideApproval({ approvalId: id, decision, reason: reason[id] });
+      toast.success(`Approval ${decision}d`);
+      await load();
+    } catch (e: any) { toast.error(e?.message ?? "Failed"); }
+  };
+
+  const dispatch = async () => {
+    if (!eventType) return;
+    try {
+      let payload: Record<string, unknown> = {};
+      try { payload = JSON.parse(eventPayload || "{}"); } catch { toast.error("Invalid payload JSON"); return; }
+      const res = await dispatchAiEvent(eventType, payload);
+      toast.success(`Started ${res.started.length} run(s)`);
+    } catch (e: any) { toast.error(e?.message ?? "Failed"); }
+  };
+
+  const saveTrigger = async () => {
+    try {
+      const filter = JSON.parse(newTrig.filter || "{}");
+      const input_template = JSON.parse(newTrig.input_template || "{}");
+      const { error } = await supabase.from("ai_workflow_triggers").insert({
+        workflow_id: newTrig.workflow_id, event_type: newTrig.event_type,
+        filter, input_template, enabled: true,
+      } as never);
+      if (error) throw error;
+      toast.success("Trigger saved");
+      setNewTrig({ workflow_id: "", event_type: "", filter: "{}", input_template: "{}" });
+      await load();
+    } catch (e: any) { toast.error(e?.message ?? "Failed"); }
+  };
+
+  const toggleTrigger = async (id: string, enabled: boolean) => {
+    await supabase.from("ai_workflow_triggers").update({ enabled: !enabled } as never).eq("id", id);
+    await load();
+  };
+
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <Card>
+        <CardHeader><CardTitle>My pending approvals</CardTitle></CardHeader>
+        <CardContent className="space-y-3 max-h-[400px] overflow-auto">
+          {approvals.length === 0 && <p className="text-sm text-muted-foreground">Nothing waiting for you.</p>}
+          {approvals.map(a => (
+            <div key={a.id} className="border rounded p-3 space-y-2">
+              <div className="text-xs font-mono text-muted-foreground">run {a.run_id.slice(0, 8)} | node {a.node_key}</div>
+              <pre className="text-xs bg-muted p-2 rounded max-h-32 overflow-auto">{JSON.stringify(a.payload, null, 2)}</pre>
+              <Input placeholder="Reason (optional)" value={reason[a.id] ?? ""} onChange={e => setReason(r => ({ ...r, [a.id]: e.target.value }))} />
+              <div className="flex gap-2">
+                <Button size="sm" onClick={() => decide(a.id, "approve")}>Approve</Button>
+                <Button size="sm" variant="destructive" onClick={() => decide(a.id, "reject")}>Reject</Button>
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader><CardTitle>Event triggers</CardTitle></CardHeader>
+        <CardContent className="space-y-4 max-h-[400px] overflow-auto">
+          <div className="space-y-2 border-b pb-3">
+            <p className="text-xs font-medium text-muted-foreground">Dispatch a test event</p>
+            <div className="flex gap-2">
+              <Input placeholder="event_type" value={eventType} onChange={e => setEventType(e.target.value)} />
+              <Button size="sm" onClick={dispatch}>Dispatch</Button>
+            </div>
+            <Textarea placeholder='{"key":"value"}' value={eventPayload} onChange={e => setEventPayload(e.target.value)} rows={2} />
+          </div>
+
+          <div className="space-y-2 border-b pb-3">
+            <p className="text-xs font-medium text-muted-foreground">New trigger</p>
+            <select className="w-full text-sm border rounded p-2 bg-background" value={newTrig.workflow_id}
+              onChange={e => setNewTrig(t => ({ ...t, workflow_id: e.target.value }))}>
+              <option value="">Select workflow</option>
+              {defs.map(d => <option key={d.id} value={d.id}>{d.slug}</option>)}
+            </select>
+            <Input placeholder="event_type" value={newTrig.event_type}
+              onChange={e => setNewTrig(t => ({ ...t, event_type: e.target.value }))} />
+            <Textarea placeholder='filter JSON (e.g. {"kind":"pdf"})' value={newTrig.filter} rows={2}
+              onChange={e => setNewTrig(t => ({ ...t, filter: e.target.value }))} />
+            <Textarea placeholder='input template (e.g. {"text":"{{payload.body}}"})' value={newTrig.input_template} rows={2}
+              onChange={e => setNewTrig(t => ({ ...t, input_template: e.target.value }))} />
+            <Button size="sm" onClick={saveTrigger} disabled={!newTrig.workflow_id || !newTrig.event_type}>Save trigger</Button>
+          </div>
+
+          <div className="space-y-1">
+            {triggers.map(t => (
+              <div key={t.id} className="text-xs border rounded p-2 flex justify-between items-center">
+                <div>
+                  <div className="font-mono">{t.event_type}</div>
+                  <div className="text-muted-foreground">wf {String(t.workflow_id).slice(0, 8)}</div>
+                </div>
+                <Button size="sm" variant={t.enabled ? "secondary" : "outline"} onClick={() => toggleTrigger(t.id, t.enabled)}>
+                  {t.enabled ? "Enabled" : "Disabled"}
+                </Button>
+              </div>
+            ))}
+            {triggers.length === 0 && <p className="text-sm text-muted-foreground">No triggers yet.</p>}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
