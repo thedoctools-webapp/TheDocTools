@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { listMyAiRuns, listAiRunSteps, listAiRunEvents, startAiWorkflow, type AiWorkflowRun, type AiWorkflowStep } from "@/lib/workflow/ai";
+import { listMyAiRuns, listAiRunSteps, listAiRunEvents, startAiWorkflow, listMyPendingApprovals, decideApproval, dispatchAiEvent, type AiWorkflowRun, type AiWorkflowStep, type AiWorkflowApproval } from "@/lib/workflow/ai";
+
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
