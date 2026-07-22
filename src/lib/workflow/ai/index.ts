@@ -97,3 +97,60 @@ export async function cancelAiRun(id: string) {
     .eq("id", id);
   if (error) throw error;
 }
+
+// Phase 2 | approvals + event triggers
+
+export interface AiWorkflowApproval {
+  id: string;
+  run_id: string;
+  step_id: string | null;
+  node_key: string;
+  approver_id: string | null;
+  approver_role: string | null;
+  status: "pending" | "approved" | "rejected";
+  payload: Record<string, unknown>;
+  decision: Record<string, unknown> | null;
+  reason: string | null;
+  decided_at: string | null;
+  created_at: string;
+}
+
+export async function listMyPendingApprovals(): Promise<AiWorkflowApproval[]> {
+  const user = (await supabase.auth.getUser()).data.user;
+  if (!user) return [];
+  const { data, error } = await supabase
+    .from("ai_workflow_approvals")
+    .select("*")
+    .eq("approver_id", user.id)
+    .eq("status", "pending")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as unknown as AiWorkflowApproval[];
+}
+
+export async function decideApproval(input: {
+  approvalId: string;
+  decision: "approve" | "reject";
+  reason?: string;
+  data?: Record<string, unknown>;
+}) {
+  const { data, error } = await supabase.functions.invoke("ai-workflow-approve", {
+    body: {
+      approval_id: input.approvalId,
+      decision: input.decision,
+      reason: input.reason,
+      data: input.data,
+    },
+  });
+  if (error) throw error;
+  return data as { ok: boolean; resumed: boolean; terminated?: boolean };
+}
+
+export async function dispatchAiEvent(eventType: string, payload: Record<string, unknown> = {}) {
+  const { data, error } = await supabase.functions.invoke("ai-workflow-dispatch", {
+    body: { event_type: eventType, payload },
+  });
+  if (error) throw error;
+  return data as { ok: boolean; started: Array<{ trigger_id: string; run_id: string }> };
+}
+

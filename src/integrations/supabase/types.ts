@@ -1353,6 +1353,72 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_workflow_approvals: {
+        Row: {
+          approver_id: string | null
+          approver_role: string | null
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision: Json | null
+          id: string
+          node_key: string
+          payload: Json
+          reason: string | null
+          run_id: string
+          status: string
+          step_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          approver_id?: string | null
+          approver_role?: string | null
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: Json | null
+          id?: string
+          node_key: string
+          payload?: Json
+          reason?: string | null
+          run_id: string
+          status?: string
+          step_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          approver_id?: string | null
+          approver_role?: string | null
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: Json | null
+          id?: string
+          node_key?: string
+          payload?: Json
+          reason?: string | null
+          run_id?: string
+          status?: string
+          step_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_workflow_approvals_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_workflow_approvals_step_id_fkey"
+            columns: ["step_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_steps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_workflow_definitions: {
         Row: {
           active: boolean
@@ -1621,6 +1687,50 @@ export type Database = {
             columns: ["run_id"]
             isOneToOne: false
             referencedRelation: "ai_workflow_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_workflow_triggers: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          enabled: boolean
+          event_type: string
+          filter: Json
+          id: string
+          input_template: Json
+          updated_at: string
+          workflow_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          event_type: string
+          filter?: Json
+          id?: string
+          input_template?: Json
+          updated_at?: string
+          workflow_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          event_type?: string
+          filter?: Json
+          id?: string
+          input_template?: Json
+          updated_at?: string
+          workflow_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_workflow_triggers_workflow_id_fkey"
+            columns: ["workflow_id"]
+            isOneToOne: false
+            referencedRelation: "ai_workflow_definitions"
             referencedColumns: ["id"]
           },
         ]
