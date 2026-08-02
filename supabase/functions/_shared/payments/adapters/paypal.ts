@@ -577,7 +577,7 @@ export class PayPalAdapter implements PaymentProviderAdapter {
       case "PAYMENT.PAYOUTSBATCH.SUCCESS":
         return { ...base, canonicalType: "SettlementReceived", externalPayoutId: r?.batch_header?.payout_batch_id ?? r?.id };
       case "RISK.DISPUTE.CREATED":
-ấ      return { ...base, canonicalType: "FraudReviewRequested", externalPaymentId: r?.id ?? null };
+return { ...base, canonicalType: "FraudReviewRequested", externalPaymentId: r?.id ?? null };
       default:
         return { ...base, canonicalType: "Unmapped" };
     }
