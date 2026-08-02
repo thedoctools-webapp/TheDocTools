@@ -39,6 +39,7 @@ const InviteAccept = lazy(() => import("./pages/InviteAccept"));
 const Pipelines = lazy(() => import("./pages/Pipelines"));
 const PipelineDetail = lazy(() => import("./pages/PipelineDetail"));
 const WebhooksAdmin = lazy(() => import("./pages/admin/WebhooksAdmin"));
+const WebhookPlatform = lazy(() => import("./pages/WebhookPlatform"));
 const EnterpriseQuote = lazy(() => import("./pages/EnterpriseQuote"));
 const QuotesAdmin = lazy(() => import("./pages/admin/QuotesAdmin"));
 const PayoutsAdmin = lazy(() => import("./pages/admin/PayoutsAdmin"));
@@ -1216,6 +1217,7 @@ const App = () => (
               <Route path="/pipelines" element={<ProtectedRoute><Pipelines /></ProtectedRoute>} />
               <Route path="/pipelines/:id" element={<ProtectedRoute><PipelineDetail /></ProtectedRoute>} />
               <Route path="/admin/webhooks" element={<AdminRoute><WebhooksAdmin /></AdminRoute>} />
+              <Route path="/webhooks" element={<WebhookPlatform />} />
               <Route path="/admin/dlq" element={<AdminRoute><AdminDlq /></AdminRoute>} />
               <Route path="/admin/notifications" element={<AdminRoute><AdminNotifications /></AdminRoute>} />
               <Route path="/pricing/enterprise" element={<EnterpriseQuote />} />
