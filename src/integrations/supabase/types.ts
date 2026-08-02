@@ -11731,6 +11731,531 @@ export type Database = {
         }
         Relationships: []
       }
+      track_conversions: {
+        Row: {
+          anonymous_id: string | null
+          conversion_type: string
+          converted_at: string
+          created_at: string
+          currency: string
+          dedup_key: string
+          event_row_id: string | null
+          experiment_key: string | null
+          first_touch: Json
+          goal_id: string
+          id: string
+          last_touch: Json
+          org_id: string | null
+          session_id: string | null
+          tenant_id: string | null
+          user_id: string | null
+          value_amount: number | null
+          variant: string | null
+        }
+        Insert: {
+          anonymous_id?: string | null
+          conversion_type?: string
+          converted_at?: string
+          created_at?: string
+          currency?: string
+          dedup_key: string
+          event_row_id?: string | null
+          experiment_key?: string | null
+          first_touch?: Json
+          goal_id: string
+          id?: string
+          last_touch?: Json
+          org_id?: string | null
+          session_id?: string | null
+          tenant_id?: string | null
+          user_id?: string | null
+          value_amount?: number | null
+          variant?: string | null
+        }
+        Update: {
+          anonymous_id?: string | null
+          conversion_type?: string
+          converted_at?: string
+          created_at?: string
+          currency?: string
+          dedup_key?: string
+          event_row_id?: string | null
+          experiment_key?: string | null
+          first_touch?: Json
+          goal_id?: string
+          id?: string
+          last_touch?: Json
+          org_id?: string | null
+          session_id?: string | null
+          tenant_id?: string | null
+          user_id?: string | null
+          value_amount?: number | null
+          variant?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "track_conversions_event_row_id_fkey"
+            columns: ["event_row_id"]
+            isOneToOne: false
+            referencedRelation: "track_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "track_conversions_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "track_goals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      track_event_defs: {
+        Row: {
+          category: string
+          created_at: string
+          created_by: string | null
+          data_classification: string
+          description: string | null
+          event_type: string
+          id: string
+          json_schema: Json
+          name: string
+          optional_properties: string[]
+          owner: string | null
+          required_properties: string[]
+          retention_days: number
+          source: string | null
+          status: string
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          data_classification?: string
+          description?: string | null
+          event_type?: string
+          id?: string
+          json_schema?: Json
+          name: string
+          optional_properties?: string[]
+          owner?: string | null
+          required_properties?: string[]
+          retention_days?: number
+          source?: string | null
+          status?: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          data_classification?: string
+          description?: string | null
+          event_type?: string
+          id?: string
+          json_schema?: Json
+          name?: string
+          optional_properties?: string[]
+          owner?: string | null
+          required_properties?: string[]
+          retention_days?: number
+          source?: string | null
+          status?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      track_event_dlq: {
+        Row: {
+          created_at: string
+          errors: Json
+          event_name: string | null
+          id: string
+          payload: Json
+          reason: string
+          replayed_at: string | null
+          tenant_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          errors?: Json
+          event_name?: string | null
+          id?: string
+          payload: Json
+          reason: string
+          replayed_at?: string | null
+          tenant_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          errors?: Json
+          event_name?: string | null
+          id?: string
+          payload?: Json
+          reason?: string
+          replayed_at?: string | null
+          tenant_id?: string | null
+        }
+        Relationships: []
+      }
+      track_events: {
+        Row: {
+          anonymous_id: string | null
+          context: Json
+          created_at: string
+          dedup_key: string
+          event_id: string
+          event_type: string
+          id: string
+          metadata: Json
+          name: string
+          occurred_at: string
+          org_id: string | null
+          platform: string | null
+          properties: Json
+          received_at: string
+          request_id: string | null
+          schema_version: number
+          sdk_version: string | null
+          sequence_number: number | null
+          session_id: string | null
+          source: string
+          tenant_id: string | null
+          trace_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          anonymous_id?: string | null
+          context?: Json
+          created_at?: string
+          dedup_key: string
+          event_id: string
+          event_type?: string
+          id?: string
+          metadata?: Json
+          name: string
+          occurred_at?: string
+          org_id?: string | null
+          platform?: string | null
+          properties?: Json
+          received_at?: string
+          request_id?: string | null
+          schema_version?: number
+          sdk_version?: string | null
+          sequence_number?: number | null
+          session_id?: string | null
+          source?: string
+          tenant_id?: string | null
+          trace_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          anonymous_id?: string | null
+          context?: Json
+          created_at?: string
+          dedup_key?: string
+          event_id?: string
+          event_type?: string
+          id?: string
+          metadata?: Json
+          name?: string
+          occurred_at?: string
+          org_id?: string | null
+          platform?: string | null
+          properties?: Json
+          received_at?: string
+          request_id?: string | null
+          schema_version?: number
+          sdk_version?: string | null
+          sequence_number?: number | null
+          session_id?: string | null
+          source?: string
+          tenant_id?: string | null
+          trace_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      track_goals: {
+        Row: {
+          conditions: Json
+          conversion_window_hours: number
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string | null
+          goal_type: string
+          id: string
+          key: string
+          name: string
+          owner: string | null
+          scope: string
+          status: string
+          trigger_event: string
+          updated_at: string
+          value_property: string | null
+        }
+        Insert: {
+          conditions?: Json
+          conversion_window_hours?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          description?: string | null
+          goal_type?: string
+          id?: string
+          key: string
+          name: string
+          owner?: string | null
+          scope?: string
+          status?: string
+          trigger_event: string
+          updated_at?: string
+          value_property?: string | null
+        }
+        Update: {
+          conditions?: Json
+          conversion_window_hours?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          description?: string | null
+          goal_type?: string
+          id?: string
+          key?: string
+          name?: string
+          owner?: string | null
+          scope?: string
+          status?: string
+          trigger_event?: string
+          updated_at?: string
+          value_property?: string | null
+        }
+        Relationships: []
+      }
+      track_identities: {
+        Row: {
+          anonymous_id: string
+          first_seen_at: string
+          id: string
+          linked_at: string
+          merged_from: string | null
+          method: string
+          org_id: string | null
+          tenant_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          anonymous_id: string
+          first_seen_at?: string
+          id?: string
+          linked_at?: string
+          merged_from?: string | null
+          method?: string
+          org_id?: string | null
+          tenant_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          anonymous_id?: string
+          first_seen_at?: string
+          id?: string
+          linked_at?: string
+          merged_from?: string | null
+          method?: string
+          org_id?: string | null
+          tenant_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      track_metric_defs: {
+        Row: {
+          aggregation: string
+          created_at: string
+          created_by: string | null
+          data_type: string
+          denominator_event: string | null
+          description: string | null
+          dimensions: string[]
+          formula: string | null
+          id: string
+          key: string
+          name: string
+          numerator_event: string | null
+          owner: string | null
+          percentile: number | null
+          retention_days: number
+          source_event: string | null
+          status: string
+          updated_at: string
+          value_property: string | null
+          version: number
+        }
+        Insert: {
+          aggregation?: string
+          created_at?: string
+          created_by?: string | null
+          data_type?: string
+          denominator_event?: string | null
+          description?: string | null
+          dimensions?: string[]
+          formula?: string | null
+          id?: string
+          key: string
+          name: string
+          numerator_event?: string | null
+          owner?: string | null
+          percentile?: number | null
+          retention_days?: number
+          source_event?: string | null
+          status?: string
+          updated_at?: string
+          value_property?: string | null
+          version?: number
+        }
+        Update: {
+          aggregation?: string
+          created_at?: string
+          created_by?: string | null
+          data_type?: string
+          denominator_event?: string | null
+          description?: string | null
+          dimensions?: string[]
+          formula?: string | null
+          id?: string
+          key?: string
+          name?: string
+          numerator_event?: string | null
+          owner?: string | null
+          percentile?: number | null
+          retention_days?: number
+          source_event?: string | null
+          status?: string
+          updated_at?: string
+          value_property?: string | null
+          version?: number
+        }
+        Relationships: []
+      }
+      track_property_defs: {
+        Row: {
+          created_at: string
+          data_classification: string
+          data_type: string
+          deprecated_at: string | null
+          description: string | null
+          enum_values: string[]
+          id: string
+          is_pii: boolean
+          name: string
+          owner: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          data_classification?: string
+          data_type?: string
+          deprecated_at?: string | null
+          description?: string | null
+          enum_values?: string[]
+          id?: string
+          is_pii?: boolean
+          name: string
+          owner?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          data_classification?: string
+          data_type?: string
+          deprecated_at?: string | null
+          description?: string | null
+          enum_values?: string[]
+          id?: string
+          is_pii?: boolean
+          name?: string
+          owner?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      track_sessions: {
+        Row: {
+          anonymous_id: string | null
+          browser: string | null
+          campaign: Json
+          country: string | null
+          created_at: string
+          device: string | null
+          duration_seconds: number | null
+          ended_at: string | null
+          entry_path: string | null
+          event_count: number
+          exit_path: string | null
+          id: string
+          last_event_at: string
+          org_id: string | null
+          os: string | null
+          referrer: string | null
+          session_id: string
+          started_at: string
+          tenant_id: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          anonymous_id?: string | null
+          browser?: string | null
+          campaign?: Json
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          duration_seconds?: number | null
+          ended_at?: string | null
+          entry_path?: string | null
+          event_count?: number
+          exit_path?: string | null
+          id?: string
+          last_event_at?: string
+          org_id?: string | null
+          os?: string | null
+          referrer?: string | null
+          session_id: string
+          started_at?: string
+          tenant_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          anonymous_id?: string | null
+          browser?: string | null
+          campaign?: Json
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          duration_seconds?: number | null
+          ended_at?: string | null
+          entry_path?: string | null
+          event_count?: number
+          exit_path?: string | null
+          id?: string
+          last_event_at?: string
+          org_id?: string | null
+          os?: string | null
+          referrer?: string | null
+          session_id?: string
+          started_at?: string
+          tenant_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       user_badges: {
         Row: {
           awarded_at: string
@@ -13356,6 +13881,24 @@ export type Database = {
           sample_text: string
           searches: number
           zero_result_ratio: number
+        }[]
+      }
+      track_apply_retention: { Args: never; Returns: number }
+      track_close_stale_sessions: {
+        Args: { p_timeout_minutes?: number }
+        Returns: number
+      }
+      track_experiment_stats: {
+        Args: { p_experiment_key: string }
+        Returns: {
+          conversion_rate: number
+          conversions: number
+          exposures: number
+          lift: number
+          significant: boolean
+          std_error: number
+          variant: string
+          z_score: number
         }[]
       }
       unsubscribe_newsletter: { Args: { _token: string }; Returns: Json }
