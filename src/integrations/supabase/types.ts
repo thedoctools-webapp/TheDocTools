@@ -12628,6 +12628,551 @@ export type Database = {
           },
         ]
       }
+      wh_audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          detail: Json
+          id: string
+          org_id: string | null
+          subscription_id: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: Json
+          id?: string
+          org_id?: string | null
+          subscription_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: Json
+          id?: string
+          org_id?: string | null
+          subscription_id?: string | null
+        }
+        Relationships: []
+      }
+      wh_deliveries: {
+        Row: {
+          attempt: number
+          created_at: string
+          delivered_at: string | null
+          error_class: string | null
+          event_id: string
+          event_type: string
+          http_status: number | null
+          id: string
+          idempotency_key: string
+          last_error: string | null
+          latency_ms: number | null
+          locked_at: string | null
+          locked_by: string | null
+          max_attempts: number
+          next_attempt_at: string
+          org_id: string | null
+          priority: number
+          queue: string
+          replay_of: string | null
+          replay_request_id: string | null
+          status: string
+          subscription_id: string
+          updated_at: string
+        }
+        Insert: {
+          attempt?: number
+          created_at?: string
+          delivered_at?: string | null
+          error_class?: string | null
+          event_id: string
+          event_type: string
+          http_status?: number | null
+          id?: string
+          idempotency_key: string
+          last_error?: string | null
+          latency_ms?: number | null
+          locked_at?: string | null
+          locked_by?: string | null
+          max_attempts?: number
+          next_attempt_at?: string
+          org_id?: string | null
+          priority?: number
+          queue?: string
+          replay_of?: string | null
+          replay_request_id?: string | null
+          status?: string
+          subscription_id: string
+          updated_at?: string
+        }
+        Update: {
+          attempt?: number
+          created_at?: string
+          delivered_at?: string | null
+          error_class?: string | null
+          event_id?: string
+          event_type?: string
+          http_status?: number | null
+          id?: string
+          idempotency_key?: string
+          last_error?: string | null
+          latency_ms?: number | null
+          locked_at?: string | null
+          locked_by?: string | null
+          max_attempts?: number
+          next_attempt_at?: string
+          org_id?: string | null
+          priority?: number
+          queue?: string
+          replay_of?: string | null
+          replay_request_id?: string | null
+          status?: string
+          subscription_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wh_deliveries_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "wh_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wh_deliveries_replay_of_fkey"
+            columns: ["replay_of"]
+            isOneToOne: false
+            referencedRelation: "wh_deliveries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wh_deliveries_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "wh_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wh_delivery_attempts: {
+        Row: {
+          attempt: number
+          created_at: string
+          delivery_id: string
+          error: string | null
+          error_class: string | null
+          http_status: number | null
+          id: string
+          latency_ms: number | null
+          org_id: string | null
+          request_at: string
+          response_at: string | null
+          response_snippet: string | null
+          subscription_id: string
+        }
+        Insert: {
+          attempt: number
+          created_at?: string
+          delivery_id: string
+          error?: string | null
+          error_class?: string | null
+          http_status?: number | null
+          id?: string
+          latency_ms?: number | null
+          org_id?: string | null
+          request_at?: string
+          response_at?: string | null
+          response_snippet?: string | null
+          subscription_id: string
+        }
+        Update: {
+          attempt?: number
+          created_at?: string
+          delivery_id?: string
+          error?: string | null
+          error_class?: string | null
+          http_status?: number | null
+          id?: string
+          latency_ms?: number | null
+          org_id?: string | null
+          request_at?: string
+          response_at?: string | null
+          response_snippet?: string | null
+          subscription_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wh_delivery_attempts_delivery_id_fkey"
+            columns: ["delivery_id"]
+            isOneToOne: false
+            referencedRelation: "wh_deliveries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wh_endpoint_health: {
+        Row: {
+          consecutive_failures: number
+          failed: number
+          health_score: number | null
+          last_failure_at: string | null
+          last_success_at: string | null
+          org_id: string | null
+          p95_latency_ms: number | null
+          retries: number
+          state: string
+          subscription_id: string
+          succeeded: number
+          success_rate: number | null
+          timeouts: number
+          total: number
+          updated_at: string
+          window_start: string
+        }
+        Insert: {
+          consecutive_failures?: number
+          failed?: number
+          health_score?: number | null
+          last_failure_at?: string | null
+          last_success_at?: string | null
+          org_id?: string | null
+          p95_latency_ms?: number | null
+          retries?: number
+          state?: string
+          subscription_id: string
+          succeeded?: number
+          success_rate?: number | null
+          timeouts?: number
+          total?: number
+          updated_at?: string
+          window_start?: string
+        }
+        Update: {
+          consecutive_failures?: number
+          failed?: number
+          health_score?: number | null
+          last_failure_at?: string | null
+          last_success_at?: string | null
+          org_id?: string | null
+          p95_latency_ms?: number | null
+          retries?: number
+          state?: string
+          subscription_id?: string
+          succeeded?: number
+          success_rate?: number | null
+          timeouts?: number
+          total?: number
+          updated_at?: string
+          window_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wh_endpoint_health_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: true
+            referencedRelation: "wh_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wh_event_defs: {
+        Row: {
+          category: string
+          classification: string
+          created_at: string
+          description: string | null
+          event_type: string
+          payload_schema: Json
+          retention_days: number
+          status: string
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          category: string
+          classification?: string
+          created_at?: string
+          description?: string | null
+          event_type: string
+          payload_schema?: Json
+          retention_days?: number
+          status?: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          category?: string
+          classification?: string
+          created_at?: string
+          description?: string | null
+          event_type?: string
+          payload_schema?: Json
+          retention_days?: number
+          status?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      wh_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          data: Json
+          dedup_key: string | null
+          environment: string
+          event_type: string
+          event_version: number
+          id: string
+          metadata: Json
+          occurred_at: string
+          org_id: string | null
+          request_id: string | null
+          resource_id: string | null
+          tenant_id: string | null
+          trace_id: string | null
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          data?: Json
+          dedup_key?: string | null
+          environment?: string
+          event_type: string
+          event_version?: number
+          id?: string
+          metadata?: Json
+          occurred_at?: string
+          org_id?: string | null
+          request_id?: string | null
+          resource_id?: string | null
+          tenant_id?: string | null
+          trace_id?: string | null
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          data?: Json
+          dedup_key?: string | null
+          environment?: string
+          event_type?: string
+          event_version?: number
+          id?: string
+          metadata?: Json
+          occurred_at?: string
+          org_id?: string | null
+          request_id?: string | null
+          resource_id?: string | null
+          tenant_id?: string | null
+          trace_id?: string | null
+        }
+        Relationships: []
+      }
+      wh_replay_requests: {
+        Row: {
+          created_at: string
+          created_count: number
+          delivery_id: string | null
+          error: string | null
+          event_id: string | null
+          event_type: string | null
+          from_ts: string | null
+          id: string
+          mode: string
+          org_id: string | null
+          requested_by: string | null
+          status: string
+          subscription_id: string | null
+          to_ts: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_count?: number
+          delivery_id?: string | null
+          error?: string | null
+          event_id?: string | null
+          event_type?: string | null
+          from_ts?: string | null
+          id?: string
+          mode: string
+          org_id?: string | null
+          requested_by?: string | null
+          status?: string
+          subscription_id?: string | null
+          to_ts?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_count?: number
+          delivery_id?: string | null
+          error?: string | null
+          event_id?: string | null
+          event_type?: string | null
+          from_ts?: string | null
+          id?: string
+          mode?: string
+          org_id?: string | null
+          requested_by?: string | null
+          status?: string
+          subscription_id?: string | null
+          to_ts?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wh_replay_requests_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "wh_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wh_subscription_secrets: {
+        Row: {
+          active: boolean
+          created_at: string
+          expires_at: string | null
+          id: string
+          key_version: number
+          secret: string
+          subscription_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          key_version?: number
+          secret: string
+          subscription_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          key_version?: number
+          secret?: string
+          subscription_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wh_subscription_secrets_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "wh_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wh_subscriptions: {
+        Row: {
+          api_app_id: string | null
+          backoff_base_ms: number
+          backoff_max_ms: number
+          concurrency_limit: number
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          environment: string
+          event_types: string[]
+          filters: Json
+          id: string
+          max_attempts: number
+          name: string
+          org_id: string | null
+          paused_at: string | null
+          payload_version: number
+          priority: string
+          rate_limit_per_minute: number
+          status: string
+          suspend_reason: string | null
+          suspended_at: string | null
+          tenant_id: string | null
+          timeout_ms: number
+          updated_at: string
+          url: string
+          verification_method: string
+          verification_token: string | null
+          verified_at: string | null
+        }
+        Insert: {
+          api_app_id?: string | null
+          backoff_base_ms?: number
+          backoff_max_ms?: number
+          concurrency_limit?: number
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          environment?: string
+          event_types?: string[]
+          filters?: Json
+          id?: string
+          max_attempts?: number
+          name?: string
+          org_id?: string | null
+          paused_at?: string | null
+          payload_version?: number
+          priority?: string
+          rate_limit_per_minute?: number
+          status?: string
+          suspend_reason?: string | null
+          suspended_at?: string | null
+          tenant_id?: string | null
+          timeout_ms?: number
+          updated_at?: string
+          url: string
+          verification_method?: string
+          verification_token?: string | null
+          verified_at?: string | null
+        }
+        Update: {
+          api_app_id?: string | null
+          backoff_base_ms?: number
+          backoff_max_ms?: number
+          concurrency_limit?: number
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          environment?: string
+          event_types?: string[]
+          filters?: Json
+          id?: string
+          max_attempts?: number
+          name?: string
+          org_id?: string | null
+          paused_at?: string | null
+          payload_version?: number
+          priority?: string
+          rate_limit_per_minute?: number
+          status?: string
+          suspend_reason?: string | null
+          suspended_at?: string | null
+          tenant_id?: string | null
+          timeout_ms?: number
+          updated_at?: string
+          url?: string
+          verification_method?: string
+          verification_token?: string | null
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wh_subscriptions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       workflow_definitions: {
         Row: {
           active: boolean
@@ -13911,6 +14456,165 @@ export type Database = {
           scopes: string[]
           user_id: string
         }[]
+      }
+      wh_claim_deliveries: {
+        Args: { _limit?: number; _worker?: string }
+        Returns: {
+          attempt: number
+          created_at: string
+          delivered_at: string | null
+          error_class: string | null
+          event_id: string
+          event_type: string
+          http_status: number | null
+          id: string
+          idempotency_key: string
+          last_error: string | null
+          latency_ms: number | null
+          locked_at: string | null
+          locked_by: string | null
+          max_attempts: number
+          next_attempt_at: string
+          org_id: string | null
+          priority: number
+          queue: string
+          replay_of: string | null
+          replay_request_id: string | null
+          status: string
+          subscription_id: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "wh_deliveries"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      wh_cleanup: {
+        Args: never
+        Returns: {
+          attempts_deleted: number
+          deliveries_deleted: number
+          events_deleted: number
+        }[]
+      }
+      wh_dashboard_metrics: {
+        Args: { _hours?: number; _org: string }
+        Returns: Json
+      }
+      wh_event_matches: {
+        Args: {
+          _event: Database["public"]["Tables"]["wh_events"]["Row"]
+          _filters: Json
+        }
+        Returns: boolean
+      }
+      wh_is_org_admin: { Args: { _org: string }; Returns: boolean }
+      wh_is_org_member: { Args: { _org: string }; Returns: boolean }
+      wh_publish_event: {
+        Args: {
+          _actor_id?: string
+          _data?: Json
+          _dedup_key?: string
+          _environment?: string
+          _event_type: string
+          _metadata?: Json
+          _org_id?: string
+          _request_id?: string
+          _resource_id?: string
+          _tenant_id?: string
+          _trace_id?: string
+        }
+        Returns: {
+          deliveries: number
+          event_id: string
+        }[]
+      }
+      wh_recompute_endpoint_health: {
+        Args: never
+        Returns: {
+          evaluated: number
+          suspended: number
+        }[]
+      }
+      wh_record_attempt: {
+        Args: {
+          _delivery_id: string
+          _error?: string
+          _error_class?: string
+          _http_status: number
+          _latency_ms: number
+          _response_snippet?: string
+          _retry_after_s?: number
+        }
+        Returns: {
+          attempt: number
+          created_at: string
+          delivered_at: string | null
+          error_class: string | null
+          event_id: string
+          event_type: string
+          http_status: number | null
+          id: string
+          idempotency_key: string
+          last_error: string | null
+          latency_ms: number | null
+          locked_at: string | null
+          locked_by: string | null
+          max_attempts: number
+          next_attempt_at: string
+          org_id: string | null
+          priority: number
+          queue: string
+          replay_of: string | null
+          replay_request_id: string | null
+          status: string
+          subscription_id: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "wh_deliveries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      wh_replay: {
+        Args: {
+          _actor?: string
+          _delivery_id?: string
+          _event_id?: string
+          _event_type?: string
+          _from_ts?: string
+          _limit?: number
+          _mode: string
+          _org_id?: string
+          _subscription_id?: string
+          _to_ts?: string
+        }
+        Returns: {
+          created_at: string
+          created_count: number
+          delivery_id: string | null
+          error: string | null
+          event_id: string | null
+          event_type: string | null
+          from_ts: string | null
+          id: string
+          mode: string
+          org_id: string | null
+          requested_by: string | null
+          status: string
+          subscription_id: string | null
+          to_ts: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "wh_replay_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       workflow_transition: {
         Args: {
