@@ -499,6 +499,7 @@ const DeveloperOnboarding = lazy(() => import("./pages/developers/DeveloperOnboa
 const AdminDeveloperApplications = lazy(() => import("./pages/admin/AdminDeveloperApplications"));
 const AdminCuration = lazy(() => import("./pages/admin/AdminCuration"));
 const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
+const AdminEventTracking = lazy(() => import("./pages/admin/AdminEventTracking"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 const AdminSre = lazy(() => import("./pages/admin/AdminSre"));
 const AdminFinOps = lazy(() => import("./pages/admin/AdminFinOps"));
