@@ -499,6 +499,7 @@ const DeveloperOnboarding = lazy(() => import("./pages/developers/DeveloperOnboa
 const AdminDeveloperApplications = lazy(() => import("./pages/admin/AdminDeveloperApplications"));
 const AdminCuration = lazy(() => import("./pages/admin/AdminCuration"));
 const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
+const AdminEventTracking = lazy(() => import("./pages/admin/AdminEventTracking"));
 const InvitationAccept = lazy(() => import("./pages/InvitationAccept"));
 const AdminSre = lazy(() => import("./pages/admin/AdminSre"));
 const AdminFinOps = lazy(() => import("./pages/admin/AdminFinOps"));
@@ -1286,6 +1287,8 @@ const App = () => (
               <Route path="/admin/developers" element={<AdminRoute><AdminDeveloperApplications /></AdminRoute>} />
               <Route path="/admin/curation" element={<AdminRoute><AdminCuration /></AdminRoute>} />
               <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
+              <Route path="/admin/event-tracking" element={<AdminRoute><AdminEventTracking /></AdminRoute>} />
+
               <Route path="/admin/sre" element={<AdminRoute><AdminSre /></AdminRoute>} />
               <Route path="/admin/finops" element={<AdminRoute><AdminFinOps /></AdminRoute>} />
               <Route path="/admin/web-vitals" element={<AdminRoute><AdminWebVitals /></AdminRoute>} />
