@@ -1287,6 +1287,8 @@ const App = () => (
               <Route path="/admin/developers" element={<AdminRoute><AdminDeveloperApplications /></AdminRoute>} />
               <Route path="/admin/curation" element={<AdminRoute><AdminCuration /></AdminRoute>} />
               <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
+              <Route path="/admin/event-tracking" element={<AdminRoute><AdminEventTracking /></AdminRoute>} />
+
               <Route path="/admin/sre" element={<AdminRoute><AdminSre /></AdminRoute>} />
               <Route path="/admin/finops" element={<AdminRoute><AdminFinOps /></AdminRoute>} />
               <Route path="/admin/web-vitals" element={<AdminRoute><AdminWebVitals /></AdminRoute>} />
