@@ -8816,6 +8816,1518 @@ export type Database = {
           },
         ]
       }
+      pay_customers: {
+        Row: {
+          billing_country: string | null
+          created_at: string
+          default_currency: string
+          email: string | null
+          external_customer_id: string
+          id: string
+          metadata: Json
+          name: string | null
+          org_id: string | null
+          provider_account_id: string | null
+          provider_id: string
+          tax_ids: Json
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          billing_country?: string | null
+          created_at?: string
+          default_currency?: string
+          email?: string | null
+          external_customer_id: string
+          id?: string
+          metadata?: Json
+          name?: string | null
+          org_id?: string | null
+          provider_account_id?: string | null
+          provider_id: string
+          tax_ids?: Json
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          billing_country?: string | null
+          created_at?: string
+          default_currency?: string
+          email?: string | null
+          external_customer_id?: string
+          id?: string
+          metadata?: Json
+          name?: string | null
+          org_id?: string | null
+          provider_account_id?: string | null
+          provider_id?: string
+          tax_ids?: Json
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_customers_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_customers_provider_account_id_fkey"
+            columns: ["provider_account_id"]
+            isOneToOne: false
+            referencedRelation: "pay_provider_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_customers_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_fees: {
+        Row: {
+          amount_minor: number
+          created_at: string
+          currency: string
+          description: string | null
+          fee_type: string
+          fixed_minor: number | null
+          id: string
+          payment_id: string | null
+          provider_id: string
+          rate_bps: number | null
+          settlement_id: string | null
+          tax_on_fee_minor: number
+          transaction_id: string | null
+        }
+        Insert: {
+          amount_minor: number
+          created_at?: string
+          currency: string
+          description?: string | null
+          fee_type: string
+          fixed_minor?: number | null
+          id?: string
+          payment_id?: string | null
+          provider_id: string
+          rate_bps?: number | null
+          settlement_id?: string | null
+          tax_on_fee_minor?: number
+          transaction_id?: string | null
+        }
+        Update: {
+          amount_minor?: number
+          created_at?: string
+          currency?: string
+          description?: string | null
+          fee_type?: string
+          fixed_minor?: number | null
+          id?: string
+          payment_id?: string | null
+          provider_id?: string
+          rate_bps?: number | null
+          settlement_id?: string | null
+          tax_on_fee_minor?: number
+          transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_fees_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_fees_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_fees_settlement_id_fkey"
+            columns: ["settlement_id"]
+            isOneToOne: false
+            referencedRelation: "pay_settlements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_fees_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "pay_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_fraud_actions: {
+        Row: {
+          action: Database["public"]["Enums"]["pay_fraud_action"]
+          actor_id: string | null
+          assessment_id: string | null
+          automated: boolean
+          context: Json
+          created_at: string
+          id: string
+          org_id: string | null
+          payment_id: string | null
+          reason: string
+          subject_user_id: string | null
+        }
+        Insert: {
+          action: Database["public"]["Enums"]["pay_fraud_action"]
+          actor_id?: string | null
+          assessment_id?: string | null
+          automated?: boolean
+          context?: Json
+          created_at?: string
+          id?: string
+          org_id?: string | null
+          payment_id?: string | null
+          reason: string
+          subject_user_id?: string | null
+        }
+        Update: {
+          action?: Database["public"]["Enums"]["pay_fraud_action"]
+          actor_id?: string | null
+          assessment_id?: string | null
+          automated?: boolean
+          context?: Json
+          created_at?: string
+          id?: string
+          org_id?: string | null
+          payment_id?: string | null
+          reason?: string
+          subject_user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_fraud_actions_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_fraud_assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_fraud_actions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_fraud_actions_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_fraud_assessments: {
+        Row: {
+          created_at: string
+          decision: Database["public"]["Enums"]["pay_risk_decision"]
+          evaluator_version: string
+          id: string
+          level: Database["public"]["Enums"]["pay_risk_level"]
+          org_id: string | null
+          payment_id: string | null
+          provider_outcome: Json | null
+          provider_risk_level: string | null
+          provider_risk_score: number | null
+          reasons: Json
+          requires_review: boolean
+          review_decision:
+            | Database["public"]["Enums"]["pay_risk_decision"]
+            | null
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          score: number
+          signals: Json
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          decision?: Database["public"]["Enums"]["pay_risk_decision"]
+          evaluator_version?: string
+          id?: string
+          level?: Database["public"]["Enums"]["pay_risk_level"]
+          org_id?: string | null
+          payment_id?: string | null
+          provider_outcome?: Json | null
+          provider_risk_level?: string | null
+          provider_risk_score?: number | null
+          reasons?: Json
+          requires_review?: boolean
+          review_decision?:
+            | Database["public"]["Enums"]["pay_risk_decision"]
+            | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          score?: number
+          signals?: Json
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          decision?: Database["public"]["Enums"]["pay_risk_decision"]
+          evaluator_version?: string
+          id?: string
+          level?: Database["public"]["Enums"]["pay_risk_level"]
+          org_id?: string | null
+          payment_id?: string | null
+          provider_outcome?: Json | null
+          provider_risk_level?: string | null
+          provider_risk_score?: number | null
+          reasons?: Json
+          requires_review?: boolean
+          review_decision?:
+            | Database["public"]["Enums"]["pay_risk_decision"]
+            | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          score?: number
+          signals?: Json
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_fraud_assessments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_fraud_assessments_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_ledger_accounts: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          currency: string | null
+          id: string
+          name: string
+          normal_side: Database["public"]["Enums"]["pay_ledger_side"]
+          type: string
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          currency?: string | null
+          id?: string
+          name: string
+          normal_side: Database["public"]["Enums"]["pay_ledger_side"]
+          type: string
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          currency?: string | null
+          id?: string
+          name?: string
+          normal_side?: Database["public"]["Enums"]["pay_ledger_side"]
+          type?: string
+        }
+        Relationships: []
+      }
+      pay_ledger_entries: {
+        Row: {
+          amount_minor: number
+          created_at: string
+          currency: string
+          description: string | null
+          effective_at: string
+          entry_no: number
+          id: string
+          idempotency_key: string
+          kind: string
+          metadata: Json
+          org_id: string | null
+          payment_id: string | null
+          posted_by: string | null
+          refund_id: string | null
+          reverses_entry_id: string | null
+          settlement_id: string | null
+          transaction_id: string | null
+        }
+        Insert: {
+          amount_minor: number
+          created_at?: string
+          currency: string
+          description?: string | null
+          effective_at?: string
+          entry_no?: number
+          id?: string
+          idempotency_key: string
+          kind: string
+          metadata?: Json
+          org_id?: string | null
+          payment_id?: string | null
+          posted_by?: string | null
+          refund_id?: string | null
+          reverses_entry_id?: string | null
+          settlement_id?: string | null
+          transaction_id?: string | null
+        }
+        Update: {
+          amount_minor?: number
+          created_at?: string
+          currency?: string
+          description?: string | null
+          effective_at?: string
+          entry_no?: number
+          id?: string
+          idempotency_key?: string
+          kind?: string
+          metadata?: Json
+          org_id?: string | null
+          payment_id?: string | null
+          posted_by?: string | null
+          refund_id?: string | null
+          reverses_entry_id?: string | null
+          settlement_id?: string | null
+          transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_ledger_entries_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_ledger_entries_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_ledger_entries_refund_id_fkey"
+            columns: ["refund_id"]
+            isOneToOne: false
+            referencedRelation: "pay_refunds"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_ledger_entries_reverses_entry_id_fkey"
+            columns: ["reverses_entry_id"]
+            isOneToOne: false
+            referencedRelation: "pay_ledger_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_ledger_entries_settlement_id_fkey"
+            columns: ["settlement_id"]
+            isOneToOne: false
+            referencedRelation: "pay_settlements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_ledger_entries_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "pay_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_ledger_lines: {
+        Row: {
+          account_code: string
+          amount_minor: number
+          created_at: string
+          currency: string
+          entry_id: string
+          id: string
+          memo: string | null
+          side: Database["public"]["Enums"]["pay_ledger_side"]
+        }
+        Insert: {
+          account_code: string
+          amount_minor: number
+          created_at?: string
+          currency: string
+          entry_id: string
+          id?: string
+          memo?: string | null
+          side: Database["public"]["Enums"]["pay_ledger_side"]
+        }
+        Update: {
+          account_code?: string
+          amount_minor?: number
+          created_at?: string
+          currency?: string
+          entry_id?: string
+          id?: string
+          memo?: string | null
+          side?: Database["public"]["Enums"]["pay_ledger_side"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_ledger_lines_account_code_fkey"
+            columns: ["account_code"]
+            isOneToOne: false
+            referencedRelation: "pay_ledger_accounts"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "pay_ledger_lines_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "pay_ledger_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_operations: {
+        Row: {
+          actor_id: string | null
+          attempt: number
+          completed_at: string | null
+          created_at: string
+          error: Json | null
+          id: string
+          idempotency_key: string
+          locked_until: string | null
+          operation: string
+          org_id: string | null
+          payment_id: string | null
+          provider_id: string | null
+          provider_request_id: string | null
+          request_fingerprint: string
+          response: Json | null
+          state: string
+          updated_at: string
+        }
+        Insert: {
+          actor_id?: string | null
+          attempt?: number
+          completed_at?: string | null
+          created_at?: string
+          error?: Json | null
+          id?: string
+          idempotency_key: string
+          locked_until?: string | null
+          operation: string
+          org_id?: string | null
+          payment_id?: string | null
+          provider_id?: string | null
+          provider_request_id?: string | null
+          request_fingerprint: string
+          response?: Json | null
+          state?: string
+          updated_at?: string
+        }
+        Update: {
+          actor_id?: string | null
+          attempt?: number
+          completed_at?: string | null
+          created_at?: string
+          error?: Json | null
+          id?: string
+          idempotency_key?: string
+          locked_until?: string | null
+          operation?: string
+          org_id?: string | null
+          payment_id?: string | null
+          provider_id?: string | null
+          provider_request_id?: string | null
+          request_fingerprint?: string
+          response?: Json | null
+          state?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_operations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_operations_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_operations_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_payment_methods: {
+        Row: {
+          bank_name: string | null
+          brand: string | null
+          country: string | null
+          created_at: string
+          customer_id: string
+          detached_at: string | null
+          exp_month: number | null
+          exp_year: number | null
+          external_payment_method_id: string
+          fingerprint: string | null
+          id: string
+          is_default: boolean
+          last_four: string | null
+          metadata: Json
+          provider_id: string
+          status: string
+          type: string
+          updated_at: string
+          wallet: string | null
+        }
+        Insert: {
+          bank_name?: string | null
+          brand?: string | null
+          country?: string | null
+          created_at?: string
+          customer_id: string
+          detached_at?: string | null
+          exp_month?: number | null
+          exp_year?: number | null
+          external_payment_method_id: string
+          fingerprint?: string | null
+          id?: string
+          is_default?: boolean
+          last_four?: string | null
+          metadata?: Json
+          provider_id: string
+          status?: string
+          type: string
+          updated_at?: string
+          wallet?: string | null
+        }
+        Update: {
+          bank_name?: string | null
+          brand?: string | null
+          country?: string | null
+          created_at?: string
+          customer_id?: string
+          detached_at?: string | null
+          exp_month?: number | null
+          exp_year?: number | null
+          external_payment_method_id?: string
+          fingerprint?: string | null
+          id?: string
+          is_default?: boolean
+          last_four?: string | null
+          metadata?: Json
+          provider_id?: string
+          status?: string
+          type?: string
+          updated_at?: string
+          wallet?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_payment_methods_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "pay_customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_payment_methods_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_payments: {
+        Row: {
+          amount_authorized_minor: number
+          amount_captured_minor: number
+          amount_fee_minor: number
+          amount_minor: number
+          amount_refunded_minor: number
+          amount_tax_minor: number
+          authorized_at: string | null
+          cancelled_at: string | null
+          capture_method: string
+          captured_at: string | null
+          client_reference: string | null
+          created_at: string
+          currency: string
+          customer_id: string | null
+          description: string | null
+          exchange_rate: number | null
+          external_payment_id: string | null
+          external_status: string | null
+          failed_at: string | null
+          failure_code: string | null
+          failure_message: string | null
+          fingerprint: string | null
+          id: string
+          idempotency_key: string
+          intent_kind: string
+          invoice_id: string | null
+          metadata: Json
+          next_action: Json | null
+          org_id: string | null
+          payment_method_id: string | null
+          provider_account_id: string | null
+          provider_id: string
+          refunded_at: string | null
+          requires_action: boolean
+          risk_decision: Database["public"]["Enums"]["pay_risk_decision"] | null
+          risk_level: Database["public"]["Enums"]["pay_risk_level"] | null
+          sca_exemption: string | null
+          settlement_amount_minor: number | null
+          settlement_currency: string | null
+          status: Database["public"]["Enums"]["pay_status"]
+          subscription_ref: string | null
+          three_ds_status: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          amount_authorized_minor?: number
+          amount_captured_minor?: number
+          amount_fee_minor?: number
+          amount_minor: number
+          amount_refunded_minor?: number
+          amount_tax_minor?: number
+          authorized_at?: string | null
+          cancelled_at?: string | null
+          capture_method?: string
+          captured_at?: string | null
+          client_reference?: string | null
+          created_at?: string
+          currency: string
+          customer_id?: string | null
+          description?: string | null
+          exchange_rate?: number | null
+          external_payment_id?: string | null
+          external_status?: string | null
+          failed_at?: string | null
+          failure_code?: string | null
+          failure_message?: string | null
+          fingerprint?: string | null
+          id?: string
+          idempotency_key: string
+          intent_kind?: string
+          invoice_id?: string | null
+          metadata?: Json
+          next_action?: Json | null
+          org_id?: string | null
+          payment_method_id?: string | null
+          provider_account_id?: string | null
+          provider_id: string
+          refunded_at?: string | null
+          requires_action?: boolean
+          risk_decision?:
+            | Database["public"]["Enums"]["pay_risk_decision"]
+            | null
+          risk_level?: Database["public"]["Enums"]["pay_risk_level"] | null
+          sca_exemption?: string | null
+          settlement_amount_minor?: number | null
+          settlement_currency?: string | null
+          status?: Database["public"]["Enums"]["pay_status"]
+          subscription_ref?: string | null
+          three_ds_status?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          amount_authorized_minor?: number
+          amount_captured_minor?: number
+          amount_fee_minor?: number
+          amount_minor?: number
+          amount_refunded_minor?: number
+          amount_tax_minor?: number
+          authorized_at?: string | null
+          cancelled_at?: string | null
+          capture_method?: string
+          captured_at?: string | null
+          client_reference?: string | null
+          created_at?: string
+          currency?: string
+          customer_id?: string | null
+          description?: string | null
+          exchange_rate?: number | null
+          external_payment_id?: string | null
+          external_status?: string | null
+          failed_at?: string | null
+          failure_code?: string | null
+          failure_message?: string | null
+          fingerprint?: string | null
+          id?: string
+          idempotency_key?: string
+          intent_kind?: string
+          invoice_id?: string | null
+          metadata?: Json
+          next_action?: Json | null
+          org_id?: string | null
+          payment_method_id?: string | null
+          provider_account_id?: string | null
+          provider_id?: string
+          refunded_at?: string | null
+          requires_action?: boolean
+          risk_decision?:
+            | Database["public"]["Enums"]["pay_risk_decision"]
+            | null
+          risk_level?: Database["public"]["Enums"]["pay_risk_level"] | null
+          sca_exemption?: string | null
+          settlement_amount_minor?: number | null
+          settlement_currency?: string | null
+          status?: Database["public"]["Enums"]["pay_status"]
+          subscription_ref?: string | null
+          three_ds_status?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_payments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "pay_customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_payments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_payments_payment_method_id_fkey"
+            columns: ["payment_method_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payment_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_payments_provider_account_id_fkey"
+            columns: ["provider_account_id"]
+            isOneToOne: false
+            referencedRelation: "pay_provider_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_payments_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_provider_accounts: {
+        Row: {
+          active: boolean
+          consecutive_failures: number
+          cost_bps: number
+          cost_fixed_minor: number
+          created_at: string
+          environment: Database["public"]["Enums"]["pay_env"]
+          external_account_id: string | null
+          health_checked_at: string | null
+          health_state: string
+          id: string
+          label: string
+          metadata: Json
+          org_id: string | null
+          priority: number
+          provider_id: string
+          secret_ref: string | null
+          secret_rotated_at: string | null
+          settlement_currency: string
+          supported_countries: string[]
+          supported_currencies: string[]
+          updated_at: string
+          webhook_secret_ref: string | null
+          webhook_secret_ref_previous: string | null
+        }
+        Insert: {
+          active?: boolean
+          consecutive_failures?: number
+          cost_bps?: number
+          cost_fixed_minor?: number
+          created_at?: string
+          environment?: Database["public"]["Enums"]["pay_env"]
+          external_account_id?: string | null
+          health_checked_at?: string | null
+          health_state?: string
+          id?: string
+          label: string
+          metadata?: Json
+          org_id?: string | null
+          priority?: number
+          provider_id: string
+          secret_ref?: string | null
+          secret_rotated_at?: string | null
+          settlement_currency?: string
+          supported_countries?: string[]
+          supported_currencies?: string[]
+          updated_at?: string
+          webhook_secret_ref?: string | null
+          webhook_secret_ref_previous?: string | null
+        }
+        Update: {
+          active?: boolean
+          consecutive_failures?: number
+          cost_bps?: number
+          cost_fixed_minor?: number
+          created_at?: string
+          environment?: Database["public"]["Enums"]["pay_env"]
+          external_account_id?: string | null
+          health_checked_at?: string | null
+          health_state?: string
+          id?: string
+          label?: string
+          metadata?: Json
+          org_id?: string | null
+          priority?: number
+          provider_id?: string
+          secret_ref?: string | null
+          secret_rotated_at?: string | null
+          settlement_currency?: string
+          supported_countries?: string[]
+          supported_currencies?: string[]
+          updated_at?: string
+          webhook_secret_ref?: string | null
+          webhook_secret_ref_previous?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_provider_accounts_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_provider_accounts_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_provider_events: {
+        Row: {
+          api_version: string | null
+          attempts: number
+          canonical_payload: Json | null
+          canonical_type: string | null
+          created_at: string
+          error: string | null
+          event_timestamp: string | null
+          event_type: string
+          external_event_id: string
+          id: string
+          next_retry_at: string | null
+          payment_id: string | null
+          processed_at: string | null
+          provider_account_id: string | null
+          provider_id: string
+          raw_headers: Json
+          raw_payload: Json
+          received_at: string
+          signature_scheme: string | null
+          signature_valid: boolean
+          state: Database["public"]["Enums"]["pay_event_state"]
+        }
+        Insert: {
+          api_version?: string | null
+          attempts?: number
+          canonical_payload?: Json | null
+          canonical_type?: string | null
+          created_at?: string
+          error?: string | null
+          event_timestamp?: string | null
+          event_type: string
+          external_event_id: string
+          id?: string
+          next_retry_at?: string | null
+          payment_id?: string | null
+          processed_at?: string | null
+          provider_account_id?: string | null
+          provider_id: string
+          raw_headers?: Json
+          raw_payload: Json
+          received_at?: string
+          signature_scheme?: string | null
+          signature_valid?: boolean
+          state?: Database["public"]["Enums"]["pay_event_state"]
+        }
+        Update: {
+          api_version?: string | null
+          attempts?: number
+          canonical_payload?: Json | null
+          canonical_type?: string | null
+          created_at?: string
+          error?: string | null
+          event_timestamp?: string | null
+          event_type?: string
+          external_event_id?: string
+          id?: string
+          next_retry_at?: string | null
+          payment_id?: string | null
+          processed_at?: string | null
+          provider_account_id?: string | null
+          provider_id?: string
+          raw_headers?: Json
+          raw_payload?: Json
+          received_at?: string
+          signature_scheme?: string | null
+          signature_valid?: boolean
+          state?: Database["public"]["Enums"]["pay_event_state"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_provider_events_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_provider_events_provider_account_id_fkey"
+            columns: ["provider_account_id"]
+            isOneToOne: false
+            referencedRelation: "pay_provider_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_provider_events_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_providers: {
+        Row: {
+          capabilities: Json
+          created_at: string
+          display_name: string
+          enabled: boolean
+          id: string
+          is_merchant_of_record: boolean
+          kind: Database["public"]["Enums"]["pay_provider_kind"]
+          supports_authorize_capture: boolean
+          supports_partial_refund: boolean
+          supports_subscriptions: boolean
+          updated_at: string
+          webhook_signature_scheme: string
+        }
+        Insert: {
+          capabilities?: Json
+          created_at?: string
+          display_name: string
+          enabled?: boolean
+          id?: string
+          is_merchant_of_record?: boolean
+          kind: Database["public"]["Enums"]["pay_provider_kind"]
+          supports_authorize_capture?: boolean
+          supports_partial_refund?: boolean
+          supports_subscriptions?: boolean
+          updated_at?: string
+          webhook_signature_scheme: string
+        }
+        Update: {
+          capabilities?: Json
+          created_at?: string
+          display_name?: string
+          enabled?: boolean
+          id?: string
+          is_merchant_of_record?: boolean
+          kind?: Database["public"]["Enums"]["pay_provider_kind"]
+          supports_authorize_capture?: boolean
+          supports_partial_refund?: boolean
+          supports_subscriptions?: boolean
+          updated_at?: string
+          webhook_signature_scheme?: string
+        }
+        Relationships: []
+      }
+      pay_reconciliation_items: {
+        Row: {
+          actual: Json | null
+          created_at: string
+          currency: string | null
+          delta_minor: number | null
+          expected: Json | null
+          external_reference: string | null
+          id: string
+          mismatch_type: string
+          payment_id: string | null
+          provider_id: string | null
+          resolution_note: string | null
+          resolved: boolean
+          resolved_at: string | null
+          resolved_by: string | null
+          run_id: string
+          severity: Database["public"]["Enums"]["pay_recon_severity"]
+          transaction_id: string | null
+        }
+        Insert: {
+          actual?: Json | null
+          created_at?: string
+          currency?: string | null
+          delta_minor?: number | null
+          expected?: Json | null
+          external_reference?: string | null
+          id?: string
+          mismatch_type: string
+          payment_id?: string | null
+          provider_id?: string | null
+          resolution_note?: string | null
+          resolved?: boolean
+          resolved_at?: string | null
+          resolved_by?: string | null
+          run_id: string
+          severity?: Database["public"]["Enums"]["pay_recon_severity"]
+          transaction_id?: string | null
+        }
+        Update: {
+          actual?: Json | null
+          created_at?: string
+          currency?: string | null
+          delta_minor?: number | null
+          expected?: Json | null
+          external_reference?: string | null
+          id?: string
+          mismatch_type?: string
+          payment_id?: string | null
+          provider_id?: string | null
+          resolution_note?: string | null
+          resolved?: boolean
+          resolved_at?: string | null
+          resolved_by?: string | null
+          run_id?: string
+          severity?: Database["public"]["Enums"]["pay_recon_severity"]
+          transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_reconciliation_items_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_reconciliation_items_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_reconciliation_items_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "pay_reconciliation_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_reconciliation_items_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "pay_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_reconciliation_runs: {
+        Row: {
+          created_at: string
+          finished_at: string | null
+          id: string
+          internal_count: number
+          internal_gross_minor: number
+          matched_count: number
+          mismatch_count: number
+          period_end: string
+          period_start: string
+          provider_count: number
+          provider_gross_minor: number
+          provider_id: string | null
+          report: Json
+          scope: string
+          started_at: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          finished_at?: string | null
+          id?: string
+          internal_count?: number
+          internal_gross_minor?: number
+          matched_count?: number
+          mismatch_count?: number
+          period_end: string
+          period_start: string
+          provider_count?: number
+          provider_gross_minor?: number
+          provider_id?: string | null
+          report?: Json
+          scope?: string
+          started_at?: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          finished_at?: string | null
+          id?: string
+          internal_count?: number
+          internal_gross_minor?: number
+          matched_count?: number
+          mismatch_count?: number
+          period_end?: string
+          period_start?: string
+          provider_count?: number
+          provider_gross_minor?: number
+          provider_id?: string | null
+          report?: Json
+          scope?: string
+          started_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_reconciliation_runs_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_refunds: {
+        Row: {
+          amount_minor: number
+          created_at: string
+          currency: string
+          external_refund_id: string | null
+          failure_code: string | null
+          failure_message: string | null
+          id: string
+          idempotency_key: string
+          metadata: Json
+          org_id: string | null
+          payment_id: string
+          provider_id: string
+          reason: string | null
+          requested_by: string | null
+          status: Database["public"]["Enums"]["pay_refund_status"]
+          succeeded_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount_minor: number
+          created_at?: string
+          currency: string
+          external_refund_id?: string | null
+          failure_code?: string | null
+          failure_message?: string | null
+          id?: string
+          idempotency_key: string
+          metadata?: Json
+          org_id?: string | null
+          payment_id: string
+          provider_id: string
+          reason?: string | null
+          requested_by?: string | null
+          status?: Database["public"]["Enums"]["pay_refund_status"]
+          succeeded_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_minor?: number
+          created_at?: string
+          currency?: string
+          external_refund_id?: string | null
+          failure_code?: string | null
+          failure_message?: string | null
+          id?: string
+          idempotency_key?: string
+          metadata?: Json
+          org_id?: string | null
+          payment_id?: string
+          provider_id?: string
+          reason?: string | null
+          requested_by?: string | null
+          status?: Database["public"]["Enums"]["pay_refund_status"]
+          succeeded_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_refunds_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_refunds_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_refunds_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_settlements: {
+        Row: {
+          adjustment_minor: number
+          created_at: string
+          currency: string
+          external_payout_id: string | null
+          fee_minor: number
+          gross_minor: number
+          id: string
+          metadata: Json
+          net_minor: number
+          org_id: string | null
+          period_end: string | null
+          period_start: string | null
+          provider_account_id: string | null
+          provider_id: string
+          refund_minor: number
+          report_ref: string | null
+          settlement_date: string | null
+          status: string
+          tax_minor: number
+          transaction_count: number
+          updated_at: string
+        }
+        Insert: {
+          adjustment_minor?: number
+          created_at?: string
+          currency: string
+          external_payout_id?: string | null
+          fee_minor?: number
+          gross_minor?: number
+          id?: string
+          metadata?: Json
+          net_minor?: number
+          org_id?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          provider_account_id?: string | null
+          provider_id: string
+          refund_minor?: number
+          report_ref?: string | null
+          settlement_date?: string | null
+          status?: string
+          tax_minor?: number
+          transaction_count?: number
+          updated_at?: string
+        }
+        Update: {
+          adjustment_minor?: number
+          created_at?: string
+          currency?: string
+          external_payout_id?: string | null
+          fee_minor?: number
+          gross_minor?: number
+          id?: string
+          metadata?: Json
+          net_minor?: number
+          org_id?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          provider_account_id?: string | null
+          provider_id?: string
+          refund_minor?: number
+          report_ref?: string | null
+          settlement_date?: string | null
+          status?: string
+          tax_minor?: number
+          transaction_count?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_settlements_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_settlements_provider_account_id_fkey"
+            columns: ["provider_account_id"]
+            isOneToOne: false
+            referencedRelation: "pay_provider_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_settlements_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pay_transactions: {
+        Row: {
+          amount_minor: number
+          created_at: string
+          currency: string
+          exchange_rate: number | null
+          external_balance_txn_id: string | null
+          external_transaction_id: string | null
+          fee_minor: number
+          id: string
+          kind: Database["public"]["Enums"]["pay_txn_kind"]
+          metadata: Json
+          net_minor: number
+          occurred_at: string
+          org_id: string | null
+          payment_id: string | null
+          provider_account_id: string | null
+          provider_id: string
+          reversal_of: string | null
+          settled_at: string | null
+          settlement_amount_minor: number | null
+          settlement_currency: string | null
+          settlement_id: string | null
+          source_event_id: string | null
+          tax_minor: number
+        }
+        Insert: {
+          amount_minor: number
+          created_at?: string
+          currency: string
+          exchange_rate?: number | null
+          external_balance_txn_id?: string | null
+          external_transaction_id?: string | null
+          fee_minor?: number
+          id?: string
+          kind: Database["public"]["Enums"]["pay_txn_kind"]
+          metadata?: Json
+          net_minor?: number
+          occurred_at?: string
+          org_id?: string | null
+          payment_id?: string | null
+          provider_account_id?: string | null
+          provider_id: string
+          reversal_of?: string | null
+          settled_at?: string | null
+          settlement_amount_minor?: number | null
+          settlement_currency?: string | null
+          settlement_id?: string | null
+          source_event_id?: string | null
+          tax_minor?: number
+        }
+        Update: {
+          amount_minor?: number
+          created_at?: string
+          currency?: string
+          exchange_rate?: number | null
+          external_balance_txn_id?: string | null
+          external_transaction_id?: string | null
+          fee_minor?: number
+          id?: string
+          kind?: Database["public"]["Enums"]["pay_txn_kind"]
+          metadata?: Json
+          net_minor?: number
+          occurred_at?: string
+          org_id?: string | null
+          payment_id?: string | null
+          provider_account_id?: string | null
+          provider_id?: string
+          reversal_of?: string | null
+          settled_at?: string | null
+          settlement_amount_minor?: number | null
+          settlement_currency?: string | null
+          settlement_id?: string | null
+          source_event_id?: string | null
+          tax_minor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pay_transactions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_transactions_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "pay_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_transactions_provider_account_id_fkey"
+            columns: ["provider_account_id"]
+            isOneToOne: false
+            referencedRelation: "pay_provider_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_transactions_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "pay_providers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_transactions_reversal_of_fkey"
+            columns: ["reversal_of"]
+            isOneToOne: false
+            referencedRelation: "pay_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pay_transactions_settlement_fk"
+            columns: ["settlement_id"]
+            isOneToOne: false
+            referencedRelation: "pay_settlements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       permissions: {
         Row: {
           created_at: string
@@ -14173,6 +15685,104 @@ export type Database = {
           samples: number
         }[]
       }
+      pay_can_read_org: { Args: { _org: string }; Returns: boolean }
+      pay_claim_operation: {
+        Args: {
+          _actor?: string
+          _fingerprint: string
+          _key: string
+          _lock_seconds?: number
+          _operation: string
+          _org?: string
+          _provider?: string
+        }
+        Returns: {
+          op_id: string
+          outcome: string
+          payment_id: string
+          response: Json
+        }[]
+      }
+      pay_claim_provider_events: {
+        Args: { _limit?: number }
+        Returns: {
+          api_version: string | null
+          attempts: number
+          canonical_payload: Json | null
+          canonical_type: string | null
+          created_at: string
+          error: string | null
+          event_timestamp: string | null
+          event_type: string
+          external_event_id: string
+          id: string
+          next_retry_at: string | null
+          payment_id: string | null
+          processed_at: string | null
+          provider_account_id: string | null
+          provider_id: string
+          raw_headers: Json
+          raw_payload: Json
+          received_at: string
+          signature_scheme: string | null
+          signature_valid: boolean
+          state: Database["public"]["Enums"]["pay_event_state"]
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "pay_provider_events"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      pay_complete_operation: {
+        Args: {
+          _error?: Json
+          _op: string
+          _payment?: string
+          _provider_request_id?: string
+          _response?: Json
+          _state: string
+        }
+        Returns: undefined
+      }
+      pay_is_platform_admin: { Args: never; Returns: boolean }
+      pay_post_ledger_entry: {
+        Args: {
+          _amount_minor: number
+          _currency: string
+          _description?: string
+          _effective_at?: string
+          _idempotency_key: string
+          _kind: string
+          _lines: Json
+          _org?: string
+          _payment?: string
+          _refund?: string
+          _reverses?: string
+          _settlement?: string
+          _transaction?: string
+        }
+        Returns: string
+      }
+      pay_record_provider_event: {
+        Args: {
+          _account?: string
+          _api_version?: string
+          _event_timestamp?: string
+          _event_type: string
+          _external_id: string
+          _headers: Json
+          _payload: Json
+          _provider: string
+          _signature_scheme: string
+          _signature_valid: boolean
+        }
+        Returns: {
+          event_id: string
+          is_new: boolean
+        }[]
+      }
       purge_idempotency_expired: { Args: never; Returns: number }
       purge_old_api_request_logs: {
         Args: { _older_than_days?: number }
@@ -14724,6 +16334,55 @@ export type Database = {
       file_virus_status: "pending" | "clean" | "infected" | "error" | "skipped"
       file_visibility: "private" | "workspace" | "public" | "shared"
       org_role: "owner" | "editor" | "viewer" | "admin" | "member"
+      pay_env: "sandbox" | "live"
+      pay_event_state:
+        | "received"
+        | "verified"
+        | "rejected"
+        | "normalized"
+        | "processed"
+        | "failed"
+        | "ignored"
+      pay_fraud_action:
+        | "block_transaction"
+        | "require_authentication"
+        | "require_manual_review"
+        | "hold_payment"
+        | "cancel_transaction"
+        | "flag_customer"
+        | "restrict_account"
+        | "release_hold"
+      pay_ledger_side: "debit" | "credit"
+      pay_provider_kind: "stripe" | "paddle" | "paypal" | "manual"
+      pay_recon_severity: "info" | "warning" | "critical"
+      pay_refund_status: "pending" | "succeeded" | "failed" | "cancelled"
+      pay_risk_decision: "approve" | "review" | "challenge" | "decline"
+      pay_risk_level: "low" | "medium" | "high" | "critical"
+      pay_status:
+        | "created"
+        | "pending"
+        | "requires_action"
+        | "authorized"
+        | "capturing"
+        | "captured"
+        | "failed"
+        | "cancelled"
+        | "partially_refunded"
+        | "refunded"
+        | "disputed"
+        | "chargeback"
+      pay_txn_kind:
+        | "authorization"
+        | "capture"
+        | "sale"
+        | "refund"
+        | "partial_refund"
+        | "void"
+        | "chargeback"
+        | "chargeback_reversal"
+        | "fee"
+        | "payout"
+        | "adjustment"
       search_doc_kind:
         | "tool"
         | "blog_post"
@@ -14974,6 +16633,59 @@ export const Constants = {
       file_virus_status: ["pending", "clean", "infected", "error", "skipped"],
       file_visibility: ["private", "workspace", "public", "shared"],
       org_role: ["owner", "editor", "viewer", "admin", "member"],
+      pay_env: ["sandbox", "live"],
+      pay_event_state: [
+        "received",
+        "verified",
+        "rejected",
+        "normalized",
+        "processed",
+        "failed",
+        "ignored",
+      ],
+      pay_fraud_action: [
+        "block_transaction",
+        "require_authentication",
+        "require_manual_review",
+        "hold_payment",
+        "cancel_transaction",
+        "flag_customer",
+        "restrict_account",
+        "release_hold",
+      ],
+      pay_ledger_side: ["debit", "credit"],
+      pay_provider_kind: ["stripe", "paddle", "paypal", "manual"],
+      pay_recon_severity: ["info", "warning", "critical"],
+      pay_refund_status: ["pending", "succeeded", "failed", "cancelled"],
+      pay_risk_decision: ["approve", "review", "challenge", "decline"],
+      pay_risk_level: ["low", "medium", "high", "critical"],
+      pay_status: [
+        "created",
+        "pending",
+        "requires_action",
+        "authorized",
+        "capturing",
+        "captured",
+        "failed",
+        "cancelled",
+        "partially_refunded",
+        "refunded",
+        "disputed",
+        "chargeback",
+      ],
+      pay_txn_kind: [
+        "authorization",
+        "capture",
+        "sale",
+        "refund",
+        "partial_refund",
+        "void",
+        "chargeback",
+        "chargeback_reversal",
+        "fee",
+        "payout",
+        "adjustment",
+      ],
       search_doc_kind: [
         "tool",
         "blog_post",
