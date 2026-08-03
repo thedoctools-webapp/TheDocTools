@@ -4316,6 +4316,596 @@ export type Database = {
         }
         Relationships: []
       }
+      crm_activities: {
+        Row: {
+          activity_type: string
+          body: string | null
+          company_id: string | null
+          completed_at: string | null
+          contact_id: string | null
+          created_at: string
+          deal_id: string | null
+          due_at: string | null
+          duration_minutes: number | null
+          id: string
+          outcome: string | null
+          owner_id: string | null
+          subject: string
+          updated_at: string
+        }
+        Insert: {
+          activity_type?: string
+          body?: string | null
+          company_id?: string | null
+          completed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          deal_id?: string | null
+          due_at?: string | null
+          duration_minutes?: number | null
+          id?: string
+          outcome?: string | null
+          owner_id?: string | null
+          subject: string
+          updated_at?: string
+        }
+        Update: {
+          activity_type?: string
+          body?: string | null
+          company_id?: string | null
+          completed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          deal_id?: string | null
+          due_at?: string | null
+          duration_minutes?: number | null
+          id?: string
+          outcome?: string | null
+          owner_id?: string | null
+          subject?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_activities_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_activities_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_activities_deal_id_fkey"
+            columns: ["deal_id"]
+            isOneToOne: false
+            referencedRelation: "crm_deals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_automation_runs: {
+        Row: {
+          automation_id: string
+          error: string | null
+          finished_at: string | null
+          id: string
+          log: Json
+          started_at: string
+          status: string
+          trigger_payload: Json
+        }
+        Insert: {
+          automation_id: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          log?: Json
+          started_at?: string
+          status?: string
+          trigger_payload?: Json
+        }
+        Update: {
+          automation_id?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          log?: Json
+          started_at?: string
+          status?: string
+          trigger_payload?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_automation_runs_automation_id_fkey"
+            columns: ["automation_id"]
+            isOneToOne: false
+            referencedRelation: "crm_automations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_automations: {
+        Row: {
+          actions: Json
+          conditions: Json
+          created_at: string
+          created_by: string | null
+          description: string | null
+          enabled: boolean
+          id: string
+          last_run_at: string | null
+          name: string
+          run_count: number
+          trigger_config: Json
+          trigger_type: string
+          updated_at: string
+        }
+        Insert: {
+          actions?: Json
+          conditions?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          enabled?: boolean
+          id?: string
+          last_run_at?: string | null
+          name: string
+          run_count?: number
+          trigger_config?: Json
+          trigger_type: string
+          updated_at?: string
+        }
+        Update: {
+          actions?: Json
+          conditions?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          enabled?: boolean
+          id?: string
+          last_run_at?: string | null
+          name?: string
+          run_count?: number
+          trigger_config?: Json
+          trigger_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      crm_companies: {
+        Row: {
+          annual_revenue: number | null
+          country: string | null
+          created_at: string
+          custom_fields: Json
+          description: string | null
+          domain: string | null
+          id: string
+          industry: string | null
+          name: string
+          owner_id: string | null
+          phone: string | null
+          size: string | null
+          tags: string[]
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          annual_revenue?: number | null
+          country?: string | null
+          created_at?: string
+          custom_fields?: Json
+          description?: string | null
+          domain?: string | null
+          id?: string
+          industry?: string | null
+          name: string
+          owner_id?: string | null
+          phone?: string | null
+          size?: string | null
+          tags?: string[]
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          annual_revenue?: number | null
+          country?: string | null
+          created_at?: string
+          custom_fields?: Json
+          description?: string | null
+          domain?: string | null
+          id?: string
+          industry?: string | null
+          name?: string
+          owner_id?: string | null
+          phone?: string | null
+          size?: string | null
+          tags?: string[]
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      crm_contacts: {
+        Row: {
+          company_id: string | null
+          created_at: string
+          custom_fields: Json
+          email: string | null
+          first_name: string | null
+          id: string
+          job_title: string | null
+          last_activity_at: string | null
+          last_name: string | null
+          lead_score: number
+          lead_source: string | null
+          lifecycle_stage: string
+          marketing_consent: boolean
+          owner_id: string | null
+          phone: string | null
+          status: string
+          tags: string[]
+          unsubscribed: boolean
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          company_id?: string | null
+          created_at?: string
+          custom_fields?: Json
+          email?: string | null
+          first_name?: string | null
+          id?: string
+          job_title?: string | null
+          last_activity_at?: string | null
+          last_name?: string | null
+          lead_score?: number
+          lead_source?: string | null
+          lifecycle_stage?: string
+          marketing_consent?: boolean
+          owner_id?: string | null
+          phone?: string | null
+          status?: string
+          tags?: string[]
+          unsubscribed?: boolean
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          company_id?: string | null
+          created_at?: string
+          custom_fields?: Json
+          email?: string | null
+          first_name?: string | null
+          id?: string
+          job_title?: string | null
+          last_activity_at?: string | null
+          last_name?: string | null
+          lead_score?: number
+          lead_source?: string | null
+          lifecycle_stage?: string
+          marketing_consent?: boolean
+          owner_id?: string | null
+          phone?: string | null
+          status?: string
+          tags?: string[]
+          unsubscribed?: boolean
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_contacts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_deals: {
+        Row: {
+          close_reason: string | null
+          closed_at: string | null
+          company_id: string | null
+          contact_id: string | null
+          created_at: string
+          currency: string
+          custom_fields: Json
+          expected_close_date: string | null
+          id: string
+          owner_id: string | null
+          pipeline_id: string | null
+          probability: number
+          source: string | null
+          stage_id: string | null
+          status: string
+          tags: string[]
+          title: string
+          updated_at: string
+          value_amount: number
+        }
+        Insert: {
+          close_reason?: string | null
+          closed_at?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          currency?: string
+          custom_fields?: Json
+          expected_close_date?: string | null
+          id?: string
+          owner_id?: string | null
+          pipeline_id?: string | null
+          probability?: number
+          source?: string | null
+          stage_id?: string | null
+          status?: string
+          tags?: string[]
+          title: string
+          updated_at?: string
+          value_amount?: number
+        }
+        Update: {
+          close_reason?: string | null
+          closed_at?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          currency?: string
+          custom_fields?: Json
+          expected_close_date?: string | null
+          id?: string
+          owner_id?: string | null
+          pipeline_id?: string | null
+          probability?: number
+          source?: string | null
+          stage_id?: string | null
+          status?: string
+          tags?: string[]
+          title?: string
+          updated_at?: string
+          value_amount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_deals_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_deals_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_deals_pipeline_id_fkey"
+            columns: ["pipeline_id"]
+            isOneToOne: false
+            referencedRelation: "crm_pipelines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_deals_stage_id_fkey"
+            columns: ["stage_id"]
+            isOneToOne: false
+            referencedRelation: "crm_pipeline_stages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_notes: {
+        Row: {
+          body: string
+          company_id: string | null
+          contact_id: string | null
+          created_at: string
+          deal_id: string | null
+          id: string
+          owner_id: string | null
+          pinned: boolean
+          updated_at: string
+        }
+        Insert: {
+          body: string
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          deal_id?: string | null
+          id?: string
+          owner_id?: string | null
+          pinned?: boolean
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          deal_id?: string | null
+          id?: string
+          owner_id?: string | null
+          pinned?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_notes_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_notes_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_notes_deal_id_fkey"
+            columns: ["deal_id"]
+            isOneToOne: false
+            referencedRelation: "crm_deals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_pipeline_stages: {
+        Row: {
+          created_at: string
+          id: string
+          is_lost: boolean
+          is_won: boolean
+          name: string
+          pipeline_id: string
+          position: number
+          win_probability: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_lost?: boolean
+          is_won?: boolean
+          name: string
+          pipeline_id: string
+          position?: number
+          win_probability?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_lost?: boolean
+          is_won?: boolean
+          name?: string
+          pipeline_id?: string
+          position?: number
+          win_probability?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_pipeline_stages_pipeline_id_fkey"
+            columns: ["pipeline_id"]
+            isOneToOne: false
+            referencedRelation: "crm_pipelines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_pipelines: {
+        Row: {
+          archived: boolean
+          created_at: string
+          description: string | null
+          id: string
+          is_default: boolean
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          archived?: boolean
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_default?: boolean
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          archived?: boolean
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_default?: boolean
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      crm_tasks: {
+        Row: {
+          assignee_id: string | null
+          company_id: string | null
+          completed_at: string | null
+          contact_id: string | null
+          created_at: string
+          deal_id: string | null
+          description: string | null
+          due_at: string | null
+          id: string
+          owner_id: string | null
+          priority: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          assignee_id?: string | null
+          company_id?: string | null
+          completed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          deal_id?: string | null
+          description?: string | null
+          due_at?: string | null
+          id?: string
+          owner_id?: string | null
+          priority?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assignee_id?: string | null
+          company_id?: string | null
+          completed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          deal_id?: string | null
+          description?: string | null
+          due_at?: string | null
+          id?: string
+          owner_id?: string | null
+          priority?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_tasks_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_tasks_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_tasks_deal_id_fkey"
+            columns: ["deal_id"]
+            isOneToOne: false
+            referencedRelation: "crm_deals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       department_members: {
         Row: {
           department_id: string
@@ -7926,6 +8516,708 @@ export type Database = {
             columns: ["asset_id"]
             isOneToOne: false
             referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_affiliate_commissions: {
+        Row: {
+          affiliate_id: string
+          amount_usd: number
+          approved_at: string | null
+          created_at: string
+          id: string
+          note: string | null
+          paid_at: string | null
+          period_month: string | null
+          rate: number
+          referred_user_id: string | null
+          state: string
+          updated_at: string
+        }
+        Insert: {
+          affiliate_id: string
+          amount_usd?: number
+          approved_at?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          paid_at?: string | null
+          period_month?: string | null
+          rate?: number
+          referred_user_id?: string | null
+          state?: string
+          updated_at?: string
+        }
+        Update: {
+          affiliate_id?: string
+          amount_usd?: number
+          approved_at?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          paid_at?: string | null
+          period_month?: string | null
+          rate?: number
+          referred_user_id?: string | null
+          state?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_affiliate_commissions_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_affiliates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_affiliates: {
+        Row: {
+          approved_at: string | null
+          code: string
+          commission_rate: number
+          company_name: string | null
+          created_at: string
+          id: string
+          payout_details: Json
+          payout_method: string | null
+          status: string
+          total_clicks: number
+          total_commission_usd: number
+          total_signups: number
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          approved_at?: string | null
+          code: string
+          commission_rate?: number
+          company_name?: string | null
+          created_at?: string
+          id?: string
+          payout_details?: Json
+          payout_method?: string | null
+          status?: string
+          total_clicks?: number
+          total_commission_usd?: number
+          total_signups?: number
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          code?: string
+          commission_rate?: number
+          company_name?: string | null
+          created_at?: string
+          id?: string
+          payout_details?: Json
+          payout_method?: string | null
+          status?: string
+          total_clicks?: number
+          total_commission_usd?: number
+          total_signups?: number
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      mkt_automation_runs: {
+        Row: {
+          automation_id: string
+          error: string | null
+          finished_at: string | null
+          id: string
+          log: Json
+          started_at: string
+          status: string
+          trigger_payload: Json
+        }
+        Insert: {
+          automation_id: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          log?: Json
+          started_at?: string
+          status?: string
+          trigger_payload?: Json
+        }
+        Update: {
+          automation_id?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          log?: Json
+          started_at?: string
+          status?: string
+          trigger_payload?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_automation_runs_automation_id_fkey"
+            columns: ["automation_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_automations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_automations: {
+        Row: {
+          conditions: Json
+          created_at: string
+          created_by: string | null
+          description: string | null
+          enabled: boolean
+          id: string
+          last_run_at: string | null
+          name: string
+          run_count: number
+          steps: Json
+          trigger_config: Json
+          trigger_type: string
+          updated_at: string
+        }
+        Insert: {
+          conditions?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          enabled?: boolean
+          id?: string
+          last_run_at?: string | null
+          name: string
+          run_count?: number
+          steps?: Json
+          trigger_config?: Json
+          trigger_type: string
+          updated_at?: string
+        }
+        Update: {
+          conditions?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          enabled?: boolean
+          id?: string
+          last_run_at?: string | null
+          name?: string
+          run_count?: number
+          steps?: Json
+          trigger_config?: Json
+          trigger_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mkt_campaigns: {
+        Row: {
+          budget_usd: number
+          channel: string
+          created_at: string
+          ends_at: string | null
+          id: string
+          metrics: Json
+          name: string
+          objective: string | null
+          owner_id: string | null
+          slug: string | null
+          spend_usd: number
+          starts_at: string | null
+          status: string
+          updated_at: string
+          utm: Json
+        }
+        Insert: {
+          budget_usd?: number
+          channel?: string
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          metrics?: Json
+          name: string
+          objective?: string | null
+          owner_id?: string | null
+          slug?: string | null
+          spend_usd?: number
+          starts_at?: string | null
+          status?: string
+          updated_at?: string
+          utm?: Json
+        }
+        Update: {
+          budget_usd?: number
+          channel?: string
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          metrics?: Json
+          name?: string
+          objective?: string | null
+          owner_id?: string | null
+          slug?: string | null
+          spend_usd?: number
+          starts_at?: string | null
+          status?: string
+          updated_at?: string
+          utm?: Json
+        }
+        Relationships: []
+      }
+      mkt_coupon_campaigns: {
+        Row: {
+          active: boolean
+          campaign_id: string | null
+          code: string
+          created_at: string
+          discount_type: string
+          discount_value: number
+          ends_at: string | null
+          id: string
+          max_redemptions: number | null
+          redemption_count: number
+          starts_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          campaign_id?: string | null
+          code: string
+          created_at?: string
+          discount_type?: string
+          discount_value?: number
+          ends_at?: string | null
+          id?: string
+          max_redemptions?: number | null
+          redemption_count?: number
+          starts_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          campaign_id?: string | null
+          code?: string
+          created_at?: string
+          discount_type?: string
+          discount_value?: number
+          ends_at?: string | null
+          id?: string
+          max_redemptions?: number | null
+          redemption_count?: number
+          starts_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_coupon_campaigns_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_email_broadcasts: {
+        Row: {
+          audience_filter: Json
+          bounce_count: number
+          campaign_id: string | null
+          click_count: number
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          open_count: number
+          scheduled_at: string | null
+          sent_at: string | null
+          sent_count: number
+          status: string
+          subject: string
+          template_id: string | null
+          unsubscribe_count: number
+          updated_at: string
+        }
+        Insert: {
+          audience_filter?: Json
+          bounce_count?: number
+          campaign_id?: string | null
+          click_count?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          open_count?: number
+          scheduled_at?: string | null
+          sent_at?: string | null
+          sent_count?: number
+          status?: string
+          subject: string
+          template_id?: string | null
+          unsubscribe_count?: number
+          updated_at?: string
+        }
+        Update: {
+          audience_filter?: Json
+          bounce_count?: number
+          campaign_id?: string | null
+          click_count?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          open_count?: number
+          scheduled_at?: string | null
+          sent_at?: string | null
+          sent_count?: number
+          status?: string
+          subject?: string
+          template_id?: string | null
+          unsubscribe_count?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_email_broadcasts_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mkt_email_broadcasts_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_email_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_email_recipients: {
+        Row: {
+          bounced_at: string | null
+          broadcast_id: string
+          clicked_at: string | null
+          contact_id: string | null
+          created_at: string
+          email: string
+          error: string | null
+          id: string
+          opened_at: string | null
+          sent_at: string | null
+          state: string
+          unsubscribed_at: string | null
+        }
+        Insert: {
+          bounced_at?: string | null
+          broadcast_id: string
+          clicked_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          email: string
+          error?: string | null
+          id?: string
+          opened_at?: string | null
+          sent_at?: string | null
+          state?: string
+          unsubscribed_at?: string | null
+        }
+        Update: {
+          bounced_at?: string | null
+          broadcast_id?: string
+          clicked_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          email?: string
+          error?: string | null
+          id?: string
+          opened_at?: string | null
+          sent_at?: string | null
+          state?: string
+          unsubscribed_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_email_recipients_broadcast_id_fkey"
+            columns: ["broadcast_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_email_broadcasts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mkt_email_recipients_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_email_templates: {
+        Row: {
+          archived: boolean
+          created_at: string
+          created_by: string | null
+          html_body: string
+          id: string
+          name: string
+          preheader: string | null
+          subject: string
+          text_body: string | null
+          updated_at: string
+          variables: Json
+        }
+        Insert: {
+          archived?: boolean
+          created_at?: string
+          created_by?: string | null
+          html_body?: string
+          id?: string
+          name: string
+          preheader?: string | null
+          subject: string
+          text_body?: string | null
+          updated_at?: string
+          variables?: Json
+        }
+        Update: {
+          archived?: boolean
+          created_at?: string
+          created_by?: string | null
+          html_body?: string
+          id?: string
+          name?: string
+          preheader?: string | null
+          subject?: string
+          text_body?: string | null
+          updated_at?: string
+          variables?: Json
+        }
+        Relationships: []
+      }
+      mkt_landing_pages: {
+        Row: {
+          campaign_id: string | null
+          conversion_count: number
+          created_at: string
+          created_by: string | null
+          cta_href: string | null
+          cta_label: string | null
+          headline: string | null
+          id: string
+          published_at: string | null
+          sections: Json
+          seo: Json
+          slug: string
+          status: string
+          subheadline: string | null
+          theme: Json
+          title: string
+          updated_at: string
+          view_count: number
+        }
+        Insert: {
+          campaign_id?: string | null
+          conversion_count?: number
+          created_at?: string
+          created_by?: string | null
+          cta_href?: string | null
+          cta_label?: string | null
+          headline?: string | null
+          id?: string
+          published_at?: string | null
+          sections?: Json
+          seo?: Json
+          slug: string
+          status?: string
+          subheadline?: string | null
+          theme?: Json
+          title: string
+          updated_at?: string
+          view_count?: number
+        }
+        Update: {
+          campaign_id?: string | null
+          conversion_count?: number
+          created_at?: string
+          created_by?: string | null
+          cta_href?: string | null
+          cta_label?: string | null
+          headline?: string | null
+          id?: string
+          published_at?: string | null
+          sections?: Json
+          seo?: Json
+          slug?: string
+          status?: string
+          subheadline?: string | null
+          theme?: Json
+          title?: string
+          updated_at?: string
+          view_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_landing_pages_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_newsletter_issues: {
+        Row: {
+          broadcast_id: string | null
+          content_md: string
+          created_at: string
+          created_by: string | null
+          id: string
+          issue_number: number | null
+          published_at: string | null
+          slug: string
+          status: string
+          summary: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          broadcast_id?: string | null
+          content_md?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          issue_number?: number | null
+          published_at?: string | null
+          slug: string
+          status?: string
+          summary?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          broadcast_id?: string | null
+          content_md?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          issue_number?: number | null
+          published_at?: string | null
+          slug?: string
+          status?: string
+          summary?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_newsletter_issues_broadcast_id_fkey"
+            columns: ["broadcast_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_email_broadcasts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_referral_programs: {
+        Row: {
+          active: boolean
+          code_prefix: string
+          created_at: string
+          ends_at: string | null
+          id: string
+          min_qualifying_action: string | null
+          name: string
+          referred_reward: number
+          referrer_reward: number
+          reward_type: string
+          starts_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          code_prefix?: string
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          min_qualifying_action?: string | null
+          name: string
+          referred_reward?: number
+          referrer_reward?: number
+          reward_type?: string
+          starts_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          code_prefix?: string
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          min_qualifying_action?: string | null
+          name?: string
+          referred_reward?: number
+          referrer_reward?: number
+          reward_type?: string
+          starts_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mkt_referrals: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          program_id: string | null
+          qualified_at: string | null
+          referred_email: string | null
+          referred_user_id: string | null
+          referrer_user_id: string
+          reward_amount: number
+          reward_granted: boolean
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          program_id?: string | null
+          qualified_at?: string | null
+          referred_email?: string | null
+          referred_user_id?: string | null
+          referrer_user_id: string
+          reward_amount?: number
+          reward_granted?: boolean
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          program_id?: string | null
+          qualified_at?: string | null
+          referred_email?: string | null
+          referred_user_id?: string | null
+          referrer_user_id?: string
+          reward_amount?: number
+          reward_granted?: boolean
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_referrals_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_referral_programs"
             referencedColumns: ["id"]
           },
         ]
@@ -15914,6 +17206,8 @@ export type Database = {
           id: string
         }[]
       }
+      crm_is_manager: { Args: never; Returns: boolean }
+      crm_is_staff: { Args: never; Returns: boolean }
       current_tenant_id: { Args: never; Returns: string }
       db_table_stats: {
         Args: never
