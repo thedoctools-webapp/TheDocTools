@@ -11348,6 +11348,424 @@ export type Database = {
         }
         Relationships: []
       }
+      seo_audits: {
+        Row: {
+          finished_at: string | null
+          id: string
+          issues_found: number
+          pages_scanned: number
+          scope: string
+          score: number | null
+          started_at: string
+          status: string
+          summary: Json
+          tenant_id: string | null
+          triggered_by: string | null
+        }
+        Insert: {
+          finished_at?: string | null
+          id?: string
+          issues_found?: number
+          pages_scanned?: number
+          scope?: string
+          score?: number | null
+          started_at?: string
+          status?: string
+          summary?: Json
+          tenant_id?: string | null
+          triggered_by?: string | null
+        }
+        Update: {
+          finished_at?: string | null
+          id?: string
+          issues_found?: number
+          pages_scanned?: number
+          scope?: string
+          score?: number | null
+          started_at?: string
+          status?: string
+          summary?: Json
+          tenant_id?: string | null
+          triggered_by?: string | null
+        }
+        Relationships: []
+      }
+      seo_canonicals: {
+        Row: {
+          canonical_path: string
+          created_at: string
+          id: string
+          path: string
+          reason: string | null
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          canonical_path: string
+          created_at?: string
+          id?: string
+          path: string
+          reason?: string | null
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          canonical_path?: string
+          created_at?: string
+          id?: string
+          path?: string
+          reason?: string | null
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_content_chunks: {
+        Row: {
+          canonical_url: string | null
+          chunk_index: number
+          chunk_kind: string
+          content: string
+          content_hash: string
+          content_type: string
+          content_version: number
+          created_at: string
+          document_id: string | null
+          entity_id: string | null
+          entity_ids: string[]
+          heading_path: string[]
+          id: string
+          tenant_id: string | null
+          token_count: number | null
+          url: string
+        }
+        Insert: {
+          canonical_url?: string | null
+          chunk_index?: number
+          chunk_kind?: string
+          content: string
+          content_hash: string
+          content_type: string
+          content_version?: number
+          created_at?: string
+          document_id?: string | null
+          entity_id?: string | null
+          entity_ids?: string[]
+          heading_path?: string[]
+          id?: string
+          tenant_id?: string | null
+          token_count?: number | null
+          url: string
+        }
+        Update: {
+          canonical_url?: string | null
+          chunk_index?: number
+          chunk_kind?: string
+          content?: string
+          content_hash?: string
+          content_type?: string
+          content_version?: number
+          created_at?: string
+          document_id?: string | null
+          entity_id?: string | null
+          entity_ids?: string[]
+          heading_path?: string[]
+          id?: string
+          tenant_id?: string | null
+          token_count?: number | null
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seo_content_chunks_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "seo_documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seo_documents: {
+        Row: {
+          canonical_path: string | null
+          content_type: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          entity_id: string
+          entity_ids: string[]
+          health_issues: Json
+          health_score: number | null
+          id: string
+          indexable: boolean
+          jsonld: Json | null
+          keywords: string[]
+          lastmod: string | null
+          locale: string
+          og: Json
+          path: string
+          robots: string
+          robots_extras: Json
+          tenant_id: string | null
+          title: string | null
+          twitter: Json
+          updated_at: string
+          variables: Json
+          version: number
+        }
+        Insert: {
+          canonical_path?: string | null
+          content_type: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          entity_id: string
+          entity_ids?: string[]
+          health_issues?: Json
+          health_score?: number | null
+          id?: string
+          indexable?: boolean
+          jsonld?: Json | null
+          keywords?: string[]
+          lastmod?: string | null
+          locale?: string
+          og?: Json
+          path: string
+          robots?: string
+          robots_extras?: Json
+          tenant_id?: string | null
+          title?: string | null
+          twitter?: Json
+          updated_at?: string
+          variables?: Json
+          version?: number
+        }
+        Update: {
+          canonical_path?: string | null
+          content_type?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          entity_id?: string
+          entity_ids?: string[]
+          health_issues?: Json
+          health_score?: number | null
+          id?: string
+          indexable?: boolean
+          jsonld?: Json | null
+          keywords?: string[]
+          lastmod?: string | null
+          locale?: string
+          og?: Json
+          path?: string
+          robots?: string
+          robots_extras?: Json
+          tenant_id?: string | null
+          title?: string | null
+          twitter?: Json
+          updated_at?: string
+          variables?: Json
+          version?: number
+        }
+        Relationships: []
+      }
+      seo_entities: {
+        Row: {
+          created_at: string
+          deleted_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean
+          kind: string
+          name: string
+          properties: Json
+          same_as: string[]
+          slug: string
+          tenant_id: string | null
+          updated_at: string
+          url: string | null
+        }
+        Insert: {
+          created_at?: string
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          kind: string
+          name: string
+          properties?: Json
+          same_as?: string[]
+          slug: string
+          tenant_id?: string | null
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          created_at?: string
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          kind?: string
+          name?: string
+          properties?: Json
+          same_as?: string[]
+          slug?: string
+          tenant_id?: string | null
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      seo_entity_relations: {
+        Row: {
+          created_at: string
+          from_entity: string
+          id: string
+          properties: Json
+          relation: string
+          tenant_id: string | null
+          to_entity: string
+          weight: number
+        }
+        Insert: {
+          created_at?: string
+          from_entity: string
+          id?: string
+          properties?: Json
+          relation: string
+          tenant_id?: string | null
+          to_entity: string
+          weight?: number
+        }
+        Update: {
+          created_at?: string
+          from_entity?: string
+          id?: string
+          properties?: Json
+          relation?: string
+          tenant_id?: string | null
+          to_entity?: string
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seo_entity_relations_from_entity_fkey"
+            columns: ["from_entity"]
+            isOneToOne: false
+            referencedRelation: "seo_entities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "seo_entity_relations_to_entity_fkey"
+            columns: ["to_entity"]
+            isOneToOne: false
+            referencedRelation: "seo_entities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seo_internal_links: {
+        Row: {
+          anchor: string
+          created_at: string
+          from_path: string
+          id: string
+          is_auto: boolean
+          is_published: boolean
+          kind: string
+          score: number
+          tenant_id: string | null
+          to_path: string
+          updated_at: string
+        }
+        Insert: {
+          anchor: string
+          created_at?: string
+          from_path: string
+          id?: string
+          is_auto?: boolean
+          is_published?: boolean
+          kind?: string
+          score?: number
+          tenant_id?: string | null
+          to_path: string
+          updated_at?: string
+        }
+        Update: {
+          anchor?: string
+          created_at?: string
+          from_path?: string
+          id?: string
+          is_auto?: boolean
+          is_published?: boolean
+          kind?: string
+          score?: number
+          tenant_id?: string | null
+          to_path?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_issues: {
+        Row: {
+          audit_id: string | null
+          code: string
+          content_type: string | null
+          created_at: string
+          details: Json
+          id: string
+          message: string
+          path: string | null
+          recommendation: string | null
+          resolved_at: string | null
+          severity: string
+          status: string
+          tenant_id: string | null
+        }
+        Insert: {
+          audit_id?: string | null
+          code: string
+          content_type?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          message: string
+          path?: string | null
+          recommendation?: string | null
+          resolved_at?: string | null
+          severity?: string
+          status?: string
+          tenant_id?: string | null
+        }
+        Update: {
+          audit_id?: string | null
+          code?: string
+          content_type?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          message?: string
+          path?: string | null
+          recommendation?: string | null
+          resolved_at?: string | null
+          severity?: string
+          status?: string
+          tenant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seo_issues_audit_id_fkey"
+            columns: ["audit_id"]
+            isOneToOne: false
+            referencedRelation: "seo_audits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       seo_metadata: {
         Row: {
           canonical_url: string | null
@@ -11387,6 +11805,189 @@ export type Database = {
           robots?: string
           title?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_redirects: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          hit_count: number
+          id: string
+          is_active: boolean
+          last_hit_at: string | null
+          reason: string | null
+          source_path: string
+          status_code: number
+          target_path: string
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          hit_count?: number
+          id?: string
+          is_active?: boolean
+          last_hit_at?: string | null
+          reason?: string | null
+          source_path: string
+          status_code?: number
+          target_path: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          hit_count?: number
+          id?: string
+          is_active?: boolean
+          last_hit_at?: string | null
+          reason?: string | null
+          source_path?: string
+          status_code?: number
+          target_path?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_robots_rules: {
+        Row: {
+          created_at: string
+          directive: string
+          environment: string
+          id: string
+          is_active: boolean
+          sort_order: number
+          tenant_id: string | null
+          updated_at: string
+          user_agent: string
+          value: string
+        }
+        Insert: {
+          created_at?: string
+          directive: string
+          environment?: string
+          id?: string
+          is_active?: boolean
+          sort_order?: number
+          tenant_id?: string | null
+          updated_at?: string
+          user_agent?: string
+          value: string
+        }
+        Update: {
+          created_at?: string
+          directive?: string
+          environment?: string
+          id?: string
+          is_active?: boolean
+          sort_order?: number
+          tenant_id?: string | null
+          updated_at?: string
+          user_agent?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      seo_sitemap_partitions: {
+        Row: {
+          content_type: string | null
+          generated_at: string
+          id: string
+          lastmod: string | null
+          name: string
+          part_index: number
+          tenant_id: string | null
+          url_count: number
+          xml: string | null
+        }
+        Insert: {
+          content_type?: string | null
+          generated_at?: string
+          id?: string
+          lastmod?: string | null
+          name: string
+          part_index?: number
+          tenant_id?: string | null
+          url_count?: number
+          xml?: string | null
+        }
+        Update: {
+          content_type?: string | null
+          generated_at?: string
+          id?: string
+          lastmod?: string | null
+          name?: string
+          part_index?: number
+          tenant_id?: string | null
+          url_count?: number
+          xml?: string | null
+        }
+        Relationships: []
+      }
+      seo_templates: {
+        Row: {
+          changefreq: string | null
+          content_type: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description_template: string
+          id: string
+          is_active: boolean
+          keywords_template: string[]
+          locale: string
+          og_type: string
+          priority: number
+          robots: string
+          tenant_id: string | null
+          title_template: string
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          changefreq?: string | null
+          content_type: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description_template: string
+          id?: string
+          is_active?: boolean
+          keywords_template?: string[]
+          locale?: string
+          og_type?: string
+          priority?: number
+          robots?: string
+          tenant_id?: string | null
+          title_template: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          changefreq?: string | null
+          content_type?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description_template?: string
+          id?: string
+          is_active?: boolean
+          keywords_template?: string[]
+          locale?: string
+          og_type?: string
+          priority?: number
+          robots?: string
+          tenant_id?: string | null
+          title_template?: string
+          updated_at?: string
+          version?: number
         }
         Relationships: []
       }
@@ -16012,6 +16613,17 @@ export type Database = {
           tags: string[]
           title: string
           url: string
+        }[]
+      }
+      seo_count_redirect_hit: { Args: { _source: string }; Returns: undefined }
+      seo_health_snapshot: { Args: never; Returns: Json }
+      seo_is_editor: { Args: never; Returns: boolean }
+      seo_resolve_redirect: {
+        Args: { _path: string }
+        Returns: {
+          hops: number
+          status_code: number
+          target_path: string
         }[]
       }
       show_limit: { Args: never; Returns: number }
