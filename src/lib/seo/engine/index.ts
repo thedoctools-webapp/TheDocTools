@@ -205,7 +205,7 @@ export async function upsertSeoDocument(bundle: SeoBundle, extras?: { variables?
   };
   const { error } = await supabase
     .from("seo_documents")
-    .upsert(payload, { onConflict: "content_type,entity_id,locale,tenant_id" });
+    .upsert([payload], { onConflict: "content_type,entity_id,locale,tenant_id" });
   if (error) throw error;
 }
 
