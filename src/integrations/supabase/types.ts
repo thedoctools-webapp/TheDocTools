@@ -4906,6 +4906,2084 @@ export type Database = {
           },
         ]
       }
+      cs_agents: {
+        Row: {
+          availability: string
+          created_at: string
+          display_name: string | null
+          id: string
+          is_active: boolean
+          languages: string[]
+          last_seen_at: string | null
+          max_concurrent_chats: number
+          max_concurrent_tickets: number
+          skills: string[]
+          team_id: string | null
+          tenant_id: string | null
+          timezone: string
+          updated_at: string
+          user_id: string
+          working_hours: Json
+        }
+        Insert: {
+          availability?: string
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          is_active?: boolean
+          languages?: string[]
+          last_seen_at?: string | null
+          max_concurrent_chats?: number
+          max_concurrent_tickets?: number
+          skills?: string[]
+          team_id?: string | null
+          tenant_id?: string | null
+          timezone?: string
+          updated_at?: string
+          user_id: string
+          working_hours?: Json
+        }
+        Update: {
+          availability?: string
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          is_active?: boolean
+          languages?: string[]
+          last_seen_at?: string | null
+          max_concurrent_chats?: number
+          max_concurrent_tickets?: number
+          skills?: string[]
+          team_id?: string | null
+          tenant_id?: string | null
+          timezone?: string
+          updated_at?: string
+          user_id?: string
+          working_hours?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_agents_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "cs_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_automation_runs: {
+        Row: {
+          actions_applied: Json
+          automation_id: string
+          created_at: string
+          duration_ms: number | null
+          error: string | null
+          id: string
+          status: string
+          ticket_id: string | null
+        }
+        Insert: {
+          actions_applied?: Json
+          automation_id: string
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          id?: string
+          status?: string
+          ticket_id?: string | null
+        }
+        Update: {
+          actions_applied?: Json
+          automation_id?: string
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          id?: string
+          status?: string
+          ticket_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_automation_runs_automation_id_fkey"
+            columns: ["automation_id"]
+            isOneToOne: false
+            referencedRelation: "cs_automations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_automation_runs_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_automations: {
+        Row: {
+          actions: Json
+          conditions: Json
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          is_enabled: boolean
+          last_error: string | null
+          last_run_at: string | null
+          name: string
+          position: number
+          tenant_id: string | null
+          trigger_type: string
+          updated_at: string
+        }
+        Insert: {
+          actions?: Json
+          conditions?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_enabled?: boolean
+          last_error?: string | null
+          last_run_at?: string | null
+          name: string
+          position?: number
+          tenant_id?: string | null
+          trigger_type: string
+          updated_at?: string
+        }
+        Update: {
+          actions?: Json
+          conditions?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_enabled?: boolean
+          last_error?: string | null
+          last_run_at?: string | null
+          name?: string
+          position?: number
+          tenant_id?: string | null
+          trigger_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      cs_business_hours: {
+        Row: {
+          created_at: string
+          id: string
+          is_default: boolean
+          name: string
+          schedule: Json
+          tenant_id: string | null
+          timezone: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          name: string
+          schedule?: Json
+          tenant_id?: string | null
+          timezone?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          name?: string
+          schedule?: Json
+          tenant_id?: string | null
+          timezone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      cs_chat_messages: {
+        Row: {
+          attachment_path: string | null
+          author_id: string | null
+          author_type: string
+          body: string
+          chat_id: string
+          created_at: string
+          delivery_status: string
+          id: string
+          metadata: Json
+        }
+        Insert: {
+          attachment_path?: string | null
+          author_id?: string | null
+          author_type?: string
+          body: string
+          chat_id: string
+          created_at?: string
+          delivery_status?: string
+          id?: string
+          metadata?: Json
+        }
+        Update: {
+          attachment_path?: string | null
+          author_id?: string | null
+          author_type?: string
+          body?: string
+          chat_id?: string
+          created_at?: string
+          delivery_status?: string
+          id?: string
+          metadata?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_chat_messages_chat_id_fkey"
+            columns: ["chat_id"]
+            isOneToOne: false
+            referencedRelation: "cs_chats"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_chat_routing_rules: {
+        Row: {
+          conditions: Json
+          created_at: string
+          id: string
+          is_active: boolean
+          language: string | null
+          name: string
+          position: number
+          required_skills: string[]
+          team_id: string | null
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          conditions?: Json
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          language?: string | null
+          name: string
+          position?: number
+          required_skills?: string[]
+          team_id?: string | null
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          conditions?: Json
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          language?: string | null
+          name?: string
+          position?: number
+          required_skills?: string[]
+          team_id?: string | null
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_chat_routing_rules_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "cs_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_chats: {
+        Row: {
+          accepted_at: string | null
+          agent_id: string | null
+          company_id: string | null
+          contact_id: string | null
+          created_at: string
+          customer_id: string | null
+          ended_at: string | null
+          escalated_ticket_id: string | null
+          id: string
+          language: string | null
+          metadata: Json
+          offline: boolean
+          page_url: string | null
+          priority_slug: string
+          queued_at: string
+          status: string
+          team_id: string | null
+          tenant_id: string | null
+          tool_slug: string | null
+          transfer_count: number
+          updated_at: string
+          visitor_id: string | null
+        }
+        Insert: {
+          accepted_at?: string | null
+          agent_id?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          customer_id?: string | null
+          ended_at?: string | null
+          escalated_ticket_id?: string | null
+          id?: string
+          language?: string | null
+          metadata?: Json
+          offline?: boolean
+          page_url?: string | null
+          priority_slug?: string
+          queued_at?: string
+          status?: string
+          team_id?: string | null
+          tenant_id?: string | null
+          tool_slug?: string | null
+          transfer_count?: number
+          updated_at?: string
+          visitor_id?: string | null
+        }
+        Update: {
+          accepted_at?: string | null
+          agent_id?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          customer_id?: string | null
+          ended_at?: string | null
+          escalated_ticket_id?: string | null
+          id?: string
+          language?: string | null
+          metadata?: Json
+          offline?: boolean
+          page_url?: string | null
+          priority_slug?: string
+          queued_at?: string
+          status?: string
+          team_id?: string | null
+          tenant_id?: string | null
+          tool_slug?: string | null
+          transfer_count?: number
+          updated_at?: string
+          visitor_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_chats_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_chats_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_chats_escalated_ticket_id_fkey"
+            columns: ["escalated_ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_chats_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "cs_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_csat_responses: {
+        Row: {
+          agent_id: string | null
+          chat_id: string | null
+          comment: string | null
+          company_id: string | null
+          created_at: string
+          id: string
+          score: number
+          survey_type: string
+          team_id: string | null
+          tenant_id: string | null
+          ticket_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          agent_id?: string | null
+          chat_id?: string | null
+          comment?: string | null
+          company_id?: string | null
+          created_at?: string
+          id?: string
+          score: number
+          survey_type?: string
+          team_id?: string | null
+          tenant_id?: string | null
+          ticket_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          agent_id?: string | null
+          chat_id?: string | null
+          comment?: string | null
+          company_id?: string | null
+          created_at?: string
+          id?: string
+          score?: number
+          survey_type?: string
+          team_id?: string | null
+          tenant_id?: string | null
+          ticket_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_csat_responses_chat_id_fkey"
+            columns: ["chat_id"]
+            isOneToOne: false
+            referencedRelation: "cs_chats"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_csat_responses_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_csat_responses_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "cs_teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_csat_responses_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_escalation_updates: {
+        Row: {
+          author_id: string | null
+          body: string
+          created_at: string
+          escalation_id: string
+          id: string
+          update_type: string
+          visibility: string
+        }
+        Insert: {
+          author_id?: string | null
+          body: string
+          created_at?: string
+          escalation_id: string
+          id?: string
+          update_type?: string
+          visibility?: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          created_at?: string
+          escalation_id?: string
+          id?: string
+          update_type?: string
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_escalation_updates_escalation_id_fkey"
+            columns: ["escalation_id"]
+            isOneToOne: false
+            referencedRelation: "cs_escalations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_escalations: {
+        Row: {
+          acknowledged_at: string | null
+          company_id: string | null
+          created_at: string
+          created_by: string | null
+          escalation_type: string
+          id: string
+          incident_id: string | null
+          owner_id: string | null
+          reason: string
+          resolution: string | null
+          resolved_at: string | null
+          severity: string
+          sla_due_at: string | null
+          status: string
+          team_id: string | null
+          tenant_id: string | null
+          ticket_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          company_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          escalation_type?: string
+          id?: string
+          incident_id?: string | null
+          owner_id?: string | null
+          reason: string
+          resolution?: string | null
+          resolved_at?: string | null
+          severity?: string
+          sla_due_at?: string | null
+          status?: string
+          team_id?: string | null
+          tenant_id?: string | null
+          ticket_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          acknowledged_at?: string | null
+          company_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          escalation_type?: string
+          id?: string
+          incident_id?: string | null
+          owner_id?: string | null
+          reason?: string
+          resolution?: string | null
+          resolved_at?: string | null
+          severity?: string
+          sla_due_at?: string | null
+          status?: string
+          team_id?: string | null
+          tenant_id?: string | null
+          ticket_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_escalations_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_escalations_incident_id_fkey"
+            columns: ["incident_id"]
+            isOneToOne: false
+            referencedRelation: "incidents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_escalations_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "cs_teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_escalations_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_feature_request_comments: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          id: string
+          request_id: string
+          updated_at: string
+          visibility: string
+        }
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          id?: string
+          request_id: string
+          updated_at?: string
+          visibility?: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          request_id?: string
+          updated_at?: string
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_feature_request_comments_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "feature_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_feedback: {
+        Row: {
+          category: string | null
+          comment: string | null
+          company_id: string | null
+          contact_id: string | null
+          created_at: string
+          feature_area: string | null
+          feature_request_id: string | null
+          feedback_type: string
+          id: string
+          metadata: Json
+          rating: number | null
+          sentiment: string | null
+          source: string
+          status: string
+          tenant_id: string | null
+          ticket_id: string | null
+          tool_slug: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          category?: string | null
+          comment?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          feature_area?: string | null
+          feature_request_id?: string | null
+          feedback_type?: string
+          id?: string
+          metadata?: Json
+          rating?: number | null
+          sentiment?: string | null
+          source?: string
+          status?: string
+          tenant_id?: string | null
+          ticket_id?: string | null
+          tool_slug?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          category?: string | null
+          comment?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          feature_area?: string | null
+          feature_request_id?: string | null
+          feedback_type?: string
+          id?: string
+          metadata?: Json
+          rating?: number | null
+          sentiment?: string | null
+          source?: string
+          status?: string
+          tenant_id?: string | null
+          ticket_id?: string | null
+          tool_slug?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_feedback_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_feedback_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_feedback_feature_request_id_fkey"
+            columns: ["feature_request_id"]
+            isOneToOne: false
+            referencedRelation: "feature_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_feedback_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_health_models: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          signals: Json
+          tenant_id: string | null
+          thresholds: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          signals?: Json
+          tenant_id?: string | null
+          thresholds?: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          signals?: Json
+          tenant_id?: string | null
+          thresholds?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      cs_health_scores: {
+        Row: {
+          company_id: string | null
+          computed_at: string
+          created_at: string
+          id: string
+          model_id: string | null
+          previous_score: number | null
+          risk_level: string
+          score: number
+          signal_breakdown: Json
+          status: string
+          subject_type: string
+          tenant_id: string | null
+          trend: string
+          user_id: string | null
+        }
+        Insert: {
+          company_id?: string | null
+          computed_at?: string
+          created_at?: string
+          id?: string
+          model_id?: string | null
+          previous_score?: number | null
+          risk_level?: string
+          score: number
+          signal_breakdown?: Json
+          status?: string
+          subject_type?: string
+          tenant_id?: string | null
+          trend?: string
+          user_id?: string | null
+        }
+        Update: {
+          company_id?: string | null
+          computed_at?: string
+          created_at?: string
+          id?: string
+          model_id?: string | null
+          previous_score?: number | null
+          risk_level?: string
+          score?: number
+          signal_breakdown?: Json
+          status?: string
+          subject_type?: string
+          tenant_id?: string | null
+          trend?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_health_scores_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_health_scores_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "cs_health_models"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_holidays: {
+        Row: {
+          business_hours_id: string
+          created_at: string
+          holiday_date: string
+          id: string
+          name: string
+        }
+        Insert: {
+          business_hours_id: string
+          created_at?: string
+          holiday_date: string
+          id?: string
+          name: string
+        }
+        Update: {
+          business_hours_id?: string
+          created_at?: string
+          holiday_date?: string
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_holidays_business_hours_id_fkey"
+            columns: ["business_hours_id"]
+            isOneToOne: false
+            referencedRelation: "cs_business_hours"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_kb_article_feedback: {
+        Row: {
+          article_id: string | null
+          article_path: string | null
+          article_type: string
+          comment: string | null
+          created_at: string
+          helpful: boolean
+          id: string
+          user_id: string | null
+        }
+        Insert: {
+          article_id?: string | null
+          article_path?: string | null
+          article_type?: string
+          comment?: string | null
+          created_at?: string
+          helpful: boolean
+          id?: string
+          user_id?: string | null
+        }
+        Update: {
+          article_id?: string | null
+          article_path?: string | null
+          article_type?: string
+          comment?: string | null
+          created_at?: string
+          helpful?: boolean
+          id?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      cs_kb_article_views: {
+        Row: {
+          article_id: string | null
+          article_path: string | null
+          article_type: string
+          created_at: string
+          id: string
+          source: string
+          ticket_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          article_id?: string | null
+          article_path?: string | null
+          article_type?: string
+          created_at?: string
+          id?: string
+          source?: string
+          ticket_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          article_id?: string | null
+          article_path?: string | null
+          article_type?: string
+          created_at?: string
+          id?: string
+          source?: string
+          ticket_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_kb_article_views_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_nps_campaigns: {
+        Row: {
+          audience: Json
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          min_days_between_surveys: number
+          name: string
+          question: string
+          tenant_id: string | null
+          trigger_config: Json
+          trigger_type: string
+          updated_at: string
+        }
+        Insert: {
+          audience?: Json
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          min_days_between_surveys?: number
+          name: string
+          question?: string
+          tenant_id?: string | null
+          trigger_config?: Json
+          trigger_type?: string
+          updated_at?: string
+        }
+        Update: {
+          audience?: Json
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          min_days_between_surveys?: number
+          name?: string
+          question?: string
+          tenant_id?: string | null
+          trigger_config?: Json
+          trigger_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      cs_nps_responses: {
+        Row: {
+          campaign_id: string | null
+          classification: string
+          comment: string | null
+          company_id: string | null
+          contact_id: string | null
+          created_at: string
+          id: string
+          score: number
+          segment: string | null
+          tenant_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          campaign_id?: string | null
+          classification?: string
+          comment?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          id?: string
+          score: number
+          segment?: string | null
+          tenant_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          campaign_id?: string | null
+          classification?: string
+          comment?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          id?: string
+          score?: number
+          segment?: string | null
+          tenant_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_nps_responses_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "cs_nps_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_nps_responses_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_nps_responses_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_queues: {
+        Row: {
+          assignment_strategy: string
+          created_at: string
+          deleted_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean
+          is_default: boolean
+          match_rules: Json
+          name: string
+          position: number
+          required_skills: string[]
+          slug: string
+          team_id: string | null
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          assignment_strategy?: string
+          created_at?: string
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          match_rules?: Json
+          name: string
+          position?: number
+          required_skills?: string[]
+          slug: string
+          team_id?: string | null
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          assignment_strategy?: string
+          created_at?: string
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          match_rules?: Json
+          name?: string
+          position?: number
+          required_skills?: string[]
+          slug?: string
+          team_id?: string | null
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_queues_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "cs_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_sla_policies: {
+        Row: {
+          business_hours_id: string | null
+          company_id: string | null
+          created_at: string
+          description: string | null
+          escalate_after_minutes: number | null
+          first_response_minutes: number
+          id: string
+          is_active: boolean
+          name: string
+          next_response_minutes: number | null
+          plan_slug: string | null
+          position: number
+          priority_slug: string | null
+          resolution_minutes: number
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          business_hours_id?: string | null
+          company_id?: string | null
+          created_at?: string
+          description?: string | null
+          escalate_after_minutes?: number | null
+          first_response_minutes?: number
+          id?: string
+          is_active?: boolean
+          name: string
+          next_response_minutes?: number | null
+          plan_slug?: string | null
+          position?: number
+          priority_slug?: string | null
+          resolution_minutes?: number
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          business_hours_id?: string | null
+          company_id?: string | null
+          created_at?: string
+          description?: string | null
+          escalate_after_minutes?: number | null
+          first_response_minutes?: number
+          id?: string
+          is_active?: boolean
+          name?: string
+          next_response_minutes?: number | null
+          plan_slug?: string | null
+          position?: number
+          priority_slug?: string | null
+          resolution_minutes?: number
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_sla_policies_business_hours_id_fkey"
+            columns: ["business_hours_id"]
+            isOneToOne: false
+            referencedRelation: "cs_business_hours"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_sla_policies_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_success_activities: {
+        Row: {
+          activity_type: string
+          company_id: string | null
+          contact_id: string | null
+          created_at: string
+          created_by: string | null
+          crm_activity_id: string | null
+          id: string
+          notes: string | null
+          occurred_at: string
+          outcome: string | null
+          owner_id: string | null
+          plan_id: string | null
+          subject: string
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          activity_type?: string
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          crm_activity_id?: string | null
+          id?: string
+          notes?: string | null
+          occurred_at?: string
+          outcome?: string | null
+          owner_id?: string | null
+          plan_id?: string | null
+          subject: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          activity_type?: string
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          crm_activity_id?: string | null
+          id?: string
+          notes?: string | null
+          occurred_at?: string
+          outcome?: string | null
+          owner_id?: string | null
+          plan_id?: string | null
+          subject?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_success_activities_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_success_activities_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_success_activities_crm_activity_id_fkey"
+            columns: ["crm_activity_id"]
+            isOneToOne: false
+            referencedRelation: "crm_activities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_success_activities_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "cs_success_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_success_milestones: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          description: string | null
+          id: string
+          plan_id: string
+          position: number
+          status: string
+          target_date: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          plan_id: string
+          position?: number
+          status?: string
+          target_date?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          plan_id?: string
+          position?: number
+          status?: string
+          target_date?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_success_milestones_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "cs_success_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_success_plans: {
+        Row: {
+          company_id: string | null
+          contact_id: string | null
+          created_at: string
+          created_by: string | null
+          health_status: string | null
+          id: string
+          name: string
+          objective: string | null
+          outcomes: Json
+          owner_id: string | null
+          progress_pct: number
+          risks: Json
+          start_date: string | null
+          status: string
+          target_date: string | null
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          health_status?: string | null
+          id?: string
+          name: string
+          objective?: string | null
+          outcomes?: Json
+          owner_id?: string | null
+          progress_pct?: number
+          risks?: Json
+          start_date?: string | null
+          status?: string
+          target_date?: string | null
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          health_status?: string | null
+          id?: string
+          name?: string
+          objective?: string | null
+          outcomes?: Json
+          owner_id?: string | null
+          progress_pct?: number
+          risks?: Json
+          start_date?: string | null
+          status?: string
+          target_date?: string | null
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_success_plans_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_success_plans_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_success_tasks: {
+        Row: {
+          company_id: string | null
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          due_date: string | null
+          id: string
+          milestone_id: string | null
+          owner_id: string | null
+          plan_id: string | null
+          priority: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          company_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          milestone_id?: string | null
+          owner_id?: string | null
+          plan_id?: string | null
+          priority?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          milestone_id?: string | null
+          owner_id?: string | null
+          plan_id?: string | null
+          priority?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_success_tasks_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_success_tasks_milestone_id_fkey"
+            columns: ["milestone_id"]
+            isOneToOne: false
+            referencedRelation: "cs_success_milestones"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_success_tasks_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "cs_success_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_teams: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          routing_strategy: string
+          slug: string
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          routing_strategy?: string
+          slug: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          routing_strategy?: string
+          slug?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      cs_ticket_assignments: {
+        Row: {
+          agent_id: string | null
+          assigned_by: string | null
+          created_at: string
+          id: string
+          reason: string | null
+          strategy: string
+          team_id: string | null
+          ticket_id: string
+          unassigned_at: string | null
+        }
+        Insert: {
+          agent_id?: string | null
+          assigned_by?: string | null
+          created_at?: string
+          id?: string
+          reason?: string | null
+          strategy?: string
+          team_id?: string | null
+          ticket_id: string
+          unassigned_at?: string | null
+        }
+        Update: {
+          agent_id?: string | null
+          assigned_by?: string | null
+          created_at?: string
+          id?: string
+          reason?: string | null
+          strategy?: string
+          team_id?: string | null
+          ticket_id?: string
+          unassigned_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_ticket_assignments_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "cs_teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_ticket_assignments_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_ticket_attachments: {
+        Row: {
+          created_at: string
+          file_asset_id: string | null
+          file_name: string
+          id: string
+          message_id: string | null
+          mime_type: string | null
+          size_bytes: number | null
+          storage_path: string | null
+          ticket_id: string
+          uploaded_by: string | null
+          virus_status: string
+          visibility: string
+        }
+        Insert: {
+          created_at?: string
+          file_asset_id?: string | null
+          file_name: string
+          id?: string
+          message_id?: string | null
+          mime_type?: string | null
+          size_bytes?: number | null
+          storage_path?: string | null
+          ticket_id: string
+          uploaded_by?: string | null
+          virus_status?: string
+          visibility?: string
+        }
+        Update: {
+          created_at?: string
+          file_asset_id?: string | null
+          file_name?: string
+          id?: string
+          message_id?: string | null
+          mime_type?: string | null
+          size_bytes?: number | null
+          storage_path?: string | null
+          ticket_id?: string
+          uploaded_by?: string | null
+          virus_status?: string
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_ticket_attachments_file_asset_id_fkey"
+            columns: ["file_asset_id"]
+            isOneToOne: false
+            referencedRelation: "file_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_ticket_attachments_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "cs_ticket_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_ticket_attachments_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_ticket_events: {
+        Row: {
+          actor_id: string | null
+          actor_type: string
+          created_at: string
+          event_type: string
+          id: string
+          payload: Json
+          ticket_id: string
+        }
+        Insert: {
+          actor_id?: string | null
+          actor_type?: string
+          created_at?: string
+          event_type: string
+          id?: string
+          payload?: Json
+          ticket_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          actor_type?: string
+          created_at?: string
+          event_type?: string
+          id?: string
+          payload?: Json
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_ticket_events_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_ticket_links: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          link_type: string
+          target_id: string | null
+          target_ref: string | null
+          target_type: string
+          ticket_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          link_type: string
+          target_id?: string | null
+          target_ref?: string | null
+          target_type: string
+          ticket_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          link_type?: string
+          target_id?: string | null
+          target_ref?: string | null
+          target_type?: string
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_ticket_links_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_ticket_messages: {
+        Row: {
+          ai_generated: boolean
+          author_id: string | null
+          author_type: string
+          body: string
+          body_html: string | null
+          channel: string
+          created_at: string
+          deleted_at: string | null
+          delivery_status: string
+          external_message_id: string | null
+          id: string
+          mentions: string[]
+          metadata: Json
+          ticket_id: string
+          updated_at: string
+          visibility: string
+        }
+        Insert: {
+          ai_generated?: boolean
+          author_id?: string | null
+          author_type?: string
+          body: string
+          body_html?: string | null
+          channel?: string
+          created_at?: string
+          deleted_at?: string | null
+          delivery_status?: string
+          external_message_id?: string | null
+          id?: string
+          mentions?: string[]
+          metadata?: Json
+          ticket_id: string
+          updated_at?: string
+          visibility?: string
+        }
+        Update: {
+          ai_generated?: boolean
+          author_id?: string | null
+          author_type?: string
+          body?: string
+          body_html?: string | null
+          channel?: string
+          created_at?: string
+          deleted_at?: string | null
+          delivery_status?: string
+          external_message_id?: string | null
+          id?: string
+          mentions?: string[]
+          metadata?: Json
+          ticket_id?: string
+          updated_at?: string
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_ticket_messages_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_ticket_priorities: {
+        Row: {
+          color: string | null
+          created_at: string
+          id: string
+          is_active: boolean
+          is_default: boolean
+          label: string
+          slug: string
+          tenant_id: string | null
+          updated_at: string
+          weight: number
+        }
+        Insert: {
+          color?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          label: string
+          slug: string
+          tenant_id?: string | null
+          updated_at?: string
+          weight?: number
+        }
+        Update: {
+          color?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          label?: string
+          slug?: string
+          tenant_id?: string | null
+          updated_at?: string
+          weight?: number
+        }
+        Relationships: []
+      }
+      cs_ticket_statuses: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          is_active: boolean
+          is_default: boolean
+          is_terminal: boolean
+          label: string
+          pauses_sla: boolean
+          position: number
+          slug: string
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          is_terminal?: boolean
+          label: string
+          pauses_sla?: boolean
+          position?: number
+          slug: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          is_terminal?: boolean
+          label?: string
+          pauses_sla?: boolean
+          position?: number
+          slug?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      cs_ticket_watchers: {
+        Row: {
+          created_at: string
+          ticket_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          ticket_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          ticket_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_ticket_watchers_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cs_tickets: {
+        Row: {
+          ai_confidence: number | null
+          ai_intent: string | null
+          ai_sentiment: string | null
+          ai_summary: string | null
+          assignee_id: string | null
+          breach_reason: string | null
+          category: string | null
+          closed_at: string | null
+          company_id: string | null
+          contact_id: string | null
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          first_responded_at: string | null
+          first_response_breached: boolean
+          first_response_due_at: string | null
+          id: string
+          incident_id: string | null
+          last_agent_reply_at: string | null
+          last_customer_reply_at: string | null
+          metadata: Json
+          org_id: string | null
+          parent_ticket_id: string | null
+          priority_slug: string
+          queue_id: string | null
+          reference: number
+          reopened_count: number
+          requester_email: string | null
+          requester_id: string | null
+          requester_name: string | null
+          resolution_breached: boolean
+          resolution_due_at: string | null
+          resolved_at: string | null
+          search_vector: unknown
+          sla_paused_at: string | null
+          sla_paused_ms: number
+          sla_policy_id: string | null
+          source: string
+          source_ref: string | null
+          status_slug: string
+          subject: string
+          tags: string[]
+          team_id: string | null
+          tenant_id: string | null
+          tool_slug: string | null
+          updated_at: string
+        }
+        Insert: {
+          ai_confidence?: number | null
+          ai_intent?: string | null
+          ai_sentiment?: string | null
+          ai_summary?: string | null
+          assignee_id?: string | null
+          breach_reason?: string | null
+          category?: string | null
+          closed_at?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          first_responded_at?: string | null
+          first_response_breached?: boolean
+          first_response_due_at?: string | null
+          id?: string
+          incident_id?: string | null
+          last_agent_reply_at?: string | null
+          last_customer_reply_at?: string | null
+          metadata?: Json
+          org_id?: string | null
+          parent_ticket_id?: string | null
+          priority_slug?: string
+          queue_id?: string | null
+          reference?: number
+          reopened_count?: number
+          requester_email?: string | null
+          requester_id?: string | null
+          requester_name?: string | null
+          resolution_breached?: boolean
+          resolution_due_at?: string | null
+          resolved_at?: string | null
+          search_vector?: unknown
+          sla_paused_at?: string | null
+          sla_paused_ms?: number
+          sla_policy_id?: string | null
+          source?: string
+          source_ref?: string | null
+          status_slug?: string
+          subject: string
+          tags?: string[]
+          team_id?: string | null
+          tenant_id?: string | null
+          tool_slug?: string | null
+          updated_at?: string
+        }
+        Update: {
+          ai_confidence?: number | null
+          ai_intent?: string | null
+          ai_sentiment?: string | null
+          ai_summary?: string | null
+          assignee_id?: string | null
+          breach_reason?: string | null
+          category?: string | null
+          closed_at?: string | null
+          company_id?: string | null
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          first_responded_at?: string | null
+          first_response_breached?: boolean
+          first_response_due_at?: string | null
+          id?: string
+          incident_id?: string | null
+          last_agent_reply_at?: string | null
+          last_customer_reply_at?: string | null
+          metadata?: Json
+          org_id?: string | null
+          parent_ticket_id?: string | null
+          priority_slug?: string
+          queue_id?: string | null
+          reference?: number
+          reopened_count?: number
+          requester_email?: string | null
+          requester_id?: string | null
+          requester_name?: string | null
+          resolution_breached?: boolean
+          resolution_due_at?: string | null
+          resolved_at?: string | null
+          search_vector?: unknown
+          sla_paused_at?: string | null
+          sla_paused_ms?: number
+          sla_policy_id?: string | null
+          source?: string
+          source_ref?: string | null
+          status_slug?: string
+          subject?: string
+          tags?: string[]
+          team_id?: string | null
+          tenant_id?: string | null
+          tool_slug?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cs_tickets_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "crm_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_tickets_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_tickets_incident_id_fkey"
+            columns: ["incident_id"]
+            isOneToOne: false
+            referencedRelation: "incidents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_tickets_parent_ticket_id_fkey"
+            columns: ["parent_ticket_id"]
+            isOneToOne: false
+            referencedRelation: "cs_tickets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_tickets_queue_id_fkey"
+            columns: ["queue_id"]
+            isOneToOne: false
+            referencedRelation: "cs_queues"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_tickets_sla_policy_id_fkey"
+            columns: ["sla_policy_id"]
+            isOneToOne: false
+            referencedRelation: "cs_sla_policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cs_tickets_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "cs_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       department_members: {
         Row: {
           department_id: string
@@ -6675,8 +8753,13 @@ export type Database = {
         Row: {
           author_id: string
           created_at: string
+          customer_impact: number
           description: string
+          duplicate_of: string | null
           id: string
+          priority_slug: string | null
+          product_area: string | null
+          roadmap_state: string
           slug: string
           status: string
           title: string
@@ -6686,8 +8769,13 @@ export type Database = {
         Insert: {
           author_id: string
           created_at?: string
+          customer_impact?: number
           description: string
+          duplicate_of?: string | null
           id?: string
+          priority_slug?: string | null
+          product_area?: string | null
+          roadmap_state?: string
           slug: string
           status?: string
           title: string
@@ -6697,15 +8785,28 @@ export type Database = {
         Update: {
           author_id?: string
           created_at?: string
+          customer_impact?: number
           description?: string
+          duplicate_of?: string | null
           id?: string
+          priority_slug?: string | null
+          product_area?: string | null
+          roadmap_state?: string
           slug?: string
           status?: string
           title?: string
           updated_at?: string
           vote_count?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "feature_requests_duplicate_of_fkey"
+            columns: ["duplicate_of"]
+            isOneToOne: false
+            referencedRelation: "feature_requests"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       features: {
         Row: {
@@ -17208,6 +19309,9 @@ export type Database = {
       }
       crm_is_manager: { Args: never; Returns: boolean }
       crm_is_staff: { Args: never; Returns: boolean }
+      cs_is_admin: { Args: { _user_id: string }; Returns: boolean }
+      cs_is_agent: { Args: { _user_id: string }; Returns: boolean }
+      cs_support_metrics: { Args: { _since?: string }; Returns: Json }
       current_tenant_id: { Args: never; Returns: string }
       db_table_stats: {
         Args: never
