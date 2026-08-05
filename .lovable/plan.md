@@ -1,162 +1,92 @@
+# Enterprise Monitoring Platform + Security Center
 
-# DocTools Backend Implementation Plan
+Two control planes built on the existing backend. A lot of the raw material already exists (error reports, SLO compute, web vitals, audit logs, SIEM push, DLQ, alert webhooks, health endpoints). The gap is that each lives on its own island: separate tables, separate admin screens, no shared service registry, no shared alert engine, no correlation, no posture scoring.
 
-**Status:** Phases 1-4 backend schemas + admin CRUD shipped. Edge functions wired: `send-email`, `track`, `ai-run`, `webhook-dispatch`, `sitemap`, `auth-event`, `stripe-webhook`/`paddle-webhook`. Rollup cron scheduled. **Phase A security hardening COMPLETE:** anon discoverability revoked on ~50 sensitive tables (190 → 149 warnings), internal SECURITY DEFINER helpers locked to service_role, HIBP enabled, rate limiting on every edge function, webhooks require signature verification, send-email gated to admin roles. Next: Phase B (CMS activation).
+This plan builds the two missing centers and re-points the existing pieces at them. Nothing is simulated: every metric, log, and event comes from real traffic already flowing through the app.
 
+## Scope boundaries
 
-Backend on **Lovable Cloud (Supabase Postgres + Edge Functions + Storage) + Resend** for email. Delivered in 4 phases. Each phase ships independently, behind feature flags, with zero changes to existing tool pages so nothing breaks and performance stays fast (indexes, RLS via SECURITY DEFINER, caching, lazy loading).
+| Domain | Owner |
+|---|---|
+| Identity, login, MFA, sessions | existing Auth |
+| Authorization decisions | existing authz engine |
+| Operational health: logs, metrics, traces, uptime, cron, queues | Monitoring Platform (new) |
+| Security intelligence: audit, threat detection, risk, incidents, posture, compliance | Security Center (new) |
+| Perimeter traffic | edge/WAF layer, consumed as events |
 
----
+Neither center owns business data. Both consume events from the existing outbox and event-tracking pipeline.
 
-## Guiding rules (apply to every phase)
+## Reality check on what we can and cannot run
 
-- One migration per logical module, every `public` table gets `GRANT` + RLS + policies in the same migration.
-- All role checks go through `public.has_role()` (already exists). No role columns on profiles.
-- Heavy queries use indexes + materialized views or `tool_usage_daily` rollups, never live `COUNT(*)` on hot pages.
-- Edge Functions for anything that needs a secret, third-party call, or cross-table write (Resend, AI gateway, Stripe/Paddle webhooks, analytics ingestion).
-- Frontend stays code-split per route; admin bundle is lazy-loaded so the landing page TTFB doesn't regress.
-- All admin CRUD uses TanStack Query with `staleTime` so navigation feels instant.
-- No business logic in `supabase/client.ts` or generated types - never edited.
+Honest constraints, stated up front so the plan does not promise things that cannot exist here:
 
----
+- There is no Kubernetes, Docker, Redis, or self-hosted Loki/Prometheus/Grafana in this stack. Those sections become **adapter-shaped**: a normalized ingest contract plus a pluggable source so an external collector can push into it. We do not fabricate cluster metrics.
+- Continuous profiling and true tail sampling need a collector process. We ship the sampling policy model and head/error/latency sampling that the app can honor itself; tail sampling is documented as an external-collector concern.
+- PagerDuty, Slack, Teams routing ship as real outbound channels through the existing webhook platform. Provider credentials are the user's to supply later.
+- Compliance framework mappings ship as controls plus evidence links. No certification claims.
 
-## Phase 1 - Foundation (MVP Enterprise)
+## Phase 1 | Monitoring core
 
-Goal: production-grade backbone. Existing tools keep working untouched.
+**Data model** (small, metadata only, no raw telemetry in Postgres):
+`mon_services` (service registry: name, tier, owner, environment, dependencies), `mon_service_health` (status, version, last ok/fail, consecutive failures), `mon_checks` (probe definitions), `mon_check_runs` (rolling window, auto-pruned), `mon_metric_rollups` (pre-aggregated RED/USE buckets per service per minute/hour), `mon_deployments`, `mon_cron_jobs` + `mon_cron_runs`, `mon_queues` + `mon_workers`, `mon_dependencies` (external provider health).
 
-### 1.1 Auth + RBAC hardening
-- Keep current email/password + Google. Add **password HIBP check** and **Passkeys (WebAuthn)** via Supabase native.
-- Expand `app_role` enum: `super_admin, admin, manager, editor, author, moderator, support, developer, billing_manager, marketing_manager, ai_manager, user, premium_user, enterprise`.
-- New table `permissions` (slug, label, group) and `role_permissions` (role, permission_slug). `has_permission(uid, slug)` SECURITY DEFINER function. RBAC is data-driven, never hardcoded.
-- `user_sessions`, `login_history`, `user_devices` tables fed by an `auth-event` edge function (triggered from `onAuthStateChange` on the client).
-- `audit_logs` table (actor, action, entity, entity_id, diff jsonb, ip, ua) written via `log_audit()` SECURITY DEFINER.
+Raw logs, spans, and high-cardinality metrics stay out: they flow to the existing log drain and are queried by trace/request ID.
 
-### 1.2 Tools + categories CMS (backend-driven)
-Replaces the hardcoded `toolCategories.ts` over time, but the file stays as fallback so nothing breaks.
-- `categories` (slug, name, icon, parent_id, sort_order, status)
-- `tools` (slug, name, category_id, description, seo_title, seo_desc, og_image, tags[], difficulty, status, is_featured, is_popular, is_new, is_ai, is_premium, version, author_id, thumbnail, demo_url, icon, schema_jsonb, faqs jsonb, updated_at)
-- `tool_versions`, `tool_screenshots`, `tool_related` (tool_id, related_tool_id), `tool_ratings`, `tool_faqs`
-- `tool_usage` (already exists) - add `tool_usage_daily` rollup + cron (pg_cron) refresh every 5 min for fast popularity queries.
-- Public read via `anon` (status='published'); writes via `editor`+ roles.
+**Telemetry SDK** (`src/lib/monitoring/otel/`): structured log envelope with the full required field set (trace/span/correlation/request/deployment IDs, service, module, env, version), automatic redaction of secrets and PII, severity levels, and a metrics recorder that batches counters/histograms to a rollup endpoint. Trace and span propagation across the browser to edge-function boundary via `traceparent`.
 
-### 1.3 Blog CMS
-- `blog_posts, blog_categories, blog_tags, blog_post_tags, blog_authors, blog_series, blog_revisions, blog_comments, blog_post_views, blog_post_likes, blog_bookmarks`
-- Scheduled publishing via pg_cron edge function `publish-scheduled-posts`.
-- SEO fields per post; sitemap edge function regenerates `sitemap.xml` on publish.
+**Ingest** (`monitoring-ingest` function): accepts batched logs, metric points, spans, and events. Validates with zod, redacts, dedupes, samples per the active policy, writes rollups, forwards raw signals to the drain.
 
-### 1.4 Documentation CMS
-- `docs_spaces, docs_versions, docs_pages (space_id, version_id, slug, title, body_mdx, order, parent_id), docs_feedback`
-- Full-text search via Postgres `tsvector` + GIN index (no Meilisearch yet - keeps infra simple).
+## Phase 2 | Health, cron, queue, worker monitoring
 
-### 1.5 SEO + Settings + Redirects
-- `site_settings` (key/value jsonb, cached client-side 5 min)
-- `seo_overrides` (path, title, desc, canonical, schema_jsonb)
-- `redirects` (from, to, status_code) consumed by an edge function `seo-redirect` + client `<Router>` guard.
+- `monitoring-health` collector: probes DB, storage, search, auth, and each registered external provider; writes `mon_service_health`; computes healthy / degraded / unhealthy / unknown per service and per dependency.
+- Public `/health`, `/health/live`, `/health/ready` responses that expose status only, never internals.
+- Cron heartbeat contract: every scheduled function reports start and finish. Detector flags missed, delayed, duplicate, long-running, and failed runs against each job's schedule.
+- Queue and worker observability derived from the real execution, workflow, webhook, and outbox queues: depth, waiting, active, failed, retries, dead-letter, stall detection, processing latency, throughput.
 
-### 1.6 Email (Resend)
-- Connect Resend connector (gateway).
-- Tables: `email_templates (slug, subject, mjml, variables jsonb)`, `email_logs`.
-- Edge function `send-email` (validates input with Zod, renders template, posts to Resend gateway, writes `email_logs`).
-- Seed templates: verification, password reset, invoice, welcome.
+## Phase 3 | Alert engine and incidents
 
-### 1.7 Billing scaffolding (provider-agnostic now, Stripe/Paddle later)
-- `plans, plan_features, subscriptions, invoices, coupons, discounts, payment_methods, tax_rates, billing_events`
-- All tools remain free; `subscriptions.status='free'` is the default. Pricing page already says "Free during beta".
-- Webhook edge function stubs `stripe-webhook` and `paddle-webhook` ready to wire.
+One engine, replacing the scattered per-feature alerting.
 
-### 1.8 Analytics (lightweight, fast)
-- `analytics_events` (partitioned monthly by `created_at`) - thin client beacon to `track` edge function (batched, sendBeacon, no blocking).
-- Rollups: `analytics_daily`, `tool_usage_daily`, `top_searches_daily` via pg_cron every 5 min.
-- Admin reads only rollups - never the raw events table - so the dashboard is fast.
+- `mon_alert_rules` (source, condition type: threshold / rate / percentage / duration / absence / anomaly, severity, window, cooldown), `mon_alerts` (fingerprint, dedupe key, group, state, ack, escalation step), `mon_maintenance_windows`, `mon_alert_routes`.
+- Evaluator worker runs on cron against rollups, health, cron, queue, error, and dependency sources. Fingerprint + group + cooldown + maintenance suppression prevents alert storms.
+- Routing by service, team, environment, severity, region through email, Slack, Teams, generic webhook, and PagerDuty-shaped payloads.
+- Alert-to-incident promotion links the triggering alert, logs, traces, metrics window, recent deployments, and error groups onto the existing incident record, then drives assignment, mitigation, resolution, and postmortem.
+- SLO/SLI: SLI definitions per service, target, rolling window, error budget and burn rate, budget-exhaustion alerts. Reuses and extends the existing SLO compute job.
 
-### 1.9 Admin dashboard (core)
-Lazy-loaded bundle. Routes under `/dashboard/admin/*` already protected by `AdminRoute`. Add:
-- Overview (KPIs from rollups)
-- Users + roles + permissions
-- Tools + categories CRUD (drag-and-drop ordering)
-- Blog + docs CRUD with MDX editor
-- SEO + redirects + settings
-- Email templates + logs
-- Audit log viewer
+## Phase 4 | Monitoring console
 
-### 1.10 Performance + safety
-- Add indexes: `tools(slug)`, `tools(category_id, status)`, `blog_posts(slug, status, published_at)`, `audit_logs(created_at desc)`, `analytics_events(created_at, event_name)`.
-- All edge functions: CORS, Zod validation, rate-limit via simple `request_log` table + per-IP counter.
-- Run `supabase--linter` after every migration.
+`/admin/monitoring` with tabs: Overview (service map with health and RED sparklines), Services, RED and USE dashboards, Latency percentiles (p50 to p99.9), Traces (search by trace or request ID with waterfall), Logs (full-text plus service, env, severity, time, trace correlation), Health, Cron, Queues and workers, Deployments (correlated with error and latency deltas), Dependencies, SLOs and error budgets, Alerts and rules, Cost observability (log, metric, trace, and retention volume with sampling and retention controls).
 
----
+The existing AdminSre, AdminPerformance, AdminWebVitals, AdminErrorGroups, AdminErrorInspector, and AdminDlq screens become tabs or deep links here rather than parallel systems.
 
-## Phase 2 - Growth
+## Phase 5 | Security Center core
 
-### 2.1 AI tools infrastructure
-- Default provider: **Lovable AI Gateway** (no extra keys). Optional admin-switchable adapters for OpenAI/Anthropic/Gemini/OpenRouter via secrets added later.
-- Tables: `ai_models, ai_prompts (tool_id, system, user_template, variables, version), ai_runs (user_id, tool_id, model, input, output, tokens_in, tokens_out, cost_credits, status), ai_credits (user_id, balance, lifetime), ai_credit_ledger`
-- Edge function `ai-run` - validates plan/credits, calls gateway, streams response, debits credits, logs.
+**Data model**: `sec_events` (normalized security event model: actor, org, source, IP, device, action, resource, severity, risk score, outcome, correlation and trace IDs, metadata), `sec_rules` (versioned, testable, enable/disable, tenant-aware), `sec_detections`, `sec_risk_scores` (score, level, reasons, evidence), `sec_incidents` + `sec_incident_actions` + `sec_incident_evidence`, `sec_alerts`, `sec_ip_rules` (allow, block, temporary, permanent, automated, with attribution and reversal), `sec_vulnerabilities`, `sec_config_baselines` + drift findings, `sec_posture_snapshots`.
 
-### 2.2 Workspaces (the differentiator)
-- Extend existing `workspaces` + `workspace_members`. Add `projects, project_files, project_runs, project_versions, project_shares`.
-- Storage bucket `project-files` (private, signed URLs).
-- This is where retention comes from.
+Audit integrity: hash-chained append-only audit records with a verifier job, restricted modification, retention and archival, and an admin trail over the audit system itself. Existing `audit_logs` gets the chain and verification layered on rather than replaced.
 
-### 2.3 Community
-- `forum_categories, threads, posts, post_votes, user_reputation, badges, user_badges, follows, bookmarks, feature_requests, feature_request_votes, roadmap_items, bug_reports`
-- Trust-level system via reputation thresholds.
+**SIEM ingest**: one normalizer accepting events from auth, API gateway, edge functions, WAF, database, storage, AI platform, tool engine, billing, and monitoring. Existing `siem-push` and `siem-stream` become sources and sinks of this model.
 
-### 2.4 Favorites + history + notifications
-- `favorites (user_id, tool_id)`, `recent_tools` (already client-side; mirror server-side for cross-device).
-- `notifications (user_id, type, payload, read_at)` + `notification_preferences`.
-- Realtime via Supabase Realtime channel `notifications:{user_id}`.
+## Phase 6 | Detection, correlation, risk, response
 
-### 2.5 Public API + API keys
-- `api_keys (user_id, prefix, hash, scopes, rate_limit, last_used)`, `api_request_logs`.
-- Edge function `api-gateway` validates key (hashed lookup), enforces rate limit (token bucket in Postgres), proxies to internal tool functions.
+- Rule engine evaluating event, threshold, rate, correlation, behavioral, and anomaly rules.
+- Correlation worker for multi-signal chains: repeated failed logins, then success, then new device, then API key creation, then large export produces one high-risk correlated event rather than five noisy ones.
+- Explainable risk engine returning score, level, ranked reasons, and linked evidence. Never a bare number.
+- Detections covering brute force, credential stuffing, account takeover, privilege escalation, unauthorized access, API and rate-limit abuse, bot activity, suspicious downloads and exports, malware, prompt and token abuse, and behavioral anomalies.
+- Playbooks with policy-gated actions: revoke session, revoke API key, block IP, lock account, quarantine file, force MFA, step up auth. Every automated action records rule ID, reason, system actor, timestamp, result, related event, and audit record. Destructive actions are off until explicitly enabled per policy.
 
----
+## Phase 7 | Security console, posture, compliance
 
-## Phase 3 - Business
+`/admin/security` with: Dashboard (security score, active and critical threats, incidents, failed logins, suspicious sessions, MFA adoption, blocked IPs, WAF events, API abuse, vulnerabilities, compliance status), Audit log explorer with integrity verification, Threats and detections, Rules, Risk explorer, Incidents with timeline and evidence, Alerts, IP management, Sessions and devices, MFA policy, File security, AI security, Vulnerabilities, Configuration drift, Compliance controls and evidence, Reports.
 
-- Team workspaces billing (`workspace_subscriptions`, seat counts, SSO config table).
-- Enterprise plans + custom pricing + quotes.
-- Full audit log retention (cold storage to Supabase Storage parquet via weekly cron).
-- Webhooks outbound (`webhooks, webhook_deliveries`) with HMAC signing.
-- **Marketplace foundation**: `marketplace_listings, listing_versions, listing_reviews, listing_installs, developer_payouts`.
-- Stripe Connect (or Paddle) actually wired - chosen at Phase 1.7 -> 3 transition.
+Explainable posture score with per-factor contribution and a change log showing exactly why it moved. Compliance controls mapped to SOC 2, ISO 27001, GDPR, PCI DSS where applicable, and OWASP, each with owner, status, evidence links, risk, review date, and remediation. Scheduled daily, weekly, and monthly report generation.
 
----
+## Phase 8 | Hardening, tests, docs
 
-## Phase 4 - Scale
+- Every new table: RLS with tenant isolation, explicit grants, admin or security-role gating, and sensitive-field filtering so payloads and secrets never reach unauthorized readers.
+- Tests: unit tests for redaction, fingerprinting, sampling, SLO math, business-hours clocks, risk scoring, and hash-chain verification. Integration tests for ingest, health, cron detection, queue stall detection, alert dedupe and escalation, tenant isolation, audit tamper detection, IP blocking, and rate-limit abuse. Playwright coverage for both consoles. k6 load tests for ingest. Chaos scenarios: dependency down, queue flood, cron silence.
+- Docs and ADRs: monitoring and security architecture, logging, metrics, tracing, alerting, SLO, health, cron and queue guides, threat model, SIEM, WAF, IP, MFA, audit, vulnerability, compliance and API security guides, incident-response and DR runbooks, plus production-readiness assessments for both platforms.
 
-- Split heavy modules (AI runs, analytics ingestion) into dedicated edge functions with their own rate limits.
-- Introduce Meilisearch (external) only when Postgres FTS hits limits; until then stay on Postgres for cost + simplicity.
-- White-label: `tenants, tenant_domains, tenant_themes` and tenant-scoped RLS on every table.
-- Developer portal: OpenAPI spec auto-generated from edge function Zod schemas, hosted at `/developers`.
-- Observability: structured logs in every edge function, Sentry frontend, Supabase log drains (when needed).
+## Suggested order
 
----
-
-## Technical notes
-
-- **Stack:** React 18 + Vite + TS (current) + Supabase Postgres + Supabase Edge Functions (Deno) + Supabase Storage + Resend.
-- **RLS pattern:** SECURITY DEFINER helpers (`has_role`, `has_permission`, `is_workspace_member`) so policies never self-reference and avoid recursion.
-- **Migrations order per module:** CREATE TABLE -> GRANT -> ENABLE RLS -> POLICIES -> indexes -> triggers (`updated_at`, audit) -> seed.
-- **Speed safeguards:** rollup tables for all dashboards, partitioning for `analytics_events` and `audit_logs`, `staleTime` on TanStack Query, route-level code splitting for `/dashboard/admin/*`, no new bundle weight on landing/tool pages.
-- **No breaking changes:** existing `toolCategories.ts` stays as fallback; the new `tools`/`categories` tables are read-additive. Tool pages keep current routes and behavior throughout Phase 1.
-
----
-
-## Suggested delivery order (within Phase 1)
-
-1. Auth/RBAC + permissions + audit_logs (1 migration set)
-2. Settings + SEO + redirects + Resend wiring
-3. Tools + categories CMS + rollups + admin CRUD
-4. Blog CMS + admin CRUD + sitemap regen
-5. Docs CMS + FTS search
-6. Analytics ingestion + rollups + admin overview
-7. Billing scaffolding (tables + webhook stubs)
-8. Admin dashboard polish + audit viewer + linter pass
-
-Each step is a self-contained PR-sized change; if any step regresses, it can be reverted without touching the others.
-
----
-
-If you approve, I'll start Phase 1.1 (Auth/RBAC + permissions + audit_logs) first - one migration, one admin screen, zero changes to existing pages.
+Phases 1 to 4 first: monitoring is what makes the security work observable. Then 5 to 7, then 8 across both. Each phase ships working and typecheck-clean; I will report what is real versus adapter-shaped as we go.
