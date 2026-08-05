@@ -11323,6 +11323,806 @@ export type Database = {
           },
         ]
       }
+      mon_check_runs: {
+        Row: {
+          check_id: string
+          details: Json
+          error: string | null
+          id: string
+          latency_ms: number | null
+          ran_at: string
+          status: string
+        }
+        Insert: {
+          check_id: string
+          details?: Json
+          error?: string | null
+          id?: string
+          latency_ms?: number | null
+          ran_at?: string
+          status: string
+        }
+        Update: {
+          check_id?: string
+          details?: Json
+          error?: string | null
+          id?: string
+          latency_ms?: number | null
+          ran_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mon_check_runs_check_id_fkey"
+            columns: ["check_id"]
+            isOneToOne: false
+            referencedRelation: "mon_checks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mon_checks: {
+        Row: {
+          check_type: string
+          config: Json
+          created_at: string
+          degraded_latency_ms: number | null
+          failure_threshold: number
+          id: string
+          interval_seconds: number
+          is_active: boolean
+          is_public: boolean
+          name: string
+          service_id: string | null
+          slug: string
+          target: string | null
+          timeout_ms: number
+          updated_at: string
+        }
+        Insert: {
+          check_type?: string
+          config?: Json
+          created_at?: string
+          degraded_latency_ms?: number | null
+          failure_threshold?: number
+          id?: string
+          interval_seconds?: number
+          is_active?: boolean
+          is_public?: boolean
+          name: string
+          service_id?: string | null
+          slug: string
+          target?: string | null
+          timeout_ms?: number
+          updated_at?: string
+        }
+        Update: {
+          check_type?: string
+          config?: Json
+          created_at?: string
+          degraded_latency_ms?: number | null
+          failure_threshold?: number
+          id?: string
+          interval_seconds?: number
+          is_active?: boolean
+          is_public?: boolean
+          name?: string
+          service_id?: string | null
+          slug?: string
+          target?: string | null
+          timeout_ms?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mon_checks_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "mon_services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mon_cron_jobs: {
+        Row: {
+          consecutive_failures: number
+          created_at: string
+          environment: string
+          expected_interval_seconds: number
+          grace_seconds: number
+          id: string
+          is_active: boolean
+          last_failure_at: string | null
+          last_run_at: string | null
+          last_success_at: string | null
+          max_duration_seconds: number
+          metadata: Json
+          name: string
+          next_expected_at: string | null
+          owner_team: string | null
+          schedule: string
+          service_slug: string | null
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          consecutive_failures?: number
+          created_at?: string
+          environment?: string
+          expected_interval_seconds?: number
+          grace_seconds?: number
+          id?: string
+          is_active?: boolean
+          last_failure_at?: string | null
+          last_run_at?: string | null
+          last_success_at?: string | null
+          max_duration_seconds?: number
+          metadata?: Json
+          name: string
+          next_expected_at?: string | null
+          owner_team?: string | null
+          schedule: string
+          service_slug?: string | null
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          consecutive_failures?: number
+          created_at?: string
+          environment?: string
+          expected_interval_seconds?: number
+          grace_seconds?: number
+          id?: string
+          is_active?: boolean
+          last_failure_at?: string | null
+          last_run_at?: string | null
+          last_success_at?: string | null
+          max_duration_seconds?: number
+          metadata?: Json
+          name?: string
+          next_expected_at?: string | null
+          owner_team?: string | null
+          schedule?: string
+          service_slug?: string | null
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mon_cron_runs: {
+        Row: {
+          anomalies: string[]
+          created_at: string
+          duration_ms: number | null
+          error: string | null
+          execution_id: string | null
+          finished_at: string | null
+          id: string
+          job_id: string
+          metadata: Json
+          retry_count: number
+          started_at: string
+          status: string
+          trace_id: string | null
+        }
+        Insert: {
+          anomalies?: string[]
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          execution_id?: string | null
+          finished_at?: string | null
+          id?: string
+          job_id: string
+          metadata?: Json
+          retry_count?: number
+          started_at?: string
+          status?: string
+          trace_id?: string | null
+        }
+        Update: {
+          anomalies?: string[]
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          execution_id?: string | null
+          finished_at?: string | null
+          id?: string
+          job_id?: string
+          metadata?: Json
+          retry_count?: number
+          started_at?: string
+          status?: string
+          trace_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mon_cron_runs_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "mon_cron_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mon_dependencies: {
+        Row: {
+          availability_pct: number | null
+          category: string
+          created_at: string
+          error_rate: number | null
+          id: string
+          is_active: boolean
+          is_critical: boolean
+          last_checked_at: string | null
+          last_error: string | null
+          latency_ms: number | null
+          metadata: Json
+          name: string
+          probe_url: string | null
+          provider: string | null
+          rate_limit_remaining: number | null
+          rate_limited: boolean
+          slug: string
+          status: string
+          status_page_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          availability_pct?: number | null
+          category?: string
+          created_at?: string
+          error_rate?: number | null
+          id?: string
+          is_active?: boolean
+          is_critical?: boolean
+          last_checked_at?: string | null
+          last_error?: string | null
+          latency_ms?: number | null
+          metadata?: Json
+          name: string
+          probe_url?: string | null
+          provider?: string | null
+          rate_limit_remaining?: number | null
+          rate_limited?: boolean
+          slug: string
+          status?: string
+          status_page_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          availability_pct?: number | null
+          category?: string
+          created_at?: string
+          error_rate?: number | null
+          id?: string
+          is_active?: boolean
+          is_critical?: boolean
+          last_checked_at?: string | null
+          last_error?: string | null
+          latency_ms?: number | null
+          metadata?: Json
+          name?: string
+          probe_url?: string | null
+          provider?: string | null
+          rate_limit_remaining?: number | null
+          rate_limited?: boolean
+          slug?: string
+          status?: string
+          status_page_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mon_deployments: {
+        Row: {
+          commit_sha: string | null
+          created_at: string
+          deployment_ref: string
+          environment: string
+          error_rate_after: number | null
+          error_rate_before: number | null
+          finished_at: string | null
+          id: string
+          metadata: Json
+          notes: string | null
+          p95_after_ms: number | null
+          p95_before_ms: number | null
+          released_by: string | null
+          service_slug: string
+          started_at: string
+          status: string
+          updated_at: string
+          version: string | null
+        }
+        Insert: {
+          commit_sha?: string | null
+          created_at?: string
+          deployment_ref: string
+          environment?: string
+          error_rate_after?: number | null
+          error_rate_before?: number | null
+          finished_at?: string | null
+          id?: string
+          metadata?: Json
+          notes?: string | null
+          p95_after_ms?: number | null
+          p95_before_ms?: number | null
+          released_by?: string | null
+          service_slug: string
+          started_at?: string
+          status?: string
+          updated_at?: string
+          version?: string | null
+        }
+        Update: {
+          commit_sha?: string | null
+          created_at?: string
+          deployment_ref?: string
+          environment?: string
+          error_rate_after?: number | null
+          error_rate_before?: number | null
+          finished_at?: string | null
+          id?: string
+          metadata?: Json
+          notes?: string | null
+          p95_after_ms?: number | null
+          p95_before_ms?: number | null
+          released_by?: string | null
+          service_slug?: string
+          started_at?: string
+          status?: string
+          updated_at?: string
+          version?: string | null
+        }
+        Relationships: []
+      }
+      mon_metric_rollups: {
+        Row: {
+          active_requests: number | null
+          bucket_start: string
+          client_error_count: number
+          created_at: string
+          duration_max_ms: number
+          duration_sum_ms: number
+          environment: string
+          error_count: number
+          extra: Json
+          granularity: string
+          id: string
+          p50_ms: number | null
+          p75_ms: number | null
+          p90_ms: number | null
+          p95_ms: number | null
+          p99_ms: number | null
+          p999_ms: number | null
+          request_count: number
+          route: string | null
+          saturation_pct: number | null
+          service_slug: string
+          updated_at: string
+          utilization_pct: number | null
+        }
+        Insert: {
+          active_requests?: number | null
+          bucket_start: string
+          client_error_count?: number
+          created_at?: string
+          duration_max_ms?: number
+          duration_sum_ms?: number
+          environment?: string
+          error_count?: number
+          extra?: Json
+          granularity?: string
+          id?: string
+          p50_ms?: number | null
+          p75_ms?: number | null
+          p90_ms?: number | null
+          p95_ms?: number | null
+          p99_ms?: number | null
+          p999_ms?: number | null
+          request_count?: number
+          route?: string | null
+          saturation_pct?: number | null
+          service_slug: string
+          updated_at?: string
+          utilization_pct?: number | null
+        }
+        Update: {
+          active_requests?: number | null
+          bucket_start?: string
+          client_error_count?: number
+          created_at?: string
+          duration_max_ms?: number
+          duration_sum_ms?: number
+          environment?: string
+          error_count?: number
+          extra?: Json
+          granularity?: string
+          id?: string
+          p50_ms?: number | null
+          p75_ms?: number | null
+          p90_ms?: number | null
+          p95_ms?: number | null
+          p99_ms?: number | null
+          p999_ms?: number | null
+          request_count?: number
+          route?: string | null
+          saturation_pct?: number | null
+          service_slug?: string
+          updated_at?: string
+          utilization_pct?: number | null
+        }
+        Relationships: []
+      }
+      mon_queues: {
+        Row: {
+          active_count: number
+          completed_count: number
+          congested: boolean
+          created_at: string
+          dead_letter_count: number
+          depth: number
+          depth_critical_threshold: number
+          depth_warn_threshold: number
+          environment: string
+          failed_count: number
+          id: string
+          name: string
+          oldest_waiting_seconds: number | null
+          processing_latency_ms: number | null
+          retry_count: number
+          sampled_at: string
+          service_slug: string | null
+          slug: string
+          source_table: string | null
+          stalled_count: number
+          throughput_per_min: number | null
+          updated_at: string
+          waiting_count: number
+          worker_count: number
+        }
+        Insert: {
+          active_count?: number
+          completed_count?: number
+          congested?: boolean
+          created_at?: string
+          dead_letter_count?: number
+          depth?: number
+          depth_critical_threshold?: number
+          depth_warn_threshold?: number
+          environment?: string
+          failed_count?: number
+          id?: string
+          name: string
+          oldest_waiting_seconds?: number | null
+          processing_latency_ms?: number | null
+          retry_count?: number
+          sampled_at?: string
+          service_slug?: string | null
+          slug: string
+          source_table?: string | null
+          stalled_count?: number
+          throughput_per_min?: number | null
+          updated_at?: string
+          waiting_count?: number
+          worker_count?: number
+        }
+        Update: {
+          active_count?: number
+          completed_count?: number
+          congested?: boolean
+          created_at?: string
+          dead_letter_count?: number
+          depth?: number
+          depth_critical_threshold?: number
+          depth_warn_threshold?: number
+          environment?: string
+          failed_count?: number
+          id?: string
+          name?: string
+          oldest_waiting_seconds?: number | null
+          processing_latency_ms?: number | null
+          retry_count?: number
+          sampled_at?: string
+          service_slug?: string | null
+          slug?: string
+          source_table?: string | null
+          stalled_count?: number
+          throughput_per_min?: number | null
+          updated_at?: string
+          waiting_count?: number
+          worker_count?: number
+        }
+        Relationships: []
+      }
+      mon_sampling_policies: {
+        Row: {
+          created_at: string
+          environment: string
+          error_sample_rate: number
+          head_sample_rate: number
+          id: string
+          is_active: boolean
+          log_min_severity: string
+          metrics_enabled: boolean
+          retention_days: number
+          service_slug: string | null
+          slow_sample_rate: number
+          slow_threshold_ms: number
+          traces_enabled: boolean
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          environment?: string
+          error_sample_rate?: number
+          head_sample_rate?: number
+          id?: string
+          is_active?: boolean
+          log_min_severity?: string
+          metrics_enabled?: boolean
+          retention_days?: number
+          service_slug?: string | null
+          slow_sample_rate?: number
+          slow_threshold_ms?: number
+          traces_enabled?: boolean
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          environment?: string
+          error_sample_rate?: number
+          head_sample_rate?: number
+          id?: string
+          is_active?: boolean
+          log_min_severity?: string
+          metrics_enabled?: boolean
+          retention_days?: number
+          service_slug?: string | null
+          slow_sample_rate?: number
+          slow_threshold_ms?: number
+          traces_enabled?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mon_service_health: {
+        Row: {
+          checked_at: string
+          consecutive_failures: number
+          created_at: string
+          dependency_health: Json
+          environment: string
+          id: string
+          last_failure_at: string | null
+          last_success_at: string | null
+          latency_ms: number | null
+          message: string | null
+          service_id: string
+          status: string
+          updated_at: string
+          version: string | null
+        }
+        Insert: {
+          checked_at?: string
+          consecutive_failures?: number
+          created_at?: string
+          dependency_health?: Json
+          environment?: string
+          id?: string
+          last_failure_at?: string | null
+          last_success_at?: string | null
+          latency_ms?: number | null
+          message?: string | null
+          service_id: string
+          status?: string
+          updated_at?: string
+          version?: string | null
+        }
+        Update: {
+          checked_at?: string
+          consecutive_failures?: number
+          created_at?: string
+          dependency_health?: Json
+          environment?: string
+          id?: string
+          last_failure_at?: string | null
+          last_success_at?: string | null
+          latency_ms?: number | null
+          message?: string | null
+          service_id?: string
+          status?: string
+          updated_at?: string
+          version?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mon_service_health_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "mon_services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mon_services: {
+        Row: {
+          created_at: string
+          depends_on: string[]
+          description: string | null
+          environment: string
+          id: string
+          is_active: boolean
+          is_critical: boolean
+          kind: string
+          metadata: Json
+          name: string
+          owner_team: string | null
+          repo_path: string | null
+          slug: string
+          tags: string[]
+          tier: string
+          updated_at: string
+          version: string | null
+        }
+        Insert: {
+          created_at?: string
+          depends_on?: string[]
+          description?: string | null
+          environment?: string
+          id?: string
+          is_active?: boolean
+          is_critical?: boolean
+          kind?: string
+          metadata?: Json
+          name: string
+          owner_team?: string | null
+          repo_path?: string | null
+          slug: string
+          tags?: string[]
+          tier?: string
+          updated_at?: string
+          version?: string | null
+        }
+        Update: {
+          created_at?: string
+          depends_on?: string[]
+          description?: string | null
+          environment?: string
+          id?: string
+          is_active?: boolean
+          is_critical?: boolean
+          kind?: string
+          metadata?: Json
+          name?: string
+          owner_team?: string | null
+          repo_path?: string | null
+          slug?: string
+          tags?: string[]
+          tier?: string
+          updated_at?: string
+          version?: string | null
+        }
+        Relationships: []
+      }
+      mon_telemetry_volume: {
+        Row: {
+          bytes: number
+          created_at: string
+          day: string
+          dropped_count: number
+          environment: string
+          estimated_cost_usd: number
+          event_count: number
+          id: string
+          query_count: number
+          sampled_out_count: number
+          service_slug: string | null
+          signal: string
+          updated_at: string
+        }
+        Insert: {
+          bytes?: number
+          created_at?: string
+          day: string
+          dropped_count?: number
+          environment?: string
+          estimated_cost_usd?: number
+          event_count?: number
+          id?: string
+          query_count?: number
+          sampled_out_count?: number
+          service_slug?: string | null
+          signal: string
+          updated_at?: string
+        }
+        Update: {
+          bytes?: number
+          created_at?: string
+          day?: string
+          dropped_count?: number
+          environment?: string
+          estimated_cost_usd?: number
+          event_count?: number
+          id?: string
+          query_count?: number
+          sampled_out_count?: number
+          service_slug?: string | null
+          signal?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mon_workers: {
+        Row: {
+          anomalies: string[]
+          avg_job_duration_ms: number | null
+          cpu_pct: number | null
+          created_at: string
+          environment: string
+          id: string
+          jobs_failed: number
+          jobs_processed: number
+          last_heartbeat_at: string | null
+          max_job_duration_ms: number | null
+          memory_mb: number | null
+          metadata: Json
+          name: string
+          queue_slug: string | null
+          restart_count: number
+          service_slug: string | null
+          status: string
+          updated_at: string
+          utilization_pct: number | null
+          worker_key: string
+        }
+        Insert: {
+          anomalies?: string[]
+          avg_job_duration_ms?: number | null
+          cpu_pct?: number | null
+          created_at?: string
+          environment?: string
+          id?: string
+          jobs_failed?: number
+          jobs_processed?: number
+          last_heartbeat_at?: string | null
+          max_job_duration_ms?: number | null
+          memory_mb?: number | null
+          metadata?: Json
+          name: string
+          queue_slug?: string | null
+          restart_count?: number
+          service_slug?: string | null
+          status?: string
+          updated_at?: string
+          utilization_pct?: number | null
+          worker_key: string
+        }
+        Update: {
+          anomalies?: string[]
+          avg_job_duration_ms?: number | null
+          cpu_pct?: number | null
+          created_at?: string
+          environment?: string
+          id?: string
+          jobs_failed?: number
+          jobs_processed?: number
+          last_heartbeat_at?: string | null
+          max_job_duration_ms?: number | null
+          memory_mb?: number | null
+          metadata?: Json
+          name?: string
+          queue_slug?: string | null
+          restart_count?: number
+          service_slug?: string | null
+          status?: string
+          updated_at?: string
+          utilization_pct?: number | null
+          worker_key?: string
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           confirm_token: string
