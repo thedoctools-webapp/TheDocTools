@@ -15796,6 +15796,331 @@ export type Database = {
         }
         Relationships: []
       }
+      sec_audit_chain: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          event_id: string | null
+          hash: string
+          payload: Json
+          prev_hash: string | null
+          seq: number
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          event_id?: string | null
+          hash: string
+          payload?: Json
+          prev_hash?: string | null
+          seq?: number
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          event_id?: string | null
+          hash?: string
+          payload?: Json
+          prev_hash?: string | null
+          seq?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sec_audit_chain_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "sec_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sec_controls: {
+        Row: {
+          control_ref: string
+          created_at: string
+          description: string | null
+          evidence_query: string | null
+          framework: string
+          id: string
+          last_reviewed_at: string | null
+          owner: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          control_ref: string
+          created_at?: string
+          description?: string | null
+          evidence_query?: string | null
+          framework: string
+          id?: string
+          last_reviewed_at?: string | null
+          owner?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          control_ref?: string
+          created_at?: string
+          description?: string | null
+          evidence_query?: string | null
+          framework?: string
+          id?: string
+          last_reviewed_at?: string | null
+          owner?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      sec_detection_rules: {
+        Row: {
+          category: string
+          conditions: Json
+          created_at: string
+          description: string | null
+          enabled: boolean
+          group_by: string
+          id: string
+          match_action: string | null
+          match_category: string | null
+          match_outcome: string | null
+          name: string
+          risk_weight: number
+          severity: Database["public"]["Enums"]["sec_severity"]
+          slug: string
+          threshold: number
+          updated_at: string
+          window_minutes: number
+        }
+        Insert: {
+          category?: string
+          conditions?: Json
+          created_at?: string
+          description?: string | null
+          enabled?: boolean
+          group_by?: string
+          id?: string
+          match_action?: string | null
+          match_category?: string | null
+          match_outcome?: string | null
+          name: string
+          risk_weight?: number
+          severity?: Database["public"]["Enums"]["sec_severity"]
+          slug: string
+          threshold?: number
+          updated_at?: string
+          window_minutes?: number
+        }
+        Update: {
+          category?: string
+          conditions?: Json
+          created_at?: string
+          description?: string | null
+          enabled?: boolean
+          group_by?: string
+          id?: string
+          match_action?: string | null
+          match_category?: string | null
+          match_outcome?: string | null
+          name?: string
+          risk_weight?: number
+          severity?: Database["public"]["Enums"]["sec_severity"]
+          slug?: string
+          threshold?: number
+          updated_at?: string
+          window_minutes?: number
+        }
+        Relationships: []
+      }
+      sec_detections: {
+        Row: {
+          assigned_to: string | null
+          created_at: string
+          dedupe_key: string | null
+          event_count: number
+          evidence: Json
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          resolution_notes: string | null
+          resolved_at: string | null
+          rule_id: string | null
+          rule_slug: string
+          severity: Database["public"]["Enums"]["sec_severity"]
+          status: Database["public"]["Enums"]["sec_status"]
+          subject_id: string | null
+          subject_type: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          event_count?: number
+          evidence?: Json
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          rule_id?: string | null
+          rule_slug: string
+          severity?: Database["public"]["Enums"]["sec_severity"]
+          status?: Database["public"]["Enums"]["sec_status"]
+          subject_id?: string | null
+          subject_type?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          event_count?: number
+          evidence?: Json
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          rule_id?: string | null
+          rule_slug?: string
+          severity?: Database["public"]["Enums"]["sec_severity"]
+          status?: Database["public"]["Enums"]["sec_status"]
+          subject_id?: string | null
+          subject_type?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sec_detections_rule_id_fkey"
+            columns: ["rule_id"]
+            isOneToOne: false
+            referencedRelation: "sec_detection_rules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sec_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          actor_type: string
+          category: string
+          country: string | null
+          created_at: string
+          device_id: string | null
+          environment: string
+          event_key: string | null
+          id: string
+          ip: unknown
+          ip_hash: string | null
+          metadata: Json
+          occurred_at: string
+          outcome: string
+          risk_score: number
+          session_id: string | null
+          severity: Database["public"]["Enums"]["sec_severity"]
+          source: string
+          target_id: string | null
+          target_type: string | null
+          trace_id: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          actor_type?: string
+          category: string
+          country?: string | null
+          created_at?: string
+          device_id?: string | null
+          environment?: string
+          event_key?: string | null
+          id?: string
+          ip?: unknown
+          ip_hash?: string | null
+          metadata?: Json
+          occurred_at?: string
+          outcome?: string
+          risk_score?: number
+          session_id?: string | null
+          severity?: Database["public"]["Enums"]["sec_severity"]
+          source?: string
+          target_id?: string | null
+          target_type?: string | null
+          trace_id?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          actor_type?: string
+          category?: string
+          country?: string | null
+          created_at?: string
+          device_id?: string | null
+          environment?: string
+          event_key?: string | null
+          id?: string
+          ip?: unknown
+          ip_hash?: string | null
+          metadata?: Json
+          occurred_at?: string
+          outcome?: string
+          risk_score?: number
+          session_id?: string | null
+          severity?: Database["public"]["Enums"]["sec_severity"]
+          source?: string
+          target_id?: string | null
+          target_type?: string | null
+          trace_id?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
+      sec_risk_signals: {
+        Row: {
+          decayed_at: string
+          id: string
+          level: Database["public"]["Enums"]["sec_severity"]
+          reasons: Json
+          score: number
+          subject_id: string
+          subject_type: string
+          updated_at: string
+        }
+        Insert: {
+          decayed_at?: string
+          id?: string
+          level?: Database["public"]["Enums"]["sec_severity"]
+          reasons?: Json
+          score?: number
+          subject_id: string
+          subject_type?: string
+          updated_at?: string
+        }
+        Update: {
+          decayed_at?: string
+          id?: string
+          level?: Database["public"]["Enums"]["sec_severity"]
+          reasons?: Json
+          score?: number
+          subject_id?: string
+          subject_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       seo_audits: {
         Row: {
           finished_at: string | null
@@ -21079,6 +21404,22 @@ export type Database = {
           url: string
         }[]
       }
+      sec_append_audit: {
+        Args: {
+          _action: string
+          _actor_id?: string
+          _event_id?: string
+          _payload?: Json
+        }
+        Returns: number
+      }
+      sec_verify_audit_chain: {
+        Args: { _limit?: number }
+        Returns: {
+          broken_seq: number
+          checked: number
+        }[]
+      }
       seo_count_redirect_hit: { Args: { _source: string }; Returns: undefined }
       seo_health_snapshot: { Args: never; Returns: Json }
       seo_is_editor: { Args: never; Returns: boolean }
@@ -21466,6 +21807,13 @@ export type Database = {
         | "changelog_entry"
         | "collection"
         | "developer"
+      sec_severity: "info" | "low" | "medium" | "high" | "critical"
+      sec_status:
+        | "open"
+        | "investigating"
+        | "contained"
+        | "resolved"
+        | "false_positive"
       taxonomy_kind:
         | "tool"
         | "content"
@@ -21769,6 +22117,14 @@ export const Constants = {
         "changelog_entry",
         "collection",
         "developer",
+      ],
+      sec_severity: ["info", "low", "medium", "high", "critical"],
+      sec_status: [
+        "open",
+        "investigating",
+        "contained",
+        "resolved",
+        "false_positive",
       ],
       taxonomy_kind: [
         "tool",
