@@ -11677,6 +11677,192 @@ export type Database = {
         }
         Relationships: []
       }
+      mon_events: {
+        Row: {
+          attributes: Json | null
+          correlation_id: string | null
+          created_at: string
+          environment: string
+          id: string
+          name: string
+          organization_id: string | null
+          request_id: string | null
+          service: string
+          severity: string | null
+          span_id: string | null
+          tenant_id: string | null
+          timestamp: string
+          trace_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          attributes?: Json | null
+          correlation_id?: string | null
+          created_at?: string
+          environment?: string
+          id?: string
+          name: string
+          organization_id?: string | null
+          request_id?: string | null
+          service: string
+          severity?: string | null
+          span_id?: string | null
+          tenant_id?: string | null
+          timestamp?: string
+          trace_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          attributes?: Json | null
+          correlation_id?: string | null
+          created_at?: string
+          environment?: string
+          id?: string
+          name?: string
+          organization_id?: string | null
+          request_id?: string | null
+          service?: string
+          severity?: string | null
+          span_id?: string | null
+          tenant_id?: string | null
+          timestamp?: string
+          trace_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      mon_logs: {
+        Row: {
+          container: string | null
+          correlation_id: string | null
+          created_at: string
+          deployment_id: string | null
+          environment: string
+          error_message: string | null
+          error_name: string | null
+          error_stack: string | null
+          fingerprint: string | null
+          host: string | null
+          id: string
+          log_id: string
+          message: string
+          metadata: Json | null
+          module: string | null
+          organization_id: string | null
+          parent_span_id: string | null
+          process: string | null
+          request_id: string | null
+          service: string
+          severity: string
+          span_id: string | null
+          tenant_id: string | null
+          timestamp: string
+          trace_id: string | null
+          user_id: string | null
+          version: string | null
+        }
+        Insert: {
+          container?: string | null
+          correlation_id?: string | null
+          created_at?: string
+          deployment_id?: string | null
+          environment?: string
+          error_message?: string | null
+          error_name?: string | null
+          error_stack?: string | null
+          fingerprint?: string | null
+          host?: string | null
+          id?: string
+          log_id: string
+          message: string
+          metadata?: Json | null
+          module?: string | null
+          organization_id?: string | null
+          parent_span_id?: string | null
+          process?: string | null
+          request_id?: string | null
+          service: string
+          severity: string
+          span_id?: string | null
+          tenant_id?: string | null
+          timestamp?: string
+          trace_id?: string | null
+          user_id?: string | null
+          version?: string | null
+        }
+        Update: {
+          container?: string | null
+          correlation_id?: string | null
+          created_at?: string
+          deployment_id?: string | null
+          environment?: string
+          error_message?: string | null
+          error_name?: string | null
+          error_stack?: string | null
+          fingerprint?: string | null
+          host?: string | null
+          id?: string
+          log_id?: string
+          message?: string
+          metadata?: Json | null
+          module?: string | null
+          organization_id?: string | null
+          parent_span_id?: string | null
+          process?: string | null
+          request_id?: string | null
+          service?: string
+          severity?: string
+          span_id?: string | null
+          tenant_id?: string | null
+          timestamp?: string
+          trace_id?: string | null
+          user_id?: string | null
+          version?: string | null
+        }
+        Relationships: []
+      }
+      mon_metric_points: {
+        Row: {
+          attributes: Json | null
+          created_at: string
+          environment: string
+          id: string
+          kind: string
+          name: string
+          route: string | null
+          service: string
+          timestamp: string
+          unit: string | null
+          value: number
+        }
+        Insert: {
+          attributes?: Json | null
+          created_at?: string
+          environment?: string
+          id?: string
+          kind: string
+          name: string
+          route?: string | null
+          service: string
+          timestamp?: string
+          unit?: string | null
+          value: number
+        }
+        Update: {
+          attributes?: Json | null
+          created_at?: string
+          environment?: string
+          id?: string
+          kind?: string
+          name?: string
+          route?: string | null
+          service?: string
+          timestamp?: string
+          unit?: string | null
+          value?: number
+        }
+        Relationships: []
+      }
       mon_metric_rollups: {
         Row: {
           active_requests: number | null
@@ -12003,6 +12189,75 @@ export type Database = {
           tier?: string
           updated_at?: string
           version?: string | null
+        }
+        Relationships: []
+      }
+      mon_spans: {
+        Row: {
+          attributes: Json | null
+          correlation_id: string | null
+          created_at: string
+          duration_ms: number
+          end_time: string
+          environment: string
+          id: string
+          kind: string
+          name: string
+          organization_id: string | null
+          parent_span_id: string | null
+          request_id: string | null
+          service: string
+          span_id: string
+          start_time: string
+          status: string
+          status_message: string | null
+          tenant_id: string | null
+          trace_id: string
+          user_id: string | null
+        }
+        Insert: {
+          attributes?: Json | null
+          correlation_id?: string | null
+          created_at?: string
+          duration_ms: number
+          end_time: string
+          environment?: string
+          id?: string
+          kind?: string
+          name: string
+          organization_id?: string | null
+          parent_span_id?: string | null
+          request_id?: string | null
+          service: string
+          span_id: string
+          start_time: string
+          status?: string
+          status_message?: string | null
+          tenant_id?: string | null
+          trace_id: string
+          user_id?: string | null
+        }
+        Update: {
+          attributes?: Json | null
+          correlation_id?: string | null
+          created_at?: string
+          duration_ms?: number
+          end_time?: string
+          environment?: string
+          id?: string
+          kind?: string
+          name?: string
+          organization_id?: string | null
+          parent_span_id?: string | null
+          request_id?: string | null
+          service?: string
+          span_id?: string
+          start_time?: string
+          status?: string
+          status_message?: string | null
+          tenant_id?: string | null
+          trace_id?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -20420,6 +20675,17 @@ export type Database = {
           source_id: string
           source_title: string
         }[]
+      }
+      mon_bump_telemetry_volume: {
+        Args: {
+          _bytes: number
+          _day: string
+          _environment: string
+          _event_count: number
+          _service_slug: string
+          _signal: string
+        }
+        Returns: undefined
       }
       move_node: {
         Args: { _new_parent_id: string; _node_id: string }
