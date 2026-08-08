@@ -12417,6 +12417,1109 @@ export type Database = {
         }
         Relationships: []
       }
+      notif_analytics_daily: {
+        Row: {
+          avg_latency_ms: number
+          bounced: number
+          category: string
+          channel: Database["public"]["Enums"]["notif_channel"]
+          clicked: number
+          created_at: string
+          day: string
+          delivered: number
+          failed: number
+          id: string
+          opened: number
+          provider_slug: string
+          queued: number
+          retried: number
+          sent: number
+          suppressed: number
+        }
+        Insert: {
+          avg_latency_ms?: number
+          bounced?: number
+          category?: string
+          channel: Database["public"]["Enums"]["notif_channel"]
+          clicked?: number
+          created_at?: string
+          day: string
+          delivered?: number
+          failed?: number
+          id?: string
+          opened?: number
+          provider_slug?: string
+          queued?: number
+          retried?: number
+          sent?: number
+          suppressed?: number
+        }
+        Update: {
+          avg_latency_ms?: number
+          bounced?: number
+          category?: string
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          clicked?: number
+          created_at?: string
+          day?: string
+          delivered?: number
+          failed?: number
+          id?: string
+          opened?: number
+          provider_slug?: string
+          queued?: number
+          retried?: number
+          sent?: number
+          suppressed?: number
+        }
+        Relationships: []
+      }
+      notif_batches: {
+        Row: {
+          cadence: string
+          created_at: string
+          id: string
+          item_count: number
+          items: Json
+          sent_at: string | null
+          status: Database["public"]["Enums"]["notif_status"]
+          user_id: string
+          window_end: string
+          window_start: string
+        }
+        Insert: {
+          cadence?: string
+          created_at?: string
+          id?: string
+          item_count?: number
+          items?: Json
+          sent_at?: string | null
+          status?: Database["public"]["Enums"]["notif_status"]
+          user_id: string
+          window_end: string
+          window_start: string
+        }
+        Update: {
+          cadence?: string
+          created_at?: string
+          id?: string
+          item_count?: number
+          items?: Json
+          sent_at?: string | null
+          status?: Database["public"]["Enums"]["notif_status"]
+          user_id?: string
+          window_end?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      notif_campaigns: {
+        Row: {
+          audience: Json
+          category: string
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          scheduled_for: string | null
+          sent_count: number
+          status: Database["public"]["Enums"]["notif_lifecycle"]
+          template_slug: string
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          audience?: Json
+          category?: string
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          scheduled_for?: string | null
+          sent_count?: number
+          status?: Database["public"]["Enums"]["notif_lifecycle"]
+          template_slug: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          audience?: Json
+          category?: string
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          scheduled_for?: string | null
+          sent_count?: number
+          status?: Database["public"]["Enums"]["notif_lifecycle"]
+          template_slug?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      notif_dead_letters: {
+        Row: {
+          attempts: number
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at: string
+          delivery_id: string | null
+          failure_class:
+            | Database["public"]["Enums"]["notif_failure_class"]
+            | null
+          id: string
+          last_error: string | null
+          message_id: string | null
+          payload: Json
+          replayed_at: string | null
+        }
+        Insert: {
+          attempts?: number
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          delivery_id?: string | null
+          failure_class?:
+            | Database["public"]["Enums"]["notif_failure_class"]
+            | null
+          id?: string
+          last_error?: string | null
+          message_id?: string | null
+          payload?: Json
+          replayed_at?: string | null
+        }
+        Update: {
+          attempts?: number
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          delivery_id?: string | null
+          failure_class?:
+            | Database["public"]["Enums"]["notif_failure_class"]
+            | null
+          id?: string
+          last_error?: string | null
+          message_id?: string | null
+          payload?: Json
+          replayed_at?: string | null
+        }
+        Relationships: []
+      }
+      notif_deliveries: {
+        Row: {
+          attempt_count: number
+          bounced_at: string | null
+          channel: Database["public"]["Enums"]["notif_channel"]
+          clicked_at: string | null
+          complained_at: string | null
+          created_at: string
+          delivered_at: string | null
+          destination_hash: string | null
+          failure_class:
+            | Database["public"]["Enums"]["notif_failure_class"]
+            | null
+          failure_reason: string | null
+          id: string
+          latency_ms: number | null
+          message_id: string
+          metadata: Json
+          opened_at: string | null
+          provider_id: string | null
+          provider_message_id: string | null
+          provider_slug: string | null
+          queued_at: string
+          sent_at: string | null
+          status: Database["public"]["Enums"]["notif_status"]
+          tenant_id: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          attempt_count?: number
+          bounced_at?: string | null
+          channel: Database["public"]["Enums"]["notif_channel"]
+          clicked_at?: string | null
+          complained_at?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          destination_hash?: string | null
+          failure_class?:
+            | Database["public"]["Enums"]["notif_failure_class"]
+            | null
+          failure_reason?: string | null
+          id?: string
+          latency_ms?: number | null
+          message_id: string
+          metadata?: Json
+          opened_at?: string | null
+          provider_id?: string | null
+          provider_message_id?: string | null
+          provider_slug?: string | null
+          queued_at?: string
+          sent_at?: string | null
+          status?: Database["public"]["Enums"]["notif_status"]
+          tenant_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          attempt_count?: number
+          bounced_at?: string | null
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          clicked_at?: string | null
+          complained_at?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          destination_hash?: string | null
+          failure_class?:
+            | Database["public"]["Enums"]["notif_failure_class"]
+            | null
+          failure_reason?: string | null
+          id?: string
+          latency_ms?: number | null
+          message_id?: string
+          metadata?: Json
+          opened_at?: string | null
+          provider_id?: string | null
+          provider_message_id?: string | null
+          provider_slug?: string | null
+          queued_at?: string
+          sent_at?: string | null
+          status?: Database["public"]["Enums"]["notif_status"]
+          tenant_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notif_deliveries_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "notif_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notif_deliveries_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "notif_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notif_delivery_attempts: {
+        Row: {
+          attempt_no: number
+          created_at: string
+          delivery_id: string
+          duration_ms: number | null
+          error: string | null
+          failure_class:
+            | Database["public"]["Enums"]["notif_failure_class"]
+            | null
+          http_status: number | null
+          id: string
+          provider_response: Json
+          provider_slug: string | null
+          status: Database["public"]["Enums"]["notif_status"]
+        }
+        Insert: {
+          attempt_no: number
+          created_at?: string
+          delivery_id: string
+          duration_ms?: number | null
+          error?: string | null
+          failure_class?:
+            | Database["public"]["Enums"]["notif_failure_class"]
+            | null
+          http_status?: number | null
+          id?: string
+          provider_response?: Json
+          provider_slug?: string | null
+          status: Database["public"]["Enums"]["notif_status"]
+        }
+        Update: {
+          attempt_no?: number
+          created_at?: string
+          delivery_id?: string
+          duration_ms?: number | null
+          error?: string | null
+          failure_class?:
+            | Database["public"]["Enums"]["notif_failure_class"]
+            | null
+          http_status?: number | null
+          id?: string
+          provider_response?: Json
+          provider_slug?: string | null
+          status?: Database["public"]["Enums"]["notif_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notif_delivery_attempts_delivery_id_fkey"
+            columns: ["delivery_id"]
+            isOneToOne: false
+            referencedRelation: "notif_deliveries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notif_devices: {
+        Row: {
+          app_version: string | null
+          browser: string | null
+          created_at: string
+          endpoint: string | null
+          expires_at: string | null
+          id: string
+          keys: Json | null
+          last_seen_at: string
+          platform: string
+          revoked_at: string | null
+          token: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          app_version?: string | null
+          browser?: string | null
+          created_at?: string
+          endpoint?: string | null
+          expires_at?: string | null
+          id?: string
+          keys?: Json | null
+          last_seen_at?: string
+          platform: string
+          revoked_at?: string | null
+          token: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          app_version?: string | null
+          browser?: string | null
+          created_at?: string
+          endpoint?: string | null
+          expires_at?: string | null
+          id?: string
+          keys?: Json | null
+          last_seen_at?: string
+          platform?: string
+          revoked_at?: string | null
+          token?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notif_inbox: {
+        Row: {
+          actions: Json
+          archived_at: string | null
+          body: string | null
+          category: string
+          created_at: string
+          icon: string | null
+          id: string
+          link: string | null
+          message_id: string | null
+          payload: Json
+          priority: Database["public"]["Enums"]["notif_priority"]
+          read_at: string | null
+          tenant_id: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          actions?: Json
+          archived_at?: string | null
+          body?: string | null
+          category?: string
+          created_at?: string
+          icon?: string | null
+          id?: string
+          link?: string | null
+          message_id?: string | null
+          payload?: Json
+          priority?: Database["public"]["Enums"]["notif_priority"]
+          read_at?: string | null
+          tenant_id?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          actions?: Json
+          archived_at?: string | null
+          body?: string | null
+          category?: string
+          created_at?: string
+          icon?: string | null
+          id?: string
+          link?: string | null
+          message_id?: string | null
+          payload?: Json
+          priority?: Database["public"]["Enums"]["notif_priority"]
+          read_at?: string | null
+          tenant_id?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notif_inbox_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "notif_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notif_messages: {
+        Row: {
+          batch_id: string | null
+          campaign_id: string | null
+          category: string
+          created_at: string
+          dedupe_key: string | null
+          event_id: string | null
+          event_name: string | null
+          id: string
+          locale: string
+          organization_id: string | null
+          priority: Database["public"]["Enums"]["notif_priority"]
+          rule_id: string | null
+          scheduled_for: string
+          status: Database["public"]["Enums"]["notif_status"]
+          template_slug: string | null
+          template_version: number | null
+          tenant_id: string | null
+          trace_id: string | null
+          updated_at: string
+          user_id: string | null
+          variables: Json
+        }
+        Insert: {
+          batch_id?: string | null
+          campaign_id?: string | null
+          category?: string
+          created_at?: string
+          dedupe_key?: string | null
+          event_id?: string | null
+          event_name?: string | null
+          id?: string
+          locale?: string
+          organization_id?: string | null
+          priority?: Database["public"]["Enums"]["notif_priority"]
+          rule_id?: string | null
+          scheduled_for?: string
+          status?: Database["public"]["Enums"]["notif_status"]
+          template_slug?: string | null
+          template_version?: number | null
+          tenant_id?: string | null
+          trace_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+          variables?: Json
+        }
+        Update: {
+          batch_id?: string | null
+          campaign_id?: string | null
+          category?: string
+          created_at?: string
+          dedupe_key?: string | null
+          event_id?: string | null
+          event_name?: string | null
+          id?: string
+          locale?: string
+          organization_id?: string | null
+          priority?: Database["public"]["Enums"]["notif_priority"]
+          rule_id?: string | null
+          scheduled_for?: string
+          status?: Database["public"]["Enums"]["notif_status"]
+          template_slug?: string | null
+          template_version?: number | null
+          tenant_id?: string | null
+          trace_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+          variables?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notif_messages_rule_id_fkey"
+            columns: ["rule_id"]
+            isOneToOne: false
+            referencedRelation: "notif_rules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notif_org_policies: {
+        Row: {
+          allowed_channels: Database["public"]["Enums"]["notif_channel"][]
+          approved_providers: string[]
+          blocked_categories: string[]
+          created_at: string
+          id: string
+          mandatory_categories: string[]
+          max_per_user_per_day: number
+          organization_id: string
+          quiet_hours_end: number | null
+          quiet_hours_start: number | null
+          timezone: string
+          updated_at: string
+        }
+        Insert: {
+          allowed_channels?: Database["public"]["Enums"]["notif_channel"][]
+          approved_providers?: string[]
+          blocked_categories?: string[]
+          created_at?: string
+          id?: string
+          mandatory_categories?: string[]
+          max_per_user_per_day?: number
+          organization_id: string
+          quiet_hours_end?: number | null
+          quiet_hours_start?: number | null
+          timezone?: string
+          updated_at?: string
+        }
+        Update: {
+          allowed_channels?: Database["public"]["Enums"]["notif_channel"][]
+          approved_providers?: string[]
+          blocked_categories?: string[]
+          created_at?: string
+          id?: string
+          mandatory_categories?: string[]
+          max_per_user_per_day?: number
+          organization_id?: string
+          quiet_hours_end?: number | null
+          quiet_hours_start?: number | null
+          timezone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      notif_platform_events: {
+        Row: {
+          channel: Database["public"]["Enums"]["notif_channel"] | null
+          created_at: string
+          delivery_id: string | null
+          event_type: string
+          id: string
+          message_id: string | null
+          payload: Json
+          provider_slug: string | null
+          trace_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          channel?: Database["public"]["Enums"]["notif_channel"] | null
+          created_at?: string
+          delivery_id?: string | null
+          event_type: string
+          id?: string
+          message_id?: string | null
+          payload?: Json
+          provider_slug?: string | null
+          trace_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          channel?: Database["public"]["Enums"]["notif_channel"] | null
+          created_at?: string
+          delivery_id?: string | null
+          event_type?: string
+          id?: string
+          message_id?: string | null
+          payload?: Json
+          provider_slug?: string | null
+          trace_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      notif_preferences: {
+        Row: {
+          category: string
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at: string
+          enabled: boolean
+          frequency: string
+          id: string
+          locale: string | null
+          quiet_hours_end: number | null
+          quiet_hours_start: number | null
+          timezone: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          enabled?: boolean
+          frequency?: string
+          id?: string
+          locale?: string | null
+          quiet_hours_end?: number | null
+          quiet_hours_start?: number | null
+          timezone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          enabled?: boolean
+          frequency?: string
+          id?: string
+          locale?: string | null
+          quiet_hours_end?: number | null
+          quiet_hours_start?: number | null
+          timezone?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notif_providers: {
+        Row: {
+          allowed_countries: string[] | null
+          channel: Database["public"]["Enums"]["notif_channel"]
+          config: Json
+          consecutive_failures: number
+          created_at: string
+          display_name: string
+          enabled: boolean
+          failure_count: number
+          health_state: string
+          id: string
+          is_primary: boolean
+          last_error: string | null
+          last_failure_at: string | null
+          last_success_at: string | null
+          max_per_minute: number
+          metadata: Json
+          priority: number
+          secret_env_key: string | null
+          slug: string
+          success_count: number
+          tenant_id: string | null
+          updated_at: string
+          vendor: string
+        }
+        Insert: {
+          allowed_countries?: string[] | null
+          channel: Database["public"]["Enums"]["notif_channel"]
+          config?: Json
+          consecutive_failures?: number
+          created_at?: string
+          display_name: string
+          enabled?: boolean
+          failure_count?: number
+          health_state?: string
+          id?: string
+          is_primary?: boolean
+          last_error?: string | null
+          last_failure_at?: string | null
+          last_success_at?: string | null
+          max_per_minute?: number
+          metadata?: Json
+          priority?: number
+          secret_env_key?: string | null
+          slug: string
+          success_count?: number
+          tenant_id?: string | null
+          updated_at?: string
+          vendor: string
+        }
+        Update: {
+          allowed_countries?: string[] | null
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          config?: Json
+          consecutive_failures?: number
+          created_at?: string
+          display_name?: string
+          enabled?: boolean
+          failure_count?: number
+          health_state?: string
+          id?: string
+          is_primary?: boolean
+          last_error?: string | null
+          last_failure_at?: string | null
+          last_success_at?: string | null
+          max_per_minute?: number
+          metadata?: Json
+          priority?: number
+          secret_env_key?: string | null
+          slug?: string
+          success_count?: number
+          tenant_id?: string | null
+          updated_at?: string
+          vendor?: string
+        }
+        Relationships: []
+      }
+      notif_queue: {
+        Row: {
+          attempts: number
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at: string
+          delivery_id: string | null
+          id: string
+          idempotency_key: string | null
+          last_error: string | null
+          locked_at: string | null
+          locked_by: string | null
+          max_attempts: number
+          message_id: string | null
+          payload: Json
+          priority: Database["public"]["Enums"]["notif_priority"]
+          queue_name: string
+          run_after: string
+          status: string
+          timeout_seconds: number
+          updated_at: string
+        }
+        Insert: {
+          attempts?: number
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          delivery_id?: string | null
+          id?: string
+          idempotency_key?: string | null
+          last_error?: string | null
+          locked_at?: string | null
+          locked_by?: string | null
+          max_attempts?: number
+          message_id?: string | null
+          payload?: Json
+          priority?: Database["public"]["Enums"]["notif_priority"]
+          queue_name?: string
+          run_after?: string
+          status?: string
+          timeout_seconds?: number
+          updated_at?: string
+        }
+        Update: {
+          attempts?: number
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          delivery_id?: string | null
+          id?: string
+          idempotency_key?: string | null
+          last_error?: string | null
+          locked_at?: string | null
+          locked_by?: string | null
+          max_attempts?: number
+          message_id?: string | null
+          payload?: Json
+          priority?: Database["public"]["Enums"]["notif_priority"]
+          queue_name?: string
+          run_after?: string
+          status?: string
+          timeout_seconds?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notif_queue_delivery_id_fkey"
+            columns: ["delivery_id"]
+            isOneToOne: false
+            referencedRelation: "notif_deliveries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notif_queue_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "notif_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notif_rate_counters: {
+        Row: {
+          count: number
+          id: string
+          limit_value: number
+          scope: string
+          scope_key: string
+          window_seconds: number
+          window_start: string
+        }
+        Insert: {
+          count?: number
+          id?: string
+          limit_value?: number
+          scope: string
+          scope_key: string
+          window_seconds?: number
+          window_start: string
+        }
+        Update: {
+          count?: number
+          id?: string
+          limit_value?: number
+          scope?: string
+          scope_key?: string
+          window_seconds?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
+      notif_rules: {
+        Row: {
+          audience: Json
+          batch_window: string | null
+          category: string
+          channels: Database["public"]["Enums"]["notif_channel"][]
+          conditions: Json
+          created_at: string
+          delay_seconds: number
+          enabled: boolean
+          event_name: string
+          id: string
+          mandatory: boolean
+          name: string
+          priority: Database["public"]["Enums"]["notif_priority"]
+          template_slug: string
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          audience?: Json
+          batch_window?: string | null
+          category?: string
+          channels?: Database["public"]["Enums"]["notif_channel"][]
+          conditions?: Json
+          created_at?: string
+          delay_seconds?: number
+          enabled?: boolean
+          event_name: string
+          id?: string
+          mandatory?: boolean
+          name: string
+          priority?: Database["public"]["Enums"]["notif_priority"]
+          template_slug: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          audience?: Json
+          batch_window?: string | null
+          category?: string
+          channels?: Database["public"]["Enums"]["notif_channel"][]
+          conditions?: Json
+          created_at?: string
+          delay_seconds?: number
+          enabled?: boolean
+          event_name?: string
+          id?: string
+          mandatory?: boolean
+          name?: string
+          priority?: Database["public"]["Enums"]["notif_priority"]
+          template_slug?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      notif_schedules: {
+        Row: {
+          audience: Json
+          cadence: string
+          channels: Database["public"]["Enums"]["notif_channel"][]
+          created_at: string
+          cron_expression: string | null
+          enabled: boolean
+          id: string
+          last_run_at: string | null
+          name: string
+          next_run_at: string | null
+          template_slug: string
+          tenant_id: string | null
+          updated_at: string
+          variables: Json
+        }
+        Insert: {
+          audience?: Json
+          cadence?: string
+          channels?: Database["public"]["Enums"]["notif_channel"][]
+          created_at?: string
+          cron_expression?: string | null
+          enabled?: boolean
+          id?: string
+          last_run_at?: string | null
+          name: string
+          next_run_at?: string | null
+          template_slug: string
+          tenant_id?: string | null
+          updated_at?: string
+          variables?: Json
+        }
+        Update: {
+          audience?: Json
+          cadence?: string
+          channels?: Database["public"]["Enums"]["notif_channel"][]
+          created_at?: string
+          cron_expression?: string | null
+          enabled?: boolean
+          id?: string
+          last_run_at?: string | null
+          name?: string
+          next_run_at?: string | null
+          template_slug?: string
+          tenant_id?: string | null
+          updated_at?: string
+          variables?: Json
+        }
+        Relationships: []
+      }
+      notif_suppressions: {
+        Row: {
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at: string
+          destination_hash: string
+          destination_masked: string | null
+          expires_at: string | null
+          id: string
+          reason: string
+          source: string
+        }
+        Insert: {
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          destination_hash: string
+          destination_masked?: string | null
+          expires_at?: string | null
+          id?: string
+          reason: string
+          source?: string
+        }
+        Update: {
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          destination_hash?: string
+          destination_masked?: string | null
+          expires_at?: string | null
+          id?: string
+          reason?: string
+          source?: string
+        }
+        Relationships: []
+      }
+      notif_template_versions: {
+        Row: {
+          author_id: string | null
+          body_html: string | null
+          body_text: string | null
+          changelog: string | null
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at: string
+          id: string
+          locale: string
+          payload: Json
+          published_at: string | null
+          status: Database["public"]["Enums"]["notif_lifecycle"]
+          subject: string | null
+          template_id: string
+          variables: Json
+          version: number
+        }
+        Insert: {
+          author_id?: string | null
+          body_html?: string | null
+          body_text?: string | null
+          changelog?: string | null
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          id?: string
+          locale?: string
+          payload?: Json
+          published_at?: string | null
+          status?: Database["public"]["Enums"]["notif_lifecycle"]
+          subject?: string | null
+          template_id: string
+          variables?: Json
+          version: number
+        }
+        Update: {
+          author_id?: string | null
+          body_html?: string | null
+          body_text?: string | null
+          changelog?: string | null
+          channel?: Database["public"]["Enums"]["notif_channel"]
+          created_at?: string
+          id?: string
+          locale?: string
+          payload?: Json
+          published_at?: string | null
+          status?: Database["public"]["Enums"]["notif_lifecycle"]
+          subject?: string | null
+          template_id?: string
+          variables?: Json
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notif_template_versions_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "notif_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notif_templates: {
+        Row: {
+          category: string
+          channels: Database["public"]["Enums"]["notif_channel"][]
+          created_at: string
+          created_by: string | null
+          current_version: number | null
+          description: string | null
+          id: string
+          name: string
+          slug: string
+          status: Database["public"]["Enums"]["notif_lifecycle"]
+          tenant_id: string | null
+          updated_at: string
+          variables: Json
+        }
+        Insert: {
+          category?: string
+          channels?: Database["public"]["Enums"]["notif_channel"][]
+          created_at?: string
+          created_by?: string | null
+          current_version?: number | null
+          description?: string | null
+          id?: string
+          name: string
+          slug: string
+          status?: Database["public"]["Enums"]["notif_lifecycle"]
+          tenant_id?: string | null
+          updated_at?: string
+          variables?: Json
+        }
+        Update: {
+          category?: string
+          channels?: Database["public"]["Enums"]["notif_channel"][]
+          created_at?: string
+          created_by?: string | null
+          current_version?: number | null
+          description?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          status?: Database["public"]["Enums"]["notif_lifecycle"]
+          tenant_id?: string | null
+          updated_at?: string
+          variables?: Json
+        }
+        Relationships: []
+      }
       notification_digests: {
         Row: {
           created_at: string
@@ -20600,6 +21703,35 @@ export type Database = {
           status: string
         }[]
       }
+      claim_notif_jobs: {
+        Args: { _limit?: number; _worker?: string }
+        Returns: {
+          attempts: number
+          channel: Database["public"]["Enums"]["notif_channel"]
+          created_at: string
+          delivery_id: string | null
+          id: string
+          idempotency_key: string | null
+          last_error: string | null
+          locked_at: string | null
+          locked_by: string | null
+          max_attempts: number
+          message_id: string | null
+          payload: Json
+          priority: Database["public"]["Enums"]["notif_priority"]
+          queue_name: string
+          run_after: string
+          status: string
+          timeout_seconds: number
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "notif_queue"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       claim_outbox_batch: {
         Args: { _limit?: number }
         Returns: {
@@ -21062,6 +22194,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      notif_unread_count: { Args: never; Returns: number }
       page_vitals_daily: {
         Args: { _from?: string; _to?: string }
         Returns: {
@@ -21750,6 +22883,34 @@ export type Database = {
         | "deleted"
       file_virus_status: "pending" | "clean" | "infected" | "error" | "skipped"
       file_visibility: "private" | "workspace" | "public" | "shared"
+      notif_channel:
+        | "email"
+        | "sms"
+        | "push"
+        | "inapp"
+        | "slack"
+        | "discord"
+        | "webhook"
+      notif_failure_class:
+        | "temporary"
+        | "permanent"
+        | "provider"
+        | "rate_limit"
+        | "validation"
+        | "suppressed"
+      notif_lifecycle: "draft" | "published" | "archived"
+      notif_priority: "critical" | "high" | "normal" | "low"
+      notif_status:
+        | "queued"
+        | "processing"
+        | "sent"
+        | "delivered"
+        | "failed"
+        | "retrying"
+        | "cancelled"
+        | "suppressed"
+        | "bounced"
+        | "deferred"
       org_role: "owner" | "editor" | "viewer" | "admin" | "member"
       pay_env: "sandbox" | "live"
       pay_event_state:
@@ -22056,6 +23217,37 @@ export const Constants = {
       ],
       file_virus_status: ["pending", "clean", "infected", "error", "skipped"],
       file_visibility: ["private", "workspace", "public", "shared"],
+      notif_channel: [
+        "email",
+        "sms",
+        "push",
+        "inapp",
+        "slack",
+        "discord",
+        "webhook",
+      ],
+      notif_failure_class: [
+        "temporary",
+        "permanent",
+        "provider",
+        "rate_limit",
+        "validation",
+        "suppressed",
+      ],
+      notif_lifecycle: ["draft", "published", "archived"],
+      notif_priority: ["critical", "high", "normal", "low"],
+      notif_status: [
+        "queued",
+        "processing",
+        "sent",
+        "delivered",
+        "failed",
+        "retrying",
+        "cancelled",
+        "suppressed",
+        "bounced",
+        "deferred",
+      ],
       org_role: ["owner", "editor", "viewer", "admin", "member"],
       pay_env: ["sandbox", "live"],
       pay_event_state: [
