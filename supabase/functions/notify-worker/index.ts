@@ -93,7 +93,8 @@ Deno.serve(async (req) => {
       let attemptNo = attempt;
 
       for (const provider of candidates) {
-        const okProvider = await rateLimitOk(admin, "provider", provider.slug, provider as unknown as number extends never ? 600 : (provider as unknown as { max_per_minute?: number }).max_per_minute ?? 600);
+        const perMinute = (provider as unknown as { max_per_minute?: number }).max_per_minute ?? 600;
+        const okProvider = await rateLimitOk(admin, "provider", provider.slug, perMinute);
         if (!okProvider) continue;
 
         const started = Date.now();
