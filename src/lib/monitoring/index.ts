@@ -62,6 +62,10 @@ export function recordRouteAlert(alert: RouteAlert): void {
     // ignore
   }
   const trace = getTraceId();
+  // Never report telemetry endpoints (that is the reporter itself) and stop
+  // entirely once the breaker has opened | otherwise a backend outage turns
+  // into an unbounded request storm.
+  if (isTelemetryEndpoint(alert.pathname) || telemetryOpen()) return;
   // eslint-disable-next-line no-console
   console.warn(`[monitoring] ${alert.kind}`, { ...alert, traceId: trace });
   // Persist via the existing error reporter so admin observability picks it up.
@@ -70,6 +74,7 @@ export function recordRouteAlert(alert: RouteAlert): void {
     () => {}
   );
 }
+
 
 export function getRecentAlerts(): RouteAlert[] {
   return buffer.slice();
