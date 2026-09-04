@@ -9,6 +9,12 @@
 // on fingerprint | so we upsert and let Postgres increment the count.
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "./analytics";
+import {
+  recordTelemetryFailure,
+  recordTelemetrySuccess,
+  telemetryOpen,
+} from "./monitoring/breaker";
+
 
 let installed = false;
 let lastSignature = "";
