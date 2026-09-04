@@ -9,6 +9,12 @@
 // on fingerprint | so we upsert and let Postgres increment the count.
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "./analytics";
+import {
+  recordTelemetryFailure,
+  recordTelemetrySuccess,
+  telemetryOpen,
+} from "./monitoring/breaker";
+
 
 let installed = false;
 let lastSignature = "";
@@ -38,6 +44,9 @@ async function report(payload: {
   url?: string;
   source?: string;
 }) {
+  // Circuit breaker: once the backend has refused telemetry twice, stop.
+  if (telemetryOpen()) return;
+
   // Dedupe in-memory: same message within 5s counts once.
   const sig = `${payload.source}:${payload.message}`;
   const now = Date.now();
@@ -47,6 +56,7 @@ async function report(payload: {
 
   try {
     trackEvent("client.error", {
+
       message: payload.message.slice(0, 200),
       source: payload.source,
       url: payload.url,
@@ -65,7 +75,7 @@ async function report(payload: {
     // error_reports required UPDATE permission (admins only) and returned
     // 409 to anon/authenticated callers. The RPC merges by fingerprint
     // server-side and increments count.
-    await (supabase as any).rpc("report_client_error", {
+    const { error } = await (supabase as any).rpc("report_client_error", {
       _fingerprint: fingerprint,
       _message: payload.message.slice(0, 500),
       _stack: payload.stack?.slice(0, 5000) ?? null,
@@ -76,9 +86,13 @@ async function report(payload: {
         user_id: data.user?.id ?? null,
       },
     });
+    if (error) recordTelemetryFailure();
+    else recordTelemetrySuccess();
   } catch {
-    // never block on reporting
+    // never block on reporting | but stop trying after repeated failures
+    recordTelemetryFailure();
   }
+
 }
 
 export async function reportError(err: Error, ctx: Record<string, unknown> = {}) {
