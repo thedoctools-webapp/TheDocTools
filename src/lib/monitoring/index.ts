@@ -116,6 +116,9 @@ export function installFetchTracing(): void {
       }
       return res;
     } catch (err) {
+      // Transport-level failure (backend unreachable). Count it toward the
+      // breaker so telemetry gives up instead of retrying forever.
+      recordTelemetryFailure();
       recordRouteAlert({
         kind: "api_error",
         pathname: url,
@@ -123,6 +126,7 @@ export function installFetchTracing(): void {
       });
       throw err;
     }
+
   };
 }
 
