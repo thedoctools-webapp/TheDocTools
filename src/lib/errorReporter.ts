@@ -44,6 +44,9 @@ async function report(payload: {
   url?: string;
   source?: string;
 }) {
+  // Circuit breaker: once the backend has refused telemetry twice, stop.
+  if (telemetryOpen()) return;
+
   // Dedupe in-memory: same message within 5s counts once.
   const sig = `${payload.source}:${payload.message}`;
   const now = Date.now();
@@ -53,6 +56,7 @@ async function report(payload: {
 
   try {
     trackEvent("client.error", {
+
       message: payload.message.slice(0, 200),
       source: payload.source,
       url: payload.url,
