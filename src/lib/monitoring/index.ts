@@ -9,6 +9,8 @@
 // error_reports pipeline, only stitches them together with a consistent id.
 
 import { reportError } from "@/lib/errorReporter";
+import { isTelemetryEndpoint, recordTelemetryFailure, telemetryOpen } from "./breaker";
+
 
 const STORAGE_KEY = "doctools.trace_id";
 
