@@ -7,10 +7,13 @@ import SEOHead from "./SEOHead";
 import ToolAnnouncer from "./ToolAnnouncer";
 import AutoBreadcrumbs from "./navigation/AutoBreadcrumbs";
 import ToolPageContent from "./tool/ToolPageContent";
+import ToolPageSections from "./tool/ToolPageSections";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { trackToolUsage } from "@/lib/trackToolUsage";
 import { useTrackToolOpen } from "@/hooks/useTrackFunnel";
 import { TOOL_MAP } from "@/seo/registry";
+import { getToolContent } from "@/seo/toolContent";
+
 
 interface ToolPageLayoutProps {
   title: string;
