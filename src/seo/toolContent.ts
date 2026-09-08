@@ -179,18 +179,19 @@ const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
   ];
   const middles = shape.fileBased
     ? [
-        `Add ${noun}, adjust the options if you need to, then download the result immediately.`,
-        `Drop ${noun} into the tool, choose your settings, and save the finished file.`,
+        `Add ${noun}, adjust the ${tool.title} options if you need to, then download the result immediately.`,
+        `Drop ${noun} into ${tool.title}, choose your settings, and save the finished file.`,
       ]
     : [
-        `Enter ${noun}, review the live output, then copy or download it.`,
-        `Paste ${noun}, tweak the options, and take the result with one click.`,
+        `Enter ${noun}, review the live ${tool.title} output, then copy or download it.`,
+        `Paste ${noun} into ${tool.title}, tweak the options, and take the result with one click.`,
       ];
   const closers = [
-    `Everything runs locally on your device, so nothing is uploaded to a server.`,
-    `All processing happens in your own browser, so your data never leaves your device.`,
-    `The work happens on your device only, so no file or text is ever uploaded.`,
+    `${tool.title} runs locally on your device, so nothing is uploaded to a server.`,
+    `${tool.title} processes everything in your own browser, so your data never leaves your device.`,
+    `${tool.title} works on your device only, so no file or text is ever uploaded.`,
   ];
+
   return [
     pick(openers, seed),
     pick(middles, seed, 1),
