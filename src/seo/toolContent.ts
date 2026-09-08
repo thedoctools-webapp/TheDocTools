@@ -179,18 +179,19 @@ const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
   ];
   const middles = shape.fileBased
     ? [
-        `Add ${noun}, adjust the options if you need to, then download the result immediately.`,
-        `Drop ${noun} into the tool, choose your settings, and save the finished file.`,
+        `Add ${noun}, adjust the ${tool.title} options if you need to, then download the result immediately.`,
+        `Drop ${noun} into ${tool.title}, choose your settings, and save the finished file.`,
       ]
     : [
-        `Enter ${noun}, review the live output, then copy or download it.`,
-        `Paste ${noun}, tweak the options, and take the result with one click.`,
+        `Enter ${noun}, review the live ${tool.title} output, then copy or download it.`,
+        `Paste ${noun} into ${tool.title}, tweak the options, and take the result with one click.`,
       ];
   const closers = [
-    `Everything runs locally on your device, so nothing is uploaded to a server.`,
-    `All processing happens in your own browser, so your data never leaves your device.`,
-    `The work happens on your device only, so no file or text is ever uploaded.`,
+    `${tool.title} runs locally on your device, so nothing is uploaded to a server.`,
+    `${tool.title} processes everything in your own browser, so your data never leaves your device.`,
+    `${tool.title} works on your device only, so no file or text is ever uploaded.`,
   ];
+
   return [
     pick(openers, seed),
     pick(middles, seed, 1),
@@ -228,9 +229,9 @@ const buildBenefits = (tool: ToolDef, shape: Shape, seed: number): ToolBenefit[]
     seed,
   );
   return [
-    { title: "Private by design", body: `${noun.replace(/^your/, "Your")} stays on your device. ${tool.title} never sends it to a server, so confidential work stays confidential.` },
+    { title: "Private by design", body: `${noun.replace(/^your/, "Your")} stays on your device while ${tool.title} works. ${tool.title} never sends it to a server, so confidential work stays confidential.` },
     { title: "Instant results", body: speed },
-    { title: "No signup, no limits", body: `Use ${tool.title} as many times as you want. No account, no watermark, no paid tier gating the output.` },
+    { title: "No signup, no limits", body: `Use ${tool.title} as many times as you want. ${tool.title} asks for no account, adds no watermark and keeps no paid tier gating the output.` },
     {
       title: shape.fileBased ? "Works offline" : "Works on any device",
       body: shape.fileBased
@@ -238,6 +239,7 @@ const buildBenefits = (tool: ToolDef, shape: Shape, seed: number): ToolBenefit[]
         : `${tool.title} runs in any modern browser on desktop, tablet and phone, with a keyboard-accessible interface throughout.`,
     },
   ];
+
 };
 
 const PERSONA_POOL = [
@@ -270,19 +272,20 @@ const buildPersonas = (tool: ToolDef, shape: Shape, category: string, seed: numb
 
 const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
   if (shape.isConverter && shape.input && shape.output) {
-    return `${tool.title} reads the ${shape.input} structure in your browser, decodes its content into an in-memory representation, then re-encodes that data as ${shape.output}. Because both the decode and the encode step run in WebAssembly on your device, nothing is transmitted and the conversion accuracy does not depend on network conditions.`;
+    return `${tool.title} reads the ${shape.input} structure in your browser, decodes its content into an in-memory representation, then re-encodes that data as ${shape.output}. Both the decode and encode steps of ${tool.title} run on your device, so nothing is transmitted and accuracy never depends on network conditions.`;
   }
   if (shape.isCalculator) {
-    return `${tool.title} applies the standard formula for this calculation to the values you enter and recomputes the result on every keystroke. The maths runs in JavaScript in your browser, so no figure you type is logged, stored or transmitted anywhere.`;
+    return `${tool.title} applies the standard formula for this calculation to the values you enter and recomputes the result on every keystroke. The maths behind ${tool.title} runs in your browser, so no figure you type is logged, stored or transmitted anywhere.`;
   }
   if (shape.isGenerator) {
-    return `${tool.title} builds its output from the parameters you choose using the browser's own APIs, including the cryptographic random source where randomness is required. Because generation is local, the values you produce exist only on your device until you copy or download them.`;
+    return `${tool.title} builds its output from the parameters you choose using the browser's own APIs, including the cryptographic random source where randomness is required. Because ${tool.title} generates locally, the values exist only on your device until you copy or download them.`;
   }
   if (shape.isAnalyzer) {
-    return `${tool.title} parses your input in the browser and walks its structure to collect the measurements shown on screen. Analysis is read-only: the source is held in memory for the length of the session and discarded when you close the tab.`;
+    return `${tool.title} parses your input in the browser and walks its structure to collect the measurements shown on screen. ${tool.title} is read-only: the source is held in memory for the session and discarded when you close the tab.`;
   }
-  return `${tool.title} loads ${inputNoun(tool, shape)} into memory, applies the change you requested to the underlying data rather than to a screenshot of it, and writes a fresh copy for download. The original stays untouched on disk, and every step of the operation happens inside your browser sandbox.`;
+  return `${tool.title} loads ${inputNoun(tool, shape)} into memory, applies the change you requested to the underlying data rather than to a screenshot of it, and writes a fresh copy for download. Your original stays untouched on disk, and every step of ${tool.title} happens inside your browser sandbox.`;
 };
+
 
 const buildFaqs = (tool: ToolDef, shape: Shape, seed: number): ToolFaq[] => {
   const noun = inputNoun(tool, shape);
@@ -334,21 +337,42 @@ const buildTrustPills = (tool: ToolDef, shape: Shape): string[] => {
 
 const buildChecklist = (tool: ToolDef, shape: Shape, seed: number): string[] => {
   const noun = inputNoun(tool, shape);
+  const name = tool.title;
   return [
     `${lower(tool.description.replace(/\.$/, ""))} without installing software`,
-    `${noun.replace(/^your/, "Your")} is processed on your device, never uploaded`,
-    `No account, email address or payment details required`,
-    shape.fileBased ? `Batch-friendly: reuse the tool immediately on the next file` : `Live output that updates as you type`,
-    `Keyboard accessible and screen-reader friendly`,
-    `Free forever, with no watermark on the result`,
+    `${noun.replace(/^your/, "Your")} is processed on your device by ${name}, never uploaded`,
+    `${name} needs no account, email address or payment details`,
+    shape.fileBased
+      ? `${name} is batch-friendly: reuse it immediately on the next file`
+      : `${name} shows live output that updates as you type`,
+    `${name} is keyboard accessible and screen-reader friendly`,
+    `${name} is free forever, with no watermark on the result`,
   ];
 };
+
 
 /* ------------------------------------------------------------------ */
 /* Public API                                                          */
 /* ------------------------------------------------------------------ */
 
 const truncate = (s: string, max: number) => (s.length <= max ? s : s.slice(0, max - 1).trimEnd() + "…");
+
+const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+/**
+ * Curated answers are sometimes shorter than the 40-60 word window the answer
+ * block needs, so top them up with the generated sentences until they fit.
+ */
+const padAnswer = (curated: string, generated: string) => {
+  if (wordCount(curated) >= 40) return curated;
+  let out = curated.trim();
+  for (const sentence of generated.split(/(?<=[.!?])\s+/)) {
+    if (wordCount(out) >= 40) break;
+    if (out.toLowerCase().includes(sentence.trim().toLowerCase())) continue;
+    out = `${out} ${sentence.trim()}`;
+  }
+  return out;
+};
 
 /** Merge curated registry copy over the generated baseline. */
 const mergeRegistry = (base: GeneratedToolContent, reg?: Tool): GeneratedToolContent => {
@@ -357,8 +381,9 @@ const mergeRegistry = (base: GeneratedToolContent, reg?: Tool): GeneratedToolCon
   return {
     ...base,
     h1: reg.h1 || base.h1,
-    answer: reg.answer || base.answer,
+    answer: reg.answer ? padAnswer(reg.answer, base.answer) : base.answer,
     subhead: c?.hero?.subheadline || base.subhead,
+
     eyebrow: c?.hero?.eyebrow || base.eyebrow,
     checklist: c?.hero?.valueProps?.length ? c.hero.valueProps : base.checklist,
     steps: reg.howTo?.length ? reg.howTo.map((s) => ({ title: s.name, text: s.text })) : base.steps,
@@ -390,21 +415,27 @@ export const BUILD_DATE = "2026-09-07";
  */
 export function getToolContent(pathname: string, fallbackTitle?: string, fallbackDescription?: string): GeneratedToolContent | null {
   const path = pathname.replace(/\/$/, "") || "/";
-  const def =
+  const raw =
     byHref[path] ??
     (fallbackTitle
       ? ({ title: fallbackTitle, description: fallbackDescription ?? "", icon: undefined as never, colorClass: "", href: path, tags: [] } as ToolDef)
       : undefined);
-  if (!def) return null;
+  if (!raw) return null;
 
   const slug = path.replace(/^\//, "");
   const category = categoryOf[path] ?? "Tools";
   const seed = hash(slug);
+  // Two catalog entries can share a title (e.g. an image and a PDF variant).
+  // Qualify the name with its category so their pages never read alike.
+  const shared = titleCounts[raw.title.toLowerCase()] > 1;
+  const qualifier = category.replace(/\s*tools?$/i, "").trim();
+  const def: ToolDef = shared && qualifier ? { ...raw, title: `${raw.title} for ${qualifier}` } : raw;
   const shape = detectShape(def, category);
 
   const base: GeneratedToolContent = {
     slug,
     title: def.title,
+
     category,
     eyebrow: category.toUpperCase(),
     h1: truncate(`Free ${def.title} online`, 60),
