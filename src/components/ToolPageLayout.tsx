@@ -115,7 +115,9 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
             </div>
           </div>
           {children}
+          {content && <ToolPageSections content={content} />}
           {registryTool && <ToolPageContent tool={registryTool} />}
+
           <ToolAnnouncer />
         </div>
       </main>
