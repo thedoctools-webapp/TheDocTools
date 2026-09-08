@@ -229,9 +229,9 @@ const buildBenefits = (tool: ToolDef, shape: Shape, seed: number): ToolBenefit[]
     seed,
   );
   return [
-    { title: "Private by design", body: `${noun.replace(/^your/, "Your")} stays on your device. ${tool.title} never sends it to a server, so confidential work stays confidential.` },
+    { title: "Private by design", body: `${noun.replace(/^your/, "Your")} stays on your device while ${tool.title} works. ${tool.title} never sends it to a server, so confidential work stays confidential.` },
     { title: "Instant results", body: speed },
-    { title: "No signup, no limits", body: `Use ${tool.title} as many times as you want. No account, no watermark, no paid tier gating the output.` },
+    { title: "No signup, no limits", body: `Use ${tool.title} as many times as you want. ${tool.title} asks for no account, adds no watermark and keeps no paid tier gating the output.` },
     {
       title: shape.fileBased ? "Works offline" : "Works on any device",
       body: shape.fileBased
@@ -239,6 +239,7 @@ const buildBenefits = (tool: ToolDef, shape: Shape, seed: number): ToolBenefit[]
         : `${tool.title} runs in any modern browser on desktop, tablet and phone, with a keyboard-accessible interface throughout.`,
     },
   ];
+
 };
 
 const PERSONA_POOL = [
@@ -271,19 +272,20 @@ const buildPersonas = (tool: ToolDef, shape: Shape, category: string, seed: numb
 
 const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
   if (shape.isConverter && shape.input && shape.output) {
-    return `${tool.title} reads the ${shape.input} structure in your browser, decodes its content into an in-memory representation, then re-encodes that data as ${shape.output}. Because both the decode and the encode step run in WebAssembly on your device, nothing is transmitted and the conversion accuracy does not depend on network conditions.`;
+    return `${tool.title} reads the ${shape.input} structure in your browser, decodes its content into an in-memory representation, then re-encodes that data as ${shape.output}. Both the decode and encode steps of ${tool.title} run on your device, so nothing is transmitted and accuracy never depends on network conditions.`;
   }
   if (shape.isCalculator) {
-    return `${tool.title} applies the standard formula for this calculation to the values you enter and recomputes the result on every keystroke. The maths runs in JavaScript in your browser, so no figure you type is logged, stored or transmitted anywhere.`;
+    return `${tool.title} applies the standard formula for this calculation to the values you enter and recomputes the result on every keystroke. The maths behind ${tool.title} runs in your browser, so no figure you type is logged, stored or transmitted anywhere.`;
   }
   if (shape.isGenerator) {
-    return `${tool.title} builds its output from the parameters you choose using the browser's own APIs, including the cryptographic random source where randomness is required. Because generation is local, the values you produce exist only on your device until you copy or download them.`;
+    return `${tool.title} builds its output from the parameters you choose using the browser's own APIs, including the cryptographic random source where randomness is required. Because ${tool.title} generates locally, the values exist only on your device until you copy or download them.`;
   }
   if (shape.isAnalyzer) {
-    return `${tool.title} parses your input in the browser and walks its structure to collect the measurements shown on screen. Analysis is read-only: the source is held in memory for the length of the session and discarded when you close the tab.`;
+    return `${tool.title} parses your input in the browser and walks its structure to collect the measurements shown on screen. ${tool.title} is read-only: the source is held in memory for the session and discarded when you close the tab.`;
   }
-  return `${tool.title} loads ${inputNoun(tool, shape)} into memory, applies the change you requested to the underlying data rather than to a screenshot of it, and writes a fresh copy for download. The original stays untouched on disk, and every step of the operation happens inside your browser sandbox.`;
+  return `${tool.title} loads ${inputNoun(tool, shape)} into memory, applies the change you requested to the underlying data rather than to a screenshot of it, and writes a fresh copy for download. Your original stays untouched on disk, and every step of ${tool.title} happens inside your browser sandbox.`;
 };
+
 
 const buildFaqs = (tool: ToolDef, shape: Shape, seed: number): ToolFaq[] => {
   const noun = inputNoun(tool, shape);
