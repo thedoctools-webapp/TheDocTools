@@ -34,6 +34,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
   const cssVar = cssVarFromClass(colorClass);
   const url = `${SITE_ORIGIN}${pathname}`;
   const registryTool = toolId ? TOOL_MAP[toolId] : undefined;
+  const content = getToolContent(pathname, title, description);
 
   useEffect(() => {
     trackToolUsage(title);
@@ -42,16 +43,18 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
   // R8 | funnel tracking (auto-instruments every tool page)
   useTrackToolOpen(title, colorClass);
 
-  // Combined @graph: SoftwareApplication + BreadcrumbList so a single
-  // JSON-LD block feeds every rich-result eligible schema for the page.
+  // Combined @graph: WebApplication + BreadcrumbList (+ FAQPage mirroring the
+  // visible accordion word for word) so one JSON-LD block feeds every
+  // rich-result and AI-answer surface for the page.
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": ["SoftwareApplication", "WebApplication"],
         name: title,
-        description: seo.description,
+        description: content?.metaDescription ?? seo.description,
         applicationCategory: "UtilitiesApplication",
+        browserRequirements: "Requires JavaScript. Runs in any modern browser.",
         operatingSystem: "Any",
         url,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -65,8 +68,21 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
           { "@type": "ListItem", position: 3, name: title, item: url },
         ],
       },
+      ...(content && content.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: content.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
+
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
