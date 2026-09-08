@@ -415,21 +415,27 @@ export const BUILD_DATE = "2026-09-07";
  */
 export function getToolContent(pathname: string, fallbackTitle?: string, fallbackDescription?: string): GeneratedToolContent | null {
   const path = pathname.replace(/\/$/, "") || "/";
-  const def =
+  const raw =
     byHref[path] ??
     (fallbackTitle
       ? ({ title: fallbackTitle, description: fallbackDescription ?? "", icon: undefined as never, colorClass: "", href: path, tags: [] } as ToolDef)
       : undefined);
-  if (!def) return null;
+  if (!raw) return null;
 
   const slug = path.replace(/^\//, "");
   const category = categoryOf[path] ?? "Tools";
   const seed = hash(slug);
+  // Two catalog entries can share a title (e.g. an image and a PDF variant).
+  // Qualify the name with its category so their pages never read alike.
+  const shared = titleCounts[raw.title.toLowerCase()] > 1;
+  const qualifier = category.replace(/\s*tools?$/i, "").trim();
+  const def: ToolDef = shared && qualifier ? { ...raw, title: `${raw.title} for ${qualifier}` } : raw;
   const shape = detectShape(def, category);
 
   const base: GeneratedToolContent = {
     slug,
     title: def.title,
+
     category,
     eyebrow: category.toUpperCase(),
     h1: truncate(`Free ${def.title} online`, 60),
