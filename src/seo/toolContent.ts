@@ -334,15 +334,19 @@ const buildTrustPills = (tool: ToolDef, shape: Shape): string[] => {
 
 const buildChecklist = (tool: ToolDef, shape: Shape, seed: number): string[] => {
   const noun = inputNoun(tool, shape);
+  const name = tool.title;
   return [
     `${lower(tool.description.replace(/\.$/, ""))} without installing software`,
-    `${noun.replace(/^your/, "Your")} is processed on your device, never uploaded`,
-    `No account, email address or payment details required`,
-    shape.fileBased ? `Batch-friendly: reuse the tool immediately on the next file` : `Live output that updates as you type`,
-    `Keyboard accessible and screen-reader friendly`,
-    `Free forever, with no watermark on the result`,
+    `${noun.replace(/^your/, "Your")} is processed on your device by ${name}, never uploaded`,
+    `${name} needs no account, email address or payment details`,
+    shape.fileBased
+      ? `${name} is batch-friendly: reuse it immediately on the next file`
+      : `${name} shows live output that updates as you type`,
+    `${name} is keyboard accessible and screen-reader friendly`,
+    `${name} is free forever, with no watermark on the result`,
   ];
 };
+
 
 /* ------------------------------------------------------------------ */
 /* Public API                                                          */
