@@ -357,6 +357,23 @@ const buildChecklist = (tool: ToolDef, shape: Shape, seed: number): string[] => 
 
 const truncate = (s: string, max: number) => (s.length <= max ? s : s.slice(0, max - 1).trimEnd() + "…");
 
+const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+/**
+ * Curated answers are sometimes shorter than the 40-60 word window the answer
+ * block needs, so top them up with the generated sentences until they fit.
+ */
+const padAnswer = (curated: string, generated: string) => {
+  if (wordCount(curated) >= 40) return curated;
+  let out = curated.trim();
+  for (const sentence of generated.split(/(?<=[.!?])\s+/)) {
+    if (wordCount(out) >= 40) break;
+    if (out.toLowerCase().includes(sentence.trim().toLowerCase())) continue;
+    out = `${out} ${sentence.trim()}`;
+  }
+  return out;
+};
+
 /** Merge curated registry copy over the generated baseline. */
 const mergeRegistry = (base: GeneratedToolContent, reg?: Tool): GeneratedToolContent => {
   if (!reg) return base;
@@ -364,8 +381,9 @@ const mergeRegistry = (base: GeneratedToolContent, reg?: Tool): GeneratedToolCon
   return {
     ...base,
     h1: reg.h1 || base.h1,
-    answer: reg.answer || base.answer,
+    answer: reg.answer ? padAnswer(reg.answer, base.answer) : base.answer,
     subhead: c?.hero?.subheadline || base.subhead,
+
     eyebrow: c?.hero?.eyebrow || base.eyebrow,
     checklist: c?.hero?.valueProps?.length ? c.hero.valueProps : base.checklist,
     steps: reg.howTo?.length ? reg.howTo.map((s) => ({ title: s.name, text: s.text })) : base.steps,
