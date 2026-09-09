@@ -297,7 +297,7 @@ FAQ:
 
 ### JSON to Excel
 URL: https://thedoctools.lovable.app/tools/data/json-to-excel
-JSON to Excel converts JSON arrays or objects into an XLSX workbook with rows, columns, and correct data types. The tool runs in your browser with no upload.
+JSON to Excel converts JSON arrays or objects into an XLSX workbook with rows, columns, and correct data types. Conversion happens locally in the tab, so no data leaves your device.
 
 FAQ:
 - Q: Are nested objects flattened?
