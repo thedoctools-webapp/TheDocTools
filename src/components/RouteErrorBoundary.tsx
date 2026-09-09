@@ -4,6 +4,7 @@
 // observability) and shown as a recoverable UI with a retry action.
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { AlertTriangle, RefreshCw } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 
@@ -11,6 +12,8 @@ interface Props {
   children: ReactNode;
   /** Route or feature name for grouping in analytics. */
   scope?: string;
+  /** Clears a prior route failure after navigation. */
+  resetKey?: string;
 }
 
 interface State {
@@ -37,8 +40,17 @@ export class RouteErrorBoundary extends Component<Props, State> {
     }
   }
 
+  componentDidUpdate(previousProps: Props) {
+    if (this.state.error && previousProps.resetKey !== this.props.resetKey) {
+      this.setState({ error: null });
+    }
+  }
+
   handleRetry = () => {
-    this.setState({ error: null });
+    // A render error often comes from a stale lazy-loaded bundle. Reloading
+    // fetches the current asset graph instead of immediately rendering the
+    // same failed tree again.
+    window.location.reload();
   };
 
   render() {
@@ -66,4 +78,9 @@ export class RouteErrorBoundary extends Component<Props, State> {
   }
 }
 
-export default RouteErrorBoundary;
+const RouteErrorBoundaryWithLocation = (props: Omit<Props, "resetKey">) => {
+  const { pathname, search } = useLocation();
+  return <RouteErrorBoundary {...props} resetKey={`${pathname}${search}`} />;
+};
+
+export default RouteErrorBoundaryWithLocation;

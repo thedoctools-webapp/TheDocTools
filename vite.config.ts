@@ -38,8 +38,7 @@ export default defineConfig(({ mode }) => ({
     dedupe: ["react", "react-dom", "react/jsx-runtime", "scheduler", "use-sync-external-store", "@tanstack/react-query", "@radix-ui/react-navigation-menu", "@radix-ui/react-collapsible"],
   },
   optimizeDeps: {
-    include: ["react", "react-dom", "react/jsx-runtime", "@tanstack/react-query"],
-    exclude: ["tesseract.js"],
+    include: ["react", "react-dom", "react/jsx-runtime", "@tanstack/react-query", "tesseract.js"],
     force: true,
   },
   build: {
