@@ -386,6 +386,16 @@ const padAnswer = (curated: string, generated: string) => {
   return out;
 };
 
+const uniqueFaqs = (faqs: { q: string; a: string }[]) => {
+  const questions = new Set<string>();
+  return faqs.filter((faq) => {
+    const key = faq.q.trim().toLowerCase();
+    if (questions.has(key)) return false;
+    questions.add(key);
+    return true;
+  });
+};
+
 /** Merge curated registry copy over the generated baseline. */
 const mergeRegistry = (base: GeneratedToolContent, reg?: Tool): GeneratedToolContent => {
   if (!reg) return base;
@@ -404,7 +414,9 @@ const mergeRegistry = (base: GeneratedToolContent, reg?: Tool): GeneratedToolCon
       ? c.useCases.slice(0, 3).map((u) => ({ name: u.audience, body: `${u.scenario} Outcome: ${u.outcome}` }))
       : base.personas,
     privacyNote: c?.privacyNote || base.privacyNote,
-    faqs: reg.faqs?.length ? [...reg.faqs.map((f) => ({ q: f.q, a: f.a })), ...(c?.expandedFaqs ?? [])].slice(0, 6) : base.faqs,
+    faqs: reg.faqs?.length
+      ? uniqueFaqs([...reg.faqs.map((f) => ({ q: f.q, a: f.a })), ...(c?.expandedFaqs ?? [])]).slice(0, 6)
+      : base.faqs,
     updatedAt: reg.updatedAt || base.updatedAt,
     metaDescription: reg.description ? truncate(reg.description, 155) : base.metaDescription,
   };

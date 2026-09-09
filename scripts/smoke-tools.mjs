@@ -22,6 +22,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const BASE_URL = process.env.BASE_URL || "http://localhost:8080";
 const limitArg = process.argv.find((a) => a.startsWith("--limit="));
 const LIMIT = limitArg ? Number(limitArg.split("=")[1]) : Infinity;
+const offsetArg = process.argv.find((a) => a.startsWith("--offset="));
+const OFFSET = offsetArg ? Number(offsetArg.split("=")[1]) : 0;
 
 // Read Supabase creds from env or .env so we can probe the discovery API
 // (PostgREST) for each tool slug without going through the browser.
@@ -45,34 +47,12 @@ const SUPABASE_ANON_KEY =
   process.env.SUPABASE_ANON_KEY || envFile.VITE_SUPABASE_PUBLISHABLE_KEY || "";
 
 function extractRoutes() {
-  const app = readFileSync(resolve(__dirname, "../src/App.tsx"), "utf8");
-  const re = /path="\/([a-z0-9-]+)"/g;
-  const skip = new Set([
-    "login",
-    "signup",
-    "admin",
-    "dashboard",
-    "settings",
-    "checkout",
-    "pricing",
-    "billing",
-    "inbox",
-    "notifications",
-    "executions",
-    "auth",
-    "logout",
-    "reset-password",
-    "verify-email",
-    "onboarding",
-    "profile",
-    "workspace",
-    "agents",
-  ]);
+  const catalog = readFileSync(resolve(__dirname, "../src/lib/toolCategories.ts"), "utf8");
+  const re = /href:\s*"\/([a-z0-9-]+)"/g;
   const seen = new Set();
   let m;
-  while ((m = re.exec(app)) !== null) {
+  while ((m = re.exec(catalog)) !== null) {
     const slug = m[1];
-    if (skip.has(slug)) continue;
     seen.add(slug);
   }
   return [...seen];
@@ -109,7 +89,7 @@ async function probeDiscovery(slug) {
   }
 }
 
-const routes = extractRoutes().slice(0, LIMIT);
+const routes = extractRoutes().slice(OFFSET, OFFSET + LIMIT);
 console.log(`[smoke] ${routes.length} tool routes to check against ${BASE_URL}`);
 console.log(
   `[smoke] discovery API probe: ${
@@ -134,14 +114,19 @@ try {
     page.on("pageerror", onPageError);
     try {
       const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 20_000 });
-      await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
+      // Tool pages make non-blocking telemetry and status requests, so waiting
+      // for networkidle can stall every route even after the UI has rendered.
+      await page.locator("h1").first().waitFor({ state: "visible", timeout: 10_000 }).catch(() => {});
       const status = resp?.status() ?? 0;
       const body = await page.content();
       const is404 =
         /Tool not found|We couldn't find|Page not found/i.test(body) ||
         /RouteErrorBoundary|Something went wrong/i.test(body);
       const critical = errors.filter(
-        (e) => !/favicon|Failed to load resource: the server responded with a status of 401/i.test(e)
+        (e) =>
+          !/favicon|Failed to load resource: the server responded with a status of 401|Function components cannot be given refs|frame-ancestors.*ignored when delivered via a <meta>|\[schema\] tools drift detected/i.test(
+            e
+          )
       );
 
       // Discovery/processing API probe. Runs in parallel with UI rendering

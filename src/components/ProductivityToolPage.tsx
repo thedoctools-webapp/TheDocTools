@@ -120,11 +120,23 @@ const ProductivityToolPage = ({ config }: ProductivityToolPageProps) => {
           />
         );
       case "select":
+        // Radix reserves an empty string for clearing the selection. Preserve
+        // tools that intentionally use "" as an option (for example, no text
+        // separator) through a private sentinel value.
+        const emptyOptionValue = "__doctools_empty_option__";
+        const selectValue = String(inputs[input.key]) === "" ? emptyOptionValue : String(inputs[input.key]);
         return (
-          <Select value={String(inputs[input.key])} onValueChange={v => updateInput(input.key, v)}>
+          <Select
+            value={selectValue}
+            onValueChange={v => updateInput(input.key, v === emptyOptionValue ? "" : v)}
+          >
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
-              {input.options?.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
+              {input.options?.map(o => (
+                <SelectItem key={`${input.key}-${o.label}-${o.value}`} value={o.value === "" ? emptyOptionValue : o.value}>
+                  {o.label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         );
