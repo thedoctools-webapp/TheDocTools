@@ -24,6 +24,9 @@ jobs:
       - name: Content audit (hard fails on forbidden phrases / stale gold)
         run: bun scripts/audit-content.ts
 
+      - name: Tool page content audit (twelve-section copy, duplicates)
+        run: bun scripts/audit-tool-content.ts
+
       - name: Glossary parity
         run: bun scripts/audit-glossary.ts
 

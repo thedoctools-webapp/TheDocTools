@@ -87,6 +87,18 @@ const byHref: Record<string, ToolDef> = (() => {
   return map;
 })();
 
+/** How many catalog entries share the exact same title (case-insensitive). */
+const titleCounts: Record<string, number> = (() => {
+  const map: Record<string, number> = {};
+  for (const tool of allTools) {
+    const key = tool.title.toLowerCase();
+    map[key] = (map[key] ?? 0) + 1;
+  }
+  return map;
+})();
+
+
+
 /** Stable non-negative hash so the same tool always gets the same variant. */
 const hash = (s: string) => {
   let h = 2166136261;
