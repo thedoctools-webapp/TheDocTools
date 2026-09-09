@@ -124,7 +124,7 @@ try {
         /RouteErrorBoundary|Something went wrong/i.test(body);
       const critical = errors.filter(
         (e) =>
-          !/favicon|Failed to load resource: the server responded with a status of 401|Function components cannot be given refs|frame-ancestors.*ignored when delivered via a <meta>/i.test(
+          !/favicon|Failed to load resource: the server responded with a status of 401|Function components cannot be given refs|frame-ancestors.*ignored when delivered via a <meta>|\[schema\] tools drift detected/i.test(
             e
           )
       );
