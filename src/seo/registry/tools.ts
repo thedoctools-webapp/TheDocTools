@@ -1245,7 +1245,7 @@ export const TOOLS: Tool[] = [
     name: "JSON to Excel",
     h1: "Convert JSON to Excel online",
     answer:
-      "JSON to Excel converts JSON arrays or objects into an XLSX workbook with rows, columns, and correct data types. The tool runs in your browser with no upload.",
+      "JSON to Excel converts JSON arrays or objects into an XLSX workbook with rows, columns, and correct data types. Conversion happens locally in the tab, so no data leaves your device.",
     description: "Convert JSON to Excel XLSX in your browser. Nested arrays flatten intelligently. No upload.",
     categoryId: "data",
     subcategoryId: "data-convert",
