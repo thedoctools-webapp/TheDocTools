@@ -25,8 +25,7 @@ Deno.serve(async (req) => {
       groups.set(e.event_name, g)
     }
 
-  const denied = requireCronAuth(req, "analytics-rollup", corsHeaders);
-  if (denied) return denied;
+
 
 
     const rows = [...groups.entries()].map(([event_name, g]) => ({
