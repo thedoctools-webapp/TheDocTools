@@ -3,6 +3,7 @@
 // pushes in batches, then advances cursor. Errors are stored on the row.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { serviceClient } from "../_shared/authz.ts";
+import { requireCronAuth } from "../_shared/cronAuth.ts";
 
 type Kind = "splunk_hec" | "datadog" | "elastic";
 type Connector = {
@@ -73,6 +74,10 @@ async function pushOne(c: Connector, rows: any[]): Promise<void> {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  const denied = requireCronAuth(req, "siem-push", corsHeaders);
+  if (denied) return denied;
+
 
   const svc = serviceClient();
   const { data: connectors } = await svc.from("siem_push_connectors")

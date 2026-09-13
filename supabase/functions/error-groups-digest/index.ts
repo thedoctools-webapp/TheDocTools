@@ -3,9 +3,14 @@
 // in-app notification for every admin summarizing the top offenders.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { requireCronAuth } from "../_shared/cronAuth.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  const denied = requireCronAuth(req, "error-groups-digest", corsHeaders);
+  if (denied) return denied;
+
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,

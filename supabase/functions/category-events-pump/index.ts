@@ -4,6 +4,7 @@
 // deliveries stay pending with `last_error` + incremented `attempts`.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { requireCronAuth } from "../_shared/cronAuth.ts";
 
 const BATCH_SIZE = 50;
 const MAX_ATTEMPTS = 5;
@@ -19,6 +20,10 @@ interface EventRow {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  const denied = requireCronAuth(req, "category-events-pump", corsHeaders);
+  if (denied) return denied;
+
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,

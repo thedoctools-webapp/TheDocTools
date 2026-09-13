@@ -2,6 +2,7 @@
 // Executes registered health checks and records results
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { requireCronAuth } from "../_shared/cronAuth.ts";
 
 interface Endpoint {
   id: string;
@@ -17,6 +18,10 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
+
+  const denied = requireCronAuth(req, "tool-health-runner", corsHeaders);
+  if (denied) return denied;
+
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
