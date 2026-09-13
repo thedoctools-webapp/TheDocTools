@@ -4,6 +4,10 @@ import { requireCronAuth } from "../_shared/cronAuth.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+
+  const denied = requireCronAuth(req, "analytics-rollup", corsHeaders)
+  if (denied) return denied
+
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
   try {
     const day = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
