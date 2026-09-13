@@ -3,11 +3,16 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { hashDestination } from "../_shared/notify/security.ts";
+import { requireCronAuth } from "../_shared/cronAuth.ts";
 
 type Task = "digests" | "schedules" | "suppressions" | "analytics" | "replay" | "all";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  const denied = requireCronAuth(req, "notify-maintenance", corsHeaders);
+  if (denied) return denied;
+
   const jsonHeaders = { ...corsHeaders, "Content-Type": "application/json" };
 
   try {

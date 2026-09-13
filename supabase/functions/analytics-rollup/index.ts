@@ -1,5 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { requireCronAuth } from "../_shared/cronAuth.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
@@ -23,6 +24,10 @@ Deno.serve(async (req) => {
       if (e.session_id) g.sessions.add(e.session_id)
       groups.set(e.event_name, g)
     }
+
+  const denied = requireCronAuth(req, "analytics-rollup", corsHeaders);
+  if (denied) return denied;
+
 
     const rows = [...groups.entries()].map(([event_name, g]) => ({
       day, event_name, count: g.count,

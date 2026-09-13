@@ -4,6 +4,7 @@
 // by tenant, top models, and top users.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { requireCronAuth } from "../_shared/cronAuth.ts";
 
 interface RunRow {
   tenant_id: string | null;
@@ -17,6 +18,10 @@ interface RunRow {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  const denied = requireCronAuth(req, "ai-cost-monthly-digest", corsHeaders);
+  if (denied) return denied;
+
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
