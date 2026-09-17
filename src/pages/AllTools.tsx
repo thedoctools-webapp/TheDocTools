@@ -36,6 +36,8 @@ const ACTION_FACETS: Facet[] = [
   { id: "protect", label: "Protect", match: (t) => t.tags.some((x) => ["protect", "unlock", "sign", "redact", "privacy"].includes(x)) },
 ];
 
+type CatalogTool = ToolDef & { pricing?: string | null };
+
 const AllTools = () => {
   const [query, setQuery] = useState("");
   const [activeFileTypes, setActiveFileTypes] = useState<Set<string>>(new Set());
