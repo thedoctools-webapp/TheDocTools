@@ -404,16 +404,34 @@ export default function AdminToolCatalog() {
               )}
               {tools.map((t) => (
                 <tr key={t.id} className="border-t">
-                  <td className="p-3 font-medium">{t.title}</td>
+                  <td className="p-3 font-medium">{t.name ?? t.title}</td>
                   <td className="p-3 text-muted-foreground">{t.slug}</td>
+                  <td className="p-3 text-muted-foreground">{t.category_label ?? "-"}</td>
+                  <td className="p-3">{t.pricing ?? "-"}</td>
                   <td className="p-3">
                     <Badge variant={(lifecycleTone[t.lifecycle_state] as never) ?? "outline"}>{t.lifecycle_state}</Badge>
                   </td>
-                  <td className="p-3">{t.visibility}</td>
                   <td className="p-3">{t.is_published ? "Yes" : "No"}</td>
                   <td className="p-3 text-muted-foreground">{new Date(t.updated_at).toLocaleDateString()}</td>
-                  <td className="p-3 text-right">
+                  <td className="p-3 text-right whitespace-nowrap">
                     <Button size="sm" variant="outline" onClick={() => setEditing(t)}>Manage</Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="ml-2 text-destructive"
+                      disabled={remove.isPending}
+                      onClick={async () => {
+                        if (!window.confirm(`Delete "${t.name ?? t.title}"?`)) return;
+                        try {
+                          await remove.mutateAsync(t.id);
+                          toast.success("Tool deleted");
+                        } catch (e) {
+                          toast.error((e as Error).message);
+                        }
+                      }}
+                    >
+                      Delete
+                    </Button>
                   </td>
                 </tr>
               ))}
