@@ -305,10 +305,12 @@ function NewToolDialog() {
               <Input value={form.link} onChange={(e) => setForm({ ...form, link: e.target.value })} placeholder="/merge-pdf" />
             </div>
           </div>
-          <div>
-            <Label>Screenshot URL</Label>
-            <Input value={form.screenshot_url} onChange={(e) => setForm({ ...form, screenshot_url: e.target.value })} />
-          </div>
+          <ScreenshotField
+            slug={form.slug.trim() || slugify(form.name)}
+            value={form.screenshot_url}
+            onChange={(url) => setForm({ ...form, screenshot_url: url })}
+          />
+
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
             <Button onClick={submit} disabled={create.isPending}>Add tool</Button>
