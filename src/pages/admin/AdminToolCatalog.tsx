@@ -30,6 +30,7 @@ import {
   useCreateAdminTool,
   useDeleteAdminTool,
   useImportBuiltInTools,
+  uploadToolScreenshot,
   type AdminTool,
 } from "@/hooks/admin/useToolCatalog";
 import {
@@ -57,6 +58,71 @@ const lifecycleTone: Record<string, string> = {
   deprecated: "outline",
   archived: "outline",
 };
+
+/** Screenshot picker: upload an image file or paste an existing URL. */
+function ScreenshotField({
+  slug,
+  value,
+  onChange,
+}: {
+  slug: string;
+  value: string;
+  onChange: (url: string) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true);
+    try {
+      const url = await uploadToolScreenshot(slug, file);
+      onChange(url);
+      toast.success("Screenshot uploaded");
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="space-y-2">
+      <Label>Screenshot</Label>
+      <div className="flex items-center gap-3">
+        {value ? (
+          <img
+            src={value}
+            alt="Tool screenshot preview"
+            className="h-16 w-24 rounded border object-cover"
+          />
+        ) : (
+          <div className="flex h-16 w-24 items-center justify-center rounded border border-dashed text-[10px] text-muted-foreground">
+            No image
+          </div>
+        )}
+        <div className="flex-1 space-y-2">
+          <Input
+            type="file"
+            accept="image/*"
+            disabled={busy}
+            onChange={(e) => pick(e.target.files?.[0])}
+          />
+          <Input
+            value={value}
+            placeholder="or paste an image URL"
+            onChange={(e) => onChange(e.target.value)}
+          />
+        </div>
+        {value && (
+          <Button variant="outline" size="sm" onClick={() => onChange("")}>
+            Remove
+          </Button>
+        )}
+      </div>
+      {busy && <p className="text-xs text-muted-foreground">Uploading…</p>}
+    </div>
+  );
+}
 
 function LifecyclePanel({ tool }: { tool: AdminTool }) {
   const { data: events = [] } = useToolLifecycleEvents(tool.id);
