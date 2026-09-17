@@ -352,6 +352,11 @@ const AllTools = () => {
                                 {t.isNew && (
                                   <Badge className="h-4 px-1.5 text-[10px]">New</Badge>
                                 )}
+                                {(t as CatalogTool).pricing && (
+                                  <Badge variant="outline" className="h-4 px-1.5 text-[10px]">
+                                    {(t as CatalogTool).pricing}
+                                  </Badge>
+                                )}
                               </span>
                               <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">
                                 {t.description}
