@@ -19543,6 +19543,7 @@ export type Database = {
           author_id: string | null
           banner_url: string | null
           category_id: string | null
+          category_label: string | null
           created_at: string
           deleted_at: string | null
           demo_url: string | null
@@ -19565,14 +19566,17 @@ export type Database = {
           is_premium: boolean
           is_published: boolean
           lifecycle_state: string
+          link: string | null
           logo_url: string | null
           long_description: string | null
           metadata_jsonb: Json
           name: string
           og_image: string | null
           popularity_score: number
+          pricing: string | null
           pricing_model_id: string | null
           schema_jsonb: Json
+          screenshot_url: string | null
           seo_description: string | null
           seo_title: string | null
           slug: string
@@ -19589,6 +19593,7 @@ export type Database = {
           author_id?: string | null
           banner_url?: string | null
           category_id?: string | null
+          category_label?: string | null
           created_at?: string
           deleted_at?: string | null
           demo_url?: string | null
@@ -19611,14 +19616,17 @@ export type Database = {
           is_premium?: boolean
           is_published?: boolean
           lifecycle_state?: string
+          link?: string | null
           logo_url?: string | null
           long_description?: string | null
           metadata_jsonb?: Json
           name: string
           og_image?: string | null
           popularity_score?: number
+          pricing?: string | null
           pricing_model_id?: string | null
           schema_jsonb?: Json
+          screenshot_url?: string | null
           seo_description?: string | null
           seo_title?: string | null
           slug: string
@@ -19635,6 +19643,7 @@ export type Database = {
           author_id?: string | null
           banner_url?: string | null
           category_id?: string | null
+          category_label?: string | null
           created_at?: string
           deleted_at?: string | null
           demo_url?: string | null
@@ -19657,14 +19666,17 @@ export type Database = {
           is_premium?: boolean
           is_published?: boolean
           lifecycle_state?: string
+          link?: string | null
           logo_url?: string | null
           long_description?: string | null
           metadata_jsonb?: Json
           name?: string
           og_image?: string | null
           popularity_score?: number
+          pricing?: string | null
           pricing_model_id?: string | null
           schema_jsonb?: Json
+          screenshot_url?: string | null
           seo_description?: string | null
           seo_title?: string | null
           slug?: string
