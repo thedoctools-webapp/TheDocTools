@@ -42,13 +42,64 @@ const AllTools = () => {
   const [activeActions, setActiveActions] = useState<Set<string>>(new Set());
   const seo = getPageSEO("/tools");
 
+  const { data: dbTools = [] } = usePublicToolCatalog();
+
+  // The database is the source of truth for names, descriptions and pricing.
+  // Built-in definitions supply icons/colors; database-only entries get a
+  // neutral icon so newly added tools appear without a code change.
+  const catalogCategories = useMemo(() => {
+    const bySlug = new Map(dbTools.map((t) => [t.slug, t]));
+    const used = new Set<string>();
+    const merged = categories.map((cat) => ({
+      ...cat,
+      tools: cat.tools.map((t) => {
+        const slug = t.href.replace(/^\/+/, "");
+        const row = bySlug.get(slug);
+        if (!row) return t as CatalogTool;
+        used.add(slug);
+        return {
+          ...t,
+          title: row.title || row.name || t.title,
+          description: row.description || t.description,
+          pricing: row.pricing,
+        } as CatalogTool;
+      }),
+    }));
+
+    const extras = dbTools.filter((t) => !used.has(t.slug));
+    if (extras.length > 0) {
+      const byLabel = new Map(merged.map((c) => [c.label, c]));
+      for (const row of extras) {
+        const tool: CatalogTool = {
+          title: row.title || row.name,
+          description: row.description ?? "",
+          icon: Wrench,
+          colorClass: "bg-primary",
+          href: row.link || `/${row.slug}`,
+          tags: row.tags ?? [],
+          isPopular: row.is_featured ?? false,
+          pricing: row.pricing,
+        };
+        const label = row.category_label || "More tools";
+        const target = byLabel.get(label);
+        if (target) target.tools = [...target.tools, tool];
+        else {
+          const cat = { label, description: "", tools: [tool] } as (typeof merged)[number];
+          byLabel.set(label, cat);
+          merged.push(cat);
+        }
+      }
+    }
+    return merged;
+  }, [dbTools]);
+
   const allTools = useMemo(() => {
-    const seen = new Map<string, ToolDef>();
-    for (const cat of categories) {
+    const seen = new Map<string, CatalogTool>();
+    for (const cat of catalogCategories) {
       for (const t of cat.tools) if (!seen.has(t.href)) seen.set(t.href, t);
     }
     return Array.from(seen.values());
-  }, []);
+  }, [catalogCategories]);
 
   const q = query.trim().toLowerCase();
 
