@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, X } from "lucide-react";
+import { Search, Wrench, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { categories, ToolDef } from "@/lib/toolCategories";
+import { usePublicToolCatalog } from "@/hooks/usePublicToolCatalog";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
 // Facet definitions map user-friendly filters to the underlying tag/href
