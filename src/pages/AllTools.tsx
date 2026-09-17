@@ -136,11 +136,11 @@ const AllTools = () => {
   };
 
   const filteredCategories = useMemo(() => {
-    return categories
+    return catalogCategories
       .map((cat) => ({ ...cat, tools: cat.tools.filter(filterTool) }))
       .filter((cat) => cat.tools.length > 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, activeFileTypes, activeActions]);
+  }, [catalogCategories, q, activeFileTypes, activeActions]);
 
   const totalCount = allTools.length;
   const matchCount = filteredCategories.reduce((n, c) => n + c.tools.length, 0);
