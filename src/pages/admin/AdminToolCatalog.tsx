@@ -238,11 +238,94 @@ function ToolEditor({ tool, onClose }: { tool: AdminTool; onClose: () => void })
   );
 }
 
+function slugify(v: string) {
+  return v.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function NewToolDialog() {
+  const create = useCreateAdminTool();
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    slug: "",
+    description: "",
+    category_label: "",
+    pricing: "Free",
+    link: "",
+    screenshot_url: "",
+  });
+
+  const submit = async () => {
+    if (!form.name.trim()) {
+      toast.error("Name is required");
+      return;
+    }
+    const slug = form.slug.trim() || slugify(form.name);
+    try {
+      await create.mutateAsync({ ...form, slug, link: form.link || `/${slug}` });
+      toast.success("Tool added");
+      setForm({ name: "", slug: "", description: "", category_label: "", pricing: "Free", link: "", screenshot_url: "" });
+      setOpen(false);
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button>Add tool</Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-xl">
+        <DialogHeader><DialogTitle>Add a tool</DialogTitle></DialogHeader>
+        <div className="space-y-3">
+          <div>
+            <Label>Name</Label>
+            <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          </div>
+          <div>
+            <Label>Description</Label>
+            <Textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <Label>Category</Label>
+              <Input value={form.category_label} onChange={(e) => setForm({ ...form, category_label: e.target.value })} placeholder="Organize PDF" />
+            </div>
+            <div>
+              <Label>Pricing</Label>
+              <Input value={form.pricing} onChange={(e) => setForm({ ...form, pricing: e.target.value })} />
+            </div>
+            <div>
+              <Label>Slug</Label>
+              <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="auto from name" />
+            </div>
+            <div>
+              <Label>Link</Label>
+              <Input value={form.link} onChange={(e) => setForm({ ...form, link: e.target.value })} placeholder="/merge-pdf" />
+            </div>
+          </div>
+          <div>
+            <Label>Screenshot URL</Label>
+            <Input value={form.screenshot_url} onChange={(e) => setForm({ ...form, screenshot_url: e.target.value })} />
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button onClick={submit} disabled={create.isPending}>Add tool</Button>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export default function AdminToolCatalog() {
   const [q, setQ] = useState("");
   const [lifecycle, setLifecycle] = useState<string>("");
   const [visibility, setVisibility] = useState<string>("");
   const [editing, setEditing] = useState<AdminTool | null>(null);
+  const remove = useDeleteAdminTool();
+  const importTools = useImportBuiltInTools();
 
   const { data: tools = [], isLoading } = useAdminTools({
     q: q || undefined,
