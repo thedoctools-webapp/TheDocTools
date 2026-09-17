@@ -156,3 +156,24 @@ export function useImportBuiltInTools() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin-tools"] }),
   });
 }
+
+/**
+ * Uploads a screenshot for a tool into the private `tool-screenshots` bucket
+ * and returns a long-lived signed URL to store on the tool row. The bucket is
+ * private (public buckets are blocked by workspace policy), but a read policy
+ * lets visitors load the signed URL.
+ */
+export async function uploadToolScreenshot(slug: string, file: File): Promise<string> {
+  const ext = (file.name.split(".").pop() || "png").toLowerCase();
+  const path = `${slug || "tool"}/${Date.now()}.${ext}`;
+  const { error } = await supabase.storage
+    .from("tool-screenshots")
+    .upload(path, file, { upsert: true, contentType: file.type || undefined });
+  if (error) throw error;
+  const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
+  const { data, error: signError } = await supabase.storage
+    .from("tool-screenshots")
+    .createSignedUrl(path, TEN_YEARS);
+  if (signError) throw signError;
+  return data.signedUrl;
+}
