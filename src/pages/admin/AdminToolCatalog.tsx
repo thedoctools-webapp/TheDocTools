@@ -147,14 +147,33 @@ function ToolEditor({ tool, onClose }: { tool: AdminTool; onClose: () => void })
 
       <TabsContent value="details" className="space-y-3 pt-4">
         <div>
-          <Label>Title</Label>
-          <Input value={draft.title ?? ""} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
+          <Label>Name</Label>
+          <Input
+            value={draft.name ?? ""}
+            onChange={(e) => setDraft({ ...draft, name: e.target.value, title: e.target.value })}
+          />
         </div>
         <div>
           <Label>Description</Label>
           <Textarea rows={3} value={draft.description ?? ""} onChange={(e) => setDraft({ ...draft, description: e.target.value })} />
         </div>
         <div className="grid grid-cols-2 gap-3">
+          <div>
+            <Label>Category</Label>
+            <Input value={draft.category_label ?? ""} onChange={(e) => setDraft({ ...draft, category_label: e.target.value })} placeholder="Organize PDF" />
+          </div>
+          <div>
+            <Label>Pricing</Label>
+            <Input value={draft.pricing ?? ""} onChange={(e) => setDraft({ ...draft, pricing: e.target.value })} placeholder="Free" />
+          </div>
+          <div>
+            <Label>Link</Label>
+            <Input value={draft.link ?? ""} onChange={(e) => setDraft({ ...draft, link: e.target.value })} placeholder="/merge-pdf" />
+          </div>
+          <div>
+            <Label>Screenshot URL</Label>
+            <Input value={draft.screenshot_url ?? ""} onChange={(e) => setDraft({ ...draft, screenshot_url: e.target.value })} />
+          </div>
           <div>
             <Label>Icon name</Label>
             <Input value={draft.icon_name ?? ""} onChange={(e) => setDraft({ ...draft, icon_name: e.target.value })} />
