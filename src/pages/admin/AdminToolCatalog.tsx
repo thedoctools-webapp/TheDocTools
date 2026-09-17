@@ -171,8 +171,11 @@ function ToolEditor({ tool, onClose }: { tool: AdminTool; onClose: () => void })
             <Input value={draft.link ?? ""} onChange={(e) => setDraft({ ...draft, link: e.target.value })} placeholder="/merge-pdf" />
           </div>
           <div>
-            <Label>Screenshot URL</Label>
-            <Input value={draft.screenshot_url ?? ""} onChange={(e) => setDraft({ ...draft, screenshot_url: e.target.value })} />
+            <ScreenshotField
+              slug={tool.slug}
+              value={draft.screenshot_url ?? ""}
+              onChange={(url) => setDraft({ ...draft, screenshot_url: url })}
+            />
           </div>
           <div>
             <Label>Icon name</Label>
