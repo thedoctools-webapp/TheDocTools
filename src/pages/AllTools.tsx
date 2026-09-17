@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { categories, ToolDef } from "@/lib/toolCategories";
 import { usePublicToolCatalog } from "@/hooks/usePublicToolCatalog";
+import TeamCostCalculator from "@/components/tool/TeamCostCalculator";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
 // Facet definitions map user-friendly filters to the underlying tag/href
@@ -36,7 +37,7 @@ const ACTION_FACETS: Facet[] = [
   { id: "protect", label: "Protect", match: (t) => t.tags.some((x) => ["protect", "unlock", "sign", "redact", "privacy"].includes(x)) },
 ];
 
-type CatalogTool = ToolDef & { pricing?: string | null };
+type CatalogTool = ToolDef & { pricing?: string | null; screenshot?: string | null };
 
 const AllTools = () => {
   const [query, setQuery] = useState("");
@@ -64,6 +65,7 @@ const AllTools = () => {
           title: row.title || row.name || t.title,
           description: row.description || t.description,
           pricing: row.pricing,
+          screenshot: row.screenshot_url,
         } as CatalogTool;
       }),
     }));
@@ -81,6 +83,7 @@ const AllTools = () => {
           tags: row.tags ?? [],
           isPopular: row.is_featured ?? false,
           pricing: row.pricing,
+          screenshot: row.screenshot_url,
         };
         const label = row.category_label || "More tools";
         const target = byLabel.get(label);
