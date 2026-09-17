@@ -15,6 +15,13 @@
       "when": 1789653992035,
       "tag": "0001_workspace_team_grants_and_profile_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1789654578272,
+      "tag": "0002_tool_screenshot_storage_policies",
+      "breakpoints": true
     }
   ]
 }
