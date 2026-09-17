@@ -8,6 +8,13 @@
       "when": 1789653809639,
       "tag": "0000_tools_catalog_fields_and_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1789653992035,
+      "tag": "0001_workspace_team_grants_and_profile_visibility",
+      "breakpoints": true
     }
   ]
 }
