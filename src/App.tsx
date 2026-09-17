@@ -491,6 +491,8 @@ const DirectoryScim = lazy(() => import("./pages/admin/directory/ScimPage"));
 const DirectoryWebhooks = lazy(() => import("./pages/admin/directory/WebhooksPage"));
 const AuthzAdmin = lazy(() => import("./pages/admin/authz/AuthzPage"));
 const AdminToolCatalog = lazy(() => import("./pages/admin/AdminToolCatalog"));
+const TeamManagement = lazy(() => import("./pages/admin/TeamManagement"));
+const WorkspaceSettings = lazy(() => import("./pages/admin/WorkspaceSettings"));
 const AdminToolPlatform = lazy(() => import("./pages/admin/AdminToolPlatform"));
 const AdminToolAiOps = lazy(() => import("./pages/admin/AdminToolAiOps"));
 const AdminRatingModeration = lazy(() => import("./pages/admin/AdminRatingModeration"));
@@ -1128,6 +1130,8 @@ const App = () => (
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path="/oauth/authorize" element={<OAuthAuthorize />} />
+              <Route path="/settings/team" element={<ProtectedRoute><TeamManagement /></ProtectedRoute>} />
+              <Route path="/settings/workspace" element={<ProtectedRoute><WorkspaceSettings /></ProtectedRoute>} />
               <Route path="/settings/connected-apps" element={<ProtectedRoute><ConnectedApps /></ProtectedRoute>} />
               <Route path="/settings/oauth-events" element={<ProtectedRoute><OAuthEvents /></ProtectedRoute>} />
               <Route path="/device" element={<OAuthDevice />} />
