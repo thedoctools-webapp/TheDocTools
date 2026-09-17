@@ -342,9 +342,28 @@ export default function AdminToolCatalog() {
   return (
     <div className="container mx-auto py-8 space-y-6">
       <SEOHead title="Tool Catalog | Admin" description="Manage the tool catalog, lifecycle, and publishing." />
-      <div>
-        <h1 className="text-3xl font-bold">Tool Catalog</h1>
-        <p className="text-muted-foreground">Manage lifecycle, visibility, and metadata for every tool.</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold">Tool Catalog</h1>
+          <p className="text-muted-foreground">Add, edit, and delete tools, and manage lifecycle and publishing.</p>
+        </div>
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            disabled={importTools.isPending}
+            onClick={async () => {
+              try {
+                const res = await importTools.mutateAsync();
+                toast.success(`Imported ${res.inserted} tools (${res.skipped} already existed)`);
+              } catch (e) {
+                toast.error((e as Error).message);
+              }
+            }}
+          >
+            {importTools.isPending ? "Importing..." : "Import built-in tools"}
+          </Button>
+          <NewToolDialog />
+        </div>
       </div>
 
       <Card className="p-4 space-y-3">
