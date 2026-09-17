@@ -386,10 +386,11 @@ export default function AdminToolCatalog() {
           <table className="w-full text-sm">
             <thead className="bg-muted/40">
               <tr className="text-left">
-                <th className="p-3">Title</th>
+                <th className="p-3">Name</th>
                 <th className="p-3">Slug</th>
+                <th className="p-3">Category</th>
+                <th className="p-3">Pricing</th>
                 <th className="p-3">Lifecycle</th>
-                <th className="p-3">Visibility</th>
                 <th className="p-3">Published</th>
                 <th className="p-3">Updated</th>
                 <th className="p-3"></th>
@@ -397,10 +398,10 @@ export default function AdminToolCatalog() {
             </thead>
             <tbody>
               {isLoading && (
-                <tr><td className="p-4 text-muted-foreground" colSpan={7}>Loading...</td></tr>
+                <tr><td className="p-4 text-muted-foreground" colSpan={8}>Loading...</td></tr>
               )}
               {!isLoading && tools.length === 0 && (
-                <tr><td className="p-4 text-muted-foreground" colSpan={7}>No tools match your filters.</td></tr>
+                <tr><td className="p-4 text-muted-foreground" colSpan={8}>No tools match your filters.</td></tr>
               )}
               {tools.map((t) => (
                 <tr key={t.id} className="border-t">
