@@ -148,18 +148,14 @@ const AllTools = () => {
 
   const q = query.trim().toLowerCase();
 
-  const toggle = (set: Set<string>, setter: (s: Set<string>) => void, id: string) => {
+  const toggleFacet = (key: "type" | "action", set: Set<string>, id: string) => {
     const next = new Set(set);
     if (next.has(id)) next.delete(id);
     else next.add(id);
-    setter(next);
+    updateParams({ [key]: Array.from(next).join(",") || null });
   };
 
-  const clearAll = () => {
-    setQuery("");
-    setActiveFileTypes(new Set());
-    setActiveActions(new Set());
-  };
+  const clearAll = () => updateParams({ q: null, type: null, action: null });
 
   const filterTool = (t: ToolDef) => {
     if (q && !(
