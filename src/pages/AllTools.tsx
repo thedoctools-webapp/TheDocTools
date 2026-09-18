@@ -344,7 +344,7 @@ const AllTools = () => {
                   key={f.id}
                   label={f.label}
                   active={activeActions.has(f.id)}
-                  onClick={() => toggle(activeActions, setActiveActions, f.id)}
+                  onClick={() => toggleFacet("action", activeActions, f.id)}
                 />
               ))}
               {hasFilter && (
