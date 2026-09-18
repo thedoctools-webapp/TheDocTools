@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { Search, Wrench, X } from "lucide-react";
+import { useCallback, useEffect, useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ChevronLeft, ChevronRight, Search, Wrench, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
@@ -40,10 +40,49 @@ const ACTION_FACETS: Facet[] = [
 
 type CatalogTool = ToolDef & { pricing?: string | null; screenshot?: string | null };
 
+type SortMode = "category" | "name" | "popular";
+const SORT_MODES: { id: SortMode; label: string }[] = [
+  { id: "category", label: "By category" },
+  { id: "name", label: "Name (A-Z)" },
+  { id: "popular", label: "Most popular" },
+];
+const PAGE_SIZE = 48;
+
 const AllTools = () => {
-  const [query, setQuery] = useState("");
-  const [activeFileTypes, setActiveFileTypes] = useState<Set<string>>(new Set());
-  const [activeActions, setActiveActions] = useState<Set<string>>(new Set());
+  // Every filter lives in the URL so a filtered view is shareable and the
+  // back button works. State is derived from the query string, never mirrored.
+  const [params, setParams] = useSearchParams();
+  const query = params.get("q") ?? "";
+  const activeFileTypes = useMemo(
+    () => new Set((params.get("type") ?? "").split(",").filter(Boolean)),
+    [params]
+  );
+  const activeActions = useMemo(
+    () => new Set((params.get("action") ?? "").split(",").filter(Boolean)),
+    [params]
+  );
+  const sort = (SORT_MODES.find((s) => s.id === params.get("sort"))?.id ?? "category") as SortMode;
+  const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
+
+  const updateParams = useCallback(
+    (patch: Record<string, string | null>, opts?: { keepPage?: boolean }) => {
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          for (const [key, value] of Object.entries(patch)) {
+            if (value) next.set(key, value);
+            else next.delete(key);
+          }
+          if (!opts?.keepPage) next.delete("page");
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setParams]
+  );
+
+  const setQuery = useCallback((value: string) => updateParams({ q: value || null }), [updateParams]);
   const seo = getPageSEO("/tools");
 
   const { data: dbTools = [] } = usePublicToolCatalog();
@@ -109,18 +148,14 @@ const AllTools = () => {
 
   const q = query.trim().toLowerCase();
 
-  const toggle = (set: Set<string>, setter: (s: Set<string>) => void, id: string) => {
+  const toggleFacet = (key: "type" | "action", set: Set<string>, id: string) => {
     const next = new Set(set);
     if (next.has(id)) next.delete(id);
     else next.add(id);
-    setter(next);
+    updateParams({ [key]: Array.from(next).join(",") || null });
   };
 
-  const clearAll = () => {
-    setQuery("");
-    setActiveFileTypes(new Set());
-    setActiveActions(new Set());
-  };
+  const clearAll = () => updateParams({ q: null, type: null, action: null });
 
   const filterTool = (t: ToolDef) => {
     if (q && !(
@@ -149,6 +184,34 @@ const AllTools = () => {
   const totalCount = allTools.length;
   const matchCount = filteredCategories.reduce((n, c) => n + c.tools.length, 0);
   const hasFilter = q.length > 0 || activeFileTypes.size > 0 || activeActions.size > 0;
+
+  // Sorted views are flat and paginated so a large catalog stays fast to render.
+  const sortedMatches = useMemo(() => {
+    if (sort === "category") return [];
+    const matches = allTools.filter(filterTool);
+    matches.sort((a, b) =>
+      sort === "popular" && Number(b.isPopular ?? false) - Number(a.isPopular ?? false) !== 0
+        ? Number(b.isPopular ?? false) - Number(a.isPopular ?? false)
+        : a.title.localeCompare(b.title)
+    );
+    return matches;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allTools, sort, q, activeFileTypes, activeActions]);
+
+  const totalPages = Math.max(1, Math.ceil(sortedMatches.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageItems = useMemo(
+    () => sortedMatches.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
+    [sortedMatches, currentPage]
+  );
+
+  // Keep an out-of-range ?page= in the URL from sticking around after filtering.
+  useEffect(() => {
+    if (page > totalPages) updateParams({ page: null }, { keepPage: false });
+  }, [page, totalPages, updateParams]);
+
+  const goToPage = (next: number) =>
+    updateParams({ page: next <= 1 ? null : String(next) }, { keepPage: true });
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -270,7 +333,7 @@ const AllTools = () => {
                   key={f.id}
                   label={f.label}
                   active={activeFileTypes.has(f.id)}
-                  onClick={() => toggle(activeFileTypes, setActiveFileTypes, f.id)}
+                  onClick={() => toggleFacet("type", activeFileTypes, f.id)}
                 />
               ))}
             </div>
@@ -281,7 +344,7 @@ const AllTools = () => {
                   key={f.id}
                   label={f.label}
                   active={activeActions.has(f.id)}
-                  onClick={() => toggle(activeActions, setActiveActions, f.id)}
+                  onClick={() => toggleFacet("action", activeActions, f.id)}
                 />
               ))}
               {hasFilter && (
