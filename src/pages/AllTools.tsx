@@ -333,7 +333,7 @@ const AllTools = () => {
                   key={f.id}
                   label={f.label}
                   active={activeFileTypes.has(f.id)}
-                  onClick={() => toggle(activeFileTypes, setActiveFileTypes, f.id)}
+                  onClick={() => toggleFacet("type", activeFileTypes, f.id)}
                 />
               ))}
             </div>
