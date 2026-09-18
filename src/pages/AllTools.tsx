@@ -40,10 +40,49 @@ const ACTION_FACETS: Facet[] = [
 
 type CatalogTool = ToolDef & { pricing?: string | null; screenshot?: string | null };
 
+type SortMode = "category" | "name" | "popular";
+const SORT_MODES: { id: SortMode; label: string }[] = [
+  { id: "category", label: "By category" },
+  { id: "name", label: "Name (A-Z)" },
+  { id: "popular", label: "Most popular" },
+];
+const PAGE_SIZE = 48;
+
 const AllTools = () => {
-  const [query, setQuery] = useState("");
-  const [activeFileTypes, setActiveFileTypes] = useState<Set<string>>(new Set());
-  const [activeActions, setActiveActions] = useState<Set<string>>(new Set());
+  // Every filter lives in the URL so a filtered view is shareable and the
+  // back button works. State is derived from the query string, never mirrored.
+  const [params, setParams] = useSearchParams();
+  const query = params.get("q") ?? "";
+  const activeFileTypes = useMemo(
+    () => new Set((params.get("type") ?? "").split(",").filter(Boolean)),
+    [params]
+  );
+  const activeActions = useMemo(
+    () => new Set((params.get("action") ?? "").split(",").filter(Boolean)),
+    [params]
+  );
+  const sort = (SORT_MODES.find((s) => s.id === params.get("sort"))?.id ?? "category") as SortMode;
+  const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
+
+  const updateParams = useCallback(
+    (patch: Record<string, string | null>, opts?: { keepPage?: boolean }) => {
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          for (const [key, value] of Object.entries(patch)) {
+            if (value) next.set(key, value);
+            else next.delete(key);
+          }
+          if (!opts?.keepPage) next.delete("page");
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setParams]
+  );
+
+  const setQuery = useCallback((value: string) => updateParams({ q: value || null }), [updateParams]);
   const seo = getPageSEO("/tools");
 
   const { data: dbTools = [] } = usePublicToolCatalog();
