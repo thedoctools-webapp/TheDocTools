@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { categories, ToolDef } from "@/lib/toolCategories";
 import { usePublicToolCatalog } from "@/hooks/usePublicToolCatalog";
 import TeamCostCalculator from "@/components/tool/TeamCostCalculator";
+import ToolRecommender from "@/components/tool/ToolRecommender";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
 // Facet definitions map user-friendly filters to the underlying tag/href
@@ -302,6 +303,11 @@ const AllTools = () => {
             </p>
           </div>
 
+          <div className="mb-10 space-y-6">
+            <ToolRecommender query={query} onPick={(v) => setQuery(v)} />
+            <TeamCostCalculator />
+          </div>
+
           {filteredCategories.length === 0 ? (
             <div className="rounded-xl border border-dashed p-10 text-center">
               <p className="text-muted-foreground">
@@ -333,15 +339,24 @@ const AllTools = () => {
                             to={t.href}
                             className="group flex h-full items-start gap-3 rounded-xl border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            <span
-                              className={cn(
-                                "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-                                t.colorClass
-                              )}
-                              aria-hidden="true"
-                            >
-                              <Icon className="h-4 w-4 text-primary-foreground" strokeWidth={1.8} />
-                            </span>
+                            {(t as CatalogTool).screenshot ? (
+                              <img
+                                src={(t as CatalogTool).screenshot as string}
+                                alt=""
+                                loading="lazy"
+                                className="h-12 w-16 shrink-0 rounded-lg border object-cover"
+                              />
+                            ) : (
+                              <span
+                                className={cn(
+                                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
+                                  t.colorClass
+                                )}
+                                aria-hidden="true"
+                              >
+                                <Icon className="h-4 w-4 text-primary-foreground" strokeWidth={1.8} />
+                              </span>
+                            )}
                             <span className="min-w-0 flex-1">
                               <span className="flex items-center gap-2">
                                 <span className="truncate text-sm font-semibold text-foreground group-hover:text-primary">
