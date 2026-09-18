@@ -185,6 +185,34 @@ const AllTools = () => {
   const matchCount = filteredCategories.reduce((n, c) => n + c.tools.length, 0);
   const hasFilter = q.length > 0 || activeFileTypes.size > 0 || activeActions.size > 0;
 
+  // Sorted views are flat and paginated so a large catalog stays fast to render.
+  const sortedMatches = useMemo(() => {
+    if (sort === "category") return [];
+    const matches = allTools.filter(filterTool);
+    matches.sort((a, b) =>
+      sort === "popular" && Number(b.isPopular ?? false) - Number(a.isPopular ?? false) !== 0
+        ? Number(b.isPopular ?? false) - Number(a.isPopular ?? false)
+        : a.title.localeCompare(b.title)
+    );
+    return matches;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allTools, sort, q, activeFileTypes, activeActions]);
+
+  const totalPages = Math.max(1, Math.ceil(sortedMatches.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageItems = useMemo(
+    () => sortedMatches.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
+    [sortedMatches, currentPage]
+  );
+
+  // Keep an out-of-range ?page= in the URL from sticking around after filtering.
+  useEffect(() => {
+    if (page > totalPages) updateParams({ page: null }, { keepPage: false });
+  }, [page, totalPages, updateParams]);
+
+  const goToPage = (next: number) =>
+    updateParams({ page: next <= 1 ? null : String(next) }, { keepPage: true });
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
