@@ -266,7 +266,8 @@ const AllTools = () => {
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors",
+        // 44px tall on touch screens, compact on desktop.
+        "inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-xs font-medium transition-colors sm:h-8 sm:px-3",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active
           ? "border-primary bg-primary text-primary-foreground"
@@ -282,7 +283,7 @@ const AllTools = () => {
     return (
       <Link
         to={t.href}
-        className="steel-bay steel-bay-interactive group flex h-full items-start gap-3 rounded-2xl p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="steel-bay steel-bay-interactive group flex h-full min-h-[92px] items-start gap-3 rounded-2xl p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {t.screenshot ? (
           <img
@@ -301,7 +302,7 @@ const AllTools = () => {
         )}
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
-            <span className="truncate font-display text-sm font-bold text-foreground">
+            <span className="line-clamp-1 font-display text-sm font-bold text-foreground">
               {t.title}
             </span>
             {t.isPopular && (
@@ -381,8 +382,8 @@ const AllTools = () => {
               )}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by file type">
-              <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground/80">File type</span>
+            <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="Filter by file type">
+              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground/80">File type</span>
               {FILE_TYPE_FACETS.map((f) => (
                 <Chip
                   key={f.id}
@@ -392,8 +393,8 @@ const AllTools = () => {
                 />
               ))}
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by action">
-              <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground/80">Action</span>
+            <div className="no-scrollbar mt-2 flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="Filter by action">
+              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground/80">Action</span>
               {ACTION_FACETS.map((f) => (
                 <Chip
                   key={f.id}
