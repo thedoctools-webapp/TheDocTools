@@ -27,8 +27,8 @@
 ## Enterprise improvement plan (approved 2026-09-20)
 - [x] Phase 1 | Navigation: All Tools + Canvas in desktop header; mobile/mega menus deep-link to /tools?cat=
 - [x] Phase 2 | Functional Canvas bay on home (real tabs, real drop zone, action buttons)
-- [ ] Phase 3 | Mobile pass (44px targets, clamped titles, sticky bars, thumb-reach actions)
-- [ ] Phase 4 | Design depth (remove blue tints, scroll motion, card weight, steel empty/error states)
+- [x] Phase 3 | Mobile pass (44px targets, 1-line clamped titles, scrollable filter rails, even card heights)
+- [~] Phase 4 | Design depth: scroll-reveal motion added (Reveal.tsx, reduced-motion safe); card weight tiers pending
 - [ ] Phase 5 | Auth clarity (explain 2FA gate, 2FA enrol screen, reset-password link)
-- [ ] Phase 6 | Backend tidy (apply cleanup-empty-tables.sql in SQL editor, per-bucket size caps)
+- [~] Phase 6 | Backend tidy: per-bucket size caps applied to all 9 buckets; cleanup-empty-tables.sql still needs a manual run in the SQL editor
 - [ ] Phase 7 | E2E tests (auth, canvas drop, admin tool CRUD, catalog filters/sort/paging) + 381-page smoke + a11y
