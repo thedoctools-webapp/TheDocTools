@@ -7,6 +7,7 @@ import FeaturedCategorySections from "@/components/FeaturedCategorySections";
 import HowItWorks from "@/components/landing/HowItWorks";
 import WhyDocTools from "@/components/landing/WhyDocTools";
 import CanvasBay from "@/components/landing/CanvasBay";
+import Reveal from "@/components/landing/Reveal";
 import UseCasesTabs from "@/components/landing/UseCasesTabs";
 import RecentFavorites from "@/components/RecentFavorites";
 import ToolGrid from "@/components/ToolGrid";
@@ -89,11 +90,11 @@ const Index = () => {
         />
         <LiveActivityTicker />
         <HealthCheckStrip />
-        <FeaturedCategorySections />
-        <CanvasBay />
-        <HowItWorks />
-        <WhyDocTools />
-        <UseCasesTabs />
+        <Reveal><FeaturedCategorySections /></Reveal>
+        <Reveal><CanvasBay /></Reveal>
+        <Reveal><HowItWorks /></Reveal>
+        <Reveal><WhyDocTools /></Reveal>
+        <Reveal><UseCasesTabs /></Reveal>
         <RecentFavorites />
         <ToolGrid
           initialFilter={activeFilter}
