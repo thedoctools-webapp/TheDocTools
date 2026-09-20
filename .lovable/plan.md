@@ -1,45 +1,59 @@
-# Landing page redesign: ultra-modern rebuild
+# Enterprise redesign: apply the steel system across the whole app
 
-Goal: turn the home page from a stack of white cards into a single, confident, modern surface that makes the 381 tools feel instant and premium, without changing what the tools do.
+## What the screenshots show
 
-## How we'll choose the look
+I captured the home page, the All tools page, a tool page and Pricing.
 
-1. I capture the current home page as a reference.
-2. You pick three things visually: colour palette, font pairing, layout structure.
-3. I generate three rendered design directions using your locked picks, shown side by side.
-4. You pick one, and I build exactly that.
+1. Only the top block of the home page uses the new steel design. Everything below it (activity strip, PDF/Image sections, tool grid, FAQ, footer) is still the old near-white design, so the page reads as two different products stacked.
+2. The header and footer were never converted, so a light bar sits on top of a dark surface.
+3. The All tools page, tool pages and Pricing are untouched | plain white cards, one flat grid repeated for hundreds of rows, no hierarchy.
+4. The same facts repeat three times on the home page (badge, headline, stat block).
+5. No product visual anywhere: no screenshot, no live demo, nothing that shows a tool working.
+6. Tool cards are all identical weight, so scanning 381 of them is monotonous.
+7. One tool link I tried (`/pdf/merge-pdf`) is a 404, and there are React ref warnings in the shared page wrappers.
 
-No guessing on the look | you choose before I touch the page.
+## The approach
 
-## What gets rebuilt
+Promote the steel design from one home-page block to the app's real theme, then rebuild each surface on it. The look you already approved stays locked: slate steel palette, JetBrains Mono headings, Work Sans body, bento composition.
 
-- **Hero**: one dominant headline, one supporting line, search as the primary action. The "no upload, no signup, no watermark" promise becomes small trust chips instead of a competing sentence. Remove the duplicated "381+ tools" wording.
-- **Search-first entry**: the existing Ctrl+K palette becomes the hero search, with fuzzy matching, recent tools and keyboard hints.
-- **Depth and rhythm**: layered surfaces, a real dark/light system, gradient and glow tokens, generous section spacing so sections stop blending together.
-- **Tool cards**: screenshot thumbnails (upload already exists), pricing label, category tint, hover state that reads as interactive.
-- **Category browsing**: a bento-style category section replacing repetitive equal-weight grids, with popular tools surfaced higher.
-- **Motion**: scroll-reveal sections, animated counters on the stats strip, smooth page transitions. Respects reduced-motion settings.
-- **Proof and closing**: stats, use cases, FAQ and final call-to-action get consistent framing rather than separate visual languages.
+### 1. Make steel the global theme
+Move the steel tokens out of the scoped block and into the app's base dark theme so every page, card, input and menu inherits it. Remove the `.steel-scope` wrapper. Light mode gets a matching paper-and-steel variant instead of the current washed white.
 
-## Technical approach
+### 2. Convert the shared frame
+Header and footer rebuilt on the same surfaces: sticky slim header, glass background on scroll, command search as the primary action, condensed footer in three columns.
 
-- Tailwind + shadcn stay; all new colours, gradients and shadows land as semantic tokens in `index.css` and `tailwind.config.ts` (no hardcoded colour utilities).
-- Motion for React (`motion`) for scroll reveals, shared-layout transitions and hover physics; `useReducedMotion` guard throughout.
-- View Transitions API for route changes where supported, with graceful fallback.
-- Virtualised tool lists (`@tanstack/react-virtual`) so the long tool grid renders instantly at 380+ items.
-- `cmdk` command palette promoted to hero search with fuzzy scoring and recents in local storage.
-- Landing sections stay in `src/components/landing/*`, one concern per file; `Index.tsx` remains composition only.
-- Heavy below-the-fold sections lazy-loaded; images served as responsive `srcset` with explicit dimensions to keep layout shift at zero.
-- Existing SEO head, JSON-LD graph and FAQ structured data preserved exactly | content stays crawlable server-side via the prerender step.
+### 3. Rebuild the home page as one continuous surface
+Keep the hero bay, then replace the six repeated card grids with: a live in-browser demo bay (drop a PDF, watch it merge, nothing uploaded), one animated counter band replacing all three duplicate stat blocks, a bento of featured categories at mixed sizes, a dense list for the long tail, then how-it-works, FAQ and call to action on steel panels.
 
-## Out of scope
+### 4. Rebuild the All tools page
+Steel surfaces, sticky filter rail, visible sort control and page navigation (the logic exists but the controls are not on the page yet), virtualised rows so hundreds of cards stay instant, screenshot thumbnails on cards, and the cost calculator and AI recommender moved into compact side panels instead of two tall full-width boxes.
 
-Tool functionality, pricing logic, admin console, backend changes.
+### 5. Rebuild the tool page shell
+One consistent workspace layout for all 381 tools: title and trust line, the work area as the dominant element, options in a side panel, results below, and the twelve SEO content sections collapsed into tidy steel accordions rather than a long wall of text.
+
+### 6. Pricing, auth and dashboard
+Same treatment: steel plan cards with one clear recommended plan, comparison table, and matching sign-in, sign-up and account screens.
+
+### 7. Fix what is broken
+Correct the tool route mismatch, clear the React ref warnings in the shared wrappers, and re-run the full 381-page smoke check plus accessibility checks at the end.
+
+## Motion and quality bar
+
+Scroll-linked reveals and hover depth via the motion library already installed, with a reduced-motion fallback. Page transitions use the View Transitions API where supported. Contrast checked against AA in both themes. No hardcoded colours anywhere | everything through the theme tokens.
+
+## Technical notes
+
+- Steel tokens graduate from the scoped `.steel-scope` block in `src/index.css` into `:root` / `.dark`; `tailwind.config.ts` font families switch to JetBrains Mono (display) and Work Sans (body).
+- Landing sections stay in `src/components/landing/*` with `src/pages/Index.tsx` as composition only; `StatsStrip`, `PopularToolsRow`, `CategoryCardsGrid` are absorbed into bento cells and their dead files removed.
+- `ToolPageLayout.tsx` and `ToolPageSections.tsx` keep their existing SEO output and JSON-LD untouched; only presentation changes.
+- `AllTools.tsx` gains the missing sort and pagination controls plus `@tanstack/react-virtual` rows; URL-synced filter state stays as is.
+- Verification: `bunx tsgo --noEmit`, `scripts/smoke-tools.mjs` across all 381 routes, `content:audit:tools`, and Playwright screenshots of home, tools, a tool page and pricing.
 
 ## Order of work
 
-1. Design tokens and typography system.
-2. Hero + search.
-3. Category and tool card system (with thumbnails and virtualisation).
-4. Proof sections, FAQ, closing call-to-action.
-5. Motion pass, accessibility pass, performance check in the browser.
+1. Global theme plus header and footer
+2. Home page bento rebuild with live demo
+3. All tools page
+4. Tool page shell
+5. Pricing, auth, account
+6. Fixes, smoke tests, screenshots
