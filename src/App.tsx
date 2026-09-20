@@ -20,7 +20,6 @@ import SkipToContent from "@/components/SkipToContent";
 import RouteAnnouncer from "@/components/a11y/RouteAnnouncer";
 import BackgroundTaskAnnouncer from "@/components/a11y/BackgroundTaskAnnouncer";
 import ShortcutsOverlay from "@/components/ShortcutsOverlay";
-import TelemetryConsentBanner from "@/components/TelemetryConsentBanner";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
@@ -689,7 +688,6 @@ const App = () => (
           <BackgroundTaskAnnouncer />
           <ShortcutsOverlay />
           <GlobalCommandPalette />
-          <TelemetryConsentBanner />
           <PWAInstallPrompt />
           <RedirectGate />
           <SeoOverrides />
