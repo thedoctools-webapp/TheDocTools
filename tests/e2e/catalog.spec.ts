@@ -19,8 +19,7 @@ test.describe("Public tool catalog", () => {
     await page.goto("/tools");
     const sort = page.locator("#all-tools-sort");
     await sort.scrollIntoViewIfNeeded();
-    await sort.click();
-    await page.getByRole("option", { name: /name/i }).click();
+    await sort.selectOption("name");
 
     await expect(page).toHaveURL(/sort=name/, { timeout: 10_000 });
 
