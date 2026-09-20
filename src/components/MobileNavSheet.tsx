@@ -23,7 +23,7 @@ import { useRecentTools } from "@/hooks/useRecentTools";
 import BrandMark from "@/components/BrandMark";
 
 const PRIMARY_LINKS = [
-  { label: "All Tools", href: "/#tools" },
+  { label: "All Tools", href: "/tools" },
   { label: "Pricing", href: "/pricing" },
   { label: "Docs", href: "/docs" },
   { label: "Blog", href: "/blog" },
@@ -151,7 +151,7 @@ const MobileNavSheet = () => {
                     {cats.map((c) => (
                       <Link
                         key={c.value}
-                        to={`/?category=${c.value}#tools`}
+                        to={`/tools?cat=${c.value}`}
                         onClick={close}
                         className="min-h-[40px] rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
                       >

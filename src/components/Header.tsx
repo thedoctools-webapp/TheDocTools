@@ -22,6 +22,8 @@ import MobileNavSheet from "./MobileNavSheet";
 import BrandMark from "./BrandMark";
 
 const NAV_LINKS: { label: string; to: string; match?: (p: string) => boolean }[] = [
+  { label: "All Tools", to: "/tools", match: (p) => p === "/tools" || p.startsWith("/tools/") },
+  { label: "Canvas", to: "/workspace", match: (p) => p.startsWith("/workspace") },
   { label: "Pricing", to: "/pricing" },
   { label: "Docs", to: "/docs", match: (p) => p.startsWith("/docs") },
   { label: "Blog", to: "/blog", match: (p) => p.startsWith("/blog") },

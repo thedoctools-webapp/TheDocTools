@@ -318,7 +318,7 @@ const MegaMenu = () => {
 
                     <div className="my-2 h-px bg-border/70" />
                     <Link
-                      to="/#tools"
+                      to="/tools"
                       onClick={() => setOpen(false)}
                       className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary/10 p-2 text-sm font-semibold text-primary ring-1 ring-primary/25 transition-colors hover:bg-primary hover:text-primary-foreground hover:ring-primary"
                     >
@@ -335,7 +335,7 @@ const MegaMenu = () => {
                           {CATS.find((c) => c.filter === active)?.title}
                         </span>
                         <Link
-                          to={`/?category=${active}#tools`}
+                          to={`/tools?cat=${active}`}
                           onClick={() => setOpen(false)}
                           className="text-[11px] font-semibold text-primary hover:underline"
                         >

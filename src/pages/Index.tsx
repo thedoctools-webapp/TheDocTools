@@ -6,7 +6,7 @@ import LiveActivityTicker from "@/components/LiveActivityTicker";
 import FeaturedCategorySections from "@/components/FeaturedCategorySections";
 import HowItWorks from "@/components/landing/HowItWorks";
 import WhyDocTools from "@/components/landing/WhyDocTools";
-import CanvasTeaser from "@/components/landing/CanvasTeaser";
+import CanvasBay from "@/components/landing/CanvasBay";
 import UseCasesTabs from "@/components/landing/UseCasesTabs";
 import RecentFavorites from "@/components/RecentFavorites";
 import ToolGrid from "@/components/ToolGrid";
@@ -90,7 +90,7 @@ const Index = () => {
         <LiveActivityTicker />
         <HealthCheckStrip />
         <FeaturedCategorySections />
-        <CanvasTeaser />
+        <CanvasBay />
         <HowItWorks />
         <WhyDocTools />
         <UseCasesTabs />

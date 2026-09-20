@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { categories, ToolDef } from "@/lib/toolCategories";
+import { categories, filterCategories, ToolDef } from "@/lib/toolCategories";
 import { usePublicToolCatalog } from "@/hooks/usePublicToolCatalog";
 import TeamCostCalculator from "@/components/tool/TeamCostCalculator";
 import ToolRecommender from "@/components/tool/ToolRecommender";
@@ -90,6 +90,14 @@ const AllTools = () => {
   // The database is the source of truth for names, descriptions and pricing.
   // Built-in definitions supply icons/colors; database-only entries get a
   // neutral icon so newly added tools appear without a code change.
+  // `cat` narrows the page to one top-level category group so menu links can
+// deep-link straight here instead of bouncing to a home-page anchor.
+  const catLabels = useMemo(() => {
+    const value = params.get("cat");
+    const found = filterCategories.find((f) => f.value === value);
+    return found && "match" in found && found.match ? new Set(found.match as string[]) : null;
+  }, [params]);
+
   const catalogCategories = useMemo(() => {
     const bySlug = new Map(dbTools.map((t) => [t.slug, t]));
     const used = new Set<string>();
@@ -135,8 +143,8 @@ const AllTools = () => {
         }
       }
     }
-    return merged;
-  }, [dbTools]);
+    return catLabels ? merged.filter((c) => catLabels.has(c.label)) : merged;
+  }, [dbTools, catLabels]);
 
   const allTools = useMemo(() => {
     const seen = new Map<string, CatalogTool>();
