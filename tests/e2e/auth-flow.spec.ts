@@ -8,8 +8,8 @@ test.describe("Sign in and sign out", () => {
 
   test("signs in, reaches the dashboard, then signs out", async ({ page }) => {
     await page.goto("/login");
-    await page.getByLabel(/email/i).fill(email!);
-    await page.getByLabel("Password", { exact: true }).fill(password!);
+    await page.locator("#email").fill(email!);
+    await page.locator("#password").fill(password!);
     await page.getByRole("button", { name: /^sign in$/i }).click();
 
     await expect(page).not.toHaveURL(/\/login/, { timeout: 20_000 });
