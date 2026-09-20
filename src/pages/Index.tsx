@@ -89,11 +89,11 @@ const Index = () => {
         />
         <LiveActivityTicker />
         <HealthCheckStrip />
-        <FeaturedCategorySections />
-        <CanvasBay />
-        <HowItWorks />
-        <WhyDocTools />
-        <UseCasesTabs />
+        <Reveal><FeaturedCategorySections /></Reveal>
+        <Reveal><CanvasBay /></Reveal>
+        <Reveal><HowItWorks /></Reveal>
+        <Reveal><WhyDocTools /></Reveal>
+        <Reveal><UseCasesTabs /></Reveal>
         <RecentFavorites />
         <ToolGrid
           initialFilter={activeFilter}
