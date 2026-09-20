@@ -1,11 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
+import SteelBento from "@/components/landing/SteelBento";
 import LiveActivityTicker from "@/components/LiveActivityTicker";
-import StatsStrip from "@/components/landing/StatsStrip";
-import PopularToolsRow from "@/components/PopularToolsRow";
-import CategoryCardsGrid from "@/components/CategoryCardsGrid";
 import FeaturedCategorySections from "@/components/FeaturedCategorySections";
 import HowItWorks from "@/components/landing/HowItWorks";
 import WhyDocTools from "@/components/landing/WhyDocTools";
@@ -84,17 +81,14 @@ const Index = () => {
       <SEOHead title={seo.title} description={seo.description} canonical={`${SITE_ORIGIN}/`} jsonLd={jsonLd} />
       <Header />
       <main id="main" className="flex-1">
-        <HeroSection />
-        <LiveActivityTicker />
-        <HealthCheckStrip />
-        <StatsStrip />
-        <PopularToolsRow />
-        <CategoryCardsGrid
+        <SteelBento
           onFilterChange={(filter) => {
             setActiveFilter(filter);
             scrollToTools();
           }}
         />
+        <LiveActivityTicker />
+        <HealthCheckStrip />
         <FeaturedCategorySections />
         <CanvasTeaser />
         <HowItWorks />
