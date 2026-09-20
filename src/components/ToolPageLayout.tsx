@@ -89,7 +89,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
       <SEOHead title={seo.title} description={seo.description} canonical={url} jsonLd={jsonLd} />
       <Header />
       <main id="main" className="flex-1">
-        <div className="container max-w-3xl py-10">
+        <div className="container max-w-5xl py-10">
           {/* Wave E: route-derived breadcrumbs (replaces hand-rolled trail). */}
           <AutoBreadcrumbs className="mb-6" />
 
@@ -102,20 +102,33 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
           </Link>
 
           {/* Tool header */}
-          <div className="mb-8 flex items-center gap-4">
+          <div className="mb-6 flex items-start gap-4">
             <div
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl"
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border/60"
               style={{ background: `hsl(var(${cssVar}) / 0.12)` }}
             >
               <Icon className="h-7 w-7" strokeWidth={1.8} style={{ color: `hsl(var(${cssVar}))` }} />
             </div>
             <div>
               <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">{title}</h1>
-              <p className="mt-0.5 text-muted-foreground">{description}</p>
+              <p className="mt-1 text-muted-foreground">{description}</p>
+              <p className="mt-2 text-xs uppercase tracking-wider text-muted-foreground/80">
+                Runs in your browser | no upload, no signup
+              </p>
             </div>
           </div>
-          {children}
-          {content && <ToolPageSections content={content} />}
+
+          {/* Work area: the dominant element on every tool page */}
+          <div className="steel-bay p-5 sm:p-8">{children}</div>
+
+          {content && (
+            <details className="steel-bay steel-bay-inset group mt-8 p-5 sm:p-6" open>
+              <summary className="cursor-pointer list-none font-display text-sm font-bold uppercase tracking-wide text-foreground">
+                Guide, tips and FAQ
+              </summary>
+              <ToolPageSections content={content} />
+            </details>
+          )}
           {registryTool && <ToolPageContent tool={registryTool} />}
 
           <ToolAnnouncer />

@@ -15,8 +15,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
-        body: ["Inter", "sans-serif"],
+        display: ["JetBrains Mono", "ui-monospace", "monospace"],
+        body: ["Work Sans", "Inter", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
