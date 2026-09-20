@@ -29,6 +29,6 @@
 - [x] Phase 2 | Functional Canvas bay on home (real tabs, real drop zone, action buttons)
 - [x] Phase 3 | Mobile pass (44px targets, 1-line clamped titles, scrollable filter rails, even card heights)
 - [~] Phase 4 | Design depth: scroll-reveal motion added (Reveal.tsx, reduced-motion safe); card weight tiers pending
-- [ ] Phase 5 | Auth clarity (explain 2FA gate, 2FA enrol screen, reset-password link)
+- [x] Phase 5 | Auth clarity (AdminRoute explains the 2FA gate, /settings/two-factor enrol + step-up screen, reset-password link already on sign-in, mobile signed-in state verified)
 - [~] Phase 6 | Backend tidy: per-bucket size caps applied to all 9 buckets; cleanup-empty-tables.sql still needs a manual run in the SQL editor
 - [ ] Phase 7 | E2E tests (auth, canvas drop, admin tool CRUD, catalog filters/sort/paging) + 381-page smoke + a11y
