@@ -84,7 +84,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
   };
 
   return (
-    <section className="steel-scope px-4 py-12 md:px-8 md:py-16">
+    <section className="px-4 py-12 md:px-8 md:py-16">
       <div className="mx-auto grid w-full max-w-7xl auto-rows-min grid-cols-1 gap-6 md:grid-cols-12">
         {/* Hero bay */}
         <motion.div

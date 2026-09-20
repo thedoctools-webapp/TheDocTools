@@ -374,7 +374,7 @@
   }
   body {
     @apply bg-background text-foreground transition-colors duration-200;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Work Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -382,7 +382,7 @@
     line-height: var(--leading-normal);
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-tight);
     color: hsl(var(--foreground));
@@ -487,11 +487,11 @@
 }
 
 /* ============================================================
-   Steel bento landing system
+   Steel design system (global)
    Slate & Steel palette, JetBrains Mono display, Work Sans body.
-   Scoped so the rest of the app keeps the v1 design system.
+   Dark = steel. Light = paper & steel.
    ============================================================ */
-.steel-scope {
+:root {
   --steel-base: 220 26% 14%;        /* #1a202c */
   --steel-surface: 218 23% 23%;     /* #2d3748 */
   --steel-raised: 218 17% 35%;      /* #4a5568 */
@@ -499,19 +499,68 @@
   --steel-text: 214 20% 69%;        /* #a0aec0 */
   --steel-text-strong: 0 0% 100%;
 
+  --gradient-steel-glow: radial-gradient(
+    420px 420px at 100% 0%,
+    hsl(var(--steel-raised) / 0.18),
+    transparent 70%
+  );
+  --shadow-steel: 0 18px 44px -24px hsl(220 30% 20% / 0.28);
+  --shadow-steel-hover: 0 22px 50px -22px hsl(220 30% 20% / 0.34);
+
+  /* Light theme: paper & steel */
+  --background: 214 20% 97%;
+  --foreground: 220 26% 14%;
+  --surface: 0 0% 100%;
+  --elevated: 214 18% 94%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 26% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 26% 14%;
+  --primary: 218 23% 23%;
+  --primary-foreground: 0 0% 100%;
+  --primary-hover: 220 26% 14%;
+  --secondary: 214 18% 94%;
+  --secondary-foreground: 220 26% 14%;
+  --muted: 214 18% 94%;
+  --muted-foreground: 218 17% 40%;
+  --muted-foreground-2: 218 15% 52%;
+  --accent: 214 18% 94%;
+  --accent-foreground: 220 26% 14%;
+  --border: 218 15% 84%;
+  --input: 218 15% 84%;
+  --ring: 218 17% 35%;
+  --focus-ring: 218 17% 35% / 0.4;
+}
+
+.dark {
   --background: var(--steel-base);
   --foreground: var(--steel-text-strong);
+  --surface: var(--steel-surface);
+  --elevated: var(--steel-raised);
   --card: var(--steel-surface);
   --card-foreground: var(--steel-text-strong);
+  --popover: var(--steel-surface);
+  --popover-foreground: var(--steel-text-strong);
+  --primary: var(--steel-line);
+  --primary-foreground: var(--steel-text-strong);
+  --primary-hover: var(--steel-raised);
+  --secondary: var(--steel-raised);
+  --secondary-foreground: var(--steel-text-strong);
   --muted: var(--steel-raised);
   --muted-foreground: var(--steel-text);
+  --muted-foreground-2: 214 16% 60%;
+  --accent: var(--steel-raised);
+  --accent-foreground: var(--steel-text-strong);
   --border: var(--steel-raised);
   --input: var(--steel-raised);
   --ring: var(--steel-line);
-  --primary: var(--steel-line);
-  --primary-foreground: var(--steel-text-strong);
-  --accent: var(--steel-raised);
-  --accent-foreground: var(--steel-text-strong);
+  --focus-ring: 218 15% 52% / 0.4;
+  --sidebar-background: var(--steel-base);
+  --sidebar-foreground: var(--steel-text);
+  --sidebar-accent: var(--steel-surface);
+  --sidebar-accent-foreground: var(--steel-text-strong);
+  --sidebar-border: var(--steel-raised);
+  --sidebar-ring: var(--steel-line);
 
   --gradient-steel-glow: radial-gradient(
     420px 420px at 100% 0%,
@@ -520,23 +569,12 @@
   );
   --shadow-steel: 0 30px 80px -30px hsl(220 40% 4% / 0.75);
   --shadow-steel-hover: 0 24px 60px -24px hsl(220 40% 4% / 0.85);
-
-  background-color: hsl(var(--steel-base));
-  color: hsl(var(--steel-text));
-  font-family: "Work Sans", ui-sans-serif, system-ui, sans-serif;
-}
-
-.steel-scope .font-display,
-.steel-scope h1,
-.steel-scope h2,
-.steel-scope h3 {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 .steel-bay {
-  border-radius: 2.5rem;
-  border: 1px solid hsl(var(--steel-raised) / 0.35);
-  background-color: hsl(var(--steel-surface));
+  border-radius: 2rem;
+  border: 1px solid hsl(var(--border) / 0.6);
+  background-color: hsl(var(--card));
   box-shadow: var(--shadow-steel);
   transition:
     border-color var(--duration-base) var(--ease-out-expo),
@@ -545,29 +583,29 @@
 }
 
 .steel-bay-inset {
-  background-color: hsl(var(--steel-base));
-  border-color: hsl(var(--steel-raised) / 0.25);
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border) / 0.4);
 }
 
 .steel-bay-interactive:hover {
-  border-color: hsl(var(--steel-line) / 0.6);
+  border-color: hsl(var(--ring) / 0.7);
   transform: translateY(-2px);
   box-shadow: var(--shadow-steel-hover);
 }
 
 .steel-chip {
   border-radius: var(--radius-lg);
-  border: 1px solid hsl(var(--steel-raised) / 0.4);
-  background-color: hsl(var(--steel-surface));
-  color: hsl(var(--steel-text));
+  border: 1px solid hsl(var(--border) / 0.7);
+  background-color: hsl(var(--card));
+  color: hsl(var(--muted-foreground));
   transition:
     background-color var(--duration-fast) var(--ease-out-expo),
     color var(--duration-fast) var(--ease-out-expo);
 }
 
 .steel-chip:hover {
-  background-color: hsl(var(--steel-line));
-  color: hsl(var(--steel-text-strong));
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
 }
 
 @media (prefers-reduced-motion: reduce) {

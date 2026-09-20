@@ -269,6 +269,53 @@ const AllTools = () => {
     </button>
   );
 
+  const ToolCard = ({ t }: { t: CatalogTool }) => {
+    const Icon = t.icon;
+    return (
+      <Link
+        to={t.href}
+        className="steel-bay steel-bay-interactive group flex h-full items-start gap-3 rounded-2xl p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {t.screenshot ? (
+          <img
+            src={t.screenshot}
+            alt=""
+            loading="lazy"
+            className="h-12 w-16 shrink-0 rounded-lg border border-border/60 object-cover"
+          />
+        ) : (
+          <span
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted/40"
+            aria-hidden="true"
+          >
+            <Icon className="h-4 w-4 text-primary" strokeWidth={1.8} />
+          </span>
+        )}
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="truncate font-display text-sm font-bold text-foreground">
+              {t.title}
+            </span>
+            {t.isPopular && (
+              <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
+                Popular
+              </Badge>
+            )}
+            {t.isNew && <Badge className="h-4 px-1.5 text-[10px]">New</Badge>}
+            {t.pricing && (
+              <Badge variant="outline" className="h-4 px-1.5 text-[10px]">
+                {t.pricing}
+              </Badge>
+            )}
+          </span>
+          <span className="mt-1 line-clamp-2 block text-xs text-muted-foreground">
+            {t.description}
+          </span>
+        </span>
+      </Link>
+    );
+  };
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead
@@ -359,26 +406,85 @@ const AllTools = () => {
               )}
             </div>
 
-            <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
-              {hasFilter
-                ? `${matchCount} of ${totalCount} tools match`
-                : `Showing all ${totalCount} tools`}
-            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs text-muted-foreground" aria-live="polite">
+                {hasFilter
+                  ? `${matchCount} of ${totalCount} tools match`
+                  : `Showing all ${totalCount} tools`}
+              </p>
+              <div className="flex items-center gap-2">
+                <label htmlFor="all-tools-sort" className="text-xs font-medium uppercase tracking-wide text-muted-foreground/80">
+                  Sort
+                </label>
+                <select
+                  id="all-tools-sort"
+                  value={sort}
+                  onChange={(e) => updateParams({ sort: e.target.value === "category" ? null : e.target.value })}
+                  className="h-8 rounded-lg border border-border bg-card px-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {SORT_MODES.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
           </div>
 
-          <div className="mb-10 space-y-6">
-            <ToolRecommender query={query} onPick={(v) => setQuery(v)} />
-            <TeamCostCalculator />
+          <div className="mb-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+            <div className="lg:col-span-1">
+              <ToolRecommender query={query} onPick={(v) => setQuery(v)} />
+            </div>
+            <div className="lg:col-span-2">
+              <TeamCostCalculator />
+            </div>
           </div>
 
-          {filteredCategories.length === 0 ? (
-            <div className="rounded-xl border border-dashed p-10 text-center">
+          {matchCount === 0 ? (
+            <div className="steel-bay steel-bay-inset p-10 text-center">
               <p className="text-muted-foreground">
                 No tools match your filters{q ? <> for &ldquo;{query}&rdquo;</> : null}.
               </p>
               <Button variant="outline" size="sm" className="mt-4" onClick={clearAll}>
                 Clear filters
               </Button>
+            </div>
+          ) : sort !== "category" ? (
+            <div className="space-y-6">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {pageItems.map((t) => (
+                  <li key={t.href}>
+                    <ToolCard t={t} />
+                  </li>
+                ))}
+              </ul>
+              {totalPages > 1 && (
+                <nav
+                  aria-label="Pagination"
+                  className="flex items-center justify-center gap-3 pt-2"
+                >
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={currentPage <= 1}
+                    onClick={() => goToPage(currentPage - 1)}
+                  >
+                    <ChevronLeft className="mr-1 h-4 w-4" /> Previous
+                  </Button>
+                  <span className="text-xs text-muted-foreground">
+                    Page {currentPage} of {totalPages}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={currentPage >= totalPages}
+                    onClick={() => goToPage(currentPage + 1)}
+                  >
+                    Next <ChevronRight className="ml-1 h-4 w-4" />
+                  </Button>
+                </nav>
+              )}
             </div>
           ) : (
             <div className="space-y-12">
@@ -387,66 +493,18 @@ const AllTools = () => {
                   <div className="mb-4 flex items-baseline justify-between">
                     <h2
                       id={`cat-${cat.label}`}
-                      className="font-display text-xl font-semibold text-foreground"
+                      className="font-display text-xl font-bold text-foreground"
                     >
                       {cat.label}
                     </h2>
                     <span className="text-xs text-muted-foreground">{cat.tools.length} tools</span>
                   </div>
                   <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {cat.tools.map((t) => {
-                      const Icon = t.icon;
-                      return (
-                        <li key={t.href}>
-                          <Link
-                            to={t.href}
-                            className="group flex h-full items-start gap-3 rounded-xl border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                          >
-                            {(t as CatalogTool).screenshot ? (
-                              <img
-                                src={(t as CatalogTool).screenshot as string}
-                                alt=""
-                                loading="lazy"
-                                className="h-12 w-16 shrink-0 rounded-lg border object-cover"
-                              />
-                            ) : (
-                              <span
-                                className={cn(
-                                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-                                  t.colorClass
-                                )}
-                                aria-hidden="true"
-                              >
-                                <Icon className="h-4 w-4 text-primary-foreground" strokeWidth={1.8} />
-                              </span>
-                            )}
-                            <span className="min-w-0 flex-1">
-                              <span className="flex items-center gap-2">
-                                <span className="truncate text-sm font-semibold text-foreground group-hover:text-primary">
-                                  {t.title}
-                                </span>
-                                {t.isPopular && (
-                                  <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
-                                    Popular
-                                  </Badge>
-                                )}
-                                {t.isNew && (
-                                  <Badge className="h-4 px-1.5 text-[10px]">New</Badge>
-                                )}
-                                {(t as CatalogTool).pricing && (
-                                  <Badge variant="outline" className="h-4 px-1.5 text-[10px]">
-                                    {(t as CatalogTool).pricing}
-                                  </Badge>
-                                )}
-                              </span>
-                              <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">
-                                {t.description}
-                              </span>
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
+                    {cat.tools.map((t) => (
+                      <li key={t.href}>
+                        <ToolCard t={t as CatalogTool} />
+                      </li>
+                    ))}
                   </ul>
                 </section>
               ))}

@@ -13,3 +13,13 @@
 - Data-layer discoverability: SELECT revoked from anon/authenticated on every public table with no policy for that role (linter 1041 -> 705 issues).
 - SECURITY DEFINER execute revoked from anon/authenticated except client-called RPCs and functions referenced by policies/views; re-granted anon execute on report_client_error + emit_service_event.
 - Remaining (intentional/roadmap): tables that legitimately serve signed-in users, 3 extensions in public schema.
+
+## Enterprise steel redesign (2026-09-20)
+- [x] Steel theme global (dark default, paper-steel light), JetBrains Mono / Work Sans.
+- [x] Home rebuilt on steel bento surface; unused old landing sections deleted.
+- [x] All tools: sort control, pagination, URL-synced filters, steel tool cards, recommender + cost calculator panels.
+- [x] Tool page shell: wider layout, steel work bay, collapsible guide/FAQ block.
+- [x] CSP allows Google Fonts for the font-pairing tool; all 381 routes render clean.
+- [ ] Pricing/auth/account surface polish pass.
+- [ ] E2E tests for tool CRUD, screenshot upload, import, catalog rendering.
+- [ ] Drop 73 unused empty tables via SQL editor (/mnt/documents/cleanup-empty-tables.sql).
