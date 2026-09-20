@@ -32,10 +32,9 @@ const TwoFactor = () => {
 
   const refresh = useCallback(async () => {
     setLoading(true);
-    const [{ data: list }, { data: aal }] = await Promise.all([
-      supabase.auth.mfa.listFactors(),
-      supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
-    ]);
+    // Sequential: two concurrent auth calls fight over the session lock.
+    const { data: list } = await supabase.auth.mfa.listFactors();
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     const verified = (list?.totp ?? []) as Factor[];
     setFactors(verified);
     setLevel(aal?.currentLevel ?? null);
