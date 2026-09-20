@@ -689,7 +689,6 @@ const App = () => (
           <BackgroundTaskAnnouncer />
           <ShortcutsOverlay />
           <GlobalCommandPalette />
-          <TelemetryConsentBanner />
           <PWAInstallPrompt />
           <RedirectGate />
           <SeoOverrides />
