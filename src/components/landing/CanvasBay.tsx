@@ -124,7 +124,7 @@ const CanvasBay = () => {
                     aria-selected={active}
                     onClick={() => setKind(t.kind)}
                     className={cn(
-                      "inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition-colors",
+                      "inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3.5 py-1 text-xs transition-colors sm:min-h-9 sm:px-2.5",
                       active
                         ? "border-ring/60 bg-muted text-foreground"
                         : "border-transparent bg-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground",
@@ -159,7 +159,7 @@ const CanvasBay = () => {
                         type="button"
                         onClick={() => setDoc(null)}
                         aria-label="Remove file"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+                        className="flex h-11 w-11 items-center justify-center rounded-lg sm:h-8 sm:w-8 text-muted-foreground hover:bg-muted hover:text-foreground"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -208,7 +208,7 @@ const CanvasBay = () => {
                     type="button"
                     onClick={() => navigate(a.href)}
                     className={cn(
-                      "flex w-full min-h-10 items-center gap-2 rounded-lg border border-border/60 bg-card px-2.5 py-1.5 text-left text-xs text-foreground transition-colors",
+                      "flex w-full min-h-11 items-center gap-2 rounded-lg border border-border/60 bg-card px-2.5 py-1.5 text-left text-xs text-foreground transition-colors",
                       "hover:border-ring/70 hover:bg-muted",
                     )}
                   >
