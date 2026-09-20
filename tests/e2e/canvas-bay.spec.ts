@@ -23,6 +23,6 @@ test.describe("Home Canvas bay", () => {
     await scope.locator('input[type="file"]').first().setInputFiles(pdf);
 
     await expect(page.getByText("canvas-bay.pdf")).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole("link", { name: /open in canvas/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /open in canvas/i })).toBeVisible();
   });
 });
