@@ -23,3 +23,12 @@
 - [ ] Pricing/auth/account surface polish pass.
 - [ ] E2E tests for tool CRUD, screenshot upload, import, catalog rendering.
 - [ ] Drop 73 unused empty tables via SQL editor (/mnt/documents/cleanup-empty-tables.sql).
+
+## Enterprise improvement plan (approved 2026-09-20)
+- [x] Phase 1 | Navigation: All Tools + Canvas in desktop header; mobile/mega menus deep-link to /tools?cat=
+- [x] Phase 2 | Functional Canvas bay on home (real tabs, real drop zone, action buttons)
+- [ ] Phase 3 | Mobile pass (44px targets, clamped titles, sticky bars, thumb-reach actions)
+- [ ] Phase 4 | Design depth (remove blue tints, scroll motion, card weight, steel empty/error states)
+- [ ] Phase 5 | Auth clarity (explain 2FA gate, 2FA enrol screen, reset-password link)
+- [ ] Phase 6 | Backend tidy (apply cleanup-empty-tables.sql in SQL editor, per-bucket size caps)
+- [ ] Phase 7 | E2E tests (auth, canvas drop, admin tool CRUD, catalog filters/sort/paging) + 381-page smoke + a11y
