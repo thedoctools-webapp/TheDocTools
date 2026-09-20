@@ -1,11 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
+import SteelBento from "@/components/landing/SteelBento";
 import LiveActivityTicker from "@/components/LiveActivityTicker";
-import StatsStrip from "@/components/landing/StatsStrip";
-import PopularToolsRow from "@/components/PopularToolsRow";
-import CategoryCardsGrid from "@/components/CategoryCardsGrid";
 import FeaturedCategorySections from "@/components/FeaturedCategorySections";
 import HowItWorks from "@/components/landing/HowItWorks";
 import WhyDocTools from "@/components/landing/WhyDocTools";
