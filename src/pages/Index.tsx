@@ -7,6 +7,7 @@ import FeaturedCategorySections from "@/components/FeaturedCategorySections";
 import HowItWorks from "@/components/landing/HowItWorks";
 import WhyDocTools from "@/components/landing/WhyDocTools";
 import CanvasBay from "@/components/landing/CanvasBay";
+import Reveal from "@/components/landing/Reveal";
 import UseCasesTabs from "@/components/landing/UseCasesTabs";
 import RecentFavorites from "@/components/RecentFavorites";
 import ToolGrid from "@/components/ToolGrid";
