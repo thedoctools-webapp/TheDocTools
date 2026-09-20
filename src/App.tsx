@@ -431,6 +431,7 @@ const AdminOAuthAnalytics = lazy(() => import("./pages/admin/AdminOAuthAnalytics
 const AdminEnterpriseSso = lazy(() => import("./pages/admin/AdminEnterpriseSso"));
 const AdminAuditExport = lazy(() => import("./pages/admin/AdminAuditExport"));
 const Passkeys = lazy(() => import("./pages/Passkeys"));
+const TwoFactor = lazy(() => import("./pages/settings/TwoFactor"));
 const ShortLink = lazy(() => import("./pages/ShortLink"));
 const OnPremise = lazy(() => import("./pages/enterprise/OnPremise"));
 const NewsletterConfirm = lazy(() => import("./pages/NewsletterConfirm"));
