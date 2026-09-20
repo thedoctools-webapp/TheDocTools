@@ -84,17 +84,14 @@ const Index = () => {
       <SEOHead title={seo.title} description={seo.description} canonical={`${SITE_ORIGIN}/`} jsonLd={jsonLd} />
       <Header />
       <main id="main" className="flex-1">
-        <HeroSection />
-        <LiveActivityTicker />
-        <HealthCheckStrip />
-        <StatsStrip />
-        <PopularToolsRow />
-        <CategoryCardsGrid
+        <SteelBento
           onFilterChange={(filter) => {
             setActiveFilter(filter);
             scrollToTools();
           }}
         />
+        <LiveActivityTicker />
+        <HealthCheckStrip />
         <FeaturedCategorySections />
         <CanvasTeaser />
         <HowItWorks />
