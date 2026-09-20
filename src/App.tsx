@@ -1252,6 +1252,7 @@ const App = () => (
               <Route path="/admin/enterprise-sso" element={<AdminRoute><AdminEnterpriseSso /></AdminRoute>} />
               <Route path="/admin/audit-export" element={<AdminRoute><AdminAuditExport /></AdminRoute>} />
               <Route path="/settings/passkeys" element={<ProtectedRoute><Passkeys /></ProtectedRoute>} />
+              <Route path="/settings/two-factor" element={<ProtectedRoute><TwoFactor /></ProtectedRoute>} />
 
               <Route path="/admin/console" element={<AdminRoute><AdminConsole /></AdminRoute>} />
               <Route path="/orgs/:orgId/members" element={<ProtectedRoute><OrgMembers /></ProtectedRoute>} />
