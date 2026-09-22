@@ -1,0 +1,3821 @@
+{
+  "generatedAt": "2026-09-22T20:55:25.804Z",
+  "viewport": "desktop",
+  "total": 381,
+  "byStatus": {
+    "ok": 379,
+    "ok-preset": 2
+  },
+  "results": [
+    {
+      "slug": "acronym-generator",
+      "title": "Acronym Generator",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "add-arrows-pdf",
+      "title": "Add Arrows",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "add-background-pdf",
+      "title": "Add Background",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "add-header-footer",
+      "title": "Add Header/Footer",
+      "category": "Advanced PDF",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "add-image-to-pdf",
+      "title": "Add Image to PDF",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "add-page-numbers",
+      "title": "Add Page Numbers",
+      "category": "Edit PDF",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "add-pdf-permissions",
+      "title": "Add PDF Permissions",
+      "category": "PDF Security",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "add-shapes-pdf",
+      "title": "Add Shapes",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "add-text-to-photo",
+      "title": "Add Text to Photo",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "add-watermark",
+      "title": "Add Watermark",
+      "category": "Edit PDF",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "adjust-brightness",
+      "title": "Adjust Brightness",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "adjust-contrast",
+      "title": "Adjust Contrast",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "age-calculator",
+      "title": "Age Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "anagram-generator",
+      "title": "Anagram Generator",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "annotate-pdf",
+      "title": "Annotate PDF",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "area-converter",
+      "title": "Area Converter",
+      "category": "Converters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "ascii-table-generator",
+      "title": "ASCII Table Generator",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "average-calculator",
+      "title": "Average Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "barcode-generator",
+      "title": "Barcode Generator",
+      "category": "Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "base58-decoder",
+      "title": "Base58 Decoder",
+      "category": "Advanced Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "base58-encoder",
+      "title": "Base58 Encoder",
+      "category": "Advanced Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "base64-decoder",
+      "title": "Base64 Decoder",
+      "category": "Encoding Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "base64-encoder",
+      "title": "Base64 Encoder",
+      "category": "Encoding Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "batch-pdf-converter",
+      "title": "Batch PDF Converter",
+      "category": "PDF Batch",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "batch-pdf-renamer",
+      "title": "Batch PDF Renamer",
+      "category": "PDF Batch",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "bezier-easing-visualizer",
+      "title": "Bezier Easing Visualizer",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "binary-text-converter",
+      "title": "Binary ↔ Text Converter",
+      "category": "Advanced Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "blur-image",
+      "title": "Blur Image",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "bmi-calculator",
+      "title": "BMI Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "bmp-to-png",
+      "title": "BMP to PNG",
+      "category": "Image Conversion",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "border-radius-generator",
+      "title": "Border Radius Generator",
+      "category": "Misc Utilities",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "break-even-calculator",
+      "title": "Break-even Calculator",
+      "category": "Advanced Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "bulk-pdf-compression",
+      "title": "Bulk PDF Compression",
+      "category": "PDF Batch",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "caesar-cipher",
+      "title": "Caesar Cipher",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "case-converter",
+      "title": "Case Converter",
+      "category": "Text Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "character-counter",
+      "title": "Character Counter",
+      "category": "Text Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "checksum-validator",
+      "title": "Checksum Validator",
+      "category": "Security Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "clean-pdf",
+      "title": "Clean PDF",
+      "category": "Optimize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "color-accessibility-checker",
+      "title": "Color Accessibility Checker",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "color-blindness-simulator",
+      "title": "Color Blindness Simulator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "color-code-converter",
+      "title": "Color Code Converter",
+      "category": "Web Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "color-harmony-generator",
+      "title": "Color Harmony Generator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "color-palette-generator",
+      "title": "Color Palette Generator",
+      "category": "Misc Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "compare-pdf",
+      "title": "Compare PDF",
+      "category": "PDF Security",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "compound-interest-calculator",
+      "title": "Compound Interest",
+      "category": "Advanced Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "compress-images-pdf",
+      "title": "Compress Images in PDF",
+      "category": "Optimize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "compress-pdf",
+      "title": "Compress PDF",
+      "category": "Optimize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "create-fillable-pdf",
+      "title": "Create Fillable PDF",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "cron-expression-parser",
+      "title": "Cron Expression Parser",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "crop-pdf",
+      "title": "Crop PDF",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "css-analyzer",
+      "title": "CSS Analyzer",
+      "category": "SEO Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "css-animation-generator",
+      "title": "CSS Animation Generator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "css-beautifier",
+      "title": "CSS Beautifier",
+      "category": "Code Formatters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "css-button-generator",
+      "title": "CSS Button Generator",
+      "category": "CSS Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "css-card-generator",
+      "title": "CSS Card Generator",
+      "category": "CSS Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "css-clip-path-generator",
+      "title": "CSS Clip Path Generator",
+      "category": "UI / Design Tools",
+      "kind": "text",
+      "status": "ok-preset",
+      "detail": "copy+output",
+      "errors": [],
+      "fed": "none"
+    },
+    {
+      "slug": "css-filter-generator",
+      "title": "CSS Filter Generator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "css-gradient-animator",
+      "title": "CSS Gradient Animator",
+      "category": "CSS Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "css-grid-generator",
+      "title": "CSS Grid Generator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "css-keyframe-timeline",
+      "title": "Keyframe Timeline",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "css-loader-generator",
+      "title": "CSS Loader Generator",
+      "category": "CSS Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "css-minifier",
+      "title": "CSS Minifier",
+      "category": "Code Formatters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "css-reset-generator",
+      "title": "CSS Reset Generator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok-preset",
+      "detail": "output",
+      "errors": [],
+      "fed": "none"
+    },
+    {
+      "slug": "css-scrollbar-styler",
+      "title": "Scrollbar Styler",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "slider"
+    },
+    {
+      "slug": "css-shadow-generator",
+      "title": "CSS Shadow Generator",
+      "category": "Misc Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "css-tooltip-generator",
+      "title": "CSS Tooltip Generator",
+      "category": "CSS Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "css-triangle-generator",
+      "title": "CSS Triangle Generator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "slider"
+    },
+    {
+      "slug": "css-unit-converter",
+      "title": "CSS Unit Converter",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "csv-column-filter",
+      "title": "CSV Column Filter",
+      "category": "CSV & Data Tools",
+      "kind": "csv",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "csv-column-sorter",
+      "title": "CSV Column Sorter",
+      "category": "CSV & Data Tools",
+      "kind": "csv",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "csv-duplicate-remover",
+      "title": "CSV Duplicate Remover",
+      "category": "CSV & Data Tools",
+      "kind": "csv",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "csv-formatter",
+      "title": "CSV Formatter",
+      "category": "Advanced Data",
+      "kind": "csv",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "csv-row-counter",
+      "title": "CSV Row Counter",
+      "category": "CSV & Data Tools",
+      "kind": "csv",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "csv-to-excel",
+      "title": "CSV to Excel",
+      "category": "Excel Tools",
+      "kind": "excel",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:excel"
+    },
+    {
+      "slug": "csv-to-xml",
+      "title": "CSV to XML",
+      "category": "Advanced Data",
+      "kind": "csv",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "curl-to-fetch",
+      "title": "cURL to Fetch",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "currency-converter",
+      "title": "Currency Converter",
+      "category": "Converters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "data-storage-converter",
+      "title": "Data Storage Converter",
+      "category": "Converters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "date-difference-calculator",
+      "title": "Date Difference Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "digital-signature-validator",
+      "title": "Digital Signature Validator",
+      "category": "PDF Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "discount-calculator",
+      "title": "Discount Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "draw-on-pdf",
+      "title": "Draw on PDF",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "duplicate-pdf-pages",
+      "title": "Duplicate Pages",
+      "category": "Organize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "edit-pdf",
+      "title": "Edit PDF",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "email-to-pdf",
+      "title": "Email to PDF",
+      "category": "Convert to PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "emi-calculator",
+      "title": "EMI Calculator",
+      "category": "Advanced Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "emoji-picker",
+      "title": "Emoji Picker",
+      "category": "Misc Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "env-file-formatter",
+      "title": ".env Formatter",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "env-to-json",
+      "title": ".env to JSON",
+      "category": "Advanced Developer",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "excel-formula-extractor",
+      "title": "Excel Formula Extractor",
+      "category": "Excel Tools",
+      "kind": "excel",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:excel"
+    },
+    {
+      "slug": "excel-sheet-merger",
+      "title": "Excel Sheet Merger",
+      "category": "Excel Tools",
+      "kind": "excel",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:excel"
+    },
+    {
+      "slug": "excel-sheet-splitter",
+      "title": "Excel Sheet Splitter",
+      "category": "Excel Tools",
+      "kind": "excel",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:excel"
+    },
+    {
+      "slug": "excel-to-csv",
+      "title": "Excel to CSV",
+      "category": "Excel Tools",
+      "kind": "excel",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:excel"
+    },
+    {
+      "slug": "excel-to-json",
+      "title": "Excel to JSON",
+      "category": "Excel Tools",
+      "kind": "excel",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "file:excel"
+    },
+    {
+      "slug": "excel-to-pdf",
+      "title": "Excel to PDF",
+      "category": "Convert to PDF",
+      "kind": "excel",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:excel"
+    },
+    {
+      "slug": "extract-images-pdf",
+      "title": "Extract Images",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "extract-pages",
+      "title": "Extract Pages",
+      "category": "Organize PDF",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "extract-pdf-form-data",
+      "title": "Extract Form Data",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "favicon-preview",
+      "title": "Favicon Preview",
+      "category": "UI / Design Tools",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "file-integrity-checker",
+      "title": "File Integrity Checker",
+      "category": "Security Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "fill-pdf-forms",
+      "title": "Fill PDF Forms",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "find-and-replace",
+      "title": "Find and Replace",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "flatten-pdf",
+      "title": "Flatten PDF",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "flexbox-playground",
+      "title": "Flexbox Playground",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "slider"
+    },
+    {
+      "slug": "font-pairing-visualizer",
+      "title": "Font Pairing Visualizer",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "slider"
+    },
+    {
+      "slug": "fuel-cost-calculator",
+      "title": "Fuel Cost Calculator",
+      "category": "Advanced Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "gif-to-jpg",
+      "title": "GIF to JPG",
+      "category": "Image Conversion",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "glassmorphism-generator",
+      "title": "Glassmorphism Generator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "slider"
+    },
+    {
+      "slug": "gradient-generator",
+      "title": "Gradient Generator",
+      "category": "Misc Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "graphql-formatter",
+      "title": "GraphQL Formatter",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "heic-to-jpg",
+      "title": "HEIC to JPG",
+      "category": "Image Conversion",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "heic-to-png",
+      "title": "HEIC to PNG",
+      "category": "Image Conversion",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "hex-text-converter",
+      "title": "Hex ↔ Text Converter",
+      "category": "Advanced Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "highlight-pdf",
+      "title": "Highlight PDF",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "hmac-generator",
+      "title": "HMAC Generator",
+      "category": "Security Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "html-beautifier",
+      "title": "HTML Beautifier",
+      "category": "Code Formatters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "html-decoder",
+      "title": "HTML Decoder",
+      "category": "Encoding Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "html-encoder",
+      "title": "HTML Encoder",
+      "category": "Encoding Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "html-entity-lookup",
+      "title": "HTML Entity Lookup",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "html-minifier",
+      "title": "HTML Minifier",
+      "category": "Code Formatters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "html-sitemap-generator",
+      "title": "HTML Sitemap Generator",
+      "category": "SEO Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "html-to-markdown",
+      "title": "HTML to Markdown",
+      "category": "Misc Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "html-to-pdf",
+      "title": "HTML to PDF",
+      "category": "Convert to PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "http-header-parser",
+      "title": "HTTP Header Parser",
+      "category": "Web Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "http-request-builder",
+      "title": "HTTP Request Builder",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "http-status-lookup",
+      "title": "HTTP Status Lookup",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "image-background-blur",
+      "title": "Background Blur",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-border",
+      "title": "Image Border",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-channel-splitter",
+      "title": "RGB Channel Splitter",
+      "category": "Advanced Image",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-color-inverter",
+      "title": "Image Color Inverter",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-color-palette",
+      "title": "Image Color Palette",
+      "category": "Image Utilities",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-color-quantizer",
+      "title": "Color Quantizer",
+      "category": "Advanced Image",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-compressor",
+      "title": "Image Compressor",
+      "category": "Image Optimization",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-converter",
+      "title": "Image Converter",
+      "category": "Image Conversion",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-cropper",
+      "title": "Image Cropper",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-dpi-checker",
+      "title": "Image DPI Checker",
+      "category": "Image Utilities",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-edge-detector",
+      "title": "Image Edge Detector",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-filters",
+      "title": "Image Filters",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-flipper",
+      "title": "Image Flipper",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-format-detector",
+      "title": "Image Format Detector",
+      "category": "Image Utilities",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-gamma",
+      "title": "Gamma Adjuster",
+      "category": "Advanced Image",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-histogram",
+      "title": "Image Histogram",
+      "category": "Advanced Image",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-metadata-viewer",
+      "title": "Image Metadata Viewer",
+      "category": "Image Optimization",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-mosaic",
+      "title": "Image Mosaic",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-noise",
+      "title": "Image Noise",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-orientation-fixer",
+      "title": "Orientation Fixer",
+      "category": "Advanced Image",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-perspective",
+      "title": "Image Perspective",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-pixelate",
+      "title": "Image Pixelate",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-posterize",
+      "title": "Posterize Image",
+      "category": "Advanced Image",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-reflection",
+      "title": "Image Reflection",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-resizer",
+      "title": "Image Resizer",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-rotator",
+      "title": "Image Rotator",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-saturation",
+      "title": "Image Saturation",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-threshold",
+      "title": "Image Threshold",
+      "category": "Advanced Image",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-tiler",
+      "title": "Image Tiler",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-to-ascii",
+      "title": "Image to ASCII Art",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-transparency-checker",
+      "title": "Image Transparency Checker",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-watermark-previewer",
+      "title": "Image Watermark Previewer",
+      "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "insert-page-pdf",
+      "title": "Insert Page",
+      "category": "Organize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "instagram-story-maker",
+      "title": "Instagram Story Maker",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "ip-address-inspector",
+      "title": "IP Address Inspector",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "jpg-compressor",
+      "title": "JPG Compressor",
+      "category": "Image Optimization",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "jpg-to-pdf",
+      "title": "JPG to PDF",
+      "category": "Convert to PDF",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "jpg-to-png",
+      "title": "JPG to PNG",
+      "category": "Image Conversion",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "jpg-to-webp",
+      "title": "JPG to WebP",
+      "category": "Image Conversion",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "js-beautifier",
+      "title": "JavaScript Beautifier",
+      "category": "Code Formatters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "js-deobfuscator",
+      "title": "JS Deobfuscator",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "js-dependency-analyzer",
+      "title": "JS Dependency Analyzer",
+      "category": "SEO Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "js-minifier",
+      "title": "JavaScript Minifier",
+      "category": "Code Formatters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "js-obfuscator",
+      "title": "JS Obfuscator",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-flatten",
+      "title": "JSON Flatten",
+      "category": "CSV & Data Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-formatter",
+      "title": "JSON Formatter",
+      "category": "JSON Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-key-extractor",
+      "title": "JSON Key Extractor",
+      "category": "CSV & Data Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-minifier",
+      "title": "JSON Minifier",
+      "category": "JSON Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-to-base64",
+      "title": "JSON to Base64",
+      "category": "JSON Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-to-csv",
+      "title": "JSON to CSV",
+      "category": "JSON Tools",
+      "kind": "csv",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-to-excel",
+      "title": "JSON to Excel",
+      "category": "Excel Tools",
+      "kind": "excel",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:excel"
+    },
+    {
+      "slug": "json-to-query-string",
+      "title": "JSON to Query String",
+      "category": "CSV & Data Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-to-table",
+      "title": "JSON to Table",
+      "category": "Advanced Data",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-to-xml",
+      "title": "JSON to XML",
+      "category": "JSON Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-to-yaml",
+      "title": "JSON to YAML",
+      "category": "JSON Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "json-validator",
+      "title": "JSON Validator",
+      "category": "JSON Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "jwt-decoder",
+      "title": "JWT Decoder",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "jwt-expiry-checker",
+      "title": "JWT Expiry Checker",
+      "category": "Advanced Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "keyword-density-analyzer",
+      "title": "Keyword Density Analyzer",
+      "category": "SEO Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "keyword-extractor",
+      "title": "Keyword Extractor",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "length-converter",
+      "title": "Length Converter",
+      "category": "Converters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "line-sorter",
+      "title": "Line Sorter",
+      "category": "Text Processing",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "lipogram-checker",
+      "title": "Lipogram Checker",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "list-to-text",
+      "title": "List to Text",
+      "category": "Text Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "loan-calculator",
+      "title": "Loan Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "log-file-formatter",
+      "title": "Log File Formatter",
+      "category": "CSV & Data Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "lorem-ipsum-generator",
+      "title": "Lorem Ipsum Generator",
+      "category": "Web Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "markdown-preview",
+      "title": "Markdown Live Preview",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "markdown-table-generator",
+      "title": "Markdown Table Generator",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "markdown-to-html",
+      "title": "Markdown to HTML",
+      "category": "Misc Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "md5-generator",
+      "title": "MD5 Hash Generator",
+      "category": "Hash & Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "merge-pdf",
+      "title": "Merge PDF",
+      "category": "Organize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "meta-tag-analyzer",
+      "title": "Meta Tag Analyzer",
+      "category": "SEO Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "mime-type-finder",
+      "title": "MIME Type Finder",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "morse-to-text",
+      "title": "Morse to Text",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "mortgage-calculator",
+      "title": "Mortgage Calculator",
+      "category": "Advanced Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "neumorphism-generator",
+      "title": "Neumorphism Generator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "slider"
+    },
+    {
+      "slug": "nth-child-visualizer",
+      "title": "nth-child Visualizer",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "ocr-pdf",
+      "title": "OCR PDF",
+      "category": "Optimize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "optimize-pdf",
+      "title": "Optimize PDF",
+      "category": "Optimize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "optimize-pdf-printing",
+      "title": "Optimize for Printing",
+      "category": "Optimize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "organize-pages",
+      "title": "Organize Pages",
+      "category": "Organize PDF",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "page-speed-estimator",
+      "title": "Page Speed Estimator",
+      "category": "SEO Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "palindrome-checker",
+      "title": "Palindrome Checker",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "password-generator",
+      "title": "Password Generator",
+      "category": "Hash & Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "slider"
+    },
+    {
+      "slug": "password-strength-analyzer",
+      "title": "Password Strength Analyzer",
+      "category": "Advanced Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "pdf-accessibility-checker",
+      "title": "PDF Accessibility Checker",
+      "category": "PDF Analysis",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-blank-page-remover",
+      "title": "PDF Blank Page Remover",
+      "category": "PDF Viewer",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-booklet-creator",
+      "title": "Booklet Creator",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-bookmark-editor",
+      "title": "PDF Bookmark Editor",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-bookmark-extractor",
+      "title": "Bookmark Extractor",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-file-size-checker",
+      "title": "File Size Checker",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-font-extractor",
+      "title": "PDF Font Extractor",
+      "category": "PDF Analysis",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-link-extractor",
+      "title": "PDF Link Extractor",
+      "category": "PDF Analysis",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-markup-tool",
+      "title": "PDF Markup",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-metadata-editor",
+      "title": "PDF Metadata Editor",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-page-counter",
+      "title": "PDF Page Counter",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-page-shuffle",
+      "title": "PDF Page Shuffle",
+      "category": "PDF Analysis",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-page-size-changer",
+      "title": "PDF Page Size Changer",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-page-size-checker",
+      "title": "Page Size Checker",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-page-zoom",
+      "title": "PDF Page Zoom",
+      "category": "PDF Viewer",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-reading-mode",
+      "title": "PDF Reading Mode",
+      "category": "PDF Viewer",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-structure-viewer",
+      "title": "PDF Structure Viewer",
+      "category": "PDF Analysis",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-thumbnail-generator",
+      "title": "PDF Thumbnails",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-to-excel",
+      "title": "PDF to Excel",
+      "category": "Convert from PDF",
+      "kind": "excel",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:excel"
+    },
+    {
+      "slug": "pdf-to-jpg",
+      "title": "PDF to JPG",
+      "category": "Convert from PDF",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "pdf-to-pdfa",
+      "title": "PDF to PDF/A",
+      "category": "Convert from PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-to-png",
+      "title": "PDF to PNG",
+      "category": "Convert from PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-to-ppt",
+      "title": "PDF to PowerPoint",
+      "category": "Convert from PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-to-word",
+      "title": "PDF to Word",
+      "category": "Convert from PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "pdf-word-counter",
+      "title": "PDF Word Counter",
+      "category": "Advanced PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "percentage-calculator",
+      "title": "Percentage Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "photo-collage",
+      "title": "Photo Collage",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "pig-latin-translator",
+      "title": "Pig Latin Translator",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "png-compressor",
+      "title": "PNG Compressor",
+      "category": "Image Optimization",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "png-to-jpg",
+      "title": "PNG to JPG",
+      "category": "Image Conversion",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "png-to-pdf",
+      "title": "PNG to PDF",
+      "category": "Convert to PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "png-to-webp",
+      "title": "PNG to WebP",
+      "category": "Image Conversion",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "ppt-compressor",
+      "title": "PPT Compressor",
+      "category": "PowerPoint Tools",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "ppt-splitter",
+      "title": "PPT Splitter",
+      "category": "PowerPoint Tools",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "ppt-to-images",
+      "title": "PPT to Images",
+      "category": "PowerPoint Tools",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "ppt-to-pdf",
+      "title": "PowerPoint to PDF",
+      "category": "Convert to PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "profit-margin-calculator",
+      "title": "Profit Margin",
+      "category": "Advanced Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "protect-pdf",
+      "title": "Protect PDF",
+      "category": "PDF Security",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "qr-code-generator",
+      "title": "QR Code Generator",
+      "category": "Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "query-string-builder",
+      "title": "Query String Builder",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "query-string-parser",
+      "title": "Query String Parser",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "random-case",
+      "title": "Random Case",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "random-color-generator",
+      "title": "Random Color Generator",
+      "category": "Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "random-date-generator",
+      "title": "Random Date Generator",
+      "category": "Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "random-name-generator",
+      "title": "Random Name Generator",
+      "category": "Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "random-number-generator",
+      "title": "Random Number Generator",
+      "category": "Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "random-password-list",
+      "title": "Random Password List",
+      "category": "Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "random-string-generator",
+      "title": "Random String Generator",
+      "category": "Web Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "random-text-generator",
+      "title": "Random Text Generator",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "slider"
+    },
+    {
+      "slug": "reading-time-calculator",
+      "title": "Reading Time Calculator",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "redact-pdf",
+      "title": "Redact PDF",
+      "category": "PDF Security",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "reduce-pdf-resolution",
+      "title": "Reduce Resolution",
+      "category": "Optimize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "regex-cheatsheet",
+      "title": "Regex Cheatsheet",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "regex-tester",
+      "title": "Regex Tester",
+      "category": "Web Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "remove-background",
+      "title": "Remove Background",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "remove-background-pdf",
+      "title": "Remove Background",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "remove-duplicate-lines",
+      "title": "Remove Duplicate Lines",
+      "category": "Text Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "remove-duplicate-words",
+      "title": "Remove Duplicate Words",
+      "category": "Text Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "remove-extra-spaces",
+      "title": "Remove Extra Spaces",
+      "category": "Text Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "remove-hidden-data",
+      "title": "Remove Hidden Data",
+      "category": "Optimize PDF",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "remove-image-metadata",
+      "title": "Remove Image Metadata",
+      "category": "Image Optimization",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "remove-pages",
+      "title": "Remove Pages",
+      "category": "Organize PDF",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "remove-pdf-restrictions",
+      "title": "Remove Restrictions",
+      "category": "PDF Security",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "remove-punctuation",
+      "title": "Remove Punctuation",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "remove-unused-objects",
+      "title": "Remove Unused Objects",
+      "category": "Optimize PDF",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:text"
+    },
+    {
+      "slug": "remove-watermark-pdf",
+      "title": "Remove Watermark",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "repair-pdf",
+      "title": "Repair PDF",
+      "category": "Optimize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "replace-pdf-page",
+      "title": "Replace Page",
+      "category": "Organize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "replace-text-pdf",
+      "title": "Replace Text in PDF",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "reverse-words",
+      "title": "Reverse Words",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "robots-txt-tester",
+      "title": "Robots.txt Tester",
+      "category": "SEO Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "roi-calculator",
+      "title": "ROI Calculator",
+      "category": "Advanced Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "rotate-pdf",
+      "title": "Rotate PDF",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "sales-tax-calculator",
+      "title": "Sales Tax Calculator",
+      "category": "Advanced Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "salt-generator",
+      "title": "Salt Generator",
+      "category": "Advanced Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "scan-to-pdf",
+      "title": "Scan to PDF",
+      "category": "Organize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "scientific-calculator",
+      "title": "Scientific Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "screenshot-to-image",
+      "title": "Screenshot to Image",
+      "category": "Image Utilities",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "secure-pdf-sharing",
+      "title": "Secure Sharing",
+      "category": "PDF Security",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "secure-token-generator",
+      "title": "Secure Token Generator",
+      "category": "Advanced Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "sentence-complexity",
+      "title": "Sentence Complexity",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "sentence-counter",
+      "title": "Sentence Counter",
+      "category": "Text Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "serp-preview",
+      "title": "SERP Preview",
+      "category": "SEO Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "sha1-generator",
+      "title": "SHA1 Hash Generator",
+      "category": "Hash & Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "sha256-generator",
+      "title": "SHA256 Hash Generator",
+      "category": "Hash & Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "sha512-generator",
+      "title": "SHA512 Hash Generator",
+      "category": "Hash & Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "shadow-layer-generator",
+      "title": "Shadow Layer Generator",
+      "category": "CSS Generators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "sharpen-image",
+      "title": "Sharpen Image",
+      "category": "Image Editing",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "sign-pdf",
+      "title": "Sign PDF",
+      "category": "PDF Security",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download+canvas",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "slugify-text",
+      "title": "Slugify Text",
+      "category": "Advanced Developer",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "speech-to-text",
+      "title": "Speech to Text",
+      "category": "Text Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "speed-converter",
+      "title": "Speed Converter",
+      "category": "Converters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "split-pdf",
+      "title": "Split PDF",
+      "category": "Organize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "split-pdf-by-size",
+      "title": "Split by Size",
+      "category": "Organize PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "sql-formatter",
+      "title": "SQL Formatter",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "sql-minifier",
+      "title": "SQL Minifier",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "stop-words-highlighter",
+      "title": "Stop Words Highlighter",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "strikethrough-pdf-text",
+      "title": "Strikethrough Text",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "string-escape",
+      "title": "String Escape",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "string-unescape",
+      "title": "String Unescape",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "svg-blob-generator",
+      "title": "SVG Blob Generator",
+      "category": "CSS Generators",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "svg-path-editor",
+      "title": "SVG Path Editor",
+      "category": "UI / Design Tools",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "svg-pattern-generator",
+      "title": "SVG Pattern Generator",
+      "category": "CSS Generators",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "svg-polygon-generator",
+      "title": "SVG Polygon Generator",
+      "category": "CSS Playground",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "slider"
+    },
+    {
+      "slug": "svg-to-jpg",
+      "title": "SVG to JPG",
+      "category": "Image Conversion",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "svg-to-png",
+      "title": "SVG to PNG",
+      "category": "Image Conversion",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "syllable-counter",
+      "title": "Syllable Counter",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "temperature-converter",
+      "title": "Temperature Converter",
+      "category": "Converters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "text-column-formatter",
+      "title": "Text Column Formatter",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-diff-checker",
+      "title": "Text Diff Checker",
+      "category": "Text Processing",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-encoding-detector",
+      "title": "Text Encoding Detector",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-mirror",
+      "title": "Text Mirror",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-prefix-suffix",
+      "title": "Text Prefix/Suffix",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-repeater",
+      "title": "Text Repeater",
+      "category": "Text Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "text-reverser",
+      "title": "Text Reverser",
+      "category": "Text Processing",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-similarity-checker",
+      "title": "Text Similarity Checker",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-sorter",
+      "title": "Text Sorter",
+      "category": "Text Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-statistics",
+      "title": "Text Statistics",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-to-ascii-art",
+      "title": "Text to ASCII Art",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "text-to-list",
+      "title": "Text to List",
+      "category": "Text Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-to-morse",
+      "title": "Text to Morse Code",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-to-slug",
+      "title": "Text to Slug",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-to-speech",
+      "title": "Text to Speech",
+      "category": "Text Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-tone-analyzer",
+      "title": "Text Tone Analyzer",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "text-wrap",
+      "title": "Text Wrap",
+      "category": "Text Conversion",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "time-converter",
+      "title": "Time Converter",
+      "category": "Converters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "time-duration-calculator",
+      "title": "Time Duration Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "time-zone-converter",
+      "title": "Time Zone Converter",
+      "category": "Misc Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "timestamp-converter",
+      "title": "Timestamp Converter",
+      "category": "Web Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "tint-shade-generator",
+      "title": "Tint and Shade Generator",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+output",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "tip-calculator",
+      "title": "Tip Calculator",
+      "category": "Calculators",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "title-case-converter",
+      "title": "Title Case Converter",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "tongue-twister-analyzer",
+      "title": "Tongue Twister Analyzer",
+      "category": "Advanced Text & Content",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "tsv-converter",
+      "title": "TSV ↔ CSV Converter",
+      "category": "Advanced Data",
+      "kind": "csv",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "underline-pdf-text",
+      "title": "Underline Text",
+      "category": "Edit PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "unicode-escape",
+      "title": "Unicode Escape",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "unicode-inspector",
+      "title": "Unicode Inspector",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "unicode-unescape",
+      "title": "Unicode Unescape",
+      "category": "Advanced Developer",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "unit-converter",
+      "title": "Unit Converter",
+      "category": "Converters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "unix-time-converter",
+      "title": "Unix Time Converter",
+      "category": "Web Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "button"
+    },
+    {
+      "slug": "unlock-pdf",
+      "title": "Unlock PDF",
+      "category": "PDF Security",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "url-decoder",
+      "title": "URL Decoder",
+      "category": "Encoding Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "url-encoder",
+      "title": "URL Encoder",
+      "category": "Encoding Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "url-parser",
+      "title": "URL Parser",
+      "category": "Web Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "user-agent-parser",
+      "title": "User Agent Parser",
+      "category": "Web Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "uuid-generator",
+      "title": "UUID Generator",
+      "category": "Hash & Security",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "uuid-validator",
+      "title": "UUID Validator",
+      "category": "Misc Utilities",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "wcag-color-pair",
+      "title": "WCAG Color Pair",
+      "category": "CSS Playground",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "input"
+    },
+    {
+      "slug": "webp-compressor",
+      "title": "WebP Compressor",
+      "category": "Image Optimization",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "webp-to-jpg",
+      "title": "WebP to JPG",
+      "category": "Image Conversion",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "webp-to-png",
+      "title": "WebP to PNG",
+      "category": "Image Conversion",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "weight-converter",
+      "title": "Weight Converter",
+      "category": "Converters",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "number"
+    },
+    {
+      "slug": "word-compressor",
+      "title": "Word Compressor",
+      "category": "Word Tools",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "word-counter",
+      "title": "Word Counter",
+      "category": "Text Tools",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "word-frequency-analyzer",
+      "title": "Word Frequency Analyzer",
+      "category": "Advanced Text & Content",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "word-page-extractor",
+      "title": "Word Page Extractor",
+      "category": "Word Tools",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "word-splitter",
+      "title": "Word Splitter",
+      "category": "Word Tools",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "word-to-html",
+      "title": "Word to HTML",
+      "category": "Word Tools",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "word-to-jpg",
+      "title": "Word to JPG",
+      "category": "Word Tools",
+      "kind": "jpg",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:jpg"
+    },
+    {
+      "slug": "word-to-pdf",
+      "title": "Word to PDF",
+      "category": "Convert to PDF",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "word-to-png",
+      "title": "Word to PNG",
+      "category": "Word Tools",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "word-to-txt",
+      "title": "Word to TXT",
+      "category": "Word Tools",
+      "kind": "pdf",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:pdf"
+    },
+    {
+      "slug": "xml-formatter",
+      "title": "XML Formatter",
+      "category": "Advanced Data",
+      "kind": "xml",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "xml-minifier",
+      "title": "XML Minifier",
+      "category": "Advanced Data",
+      "kind": "xml",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "xml-to-csv",
+      "title": "XML to CSV",
+      "category": "Advanced Data",
+      "kind": "csv",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "xml-to-json",
+      "title": "XML to JSON",
+      "category": "CSV & Data Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "xor-encrypt",
+      "title": "XOR Encrypt/Decrypt",
+      "category": "Security Tools",
+      "kind": "text",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "yaml-to-json",
+      "title": "YAML to JSON",
+      "category": "CSV & Data Tools",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    },
+    {
+      "slug": "yaml-validator",
+      "title": "YAML Validator",
+      "category": "Advanced Data",
+      "kind": "json",
+      "status": "ok",
+      "detail": "download+copy+output",
+      "errors": [],
+      "fed": "textarea"
+    }
+  ]
+}
