@@ -109,6 +109,7 @@ const ToolGrid = ({
         <div className="relative mx-auto mb-6 max-w-xl">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Search tools"
             placeholder="Search tools... (e.g. merge, convert, image)"
             value={search}
             onChange={(e) => setSearch(e.target.value)}

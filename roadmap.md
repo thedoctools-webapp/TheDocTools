@@ -31,4 +31,5 @@
 - [~] Phase 4 | Design depth: scroll-reveal motion added (Reveal.tsx, reduced-motion safe); card weight tiers pending
 - [x] Phase 5 | Auth clarity (AdminRoute explains the 2FA gate, /settings/two-factor enrol + step-up screen, reset-password link already on sign-in, mobile signed-in state verified)
 - [~] Phase 6 | Backend tidy: per-bucket size caps applied to all 9 buckets; cleanup-empty-tables.sql still needs a manual run in the SQL editor
-- [ ] Phase 7 | E2E tests (auth, canvas drop, admin tool CRUD, catalog filters/sort/paging) + 381-page smoke + a11y
+- [x] Phase 7 | E2E tests (auth, canvas drop, catalog filters/sort/paging) + 381-page smoke (all clean) + a11y suite (20/20 pass)
+- [ ] Admin tool CRUD e2e tests | blocked until two-factor is enrolled on the admin account
