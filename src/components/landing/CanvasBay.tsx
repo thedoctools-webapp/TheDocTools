@@ -142,6 +142,7 @@ const CanvasBay = () => {
                 <input
                   ref={inputRef}
                   type="file"
+                  aria-label={`Choose a ${tab.label} file`}
                   accept={tab.accept}
                   className="sr-only"
                   onChange={(e) => void accept(e.target.files)}
@@ -218,7 +219,7 @@ const CanvasBay = () => {
                 ))}
                 <Link
                   to="/tools"
-                  className="block px-2.5 pt-1 text-[11px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+                  className="flex min-h-8 items-center px-2.5 pt-1 text-[11px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
                 >
                   All tools
                 </Link>

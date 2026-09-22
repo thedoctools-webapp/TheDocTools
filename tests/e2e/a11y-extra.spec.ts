@@ -33,6 +33,9 @@ test("a11y-extra: tap targets meet 44x44 on mobile", async ({ browser }) => {
     "a[href], button:not([disabled])",
     (els) =>
       els
+        // Visually hidden helpers (skip links) are keyboard affordances, not
+        // tap targets, so their 1x1 clipped box is expected.
+        .filter((el) => !el.className.toString().includes("sr-only"))
         .map((el) => {
           const r = el.getBoundingClientRect();
           return { w: r.width, h: r.height, text: el.textContent?.trim().slice(0, 30) ?? "" };
