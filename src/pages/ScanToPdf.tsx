@@ -49,6 +49,36 @@ const ScanToPdf = () => {
     setCaptures((prev) => [...prev, dataUrl]);
   };
 
+  // Photo upload fallback: works on desktops without a camera, and lets phone
+  // users pick pages they already photographed. Everything stays in the browser.
+  const addPhotos = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const added: string[] = [];
+    for (const file of Array.from(files)) {
+      if (!file.type.startsWith("image/")) continue;
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const img = new window.Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) { reject(new Error("no canvas")); return; }
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL("image/jpeg", 0.92));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+        img.src = url;
+      }).catch(() => "");
+      if (dataUrl) added.push(dataUrl);
+    }
+    if (added.length) setCaptures((prev) => [...prev, ...added]);
+  };
+
   const stopCamera = () => {
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((t) => t.stop());
@@ -107,6 +137,18 @@ const ScanToPdf = () => {
                 <Camera className="h-16 w-16 text-muted-foreground" />
                 <p className="text-muted-foreground">Use your camera to scan document pages</p>
                 <Button onClick={startCamera} size="lg">Open Camera</Button>
+                <div className="text-xs text-muted-foreground">or</div>
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-muted">
+                  Upload photos instead
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="sr-only"
+                    aria-label="Upload photos of document pages"
+                    onChange={(e) => addPhotos(e.target.files)}
+                  />
+                </label>
               </div>
             ) : (
               <div className="space-y-4">

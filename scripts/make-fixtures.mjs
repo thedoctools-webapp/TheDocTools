@@ -1,0 +1,84 @@
+// Generates the sample files used by the per-tool functional audit.
+// Run: bun scripts/make-fixtures.mjs
+import { mkdirSync, writeFileSync } from "node:fs";
+import { PDFDocument, StandardFonts } from "pdf-lib";
+import * as XLSX from "xlsx";
+
+const DIR = "tests/fixtures";
+mkdirSync(DIR, { recursive: true });
+
+// ---- PDF (3 pages, real text) ----
+const pdf = await PDFDocument.create();
+const font = await pdf.embedFont(StandardFonts.Helvetica);
+for (let i = 1; i <= 3; i++) {
+  const page = pdf.addPage([595, 842]);
+  page.drawText(`DocTools sample page ${i}`, { x: 60, y: 760, size: 22, font });
+  page.drawText("The quick brown fox jumps over the lazy dog.", { x: 60, y: 720, size: 12, font });
+}
+writeFileSync(`${DIR}/sample.pdf`, await pdf.save());
+
+// ---- PNG (8x8 solid, hand-built so no image deps are needed) ----
+import { deflateSync } from "node:zlib";
+function png(width, height, rgb) {
+  const raw = Buffer.alloc((width * 3 + 1) * height);
+  for (let y = 0; y < height; y++) {
+    const row = y * (width * 3 + 1);
+    raw[row] = 0;
+    for (let x = 0; x < width; x++) {
+      raw[row + 1 + x * 3] = rgb[0];
+      raw[row + 2 + x * 3] = rgb[1];
+      raw[row + 3 + x * 3] = rgb[2];
+    }
+  }
+  const crcTable = [...Array(256)].map((_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  const crc = (buf) => {
+    let c = 0xffffffff;
+    for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  };
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type, "ascii"), data]);
+    const c = Buffer.alloc(4);
+    c.writeUInt32BE(crc(body));
+    return Buffer.concat([len, body, c]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 2; // truecolor
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk("IHDR", ihdr),
+    chunk("IDAT", deflateSync(raw)),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+writeFileSync(`${DIR}/sample.png`, png(64, 48, [60, 110, 200]));
+
+// ---- JPEG (via a tiny baseline encoder from a PNG-free path) ----
+// pdf-lib cannot make JPEGs; use a minimal valid 1x1 grey JPEG padded with a comment.
+const jpegBase64 =
+  "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDI0M//CABEIAEAAQAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/aAAwDAQACEQMRAD8A9/paKKAP/9k=";
+writeFileSync(`${DIR}/sample.jpg`, Buffer.from(jpegBase64, "base64"));
+
+// ---- Text / CSV / JSON / XML / spreadsheet ----
+writeFileSync(
+  `${DIR}/sample.txt`,
+  "DocTools sample text.\nThe quick brown fox jumps over the lazy dog.\nThe quick brown fox jumps over the lazy dog.\nSecond unique line here.\n"
+);
+writeFileSync(`${DIR}/sample.csv`, "name,qty,price\nWidget,2,9.99\nGadget,5,24.50\nWidget,2,9.99\n");
+writeFileSync(`${DIR}/sample.json`, JSON.stringify({ name: "DocTools", tools: 381, tags: ["pdf", "image"] }, null, 2));
+writeFileSync(`${DIR}/sample.xml`, "<root><tool id=\"1\">Merge PDF</tool><tool id=\"2\">Split PDF</tool></root>\n");
+
+const wb = XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["name", "qty"], ["Widget", 2], ["Gadget", 5]]), "Sheet1");
+XLSX.writeFile(wb, `${DIR}/sample.xlsx`);
+
+console.log("fixtures written to", DIR);
