@@ -1,68 +1,85 @@
-# Audit and phased improvement plan
+# Tools audit and improvement plan
 
-## What I found
+## What I tested, and what I found
 
-### Navigation (real bugs)
-- The desktop header has no **All Tools** link at all. Only Pricing, Docs, Blog plus the mega menu.
-- The mobile menu and the mega menu point "All Tools" at `/#tools` (a spot on the home page) instead of the real `/tools` page. From any other page that link jumps home and often lands nowhere.
-- The Canvas workspace (`/workspace`) is not reachable from the header at all, even though the home page promotes it as the flagship feature.
+Two checks were run against the live app.
 
-### The tools grid in your screenshot (Canvas teaser)
-This block is currently a **picture, not a tool**. Every part of it is decoration:
-- The PDFs / Images / Text / Sheets tabs do nothing when clicked.
-- The dashed "Drop a file to start" area does not accept a file. Dropping a PDF on it does nothing.
-- Merge / Compress / Split / OCR are plain labels, not buttons.
-- The whole block is one big link to `/workspace`, so any click just navigates away.
-It also still uses the old light card styling, so it clashes with the steel design everywhere else.
+**1. Catalog integrity (all 381 tools)**
+- 381 tools, all with unique links, across 42 groups.
+- Every single link opens a real page. No dead links, no mismatched addresses.
+- No "coming soon" or empty pages anywhere. Each tool either has its own page or sits on a shared, working engine (image conversion, image editing, calculators).
+- One duplicate: the three checksum generators (SHA1/256/512) share one page.
 
-### Mobile
-- The home hero and the tools grid squeeze into one column but the action list collapses to unreadable width on small phones.
-- Several tap targets in the tool cards and filter chips are below the 44px comfortable size.
-- Long tool titles wrap into three lines on narrow screens, making card heights jump around.
+**2. Real file testing (31 runs, desktop and phone)**
+Fed real PDFs, images, text and spreadsheets into representative tools at 1280px and at 390px (phone width):
 
-### Design
-- Blue icon tints left over from the old theme still appear inside the steel surfaces.
-- No product visual or motion anywhere: nothing on the page shows a tool actually working.
-- Card weight is uniform, so scanning hundreds of tools is monotonous.
-- Empty and loading states are plain text instead of steel panels.
+| Tested | Result |
+|---|---|
+| Merge, split, compress, rotate, organise, page numbers, repair PDF | All produced a download, no errors |
+| PDF to JPG, PDF to Word, OCR PDF | All produced a download |
+| JPG to PNG, HEIC to JPG, image converter, compressor, resizer, brightness, background removal | All produced a download |
+| CSV to Excel, Excel to CSV | Worked |
+| Word counter, case converter, duplicate lines, JSON formatter, QR code, text to speech | Worked |
 
-### Backend, login and logout
-- Sign in, sign out and session restore all work. Sign out clears the session and returns home.
-- Admin pages require two-factor, and your admin account does not have it enrolled, so `/admin` redirects home. There is no on-screen explanation | it looks broken.
-- Password reset exists but the reset screen is not linked from the sign-in page.
-- 73 unused empty tables are still in the database (the ready-to-run cleanup script is already in your Files).
-- Storage buckets have no per-bucket size limits.
+No page errors were thrown in any run, on either screen size. The tools are genuinely working, including on phone width.
 
-## The plan, phase by phase
+## The real problems
 
-### Phase 1 | Navigation (quick, visible)
-Add **All Tools** to the desktop header pointing at `/tools`, add **Canvas** next to it, and fix the mobile and mega menu links to use `/tools` instead of the home-page anchor. Active-state highlighting for each.
+Not broken tools | the issues are shape, coverage and trust.
 
-### Phase 2 | Make the tools grid real
-Rebuild the Canvas teaser as a working mini workspace on the home page, in the steel style:
-- The four tabs actually switch the file type, and the action list changes with the tab (PDF shows Merge/Compress/Split/OCR, Images show Compress/Convert/Resize/Remove background, and so on).
-- The drop area accepts a real drag-and-drop or file pick, shows the file name, size and page count, all in the browser.
-- Each action becomes a button that runs on the dropped file right there, or opens the matching tool with the file already loaded.
-- Clear error handling for wrong file types and oversized files.
+1. **No automated safety net per tool.** Only a handful of tools are covered by tests. A future change can silently break any of the 381 and nobody would know.
+2. **Output correctness is unverified.** Tests confirm a file comes out, not that it is correct (right page count, readable text, correct size reduction).
+3. **Thin novelty tools dilute the catalogue.** Around 30 pages are word games and one-liners (tongue twister analyser, pig latin, lipogram checker, text mirror, ASCII art, random date/text generators, reading mode, page zoom) that no professional user searches for.
+4. **Fragmented duplicates.** Encode and decode are split into separate pages (base64, URL, HTML, Unicode, string escape); four separate image compressors; three checksum pages. This inflates the count and splits search traffic.
+5. **Genuine gaps in high-demand areas** | listed below.
+6. **No batch mode.** Every tool handles one file at a time; bulk work is the top ask for this type of site.
 
-### Phase 3 | Mobile pass
-One-column bays with consistent spacing, every tap target at least 44px, clamped tool titles so card heights stay even, a sticky filter bar that does not cover content, and a bottom action bar on tool pages so the main button is always in thumb reach.
+## Tools missing that people actually search for
 
-### Phase 4 | Design depth
-Remove the leftover blue tints, add scroll-reveal motion with a reduced-motion fallback, give featured tools heavier cards than long-tail ones, and turn empty, loading and error states into proper steel panels.
+Highest demand first:
 
-### Phase 5 | Auth and account clarity
-Explain the two-factor requirement on screen instead of silently redirecting, add a two-factor setup screen so you can enrol and reach the admin console, link password reset from sign-in, and add a visible signed-in state on mobile.
+- **Image formats:** AVIF converter, TIFF converter, ICO/favicon generator (only a preview exists today), image upscaler, image to Base64 and back
+- **PDF:** PDF to text, text/Markdown/CSV to PDF, EPUB to PDF, PDF to HTML, split by bookmark
+- **Documents:** Markdown to PDF, RTF and ODT conversion, document viewer
+- **Media:** video compress, video to GIF, video trim, audio convert, audio trim (all doable in-browser)
+- **Everyday jobs:** invoice generator, resume builder, handwritten signature drawer, passport photo maker, QR code with logo, vCard QR
+- **Developer:** JSON Schema validator, OpenAPI viewer, mock data generator, TOML converter, code diff viewer
+- **Batch versions** of the top ten PDF and image tools
 
-### Phase 6 | Backend tidy-up
-Apply the unused-table cleanup, set per-bucket upload size limits, and confirm role and workspace isolation with automated checks.
+## Tools to retire or fold together
 
-### Phase 7 | Testing
-End-to-end tests for sign in and out, the Canvas grid dropping and processing a file, tool create/edit/delete in the admin console, and the public catalog with filters, sorting and paging. Plus the full 381-page render check and accessibility pass.
+- **Retire (~25):** tongue twister analyser, lipogram checker, pig latin translator, text mirror, anagram and acronym generators, random case, random date/text/name generators, ASCII art, image to ASCII, image mosaic, image reflection, image perspective, image tiler, image noise, PDF reading mode, PDF page zoom, screenshot to image, CSS triangle and tooltip generators, ASCII table, HTML entity lookup, regex cheatsheet, stop word highlighter, tongue-in-cheek text tone analyser
+- **Fold together (~15 pages become 6):** encode/decode pairs into one page each with a swap button (Base64, URL, HTML, Unicode, string escape), four image compressors into one, three checksum pages into one
+
+Net effect: roughly 381 → 340 sharper tools, then back above 380 with the additions above | but with every tool worth keeping.
+
+## Plan, phase by phase
+
+**Phase 1 | Per-tool safety net**
+Generate an automated check for every one of the 381 tools that loads the page, feeds a matching sample file or text, and asserts a real result appears with no errors. Runs on every change. This is the single biggest quality win.
+
+**Phase 2 | Output correctness checks**
+For the top 60 tools, verify the output itself, not just its existence: merged PDF has the summed page count, split gives the right number of files, compressed file is smaller and still opens, OCR returns the expected words, converted image has the right format and dimensions.
+
+**Phase 3 | Catalogue cleanup**
+Retire the novelty pages and fold the duplicate pairs, with redirects from every removed address so no search ranking or bookmark breaks. Update the database catalogue, sitemap and category counts to match.
+
+**Phase 4 | Batch mode**
+Add multi-file handling to the shared engines so the top PDF and image tools accept many files at once and return a ZIP. This lands across dozens of tools from one change.
+
+**Phase 5 | High-demand additions, in waves**
+Wave A: image formats (AVIF, TIFF, ICO/favicon, upscaler, Base64). Wave B: PDF and document gaps (PDF to text, text/Markdown/CSV to PDF, EPUB, split by bookmark). Wave C: media (video compress, video to GIF, trim, audio convert). Wave D: everyday jobs (invoice, resume, signature drawer, passport photo, QR with logo).
+
+**Phase 6 | Device polish pass**
+Sweep every tool page at phone, tablet and desktop width: sticky action button in thumb reach, results panel readable without pinching, drop zones that accept the phone camera and photo library, large-file warnings before the browser runs out of memory.
+
+**Phase 7 | Trust and performance**
+Show each tool's limits up front (max file size, what runs locally), add a clear progress and cancel control to long jobs, and lazy-load the heavy engines so first paint stays fast.
 
 ## Technical notes
-- New `src/components/landing/CanvasBay.tsx` replaces `CanvasTeaser.tsx`; file handling reuses `src/workspace/canvasStore.ts` and `toolRail.ts` so behaviour matches the real Canvas page.
-- `NAV_LINKS` in `Header.tsx` gains `/tools` and `/workspace`; `MobileNavSheet.tsx` and `MegaMenu.tsx` swap `/#tools` for `/tools`.
-- Motion via the already-installed motion library, gated on `useReducedMotion`.
-- Table cleanup runs from `/mnt/documents/cleanup-empty-tables.sql` in the SQL editor (automatic table drops are blocked for safety).
-- Verification each phase: `bunx tsgo --noEmit -p tsconfig.app.json`, `scripts/smoke-tools.mjs`, Playwright screenshots at phone and desktop widths.
+
+- Phase 1 uses a data-driven Playwright spec that reads `src/lib/toolCategories.ts` and maps each tool to a fixture by input kind; fixtures generated once into `tests/fixtures/`.
+- Phase 3 redirects go in `src/App.tsx` as `<Navigate replace>` routes plus entries in the sitemap generator; retired slugs also removed from the `tools` table and `toolCategories.ts`.
+- Phase 4 extends `ImageConversionTool`, `ImageEditTool` and the PDF engines to accept `File[]`, zipping with the already-present zip dependency.
+- Phase 5 stays client-side: AVIF/TIFF via canvas plus wasm codecs, video via `ffmpeg.wasm` lazy-loaded on demand only, upscaler via a small wasm model.
+- Verification each phase: `bunx tsgo --noEmit -p tsconfig.app.json`, `scripts/smoke-tools.mjs` (all 381 routes), `content:audit:tools`, the new per-tool suite, and Playwright screenshots at 390/768/1280.
