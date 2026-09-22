@@ -33,3 +33,13 @@
 - [~] Phase 6 | Backend tidy: per-bucket size caps applied to all 9 buckets; cleanup-empty-tables.sql still needs a manual run in the SQL editor
 - [x] Phase 7 | E2E tests (auth, canvas drop, catalog filters/sort/paging) + 381-page smoke (all clean) + a11y suite (20/20 pass)
 - [ ] Admin tool CRUD e2e tests | blocked until two-factor is enrolled on the admin account
+
+## Tools audit plan (approved 2026-09-22)
+- [x] Phase 1 | Per-tool safety net: fixtures (`scripts/make-fixtures.mjs`), input mapping (`scripts/toolInputKind.mjs`), runner (`scripts/audit-tools-functional.mjs`, `bun run audit:tools[:mobile]`). All 381 tools pass at 1280px and 390px; reports in `tests/reports/`.
+- [x] Scan to PDF: added photo-upload fallback for devices without a camera.
+- [ ] Phase 2 | Output correctness checks for the top 60 tools
+- [ ] Phase 3 | Catalogue cleanup: retire ~25 novelty tools, fold ~15 duplicates, add redirects
+- [ ] Phase 4 | Batch mode (multi-file + ZIP) in the shared PDF/image engines
+- [ ] Phase 5 | High-demand additions (waves A-D)
+- [ ] Phase 6 | Device polish pass across all tool pages
+- [ ] Phase 7 | Trust and performance (limits, cancel, lazy engines)
