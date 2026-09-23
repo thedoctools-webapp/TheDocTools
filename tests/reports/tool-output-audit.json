@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-09-23T01:06:00.192Z",
+  "generatedAt": "2026-09-23T01:07:19.939Z",
   "viewport": "desktop",
   "total": 1,
-  "passed": 0,
+  "passed": 1,
   "results": [
     {
       "slug": "sign-pdf",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
+      "status": "pass",
+      "detail": "3 pages signed",
+      "file": "signed_sample.pdf (3719B)",
       "errors": []
     }
   ]

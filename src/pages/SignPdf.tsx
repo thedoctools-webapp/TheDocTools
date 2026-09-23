@@ -59,11 +59,12 @@ const SignPdf = () => {
 
   const handleApply = async () => {
     if (!file || !canvasRef.current) return;
+    // Read the signature BEFORE switching stages: the processing view unmounts
+    // the canvas, so canvasRef would already be null inside the run callback.
+    const signatureDataUrl = canvasRef.current.toDataURL("image/png");
     setStage("processing");
     setProgress(10);
     const out = await run(async () => {
-      const canvas = canvasRef.current!;
-      const signatureDataUrl = canvas.toDataURL("image/png");
       const signatureBytes = dataUrlToBytes(signatureDataUrl);
 
       const bytes = new Uint8Array(await file.arrayBuffer());
