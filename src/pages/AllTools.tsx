@@ -54,6 +54,8 @@ const AllTools = () => {
   // Every filter lives in the URL so a filtered view is shareable and the
   // back button works. State is derived from the query string, never mirrored.
   const [params, setParams] = useSearchParams();
+  const { isFavorite, toggleFavorite } = useFavoriteTools();
+  const { addRecent } = useRecentTools();
   const query = params.get("q") ?? "";
   const activeFileTypes = useMemo(
     () => new Set((params.get("type") ?? "").split(",").filter(Boolean)),
