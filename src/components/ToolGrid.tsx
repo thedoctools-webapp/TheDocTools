@@ -193,7 +193,7 @@ const ToolGrid = ({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.2, delay: index * 0.01 }}
+                transition={{ duration: 0.2, delay: Math.min(index, 20) * 0.01 }}
               >
                 <ToolCard {...tool} delay={0} />
               </motion.div>
