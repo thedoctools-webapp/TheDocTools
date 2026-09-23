@@ -43,6 +43,13 @@
       "when": 1790142416845,
       "tag": "0005_compliance_docs",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790143043754,
+      "tag": "0006_grant_has_permission_execute",
+      "breakpoints": true
     }
   ]
 }
