@@ -170,13 +170,13 @@ async function runSpec(context, spec) {
 
     if (spec.files) {
       const input = page.locator("input[type=file]").first();
-      await input.waitFor({ timeout: 15_000 });
+      await input.waitFor({ state: "attached", timeout: 15_000 });
       await input.setInputFiles(spec.files);
       await page.waitForTimeout(1800);
     }
     if (spec.typeText) {
       const ta = page.locator("textarea").first();
-      await ta.waitFor({ timeout: 10_000 });
+      await ta.waitFor({ state: "attached", timeout: 10_000 });
       await ta.fill(spec.typeText);
       await page.waitForTimeout(400);
     }

@@ -1,42 +1,42 @@
 {
-  "generatedAt": "2026-09-23T00:33:21.809Z",
+  "generatedAt": "2026-09-23T00:33:41.524Z",
   "viewport": "desktop",
   "total": 5,
-  "passed": 0,
+  "passed": 4,
   "results": [
     {
       "slug": "compress-pdf",
       "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
-      "file": "",
+      "detail": "grew: 24970 vs 1532",
+      "file": "compressed_sample.pdf (24970B)",
       "errors": []
     },
     {
       "slug": "csv-to-excel",
-      "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
-      "file": "",
+      "status": "pass",
+      "detail": "4 rows",
+      "file": "sample.xlsx (16199B)",
       "errors": []
     },
     {
       "slug": "merge-pdf",
-      "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
-      "file": "",
+      "status": "pass",
+      "detail": "6 pages",
+      "file": "merged.pdf (2371B)",
       "errors": []
     },
     {
       "slug": "pdf-to-word",
-      "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
-      "file": "",
+      "status": "pass",
+      "detail": "678 chars, text found",
+      "file": "sample.doc (678B)",
       "errors": []
     },
     {
       "slug": "split-pdf",
-      "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
-      "file": "",
+      "status": "pass",
+      "detail": "pdf 1p (page_1.pdf)",
+      "file": "page_1.pdf (950B)",
       "errors": []
     }
   ]
