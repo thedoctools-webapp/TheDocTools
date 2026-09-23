@@ -541,10 +541,11 @@
   --card-foreground: var(--steel-text-strong);
   --popover: var(--steel-surface);
   --popover-foreground: var(--steel-text-strong);
-  /* Darker than --steel-line so white text on primary clears WCAG AA 4.5:1 */
-  --primary: 218 20% 42%;
-  --primary-foreground: var(--steel-text-strong);
-  --primary-hover: var(--steel-raised);
+  /* Light steel primary: readable as accent text on the dark base, and
+     paired with the dark base as foreground so filled controls clear AA. */
+  --primary: 214 24% 80%;
+  --primary-foreground: var(--steel-base);
+  --primary-hover: 214 26% 88%;
   --secondary: var(--steel-raised);
   --secondary-foreground: var(--steel-text-strong);
   --muted: var(--steel-raised);
