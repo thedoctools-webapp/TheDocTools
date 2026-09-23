@@ -53,10 +53,10 @@ const DashAdminCompliance = lazy(() => import("./pages/dash/admin/AdminComplianc
 const DashAdminSettings = lazy(() => import("./pages/dash/admin/AdminSettings"));
 const BlogPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.BlogPage })));
 const MediaPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.MediaPage })));
-const TeamPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.TeamPage })));
-const SupportPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.SupportPage })));
-const GrowthPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.GrowthPage })));
-const DeveloperPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.DeveloperPage })));
+const TeamPage = lazy(() => import("./pages/dash/Team"));
+const SupportPage = lazy(() => import("./pages/dash/Support"));
+const GrowthPage = lazy(() => import("./pages/dash/Growth"));
+const DeveloperPage = lazy(() => import("./pages/dash/Developer"));
 const ToolCatalogueLink = lazy(() =>
   import("./pages/dash/Simple").then((m) => ({ default: m.ToolCatalogueLink })),
 );
