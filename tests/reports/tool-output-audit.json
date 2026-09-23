@@ -1,35 +1,42 @@
 {
-  "generatedAt": "2026-09-23T00:55:05.394Z",
+  "generatedAt": "2026-09-23T00:58:40.294Z",
   "viewport": "desktop",
-  "total": 5,
-  "passed": 0,
+  "total": 6,
+  "passed": 5,
   "results": [
     {
       "slug": "extract-pages",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
+      "status": "pass",
+      "detail": "1 page",
+      "file": "extracted_sample.pdf (950B)",
       "errors": []
     },
     {
       "slug": "jpg-to-pdf",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
+      "status": "pass",
+      "detail": "2 pages",
+      "file": "images.pdf (1970B)",
       "errors": []
     },
     {
       "slug": "jpg-to-png",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
+      "status": "pass",
+      "detail": "png 64x48",
+      "file": "sample.png (230B)",
+      "errors": []
+    },
+    {
+      "slug": "png-to-jpg",
+      "status": "pass",
+      "detail": "jpg 64x48",
+      "file": "sample.jpg (780B)",
       "errors": []
     },
     {
       "slug": "remove-pages",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
+      "status": "pass",
+      "detail": "2 pages left",
+      "file": "trimmed_sample.pdf (1246B)",
       "errors": []
     },
     {
