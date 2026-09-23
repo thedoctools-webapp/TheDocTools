@@ -20,12 +20,19 @@ import { useAuth } from "@/contexts/AuthContext";
 import { usePermissions } from "@/hooks/usePermissions";
 import { PageHeading, Panel, EmptyState, prettySlug } from "./dashUi";
 
+// One counter helper. A table the viewer cannot read returns 0 rather than
+// blanking the whole Overview.
 const count = async (table: string, build?: (q: never) => unknown) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let q: any = (supabase as any).from(table).select("*", { count: "exact", head: true });
-  if (build) q = build(q as never);
-  const { count: c } = await q;
-  return c ?? 0;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let q: any = (supabase as any).from(table).select("*", { count: "exact", head: true });
+    if (build) q = build(q as never);
+    const { count: c, error } = await q;
+    if (error) return 0;
+    return c ?? 0;
+  } catch {
+    return 0;
+  }
 };
 
 const Overview = () => {
