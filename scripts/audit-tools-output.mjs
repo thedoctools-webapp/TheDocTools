@@ -186,21 +186,39 @@ async function runSpec(context, spec) {
       for (let i = 0; i < n; i++) await pw.nth(i).fill(spec.fill.password);
     }
 
+    if (spec.fillTextInputs) {
+      const ti = page.locator('main input[type="text"], main input:not([type])');
+      const n = Math.min(await ti.count(), 3);
+      for (let i = 0; i < n; i++) await ti.nth(i).fill("DocTools").catch(() => {});
+      await page.waitForTimeout(300);
+    }
+
+    // Some tools download straight from their action button, others show a
+    // result panel with a Download control, so listen from the first click on.
+    const downloadPromise = page.waitForEvent("download", { timeout: SETTLE }).catch(() => null);
+
     for (const re of spec.clicks || []) {
       const btn = page.getByRole("button", { name: re }).first();
       if (await btn.count().catch(() => 0)) {
         await btn.click({ timeout: 8000 }).catch(() => {});
-        await page.waitForTimeout(1200);
+        await page.waitForTimeout(1500);
       }
     }
 
-    // The result panel appears when processing finishes; then press Download.
-    const dl = page.getByRole("button", { name: /^download/i }).first();
-    await dl.waitFor({ timeout: SETTLE });
-    const [download] = await Promise.all([
-      page.waitForEvent("download", { timeout: 30_000 }),
-      dl.click(),
-    ]);
+    const dl = page.locator('main a[download]').or(page.getByRole("button", { name: /download|save/i })).first();
+    if (await dl.count().catch(() => 0)) {
+      await dl.click({ timeout: 8000 }).catch(() => {});
+    } else {
+      await page
+        .getByRole("button", { name: /download|save/i })
+        .first()
+        .waitFor({ timeout: SETTLE })
+        .then(() => page.getByRole("button", { name: /download|save/i }).first().click())
+        .catch(() => {});
+    }
+
+    const download = await downloadPromise;
+    assert(download, "no file was downloaded");
     const name = download.suggestedFilename();
     const file = path.join(OUT, `${spec.slug}-${name}`);
     await download.saveAs(file);
