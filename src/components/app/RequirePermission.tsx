@@ -25,6 +25,9 @@ const STEP_UP = new Set([
   "support.tickets",
   "growth.view",
   "audit.view",
+  "analytics.view",
+  "personas.manage",
+  "media.manage",
 ]);
 
 interface Props {
