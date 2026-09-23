@@ -181,7 +181,6 @@ const WebpCompressor = lazy(() => import("./pages/WebpCompressor"));
 const ImageMetadataViewer = lazy(() => import("./pages/ImageMetadataViewer"));
 const RemoveImageMetadata = lazy(() => import("./pages/RemoveImageMetadata"));
 // Image Utility Tools
-const ScreenshotToImage = lazy(() => import("./pages/ScreenshotToImage"));
 const ImageColorPalette = lazy(() => import("./pages/ImageColorPalette"));
 const ImageFormatDetector = lazy(() => import("./pages/ImageFormatDetector"));
 const ImageDpiChecker = lazy(() => import("./pages/ImageDpiChecker"));
@@ -227,20 +226,13 @@ const RandomStringGenerator = lazy(() => import("./pages/developer/RandomStringG
 const HttpStatusLookup = lazy(() => import("./pages/developer/HttpStatusLookup"));
 const MimeTypeFinder = lazy(() => import("./pages/developer/MimeTypeFinder"));
 const CssUnitConverter = lazy(() => import("./pages/developer/CssUnitConverter"));
-const HtmlEntityLookup = lazy(() => import("./pages/developer/HtmlEntityLookup"));
 const JsObfuscator = lazy(() => import("./pages/developer/JsObfuscator"));
 const JsDeobfuscator = lazy(() => import("./pages/developer/JsDeobfuscator"));
 // Image Effects
-const ImageToAscii = lazy(() => import("./pages/image/ImageToAscii"));
 const ImageColorInverter = lazy(() => import("./pages/image/ImageColorInverter"));
 const ImageEdgeDetector = lazy(() => import("./pages/image/ImageEdgeDetector"));
-const ImageMosaic = lazy(() => import("./pages/image/ImageMosaic"));
-const ImageTiler = lazy(() => import("./pages/image/ImageTiler"));
-const ImageReflection = lazy(() => import("./pages/image/ImageReflection"));
-const ImageNoise = lazy(() => import("./pages/image/ImageNoise"));
 const ImageTransparencyChecker = lazy(() => import("./pages/image/ImageTransparencyChecker"));
 const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkPreviewer"));
-const ImagePerspective = lazy(() => import("./pages/image/ImagePerspective"));
 // CSV & Data Tools
 const CsvDuplicateRemover = lazy(() => import("./pages/data/CsvDuplicateRemover"));
 const CsvColumnSorter = lazy(() => import("./pages/data/CsvColumnSorter"));
@@ -255,8 +247,6 @@ const LogFileFormatter = lazy(() => import("./pages/data/LogFileFormatter"));
 // Text Conversion
 const TextToMorse = lazy(() => import("./pages/text/TextToMorse"));
 const MorseToText = lazy(() => import("./pages/text/MorseToText"));
-const TextMirror = lazy(() => import("./pages/text/TextMirror"));
-const RandomCase = lazy(() => import("./pages/text/RandomCase"));
 const TextPrefixSuffix = lazy(() => import("./pages/text/TextPrefixSuffix"));
 const RemovePunctuation = lazy(() => import("./pages/text/RemovePunctuation"));
 const TextToSlug = lazy(() => import("./pages/text/TextToSlug"));
@@ -273,8 +263,6 @@ const SvgPathEditor = lazy(() => import("./pages/design/SvgPathEditor"));
 const CssClipPathGenerator = lazy(() => import("./pages/design/CssClipPathGenerator"));
 const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // PDF Viewer Tools
-const PdfPageZoom = lazy(() => import("./pages/PdfPageZoom"));
-const PdfReadingMode = lazy(() => import("./pages/PdfReadingMode"));
 const PdfBlankPageRemover = lazy(() => import("./pages/PdfBlankPageRemover"));
 // New PDF Tools (47-tool expansion)
 const PdfToPng = lazy(() => import("./pages/pdf/PdfToPng"));
@@ -316,7 +304,6 @@ const FlexboxPlayground = lazy(() => import("./pages/playground/FlexboxPlaygroun
 const CssGridGenerator = lazy(() => import("./pages/playground/CssGridGenerator"));
 const BezierEasingVisualizer = lazy(() => import("./pages/playground/BezierEasingVisualizer"));
 const ColorBlindnessSimulator = lazy(() => import("./pages/playground/ColorBlindnessSimulator"));
-const CssTriangleGenerator = lazy(() => import("./pages/playground/CssTriangleGenerator"));
 const ScrollbarStyler = lazy(() => import("./pages/playground/ScrollbarStyler"));
 const FontPairingVisualizer = lazy(() => import("./pages/playground/FontPairingVisualizer"));
 const CssFilterGenerator = lazy(() => import("./pages/playground/CssFilterGenerator"));
@@ -335,10 +322,8 @@ const ColorAccessibilityChecker = lazy(() => import("./pages/playground/ColorAcc
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
 const RandomNumberGenerator = lazy(() => import("./pages/productivity/RandomNumberGenerator"));
-const RandomNameGenerator = lazy(() => import("./pages/productivity/RandomNameGenerator"));
 const RandomColorGenerator = lazy(() => import("./pages/productivity/RandomColorGenerator"));
 const RandomPasswordList = lazy(() => import("./pages/productivity/RandomPasswordList"));
-const RandomDateGenerator = lazy(() => import("./pages/productivity/RandomDateGenerator"));
 const UnitConverter = lazy(() => import("./pages/productivity/UnitConverter"));
 const LengthConverter = lazy(() => import("./pages/productivity/LengthConverter"));
 const WeightConverter = lazy(() => import("./pages/productivity/WeightConverter"));
@@ -568,7 +553,6 @@ const CssButtonGenerator = lazy(() => import("./pages/design/CssButtonGenerator"
 const CssLoaderGenerator = lazy(() => import("./pages/design/CssLoaderGenerator"));
 const SvgBlobGenerator = lazy(() => import("./pages/design/SvgBlobGenerator"));
 const SvgPatternGenerator = lazy(() => import("./pages/design/SvgPatternGenerator"));
-const CssTooltipGenerator = lazy(() => import("./pages/design/CssTooltipGenerator"));
 const CssCardGenerator = lazy(() => import("./pages/design/CssCardGenerator"));
 const ShadowLayerGenerator = lazy(() => import("./pages/design/ShadowLayerGenerator"));
 
@@ -578,14 +562,12 @@ const SqlFormatter = lazy(() => import("./pages/developer/SqlFormatter"));
 const SqlMinifier = lazy(() => import("./pages/developer/SqlMinifier"));
 const GraphqlFormatter = lazy(() => import("./pages/developer/GraphqlFormatter"));
 const CronExpressionParser = lazy(() => import("./pages/developer/CronExpressionParser"));
-const RegexCheatsheet = lazy(() => import("./pages/developer/RegexCheatsheet"));
 const SlugifyText = lazy(() => import("./pages/developer/SlugifyText"));
 const QueryStringParser = lazy(() => import("./pages/developer/QueryStringParser"));
 const QueryStringBuilder = lazy(() => import("./pages/developer/QueryStringBuilder"));
 const EnvFileFormatter = lazy(() => import("./pages/developer/EnvFileFormatter"));
 const EnvToJson = lazy(() => import("./pages/developer/EnvToJson"));
 const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTableGenerator"));
-const AsciiTableGenerator = lazy(() => import("./pages/developer/AsciiTableGenerator"));
 const CurlToFetch = lazy(() => import("./pages/developer/CurlToFetch"));
 const HttpRequestBuilder = lazy(() => import("./pages/developer/HttpRequestBuilder"));
 const UnicodeInspector = lazy(() => import("./pages/developer/UnicodeInspector"));
@@ -599,23 +581,14 @@ const ReadingTimeCalculator = lazy(() => import("./pages/text/ReadingTimeCalcula
 const KeywordExtractor = lazy(() => import("./pages/text/KeywordExtractor"));
 const WordFrequencyAnalyzer = lazy(() => import("./pages/text/WordFrequencyAnalyzer"));
 const PalindromeChecker = lazy(() => import("./pages/text/PalindromeChecker"));
-const AnagramGenerator = lazy(() => import("./pages/text/AnagramGenerator"));
 const TextSimilarityChecker = lazy(() => import("./pages/text/TextSimilarityChecker"));
 const SentenceComplexity = lazy(() => import("./pages/text/SentenceComplexity"));
-const StopWordsHighlighter = lazy(() => import("./pages/text/StopWordsHighlighter"));
 const TextStatistics = lazy(() => import("./pages/text/TextStatistics"));
 const MarkdownPreview = lazy(() => import("./pages/text/MarkdownPreview"));
 const FindAndReplace = lazy(() => import("./pages/text/FindAndReplace"));
 const ReverseWords = lazy(() => import("./pages/text/ReverseWords"));
 const TitleCaseConverter = lazy(() => import("./pages/text/TitleCaseConverter"));
-const RandomTextGenerator = lazy(() => import("./pages/text/RandomTextGenerator"));
-const LipogramChecker = lazy(() => import("./pages/text/LipogramChecker"));
-const AcronymGenerator = lazy(() => import("./pages/text/AcronymGenerator"));
-const PigLatinTranslator = lazy(() => import("./pages/text/PigLatinTranslator"));
 const CaesarCipher = lazy(() => import("./pages/text/CaesarCipher"));
-const TextToAsciiArt = lazy(() => import("./pages/text/TextToAsciiArt"));
-const TongueTwisterAnalyzer = lazy(() => import("./pages/text/TongueTwisterAnalyzer"));
-const TextToneAnalyzer = lazy(() => import("./pages/text/TextToneAnalyzer"));
 const SyllableCounter = lazy(() => import("./pages/text/SyllableCounter"));
 
 // Marketing pages
@@ -831,7 +804,7 @@ const App = () => (
               <Route path="/image-metadata-viewer" element={<ImageMetadataViewer />} />
               <Route path="/remove-image-metadata" element={<RemoveImageMetadata />} />
               {/* Image Utilities */}
-              <Route path="/screenshot-to-image" element={<ScreenshotToImage />} />
+                            <Route path="/screenshot-to-image" element={<Navigate to="/tools" replace />} />
               <Route path="/image-color-palette" element={<ImageColorPalette />} />
               <Route path="/image-format-detector" element={<ImageFormatDetector />} />
               <Route path="/image-dpi-checker" element={<ImageDpiChecker />} />
@@ -877,10 +850,10 @@ const App = () => (
               <Route path="/qr-code-generator" element={<QrCodeGenerator />} />
               <Route path="/barcode-generator" element={<BarcodeGenerator />} />
               <Route path="/random-number-generator" element={<RandomNumberGenerator />} />
-              <Route path="/random-name-generator" element={<RandomNameGenerator />} />
+                            <Route path="/random-name-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/random-color-generator" element={<RandomColorGenerator />} />
               <Route path="/random-password-list" element={<RandomPasswordList />} />
-              <Route path="/random-date-generator" element={<RandomDateGenerator />} />
+                            <Route path="/random-date-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/unit-converter" element={<UnitConverter />} />
               <Route path="/length-converter" element={<LengthConverter />} />
               <Route path="/weight-converter" element={<WeightConverter />} />
@@ -918,16 +891,16 @@ const App = () => (
               <Route path="/uuid-validator" element={<UuidValidator />} />
               <Route path="/color-palette-generator" element={<ColorPaletteGenerator />} />
               {/* New Image Effects */}
-              <Route path="/image-to-ascii" element={<ImageToAscii />} />
+                            <Route path="/image-to-ascii" element={<Navigate to="/tools" replace />} />
               <Route path="/image-color-inverter" element={<ImageColorInverter />} />
               <Route path="/image-edge-detector" element={<ImageEdgeDetector />} />
-              <Route path="/image-mosaic" element={<ImageMosaic />} />
-              <Route path="/image-tiler" element={<ImageTiler />} />
-              <Route path="/image-reflection" element={<ImageReflection />} />
-              <Route path="/image-noise" element={<ImageNoise />} />
+                            <Route path="/image-mosaic" element={<Navigate to="/tools" replace />} />
+                            <Route path="/image-tiler" element={<Navigate to="/tools" replace />} />
+                            <Route path="/image-reflection" element={<Navigate to="/tools" replace />} />
+                            <Route path="/image-noise" element={<Navigate to="/tools" replace />} />
               <Route path="/image-transparency-checker" element={<ImageTransparencyChecker />} />
               <Route path="/image-watermark-previewer" element={<ImageWatermarkPreviewer />} />
-              <Route path="/image-perspective" element={<ImagePerspective />} />
+                            <Route path="/image-perspective" element={<Navigate to="/tools" replace />} />
               {/* CSV & Data */}
               <Route path="/csv-duplicate-remover" element={<CsvDuplicateRemover />} />
               <Route path="/csv-column-sorter" element={<CsvColumnSorter />} />
@@ -942,8 +915,8 @@ const App = () => (
               {/* Text Conversion */}
               <Route path="/text-to-morse" element={<TextToMorse />} />
               <Route path="/morse-to-text" element={<MorseToText />} />
-              <Route path="/text-mirror" element={<TextMirror />} />
-              <Route path="/random-case" element={<RandomCase />} />
+                            <Route path="/text-mirror" element={<Navigate to="/tools" replace />} />
+                            <Route path="/random-case" element={<Navigate to="/tools" replace />} />
               <Route path="/text-prefix-suffix" element={<TextPrefixSuffix />} />
               <Route path="/remove-punctuation" element={<RemovePunctuation />} />
               <Route path="/text-to-slug" element={<TextToSlug />} />
@@ -959,7 +932,7 @@ const App = () => (
               <Route path="/http-status-lookup" element={<HttpStatusLookup />} />
               <Route path="/mime-type-finder" element={<MimeTypeFinder />} />
               <Route path="/css-unit-converter" element={<CssUnitConverter />} />
-              <Route path="/html-entity-lookup" element={<HtmlEntityLookup />} />
+                            <Route path="/html-entity-lookup" element={<Navigate to="/tools" replace />} />
               <Route path="/js-obfuscator" element={<JsObfuscator />} />
               <Route path="/js-deobfuscator" element={<JsDeobfuscator />} />
               {/* Design */}
@@ -967,8 +940,8 @@ const App = () => (
               <Route path="/css-clip-path-generator" element={<CssClipPathGenerator />} />
               <Route path="/favicon-preview" element={<FaviconPreview />} />
               {/* PDF Viewer */}
-              <Route path="/pdf-page-zoom" element={<PdfPageZoom />} />
-              <Route path="/pdf-reading-mode" element={<PdfReadingMode />} />
+                            <Route path="/pdf-page-zoom" element={<Navigate to="/tools" replace />} />
+                            <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
               <Route path="/pdf-blank-page-remover" element={<PdfBlankPageRemover />} />
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/pdf-to-png" element={<PdfToPng />} />
@@ -1055,7 +1028,7 @@ const App = () => (
               <Route path="/css-loader-generator" element={<CssLoaderGenerator />} />
               <Route path="/svg-blob-generator" element={<SvgBlobGenerator />} />
               <Route path="/svg-pattern-generator" element={<SvgPatternGenerator />} />
-              <Route path="/css-tooltip-generator" element={<CssTooltipGenerator />} />
+                            <Route path="/css-tooltip-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/css-card-generator" element={<CssCardGenerator />} />
               <Route path="/shadow-layer-generator" element={<ShadowLayerGenerator />} />
               {/* Playground - CSS & Design */}
@@ -1063,7 +1036,7 @@ const App = () => (
               <Route path="/css-grid-generator" element={<CssGridGenerator />} />
               <Route path="/bezier-easing-visualizer" element={<BezierEasingVisualizer />} />
               <Route path="/color-blindness-simulator" element={<ColorBlindnessSimulator />} />
-              <Route path="/css-triangle-generator" element={<CssTriangleGenerator />} />
+                            <Route path="/css-triangle-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/css-scrollbar-styler" element={<ScrollbarStyler />} />
               <Route path="/font-pairing-visualizer" element={<FontPairingVisualizer />} />
               <Route path="/css-filter-generator" element={<CssFilterGenerator />} />
@@ -1084,14 +1057,14 @@ const App = () => (
               <Route path="/sql-minifier" element={<SqlMinifier />} />
               <Route path="/graphql-formatter" element={<GraphqlFormatter />} />
               <Route path="/cron-expression-parser" element={<CronExpressionParser />} />
-              <Route path="/regex-cheatsheet" element={<RegexCheatsheet />} />
+                            <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
               <Route path="/slugify-text" element={<SlugifyText />} />
               <Route path="/query-string-parser" element={<QueryStringParser />} />
               <Route path="/query-string-builder" element={<QueryStringBuilder />} />
               <Route path="/env-file-formatter" element={<EnvFileFormatter />} />
               <Route path="/env-to-json" element={<EnvToJson />} />
               <Route path="/markdown-table-generator" element={<MarkdownTableGenerator />} />
-              <Route path="/ascii-table-generator" element={<AsciiTableGenerator />} />
+                            <Route path="/ascii-table-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/curl-to-fetch" element={<CurlToFetch />} />
               <Route path="/http-request-builder" element={<HttpRequestBuilder />} />
               <Route path="/unicode-inspector" element={<UnicodeInspector />} />
@@ -1105,23 +1078,23 @@ const App = () => (
               <Route path="/keyword-extractor" element={<KeywordExtractor />} />
               <Route path="/word-frequency-analyzer" element={<WordFrequencyAnalyzer />} />
               <Route path="/palindrome-checker" element={<PalindromeChecker />} />
-              <Route path="/anagram-generator" element={<AnagramGenerator />} />
+                            <Route path="/anagram-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/text-similarity-checker" element={<TextSimilarityChecker />} />
               <Route path="/sentence-complexity" element={<SentenceComplexity />} />
-              <Route path="/stop-words-highlighter" element={<StopWordsHighlighter />} />
+                            <Route path="/stop-words-highlighter" element={<Navigate to="/tools" replace />} />
               <Route path="/text-statistics" element={<TextStatistics />} />
               <Route path="/markdown-preview" element={<MarkdownPreview />} />
               <Route path="/find-and-replace" element={<FindAndReplace />} />
               <Route path="/reverse-words" element={<ReverseWords />} />
               <Route path="/title-case-converter" element={<TitleCaseConverter />} />
-              <Route path="/random-text-generator" element={<RandomTextGenerator />} />
-              <Route path="/lipogram-checker" element={<LipogramChecker />} />
-              <Route path="/acronym-generator" element={<AcronymGenerator />} />
-              <Route path="/pig-latin-translator" element={<PigLatinTranslator />} />
+                            <Route path="/random-text-generator" element={<Navigate to="/tools" replace />} />
+                            <Route path="/lipogram-checker" element={<Navigate to="/tools" replace />} />
+                            <Route path="/acronym-generator" element={<Navigate to="/tools" replace />} />
+                            <Route path="/pig-latin-translator" element={<Navigate to="/tools" replace />} />
               <Route path="/caesar-cipher" element={<CaesarCipher />} />
-              <Route path="/text-to-ascii-art" element={<TextToAsciiArt />} />
-              <Route path="/tongue-twister-analyzer" element={<TongueTwisterAnalyzer />} />
-              <Route path="/text-tone-analyzer" element={<TextToneAnalyzer />} />
+                            <Route path="/text-to-ascii-art" element={<Navigate to="/tools" replace />} />
+                            <Route path="/tongue-twister-analyzer" element={<Navigate to="/tools" replace />} />
+                            <Route path="/text-tone-analyzer" element={<Navigate to="/tools" replace />} />
               <Route path="/syllable-counter" element={<SyllableCounter />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
@@ -1139,7 +1112,6 @@ const App = () => (
               <Route path="/settings/portal" element={<ProtectedRoute><CustomerPortal /></ProtectedRoute>} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/pricing" element={<Pricing />} />
-              <Route path="/tools" element={<Navigate to="/#tools" replace />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/community" element={<Community />} />
               <Route path="/community/leaderboard" element={<CommunityLeaderboard />} />
