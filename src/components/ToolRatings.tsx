@@ -203,7 +203,7 @@ export default function ToolRatings({ toolId, toolTitle }: ToolRatingsProps) {
 function StarDisplay({ value, size = "sm" }: { value: number; size?: "sm" | "md" }) {
   const cls = size === "md" ? "h-5 w-5" : "h-4 w-4";
   return (
-    <div className="flex items-center gap-0.5" aria-label={`Rated ${value.toFixed(1)} of 5`}>
+    <div className="flex items-center gap-0.5" role="img" aria-label={`Rated ${value.toFixed(1)} of 5`}>
       {[1, 2, 3, 4, 5].map((n) => (
         <Star
           key={n}
