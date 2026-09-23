@@ -62,7 +62,7 @@ export const ToolPageContent = ({ tool }: Props) => {
           <ul className="space-y-3">
             {c.useCases.map((u) => (
               <li key={u.audience + u.scenario} className="rounded-md border border-border/40 p-3">
-                <div className="text-xs font-medium uppercase tracking-wider text-primary">{u.audience}</div>
+                <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{u.audience}</div>
                 <div className="text-foreground">{u.scenario}</div>
                 <div className="mt-1 text-xs">Outcome: {u.outcome}</div>
               </li>
