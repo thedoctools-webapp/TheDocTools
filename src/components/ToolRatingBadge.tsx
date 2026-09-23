@@ -17,6 +17,7 @@ export default function ToolRatingBadge({
   if (!data || data.count === 0) return null;
   return (
     <span
+      role="img"
       className={`inline-flex items-center gap-1 text-xs text-muted-foreground ${className ?? ""}`}
       aria-label={`Rated ${data.average.toFixed(1)} of 5 from ${data.count} reviews`}
     >

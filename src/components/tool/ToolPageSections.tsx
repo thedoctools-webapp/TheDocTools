@@ -101,7 +101,7 @@ export const ToolPageSections = ({ content }: { content: GeneratedToolContent })
         <ul className="space-y-3">
           {content.personas.map((p) => (
             <li key={p.name}>
-              <span className="text-xs font-medium uppercase tracking-wider text-primary">{p.name}</span>
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{p.name}</span>
               <p>{p.body}</p>
             </li>
           ))}

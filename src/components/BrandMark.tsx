@@ -58,7 +58,7 @@ export const BrandMark = ({ className, glyphOnly, size = "md", to = "/" }: Brand
             s.t,
           )}
         >
-          Doc<span className="text-primary">Tools</span>
+          Doc<span className="text-muted-foreground">Tools</span>
         </span>
       )}
     </Link>

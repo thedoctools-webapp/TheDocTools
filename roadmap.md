@@ -46,3 +46,11 @@
 - [ ] Phase 5 | High-demand additions (waves A-D)
 - [ ] Phase 6 | Device polish pass across all tool pages
 - [ ] Phase 7 | Trust and performance (limits, cancel, lazy engines)
+
+## Accessibility, favourites and batch (current)
+- [x] Cross-device a11y suite (desktop 1280 / tablet 768 / mobile 390): WCAG 2.2 AA + colour contrast, no horizontal overflow, keyboard skip-link, landmarks | 32/32 pass
+- [x] Dark steel contrast fixes: accent, alert-text and muted tokens; readable filter chips; decorative step numbers
+- [x] Tablet header overflow fixed (nav + auth actions move to the sheet below lg)
+- [x] Favourites star on every catalogue card; recently used recorded on open
+- [x] Batch uploads: reusable BatchRunner (queue, progress, ZIP download) wired into Image Compressor
+- [x] AI tool recommender (AI Gateway) live on /tools

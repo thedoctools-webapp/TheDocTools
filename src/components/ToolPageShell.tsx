@@ -61,13 +61,16 @@ const ToolPageShell = ({
         <dl className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border bg-muted/30 px-4 py-3 text-xs">
           {specItems.map((s) => (
             <div key={s.label} className="flex items-baseline gap-1.5">
-              <dt className="font-medium uppercase tracking-wide text-muted-foreground/80">{s.label}</dt>
+              <dt className="font-medium uppercase tracking-wide text-muted-foreground">{s.label}</dt>
               <dd className="font-semibold text-foreground">{s.value}</dd>
             </div>
           ))}
-          <div className="ml-auto flex items-center gap-1.5 text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-role-document" aria-hidden="true" />
-            <span>Runs locally in your browser</span>
+          <div className="ml-auto flex items-baseline gap-1.5">
+            <dt className="flex items-center gap-1.5 font-medium uppercase tracking-wide text-muted-foreground">
+              <ShieldCheck className="h-3.5 w-3.5 text-role-document" aria-hidden="true" />
+              Privacy
+            </dt>
+            <dd className="font-semibold text-foreground">Runs locally in your browser</dd>
           </div>
         </dl>
       )}

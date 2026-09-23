@@ -176,7 +176,7 @@ const MegaMenu = () => {
         </span>
         <span className="truncate text-sm text-foreground">{t.title}</span>
         {t.isNew && (
-          <span className="ml-auto rounded-full bg-primary/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-primary ring-1 ring-primary/30">
+          <span className="ml-auto rounded-full bg-primary/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-foreground ring-1 ring-primary/30">
             New
           </span>
         )}

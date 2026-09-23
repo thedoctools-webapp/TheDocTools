@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Search, Wrench, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, Star, Wrench, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
@@ -13,6 +13,8 @@ import { usePublicToolCatalog } from "@/hooks/usePublicToolCatalog";
 import TeamCostCalculator from "@/components/tool/TeamCostCalculator";
 import ToolRecommender from "@/components/tool/ToolRecommender";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
+import { useFavoriteTools } from "@/hooks/useFavoriteTools";
+import { useRecentTools } from "@/hooks/useRecentTools";
 
 // Facet definitions map user-friendly filters to the underlying tag/href
 // signals baked into toolCategories. Each predicate returns true when a
@@ -52,6 +54,8 @@ const AllTools = () => {
   // Every filter lives in the URL so a filtered view is shareable and the
   // back button works. State is derived from the query string, never mirrored.
   const [params, setParams] = useSearchParams();
+  const { isFavorite, toggleFavorite } = useFavoriteTools();
+  const { addRecent } = useRecentTools();
   const query = params.get("q") ?? "";
   const activeFileTypes = useMemo(
     () => new Set((params.get("type") ?? "").split(",").filter(Boolean)),
@@ -280,10 +284,22 @@ const AllTools = () => {
 
   const ToolCard = ({ t }: { t: CatalogTool }) => {
     const Icon = t.icon;
+    const fav = isFavorite(t.href);
     return (
+      <div className="relative h-full">
+      <button
+        type="button"
+        onClick={() => void toggleFavorite(t.href)}
+        aria-label={fav ? `Remove ${t.title} from favorites` : `Add ${t.title} to favorites`}
+        aria-pressed={fav}
+        className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8 sm:w-8"
+      >
+        <Star className={cn("h-4 w-4", fav && "fill-primary text-primary")} />
+      </button>
       <Link
         to={t.href}
-        className="steel-bay steel-bay-interactive group flex h-full min-h-[92px] items-start gap-3 rounded-2xl p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        onClick={() => addRecent(t.href)}
+        className="steel-bay steel-bay-interactive group flex h-full min-h-[92px] items-start gap-3 rounded-2xl p-4 pr-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {t.screenshot ? (
           <img
@@ -322,6 +338,7 @@ const AllTools = () => {
           </span>
         </span>
       </Link>
+      </div>
     );
   };
 
@@ -383,7 +400,7 @@ const AllTools = () => {
             </div>
 
             <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="Filter by file type">
-              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground/80">File type</span>
+              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">File type</span>
               {FILE_TYPE_FACETS.map((f) => (
                 <Chip
                   key={f.id}
@@ -394,7 +411,7 @@ const AllTools = () => {
               ))}
             </div>
             <div className="no-scrollbar mt-2 flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="Filter by action">
-              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground/80">Action</span>
+              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">Action</span>
               {ACTION_FACETS.map((f) => (
                 <Chip
                   key={f.id}
@@ -422,7 +439,7 @@ const AllTools = () => {
                   : `Showing all ${totalCount} tools`}
               </p>
               <div className="flex items-center gap-2">
-                <label htmlFor="all-tools-sort" className="text-xs font-medium uppercase tracking-wide text-muted-foreground/80">
+                <label htmlFor="all-tools-sort" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   Sort
                 </label>
                 <select

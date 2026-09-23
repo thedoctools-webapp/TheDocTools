@@ -131,7 +131,7 @@ const ToolGrid = ({
                 "rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
                 activeFilter === filter.value && !showFavorites && !showRecent
                   ? "bg-primary text-primary-foreground shadow-sm"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+                  : "bg-muted text-foreground hover:bg-muted/80"
               )}
             >
               {filter.label}
@@ -145,7 +145,7 @@ const ToolGrid = ({
               "ml-1 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
               showPopular
                 ? "bg-warning-subtle text-warning"
-                : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+                : "bg-muted text-foreground hover:bg-muted/80"
             )}
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -159,7 +159,7 @@ const ToolGrid = ({
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
                 showFavorites
                   ? "bg-danger-subtle text-danger"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+                  : "bg-muted text-foreground hover:bg-muted/80"
               )}
             >
               <Star className="h-3.5 w-3.5" aria-hidden="true" />
@@ -174,7 +174,7 @@ const ToolGrid = ({
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
                 showRecent
                   ? "bg-info-subtle text-info"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+                  : "bg-muted text-foreground hover:bg-muted/80"
               )}
             >
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -193,7 +193,7 @@ const ToolGrid = ({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.2, delay: index * 0.01 }}
+                transition={{ duration: 0.2, delay: Math.min(index, 20) * 0.01 }}
               >
                 <ToolCard {...tool} delay={0} />
               </motion.div>

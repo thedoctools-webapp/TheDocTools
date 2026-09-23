@@ -107,7 +107,7 @@ const Footer = () => {
                 Get weekly tools
               </label>
               <NewsletterSignup source="footer" compact />
-              <p className="mt-1.5 text-[10px] text-muted-foreground/80">
+              <p className="mt-1.5 text-[10px] text-muted-foreground">
                 1 email a week. Unsubscribe anytime.
               </p>
             </div>
@@ -192,7 +192,7 @@ const Footer = () => {
 
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border/60 pt-5 md:flex-row md:items-center">
-          <p className="text-xs text-muted-foreground/80">
+          <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} DocTools · v1.0
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">

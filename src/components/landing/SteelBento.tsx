@@ -256,7 +256,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
                   className="steel-chip px-4 py-2 text-sm"
                 >
                   {chip.label}
-                  <span className="ml-2 text-xs opacity-70">{countFor(chip.filter)}</span>
+                  <span className="ml-2 text-xs">{countFor(chip.filter)}</span>
                 </button>
               ))}
             </div>
