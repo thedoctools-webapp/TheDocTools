@@ -28,6 +28,8 @@ interface Props {
 }
 
 const SteelBento = ({ onFilterChange }: Props) => {
+  // Live count from the catalogue table | never a hardcoded figure.
+  const toolCount = useToolCount(allTools.length);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(-1);
@@ -187,7 +189,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
           {...reveal(0.05)}
           className="steel-bay flex flex-col items-center justify-center p-8 text-center md:col-span-4"
         >
-          <div className="font-display text-5xl font-bold text-foreground">{allTools.length}+</div>
+          <div className="font-display text-5xl font-bold text-foreground">{toolCount}+</div>
           <div className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">Tools available</div>
           <div className="mt-6 h-px w-full bg-border/40" />
           <div className="mt-6 font-display text-3xl font-bold text-foreground">0</div>
