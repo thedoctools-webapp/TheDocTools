@@ -64,6 +64,13 @@
       "when": 1790144009518,
       "tag": "0008_allow_signed_in_read_of_permission_matrix",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1790144678487,
+      "tag": "0009_roadmap_mfa_recovery_trusted_devices",
+      "breakpoints": true
     }
   ]
 }

@@ -10732,6 +10732,30 @@ export type Database = {
           },
         ]
       }
+      mfa_recovery_codes: {
+        Row: {
+          code_hash: string
+          created_at: string
+          id: string
+          used_at: string | null
+          user_id: string
+        }
+        Insert: {
+          code_hash: string
+          created_at?: string
+          id?: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          code_hash?: string
+          created_at?: string
+          id?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       mkt_affiliate_commissions: {
         Row: {
           affiliate_id: string
@@ -16719,6 +16743,95 @@ export type Database = {
         }
         Relationships: []
       }
+      roadmap_milestones: {
+        Row: {
+          completion: number
+          created_at: string
+          depends_on: string | null
+          due_date: string | null
+          id: string
+          notes: string | null
+          owner: string | null
+          phase_id: string
+          sort_order: number
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          completion?: number
+          created_at?: string
+          depends_on?: string | null
+          due_date?: string | null
+          id?: string
+          notes?: string | null
+          owner?: string | null
+          phase_id: string
+          sort_order?: number
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          completion?: number
+          created_at?: string
+          depends_on?: string | null
+          due_date?: string | null
+          id?: string
+          notes?: string | null
+          owner?: string | null
+          phase_id?: string
+          sort_order?: number
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roadmap_milestones_phase_id_fkey"
+            columns: ["phase_id"]
+            isOneToOne: false
+            referencedRelation: "roadmap_phases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      roadmap_phases: {
+        Row: {
+          created_at: string
+          id: string
+          owner: string | null
+          sort_order: number
+          status: string
+          summary: string | null
+          target_date: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          owner?: string | null
+          sort_order?: number
+          status?: string
+          summary?: string | null
+          target_date?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          owner?: string | null
+          sort_order?: number
+          status?: string
+          summary?: string | null
+          target_date?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       role_permissions: {
         Row: {
           created_at: string
@@ -20637,6 +20750,36 @@ export type Database = {
           tenant_id?: string | null
           updated_at?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      trusted_devices: {
+        Row: {
+          created_at: string
+          device_hash: string
+          id: string
+          label: string | null
+          last_seen_at: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          device_hash: string
+          id?: string
+          label?: string | null
+          last_seen_at?: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          device_hash?: string
+          id?: string
+          label?: string | null
+          last_seen_at?: string
+          user_agent?: string | null
+          user_id?: string
         }
         Relationships: []
       }
