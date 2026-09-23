@@ -1226,6 +1226,39 @@ const App = () => (
               <Route path="/settings/passkeys" element={<ProtectedRoute><Passkeys /></ProtectedRoute>} />
               <Route path="/settings/two-factor" element={<ProtectedRoute><TwoFactor /></ProtectedRoute>} />
 
+              {/* Shared, permission-driven dashboard shell for every role */}
+              <Route path="/dashboard" element={<DashLayout />}>
+                <Route index element={<DashOverview />} />
+                <Route path="favorites" element={<DashFavorites />} />
+                <Route path="recent" element={<DashRecent />} />
+                <Route path="plans" element={<DashPlans />} />
+                <Route path="account" element={<DashAccount />} />
+                <Route path="canvas" element={<RequirePermission slug="canvas.save"><DashCanvas /></RequirePermission>} />
+                <Route path="team" element={<RequirePermission slug="team.manage"><TeamPage /></RequirePermission>} />
+                <Route path="content/tools" element={<RequirePermission slug="content.edit"><ToolContentLibrary /></RequirePermission>} />
+                <Route path="content/queue" element={<RequirePermission slug="content.review"><ContentQueue /></RequirePermission>} />
+                <Route path="content/personas" element={<RequirePermission slug="personas.manage"><DashPersonas /></RequirePermission>} />
+                <Route path="content/blog" element={<RequirePermission slug="blog.view"><BlogPage /></RequirePermission>} />
+                <Route path="content/media" element={<RequirePermission slug="media.manage"><MediaPage /></RequirePermission>} />
+                <Route path="seo" element={<RequirePermission slug="seo.manage"><SeoOverview /></RequirePermission>} />
+                <Route path="seo/meta" element={<RequirePermission slug="seo.manage"><MetaEditor /></RequirePermission>} />
+                <Route path="seo/sitemap" element={<RequirePermission slug="seo.manage"><SitemapManager /></RequirePermission>} />
+                <Route path="seo/redirects" element={<RequirePermission slug="seo.manage"><SeoRedirects /></RequirePermission>} />
+                <Route path="seo/keywords" element={<RequirePermission slug="seo.manage"><SeoKeywords /></RequirePermission>} />
+                <Route path="admin/users" element={<RequirePermission slug="users.manage"><AdminUsers /></RequirePermission>} />
+                <Route path="admin/tools" element={<RequirePermission slug="tools.manage"><ToolCatalogueLink /></RequirePermission>} />
+                <Route path="admin/billing" element={<RequirePermission slug="billing.manage"><AdminBilling /></RequirePermission>} />
+                <Route path="admin/analytics" element={<RequirePermission slug="analytics.view"><AdminAnalytics /></RequirePermission>} />
+                <Route path="admin/audit" element={<RequirePermission slug="audit.view"><AdminAudit /></RequirePermission>} />
+                <Route path="admin/flags" element={<RequirePermission slug="flags.manage"><AdminFlags /></RequirePermission>} />
+                <Route path="admin/compliance" element={<RequirePermission slug="compliance.manage"><AdminCompliance /></RequirePermission>} />
+                <Route path="admin/settings" element={<RequirePermission slug="settings.manage"><AdminSettings /></RequirePermission>} />
+                <Route path="support" element={<RequirePermission slug="support.tickets"><SupportPage /></RequirePermission>} />
+                <Route path="growth" element={<RequirePermission slug="growth.view"><GrowthPage /></RequirePermission>} />
+                <Route path="developer" element={<RequirePermission slug="developer.portal"><DeveloperPage /></RequirePermission>} />
+              </Route>
+
+
               <Route path="/admin/console" element={<AdminRoute><AdminConsole /></AdminRoute>} />
               <Route path="/orgs/:orgId/members" element={<ProtectedRoute><OrgMembers /></ProtectedRoute>} />
               <Route path="/admin/marketplace" element={<AdminRoute><MarketplaceModeration /></AdminRoute>} />
