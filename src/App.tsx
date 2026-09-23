@@ -27,6 +27,40 @@ import SchemaDriftBanner from "@/components/SchemaDriftBanner";
 import GlobalCommandPalette from "@/components/GlobalCommandPalette";
 const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
+// Shared dashboard shell + role-scoped pages (permission-driven)
+import RequirePermission from "@/components/app/RequirePermission";
+const DashLayout = lazy(() => import("./pages/dash/DashLayout"));
+const DashOverview = lazy(() => import("./pages/dash/Overview"));
+const DashFavorites = lazy(() => import("./pages/dash/Favorites"));
+const DashRecent = lazy(() => import("./pages/dash/Recent"));
+const DashPlans = lazy(() => import("./pages/dash/Plans"));
+const DashAccount = lazy(() => import("./pages/dash/Account"));
+const DashCanvas = lazy(() => import("./pages/dash/CanvasSessions"));
+const DashPersonas = lazy(() => import("./pages/dash/content/Personas"));
+const ToolContentLibrary = lazy(() => import("./pages/dash/content/ToolContentLibrary"));
+const ContentQueue = lazy(() => import("./pages/dash/content/ContentQueue"));
+const SeoOverview = lazy(() => import("./pages/dash/seo/SeoOverview"));
+const MetaEditor = lazy(() => import("./pages/dash/seo/MetaEditor"));
+const SitemapManager = lazy(() => import("./pages/dash/seo/Sitemap"));
+const SeoRedirects = lazy(() => import("./pages/dash/seo/Redirects"));
+const SeoKeywords = lazy(() => import("./pages/dash/seo/Keywords"));
+const DashAdminUsers = lazy(() => import("./pages/dash/admin/AdminUsers"));
+const DashAdminBilling = lazy(() => import("./pages/dash/admin/AdminBilling"));
+const DashAdminAnalytics = lazy(() => import("./pages/dash/admin/AdminAnalytics"));
+const DashAdminAudit = lazy(() => import("./pages/dash/admin/AdminAudit"));
+const DashAdminFlags = lazy(() => import("./pages/dash/admin/AdminFlags"));
+const DashAdminCompliance = lazy(() => import("./pages/dash/admin/AdminCompliance"));
+const DashAdminSettings = lazy(() => import("./pages/dash/admin/AdminSettings"));
+const BlogPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.BlogPage })));
+const MediaPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.MediaPage })));
+const TeamPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.TeamPage })));
+const SupportPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.SupportPage })));
+const GrowthPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.GrowthPage })));
+const DeveloperPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.DeveloperPage })));
+const ToolCatalogueLink = lazy(() =>
+  import("./pages/dash/Simple").then((m) => ({ default: m.ToolCatalogueLink })),
+);
+
 // Eager load the main page
 import Index from "./pages/Index";
 
