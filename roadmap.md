@@ -41,7 +41,7 @@
   - Real bugs fixed: compress-pdf could grow the file; scan-to-pdf never produced a PDF (CSP blocked data: fetch); sign-pdf always failed (canvas read after unmount); PDF page thumbnails had no accessible label
   - [ ] Extend specs from 35 to the top 60 tools
 - [x] Phase 3a | Retired 27 novelty tools (redirect /old-slug -> /tools, archived in catalog, 354 tools live)
-- [ ] Phase 3b | Catalogue cleanup: retire ~25 novelty tools, fold ~15 duplicates, add redirects
+- [ ] Phase 3b | Fold ~15 duplicate pages (encode/decode pairs, 4 image compressors, 3 checksum pages) with redirects
 - [ ] Phase 4 | Batch mode (multi-file + ZIP) in the shared PDF/image engines
 - [ ] Phase 5 | High-demand additions (waves A-D)
 - [ ] Phase 6 | Device polish pass across all tool pages
