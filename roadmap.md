@@ -37,7 +37,9 @@
 ## Tools audit plan (approved 2026-09-22)
 - [x] Phase 1 | Per-tool safety net: fixtures (`scripts/make-fixtures.mjs`), input mapping (`scripts/toolInputKind.mjs`), runner (`scripts/audit-tools-functional.mjs`, `bun run audit:tools[:mobile]`). All 381 tools pass at 1280px and 390px; reports in `tests/reports/`.
 - [x] Scan to PDF: added photo-upload fallback for devices without a camera.
-- [ ] Phase 2 | Output correctness checks for the top 60 tools
+- [x] Phase 2 | Output correctness checks (35 core tools, `bun scripts/audit-tools-output.mjs`, 35/35 pass)
+  - Real bugs fixed: compress-pdf could grow the file; scan-to-pdf never produced a PDF (CSP blocked data: fetch); sign-pdf always failed (canvas read after unmount); PDF page thumbnails had no accessible label
+  - [ ] Extend specs from 35 to the top 60 tools
 - [ ] Phase 3 | Catalogue cleanup: retire ~25 novelty tools, fold ~15 duplicates, add redirects
 - [ ] Phase 4 | Batch mode (multi-file + ZIP) in the shared PDF/image engines
 - [ ] Phase 5 | High-demand additions (waves A-D)
