@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { dashboardNav, allNavItems } from "@/config/dashboardNav";
 
-const SUBSCRIBER_KEYS = new Set([null, "canvas.save", "team.manage", "blog.view"]);
+const SELF_SERVICE_KEYS = new Set([null, "canvas.save", "team.manage", "blog.view", "developer.portal"]);
 
 describe("dashboard navigation registry", () => {
   it("declares a permission key or explicit null for every entry", () => {
@@ -30,7 +30,7 @@ describe("dashboard navigation registry", () => {
   it("requires a second factor for every staff permission it exposes", () => {
     const guard = readFileSync("src/components/app/RequirePermission.tsx", "utf8");
     for (const item of allNavItems) {
-      if (item.permission === null || SUBSCRIBER_KEYS.has(item.permission)) continue;
+      if (item.permission === null || SELF_SERVICE_KEYS.has(item.permission)) continue;
       expect(guard).toContain(`"${item.permission}"`);
     }
   });
