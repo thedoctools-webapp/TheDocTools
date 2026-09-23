@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Lock, Search, ShieldCheck } from "lucide-react";
 import { allTools, categories, filterCategories } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
+import { useToolCount } from "@/hooks/useToolCount";
 
 const quickTags = ["Merge PDF", "Compress Image", "JSON Formatter", "QR Code", "Word to PDF", "Remove Background"];
 
@@ -104,7 +105,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
               </span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-tight text-foreground md:text-6xl">
-              {allTools.length}+ <span className="text-primary">private</span> tools. One spot.
+              {toolCount}+ <span className="text-primary">private</span> tools. One spot.
             </h1>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">
               Browser-based utilities for PDFs, images and code. Files never leave your device.

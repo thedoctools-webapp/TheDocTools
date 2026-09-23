@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Search, MousePointerClick, Download } from "lucide-react";
 
 const steps = [
-  { icon: Search, title: "Find your tool", desc: "Search 380+ tools or browse categories. Find what you need in seconds." },
+  { icon: Search, title: "Find your tool", desc: "Search the whole catalogue or browse categories. Find what you need in seconds." },
   { icon: MousePointerClick, title: "Use instantly", desc: "Drop files or paste content. Everything runs in your browser, privately." },
   { icon: Download, title: "Download result", desc: "Get your output instantly. No accounts, no waiting, no watermarks." },
 ];
