@@ -67,6 +67,9 @@ const PdfThumbnailGrid = ({
       {Array.from({ length: pageCount }, (_, i) => (
         <button
           key={i}
+          type="button"
+          aria-label={`Page ${i + 1}`}
+          aria-pressed={isSelected(i)}
           onClick={() => onTogglePage?.(i)}
           className={cn(
             "group relative flex flex-col items-center rounded-lg border-2 overflow-hidden transition-all duration-200",
