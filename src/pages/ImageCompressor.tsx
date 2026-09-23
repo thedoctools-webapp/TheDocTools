@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { BatchRunner } from "@/components/tool/BatchRunner";
 import { useToolRun } from "@/hooks/useToolRun";
 import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 import { toast } from "sonner";
@@ -40,6 +41,7 @@ const ImageCompressor = () => {
   const [processing, setProcessing] = useState(false);
   const [outputFormat, setOutputFormat] = useState<"jpeg" | "webp" | "png">("jpeg");
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [mode, setMode] = useState<"single" | "batch">("single");
 
   const handleFile = useCallback((files: File[]) => {
     const f = files[0];
@@ -82,7 +84,46 @@ const ImageCompressor = () => {
   return (
     <ToolPageShell title="Image Compressor" description="Compress images with quality presets, format selection, and before/after comparison" icon={Minimize2} colorClass="bg-role-image">
       <div className="mx-auto max-w-4xl space-y-8">
-        {!file ? (
+        <div className="flex gap-2" role="tablist" aria-label="Compression mode">
+          {(["single", "batch"] as const).map((m) => (
+            <Button
+              key={m}
+              role="tab"
+              aria-selected={mode === m}
+              variant={mode === m ? "default" : "outline"}
+              size="sm"
+              className="min-h-11 sm:min-h-9"
+              onClick={() => setMode(m)}
+            >
+              {m === "single" ? "One image" : "Batch (many images)"}
+            </Button>
+          ))}
+        </div>
+
+        {mode === "batch" ? (
+          <BatchRunner
+            accept="image/*"
+            zipName="compressed-images"
+            itemLabel="images"
+            label="Drop your images here"
+            sublabel="Up to 50 images | compressed in your browser"
+            process={async (f) => {
+              const buf = await f.arrayBuffer();
+              const mime = `image/${outputFormat}`;
+              const q = outputFormat === "png" ? undefined : quality / 100;
+              const blob = await runWorker<Blob>({
+                op: "imageCompress",
+                payload: buf,
+                options: { mime, quality: q, flatten: outputFormat !== "png" },
+              });
+              const ext = outputFormat === "jpeg" ? "jpg" : outputFormat;
+              return {
+                name: f.name.replace(/\.[^.]+$/, `-compressed.${ext}`),
+                data: new Uint8Array(await blob.arrayBuffer()),
+              };
+            }}
+          />
+        ) : !file ? (
           <FileUploadZone accept="image/*" onFilesSelected={handleFile} label="Drop your image here" sublabel="Supports JPG, PNG, WebP and more" />
         ) : (
           <div className="space-y-6">
