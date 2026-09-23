@@ -90,6 +90,11 @@ const CompressPdf = () => {
             payload: pages,
             options: { useObjectStreams: true },
           });
+          // Text-only PDFs can get larger when re-rendered as images. Never hand
+          // back a file bigger than the one the user gave us.
+          if (data.length >= bytes.length) {
+            return { name: `compressed_${f.name}`, data: bytes };
+          }
           return { name: `compressed_${f.name}`, data };
         },
       });
