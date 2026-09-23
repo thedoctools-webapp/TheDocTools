@@ -60,7 +60,7 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0,
                 <Badge
                   className={`text-[10px] px-1.5 py-0 border ${
                     insufficient
-                      ? "border-destructive/40 bg-destructive/10 text-destructive"
+                      ? "border-destructive/40 bg-destructive/10 text-destructive-text"
                       : "border-primary/40 bg-primary/10 text-primary"
                   }`}
                   title={insufficient ? `Needs ${aiCost} AI credit${aiCost > 1 ? "s" : ""} (balance ${balance})` : `Uses ${aiCost} AI credit${aiCost > 1 ? "s" : ""} per run`}

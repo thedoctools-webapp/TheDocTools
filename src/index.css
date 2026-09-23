@@ -34,6 +34,7 @@
     --accent-foreground: 222 47% 11%;
 
     --destructive: 0 84.2% 60.2%;
+    --destructive-text: 0 70% 38%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 220 13% 91%;                /* #E5E7EB */
@@ -86,6 +87,7 @@
     --accent-foreground: 220 13% 91%;
 
     --destructive: 0 72% 65%;
+    --destructive-text: 0 85% 82%;
     --destructive-foreground: 0 40% 12%;
 
     --border: 217 28% 21%;                /* #263244 */
