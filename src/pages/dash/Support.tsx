@@ -13,7 +13,7 @@ import { LifeBuoy, AlarmClock, UserCheck, CheckCircle2 } from "lucide-react";
 
 type Ticket = {
   id: string;
-  reference: string | null;
+  reference: number | string | null;
   subject: string | null;
   status_slug: string | null;
   priority_slug: string | null;
