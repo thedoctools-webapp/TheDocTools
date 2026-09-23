@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Search, Wrench, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, Star, Wrench, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
@@ -13,6 +13,8 @@ import { usePublicToolCatalog } from "@/hooks/usePublicToolCatalog";
 import TeamCostCalculator from "@/components/tool/TeamCostCalculator";
 import ToolRecommender from "@/components/tool/ToolRecommender";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
+import { useFavoriteTools } from "@/hooks/useFavoriteTools";
+import { useRecentTools } from "@/hooks/useRecentTools";
 
 // Facet definitions map user-friendly filters to the underlying tag/href
 // signals baked into toolCategories. Each predicate returns true when a
@@ -334,6 +336,7 @@ const AllTools = () => {
           </span>
         </span>
       </Link>
+      </div>
     );
   };
 
