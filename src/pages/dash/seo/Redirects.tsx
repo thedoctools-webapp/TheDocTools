@@ -26,7 +26,7 @@ const Redirects = () => {
     queryFn: async () => {
       const { data } = await supabase
         .from("seo_redirects")
-        .select("id, from_path, to_path, status_code, is_active")
+        .select("id, source_path, target_path, status_code, is_active")
         .order("created_at", { ascending: false });
       return data ?? [];
     },
@@ -35,8 +35,8 @@ const Redirects = () => {
   const add = async () => {
     if (!from.trim() || !to.trim()) return;
     const { error } = await supabase.from("seo_redirects").insert({
-      from_path: from.trim(),
-      to_path: to.trim(),
+      source_path: from.trim(),
+      target_path: to.trim(),
       status_code: Number(code),
     });
     if (error) {
@@ -88,16 +88,16 @@ const Redirects = () => {
             {data.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                 <span className="min-w-0 truncate">
-                  <code className="text-foreground">{r.from_path}</code>
+                  <code className="text-foreground">{r.source_path}</code>
                   <span className="mx-2 text-muted-foreground">to</span>
-                  <code className="text-foreground">{r.to_path}</code>
+                  <code className="text-foreground">{r.target_path}</code>
                   <span className="ml-2 text-xs text-muted-foreground">{r.status_code}</span>
                 </span>
                 <Button
                   variant="ghost"
                   size="icon"
                   className="min-h-11 min-w-11"
-                  aria-label={`Delete redirect from ${r.from_path}`}
+                  aria-label={`Delete redirect from ${r.source_path}`}
                   onClick={() => remove(r.id)}
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
