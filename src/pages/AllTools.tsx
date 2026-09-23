@@ -280,10 +280,22 @@ const AllTools = () => {
 
   const ToolCard = ({ t }: { t: CatalogTool }) => {
     const Icon = t.icon;
+    const fav = isFavorite(t.href);
     return (
+      <div className="relative h-full">
+      <button
+        type="button"
+        onClick={() => void toggleFavorite(t.href)}
+        aria-label={fav ? `Remove ${t.title} from favorites` : `Add ${t.title} to favorites`}
+        aria-pressed={fav}
+        className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8 sm:w-8"
+      >
+        <Star className={cn("h-4 w-4", fav && "fill-primary text-primary")} />
+      </button>
       <Link
         to={t.href}
-        className="steel-bay steel-bay-interactive group flex h-full min-h-[92px] items-start gap-3 rounded-2xl p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        onClick={() => addRecent(t.href)}
+        className="steel-bay steel-bay-interactive group flex h-full min-h-[92px] items-start gap-3 rounded-2xl p-4 pr-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {t.screenshot ? (
           <img
