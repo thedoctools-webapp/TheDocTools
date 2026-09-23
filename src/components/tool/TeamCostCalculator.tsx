@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Check, Minus, Users } from "lucide-react";
+import { allTools } from "@/lib/toolCategories";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
@@ -23,7 +24,7 @@ const PLANS: Plan[] = [
     monthlyPerSeat: 0,
     yearlyPerSeat: 0,
     blurb: "Everything you need for occasional work.",
-    perks: ["All 381+ tools", "Files up to 25 MB", "Browser-only processing"],
+    perks: [`All ${allTools.length}+ tools`, "Files up to 25 MB", "Browser-only processing"],
     missing: ["Team workspace", "Priority support"],
   },
   {
