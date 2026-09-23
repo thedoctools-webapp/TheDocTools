@@ -129,6 +129,9 @@ const SPECS = [
   { slug: "scan-to-pdf", files: [PNG], clicks: [/^convert \d+ scans? to pdf$/i, /^convert to pdf$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
 
+  { slug: "sign-pdf", files: [PDF], drawSignature: true, clicks: [/^sign|apply signature|add signature/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} pages signed`; } },
+
   // -------- images --------
   { slug: "image-converter", files: [PNG], clicks: [/convert/i],
     check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const s = imgSize(b); return s ? `${s.w}x${s.h}` : "webp output"; } },
@@ -184,6 +187,17 @@ async function runSpec(context, spec) {
       const pw = page.locator('input[type="password"]');
       const n = await pw.count();
       for (let i = 0; i < n; i++) await pw.nth(i).fill(spec.fill.password);
+    }
+
+    if (spec.drawSignature) {
+      const canvas = page.locator("main canvas").first();
+      await canvas.waitFor({ state: "visible", timeout: 15_000 });
+      const box = await canvas.boundingBox();
+      await page.mouse.move(box.x + 20, box.y + box.height / 2);
+      await page.mouse.down();
+      for (let i = 1; i <= 8; i++) await page.mouse.move(box.x + 20 + i * 12, box.y + box.height / 2 + (i % 2 ? -14 : 14));
+      await page.mouse.up();
+      await page.waitForTimeout(400);
     }
 
     if (spec.fillTextInputs) {
