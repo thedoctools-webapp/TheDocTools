@@ -15,6 +15,18 @@ const ROUTES = ["/", "/tools", "/merge-pdf", "/image-converter", "/pricing"];
 async function load(page: Page, path: string) {
   await page.goto(path, { waitUntil: "domcontentloaded" });
   await page.waitForLoadState("networkidle").catch(() => {});
+  // Scroll the whole page so scroll-reveal animations run, then let them
+  // settle: axe samples computed colours, and a mid-fade element reports a
+  // false contrast failure.
+  await page.evaluate(async () => {
+    const step = window.innerHeight;
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(1200);
 }
 
 for (const vp of VIEWPORTS) {
