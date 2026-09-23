@@ -353,7 +353,7 @@ const AllTools = () => {
 
           {/* Sticky search + filters. Persists on both mobile and desktop
               scroll so users never lose the primary way to find a tool. */}
-          <div className="sticky top-14 z-30 -mx-4 mb-6 border-b bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:top-16 md:-mx-6 md:px-6">
+          <div className="-mx-4 mb-6 border-b bg-background px-4 py-3 md:-mx-6 md:px-6">
             <label htmlFor="all-tools-search" className="sr-only">
               Search tools
             </label>
