@@ -6,6 +6,7 @@ import ProcessingView from "@/components/ProcessingView";
 import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { useToolRun } from "@/hooks/useToolRun";
+import { dataUrlToBytes } from "@/lib/dataUrl";
 
 type Stage = "capture" | "review" | "processing" | "done";
 
@@ -106,8 +107,7 @@ const ScanToPdf = () => {
       const pdfDoc = await PDFDocument.create();
 
       for (let i = 0; i < captures.length; i++) {
-        const response = await fetch(captures[i]);
-        const imgBytes = new Uint8Array(await response.arrayBuffer());
+        const imgBytes = dataUrlToBytes(captures[i]);
         const image = await pdfDoc.embedJpg(imgBytes);
         const page = pdfDoc.addPage([image.width, image.height]);
         page.drawImage(image, { x: 0, y: 0, width: image.width, height: image.height });

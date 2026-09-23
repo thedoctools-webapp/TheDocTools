@@ -8,6 +8,7 @@ import DownloadResult from "@/components/DownloadResult";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { dataUrlToBytes } from "@/lib/dataUrl";
 
 type Stage = "upload" | "sign" | "processing" | "done";
 
@@ -63,8 +64,7 @@ const SignPdf = () => {
     const out = await run(async () => {
       const canvas = canvasRef.current!;
       const signatureDataUrl = canvas.toDataURL("image/png");
-      const signatureResponse = await fetch(signatureDataUrl);
-      const signatureBytes = new Uint8Array(await signatureResponse.arrayBuffer());
+      const signatureBytes = dataUrlToBytes(signatureDataUrl);
 
       const bytes = new Uint8Array(await file.arrayBuffer());
       const doc = await PDFDocument.load(bytes);
