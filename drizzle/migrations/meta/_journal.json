@@ -57,6 +57,13 @@
       "when": 1790143100088,
       "tag": "0007_enforce_aal2_for_staff_permissions",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1790144009518,
+      "tag": "0008_allow_signed_in_read_of_permission_matrix",
+      "breakpoints": true
     }
   ]
 }

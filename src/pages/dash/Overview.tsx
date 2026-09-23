@@ -110,7 +110,7 @@ const Overview = () => {
     <>
       <PageHeading
         title="Overview"
-        description={`Signed in as ${user?.email ?? "your account"} | roles: ${roles.join(", ") || "subscriber_free"}`}
+        description={`Signed in as ${user?.email ?? "your account"}${roles.length ? ` | roles: ${roles.join(", ")}` : ""}`}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
