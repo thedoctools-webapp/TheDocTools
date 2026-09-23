@@ -1,119 +1,14 @@
 {
-  "generatedAt": "2026-09-23T00:50:40.977Z",
+  "generatedAt": "2026-09-23T00:55:05.394Z",
   "viewport": "desktop",
-  "total": 34,
-  "passed": 29,
+  "total": 5,
+  "passed": 0,
   "results": [
-    {
-      "slug": "add-header-footer",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "headerfooter_sample.pdf (2370B)",
-      "errors": []
-    },
-    {
-      "slug": "add-page-numbers",
-      "status": "pass",
-      "detail": "3 numbered pages",
-      "file": "numbered_sample.pdf (2251B)",
-      "errors": []
-    },
-    {
-      "slug": "add-watermark",
-      "status": "pass",
-      "detail": "3 pages watermarked",
-      "file": "watermarked_sample.pdf (2450B)",
-      "errors": []
-    },
-    {
-      "slug": "compress-pdf",
-      "status": "pass",
-      "detail": "3 pages, 1532B",
-      "file": "compressed_sample.pdf (1532B)",
-      "errors": []
-    },
-    {
-      "slug": "crop-pdf",
-      "status": "pass",
-      "detail": "crop box 555x802pt",
-      "file": "cropped_sample.pdf (1549B)",
-      "errors": []
-    },
-    {
-      "slug": "csv-to-excel",
-      "status": "pass",
-      "detail": "4 rows",
-      "file": "sample.xlsx (16199B)",
-      "errors": []
-    },
-    {
-      "slug": "excel-to-csv",
-      "status": "pass",
-      "detail": "3 rows",
-      "file": "sample.csv (26B)",
-      "errors": []
-    },
-    {
-      "slug": "excel-to-json",
-      "status": "pass",
-      "detail": "1 records",
-      "file": "sample.json (124B)",
-      "errors": []
-    },
-    {
-      "slug": "excel-to-pdf",
-      "status": "pass",
-      "detail": "1 pages",
-      "file": "sample.pdf (3660B)",
-      "errors": []
-    },
     {
       "slug": "extract-pages",
       "status": "fail",
       "detail": "no file was downloaded",
       "file": "",
-      "errors": []
-    },
-    {
-      "slug": "flatten-pdf",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "flattened_sample.pdf (1562B)",
-      "errors": []
-    },
-    {
-      "slug": "html-to-pdf",
-      "status": "pass",
-      "detail": "1 pages",
-      "file": "document.pdf (3154B)",
-      "errors": []
-    },
-    {
-      "slug": "image-compressor",
-      "status": "pass",
-      "detail": "779B",
-      "file": "sample-compressed.jpg (779B)",
-      "errors": []
-    },
-    {
-      "slug": "image-converter",
-      "status": "pass",
-      "detail": "webp output",
-      "file": "sample.webp (568B)",
-      "errors": []
-    },
-    {
-      "slug": "image-resizer",
-      "status": "pass",
-      "detail": "1080x1080",
-      "file": "sample-1080x1080.png (27136B)",
-      "errors": []
-    },
-    {
-      "slug": "image-rotator",
-      "status": "pass",
-      "detail": "48x64",
-      "file": "sample-rotated.png (286B)",
       "errors": []
     },
     {
@@ -131,83 +26,6 @@
       "errors": []
     },
     {
-      "slug": "merge-pdf",
-      "status": "pass",
-      "detail": "6 pages",
-      "file": "merged.pdf (2371B)",
-      "errors": []
-    },
-    {
-      "slug": "optimize-pdf",
-      "status": "pass",
-      "detail": "3 pages, 1530B",
-      "file": "optimized_sample.pdf (1530B)",
-      "errors": []
-    },
-    {
-      "slug": "organize-pages",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "organized_sample.pdf (1531B)",
-      "errors": []
-    },
-    {
-      "slug": "pdf-metadata-editor",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "metadata_sample.pdf (1536B)",
-      "errors": []
-    },
-    {
-      "slug": "pdf-page-size-changer",
-      "status": "pass",
-      "detail": "595x842pt",
-      "file": "resized_sample.pdf (1542B)",
-      "errors": []
-    },
-    {
-      "slug": "pdf-to-excel",
-      "status": "pass",
-      "detail": "8 rows",
-      "file": "sample.csv (249B)",
-      "errors": []
-    },
-    {
-      "slug": "pdf-to-jpg",
-      "status": "pass",
-      "detail": "1190x1684",
-      "file": "page_1.jpg (31162B)",
-      "errors": []
-    },
-    {
-      "slug": "pdf-to-ppt",
-      "status": "pass",
-      "detail": "248792B",
-      "file": "sample.ppt (248792B)",
-      "errors": []
-    },
-    {
-      "slug": "pdf-to-word",
-      "status": "pass",
-      "detail": "678 chars, text found",
-      "file": "sample.doc (678B)",
-      "errors": []
-    },
-    {
-      "slug": "png-to-jpg",
-      "status": "pass",
-      "detail": "jpg 64x48",
-      "file": "sample.jpg (780B)",
-      "errors": []
-    },
-    {
-      "slug": "protect-pdf",
-      "status": "pass",
-      "detail": "1600B protected PDF",
-      "file": "tagged_sample.pdf (1600B)",
-      "errors": []
-    },
-    {
       "slug": "remove-pages",
       "status": "fail",
       "detail": "no file was downloaded",
@@ -215,31 +33,10 @@
       "errors": []
     },
     {
-      "slug": "repair-pdf",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "repaired_sample.pdf (1530B)",
-      "errors": []
-    },
-    {
-      "slug": "rotate-pdf",
-      "status": "pass",
-      "detail": "rotated 90deg, 3 pages",
-      "file": "rotated_sample.pdf (1542B)",
-      "errors": []
-    },
-    {
       "slug": "scan-to-pdf",
       "status": "fail",
       "detail": "no file was downloaded",
       "file": "",
-      "errors": []
-    },
-    {
-      "slug": "split-pdf",
-      "status": "pass",
-      "detail": "pdf 1p (page_1.pdf)",
-      "file": "page_1.pdf (950B)",
       "errors": []
     }
   ]

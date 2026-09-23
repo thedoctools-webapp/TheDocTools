@@ -172,7 +172,7 @@ async function runSpec(context, spec) {
       const input = page.locator("input[type=file]").first();
       await input.waitFor({ state: "attached", timeout: 15_000 });
       await input.setInputFiles(spec.files);
-      await page.waitForTimeout(1800);
+      await page.waitForTimeout(spec.waitAfterUpload ?? 4000);
     }
     if (spec.typeText) {
       const ta = page.locator("textarea").first();
@@ -199,7 +199,9 @@ async function runSpec(context, spec) {
 
     for (const re of spec.clicks || []) {
       const btn = page.getByRole("button", { name: re }).first();
+      await btn.waitFor({ state: "visible", timeout: 20_000 }).catch(() => {});
       if (await btn.count().catch(() => 0)) {
+        for (let i = 0; i < 12 && (await btn.isDisabled().catch(() => false)); i++) await page.waitForTimeout(500);
         await btn.click({ timeout: 8000 }).catch(() => {});
         await page.waitForTimeout(1500);
       }
