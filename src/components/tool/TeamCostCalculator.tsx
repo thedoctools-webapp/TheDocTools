@@ -123,7 +123,6 @@ export default function TeamCostCalculator() {
         </label>
         <Slider
           id="team-seats"
-          aria-label="Team members"
           className="mt-3"
           min={1}
           max={100}
