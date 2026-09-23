@@ -177,7 +177,7 @@ const ScanToPdf = () => {
           </div>
           {captures.length > 0 && !streaming && (
             <div className="flex justify-center">
-              <Button onClick={handleConvert} size="lg">Convert {captures.length} scans to PDF</Button>
+              <Button onClick={handleConvert} size="lg">Convert {captures.length} {captures.length === 1 ? "scan" : "scans"} to PDF</Button>
             </div>
           )}
         </div>

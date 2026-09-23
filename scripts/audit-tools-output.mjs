@@ -126,7 +126,7 @@ const SPECS = [
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
   { slug: "html-to-pdf", clicks: [/convert|generate/i], typeText: "<h1>DocTools</h1><p>The quick brown fox.</p>",
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
-  { slug: "scan-to-pdf", files: [PNG], clicks: [/^convert \d+ scans? to pdf$/i],
+  { slug: "scan-to-pdf", files: [PNG], clicks: [/^convert \d+ scans? to pdf$/i, /^convert to pdf$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
 
   // -------- images --------

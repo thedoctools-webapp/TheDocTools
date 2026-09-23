@@ -1,44 +1,9 @@
 {
-  "generatedAt": "2026-09-23T00:58:40.294Z",
+  "generatedAt": "2026-09-23T01:00:13.323Z",
   "viewport": "desktop",
-  "total": 6,
-  "passed": 5,
+  "total": 1,
+  "passed": 0,
   "results": [
-    {
-      "slug": "extract-pages",
-      "status": "pass",
-      "detail": "1 page",
-      "file": "extracted_sample.pdf (950B)",
-      "errors": []
-    },
-    {
-      "slug": "jpg-to-pdf",
-      "status": "pass",
-      "detail": "2 pages",
-      "file": "images.pdf (1970B)",
-      "errors": []
-    },
-    {
-      "slug": "jpg-to-png",
-      "status": "pass",
-      "detail": "png 64x48",
-      "file": "sample.png (230B)",
-      "errors": []
-    },
-    {
-      "slug": "png-to-jpg",
-      "status": "pass",
-      "detail": "jpg 64x48",
-      "file": "sample.jpg (780B)",
-      "errors": []
-    },
-    {
-      "slug": "remove-pages",
-      "status": "pass",
-      "detail": "2 pages left",
-      "file": "trimmed_sample.pdf (1246B)",
-      "errors": []
-    },
     {
       "slug": "scan-to-pdf",
       "status": "fail",
