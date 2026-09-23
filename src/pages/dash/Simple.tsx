@@ -54,52 +54,6 @@ export const MediaPage = () => (
   />
 );
 
-export const TeamPage = () => (
-  <Simple
-    title="Team seats"
-    description="Invite colleagues and manage seat use."
-    links={[
-      { label: "Team settings", to: "/settings/team" },
-      { label: "Plans", to: "/dashboard/plans" },
-    ]}
-  />
-);
-
-export const SupportPage = () => (
-  <Simple
-    title="Support queue"
-    description="Tickets, assignments and response targets."
-    links={[
-      { label: "Ticket console", to: "/admin/moderation" },
-      { label: "Users", to: "/dashboard/admin/users" },
-    ]}
-  />
-);
-
-export const GrowthPage = () => (
-  <Simple
-    title="Growth"
-    description="Funnels, campaigns and experiments."
-    links={[
-      { label: "Growth console", to: "/admin/growth" },
-      { label: "Analytics", to: "/dashboard/admin/analytics" },
-      { label: "Experiments", to: "/admin/experiments" },
-    ]}
-  />
-);
-
-export const DeveloperPage = () => (
-  <Simple
-    title="Developer portal"
-    description="API keys, usage and your listings."
-    links={[
-      { label: "API keys", to: "/developers" },
-      { label: "OAuth apps", to: "/developer/oauth-apps" },
-      { label: "Marketplace", to: "/marketplace" },
-    ]}
-  />
-);
-
 export const ToolCatalogueLink = () => (
   <Simple
     title="Tool catalogue"
