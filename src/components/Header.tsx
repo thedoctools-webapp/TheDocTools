@@ -118,7 +118,7 @@ const Header = () => {
 
             {/* CENTER — Nav */}
             <TooltipProvider delayDuration={200}>
-              <nav className="hidden md:flex items-center justify-center gap-0.5" aria-label="Primary">
+              <nav className="hidden lg:flex items-center justify-center gap-0.5" aria-label="Primary">
                 <MegaMenu />
                 {NAV_LINKS.map((l) => {
                   const active = isActive(l);
@@ -152,7 +152,7 @@ const Header = () => {
 
             {/* RIGHT (desktop) */}
             <TooltipProvider delayDuration={200}>
-              <div className="hidden items-center gap-1.5 md:flex">
+              <div className="hidden items-center gap-1.5 lg:flex">
                 <button
                   onClick={openPalette}
                   className={cn(
@@ -245,7 +245,7 @@ const Header = () => {
             </TooltipProvider>
 
             {/* Mobile right cluster */}
-            <div className="col-start-3 flex items-center gap-1 md:hidden">
+            <div className="col-start-3 flex items-center gap-1 lg:hidden">
               <button
                 onClick={openPalette}
                 className="flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
