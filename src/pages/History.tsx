@@ -109,7 +109,7 @@ const History = () => {
             <p className="text-sm text-muted-foreground">Loading…</p>
           ) : jobs.length === 0 ? (
             <div className="rounded-2xl border border-dashed p-12 text-center">
-              <Clock className="mx-auto h-10 w-10 text-muted-foreground/60" aria-hidden="true" />
+              <Clock className="mx-auto h-10 w-10 text-muted-foreground" aria-hidden="true" />
               <h2 className="mt-4 font-display text-lg font-semibold text-foreground">No history yet</h2>
               <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
                 Once you complete a tool run, it will appear here so you can jump back to it. Nothing is synced or uploaded.

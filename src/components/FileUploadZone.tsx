@@ -210,7 +210,7 @@ const FileUploadZone = ({
                 ? `Up to ${maxFiles} files · Max ${maxSizeMB} MB each`
                 : `One file at a time · Max ${maxSizeMB} MB`)}
           </p>
-          <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground/60">
+          <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
             <Clipboard className="h-3 w-3" aria-hidden="true" />
             Paste from clipboard supported
           </p>

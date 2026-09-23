@@ -208,7 +208,7 @@ const MobileNavSheet = () => {
               </span>
               <ThemeSwitcher />
             </div>
-            <p className="mt-2 flex items-center justify-center gap-1 text-center text-[10px] text-muted-foreground/80">
+            <p className="mt-2 flex items-center justify-center gap-1 text-center text-[10px] text-muted-foreground">
               <Sparkles className="h-2.5 w-2.5" />
               {allTools.length}+ tools · Free · Private
             </p>

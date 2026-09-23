@@ -112,7 +112,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
             <div>
               <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">{title}</h1>
               <p className="mt-1 text-muted-foreground">{description}</p>
-              <p className="mt-2 text-xs uppercase tracking-wider text-muted-foreground/80">
+              <p className="mt-2 text-xs uppercase tracking-wider text-muted-foreground">
                 Runs in your browser | no upload, no signup
               </p>
             </div>

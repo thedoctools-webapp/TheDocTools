@@ -400,7 +400,7 @@ const AllTools = () => {
             </div>
 
             <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="Filter by file type">
-              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground/80">File type</span>
+              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">File type</span>
               {FILE_TYPE_FACETS.map((f) => (
                 <Chip
                   key={f.id}
@@ -411,7 +411,7 @@ const AllTools = () => {
               ))}
             </div>
             <div className="no-scrollbar mt-2 flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="Filter by action">
-              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground/80">Action</span>
+              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">Action</span>
               {ACTION_FACETS.map((f) => (
                 <Chip
                   key={f.id}
@@ -439,7 +439,7 @@ const AllTools = () => {
                   : `Showing all ${totalCount} tools`}
               </p>
               <div className="flex items-center gap-2">
-                <label htmlFor="all-tools-sort" className="text-xs font-medium uppercase tracking-wide text-muted-foreground/80">
+                <label htmlFor="all-tools-sort" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   Sort
                 </label>
                 <select

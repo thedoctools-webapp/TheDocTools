@@ -286,6 +286,7 @@ const ImageConverter = () => {
                     ))}
                   </div>
                   <Slider
+                    aria-label="Output quality"
                     value={[quality]}
                     onValueChange={([v]) => setQuality(v)}
                     min={0.1}

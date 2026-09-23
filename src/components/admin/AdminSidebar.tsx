@@ -84,7 +84,7 @@ const AdminSidebar = () => {
       <SidebarContent>
         <div className="px-4 py-4">
           <span className="font-display text-lg font-bold text-foreground">
-            Doc<span className="text-primary">Tools</span>
+            Doc<span className="text-muted-foreground">Tools</span>
           </span>
           {!collapsed && (
             <span className="ml-2 rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
