@@ -23,6 +23,9 @@ export function useTrackRecentTool(toolSlug: string) {
     lastWrite.set(key, now);
 
     let cancelled = false;
+    // Anonymous daily run counter feeding the analytics dashboard. One batched
+    // increment per tool per day | no per-user or file data is recorded.
+    void supabase.rpc("increment_tool_usage", { _tool_slug: toolSlug });
     (async () => {
       const { data: sess } = await supabase.auth.getSession();
       const user = sess.session?.user;

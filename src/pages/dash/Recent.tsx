@@ -12,8 +12,8 @@ const Recent = () => {
     queryKey: ["dash-recent", user?.id],
     queryFn: async () => {
       const { data } = await supabase
-        .from("recent_activity")
-        .select("id, tool_slug, used_at")
+        .from("recent_tools")
+        .select("tool_slug, used_at, use_count")
         .eq("user_id", user!.id)
         .order("used_at", { ascending: false })
         .limit(20);
@@ -30,7 +30,7 @@ const Recent = () => {
       ) : (
         <ul className="divide-y rounded-xl border bg-card">
           {data.map((r) => (
-            <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-3">
+            <li key={r.tool_slug} className="flex items-center justify-between gap-3 px-4 py-3">
               <Link to={`/${r.tool_slug}`} className="truncate font-medium text-foreground hover:text-primary">
                 {prettySlug(r.tool_slug)}
               </Link>
