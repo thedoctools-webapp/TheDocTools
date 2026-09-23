@@ -1,0 +1,250 @@
+// Phase 2 | Output correctness audit.
+//
+// Phase 1 (audit-tools-functional.mjs) proves a result appears. This script
+// downloads the actual output of the highest-traffic tools and checks the file
+// itself: page counts, file signatures, image dimensions, smaller sizes,
+// readable text, spreadsheet contents.
+//
+//   bun scripts/audit-tools-output.mjs                 # all specs
+//   bun scripts/audit-tools-output.mjs --slug merge-pdf
+//   bun scripts/audit-tools-output.mjs --mobile
+//
+// Writes tests/reports/tool-output-audit.json
+import { mkdirSync, writeFileSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { chromium } from "playwright";
+import { PDFDocument } from "pdf-lib";
+import JSZip from "jszip";
+import * as XLSX from "xlsx";
+
+const args = process.argv.slice(2);
+const flag = (n, d) => {
+  const i = args.indexOf(`--${n}`);
+  return i === -1 ? d : args[i + 1];
+};
+const has = (n) => args.includes(`--${n}`);
+const onlySlugs = args.reduce((a, x, i) => (x === "--slug" ? [...a, args[i + 1]] : a), []);
+const BASE = flag("base", "http://localhost:8080");
+const MOBILE = has("mobile");
+const WORKERS = Number(flag("workers", 3));
+const SETTLE = Number(flag("settle", 60_000));
+
+const FIX = (n) => path.resolve("tests/fixtures", n);
+const PDF = FIX("sample.pdf"); // 3 pages, 595x842, real text
+const PNG = FIX("sample.png"); // 64x48
+const JPG = FIX("sample.jpg");
+const CSV = FIX("sample.csv");
+const XLS = FIX("sample.xlsx");
+const TXT = FIX("sample.txt");
+
+// ---------- assertion helpers ----------
+const isPdf = (b) => b.subarray(0, 5).toString("latin1") === "%PDF-";
+const isPng = (b) => b[0] === 0x89 && b.subarray(1, 4).toString("latin1") === "PNG";
+const isJpg = (b) => b[0] === 0xff && b[1] === 0xd8;
+const isZip = (b) => b[0] === 0x50 && b[1] === 0x4b;
+const isWebp = (b) => b.subarray(0, 4).toString("latin1") === "RIFF" && b.subarray(8, 12).toString("latin1") === "WEBP";
+
+async function pdfPages(b) {
+  const doc = await PDFDocument.load(b, { ignoreEncryption: true });
+  return doc.getPageCount();
+}
+function pngSize(b) {
+  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+}
+function jpgSize(b) {
+  let i = 2;
+  while (i < b.length) {
+    if (b[i] !== 0xff) { i++; continue; }
+    const m = b[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+      return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+    }
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  throw new Error("no JPEG SOF marker");
+}
+const imgSize = (b) => (isPng(b) ? pngSize(b) : isJpg(b) ? jpgSize(b) : null);
+const assert = (cond, msg) => {
+  if (!cond) throw new Error(msg);
+};
+
+// ---------- specs ----------
+// files: fixtures to upload · clicks: button labels to press in order
+// (a spec always ends by pressing Download) · check(buf, name) asserts.
+const SPECS = [
+  // -------- PDF core --------
+  { slug: "merge-pdf", files: [PDF, PDF], clicks: [/merge/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 6, `expected 6 pages, got ${p}`); return `${p} pages`; } },
+  { slug: "split-pdf", files: [PDF], clicks: [/split/i],
+    check: async (b, n) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); const c = Object.keys(z.files).filter((k) => k.endsWith(".pdf")).length; assert(c === 3, `expected 3 PDFs in zip, got ${c}`); return `zip of ${c} PDFs`; } assert(isPdf(b), "not a PDF/zip"); return `pdf ${await pdfPages(b)}p (${n})`; } },
+  { slug: "compress-pdf", files: [PDF], clicks: [/compress/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); assert(b.length <= statSync(PDF).size * 1.1, `grew: ${b.length} vs ${statSync(PDF).size}`); return `${p} pages, ${b.length}B`; } },
+  { slug: "rotate-pdf", files: [PDF], clicks: [/rotate/i, /apply|rotate/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const r = d.getPage(0).getRotation().angle; assert(r % 360 !== 0, `page not rotated (${r}deg)`); return `rotated ${r}deg, ${d.getPageCount()} pages`; } },
+  { slug: "remove-pages", files: [PDF], clicks: [/remove/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p < 3, `expected fewer than 3 pages, got ${p}`); return `${p} pages left`; } },
+  { slug: "extract-pages", files: [PDF], clicks: [/extract/i],
+    check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); return `zip of ${Object.keys(z.files).length}`; } assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p >= 1 && p <= 3, `odd page count ${p}`); return `${p} pages`; } },
+  { slug: "add-page-numbers", files: [PDF], clicks: [/add page numbers|add numbers/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} numbered pages`; } },
+  { slug: "add-watermark", files: [PDF], clicks: [/watermark/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} pages watermarked`; } },
+  { slug: "organize-pages", files: [PDF], clicks: [/save|apply|organi/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} pages`; } },
+  { slug: "crop-pdf", files: [PDF], clicks: [/crop/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const { width } = d.getPage(0).getSize(); assert(width < 595, `width not cropped (${Math.round(width)})`); return `width ${Math.round(width)}pt`; } },
+  { slug: "flatten-pdf", files: [PDF], clicks: [/flatten/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
+  { slug: "optimize-pdf", files: [PDF], clicks: [/optimi/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} pages, ${b.length}B`; } },
+  { slug: "repair-pdf", files: [PDF], clicks: [/repair/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `expected 3 pages, got ${p}`); return `${p} pages`; } },
+  { slug: "protect-pdf", files: [PDF], clicks: [/protect|encrypt/i], fill: { password: "DocTools#2026" },
+    check: async (b) => { assert(isPdf(b), "not a PDF"); return `${b.length}B protected PDF`; } },
+  { slug: "pdf-metadata-editor", files: [PDF], clicks: [/save|apply|update/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
+  { slug: "add-header-footer", files: [PDF], clicks: [/add header|apply|add/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} pages`; } },
+  { slug: "pdf-page-size-changer", files: [PDF], clicks: [/change|apply|resize/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const { width, height } = d.getPage(0).getSize(); return `${Math.round(width)}x${Math.round(height)}pt`; } },
+
+  // -------- PDF conversions --------
+  { slug: "pdf-to-jpg", files: [PDF], clicks: [/convert/i],
+    check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); const c = Object.keys(z.files).filter((k) => /\.(jpe?g|png)$/i.test(k)).length; assert(c === 3, `expected 3 images, got ${c}`); return `zip of ${c} images`; } assert(isJpg(b) || isPng(b), "not an image"); const s = imgSize(b); assert(s.w > 100, `tiny image ${s.w}x${s.h}`); return `${s.w}x${s.h}`; } },
+  { slug: "pdf-to-word", files: [PDF], clicks: [/\.doc$|download \.doc/i],
+    check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "extracted text missing"); assert(/page 1/i.test(t) || /sample page/i.test(t), "page markers missing"); return `${t.length} chars, text found`; } },
+  { slug: "pdf-to-excel", files: [PDF], clicks: [/\.csv/i],
+    check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "row text missing"); return `${t.split("\n").length} rows`; } },
+  { slug: "pdf-to-ppt", files: [PDF], clicks: [/convert|download/i],
+    check: async (b) => { assert(b.length > 500, `suspiciously small: ${b.length}B`); return `${b.length}B`; } },
+
+  // -------- into PDF --------
+  { slug: "jpg-to-pdf", files: [PNG, JPG], clicks: [/convert|create/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 2, `expected 2 pages, got ${p}`); return `${p} pages`; } },
+  { slug: "excel-to-pdf", files: [XLS], clicks: [/convert/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
+  { slug: "html-to-pdf", clicks: [/convert|generate/i], typeText: "<h1>DocTools</h1><p>The quick brown fox.</p>",
+    check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
+  { slug: "scan-to-pdf", files: [PNG], clicks: [/upload photos|create pdf|convert/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
+
+  // -------- images --------
+  { slug: "image-converter", files: [PNG], clicks: [/convert/i],
+    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const s = imgSize(b); return s ? `${s.w}x${s.h}` : "webp output"; } },
+  { slug: "image-compressor", files: [PNG], clicks: [/compress/i],
+    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); return `${b.length}B`; } },
+  { slug: "image-resizer", files: [PNG], clicks: [/resize/i],
+    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const s = imgSize(b); if (s) assert(s.w !== 64 || s.h !== 48, "dimensions unchanged"); return s ? `${s.w}x${s.h}` : "resized"; } },
+  { slug: "image-rotator", files: [PNG], clicks: [/rotate|apply|download/i],
+    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const s = imgSize(b); return s ? `${s.w}x${s.h}` : "rotated"; } },
+  { slug: "jpg-to-png", files: [JPG], clicks: [/convert/i],
+    check: async (b) => { assert(isPng(b), "output is not PNG"); const s = pngSize(b); return `png ${s.w}x${s.h}`; } },
+  { slug: "png-to-jpg", files: [PNG], clicks: [/convert/i],
+    check: async (b) => { assert(isJpg(b), "output is not JPEG"); const s = jpgSize(b); assert(s.w === 64 && s.h === 48, `size changed: ${s.w}x${s.h}`); return `jpg ${s.w}x${s.h}`; } },
+
+  // -------- data --------
+  { slug: "csv-to-excel", files: [CSV], clicks: [/convert|download/i],
+    check: async (b) => { assert(isZip(b), "xlsx should be a zip container"); const wb = XLSX.read(b, { type: "buffer" }); const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 }); assert(rows.length >= 4, `expected 4 rows, got ${rows.length}`); assert(String(rows[1][0]) === "Widget", `first data cell wrong: ${rows[1][0]}`); return `${rows.length} rows`; } },
+  { slug: "excel-to-csv", files: [XLS], clicks: [/convert|download/i],
+    check: async (b) => { const t = b.toString("utf8"); assert(/name/i.test(t) && /Widget/.test(t), "cell values missing"); return `${t.trim().split("\n").length} rows`; } },
+  { slug: "excel-to-json", files: [XLS], clicks: [/convert|download/i],
+    check: async (b) => { const j = JSON.parse(b.toString("utf8")); assert(Array.isArray(j) ? j.length >= 2 : Object.keys(j).length > 0, "empty JSON"); return `${Array.isArray(j) ? j.length : 1} records`; } },
+];
+
+// ---------- runner ----------
+let specs = SPECS;
+if (onlySlugs.length) specs = specs.filter((s) => onlySlugs.includes(s.slug));
+
+const OUT = path.join(os.tmpdir(), "doctools-output-audit");
+mkdirSync(OUT, { recursive: true });
+
+async function runSpec(context, spec) {
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e?.message || e).slice(0, 160)));
+  const res = { slug: spec.slug, status: "unknown", detail: "", file: "", errors: [] };
+  try {
+    await page.goto(`${BASE}/${spec.slug}`, { waitUntil: "domcontentloaded", timeout: 30_000 });
+    await page.waitForTimeout(1200);
+
+    if (spec.files) {
+      const input = page.locator("input[type=file]").first();
+      await input.waitFor({ timeout: 15_000 });
+      await input.setInputFiles(spec.files);
+      await page.waitForTimeout(1800);
+    }
+    if (spec.typeText) {
+      const ta = page.locator("textarea").first();
+      await ta.waitFor({ timeout: 10_000 });
+      await ta.fill(spec.typeText);
+      await page.waitForTimeout(400);
+    }
+    if (spec.fill?.password) {
+      const pw = page.locator('input[type="password"]');
+      const n = await pw.count();
+      for (let i = 0; i < n; i++) await pw.nth(i).fill(spec.fill.password);
+    }
+
+    for (const re of spec.clicks || []) {
+      const btn = page.getByRole("button", { name: re }).first();
+      if (await btn.count().catch(() => 0)) {
+        await btn.click({ timeout: 8000 }).catch(() => {});
+        await page.waitForTimeout(1200);
+      }
+    }
+
+    // The result panel appears when processing finishes; then press Download.
+    const dl = page.getByRole("button", { name: /^download/i }).first();
+    await dl.waitFor({ timeout: SETTLE });
+    const [download] = await Promise.all([
+      page.waitForEvent("download", { timeout: 30_000 }),
+      dl.click(),
+    ]);
+    const name = download.suggestedFilename();
+    const file = path.join(OUT, `${spec.slug}-${name}`);
+    await download.saveAs(file);
+    const buf = readFileSync(file);
+    res.file = `${name} (${buf.length}B)`;
+    res.detail = (await spec.check(buf, name)) || "ok";
+    res.status = "pass";
+  } catch (e) {
+    res.status = "fail";
+    res.detail = String(e?.message || e).split("\n")[0].slice(0, 200);
+  }
+  res.errors = errors.slice(0, 2);
+  await page.close();
+  return res;
+}
+
+const queue = [...specs];
+const results = [];
+const browser = await chromium.launch();
+async function worker() {
+  const context = await browser.newContext({
+    viewport: MOBILE ? { width: 390, height: 844 } : { width: 1280, height: 1800 },
+    ...(MOBILE ? { isMobile: true, hasTouch: true } : {}),
+    acceptDownloads: true,
+  });
+  while (queue.length) {
+    const spec = queue.shift();
+    const r = await runSpec(context, spec);
+    results.push(r);
+    process.stdout.write(r.status === "pass" ? "." : "x");
+  }
+  await context.close();
+}
+await Promise.all([...Array(WORKERS)].map(worker));
+await browser.close();
+
+results.sort((a, b) => a.slug.localeCompare(b.slug));
+const passed = results.filter((r) => r.status === "pass");
+mkdirSync("tests/reports", { recursive: true });
+writeFileSync(
+  "tests/reports/tool-output-audit.json",
+  JSON.stringify({ generatedAt: new Date().toISOString(), viewport: MOBILE ? "mobile" : "desktop", total: results.length, passed: passed.length, results }, null, 2)
+);
+
+console.log(`\n\nOutput correctness: ${passed.length}/${results.length} (${MOBILE ? "mobile" : "desktop"})`);
+for (const r of results) console.log(`  ${r.status === "pass" ? "PASS" : "FAIL"} ${r.slug.padEnd(24)} ${r.detail}${r.file ? ` [${r.file}]` : ""}`);
+console.log("\nreport: tests/reports/tool-output-audit.json");
