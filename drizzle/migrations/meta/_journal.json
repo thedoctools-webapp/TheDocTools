@@ -22,6 +22,41 @@
       "when": 1789654578272,
       "tag": "0002_tool_screenshot_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1790141951377,
+      "tag": "0003_add_platform_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1790142069270,
+      "tag": "0004_platform_content_and_dashboard_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1790142416845,
+      "tag": "0005_compliance_docs",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790143043754,
+      "tag": "0006_grant_has_permission_execute",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1790143100088,
+      "tag": "0007_enforce_aal2_for_staff_permissions",
+      "breakpoints": true
     }
   ]
 }

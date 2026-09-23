@@ -54,3 +54,18 @@
 - [x] Favourites star on every catalogue card; recently used recorded on open
 - [x] Batch uploads: reusable BatchRunner (queue, progress, ZIP download) wired into Image Compressor
 - [x] AI tool recommender (AI Gateway) live on /tools
+
+## Backend foundation: auth, RBAC, dashboards (current)
+- [x] Phase 1 | Platform roles, permissions catalogue, role_permissions matrix (34 permissions, 140 grants); signup trigger grants subscriber_free
+- [x] Phase 2 | Content/revisions, usage stats, personas, activity, Canvas sessions, SEO, settings, billing, compliance tables with RLS + grants
+- [x] Phase 3 | Shared permission-driven shell (/dashboard): filtered sidebar, command search, breadcrumbs, KPI cards, step-up 2FA guard
+- [x] Phase 3 | Server-side second-factor enforcement: has_permission returns false for staff keys unless the session is aal2
+- [x] Phase 4 | Subscriber pages (overview, favourites, recent, canvas sessions, plans, account)
+- [x] Phase 5 | Operator pages (users, audit, billing, analytics, flags, compliance, settings)
+- [x] Phase 6 | Content + SEO pages (tool content library, queue, personas, meta editor, redirects, keywords, sitemap)
+- [x] Phase 7 | Append-only audit log; role and suspension changes audited in-transaction
+- [x] Phase 8 | Public tool count reads the catalogue table; no hardcoded figures on the landing page
+- [x] Phase 9 | Provider-agnostic billing scaffold (billing-checkout + billing-webhook functions, billing_events ledger). No Stripe/PayPal attached yet.
+- [x] Phase 10 | Navigation/permission guard tests + role-permission matrix doc (docs/engineering/volume-4/04-role-permission-matrix.md)
+- [ ] Next | Replace the lightweight role wrappers (support, growth, developer, team) with full implementations
+- [ ] Next | Signed-in E2E permission matrix run (one session per role)

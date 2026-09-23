@@ -27,6 +27,40 @@ import SchemaDriftBanner from "@/components/SchemaDriftBanner";
 import GlobalCommandPalette from "@/components/GlobalCommandPalette";
 const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
+// Shared dashboard shell + role-scoped pages (permission-driven)
+import RequirePermission from "@/components/app/RequirePermission";
+const DashLayout = lazy(() => import("./pages/dash/DashLayout"));
+const DashOverview = lazy(() => import("./pages/dash/Overview"));
+const DashFavorites = lazy(() => import("./pages/dash/Favorites"));
+const DashRecent = lazy(() => import("./pages/dash/Recent"));
+const DashPlans = lazy(() => import("./pages/dash/Plans"));
+const DashAccount = lazy(() => import("./pages/dash/Account"));
+const DashCanvas = lazy(() => import("./pages/dash/CanvasSessions"));
+const DashPersonas = lazy(() => import("./pages/dash/content/Personas"));
+const ToolContentLibrary = lazy(() => import("./pages/dash/content/ToolContentLibrary"));
+const ContentQueue = lazy(() => import("./pages/dash/content/ContentQueue"));
+const SeoOverview = lazy(() => import("./pages/dash/seo/SeoOverview"));
+const MetaEditor = lazy(() => import("./pages/dash/seo/MetaEditor"));
+const SitemapManager = lazy(() => import("./pages/dash/seo/Sitemap"));
+const SeoRedirects = lazy(() => import("./pages/dash/seo/Redirects"));
+const SeoKeywords = lazy(() => import("./pages/dash/seo/Keywords"));
+const DashAdminUsers = lazy(() => import("./pages/dash/admin/AdminUsers"));
+const DashAdminBilling = lazy(() => import("./pages/dash/admin/AdminBilling"));
+const DashAdminAnalytics = lazy(() => import("./pages/dash/admin/AdminAnalytics"));
+const DashAdminAudit = lazy(() => import("./pages/dash/admin/AdminAudit"));
+const DashAdminFlags = lazy(() => import("./pages/dash/admin/AdminFlags"));
+const DashAdminCompliance = lazy(() => import("./pages/dash/admin/AdminCompliance"));
+const DashAdminSettings = lazy(() => import("./pages/dash/admin/AdminSettings"));
+const BlogPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.BlogPage })));
+const MediaPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.MediaPage })));
+const TeamPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.TeamPage })));
+const SupportPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.SupportPage })));
+const GrowthPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.GrowthPage })));
+const DeveloperPage = lazy(() => import("./pages/dash/Simple").then((m) => ({ default: m.DeveloperPage })));
+const ToolCatalogueLink = lazy(() =>
+  import("./pages/dash/Simple").then((m) => ({ default: m.ToolCatalogueLink })),
+);
+
 // Eager load the main page
 import Index from "./pages/Index";
 
@@ -1225,6 +1259,39 @@ const App = () => (
               <Route path="/admin/audit-export" element={<AdminRoute><AdminAuditExport /></AdminRoute>} />
               <Route path="/settings/passkeys" element={<ProtectedRoute><Passkeys /></ProtectedRoute>} />
               <Route path="/settings/two-factor" element={<ProtectedRoute><TwoFactor /></ProtectedRoute>} />
+
+              {/* Shared, permission-driven dashboard shell for every role */}
+              <Route path="/dashboard" element={<DashLayout />}>
+                <Route index element={<DashOverview />} />
+                <Route path="favorites" element={<DashFavorites />} />
+                <Route path="recent" element={<DashRecent />} />
+                <Route path="plans" element={<DashPlans />} />
+                <Route path="account" element={<DashAccount />} />
+                <Route path="canvas" element={<RequirePermission slug="canvas.save"><DashCanvas /></RequirePermission>} />
+                <Route path="team" element={<RequirePermission slug="team.manage"><TeamPage /></RequirePermission>} />
+                <Route path="content/tools" element={<RequirePermission slug="content.edit"><ToolContentLibrary /></RequirePermission>} />
+                <Route path="content/queue" element={<RequirePermission slug="content.review"><ContentQueue /></RequirePermission>} />
+                <Route path="content/personas" element={<RequirePermission slug="personas.manage"><DashPersonas /></RequirePermission>} />
+                <Route path="content/blog" element={<RequirePermission slug="blog.view"><BlogPage /></RequirePermission>} />
+                <Route path="content/media" element={<RequirePermission slug="media.manage"><MediaPage /></RequirePermission>} />
+                <Route path="seo" element={<RequirePermission slug="seo.manage"><SeoOverview /></RequirePermission>} />
+                <Route path="seo/meta" element={<RequirePermission slug="seo.manage"><MetaEditor /></RequirePermission>} />
+                <Route path="seo/sitemap" element={<RequirePermission slug="seo.manage"><SitemapManager /></RequirePermission>} />
+                <Route path="seo/redirects" element={<RequirePermission slug="seo.manage"><SeoRedirects /></RequirePermission>} />
+                <Route path="seo/keywords" element={<RequirePermission slug="seo.manage"><SeoKeywords /></RequirePermission>} />
+                <Route path="admin/users" element={<RequirePermission slug="users.manage"><DashAdminUsers /></RequirePermission>} />
+                <Route path="admin/tools" element={<RequirePermission slug="tools.manage"><ToolCatalogueLink /></RequirePermission>} />
+                <Route path="admin/billing" element={<RequirePermission slug="billing.manage"><DashAdminBilling /></RequirePermission>} />
+                <Route path="admin/analytics" element={<RequirePermission slug="analytics.view"><DashAdminAnalytics /></RequirePermission>} />
+                <Route path="admin/audit" element={<RequirePermission slug="audit.view"><DashAdminAudit /></RequirePermission>} />
+                <Route path="admin/flags" element={<RequirePermission slug="flags.manage"><DashAdminFlags /></RequirePermission>} />
+                <Route path="admin/compliance" element={<RequirePermission slug="compliance.manage"><DashAdminCompliance /></RequirePermission>} />
+                <Route path="admin/settings" element={<RequirePermission slug="settings.manage"><DashAdminSettings /></RequirePermission>} />
+                <Route path="support" element={<RequirePermission slug="support.tickets"><SupportPage /></RequirePermission>} />
+                <Route path="growth" element={<RequirePermission slug="growth.view"><GrowthPage /></RequirePermission>} />
+                <Route path="developer" element={<RequirePermission slug="developer.portal"><DeveloperPage /></RequirePermission>} />
+              </Route>
+
 
               <Route path="/admin/console" element={<AdminRoute><AdminConsole /></AdminRoute>} />
               <Route path="/orgs/:orgId/members" element={<ProtectedRoute><OrgMembers /></ProtectedRoute>} />

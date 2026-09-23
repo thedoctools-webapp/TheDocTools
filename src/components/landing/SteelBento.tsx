@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Lock, Search, ShieldCheck } from "lucide-react";
 import { allTools, categories, filterCategories } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
+import { useToolCount } from "@/hooks/useToolCount";
 
 const quickTags = ["Merge PDF", "Compress Image", "JSON Formatter", "QR Code", "Word to PDF", "Remove Background"];
 
@@ -27,6 +28,8 @@ interface Props {
 }
 
 const SteelBento = ({ onFilterChange }: Props) => {
+  // Live count from the catalogue table | never a hardcoded figure.
+  const toolCount = useToolCount(allTools.length);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(-1);
@@ -104,7 +107,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
               </span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-tight text-foreground md:text-6xl">
-              {allTools.length}+ <span className="text-primary">private</span> tools. One spot.
+              {toolCount}+ <span className="text-primary">private</span> tools. One spot.
             </h1>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">
               Browser-based utilities for PDFs, images and code. Files never leave your device.
@@ -186,7 +189,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
           {...reveal(0.05)}
           className="steel-bay flex flex-col items-center justify-center p-8 text-center md:col-span-4"
         >
-          <div className="font-display text-5xl font-bold text-foreground">{allTools.length}+</div>
+          <div className="font-display text-5xl font-bold text-foreground">{toolCount}+</div>
           <div className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">Tools available</div>
           <div className="mt-6 h-px w-full bg-border/40" />
           <div className="mt-6 font-display text-3xl font-bold text-foreground">0</div>
