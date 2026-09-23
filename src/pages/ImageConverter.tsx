@@ -257,7 +257,7 @@ const ImageConverter = () => {
                 <Settings2 className="h-5 w-5 text-muted-foreground" />
                 <span className="font-medium">Output Format:</span>
                 <Select value={outputFormat} onValueChange={(v) => setOutputFormat(v as OutputFormat)}>
-                  <SelectTrigger className="w-32">
+                  <SelectTrigger aria-label="Output format" className="w-32">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -271,9 +271,9 @@ const ImageConverter = () => {
               </div>
 
               {isLossy && (
-                <div className="flex flex-1 items-center gap-3">
+                <div className="flex flex-1 flex-wrap items-center gap-3">
                   <span className="text-sm text-muted-foreground">Quality:</span>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {qualityPresets.map((preset) => (
                       <Button
                         key={preset.value}
