@@ -129,7 +129,7 @@ const SPECS = [
   { slug: "scan-to-pdf", files: [PNG], clicks: [/^convert \d+ scans? to pdf$/i, /^convert to pdf$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
 
-  { slug: "sign-pdf", files: [PDF], drawSignature: true, clicks: [/^sign|apply signature|add signature/i],
+  { slug: "sign-pdf", files: [PDF], drawSignature: true, clicks: [/^apply signature$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} pages signed`; } },
 
   // -------- images --------
