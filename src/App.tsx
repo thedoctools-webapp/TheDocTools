@@ -1279,14 +1279,14 @@ const App = () => (
                 <Route path="seo/sitemap" element={<RequirePermission slug="seo.manage"><SitemapManager /></RequirePermission>} />
                 <Route path="seo/redirects" element={<RequirePermission slug="seo.manage"><SeoRedirects /></RequirePermission>} />
                 <Route path="seo/keywords" element={<RequirePermission slug="seo.manage"><SeoKeywords /></RequirePermission>} />
-                <Route path="admin/users" element={<RequirePermission slug="users.manage"><AdminUsers /></RequirePermission>} />
+                <Route path="admin/users" element={<RequirePermission slug="users.manage"><DashAdminUsers /></RequirePermission>} />
                 <Route path="admin/tools" element={<RequirePermission slug="tools.manage"><ToolCatalogueLink /></RequirePermission>} />
-                <Route path="admin/billing" element={<RequirePermission slug="billing.manage"><AdminBilling /></RequirePermission>} />
-                <Route path="admin/analytics" element={<RequirePermission slug="analytics.view"><AdminAnalytics /></RequirePermission>} />
-                <Route path="admin/audit" element={<RequirePermission slug="audit.view"><AdminAudit /></RequirePermission>} />
-                <Route path="admin/flags" element={<RequirePermission slug="flags.manage"><AdminFlags /></RequirePermission>} />
-                <Route path="admin/compliance" element={<RequirePermission slug="compliance.manage"><AdminCompliance /></RequirePermission>} />
-                <Route path="admin/settings" element={<RequirePermission slug="settings.manage"><AdminSettings /></RequirePermission>} />
+                <Route path="admin/billing" element={<RequirePermission slug="billing.manage"><DashAdminBilling /></RequirePermission>} />
+                <Route path="admin/analytics" element={<RequirePermission slug="analytics.view"><DashAdminAnalytics /></RequirePermission>} />
+                <Route path="admin/audit" element={<RequirePermission slug="audit.view"><DashAdminAudit /></RequirePermission>} />
+                <Route path="admin/flags" element={<RequirePermission slug="flags.manage"><DashAdminFlags /></RequirePermission>} />
+                <Route path="admin/compliance" element={<RequirePermission slug="compliance.manage"><DashAdminCompliance /></RequirePermission>} />
+                <Route path="admin/settings" element={<RequirePermission slug="settings.manage"><DashAdminSettings /></RequirePermission>} />
                 <Route path="support" element={<RequirePermission slug="support.tickets"><SupportPage /></RequirePermission>} />
                 <Route path="growth" element={<RequirePermission slug="growth.view"><GrowthPage /></RequirePermission>} />
                 <Route path="developer" element={<RequirePermission slug="developer.portal"><DeveloperPage /></RequirePermission>} />
