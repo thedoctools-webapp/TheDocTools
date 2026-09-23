@@ -1,3 +1,4 @@
+// @vitest-environment node
 // Phase 10 | Guardrails for the navigation registry.
 // A page cannot ship without declaring the permission it needs, and every staff
 // permission must also be covered by the second-factor step-up list.
