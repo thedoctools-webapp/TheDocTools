@@ -7,6 +7,7 @@ import { ChevronDown, ArrowUpRight, Mail } from "lucide-react";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { cn } from "@/lib/utils";
 import BrandMark from "@/components/BrandMark";
+import { allTools } from "@/lib/toolCategories";
 import { useToolCount } from "@/hooks/useToolCount";
 
 const columns = [
@@ -17,7 +18,7 @@ const columns = [
       { label: "PDF tools", href: "/tools?cat=pdf" },
       { label: "Image tools", href: "/tools?cat=image" },
       { label: "Developer tools", href: "/tools?cat=dev" },
-      { label: "Canvas", href: "/canvas" },
+      { label: "Canvas", href: "/#canvas" },
     ],
   },
   {
@@ -46,7 +47,7 @@ const promises = ["Files stay on your device", "No signup needed", "No watermark
 
 const Footer = () => {
   const [openCol, setOpenCol] = useState<string | null>(null);
-  const count = useToolCount();
+  const count = useToolCount(allTools.length);
 
   return (
     <footer className="border-t border-border bg-card/40">
