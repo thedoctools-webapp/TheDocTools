@@ -168,6 +168,15 @@ const TwoFactor = () => {
             </>
           )}
         </div>
+        {userId && enrolled && (
+          <div className="mt-6 space-y-6">
+            <RecoveryCodes userId={userId} />
+            <TrustedDevices userId={userId} />
+          </div>
+        )}
+        <p className="mt-6 text-sm text-muted-foreground">
+          Lost your authenticator? <Link className="underline" to="/settings/account-recovery">Use a recovery code</Link>.
+        </p>
       </main>
       <Footer />
     </div>
