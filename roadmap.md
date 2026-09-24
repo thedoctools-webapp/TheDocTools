@@ -69,3 +69,10 @@
 - [x] Phase 10 | Navigation/permission guard tests + role-permission matrix doc (docs/engineering/volume-4/04-role-permission-matrix.md)
 - [ ] Next | Replace the lightweight role wrappers (support, growth, developer, team) with full implementations
 - [ ] Next | Signed-in E2E permission matrix run (one session per role)
+
+## Admin security and support (Sep 2026)
+- [x] Admin roadmap page (/dashboard/admin/roadmap)
+- [x] 2FA recovery codes, trusted devices, account recovery (/settings/account-recovery)
+- [x] Audit log category filters (sign-in, roles, billing, data access) + export of all matching rows
+- [x] AI triage assistant on the support queue (urgency + draft reply)
+- [ ] Browser test admin pages | blocked until 2FA is enrolled on the admin account
