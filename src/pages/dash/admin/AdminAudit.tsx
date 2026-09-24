@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeading, EmptyState } from "../dashUi";
+import AuditInsights from "@/components/dash/AuditInsights";
 
 const PAGE = 50;
 
@@ -113,6 +114,8 @@ const AdminAudit = () => {
         <Input value={entity} onChange={(e) => setEntity(e.target.value)} placeholder="Entity" aria-label="Filter by entity" />
         <Input type="date" value={since} onChange={(e) => setSince(e.target.value)} aria-label="From date" />
       </div>
+
+      <AuditInsights rows={data?.rows ?? []} filters={{ category, action, entity, since }} />
 
       {(data?.rows.length ?? 0) === 0 ? (
         <EmptyState title="No audit entries match" />
