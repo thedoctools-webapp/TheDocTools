@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { PageHeading, Panel, EmptyState, prettySlug } from "./dashUi";
 import KpiCard from "@/components/app/KpiCard";
 import { LifeBuoy, AlarmClock, UserCheck, CheckCircle2 } from "lucide-react";
+import SupportTriage from "@/components/dash/SupportTriage";
 
 type Ticket = {
   id: string;
@@ -91,6 +92,12 @@ const Support = () => {
         <KpiCard label="Unassigned" value={unassigned.length} icon={UserCheck} />
         <KpiCard label="Past target" value={breached.length} icon={AlarmClock} />
         <KpiCard label="Assigned to me" value={mine.length} icon={CheckCircle2} />
+      </div>
+
+      <div className="mb-6">
+        <Panel title="AI triage assistant">
+          <SupportTriage />
+        </Panel>
       </div>
 
       <Panel

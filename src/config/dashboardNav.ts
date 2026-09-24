@@ -85,6 +85,7 @@ export const dashboardNav: NavSection[] = [
       { title: "Billing & plans", url: "/dashboard/admin/billing", icon: CreditCard, permission: "billing.manage" },
       { title: "Analytics", url: "/dashboard/admin/analytics", icon: BarChart3, permission: "analytics.view" },
       { title: "Audit log", url: "/dashboard/admin/audit", icon: ScrollText, permission: "audit.view" },
+      { title: "Roadmap", url: "/dashboard/admin/roadmap", icon: CalendarClock, permission: "admin.access" },
       { title: "Feature flags", url: "/dashboard/admin/flags", icon: Flag, permission: "flags.manage" },
       { title: "Compliance", url: "/dashboard/admin/compliance", icon: ShieldCheck, permission: "compliance.manage" },
       { title: "Support queue", url: "/dashboard/support", icon: LifeBuoy, permission: "support.tickets" },

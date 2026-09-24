@@ -48,6 +48,8 @@ const DashAdminUsers = lazy(() => import("./pages/dash/admin/AdminUsers"));
 const DashAdminBilling = lazy(() => import("./pages/dash/admin/AdminBilling"));
 const DashAdminAnalytics = lazy(() => import("./pages/dash/admin/AdminAnalytics"));
 const DashAdminAudit = lazy(() => import("./pages/dash/admin/AdminAudit"));
+const DashAdminRoadmap = lazy(() => import("./pages/dash/admin/AdminRoadmap"));
+const AccountRecovery = lazy(() => import("./pages/settings/AccountRecovery"));
 const DashAdminFlags = lazy(() => import("./pages/dash/admin/AdminFlags"));
 const DashAdminCompliance = lazy(() => import("./pages/dash/admin/AdminCompliance"));
 const DashAdminSettings = lazy(() => import("./pages/dash/admin/AdminSettings"));
@@ -1259,6 +1261,7 @@ const App = () => (
               <Route path="/admin/audit-export" element={<AdminRoute><AdminAuditExport /></AdminRoute>} />
               <Route path="/settings/passkeys" element={<ProtectedRoute><Passkeys /></ProtectedRoute>} />
               <Route path="/settings/two-factor" element={<ProtectedRoute><TwoFactor /></ProtectedRoute>} />
+              <Route path="/settings/account-recovery" element={<ProtectedRoute><AccountRecovery /></ProtectedRoute>} />
 
               {/* Shared, permission-driven dashboard shell for every role */}
               <Route path="/dashboard" element={<DashLayout />}>
@@ -1284,6 +1287,7 @@ const App = () => (
                 <Route path="admin/billing" element={<RequirePermission slug="billing.manage"><DashAdminBilling /></RequirePermission>} />
                 <Route path="admin/analytics" element={<RequirePermission slug="analytics.view"><DashAdminAnalytics /></RequirePermission>} />
                 <Route path="admin/audit" element={<RequirePermission slug="audit.view"><DashAdminAudit /></RequirePermission>} />
+                <Route path="admin/roadmap" element={<RequirePermission slug="admin.access"><DashAdminRoadmap /></RequirePermission>} />
                 <Route path="admin/flags" element={<RequirePermission slug="flags.manage"><DashAdminFlags /></RequirePermission>} />
                 <Route path="admin/compliance" element={<RequirePermission slug="compliance.manage"><DashAdminCompliance /></RequirePermission>} />
                 <Route path="admin/settings" element={<RequirePermission slug="settings.manage"><DashAdminSettings /></RequirePermission>} />

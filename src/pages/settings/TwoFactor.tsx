@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ShieldCheck, ShieldAlert, Loader2 } from "lucide-react";
 import Header from "@/components/Header";
+import { RecoveryCodes, TrustedDevices } from "@/components/settings/MfaExtras";
+import { useAuth } from "@/contexts/AuthContext";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
@@ -18,6 +20,7 @@ type Factor = { id: string; status: string; friendly_name?: string | null };
  */
 const TwoFactor = () => {
   const navigate = useNavigate();
+  const userId = useAuth().user?.id;
   const [params] = useSearchParams();
   const next = params.get("next") || "/admin";
 
@@ -168,6 +171,15 @@ const TwoFactor = () => {
             </>
           )}
         </div>
+        {userId && enrolled && (
+          <div className="mt-6 space-y-6">
+            <RecoveryCodes userId={userId} />
+            <TrustedDevices userId={userId} />
+          </div>
+        )}
+        <p className="mt-6 text-sm text-muted-foreground">
+          Lost your authenticator? <Link className="underline" to="/settings/account-recovery">Use a recovery code</Link>.
+        </p>
       </main>
       <Footer />
     </div>
