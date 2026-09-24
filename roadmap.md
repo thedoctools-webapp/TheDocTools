@@ -76,3 +76,6 @@
 - [x] Audit log category filters (sign-in, roles, billing, data access) + export of all matching rows
 - [x] AI triage assistant on the support queue (urgency + draft reply)
 - [ ] Browser test admin pages | blocked until 2FA is enrolled on the admin account
+- [x] AI activity review on the audit log (summarises on-screen events + admin notes, risk level, next steps)
+- [x] Footer redesigned on the steel system; placeholder links removed
+- [ ] Mobile redesign | audit done, waiting for the user to ask for a plan
