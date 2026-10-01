@@ -24,6 +24,7 @@ import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 import DiagnosticsOverlay from "@/components/diagnostics/DiagnosticsOverlay";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import SchemaDriftBanner from "@/components/SchemaDriftBanner";
+import MobileBottomBar from "@/components/MobileBottomBar";
 import GlobalCommandPalette from "@/components/GlobalCommandPalette";
 const AdminDebug = lazy(() => import("./pages/admin/AdminDebug"));
 
@@ -698,6 +699,7 @@ const App = () => (
           <BackgroundTaskAnnouncer />
           <ShortcutsOverlay />
           <GlobalCommandPalette />
+          <MobileBottomBar />
           <PWAInstallPrompt />
           <RedirectGate />
           <SeoOverrides />
