@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Search, Star, Wrench, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, Star, Wrench, X } from "lucide-react";
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
@@ -342,6 +343,43 @@ const AllTools = () => {
     );
   };
 
+  const facetRows = (
+    <>
+            <div className="mt-3 flex items-center gap-2 flex-wrap" role="group" aria-label="Filter by file type">
+              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">File type</span>
+              {FILE_TYPE_FACETS.map((f) => (
+                <Chip
+                  key={f.id}
+                  label={f.label}
+                  active={activeFileTypes.has(f.id)}
+                  onClick={() => toggleFacet("type", activeFileTypes, f.id)}
+                />
+              ))}
+            </div>
+            <div className="mt-2 flex items-center gap-2 flex-wrap" role="group" aria-label="Filter by action">
+              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">Action</span>
+              {ACTION_FACETS.map((f) => (
+                <Chip
+                  key={f.id}
+                  label={f.label}
+                  active={activeActions.has(f.id)}
+                  onClick={() => toggleFacet("action", activeActions, f.id)}
+                />
+              ))}
+              {hasFilter && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={clearAll}
+                  className="ml-auto h-8 px-2 text-xs"
+                >
+                  <X className="mr-1 h-3.5 w-3.5" /> Clear filters
+                </Button>
+              )}
+            </div>
+    </>
+  );
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead
@@ -399,37 +437,23 @@ const AllTools = () => {
               )}
             </div>
 
-            <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto pr-8 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:flex-wrap md:overflow-visible md:pr-0 md:[mask-image:none]" role="group" aria-label="Filter by file type">
-              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">File type</span>
-              {FILE_TYPE_FACETS.map((f) => (
-                <Chip
-                  key={f.id}
-                  label={f.label}
-                  active={activeFileTypes.has(f.id)}
-                  onClick={() => toggleFacet("type", activeFileTypes, f.id)}
-                />
-              ))}
-            </div>
-            <div className="no-scrollbar mt-2 flex items-center gap-2 overflow-x-auto pr-8 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:flex-wrap md:overflow-visible md:pr-0 md:[mask-image:none]" role="group" aria-label="Filter by action">
-              <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">Action</span>
-              {ACTION_FACETS.map((f) => (
-                <Chip
-                  key={f.id}
-                  label={f.label}
-                  active={activeActions.has(f.id)}
-                  onClick={() => toggleFacet("action", activeActions, f.id)}
-                />
-              ))}
-              {hasFilter && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={clearAll}
-                  className="ml-auto h-8 px-2 text-xs"
-                >
-                  <X className="mr-1 h-3.5 w-3.5" /> Clear filters
-                </Button>
-              )}
+            <div className="hidden md:block">{facetRows}</div>
+            <div className="mt-3 md:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="outline" className="h-11 w-full justify-center gap-2">
+                    <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                    Filters{activeFileTypes.size + activeActions.size > 0 ? ` (${activeFileTypes.size + activeActions.size})` : ""}
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-t-2xl">
+                  <SheetHeader><SheetTitle>Filter tools</SheetTitle></SheetHeader>
+                  <div className="py-2">{facetRows}</div>
+                  <SheetClose asChild>
+                    <Button className="mt-4 h-11 w-full">Show {matchCount} tools</Button>
+                  </SheetClose>
+                </SheetContent>
+              </Sheet>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
