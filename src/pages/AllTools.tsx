@@ -399,7 +399,7 @@ const AllTools = () => {
               )}
             </div>
 
-            <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="Filter by file type">
+            <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto pr-8 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:flex-wrap md:overflow-visible md:pr-0 md:[mask-image:none]" role="group" aria-label="Filter by file type">
               <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">File type</span>
               {FILE_TYPE_FACETS.map((f) => (
                 <Chip
@@ -410,7 +410,7 @@ const AllTools = () => {
                 />
               ))}
             </div>
-            <div className="no-scrollbar mt-2 flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="Filter by action">
+            <div className="no-scrollbar mt-2 flex items-center gap-2 overflow-x-auto pr-8 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:flex-wrap md:overflow-visible md:pr-0 md:[mask-image:none]" role="group" aria-label="Filter by action">
               <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">Action</span>
               {ACTION_FACETS.map((f) => (
                 <Chip
