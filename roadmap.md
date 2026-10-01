@@ -79,4 +79,5 @@
 - [x] AI activity review on the audit log (summarises on-screen events + admin notes, risk level, next steps)
 - [x] Footer redesigned on the steel system; placeholder links removed
 - [x] Mobile | bottom action bar (home, search, favourites, recent, account), single privacy note, filter scroll hint
-- [ ] Mobile | filters in a bottom sheet, collapsible helper panels
+- [x] Mobile | All Tools filters in a slide-up panel with count
+- [ ] Mobile | collapsible helper panels on tool pages
