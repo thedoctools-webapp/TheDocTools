@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const KEY = "doctools-announcement-dismissed-v1";
-const MESSAGE = "New: 380+ tools now live | Browse the full directory";
+const MESSAGE = "New: 350+ tools now live | Browse the full directory";
 const HREF = "/#tools";
 
 const AnnouncementBar = () => {

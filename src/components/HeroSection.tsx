@@ -101,7 +101,7 @@ const HeroSection = () => {
             <div className="relative">
               <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search 380+ tools | try Merge PDF, JSON Formatter..."
+                placeholder="Search 350+ tools | try Merge PDF, JSON Formatter..."
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setOpen(true); setIdx(-1); }}
                 onFocus={() => setOpen(true)}

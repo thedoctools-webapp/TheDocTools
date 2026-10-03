@@ -35,7 +35,7 @@ const tiers = [
 ];
 
 const guarantees = [
-  { icon: Shield, title: "Zero data egress", body: "Files never leave your perimeter. All 380+ tools run in the browser or your own workers." },
+  { icon: Shield, title: "Zero data egress", body: "Files never leave your perimeter. All 350+ tools run in the browser or your own workers." },
   { icon: Lock, title: "Compliance-ready", body: "SOC 2, GDPR, HIPAA and ISO 27001 controls mapped. DPA + subprocessor list on request." },
 ];
 

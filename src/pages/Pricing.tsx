@@ -67,7 +67,7 @@ const Pricing = () => {
   const heroTitle = get("pricing.hero_title", "Simple, transparent pricing");
   const heroSubtitle = get(
     "pricing.hero_subtitle",
-    "All 380+ tools are 100% free right now. Paid plans below are a preview of what's coming next."
+    "All 350+ tools are 100% free right now. Paid plans below are a preview of what's coming next."
   );
 
   const rows = useMemo(() => {

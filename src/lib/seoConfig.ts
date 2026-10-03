@@ -212,18 +212,18 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/uuid-validator": { title: "UUID Validator – Validate UUID Format", description: "Validate UUID format and detect version. Free UUID validator." },
   "/color-palette-generator": { title: "Color Palette Generator – Create Palettes", description: "Generate harmonious color palettes from a base color. Free palette generator." },
   // SaaS pages
-  "/pricing": { title: "Pricing | DocTools Plans & Features", description: "Choose a DocTools plan. Every one of the 380+ tools is free during beta. Preview upcoming Free, Pro and Business tiers." },
+  "/pricing": { title: "Pricing | DocTools Plans & Features", description: "Choose a DocTools plan. Every one of the 350+ tools is free during beta. Preview upcoming Free, Pro and Business tiers." },
   "/login": { title: "Sign In | DocTools", description: "Sign in to your DocTools account to sync favorites, view your dashboard, and manage your workspace." },
   "/register": { title: "Create Account | DocTools", description: "Create a free DocTools account to sync favorites, access your dashboard, and manage your workspace." },
   "/blog": { title: "Blog | DocTools", description: "Tips, tutorials, and product updates from the DocTools team. Guides on PDF editing, image tools, and developer productivity." },
-  "/tools": { title: "All Tools | 380+ Free Online Utilities | DocTools", description: "Browse all 380+ free online tools for PDF, image, document, data and developer workflows. Files processed privately in your browser." },
+  "/tools": { title: "All Tools | 350+ Free Online Utilities | DocTools", description: "Browse all 350+ free online tools for PDF, image, document, data and developer workflows. Files processed privately in your browser." },
   "/about": { title: "About DocTools | Privacy-first Productivity Tools", description: "DocTools ships fast, privacy-first browser-based utilities. Learn the mission, the team and how the product is built." },
   "/contact": { title: "Contact DocTools | Reach the Team", description: "Get in touch with the DocTools team for support, partnerships or press. Response within one business day." },
   "/docs": { title: "Documentation | DocTools", description: "Guides and reference for every DocTools utility. Learn how to merge PDFs, compress images, convert files and more." },
   
   "/help": { title: "Help Center | DocTools", description: "Answers to common questions about DocTools tools, accounts, privacy and troubleshooting." },
   "/privacy": { title: "Privacy Policy | DocTools", description: "How DocTools handles your data. All file processing happens in your browser; files never leave your device." },
-  "/terms": { title: "Terms of Service | DocTools", description: "The terms that govern your use of DocTools and the 380+ free browser-based utilities." },
+  "/terms": { title: "Terms of Service | DocTools", description: "The terms that govern your use of DocTools and the 350+ free browser-based utilities." },
 };
 
 export const getPageSEO = (path: string): SEOMeta => {

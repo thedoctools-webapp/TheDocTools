@@ -15,7 +15,7 @@ const seedReleases: ChangelogEntry[] = [
     items: [
       "New brand system with two-color light/dark theme",
       "Mega menu navigation with category browsing",
-      "Command palette (Cmd + K) search across all 380+ tools",
+      "Command palette (Cmd + K) search across all 350+ tools",
       "Mobile-first navigation sheet with category accordion",
     ],
     body_mdx: null,

@@ -4,7 +4,7 @@
  * Renders, in fixed order: trust pills, hero checklist, answer block,
  * quick start, benefits, personas, mechanism, FAQ accordion, related tools,
  * trust badges and the last-updated line. Copy comes from
- * `getToolContent()`, so all 380+ tool pages stay consistent without any
+ * `getToolContent()`, so all 350+ tool pages stay consistent without any
  * per-page authoring.
  */
 import { Link } from "react-router-dom";

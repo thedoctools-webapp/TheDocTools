@@ -121,7 +121,7 @@ var mcp_default = defineMcp({
   name: "doctools-mcp",
   title: "DocTools",
   version: "0.1.0",
-  instructions: "Tools for DocTools, a browser-based productivity platform with 380+ document/image/data/developer utilities. Use `list_tools` to discover available tools by category or query, `get_profile` to identify the signed-in user, and `list_tool_history` to inspect the user's recent activity. Tool execution runs client-side in the DocTools app for privacy; MCP exposes read-only metadata and user context.",
+  instructions: "Tools for DocTools, a browser-based productivity platform with 350+ document/image/data/developer utilities. Use `list_tools` to discover available tools by category or query, `get_profile` to identify the signed-in user, and `list_tool_history` to inspect the user's recent activity. Tool execution runs client-side in the DocTools app for privacy; MCP exposes read-only metadata and user context.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated"

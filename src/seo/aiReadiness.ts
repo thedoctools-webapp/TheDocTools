@@ -27,7 +27,7 @@ export function buildLlmsTxt(): string {
   lines.push("# DocTools");
   lines.push("");
   lines.push(
-    "> Privacy-first suite of 380+ browser-based tools for PDFs, images, documents, developer utilities, and design. All processing runs client-side. Files never leave the device.",
+    "> Privacy-first suite of 350+ browser-based tools for PDFs, images, documents, developer utilities, and design. All processing runs client-side. Files never leave the device.",
   );
   lines.push("");
   lines.push(
