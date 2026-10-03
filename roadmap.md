@@ -88,6 +88,6 @@
 - [x] Tool pages: helper sections folded on phones, result scrolls into view
 - [x] Blog empty state with tool links; tool count text corrected to 350+
 - [x] Mobile | All Tools filter panel, bottom bar
-- [ ] Preload a tool when its card is tapped/hovered
+- [x] Preload a tool when its card is tapped/hovered
 - [ ] Top-40 page speed run on the live site after publishing
 - [ ] Merge duplicate tools, PDF batch mode, new tools
