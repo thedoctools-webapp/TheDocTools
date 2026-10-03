@@ -13,10 +13,10 @@ export default function About() {
   return (
     <MarketingPage
       title="About | DocTools"
-      description="DocTools is a privacy-first suite of 380+ browser-based document, image and developer tools. Learn about our mission."
+      description="DocTools is a privacy-first suite of 350+ browser-based document, image and developer tools. Learn about our mission."
       eyebrow="Our story"
       heading="Tools that respect your time and your files."
-      subheading="DocTools started with one rule: never upload a user's file to do something a browser can do for free. Today we ship 380+ tools used by professionals across the web."
+      subheading="DocTools started with one rule: never upload a user's file to do something a browser can do for free. Today we ship 350+ tools used by professionals across the web."
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {values.map((v) => (

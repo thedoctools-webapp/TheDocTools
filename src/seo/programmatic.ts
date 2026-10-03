@@ -1,7 +1,7 @@
 /**
  * Wave S8 | Programmatic content generation.
  *
- * DocTools has 380+ tools today and thousands tomorrow. Hand-authoring
+ * DocTools has 350+ tools today and thousands tomorrow. Hand-authoring
  * every intersection (converter pairs, "vs" comparisons, "for {audience}")
  * doesn't scale. This module derives them from the registry so every new
  * tool/entity/workflow instantly grows the sitemap.

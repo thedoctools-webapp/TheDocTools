@@ -144,7 +144,7 @@ const MegaMenu = () => {
     [recentHrefs],
   );
 
-  // Debounce search via useDeferredValue so typing stays snappy even with 380+ tools
+  // Debounce search via useDeferredValue so typing stays snappy even with 350+ tools
   const deferredQuery = useDeferredValue(query);
   const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();

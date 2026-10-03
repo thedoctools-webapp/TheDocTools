@@ -1,3 +1,4 @@
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useEffect } from "react";
 import { ArrowLeft, LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -29,6 +30,7 @@ const cssVarFromClass = (colorClass: string) =>
   `--${colorClass.replace("bg-", "")}`;
 
 const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, toolId }: ToolPageLayoutProps) => {
+  const isMobile = useIsMobile();
   const { pathname } = useLocation();
   const seo = getPageSEO(pathname);
   const cssVar = cssVarFromClass(colorClass);
@@ -122,8 +124,8 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
           <div className="steel-bay p-5 sm:p-8">{children}</div>
 
           {content && (
-            <details className="steel-bay steel-bay-inset group mt-8 p-5 sm:p-6" open>
-              <summary className="cursor-pointer list-none font-display text-sm font-bold uppercase tracking-wide text-foreground">
+            <details key={isMobile ? "m" : "d"} className="steel-bay steel-bay-inset group mt-8 p-5 sm:p-6" open={!isMobile}>
+              <summary className="flex min-h-[44px] cursor-pointer list-none items-center font-display text-sm font-bold uppercase tracking-wide text-foreground">
                 Guide, tips and FAQ
               </summary>
               <ToolPageSections content={content} />

@@ -90,7 +90,7 @@ export default function SearchResults() {
                 {q ? `No tools match "${q}"` : "Start typing to search"}
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                {q ? "Try a broader keyword, or pick one of the popular tools below." : "Search across 380+ browser-based tools."}
+                {q ? "Try a broader keyword, or pick one of the popular tools below." : "Search across 350+ browser-based tools."}
               </p>
               <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 text-left">
                 {allSearchableTools.filter((t) => t.isPopular).slice(0, 6).map((t) => {

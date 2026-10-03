@@ -75,7 +75,16 @@ const Blog = () => {
               ))}
             </div>
           ) : posts.length === 0 ? (
-            <p className="text-center text-sm text-muted-foreground">No posts yet.</p>
+            <div className="mx-auto max-w-md rounded-2xl border bg-card p-6 text-center">
+              <p className="font-display text-base font-semibold text-foreground">Articles are on the way</p>
+              <p className="mt-2 text-sm text-muted-foreground">While we write them, jump straight into the most popular tools.</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {[["/compress-pdf", "Compress PDF"], ["/merge-pdf", "Merge PDF"], ["/image-compressor", "Image Compressor"]].map(([href, label]) => (
+                  <Button key={href} asChild variant="outline" size="sm" className="h-10"><Link to={href}>{label}</Link></Button>
+                ))}
+              </div>
+              <Button asChild className="mt-4 h-11 w-full"><Link to="/tools">Browse all tools</Link></Button>
+            </div>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map((post, index) => (

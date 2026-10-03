@@ -66,7 +66,7 @@ const NotFound = () => {
         </h1>
         <p className="mb-8 text-muted-foreground">
           {looksLikeTool
-            ? "The tool may have been renamed, retired, or is still being built. Try searching or browse our full catalog of 380+ tools."
+            ? "The tool may have been renamed, retired, or is still being built. Try searching or browse our full catalog of 350+ tools."
             : "The link may be broken or the page may have moved. Head back home or search for what you need."}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">

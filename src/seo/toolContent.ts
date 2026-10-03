@@ -1,7 +1,7 @@
 /**
  * Phase 2 | Deterministic per-tool content generator.
  *
- * The canonical tool page template needs twelve sections of copy for 380+
+ * The canonical tool page template needs twelve sections of copy for 350+
  * tools. Hand-writing them does not scale and duplicating them is an SEO
  * liability, so this module derives every section from the catalog entry
  * (title, description, tags, category) plus a slug-seeded variation index.

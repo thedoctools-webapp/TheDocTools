@@ -3,7 +3,7 @@
 // existing tool pages do not need to change imports, while eliminating the
 // duplicated markup, motion, and history-recording code that lived in each
 // variant.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CheckCircle2, RotateCcw, LayoutGrid } from "lucide-react";
@@ -48,7 +48,17 @@ export function ResultShell({
   const navigate = useNavigate();
   const location = useLocation();
 
+  const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    // Bring the result and download button into view (mainly for phones).
+    const el = rootRef.current;
+    if (el) {
+      const r = el.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.6) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    }
     announce(announcement);
     void recordJob({
       tool: toolName || document.title.split("|")[0].trim() || "DocTools",
@@ -81,9 +91,10 @@ export function ResultShell({
 
   return (
     <motion.div
+      ref={rootRef}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col items-center gap-6 py-12"
+      className="flex scroll-mt-20 flex-col items-center gap-6 py-12"
     >
       <motion.div
         initial={{ scale: 0 }}

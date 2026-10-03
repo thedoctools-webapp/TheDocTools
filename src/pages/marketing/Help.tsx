@@ -6,7 +6,7 @@ import { Book, MessageCircle, Mail } from "lucide-react";
 
 const faqs = [
   { q: "Are my files uploaded to your servers?", a: "No. Every tool runs entirely in your browser using WebAssembly and the File System Access API. Your files never leave your device." },
-  { q: "Is DocTools really free?", a: "Yes. All 380+ tools are free with no signup. We may introduce optional paid features in the future, but the core toolkit will always be free." },
+  { q: "Is DocTools really free?", a: "Yes. All 350+ tools are free with no signup. We may introduce optional paid features in the future, but the core toolkit will always be free." },
   { q: "What is the maximum file size?", a: "There is no fixed limit. Performance depends on your device memory. Most tools handle files up to several GB on a modern laptop." },
   { q: "Do the tools work offline?", a: "Most tools work fully offline once the page has loaded. Install DocTools as a PWA from your browser menu for the best offline experience." },
   { q: "Can I use DocTools at work?", a: "Yes. Because nothing leaves your browser, DocTools is safe for confidential and regulated work. See our security page for details." },
