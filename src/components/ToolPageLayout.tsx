@@ -1,3 +1,4 @@
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useEffect } from "react";
 import { ArrowLeft, LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -29,6 +30,7 @@ const cssVarFromClass = (colorClass: string) =>
   `--${colorClass.replace("bg-", "")}`;
 
 const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, toolId }: ToolPageLayoutProps) => {
+  const isMobile = useIsMobile();
   const { pathname } = useLocation();
   const seo = getPageSEO(pathname);
   const cssVar = cssVarFromClass(colorClass);
