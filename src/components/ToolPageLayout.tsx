@@ -9,6 +9,7 @@ import ToolAnnouncer from "./ToolAnnouncer";
 import AutoBreadcrumbs from "./navigation/AutoBreadcrumbs";
 import ToolPageContent from "./tool/ToolPageContent";
 import ToolPageSections from "./tool/ToolPageSections";
+import ToolModeSwitch from "./tool/ToolModeSwitch";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { trackToolUsage } from "@/lib/trackToolUsage";
 import { useTrackToolOpen } from "@/hooks/useTrackFunnel";
@@ -121,7 +122,10 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
           </div>
 
           {/* Work area: the dominant element on every tool page */}
-          <div className="steel-bay p-5 sm:p-8">{children}</div>
+          <div className="steel-bay p-5 sm:p-8">
+            <ToolModeSwitch />
+            {children}
+          </div>
 
           {content && (
             <details key={isMobile ? "m" : "d"} className="steel-bay steel-bay-inset group mt-8 p-5 sm:p-6" open={!isMobile}>
