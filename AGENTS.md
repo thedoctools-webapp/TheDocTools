@@ -1,1 +1,3 @@
 - Non-critical boot services (analytics, monitoring, Sentry, diagnostics, web vitals, schema check) load via dynamic import on idle in main.tsx | keeps first paint fast on slow devices.
+- Look-alike tools keep separate URLs but share one engine and the ToolModeSwitch registry in ToolPageLayout | preserves per-keyword search traffic while removing duplicate code.
+- Tool cards warm their page code on hover/touch/focus via src/lib/routePreload (glob over src/pages, PascalCase slug match) | faster first open without manual chunks.
