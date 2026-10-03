@@ -1,0 +1,58 @@
+import { Link, useLocation } from "react-router-dom";
+import { cn } from "@/lib/utils";
+
+/**
+ * Look-alike tools share one switch so visitors can jump between modes
+ * without hunting. Every page keeps its own address (and search traffic).
+ */
+const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[] = [
+  { label: "Format", modes: [
+    { label: "Any image", href: "/image-compressor" },
+    { label: "JPG", href: "/jpg-compressor" },
+    { label: "PNG", href: "/png-compressor" },
+    { label: "WebP", href: "/webp-compressor" },
+  ] },
+  { label: "Mode", modes: [{ label: "Encode", href: "/base64-encoder" }, { label: "Decode", href: "/base64-decoder" }] },
+  { label: "Mode", modes: [{ label: "Encode", href: "/base58-encoder" }, { label: "Decode", href: "/base58-decoder" }] },
+  { label: "Mode", modes: [{ label: "Encode", href: "/url-encoder" }, { label: "Decode", href: "/url-decoder" }] },
+  { label: "Mode", modes: [{ label: "Encode", href: "/html-encoder" }, { label: "Decode", href: "/html-decoder" }] },
+  { label: "Algorithm", modes: [
+    { label: "MD5", href: "/md5-generator" },
+    { label: "SHA-1", href: "/sha1-generator" },
+    { label: "SHA-256", href: "/sha256-generator" },
+    { label: "SHA-512", href: "/sha512-generator" },
+  ] },
+];
+
+const ToolModeSwitch = () => {
+  const { pathname } = useLocation();
+  const path = pathname.replace(/\/+$/, "") || "/";
+  const group = MODE_GROUPS.find((g) => g.modes.some((m) => m.href === path));
+  if (!group) return null;
+
+  return (
+    <nav aria-label={`${group.label} switch`} className="mb-6 flex flex-wrap items-center gap-2">
+      <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{group.label}</span>
+      <div className="flex flex-wrap gap-1 rounded-lg border bg-muted/30 p-1">
+        {group.modes.map((m) => {
+          const active = m.href === path;
+          return (
+            <Link
+              key={m.href}
+              to={m.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "inline-flex min-h-[40px] items-center rounded-md px-3 text-sm font-medium transition-colors",
+                active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              )}
+            >
+              {m.label}
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+};
+
+export default ToolModeSwitch;
