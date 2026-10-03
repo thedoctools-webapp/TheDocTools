@@ -80,4 +80,14 @@
 - [x] Footer redesigned on the steel system; placeholder links removed
 - [x] Mobile | bottom action bar (home, search, favourites, recent, account), single privacy note, filter scroll hint
 - [x] Mobile | All Tools filters in a slide-up panel with count
-- [ ] Mobile | collapsible helper panels on tool pages
+- [x] Mobile | collapsible helper panels on tool pages
+
+## Blank page and speed (Oct 2026)
+- [x] Stale-update recovery: reload once, then "New version available" card
+- [x] Background services start after first paint
+- [x] Tool pages: helper sections folded on phones, result scrolls into view
+- [x] Blog empty state with tool links; tool count text corrected to 350+
+- [x] Mobile | All Tools filter panel, bottom bar
+- [ ] Preload a tool when its card is tapped/hovered
+- [ ] Top-40 page speed run on the live site after publishing
+- [ ] Merge duplicate tools, PDF batch mode, new tools

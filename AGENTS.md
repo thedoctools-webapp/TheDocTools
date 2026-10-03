@@ -1,0 +1,1 @@
+- Non-critical boot services (analytics, monitoring, Sentry, diagnostics, web vitals, schema check) load via dynamic import on idle in main.tsx | keeps first paint fast on slow devices.
