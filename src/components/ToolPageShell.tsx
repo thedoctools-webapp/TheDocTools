@@ -1,5 +1,6 @@
 import { ReactNode, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { ArrowRight, ShieldCheck, LucideIcon } from "lucide-react";
 import ToolPageLayout from "./ToolPageLayout";
 import ToolFeedback from "./ToolFeedback";
@@ -55,6 +56,7 @@ const ToolPageShell = ({
   if (specs?.maxSize) specItems.push({ label: "Max size", value: specs.maxSize });
   if (specs?.batch) specItems.push({ label: "Batch", value: specs.batch });
 
+  const isMobile = useIsMobile();
   return (
     <ToolPageLayout title={title} description={description} icon={icon} colorClass={colorClass}>
       {specItems.length > 0 && (
@@ -75,10 +77,13 @@ const ToolPageShell = ({
 
 
       {suggestions.length > 0 && (
-        <section aria-labelledby="next-tools" className="mt-12 border-t pt-8">
-          <h2 id="next-tools" className="font-display text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            What&rsquo;s next?
-          </h2>
+        <details key={isMobile ? "m" : "d"} open={!isMobile} aria-labelledby="next-tools" className="group mt-12 border-t pt-8">
+          <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between">
+            <h2 id="next-tools" className="font-display text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+              What&rsquo;s next?
+            </h2>
+            <span aria-hidden="true" className="text-muted-foreground transition-transform group-open:rotate-180">&#9662;</span>
+          </summary>
           <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {suggestions.map((t) => {
               const Icon = t.icon;
@@ -113,7 +118,7 @@ const ToolPageShell = ({
               );
             })}
           </ul>
-        </section>
+        </details>
       )}
     </ToolPageLayout>
   );
