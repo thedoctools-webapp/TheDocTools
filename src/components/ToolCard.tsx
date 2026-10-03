@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { LucideIcon, Sparkles, ArrowRight, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
+import { preloadRoute } from "@/lib/routePreload";
 import { Badge } from "@/components/ui/badge";
 import { getAiCost } from "@/lib/aiToolCosts";
 import { useMyCredits } from "@/hooks/useAiCredits";
@@ -35,7 +36,7 @@ const ToolCard = ({ title, description, icon: Icon, colorClass, href, delay = 0,
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
       className="group"
     >
-      <Link to={href} className="block h-full">
+      <Link to={href} className="block h-full" onPointerEnter={() => preloadRoute(href)} onTouchStart={() => preloadRoute(href)} onFocus={() => preloadRoute(href)}>
         <div className="relative flex h-full flex-col gap-3 overflow-hidden rounded-xl border bg-card p-5 transition-all [transition-duration:250ms] hover:shadow-xl hover:shadow-primary/5 glow-ring">
           {/* Gradient background overlay */}
           <div
