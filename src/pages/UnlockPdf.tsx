@@ -9,11 +9,27 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToolRun } from "@/hooks/useToolRun";
+import BatchModeTabs, { type BatchMode } from "@/components/tool/BatchModeTabs";
+import { BatchRunner } from "@/components/tool/BatchRunner";
+
+const unlockBytes = async (bytes: Uint8Array) => {
+  let doc: PDFDocument;
+  try {
+    doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  } catch {
+    throw new Error("Could not unlock this PDF. The encryption may require a specific password that cannot be bypassed client-side.");
+  }
+  const newDoc = await PDFDocument.create();
+  const pages = await newDoc.copyPages(doc, doc.getPageIndices());
+  pages.forEach((p) => newDoc.addPage(p));
+  return await newDoc.save();
+};
 
 type Stage = "upload" | "password" | "processing" | "done" | "error";
 
 const UnlockPdf = () => {
   const { run } = useToolRun("unlock-pdf");
+  const [mode, setMode] = useState<BatchMode>("single");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [password, setPassword] = useState("");
@@ -38,19 +54,9 @@ const UnlockPdf = () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       setProgress(30);
 
-      let doc: any;
-      try {
-        doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-      } catch {
-        throw new Error("Could not unlock this PDF. The encryption may require a specific password that cannot be bypassed client-side.");
-      }
-
-      setProgress(60);
-      const newDoc = await PDFDocument.create();
-      const pages = await newDoc.copyPages(doc, doc.getPageIndices());
-      pages.forEach((p: any) => newDoc.addPage(p));
+      const r = await unlockBytes(bytes);
       setProgress(90);
-      return await newDoc.save();
+      return r;
     }, { bytesIn: file.size, errorToast: "Failed to unlock the PDF" });
 
     if (out) {
@@ -72,7 +78,18 @@ const UnlockPdf = () => {
   };
 
   return (
-    <ToolPageShell title="Unlock PDF" description="Remove password protection from PDFs" icon={Unlock} colorClass="bg-role-document">
+    <ToolPageShell title="Unlock PDF" description="Remove password protection from PDFs" icon={Unlock} colorClass="bg-role-document" specs={{ input: "PDF", output: "PDF", batch: "50 files" }}>
+      {(stage === "upload" || mode === "batch") && <BatchModeTabs mode={mode} onChange={setMode} />}
+      {mode === "batch" ? (
+        <BatchRunner
+          accept=".pdf,application/pdf"
+          zipName="unlocked-pdfs"
+          itemLabel="PDFs"
+          label="Drop your protected PDFs here"
+          sublabel="Files that need a password you don't have will be marked as failed"
+          process={async (f) => ({ name: `unlocked_${f.name}`, data: await unlockBytes(new Uint8Array(await f.arrayBuffer())) })}
+        />
+      ) : (<>
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your protected PDF here" sublabel="We'll try to remove the password protection" />
       )}
@@ -102,6 +119,7 @@ const UnlockPdf = () => {
           <Button onClick={handleReset} variant="outline">Try another file</Button>
         </div>
       )}
+      </>)}
     </ToolPageShell>
   );
 };
