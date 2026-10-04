@@ -41,6 +41,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/scan-to-pdf": { title: "Scan to PDF – Convert Scans to PDF", description: "Convert scanned images and documents to searchable PDF files. Free online." },
   "/image-converter": { title: "Image Converter – Convert Images Online Free", description: "Convert between image formats: JPG, PNG, WEBP, GIF, and more. Free online." },
   "/image-resizer": { title: "Image Resizer – Resize Images Online Free", description: "Resize images to any dimension. Free online image resizer with quality control." },
+  "/image-upscaler": { title: "Image Upscaler - Enlarge Images Online Free", description: "Upscale images 2x, 3x or 4x in your browser with smoothing and sharpening. Private and free." },
   "/remove-background": { title: "Remove Background – AI Background Remover", description: "Remove image backgrounds automatically with AI. Free online tool." },
   "/add-text-to-photo": { title: "Add Text to Photo – Online Text Editor", description: "Add custom text overlays to your photos. Free online photo text editor." },
   "/photo-collage": { title: "Photo Collage Maker – Create Collages Online", description: "Create beautiful photo collages with customizable layouts. Free online tool." },
