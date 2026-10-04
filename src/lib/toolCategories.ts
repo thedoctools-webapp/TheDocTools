@@ -174,6 +174,7 @@ export const categories: ToolCategory[] = [
     label: "Image Editing",
     tools: [
       { title: "Image Resizer", description: "Resize for Instagram, YouTube, Twitter and more", icon: Move, colorClass: "bg-role-image", href: "/image-resizer", tags: ["image", "resize", "instagram", "youtube", "social"] },
+      { title: "Image Upscaler", description: "Enlarge images 2x, 3x or 4x with sharpening", icon: Maximize2, colorClass: "bg-role-image", href: "/image-upscaler", tags: ["image", "upscale", "enlarge", "resolution"] },
       { title: "Remove Background", description: "Cut out subject from photo instantly", icon: Eraser, colorClass: "bg-role-image", href: "/remove-background", tags: ["remove", "background", "cutout", "image"], isPopular: true },
       { title: "Add Text to Photo", description: "Add captions, quotes and text overlays", icon: Type, colorClass: "bg-role-image", href: "/add-text-to-photo", tags: ["text", "caption", "overlay", "photo", "image"] },
       { title: "Photo Collage", description: "Combine photos into grid layouts", icon: Grid3X3, colorClass: "bg-role-image", href: "/photo-collage", tags: ["collage", "grid", "combine", "photo", "image"] },

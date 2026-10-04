@@ -152,6 +152,7 @@ const DigitalSignatureValidator = lazy(() => import("./pages/DigitalSignatureVal
 // Image Tools
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
 const ImageResizer = lazy(() => import("./pages/ImageResizer"));
+const ImageUpscaler = lazy(() => import("./pages/ImageUpscaler"));
 const RemoveBackground = lazy(() => import("./pages/RemoveBackground"));
 const AddTextToPhoto = lazy(() => import("./pages/AddTextToPhoto"));
 const PhotoCollage = lazy(() => import("./pages/PhotoCollage"));
@@ -778,6 +779,7 @@ const App = () => (
               {/* Image Tools */}
               <Route path="/image-converter" element={<ImageConverter />} />
               <Route path="/image-resizer" element={<ImageResizer />} />
+              <Route path="/image-upscaler" element={<ImageUpscaler />} />
               <Route path="/remove-background" element={<RemoveBackground />} />
               <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
               <Route path="/photo-collage" element={<PhotoCollage />} />
