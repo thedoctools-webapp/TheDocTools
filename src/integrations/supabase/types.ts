@@ -1195,44 +1195,6 @@ export type Database = {
         }
         Relationships: []
       }
-      ai_run_artifacts: {
-        Row: {
-          content: Json | null
-          created_at: string
-          expires_at: string
-          id: string
-          kind: string
-          run_id: string
-          storage_ref: string | null
-        }
-        Insert: {
-          content?: Json | null
-          created_at?: string
-          expires_at?: string
-          id?: string
-          kind: string
-          run_id: string
-          storage_ref?: string | null
-        }
-        Update: {
-          content?: Json | null
-          created_at?: string
-          expires_at?: string
-          id?: string
-          kind?: string
-          run_id?: string
-          storage_ref?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "ai_run_artifacts_run_id_fkey"
-            columns: ["run_id"]
-            isOneToOne: false
-            referencedRelation: "ai_runs"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       ai_runs: {
         Row: {
           cost_credits: number | null
@@ -2300,56 +2262,6 @@ export type Database = {
         }
         Relationships: []
       }
-      authz_ownership_grants: {
-        Row: {
-          created_at: string
-          granted_by: string | null
-          id: string
-          org_id: string | null
-          principal_id: string
-          resource_id: string
-          resource_type: string
-          revoked_at: string | null
-          role: Database["public"]["Enums"]["authz_ownership_role"]
-          updated_at: string
-          valid_until: string | null
-        }
-        Insert: {
-          created_at?: string
-          granted_by?: string | null
-          id?: string
-          org_id?: string | null
-          principal_id: string
-          resource_id: string
-          resource_type: string
-          revoked_at?: string | null
-          role: Database["public"]["Enums"]["authz_ownership_role"]
-          updated_at?: string
-          valid_until?: string | null
-        }
-        Update: {
-          created_at?: string
-          granted_by?: string | null
-          id?: string
-          org_id?: string | null
-          principal_id?: string
-          resource_id?: string
-          resource_type?: string
-          revoked_at?: string | null
-          role?: Database["public"]["Enums"]["authz_ownership_role"]
-          updated_at?: string
-          valid_until?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "authz_ownership_grants_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "orgs"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       authz_permissions: {
         Row: {
           action: string
@@ -2465,59 +2377,6 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "authz_policies_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "orgs"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      authz_resource_attributes: {
-        Row: {
-          attributes: Json
-          classification: Database["public"]["Enums"]["authz_classification"]
-          created_at: string
-          id: string
-          org_id: string | null
-          owner_id: string | null
-          resource_id: string
-          resource_type: string
-          sensitivity: number
-          tags: string[]
-          updated_at: string
-          visibility: string
-        }
-        Insert: {
-          attributes?: Json
-          classification?: Database["public"]["Enums"]["authz_classification"]
-          created_at?: string
-          id?: string
-          org_id?: string | null
-          owner_id?: string | null
-          resource_id: string
-          resource_type: string
-          sensitivity?: number
-          tags?: string[]
-          updated_at?: string
-          visibility?: string
-        }
-        Update: {
-          attributes?: Json
-          classification?: Database["public"]["Enums"]["authz_classification"]
-          created_at?: string
-          id?: string
-          org_id?: string | null
-          owner_id?: string | null
-          resource_id?: string
-          resource_type?: string
-          sensitivity?: number
-          tags?: string[]
-          updated_at?: string
-          visibility?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "authz_resource_attributes_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "orgs"
@@ -3032,68 +2891,6 @@ export type Database = {
           },
         ]
       }
-      blog_post_tags: {
-        Row: {
-          post_id: string
-          tag_id: string
-        }
-        Insert: {
-          post_id: string
-          tag_id: string
-        }
-        Update: {
-          post_id?: string
-          tag_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "blog_post_tags_post_id_fkey"
-            columns: ["post_id"]
-            isOneToOne: false
-            referencedRelation: "blog_posts"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "blog_post_tags_tag_id_fkey"
-            columns: ["tag_id"]
-            isOneToOne: false
-            referencedRelation: "blog_tags"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      blog_post_views: {
-        Row: {
-          created_at: string
-          id: string
-          post_id: string
-          session_id: string | null
-          user_id: string | null
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          post_id: string
-          session_id?: string | null
-          user_id?: string | null
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          post_id?: string
-          session_id?: string | null
-          user_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "blog_post_views_post_id_fkey"
-            columns: ["post_id"]
-            isOneToOne: false
-            referencedRelation: "blog_posts"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       blog_posts: {
         Row: {
           author_id: string | null
@@ -3199,41 +2996,6 @@ export type Database = {
             columns: ["series_id"]
             isOneToOne: false
             referencedRelation: "blog_series"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      blog_revisions: {
-        Row: {
-          body_mdx: string | null
-          created_at: string
-          editor_id: string | null
-          id: string
-          post_id: string
-          title: string | null
-        }
-        Insert: {
-          body_mdx?: string | null
-          created_at?: string
-          editor_id?: string | null
-          id?: string
-          post_id: string
-          title?: string | null
-        }
-        Update: {
-          body_mdx?: string | null
-          created_at?: string
-          editor_id?: string | null
-          id?: string
-          post_id?: string
-          title?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "blog_revisions_post_id_fkey"
-            columns: ["post_id"]
-            isOneToOne: false
-            referencedRelation: "blog_posts"
             referencedColumns: ["id"]
           },
         ]
@@ -3790,112 +3552,6 @@ export type Database = {
           },
         ]
       }
-      category_permissions: {
-        Row: {
-          action: Database["public"]["Enums"]["category_permission_action"]
-          category_id: string
-          created_at: string
-          created_by: string | null
-          effect: Database["public"]["Enums"]["category_permission_effect"]
-          id: string
-          subject_id: string
-          subject_type: Database["public"]["Enums"]["category_permission_subject"]
-          updated_at: string
-        }
-        Insert: {
-          action: Database["public"]["Enums"]["category_permission_action"]
-          category_id: string
-          created_at?: string
-          created_by?: string | null
-          effect?: Database["public"]["Enums"]["category_permission_effect"]
-          id?: string
-          subject_id: string
-          subject_type: Database["public"]["Enums"]["category_permission_subject"]
-          updated_at?: string
-        }
-        Update: {
-          action?: Database["public"]["Enums"]["category_permission_action"]
-          category_id?: string
-          created_at?: string
-          created_by?: string | null
-          effect?: Database["public"]["Enums"]["category_permission_effect"]
-          id?: string
-          subject_id?: string
-          subject_type?: Database["public"]["Enums"]["category_permission_subject"]
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "category_permissions_category_id_fkey"
-            columns: ["category_id"]
-            isOneToOne: false
-            referencedRelation: "category_nodes"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      category_translations: {
-        Row: {
-          category_id: string
-          created_at: string
-          display_name: string | null
-          full_description: string | null
-          id: string
-          keywords: string[]
-          locale: string
-          meta_description: string | null
-          meta_title: string | null
-          name: string | null
-          search_tsv: unknown
-          short_description: string | null
-          slug: string | null
-          summary: string | null
-          updated_at: string
-        }
-        Insert: {
-          category_id: string
-          created_at?: string
-          display_name?: string | null
-          full_description?: string | null
-          id?: string
-          keywords?: string[]
-          locale: string
-          meta_description?: string | null
-          meta_title?: string | null
-          name?: string | null
-          search_tsv?: unknown
-          short_description?: string | null
-          slug?: string | null
-          summary?: string | null
-          updated_at?: string
-        }
-        Update: {
-          category_id?: string
-          created_at?: string
-          display_name?: string | null
-          full_description?: string | null
-          id?: string
-          keywords?: string[]
-          locale?: string
-          meta_description?: string | null
-          meta_title?: string | null
-          name?: string | null
-          search_tsv?: unknown
-          short_description?: string | null
-          slug?: string | null
-          summary?: string | null
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "category_translations_category_id_fkey"
-            columns: ["category_id"]
-            isOneToOne: false
-            referencedRelation: "category_nodes"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       category_versions: {
         Row: {
           category_id: string
@@ -4092,39 +3748,6 @@ export type Database = {
         }
         Relationships: []
       }
-      cms_pages_audit_log: {
-        Row: {
-          action: string
-          actor_id: string | null
-          after: Json | null
-          before: Json | null
-          created_at: string
-          entity_id: string
-          id: string
-          reason: string | null
-        }
-        Insert: {
-          action: string
-          actor_id?: string | null
-          after?: Json | null
-          before?: Json | null
-          created_at?: string
-          entity_id: string
-          id?: string
-          reason?: string | null
-        }
-        Update: {
-          action?: string
-          actor_id?: string | null
-          after?: Json | null
-          before?: Json | null
-          created_at?: string
-          entity_id?: string
-          id?: string
-          reason?: string | null
-        }
-        Relationships: []
-      }
       cms_revisions: {
         Row: {
           aggregate_id: string
@@ -4317,65 +3940,6 @@ export type Database = {
         }
         Relationships: []
       }
-      coupon_redemptions: {
-        Row: {
-          coupon_id: string
-          id: string
-          invoice_id: string | null
-          redeemed_at: string
-          subscription_id: string | null
-          user_id: string | null
-          workspace_id: string | null
-        }
-        Insert: {
-          coupon_id: string
-          id?: string
-          invoice_id?: string | null
-          redeemed_at?: string
-          subscription_id?: string | null
-          user_id?: string | null
-          workspace_id?: string | null
-        }
-        Update: {
-          coupon_id?: string
-          id?: string
-          invoice_id?: string | null
-          redeemed_at?: string
-          subscription_id?: string | null
-          user_id?: string | null
-          workspace_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "coupon_redemptions_coupon_id_fkey"
-            columns: ["coupon_id"]
-            isOneToOne: false
-            referencedRelation: "coupons"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "coupon_redemptions_invoice_id_fkey"
-            columns: ["invoice_id"]
-            isOneToOne: false
-            referencedRelation: "invoices"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "coupon_redemptions_subscription_id_fkey"
-            columns: ["subscription_id"]
-            isOneToOne: false
-            referencedRelation: "subscriptions"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "coupon_redemptions_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       coupons: {
         Row: {
           active: boolean
@@ -4496,47 +4060,6 @@ export type Database = {
             columns: ["deal_id"]
             isOneToOne: false
             referencedRelation: "crm_deals"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      crm_automation_runs: {
-        Row: {
-          automation_id: string
-          error: string | null
-          finished_at: string | null
-          id: string
-          log: Json
-          started_at: string
-          status: string
-          trigger_payload: Json
-        }
-        Insert: {
-          automation_id: string
-          error?: string | null
-          finished_at?: string | null
-          id?: string
-          log?: Json
-          started_at?: string
-          status?: string
-          trigger_payload?: Json
-        }
-        Update: {
-          automation_id?: string
-          error?: string | null
-          finished_at?: string | null
-          id?: string
-          log?: Json
-          started_at?: string
-          status?: string
-          trigger_payload?: Json
-        }
-        Relationships: [
-          {
-            foreignKeyName: "crm_automation_runs_automation_id_fkey"
-            columns: ["automation_id"]
-            isOneToOne: false
-            referencedRelation: "crm_automations"
             referencedColumns: ["id"]
           },
         ]
@@ -5258,56 +4781,6 @@ export type Database = {
           },
         ]
       }
-      cs_chat_routing_rules: {
-        Row: {
-          conditions: Json
-          created_at: string
-          id: string
-          is_active: boolean
-          language: string | null
-          name: string
-          position: number
-          required_skills: string[]
-          team_id: string | null
-          tenant_id: string | null
-          updated_at: string
-        }
-        Insert: {
-          conditions?: Json
-          created_at?: string
-          id?: string
-          is_active?: boolean
-          language?: string | null
-          name: string
-          position?: number
-          required_skills?: string[]
-          team_id?: string | null
-          tenant_id?: string | null
-          updated_at?: string
-        }
-        Update: {
-          conditions?: Json
-          created_at?: string
-          id?: string
-          is_active?: boolean
-          language?: string | null
-          name?: string
-          position?: number
-          required_skills?: string[]
-          team_id?: string | null
-          tenant_id?: string | null
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "cs_chat_routing_rules_team_id_fkey"
-            columns: ["team_id"]
-            isOneToOne: false
-            referencedRelation: "cs_teams"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       cs_chats: {
         Row: {
           accepted_at: string | null
@@ -5612,44 +5085,6 @@ export type Database = {
             columns: ["ticket_id"]
             isOneToOne: false
             referencedRelation: "cs_tickets"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      cs_feature_request_comments: {
-        Row: {
-          author_id: string
-          body: string
-          created_at: string
-          id: string
-          request_id: string
-          updated_at: string
-          visibility: string
-        }
-        Insert: {
-          author_id: string
-          body: string
-          created_at?: string
-          id?: string
-          request_id: string
-          updated_at?: string
-          visibility?: string
-        }
-        Update: {
-          author_id?: string
-          body?: string
-          created_at?: string
-          id?: string
-          request_id?: string
-          updated_at?: string
-          visibility?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "cs_feature_request_comments_request_id_fkey"
-            columns: ["request_id"]
-            isOneToOne: false
-            referencedRelation: "feature_requests"
             referencedColumns: ["id"]
           },
         ]
@@ -6574,73 +6009,6 @@ export type Database = {
           },
         ]
       }
-      cs_ticket_attachments: {
-        Row: {
-          created_at: string
-          file_asset_id: string | null
-          file_name: string
-          id: string
-          message_id: string | null
-          mime_type: string | null
-          size_bytes: number | null
-          storage_path: string | null
-          ticket_id: string
-          uploaded_by: string | null
-          virus_status: string
-          visibility: string
-        }
-        Insert: {
-          created_at?: string
-          file_asset_id?: string | null
-          file_name: string
-          id?: string
-          message_id?: string | null
-          mime_type?: string | null
-          size_bytes?: number | null
-          storage_path?: string | null
-          ticket_id: string
-          uploaded_by?: string | null
-          virus_status?: string
-          visibility?: string
-        }
-        Update: {
-          created_at?: string
-          file_asset_id?: string | null
-          file_name?: string
-          id?: string
-          message_id?: string | null
-          mime_type?: string | null
-          size_bytes?: number | null
-          storage_path?: string | null
-          ticket_id?: string
-          uploaded_by?: string | null
-          virus_status?: string
-          visibility?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "cs_ticket_attachments_file_asset_id_fkey"
-            columns: ["file_asset_id"]
-            isOneToOne: false
-            referencedRelation: "file_assets"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "cs_ticket_attachments_message_id_fkey"
-            columns: ["message_id"]
-            isOneToOne: false
-            referencedRelation: "cs_ticket_messages"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "cs_ticket_attachments_ticket_id_fkey"
-            columns: ["ticket_id"]
-            isOneToOne: false
-            referencedRelation: "cs_tickets"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       cs_ticket_events: {
         Row: {
           actor_id: string | null
@@ -7095,38 +6463,6 @@ export type Database = {
           },
         ]
       }
-      department_members: {
-        Row: {
-          department_id: string
-          id: string
-          joined_at: string
-          role: string
-          user_id: string
-        }
-        Insert: {
-          department_id: string
-          id?: string
-          joined_at?: string
-          role?: string
-          user_id: string
-        }
-        Update: {
-          department_id?: string
-          id?: string
-          joined_at?: string
-          role?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "department_members_department_id_fkey"
-            columns: ["department_id"]
-            isOneToOne: false
-            referencedRelation: "departments"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       departments: {
         Row: {
           business_unit: string | null
@@ -7429,83 +6765,6 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
-      }
-      doc_feedback: {
-        Row: {
-          comment: string | null
-          created_at: string
-          helpful: boolean
-          id: string
-          page_id: string
-          session_id: string | null
-          user_id: string | null
-        }
-        Insert: {
-          comment?: string | null
-          created_at?: string
-          helpful: boolean
-          id?: string
-          page_id: string
-          session_id?: string | null
-          user_id?: string | null
-        }
-        Update: {
-          comment?: string | null
-          created_at?: string
-          helpful?: boolean
-          id?: string
-          page_id?: string
-          session_id?: string | null
-          user_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "doc_feedback_page_id_fkey"
-            columns: ["page_id"]
-            isOneToOne: false
-            referencedRelation: "doc_pages"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      doc_page_links: {
-        Row: {
-          id: string
-          label: string | null
-          linked_page_id: string
-          page_id: string
-          sort_order: number
-        }
-        Insert: {
-          id?: string
-          label?: string | null
-          linked_page_id: string
-          page_id: string
-          sort_order?: number
-        }
-        Update: {
-          id?: string
-          label?: string | null
-          linked_page_id?: string
-          page_id?: string
-          sort_order?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "doc_page_links_linked_page_id_fkey"
-            columns: ["linked_page_id"]
-            isOneToOne: false
-            referencedRelation: "doc_pages"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "doc_page_links_page_id_fkey"
-            columns: ["page_id"]
-            isOneToOne: false
-            referencedRelation: "doc_pages"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       doc_pages: {
         Row: {
@@ -8036,36 +7295,6 @@ export type Database = {
           seats?: number | null
           status?: string
           updated_at?: string
-        }
-        Relationships: []
-      }
-      env_config_history: {
-        Row: {
-          created_at: string
-          environment: string
-          id: string
-          key: string
-          resolved_from: string
-          resolver: string | null
-          value: Json | null
-        }
-        Insert: {
-          created_at?: string
-          environment: string
-          id?: string
-          key: string
-          resolved_from: string
-          resolver?: string | null
-          value?: Json | null
-        }
-        Update: {
-          created_at?: string
-          environment?: string
-          id?: string
-          key?: string
-          resolved_from?: string
-          resolver?: string | null
-          value?: Json | null
         }
         Relationships: []
       }
@@ -9092,39 +8321,6 @@ export type Database = {
           },
         ]
       }
-      file_folder_closure: {
-        Row: {
-          ancestor_id: string
-          depth: number
-          descendant_id: string
-        }
-        Insert: {
-          ancestor_id: string
-          depth: number
-          descendant_id: string
-        }
-        Update: {
-          ancestor_id?: string
-          depth?: number
-          descendant_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "file_folder_closure_ancestor_id_fkey"
-            columns: ["ancestor_id"]
-            isOneToOne: false
-            referencedRelation: "file_folders"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "file_folder_closure_descendant_id_fkey"
-            columns: ["descendant_id"]
-            isOneToOne: false
-            referencedRelation: "file_folders"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       file_folders: {
         Row: {
           created_at: string
@@ -9523,24 +8719,6 @@ export type Database = {
           notify_emails?: string[]
           tenant_id?: string | null
           updated_at?: string
-        }
-        Relationships: []
-      }
-      follows: {
-        Row: {
-          created_at: string
-          followee_id: string
-          follower_id: string
-        }
-        Insert: {
-          created_at?: string
-          followee_id: string
-          follower_id: string
-        }
-        Update: {
-          created_at?: string
-          followee_id?: string
-          follower_id?: string
         }
         Relationships: []
       }
@@ -10474,39 +9652,6 @@ export type Database = {
         }
         Relationships: []
       }
-      media_asset_tags: {
-        Row: {
-          asset_id: string
-          created_at: string
-          tag_id: string
-        }
-        Insert: {
-          asset_id: string
-          created_at?: string
-          tag_id: string
-        }
-        Update: {
-          asset_id?: string
-          created_at?: string
-          tag_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "media_asset_tags_asset_id_fkey"
-            columns: ["asset_id"]
-            isOneToOne: false
-            referencedRelation: "media_assets"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "media_asset_tags_tag_id_fkey"
-            columns: ["tag_id"]
-            isOneToOne: false
-            referencedRelation: "media_tags"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       media_assets: {
         Row: {
           alt_text: string | null
@@ -10590,39 +9735,6 @@ export type Database = {
           },
         ]
       }
-      media_assets_audit_log: {
-        Row: {
-          action: string
-          actor_id: string | null
-          after: Json | null
-          before: Json | null
-          created_at: string
-          entity_id: string
-          id: string
-          reason: string | null
-        }
-        Insert: {
-          action: string
-          actor_id?: string | null
-          after?: Json | null
-          before?: Json | null
-          created_at?: string
-          entity_id: string
-          id?: string
-          reason?: string | null
-        }
-        Update: {
-          action?: string
-          actor_id?: string | null
-          after?: Json | null
-          before?: Json | null
-          created_at?: string
-          entity_id?: string
-          id?: string
-          reason?: string | null
-        }
-        Relationships: []
-      }
       media_folders: {
         Row: {
           created_at: string
@@ -10688,50 +9800,6 @@ export type Database = {
         }
         Relationships: []
       }
-      media_variants: {
-        Row: {
-          asset_id: string
-          cdn_url: string
-          created_at: string
-          height: number | null
-          id: string
-          mime: string
-          size_bytes: number | null
-          variant_kind: string
-          width: number | null
-        }
-        Insert: {
-          asset_id: string
-          cdn_url: string
-          created_at?: string
-          height?: number | null
-          id?: string
-          mime: string
-          size_bytes?: number | null
-          variant_kind: string
-          width?: number | null
-        }
-        Update: {
-          asset_id?: string
-          cdn_url?: string
-          created_at?: string
-          height?: number | null
-          id?: string
-          mime?: string
-          size_bytes?: number | null
-          variant_kind?: string
-          width?: number | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "media_variants_asset_id_fkey"
-            columns: ["asset_id"]
-            isOneToOne: false
-            referencedRelation: "media_assets"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       mfa_recovery_codes: {
         Row: {
           code_hash: string
@@ -10755,59 +9823,6 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
-      }
-      mkt_affiliate_commissions: {
-        Row: {
-          affiliate_id: string
-          amount_usd: number
-          approved_at: string | null
-          created_at: string
-          id: string
-          note: string | null
-          paid_at: string | null
-          period_month: string | null
-          rate: number
-          referred_user_id: string | null
-          state: string
-          updated_at: string
-        }
-        Insert: {
-          affiliate_id: string
-          amount_usd?: number
-          approved_at?: string | null
-          created_at?: string
-          id?: string
-          note?: string | null
-          paid_at?: string | null
-          period_month?: string | null
-          rate?: number
-          referred_user_id?: string | null
-          state?: string
-          updated_at?: string
-        }
-        Update: {
-          affiliate_id?: string
-          amount_usd?: number
-          approved_at?: string | null
-          created_at?: string
-          id?: string
-          note?: string | null
-          paid_at?: string | null
-          period_month?: string | null
-          rate?: number
-          referred_user_id?: string | null
-          state?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mkt_affiliate_commissions_affiliate_id_fkey"
-            columns: ["affiliate_id"]
-            isOneToOne: false
-            referencedRelation: "mkt_affiliates"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       mkt_affiliates: {
         Row: {
@@ -10862,47 +9877,6 @@ export type Database = {
           website?: string | null
         }
         Relationships: []
-      }
-      mkt_automation_runs: {
-        Row: {
-          automation_id: string
-          error: string | null
-          finished_at: string | null
-          id: string
-          log: Json
-          started_at: string
-          status: string
-          trigger_payload: Json
-        }
-        Insert: {
-          automation_id: string
-          error?: string | null
-          finished_at?: string | null
-          id?: string
-          log?: Json
-          started_at?: string
-          status?: string
-          trigger_payload?: Json
-        }
-        Update: {
-          automation_id?: string
-          error?: string | null
-          finished_at?: string | null
-          id?: string
-          log?: Json
-          started_at?: string
-          status?: string
-          trigger_payload?: Json
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mkt_automation_runs_automation_id_fkey"
-            columns: ["automation_id"]
-            isOneToOne: false
-            referencedRelation: "mkt_automations"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       mkt_automations: {
         Row: {
@@ -11006,59 +9980,6 @@ export type Database = {
         }
         Relationships: []
       }
-      mkt_coupon_campaigns: {
-        Row: {
-          active: boolean
-          campaign_id: string | null
-          code: string
-          created_at: string
-          discount_type: string
-          discount_value: number
-          ends_at: string | null
-          id: string
-          max_redemptions: number | null
-          redemption_count: number
-          starts_at: string | null
-          updated_at: string
-        }
-        Insert: {
-          active?: boolean
-          campaign_id?: string | null
-          code: string
-          created_at?: string
-          discount_type?: string
-          discount_value?: number
-          ends_at?: string | null
-          id?: string
-          max_redemptions?: number | null
-          redemption_count?: number
-          starts_at?: string | null
-          updated_at?: string
-        }
-        Update: {
-          active?: boolean
-          campaign_id?: string | null
-          code?: string
-          created_at?: string
-          discount_type?: string
-          discount_value?: number
-          ends_at?: string | null
-          id?: string
-          max_redemptions?: number | null
-          redemption_count?: number
-          starts_at?: string | null
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mkt_coupon_campaigns_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "mkt_campaigns"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       mkt_email_broadcasts: {
         Row: {
           audience_filter: Json
@@ -11134,66 +10055,6 @@ export type Database = {
           },
         ]
       }
-      mkt_email_recipients: {
-        Row: {
-          bounced_at: string | null
-          broadcast_id: string
-          clicked_at: string | null
-          contact_id: string | null
-          created_at: string
-          email: string
-          error: string | null
-          id: string
-          opened_at: string | null
-          sent_at: string | null
-          state: string
-          unsubscribed_at: string | null
-        }
-        Insert: {
-          bounced_at?: string | null
-          broadcast_id: string
-          clicked_at?: string | null
-          contact_id?: string | null
-          created_at?: string
-          email: string
-          error?: string | null
-          id?: string
-          opened_at?: string | null
-          sent_at?: string | null
-          state?: string
-          unsubscribed_at?: string | null
-        }
-        Update: {
-          bounced_at?: string | null
-          broadcast_id?: string
-          clicked_at?: string | null
-          contact_id?: string | null
-          created_at?: string
-          email?: string
-          error?: string | null
-          id?: string
-          opened_at?: string | null
-          sent_at?: string | null
-          state?: string
-          unsubscribed_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mkt_email_recipients_broadcast_id_fkey"
-            columns: ["broadcast_id"]
-            isOneToOne: false
-            referencedRelation: "mkt_email_broadcasts"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "mkt_email_recipients_contact_id_fkey"
-            columns: ["contact_id"]
-            isOneToOne: false
-            referencedRelation: "crm_contacts"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       mkt_email_templates: {
         Row: {
           archived: boolean
@@ -11235,130 +10096,6 @@ export type Database = {
           variables?: Json
         }
         Relationships: []
-      }
-      mkt_landing_pages: {
-        Row: {
-          campaign_id: string | null
-          conversion_count: number
-          created_at: string
-          created_by: string | null
-          cta_href: string | null
-          cta_label: string | null
-          headline: string | null
-          id: string
-          published_at: string | null
-          sections: Json
-          seo: Json
-          slug: string
-          status: string
-          subheadline: string | null
-          theme: Json
-          title: string
-          updated_at: string
-          view_count: number
-        }
-        Insert: {
-          campaign_id?: string | null
-          conversion_count?: number
-          created_at?: string
-          created_by?: string | null
-          cta_href?: string | null
-          cta_label?: string | null
-          headline?: string | null
-          id?: string
-          published_at?: string | null
-          sections?: Json
-          seo?: Json
-          slug: string
-          status?: string
-          subheadline?: string | null
-          theme?: Json
-          title: string
-          updated_at?: string
-          view_count?: number
-        }
-        Update: {
-          campaign_id?: string | null
-          conversion_count?: number
-          created_at?: string
-          created_by?: string | null
-          cta_href?: string | null
-          cta_label?: string | null
-          headline?: string | null
-          id?: string
-          published_at?: string | null
-          sections?: Json
-          seo?: Json
-          slug?: string
-          status?: string
-          subheadline?: string | null
-          theme?: Json
-          title?: string
-          updated_at?: string
-          view_count?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mkt_landing_pages_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "mkt_campaigns"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      mkt_newsletter_issues: {
-        Row: {
-          broadcast_id: string | null
-          content_md: string
-          created_at: string
-          created_by: string | null
-          id: string
-          issue_number: number | null
-          published_at: string | null
-          slug: string
-          status: string
-          summary: string | null
-          title: string
-          updated_at: string
-        }
-        Insert: {
-          broadcast_id?: string | null
-          content_md?: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          issue_number?: number | null
-          published_at?: string | null
-          slug: string
-          status?: string
-          summary?: string | null
-          title: string
-          updated_at?: string
-        }
-        Update: {
-          broadcast_id?: string | null
-          content_md?: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          issue_number?: number | null
-          published_at?: string | null
-          slug?: string
-          status?: string
-          summary?: string | null
-          title?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mkt_newsletter_issues_broadcast_id_fkey"
-            columns: ["broadcast_id"]
-            isOneToOne: false
-            referencedRelation: "mkt_email_broadcasts"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       mkt_referral_programs: {
         Row: {
@@ -11404,97 +10141,6 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
-      }
-      mkt_referrals: {
-        Row: {
-          code: string
-          created_at: string
-          id: string
-          program_id: string | null
-          qualified_at: string | null
-          referred_email: string | null
-          referred_user_id: string | null
-          referrer_user_id: string
-          reward_amount: number
-          reward_granted: boolean
-          status: string
-          updated_at: string
-        }
-        Insert: {
-          code: string
-          created_at?: string
-          id?: string
-          program_id?: string | null
-          qualified_at?: string | null
-          referred_email?: string | null
-          referred_user_id?: string | null
-          referrer_user_id: string
-          reward_amount?: number
-          reward_granted?: boolean
-          status?: string
-          updated_at?: string
-        }
-        Update: {
-          code?: string
-          created_at?: string
-          id?: string
-          program_id?: string | null
-          qualified_at?: string | null
-          referred_email?: string | null
-          referred_user_id?: string | null
-          referrer_user_id?: string
-          reward_amount?: number
-          reward_granted?: boolean
-          status?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mkt_referrals_program_id_fkey"
-            columns: ["program_id"]
-            isOneToOne: false
-            referencedRelation: "mkt_referral_programs"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      mon_check_runs: {
-        Row: {
-          check_id: string
-          details: Json
-          error: string | null
-          id: string
-          latency_ms: number | null
-          ran_at: string
-          status: string
-        }
-        Insert: {
-          check_id: string
-          details?: Json
-          error?: string | null
-          id?: string
-          latency_ms?: number | null
-          ran_at?: string
-          status: string
-        }
-        Update: {
-          check_id?: string
-          details?: Json
-          error?: string | null
-          id?: string
-          latency_ms?: number | null
-          ran_at?: string
-          status?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mon_check_runs_check_id_fkey"
-            columns: ["check_id"]
-            isOneToOne: false
-            referencedRelation: "mon_checks"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       mon_checks: {
         Row: {
@@ -11621,194 +10267,6 @@ export type Database = {
           service_slug?: string | null
           slug?: string
           updated_at?: string
-        }
-        Relationships: []
-      }
-      mon_cron_runs: {
-        Row: {
-          anomalies: string[]
-          created_at: string
-          duration_ms: number | null
-          error: string | null
-          execution_id: string | null
-          finished_at: string | null
-          id: string
-          job_id: string
-          metadata: Json
-          retry_count: number
-          started_at: string
-          status: string
-          trace_id: string | null
-        }
-        Insert: {
-          anomalies?: string[]
-          created_at?: string
-          duration_ms?: number | null
-          error?: string | null
-          execution_id?: string | null
-          finished_at?: string | null
-          id?: string
-          job_id: string
-          metadata?: Json
-          retry_count?: number
-          started_at?: string
-          status?: string
-          trace_id?: string | null
-        }
-        Update: {
-          anomalies?: string[]
-          created_at?: string
-          duration_ms?: number | null
-          error?: string | null
-          execution_id?: string | null
-          finished_at?: string | null
-          id?: string
-          job_id?: string
-          metadata?: Json
-          retry_count?: number
-          started_at?: string
-          status?: string
-          trace_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mon_cron_runs_job_id_fkey"
-            columns: ["job_id"]
-            isOneToOne: false
-            referencedRelation: "mon_cron_jobs"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      mon_dependencies: {
-        Row: {
-          availability_pct: number | null
-          category: string
-          created_at: string
-          error_rate: number | null
-          id: string
-          is_active: boolean
-          is_critical: boolean
-          last_checked_at: string | null
-          last_error: string | null
-          latency_ms: number | null
-          metadata: Json
-          name: string
-          probe_url: string | null
-          provider: string | null
-          rate_limit_remaining: number | null
-          rate_limited: boolean
-          slug: string
-          status: string
-          status_page_url: string | null
-          updated_at: string
-        }
-        Insert: {
-          availability_pct?: number | null
-          category?: string
-          created_at?: string
-          error_rate?: number | null
-          id?: string
-          is_active?: boolean
-          is_critical?: boolean
-          last_checked_at?: string | null
-          last_error?: string | null
-          latency_ms?: number | null
-          metadata?: Json
-          name: string
-          probe_url?: string | null
-          provider?: string | null
-          rate_limit_remaining?: number | null
-          rate_limited?: boolean
-          slug: string
-          status?: string
-          status_page_url?: string | null
-          updated_at?: string
-        }
-        Update: {
-          availability_pct?: number | null
-          category?: string
-          created_at?: string
-          error_rate?: number | null
-          id?: string
-          is_active?: boolean
-          is_critical?: boolean
-          last_checked_at?: string | null
-          last_error?: string | null
-          latency_ms?: number | null
-          metadata?: Json
-          name?: string
-          probe_url?: string | null
-          provider?: string | null
-          rate_limit_remaining?: number | null
-          rate_limited?: boolean
-          slug?: string
-          status?: string
-          status_page_url?: string | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      mon_deployments: {
-        Row: {
-          commit_sha: string | null
-          created_at: string
-          deployment_ref: string
-          environment: string
-          error_rate_after: number | null
-          error_rate_before: number | null
-          finished_at: string | null
-          id: string
-          metadata: Json
-          notes: string | null
-          p95_after_ms: number | null
-          p95_before_ms: number | null
-          released_by: string | null
-          service_slug: string
-          started_at: string
-          status: string
-          updated_at: string
-          version: string | null
-        }
-        Insert: {
-          commit_sha?: string | null
-          created_at?: string
-          deployment_ref: string
-          environment?: string
-          error_rate_after?: number | null
-          error_rate_before?: number | null
-          finished_at?: string | null
-          id?: string
-          metadata?: Json
-          notes?: string | null
-          p95_after_ms?: number | null
-          p95_before_ms?: number | null
-          released_by?: string | null
-          service_slug: string
-          started_at?: string
-          status?: string
-          updated_at?: string
-          version?: string | null
-        }
-        Update: {
-          commit_sha?: string | null
-          created_at?: string
-          deployment_ref?: string
-          environment?: string
-          error_rate_after?: number | null
-          error_rate_before?: number | null
-          finished_at?: string | null
-          id?: string
-          metadata?: Json
-          notes?: string | null
-          p95_after_ms?: number | null
-          p95_before_ms?: number | null
-          released_by?: string | null
-          service_slug?: string
-          started_at?: string
-          status?: string
-          updated_at?: string
-          version?: string | null
         }
         Relationships: []
       }
@@ -11998,165 +10456,6 @@ export type Database = {
         }
         Relationships: []
       }
-      mon_metric_rollups: {
-        Row: {
-          active_requests: number | null
-          bucket_start: string
-          client_error_count: number
-          created_at: string
-          duration_max_ms: number
-          duration_sum_ms: number
-          environment: string
-          error_count: number
-          extra: Json
-          granularity: string
-          id: string
-          p50_ms: number | null
-          p75_ms: number | null
-          p90_ms: number | null
-          p95_ms: number | null
-          p99_ms: number | null
-          p999_ms: number | null
-          request_count: number
-          route: string | null
-          saturation_pct: number | null
-          service_slug: string
-          updated_at: string
-          utilization_pct: number | null
-        }
-        Insert: {
-          active_requests?: number | null
-          bucket_start: string
-          client_error_count?: number
-          created_at?: string
-          duration_max_ms?: number
-          duration_sum_ms?: number
-          environment?: string
-          error_count?: number
-          extra?: Json
-          granularity?: string
-          id?: string
-          p50_ms?: number | null
-          p75_ms?: number | null
-          p90_ms?: number | null
-          p95_ms?: number | null
-          p99_ms?: number | null
-          p999_ms?: number | null
-          request_count?: number
-          route?: string | null
-          saturation_pct?: number | null
-          service_slug: string
-          updated_at?: string
-          utilization_pct?: number | null
-        }
-        Update: {
-          active_requests?: number | null
-          bucket_start?: string
-          client_error_count?: number
-          created_at?: string
-          duration_max_ms?: number
-          duration_sum_ms?: number
-          environment?: string
-          error_count?: number
-          extra?: Json
-          granularity?: string
-          id?: string
-          p50_ms?: number | null
-          p75_ms?: number | null
-          p90_ms?: number | null
-          p95_ms?: number | null
-          p99_ms?: number | null
-          p999_ms?: number | null
-          request_count?: number
-          route?: string | null
-          saturation_pct?: number | null
-          service_slug?: string
-          updated_at?: string
-          utilization_pct?: number | null
-        }
-        Relationships: []
-      }
-      mon_queues: {
-        Row: {
-          active_count: number
-          completed_count: number
-          congested: boolean
-          created_at: string
-          dead_letter_count: number
-          depth: number
-          depth_critical_threshold: number
-          depth_warn_threshold: number
-          environment: string
-          failed_count: number
-          id: string
-          name: string
-          oldest_waiting_seconds: number | null
-          processing_latency_ms: number | null
-          retry_count: number
-          sampled_at: string
-          service_slug: string | null
-          slug: string
-          source_table: string | null
-          stalled_count: number
-          throughput_per_min: number | null
-          updated_at: string
-          waiting_count: number
-          worker_count: number
-        }
-        Insert: {
-          active_count?: number
-          completed_count?: number
-          congested?: boolean
-          created_at?: string
-          dead_letter_count?: number
-          depth?: number
-          depth_critical_threshold?: number
-          depth_warn_threshold?: number
-          environment?: string
-          failed_count?: number
-          id?: string
-          name: string
-          oldest_waiting_seconds?: number | null
-          processing_latency_ms?: number | null
-          retry_count?: number
-          sampled_at?: string
-          service_slug?: string | null
-          slug: string
-          source_table?: string | null
-          stalled_count?: number
-          throughput_per_min?: number | null
-          updated_at?: string
-          waiting_count?: number
-          worker_count?: number
-        }
-        Update: {
-          active_count?: number
-          completed_count?: number
-          congested?: boolean
-          created_at?: string
-          dead_letter_count?: number
-          depth?: number
-          depth_critical_threshold?: number
-          depth_warn_threshold?: number
-          environment?: string
-          failed_count?: number
-          id?: string
-          name?: string
-          oldest_waiting_seconds?: number | null
-          processing_latency_ms?: number | null
-          retry_count?: number
-          sampled_at?: string
-          service_slug?: string | null
-          slug?: string
-          source_table?: string | null
-          stalled_count?: number
-          throughput_per_min?: number | null
-          updated_at?: string
-          waiting_count?: number
-          worker_count?: number
-        }
-        Relationships: []
-      }
       mon_sampling_policies: {
         Row: {
           created_at: string
@@ -12207,65 +10506,6 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
-      }
-      mon_service_health: {
-        Row: {
-          checked_at: string
-          consecutive_failures: number
-          created_at: string
-          dependency_health: Json
-          environment: string
-          id: string
-          last_failure_at: string | null
-          last_success_at: string | null
-          latency_ms: number | null
-          message: string | null
-          service_id: string
-          status: string
-          updated_at: string
-          version: string | null
-        }
-        Insert: {
-          checked_at?: string
-          consecutive_failures?: number
-          created_at?: string
-          dependency_health?: Json
-          environment?: string
-          id?: string
-          last_failure_at?: string | null
-          last_success_at?: string | null
-          latency_ms?: number | null
-          message?: string | null
-          service_id: string
-          status?: string
-          updated_at?: string
-          version?: string | null
-        }
-        Update: {
-          checked_at?: string
-          consecutive_failures?: number
-          created_at?: string
-          dependency_health?: Json
-          environment?: string
-          id?: string
-          last_failure_at?: string | null
-          last_success_at?: string | null
-          latency_ms?: number | null
-          message?: string | null
-          service_id?: string
-          status?: string
-          updated_at?: string
-          version?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mon_service_health_service_id_fkey"
-            columns: ["service_id"]
-            isOneToOne: false
-            referencedRelation: "mon_services"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       mon_services: {
         Row: {
@@ -12444,75 +10684,6 @@ export type Database = {
         }
         Relationships: []
       }
-      mon_workers: {
-        Row: {
-          anomalies: string[]
-          avg_job_duration_ms: number | null
-          cpu_pct: number | null
-          created_at: string
-          environment: string
-          id: string
-          jobs_failed: number
-          jobs_processed: number
-          last_heartbeat_at: string | null
-          max_job_duration_ms: number | null
-          memory_mb: number | null
-          metadata: Json
-          name: string
-          queue_slug: string | null
-          restart_count: number
-          service_slug: string | null
-          status: string
-          updated_at: string
-          utilization_pct: number | null
-          worker_key: string
-        }
-        Insert: {
-          anomalies?: string[]
-          avg_job_duration_ms?: number | null
-          cpu_pct?: number | null
-          created_at?: string
-          environment?: string
-          id?: string
-          jobs_failed?: number
-          jobs_processed?: number
-          last_heartbeat_at?: string | null
-          max_job_duration_ms?: number | null
-          memory_mb?: number | null
-          metadata?: Json
-          name: string
-          queue_slug?: string | null
-          restart_count?: number
-          service_slug?: string | null
-          status?: string
-          updated_at?: string
-          utilization_pct?: number | null
-          worker_key: string
-        }
-        Update: {
-          anomalies?: string[]
-          avg_job_duration_ms?: number | null
-          cpu_pct?: number | null
-          created_at?: string
-          environment?: string
-          id?: string
-          jobs_failed?: number
-          jobs_processed?: number
-          last_heartbeat_at?: string | null
-          max_job_duration_ms?: number | null
-          memory_mb?: number | null
-          metadata?: Json
-          name?: string
-          queue_slug?: string | null
-          restart_count?: number
-          service_slug?: string | null
-          status?: string
-          updated_at?: string
-          utilization_pct?: number | null
-          worker_key?: string
-        }
-        Relationships: []
-      }
       newsletter_subscribers: {
         Row: {
           confirm_token: string
@@ -12645,54 +10816,6 @@ export type Database = {
           user_id?: string
           window_end?: string
           window_start?: string
-        }
-        Relationships: []
-      }
-      notif_campaigns: {
-        Row: {
-          audience: Json
-          category: string
-          channel: Database["public"]["Enums"]["notif_channel"]
-          created_at: string
-          created_by: string | null
-          id: string
-          name: string
-          scheduled_for: string | null
-          sent_count: number
-          status: Database["public"]["Enums"]["notif_lifecycle"]
-          template_slug: string
-          tenant_id: string | null
-          updated_at: string
-        }
-        Insert: {
-          audience?: Json
-          category?: string
-          channel?: Database["public"]["Enums"]["notif_channel"]
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          name: string
-          scheduled_for?: string | null
-          sent_count?: number
-          status?: Database["public"]["Enums"]["notif_lifecycle"]
-          template_slug: string
-          tenant_id?: string | null
-          updated_at?: string
-        }
-        Update: {
-          audience?: Json
-          category?: string
-          channel?: Database["public"]["Enums"]["notif_channel"]
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          name?: string
-          scheduled_for?: string | null
-          sent_count?: number
-          status?: Database["public"]["Enums"]["notif_lifecycle"]
-          template_slug?: string
-          tenant_id?: string | null
-          updated_at?: string
         }
         Relationships: []
       }
@@ -12898,54 +11021,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
-      }
-      notif_devices: {
-        Row: {
-          app_version: string | null
-          browser: string | null
-          created_at: string
-          endpoint: string | null
-          expires_at: string | null
-          id: string
-          keys: Json | null
-          last_seen_at: string
-          platform: string
-          revoked_at: string | null
-          token: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          app_version?: string | null
-          browser?: string | null
-          created_at?: string
-          endpoint?: string | null
-          expires_at?: string | null
-          id?: string
-          keys?: Json | null
-          last_seen_at?: string
-          platform: string
-          revoked_at?: string | null
-          token: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          app_version?: string | null
-          browser?: string | null
-          created_at?: string
-          endpoint?: string | null
-          expires_at?: string | null
-          id?: string
-          keys?: Json | null
-          last_seen_at?: string
-          platform?: string
-          revoked_at?: string | null
-          token?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
       }
       notif_inbox: {
         Row: {
@@ -14319,41 +12394,6 @@ export type Database = {
         }
         Relationships: []
       }
-      oncall_shifts: {
-        Row: {
-          created_at: string
-          ends_at: string
-          id: string
-          rotation_id: string
-          starts_at: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          ends_at: string
-          id?: string
-          rotation_id: string
-          starts_at: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          ends_at?: string
-          id?: string
-          rotation_id?: string
-          starts_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "oncall_shifts_rotation_id_fkey"
-            columns: ["rotation_id"]
-            isOneToOne: false
-            referencedRelation: "oncall_rotations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       org_memberships: {
         Row: {
           accepted_at: string | null
@@ -14571,147 +12611,6 @@ export type Database = {
             columns: ["provider_id"]
             isOneToOne: false
             referencedRelation: "pay_providers"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      pay_fees: {
-        Row: {
-          amount_minor: number
-          created_at: string
-          currency: string
-          description: string | null
-          fee_type: string
-          fixed_minor: number | null
-          id: string
-          payment_id: string | null
-          provider_id: string
-          rate_bps: number | null
-          settlement_id: string | null
-          tax_on_fee_minor: number
-          transaction_id: string | null
-        }
-        Insert: {
-          amount_minor: number
-          created_at?: string
-          currency: string
-          description?: string | null
-          fee_type: string
-          fixed_minor?: number | null
-          id?: string
-          payment_id?: string | null
-          provider_id: string
-          rate_bps?: number | null
-          settlement_id?: string | null
-          tax_on_fee_minor?: number
-          transaction_id?: string | null
-        }
-        Update: {
-          amount_minor?: number
-          created_at?: string
-          currency?: string
-          description?: string | null
-          fee_type?: string
-          fixed_minor?: number | null
-          id?: string
-          payment_id?: string | null
-          provider_id?: string
-          rate_bps?: number | null
-          settlement_id?: string | null
-          tax_on_fee_minor?: number
-          transaction_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "pay_fees_payment_id_fkey"
-            columns: ["payment_id"]
-            isOneToOne: false
-            referencedRelation: "pay_payments"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pay_fees_provider_id_fkey"
-            columns: ["provider_id"]
-            isOneToOne: false
-            referencedRelation: "pay_providers"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pay_fees_settlement_id_fkey"
-            columns: ["settlement_id"]
-            isOneToOne: false
-            referencedRelation: "pay_settlements"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pay_fees_transaction_id_fkey"
-            columns: ["transaction_id"]
-            isOneToOne: false
-            referencedRelation: "pay_transactions"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      pay_fraud_actions: {
-        Row: {
-          action: Database["public"]["Enums"]["pay_fraud_action"]
-          actor_id: string | null
-          assessment_id: string | null
-          automated: boolean
-          context: Json
-          created_at: string
-          id: string
-          org_id: string | null
-          payment_id: string | null
-          reason: string
-          subject_user_id: string | null
-        }
-        Insert: {
-          action: Database["public"]["Enums"]["pay_fraud_action"]
-          actor_id?: string | null
-          assessment_id?: string | null
-          automated?: boolean
-          context?: Json
-          created_at?: string
-          id?: string
-          org_id?: string | null
-          payment_id?: string | null
-          reason: string
-          subject_user_id?: string | null
-        }
-        Update: {
-          action?: Database["public"]["Enums"]["pay_fraud_action"]
-          actor_id?: string | null
-          assessment_id?: string | null
-          automated?: boolean
-          context?: Json
-          created_at?: string
-          id?: string
-          org_id?: string | null
-          payment_id?: string | null
-          reason?: string
-          subject_user_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "pay_fraud_actions_assessment_id_fkey"
-            columns: ["assessment_id"]
-            isOneToOne: false
-            referencedRelation: "pay_fraud_assessments"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pay_fraud_actions_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "orgs"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pay_fraud_actions_payment_id_fkey"
-            columns: ["payment_id"]
-            isOneToOne: false
-            referencedRelation: "pay_payments"
             referencedColumns: ["id"]
           },
         ]
@@ -15563,95 +13462,6 @@ export type Database = {
         }
         Relationships: []
       }
-      pay_reconciliation_items: {
-        Row: {
-          actual: Json | null
-          created_at: string
-          currency: string | null
-          delta_minor: number | null
-          expected: Json | null
-          external_reference: string | null
-          id: string
-          mismatch_type: string
-          payment_id: string | null
-          provider_id: string | null
-          resolution_note: string | null
-          resolved: boolean
-          resolved_at: string | null
-          resolved_by: string | null
-          run_id: string
-          severity: Database["public"]["Enums"]["pay_recon_severity"]
-          transaction_id: string | null
-        }
-        Insert: {
-          actual?: Json | null
-          created_at?: string
-          currency?: string | null
-          delta_minor?: number | null
-          expected?: Json | null
-          external_reference?: string | null
-          id?: string
-          mismatch_type: string
-          payment_id?: string | null
-          provider_id?: string | null
-          resolution_note?: string | null
-          resolved?: boolean
-          resolved_at?: string | null
-          resolved_by?: string | null
-          run_id: string
-          severity?: Database["public"]["Enums"]["pay_recon_severity"]
-          transaction_id?: string | null
-        }
-        Update: {
-          actual?: Json | null
-          created_at?: string
-          currency?: string | null
-          delta_minor?: number | null
-          expected?: Json | null
-          external_reference?: string | null
-          id?: string
-          mismatch_type?: string
-          payment_id?: string | null
-          provider_id?: string | null
-          resolution_note?: string | null
-          resolved?: boolean
-          resolved_at?: string | null
-          resolved_by?: string | null
-          run_id?: string
-          severity?: Database["public"]["Enums"]["pay_recon_severity"]
-          transaction_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "pay_reconciliation_items_payment_id_fkey"
-            columns: ["payment_id"]
-            isOneToOne: false
-            referencedRelation: "pay_payments"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pay_reconciliation_items_provider_id_fkey"
-            columns: ["provider_id"]
-            isOneToOne: false
-            referencedRelation: "pay_providers"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pay_reconciliation_items_run_id_fkey"
-            columns: ["run_id"]
-            isOneToOne: false
-            referencedRelation: "pay_reconciliation_runs"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pay_reconciliation_items_transaction_id_fkey"
-            columns: ["transaction_id"]
-            isOneToOne: false
-            referencedRelation: "pay_transactions"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       pay_reconciliation_runs: {
         Row: {
           created_at: string
@@ -16218,89 +14028,6 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
-      }
-      platform_config_audit_log: {
-        Row: {
-          action: string
-          actor_id: string | null
-          after: Json | null
-          before: Json | null
-          created_at: string
-          entity_id: string
-          entity_type: string
-          id: string
-          reason: string | null
-        }
-        Insert: {
-          action: string
-          actor_id?: string | null
-          after?: Json | null
-          before?: Json | null
-          created_at?: string
-          entity_id: string
-          entity_type: string
-          id?: string
-          reason?: string | null
-        }
-        Update: {
-          action?: string
-          actor_id?: string | null
-          after?: Json | null
-          before?: Json | null
-          created_at?: string
-          entity_id?: string
-          entity_type?: string
-          id?: string
-          reason?: string | null
-        }
-        Relationships: []
-      }
-      postmortems: {
-        Row: {
-          action_items: Json
-          authored_by: string | null
-          created_at: string
-          id: string
-          incident_id: string
-          published: boolean
-          root_cause: string | null
-          summary: string
-          timeline: string | null
-          updated_at: string
-        }
-        Insert: {
-          action_items?: Json
-          authored_by?: string | null
-          created_at?: string
-          id?: string
-          incident_id: string
-          published?: boolean
-          root_cause?: string | null
-          summary: string
-          timeline?: string | null
-          updated_at?: string
-        }
-        Update: {
-          action_items?: Json
-          authored_by?: string | null
-          created_at?: string
-          id?: string
-          incident_id?: string
-          published?: boolean
-          root_cause?: string | null
-          summary?: string
-          timeline?: string | null
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "postmortems_incident_id_fkey"
-            columns: ["incident_id"]
-            isOneToOne: true
-            referencedRelation: "incidents"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       profiles: {
         Row: {
@@ -17584,36 +15311,6 @@ export type Database = {
         }
         Relationships: []
       }
-      seo_canonicals: {
-        Row: {
-          canonical_path: string
-          created_at: string
-          id: string
-          path: string
-          reason: string | null
-          tenant_id: string | null
-          updated_at: string
-        }
-        Insert: {
-          canonical_path: string
-          created_at?: string
-          id?: string
-          path: string
-          reason?: string | null
-          tenant_id?: string | null
-          updated_at?: string
-        }
-        Update: {
-          canonical_path?: string
-          created_at?: string
-          id?: string
-          path?: string
-          reason?: string | null
-          tenant_id?: string | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
       seo_content_chunks: {
         Row: {
           canonical_url: string | null
@@ -17811,96 +15508,6 @@ export type Database = {
           tenant_id?: string | null
           updated_at?: string
           url?: string | null
-        }
-        Relationships: []
-      }
-      seo_entity_relations: {
-        Row: {
-          created_at: string
-          from_entity: string
-          id: string
-          properties: Json
-          relation: string
-          tenant_id: string | null
-          to_entity: string
-          weight: number
-        }
-        Insert: {
-          created_at?: string
-          from_entity: string
-          id?: string
-          properties?: Json
-          relation: string
-          tenant_id?: string | null
-          to_entity: string
-          weight?: number
-        }
-        Update: {
-          created_at?: string
-          from_entity?: string
-          id?: string
-          properties?: Json
-          relation?: string
-          tenant_id?: string | null
-          to_entity?: string
-          weight?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "seo_entity_relations_from_entity_fkey"
-            columns: ["from_entity"]
-            isOneToOne: false
-            referencedRelation: "seo_entities"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "seo_entity_relations_to_entity_fkey"
-            columns: ["to_entity"]
-            isOneToOne: false
-            referencedRelation: "seo_entities"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      seo_internal_links: {
-        Row: {
-          anchor: string
-          created_at: string
-          from_path: string
-          id: string
-          is_auto: boolean
-          is_published: boolean
-          kind: string
-          score: number
-          tenant_id: string | null
-          to_path: string
-          updated_at: string
-        }
-        Insert: {
-          anchor: string
-          created_at?: string
-          from_path: string
-          id?: string
-          is_auto?: boolean
-          is_published?: boolean
-          kind?: string
-          score?: number
-          tenant_id?: string | null
-          to_path: string
-          updated_at?: string
-        }
-        Update: {
-          anchor?: string
-          created_at?: string
-          from_path?: string
-          id?: string
-          is_auto?: boolean
-          is_published?: boolean
-          kind?: string
-          score?: number
-          tenant_id?: string | null
-          to_path?: string
-          updated_at?: string
         }
         Relationships: []
       }
@@ -18119,42 +15726,6 @@ export type Database = {
           updated_at?: string
           user_agent?: string
           value?: string
-        }
-        Relationships: []
-      }
-      seo_sitemap_partitions: {
-        Row: {
-          content_type: string | null
-          generated_at: string
-          id: string
-          lastmod: string | null
-          name: string
-          part_index: number
-          tenant_id: string | null
-          url_count: number
-          xml: string | null
-        }
-        Insert: {
-          content_type?: string | null
-          generated_at?: string
-          id?: string
-          lastmod?: string | null
-          name: string
-          part_index?: number
-          tenant_id?: string | null
-          url_count?: number
-          xml?: string | null
-        }
-        Update: {
-          content_type?: string | null
-          generated_at?: string
-          id?: string
-          lastmod?: string | null
-          name?: string
-          part_index?: number
-          tenant_id?: string | null
-          url_count?: number
-          xml?: string | null
         }
         Relationships: []
       }
@@ -19222,42 +16793,6 @@ export type Database = {
           },
         ]
       }
-      tool_categories: {
-        Row: {
-          category_id: string
-          created_at: string
-          is_primary: boolean
-          tool_id: string
-        }
-        Insert: {
-          category_id: string
-          created_at?: string
-          is_primary?: boolean
-          tool_id: string
-        }
-        Update: {
-          category_id?: string
-          created_at?: string
-          is_primary?: boolean
-          tool_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tool_categories_category_id_fkey"
-            columns: ["category_id"]
-            isOneToOne: false
-            referencedRelation: "categories"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tool_categories_tool_id_fkey"
-            columns: ["tool_id"]
-            isOneToOne: false
-            referencedRelation: "tools"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       tool_content: {
         Row: {
           created_at: string
@@ -19566,44 +17101,6 @@ export type Database = {
           },
         ]
       }
-      tool_faqs: {
-        Row: {
-          answer: string
-          created_at: string
-          id: string
-          question: string
-          sort_order: number
-          tool_id: string
-          updated_at: string
-        }
-        Insert: {
-          answer: string
-          created_at?: string
-          id?: string
-          question: string
-          sort_order?: number
-          tool_id: string
-          updated_at?: string
-        }
-        Update: {
-          answer?: string
-          created_at?: string
-          id?: string
-          question?: string
-          sort_order?: number
-          tool_id?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tool_faqs_tool_id_fkey"
-            columns: ["tool_id"]
-            isOneToOne: false
-            referencedRelation: "tools"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       tool_feature_flags: {
         Row: {
           created_at: string
@@ -19859,113 +17356,6 @@ export type Database = {
           },
         ]
       }
-      tool_related: {
-        Row: {
-          created_at: string
-          id: string
-          related_tool_id: string
-          sort_order: number
-          tool_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          related_tool_id: string
-          sort_order?: number
-          tool_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          related_tool_id?: string
-          sort_order?: number
-          tool_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tool_related_related_tool_id_fkey"
-            columns: ["related_tool_id"]
-            isOneToOne: false
-            referencedRelation: "tools"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tool_related_tool_id_fkey"
-            columns: ["tool_id"]
-            isOneToOne: false
-            referencedRelation: "tools"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      tool_screenshots: {
-        Row: {
-          alt: string | null
-          created_at: string
-          id: string
-          sort_order: number
-          tool_id: string
-          url: string
-        }
-        Insert: {
-          alt?: string | null
-          created_at?: string
-          id?: string
-          sort_order?: number
-          tool_id: string
-          url: string
-        }
-        Update: {
-          alt?: string | null
-          created_at?: string
-          id?: string
-          sort_order?: number
-          tool_id?: string
-          url?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tool_screenshots_tool_id_fkey"
-            columns: ["tool_id"]
-            isOneToOne: false
-            referencedRelation: "tools"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      tool_tags: {
-        Row: {
-          created_at: string
-          tag_id: string
-          tool_id: string
-        }
-        Insert: {
-          created_at?: string
-          tag_id: string
-          tool_id: string
-        }
-        Update: {
-          created_at?: string
-          tag_id?: string
-          tool_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tool_tags_tag_id_fkey"
-            columns: ["tag_id"]
-            isOneToOne: false
-            referencedRelation: "tags"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tool_tags_tool_id_fkey"
-            columns: ["tool_id"]
-            isOneToOne: false
-            referencedRelation: "tools"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       tool_usage_stats: {
         Row: {
           day: string
@@ -19989,50 +17379,6 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
-      }
-      tool_versions: {
-        Row: {
-          author_id: string | null
-          changelog: string | null
-          created_at: string
-          deprecated_at: string | null
-          id: string
-          is_published: boolean
-          released_at: string | null
-          tool_id: string
-          version: string
-        }
-        Insert: {
-          author_id?: string | null
-          changelog?: string | null
-          created_at?: string
-          deprecated_at?: string | null
-          id?: string
-          is_published?: boolean
-          released_at?: string | null
-          tool_id: string
-          version: string
-        }
-        Update: {
-          author_id?: string | null
-          changelog?: string | null
-          created_at?: string
-          deprecated_at?: string | null
-          id?: string
-          is_published?: boolean
-          released_at?: string | null
-          tool_id?: string
-          version?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tool_versions_tool_id_fkey"
-            columns: ["tool_id"]
-            isOneToOne: false
-            referencedRelation: "tools"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       tools: {
         Row: {

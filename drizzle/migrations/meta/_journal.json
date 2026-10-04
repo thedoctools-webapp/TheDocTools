@@ -71,6 +71,13 @@
       "when": 1790144678487,
       "tag": "0009_roadmap_mfa_recovery_trusted_devices",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1791142709744,
+      "tag": "0010_drop_unused_empty_tables",
+      "breakpoints": true
     }
   ]
 }
