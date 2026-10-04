@@ -22,7 +22,7 @@
 - [x] CSP allows Google Fonts for the font-pairing tool; all 381 routes render clean.
 - [ ] Pricing/auth/account surface polish pass.
 - [ ] E2E tests for tool CRUD, screenshot upload, import, catalog rendering.
-- [ ] Drop 73 unused empty tables via SQL editor (/mnt/documents/cleanup-empty-tables.sql).
+- [x] Dropped 56 unused empty tables; 17 kept on purpose (still wired into database functions, views or the SEO redirects page)
 
 ## Enterprise improvement plan (approved 2026-09-20)
 - [x] Phase 1 | Navigation: All Tools + Canvas in desktop header; mobile/mega menus deep-link to /tools?cat=
