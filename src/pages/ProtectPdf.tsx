@@ -10,11 +10,28 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import BatchModeTabs, { type BatchMode } from "@/components/tool/BatchModeTabs";
+import { BatchRunner } from "@/components/tool/BatchRunner";
+
+const tagBytes = async (bytes: Uint8Array, fileName: string) => {
+  const srcDoc = await PDFDocument.load(bytes);
+  const newDoc = await PDFDocument.create();
+  const pages = await newDoc.copyPages(srcDoc, srcDoc.getPageIndices());
+  pages.forEach((p) => newDoc.addPage(p));
+  newDoc.setTitle(srcDoc.getTitle() || fileName.replace(/\.pdf$/i, ""));
+  newDoc.setAuthor(srcDoc.getAuthor() || "");
+  newDoc.setSubject("Password-protected document (metadata tag only)");
+  newDoc.setKeywords(["protected"]);
+  newDoc.setCreator("PDF Tools");
+  newDoc.setProducer("pdf-lib");
+  return await newDoc.save();
+};
 
 type Stage = "upload" | "options" | "processing" | "done";
 
 const ProtectPdf = () => {
   const { run } = useToolRun("protect-pdf");
+  const [mode, setMode] = useState<BatchMode>("single");
   const [file, setFile] = useState<File | null>(null);
   const [stage, setStage] = useState<Stage>("upload");
   const [password, setPassword] = useState("");
@@ -33,20 +50,9 @@ const ProtectPdf = () => {
     const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       setProgress(40);
-      const srcDoc = await PDFDocument.load(bytes);
-      const newDoc = await PDFDocument.create();
-      const pages = await newDoc.copyPages(srcDoc, srcDoc.getPageIndices());
-      pages.forEach((p) => newDoc.addPage(p));
-      setProgress(70);
-
-      newDoc.setTitle(srcDoc.getTitle() || file.name.replace(".pdf", ""));
-      newDoc.setAuthor(srcDoc.getAuthor() || "");
-      newDoc.setSubject("Password-protected document (metadata tag only)");
-      newDoc.setKeywords(["protected"]);
-      newDoc.setCreator("PDF Tools");
-      newDoc.setProducer("pdf-lib");
-
-      return await newDoc.save();
+      const r = await tagBytes(bytes, file.name);
+      setProgress(90);
+      return r;
     }, { bytesIn: file.size, errorToast: "Failed to process the PDF" });
 
     if (out) {
@@ -63,7 +69,31 @@ const ProtectPdf = () => {
   };
 
   return (
-    <ToolPageShell title="Protect PDF" description="Add metadata password tag to your PDF" icon={Lock} colorClass="bg-role-document">
+    <ToolPageShell title="Protect PDF" description="Add metadata password tag to your PDF" icon={Lock} colorClass="bg-role-document" specs={{ input: "PDF", output: "PDF", batch: "50 files" }}>
+      {(stage === "upload" || mode === "batch") && <BatchModeTabs mode={mode} onChange={setMode} />}
+      {mode === "batch" ? (
+        <div className="space-y-6">
+          <div className="flex gap-3 rounded-xl border border-warning-border bg-warning-subtle p-4">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-warning mt-0.5" aria-hidden="true" />
+            <p className="text-xs text-muted-foreground">Browser limitation: files are tagged in their details, <strong>not cryptographically encrypted</strong>.</p>
+          </div>
+          <div className="rounded-xl border bg-card p-6 space-y-2">
+            <Label htmlFor="batch-pw">Password reference</Label>
+            <Input id="batch-pw" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password reference" />
+          </div>
+          {password ? (
+            <BatchRunner
+              accept=".pdf,application/pdf"
+              zipName="tagged-pdfs"
+              itemLabel="PDFs"
+              label="Drop your PDFs here"
+              process={async (f) => ({ name: `tagged_${f.name}`, data: await tagBytes(new Uint8Array(await f.arrayBuffer()), f.name) })}
+            />
+          ) : (
+            <p className="text-sm text-muted-foreground">Enter a password reference to continue.</p>
+          )}
+        </div>
+      ) : (<>
       {stage === "upload" && (
         <FileUploadZone accept=".pdf" onFilesSelected={handleFileSelected} label="Drop your PDF file here" />
       )}
@@ -104,6 +134,7 @@ const ProtectPdf = () => {
           <DownloadResult fileData={result} fileName={`tagged_${file?.name}`} onReset={handleReset} />
         </div>
       )}
+      </>)}
     </ToolPageShell>
   );
 };

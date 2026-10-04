@@ -42,7 +42,7 @@
   - [ ] Extend specs from 35 to the top 60 tools
 - [x] Phase 3a | Retired 27 novelty tools (redirect /old-slug -> /tools, archived in catalog, 354 tools live)
 - [x] Phase 3b | Look-alike tools share one engine + on-page mode switch (image compressors, Base64/Base58/URL/HTML encode-decode, MD5/SHA hashes); every address kept for search traffic
-- [ ] Phase 4 | Batch mode (multi-file + ZIP) in the shared PDF/image engines
+- [x] Phase 4 | Batch mode (multi-file + ZIP): Rotate, Watermark, Page numbers, Protect, Unlock PDF (Compress PDF and image tools already batch)
 - [ ] Phase 5 | High-demand additions (waves A-D)
 - [ ] Phase 6 | Device polish pass across all tool pages
 - [ ] Phase 7 | Trust and performance (limits, cancel, lazy engines)
@@ -90,4 +90,5 @@
 - [x] Mobile | All Tools filter panel, bottom bar
 - [x] Preload a tool when its card is tapped/hovered
 - [ ] Top-40 page speed run on the live site after publishing
-- [ ] Merge duplicate tools, PDF batch mode, new tools
+- [x] Merge duplicate tools, PDF batch mode
+- [ ] New tools (waves A-C)
