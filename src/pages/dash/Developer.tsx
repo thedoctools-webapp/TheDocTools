@@ -1,5 +1,6 @@
 // Real developer portal: your API keys with usage, plus key creation and
 // revocation. The full key is shown once at creation and never stored in clear.
+import WebhookDeliveries from "@/components/dash/WebhookDeliveries";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { KeyRound, Copy, Ban } from "lucide-react";
@@ -157,6 +158,7 @@ const Developer = () => {
           </p>
         </Panel>
       </div>
+      <WebhookDeliveries />
     </>
   );
 };
