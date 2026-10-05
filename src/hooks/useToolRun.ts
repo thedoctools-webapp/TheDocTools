@@ -2,6 +2,7 @@ import { useCallback, useRef } from "react";
 import { toast } from "sonner";
 import { useToolTelemetry } from "@/hooks/useToolTelemetry";
 import { logger } from "@/lib/logger";
+import { beginToolRun, endToolRun, ToolCancelledError } from "@/lib/toolCancel";
 
 interface RunOptions {
   bytesIn?: number;
@@ -64,6 +65,8 @@ export const useToolRun = (toolName: string) => {
           : undefined,
       });
       return undefined;
+    } finally {
+      endToolRun();
     }
   }, [toolName, telemetry]);
 
