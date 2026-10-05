@@ -101,4 +101,4 @@
 - [ ] Admin page tests (user signs in with own 2FA code)
 
 - [x] Phase 4 Support: ticket detail (conversation, reply, internal note, AI draft, status), search, Closed filter
-- [ ] Phase 4: Growth funnel/top searches, Developer webhook logs, Team invites polish
+- [x] Phase 4: Growth top + no-result searches, Developer webhook deliveries; Team already has members, invites and seats
