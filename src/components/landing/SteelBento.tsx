@@ -175,7 +175,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
                     setOpen(true);
                     setIdx(-1);
                   }}
-                  className="steel-chip px-3 py-1.5 text-xs font-medium"
+                  className="steel-chip min-h-[40px] px-3 py-2 text-xs font-medium sm:min-h-0 sm:py-1.5"
                 >
                   {tag}
                 </button>
@@ -219,7 +219,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
         <motion.div {...reveal(0.15)} className="steel-bay flex flex-col p-8 md:col-span-6">
           <div className="mb-6 flex items-center justify-between">
             <h2 className="font-display text-lg font-bold text-foreground">Popular today</h2>
-            <Link to="/tools" className="text-xs uppercase tracking-wide text-muted-foreground hover:text-foreground">
+            <Link to="/tools" className="inline-flex min-h-[44px] items-center px-2 text-xs uppercase tracking-wide text-muted-foreground hover:text-foreground">
               View all
             </Link>
           </div>
@@ -265,7 +265,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
             </div>
             <Link
               to="/tools"
-              className="mt-8 inline-flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-foreground"
+              className="mt-8 inline-flex min-h-[44px] items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-foreground"
             >
               Browse all tools
               <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />

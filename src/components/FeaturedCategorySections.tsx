@@ -52,7 +52,7 @@ const FeaturedCategorySections = () => (
               </div>
               <Link
                 to={`/#tools`}
-                className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
               >
                 View all <ArrowRight className="h-3.5 w-3.5" />
               </Link>
