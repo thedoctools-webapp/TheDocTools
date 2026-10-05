@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 const DEVICE_KEY = "dt_device_id";
+const DEVICE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 export async function sha256Hex(value: string) {
   const bytes = new TextEncoder().encode(value);
@@ -54,8 +55,28 @@ export const RecoveryCodes = ({ userId }: { userId: string }) => {
     void refresh();
   }, [refresh]);
 
+  const [otp, setOtp] = useState("");
+
   const generate = async () => {
+    if (!/^\d{6}$/.test(otp)) {
+      toast.error("Enter the 6-digit code from your authenticator app first.");
+      return;
+    }
     setBusy(true);
+    const { data: f } = await supabase.auth.mfa.listFactors();
+    const factor = f?.totp?.find((x) => x.status === "verified");
+    if (!factor) {
+      setBusy(false);
+      toast.error("Turn on two-factor before creating recovery codes.");
+      return;
+    }
+    const { error: vErr } = await supabase.auth.mfa.challengeAndVerify({ factorId: factor.id, code: otp });
+    if (vErr) {
+      setBusy(false);
+      toast.error("That code did not match. Try the newest one.");
+      return;
+    }
+    setOtp("");
     const fresh = Array.from({ length: 10 }, randomCode);
     const hashes = await Promise.all(fresh.map((c) => sha256Hex(c)));
     await supabase.from("mfa_recovery_codes").delete().eq("user_id", userId);
@@ -94,7 +115,18 @@ export const RecoveryCodes = ({ userId }: { userId: string }) => {
         One-time codes that get you back in if you lose your authenticator app. Each code works
         once. {remaining === null ? "" : `${remaining} unused right now.`}
       </p>
-      <div className="mt-4 flex flex-wrap gap-3">
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <label htmlFor="recovery-otp" className="sr-only">6-digit code from your authenticator app</label>
+        <Input
+          id="recovery-otp"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={6}
+          value={otp}
+          onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+          placeholder="6-digit code"
+          className="h-10 w-36 font-mono"
+        />
         <Button onClick={generate} disabled={busy}>
           {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           {remaining ? "Replace codes" : "Create codes"}
@@ -138,7 +170,13 @@ export const TrustedDevices = ({ userId }: { userId: string }) => {
       .select("id, label, user_agent, last_seen_at, device_hash")
       .eq("user_id", userId)
       .order("last_seen_at", { ascending: false });
-    setDevices((data ?? []) as Device[]);
+    const cutoff = Date.now() - DEVICE_TTL_MS;
+    const all = (data ?? []) as Device[];
+    const expired = all.filter((d) => new Date(d.last_seen_at).getTime() < cutoff);
+    if (expired.length) {
+      await supabase.from("trusted_devices").delete().in("id", expired.map((d) => d.id));
+    }
+    setDevices(all.filter((d) => new Date(d.last_seen_at).getTime() >= cutoff));
   }, [userId]);
 
   useEffect(() => {
@@ -178,6 +216,13 @@ export const TrustedDevices = ({ userId }: { userId: string }) => {
     await refresh();
   };
 
+  const signOutEverywhere = async () => {
+    if (!window.confirm("Sign out on every device, including this one?")) return;
+    await supabase.from("trusted_devices").delete().eq("user_id", userId);
+    await supabase.auth.signOut({ scope: "global" });
+    window.location.assign("/login");
+  };
+
   const trusted = thisHash ? devices.some((d) => d.device_hash === thisHash) : false;
 
   return (
@@ -187,8 +232,11 @@ export const TrustedDevices = ({ userId }: { userId: string }) => {
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
         Devices you recognise. Remove anything you no longer use, and anything you do not
-        recognise at all.
+        recognise at all. Saved devices are forgotten after 30 days without use.
       </p>
+      <Button variant="outline" className="mt-3 min-h-[44px]" onClick={signOutEverywhere}>
+        Sign out everywhere
+      </Button>
 
       {!trusted && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
