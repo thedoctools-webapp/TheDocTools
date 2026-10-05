@@ -47,7 +47,7 @@ export const BrandMark = ({ className, glyphOnly, size = "md", to = "/" }: Brand
     <Link
       to={to}
       aria-label="DocTools home"
-      className={cn("group inline-flex items-center gap-2", className)}
+      className={cn("group inline-flex min-h-[44px] items-center gap-2", className)}
     >
       <BrandGlyph className={s.g} />
       {!glyphOnly && (
