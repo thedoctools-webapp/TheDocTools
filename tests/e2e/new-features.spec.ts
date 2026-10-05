@@ -16,7 +16,9 @@ async function threePagePdf() {
 }
 
 async function drawSignature(page: Page) {
-  const box = (await page.getByLabel("Signature drawing area").boundingBox())!;
+  const pad = page.getByLabel("Signature drawing area");
+  await pad.scrollIntoViewIfNeeded();
+  const box = (await pad.boundingBox())!;
   await page.mouse.move(box.x + 20, box.y + 40);
   await page.mouse.down();
   for (let i = 0; i < 8; i++) await page.mouse.move(box.x + 30 + i * 25, box.y + 50 + (i % 3) * 15);
