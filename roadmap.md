@@ -92,3 +92,9 @@
 - [ ] Top-40 page speed run on the live site after publishing
 - [x] Merge duplicate tools, PDF batch mode
 - [ ] New tools (waves A-C)
+
+- [x] New tools waves A-C: all exist; Image Upscaler added (/image-upscaler), tested
+- [ ] E-sign with multiple signers
+- [ ] Trust/speed: file size limits, cancel button, lazy heavy engines
+- [ ] 2FA hardening
+- [ ] Admin page tests (user signs in with own 2FA code)
