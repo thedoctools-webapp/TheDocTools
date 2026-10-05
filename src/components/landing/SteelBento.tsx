@@ -175,7 +175,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
                     setOpen(true);
                     setIdx(-1);
                   }}
-                  className="steel-chip px-3 py-1.5 text-xs font-medium"
+                  className="steel-chip min-h-[40px] px-3 py-2 text-xs font-medium sm:min-h-0 sm:py-1.5"
                 >
                   {tag}
                 </button>
