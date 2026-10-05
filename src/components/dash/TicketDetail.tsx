@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { aiGatewayGenerate } from "@/lib/aiGateway";
+import { aiGatewayGenerate } from "@/lib/ai/gateway";
 import { toast } from "sonner";
 
 export type TicketSummary = {
@@ -93,12 +93,13 @@ const TicketDetail = ({ ticket, onClose }: { ticket: TicketSummary | null; onClo
         .slice(-10)
         .map((m) => `${m.author_type}: ${m.body.slice(0, 800)}`)
         .join("\n");
-      const text = await aiGatewayGenerate({
+      const res = await aiGatewayGenerate({
+        metadata: { feature: "support_reply_draft" },
         system:
           "You are a friendly support agent for DocTools, a privacy-first online file tools site where files are processed in the browser and never uploaded. Write a short, clear reply to the customer (under 120 words). Plain text, no markdown, no em dashes.",
         prompt: `Subject: ${ticket.subject ?? "(none)"}\nConversation:\n${convo || "(no messages yet)"}\n\nWrite the next agent reply.`,
       });
-      setBody(String(text ?? "").trim()); setAiUsed(true); setInternal(false);
+      setBody((res.text ?? "").trim()); setAiUsed(true); setInternal(false);
     } catch (e) {
       toast.error("Could not draft a reply", { description: e instanceof Error ? e.message : String(e) });
     } finally {

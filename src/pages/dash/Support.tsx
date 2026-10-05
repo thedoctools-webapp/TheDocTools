@@ -11,6 +11,8 @@ import { PageHeading, Panel, EmptyState, prettySlug } from "./dashUi";
 import KpiCard from "@/components/app/KpiCard";
 import { LifeBuoy, AlarmClock, UserCheck, CheckCircle2 } from "lucide-react";
 import SupportTriage from "@/components/dash/SupportTriage";
+import TicketDetail, { type TicketSummary } from "@/components/dash/TicketDetail";
+import { Input } from "@/components/ui/input";
 
 type Ticket = {
   id: string;
@@ -36,7 +38,9 @@ const Support = () => {
   const { user } = useAuth();
   const { toast } = useToast();
   const qc = useQueryClient();
-  const [filter, setFilter] = useState<"open" | "mine" | "breached">("open");
+  const [filter, setFilter] = useState<"open" | "mine" | "breached" | "closed">("open");
+  const [search, setSearch] = useState("");
+  const [openTicket, setOpenTicket] = useState<TicketSummary | null>(null);
 
   const { data = [], isLoading } = useQuery({
     queryKey: ["dash-support-tickets"],
@@ -65,7 +69,12 @@ const Support = () => {
   );
   const unassigned = useMemo(() => open.filter((t) => !t.assignee_id), [open]);
 
-  const shown = filter === "mine" ? mine : filter === "breached" ? breached : open;
+  const closed = useMemo(() => data.filter((t) => CLOSED.includes(t.status_slug ?? "open")), [data]);
+  const base = filter === "mine" ? mine : filter === "breached" ? breached : filter === "closed" ? closed : open;
+  const q = search.trim().toLowerCase();
+  const shown = q
+    ? base.filter((t) => [t.subject, t.requester_email, t.tool_slug, String(t.reference ?? "")].some((v) => v?.toLowerCase().includes(q)))
+    : base;
 
   const update = useMutation({
     mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => {
@@ -103,20 +112,22 @@ const Support = () => {
       <Panel
         title="Queue"
         actions={
-          <div className="flex gap-1">
-            {(["open", "mine", "breached"] as const).map((f) => (
+          <div className="flex flex-wrap gap-1">
+            {(["open", "mine", "breached", "closed"] as const).map((f) => (
               <Button
                 key={f}
                 size="sm"
                 variant={filter === f ? "default" : "ghost"}
                 onClick={() => setFilter(f)}
               >
-                {f === "open" ? "All open" : f === "mine" ? "Mine" : "Past target"}
+                {f === "open" ? "All open" : f === "mine" ? "Mine" : f === "breached" ? "Past target" : "Closed"}
               </Button>
             ))}
           </div>
         }
       >
+        <label htmlFor="ticket-search" className="sr-only">Search tickets</label>
+        <Input id="ticket-search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search subject, email, tool or number" className="mb-3 min-h-[44px]" />
         {isLoading ? (
           <p className="text-sm text-muted-foreground">Loading tickets…</p>
         ) : shown.length === 0 ? (
@@ -146,6 +157,7 @@ const Support = () => {
                   </p>
                 </div>
                 <div className="flex gap-2">
+                  <Button size="sm" onClick={() => setOpenTicket(t)}>Open</Button>
                   {!t.assignee_id && user?.id && (
                     <Button
                       size="sm"
@@ -173,6 +185,10 @@ const Support = () => {
           </ul>
         )}
       </Panel>
+      <TicketDetail
+        ticket={openTicket ? data.find((t) => t.id === openTicket.id) ?? openTicket : null}
+        onClose={() => setOpenTicket(null)}
+      />
     </>
   );
 };
