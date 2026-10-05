@@ -220,7 +220,7 @@ export const TrustedDevices = ({ userId }: { userId: string }) => {
     if (!window.confirm("Sign out on every device, including this one?")) return;
     await supabase.from("trusted_devices").delete().eq("user_id", userId);
     await supabase.auth.signOut({ scope: "global" });
-    window.location.assign("/auth");
+    window.location.assign("/login");
   };
 
   const trusted = thisHash ? devices.some((d) => d.device_hash === thisHash) : false;

@@ -96,5 +96,6 @@
 - [x] New tools waves A-C: all exist; Image Upscaler added (/image-upscaler), tested
 - [x] E-sign with multiple signers (Sign PDF, up to 5, summary page + SHA-256), tested
 - [x] Trust/speed: shared Cancel button (all tools using the progress screen), size limits already enforced at upload; heavy engines already lazy per page
-- [ ] 2FA hardening
+- [x] 2FA hardening: fresh code before recovery codes, 5/hour recovery limit, 30-day device expiry, sign out everywhere
+- [ ] 2FA: email alerts on recovery use / new device; passkeys
 - [ ] Admin page tests (user signs in with own 2FA code)
