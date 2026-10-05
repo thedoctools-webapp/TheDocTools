@@ -40,6 +40,28 @@ Deno.serve(async (req) => {
     }
 
     const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    // At most 5 wrong recovery codes per account per hour.
+    const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { count: recentFails } = await admin
+      .from("audit_logs")
+      .select("id", { count: "exact", head: true })
+      .eq("actor_id", user.id)
+      .eq("action", "auth.recovery_code.rejected")
+      .gte("created_at", since);
+    if ((recentFails ?? 0) >= 5) {
+      await admin.from("audit_logs").insert({
+        actor_id: user.id,
+        action: "auth.recovery_code.rate_limited",
+        entity_type: "user",
+        entity_id: user.id,
+      });
+      return Response.json(
+        { error: "Too many wrong codes. Try again in an hour." },
+        { status: 429, headers: corsHeaders },
+      );
+    }
+
     const hash = await sha256Hex(code);
 
     const { data: match } = await admin
