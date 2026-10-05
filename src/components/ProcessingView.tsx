@@ -1,6 +1,9 @@
+import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { cancelToolRun, isToolRunActive, subscribeToolRun } from "@/lib/toolCancel";
 
 interface ProcessingViewProps {
   progress: number;
@@ -8,6 +11,7 @@ interface ProcessingViewProps {
 }
 
 const ProcessingView = ({ progress, message = "Processing your PDF..." }: ProcessingViewProps) => {
+  const active = useSyncExternalStore(subscribeToolRun, isToolRunActive, () => false);
   return (
     <motion.div
       role="status"
@@ -29,6 +33,11 @@ const ProcessingView = ({ progress, message = "Processing your PDF..." }: Proces
         <p className="text-center text-sm text-muted-foreground">{message}</p>
         <span className="sr-only">{Math.round(progress)} percent complete</span>
       </div>
+      {active && (
+        <Button variant="outline" className="min-h-[44px]" onClick={cancelToolRun}>
+          Cancel
+        </Button>
+      )}
     </motion.div>
   );
 };
