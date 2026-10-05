@@ -94,7 +94,7 @@
 - [ ] New tools (waves A-C)
 
 - [x] New tools waves A-C: all exist; Image Upscaler added (/image-upscaler), tested
-- [ ] E-sign with multiple signers
+- [x] E-sign with multiple signers (Sign PDF, up to 5, summary page + SHA-256), tested
 - [ ] Trust/speed: file size limits, cancel button, lazy heavy engines
 - [ ] 2FA hardening
 - [ ] Admin page tests (user signs in with own 2FA code)
