@@ -1,5 +1,6 @@
 // Real growth view: 30-day event volume from the daily rollups, the tools
 // pulling traffic, and the experiments currently running.
+import GrowthSearches from "@/components/dash/GrowthSearches";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
@@ -141,6 +142,7 @@ const Growth = () => {
           )}
         </Panel>
       </div>
+      <GrowthSearches />
     </>
   );
 };
