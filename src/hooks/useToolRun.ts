@@ -2,6 +2,7 @@ import { useCallback, useRef } from "react";
 import { toast } from "sonner";
 import { useToolTelemetry } from "@/hooks/useToolTelemetry";
 import { logger } from "@/lib/logger";
+import { beginToolRun, endToolRun, ToolCancelledError } from "@/lib/toolCancel";
 
 interface RunOptions {
   bytesIn?: number;
@@ -29,11 +30,19 @@ export const useToolRun = (toolName: string) => {
     lastOptsRef.current = opts;
 
     await telemetry.start(opts.bytesIn);
+    const signal = beginToolRun();
     try {
-      const result = await work();
+      const aborted = new Promise<never>((_, rej) => {
+        signal.addEventListener("abort", () => rej(new ToolCancelledError()), { once: true });
+      });
+      const result = await Promise.race([work(), aborted]);
       await telemetry.success();
       return result;
     } catch (err: unknown) {
+      if (signal.aborted) {
+        toast.info("Cancelled. Nothing was saved.");
+        return undefined;
+      }
       const e = err as { message?: string; code?: string; name?: string };
       const message = e?.message ?? "Unknown error";
       const code = e?.code ?? e?.name ?? "TOOL_ERROR";
@@ -56,6 +65,8 @@ export const useToolRun = (toolName: string) => {
           : undefined,
       });
       return undefined;
+    } finally {
+      endToolRun();
     }
   }, [toolName, telemetry]);
 

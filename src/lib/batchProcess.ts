@@ -12,6 +12,7 @@
 // that cannot run in a Worker context.
 
 import { announce } from "@/lib/toolAnnouncer";
+import { currentToolSignal, ToolCancelledError } from "@/lib/toolCancel";
 
 export interface BatchProcessorArgs<T> {
   files: File[];
@@ -62,7 +63,9 @@ export async function runBatch<T>({
   const errors: BatchProcessorResult["errors"] = [];
   const total = files.length;
 
+  const signal = currentToolSignal();
   for (let i = 0; i < total; i++) {
+    if (signal?.aborted) throw new ToolCancelledError();
     const file = files[i];
     const startPct = Math.round((i / total) * 100);
     onProgress?.(startPct, i, file.name);

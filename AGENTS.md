@@ -2,3 +2,4 @@
 - Look-alike tools keep separate URLs but share one engine and the ToolModeSwitch registry in ToolPageLayout | preserves per-keyword search traffic while removing duplicate code.
 - Tool cards warm their page code on hover/touch/focus via src/lib/routePreload (glob over src/pages, PascalCase slug match) | faster first open without manual chunks.
 - Batch-capable tools expose a pure per-file transform and render BatchModeTabs + BatchRunner | one queue/ZIP implementation for every multi-file tool.
+- Tool cancel flows through src/lib/toolCancel (useToolRun opens the signal, ProcessingView shows Cancel, runBatch stops between files) | one cancel path for every tool.
