@@ -99,3 +99,6 @@
 - [x] 2FA hardening: fresh code before recovery codes, 5/hour recovery limit, 30-day device expiry, sign out everywhere
 - [ ] 2FA: email alerts on recovery use / new device; passkeys
 - [ ] Admin page tests (user signs in with own 2FA code)
+
+- [x] Phase 4 Support: ticket detail (conversation, reply, internal note, AI draft, status), search, Closed filter
+- [ ] Phase 4: Growth funnel/top searches, Developer webhook logs, Team invites polish
