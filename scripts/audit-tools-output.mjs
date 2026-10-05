@@ -37,6 +37,11 @@ const JPG = FIX("sample.jpg");
 const CSV = FIX("sample.csv");
 const XLS = FIX("sample.xlsx");
 const TXT = FIX("sample.txt");
+const WEBP = FIX("sample.webp");
+const GIF = FIX("sample.gif");
+const BMP = FIX("sample.bmp");
+const SVG = FIX("sample.svg");
+const JSONF = FIX("sample.json");
 
 // ---------- assertion helpers ----------
 const isPdf = (b) => b.subarray(0, 5).toString("latin1") === "%PDF-";
@@ -129,8 +134,20 @@ const SPECS = [
   { slug: "scan-to-pdf", files: [PNG], clicks: [/^convert \d+ scans? to pdf$/i, /^convert to pdf$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
 
-  { slug: "sign-pdf", files: [PDF], drawSignature: true, clicks: [/^apply signature$/i],
-    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} pages signed`; } },
+  { slug: "sign-pdf", files: [PDF], clicks: [],
+    steps: async (page) => {
+      await page.getByLabel("Signer 1 name").fill("Test Signer");
+      await page.getByRole("button", { name: "Start signing" }).click();
+      const pad = page.getByLabel("Signature drawing area");
+      await pad.scrollIntoViewIfNeeded();
+      const box = await pad.boundingBox();
+      await page.mouse.move(box.x + 20, box.y + box.height / 2);
+      await page.mouse.down();
+      for (let i = 1; i <= 8; i++) await page.mouse.move(box.x + 20 + i * 12, box.y + box.height / 2 + (i % 2 ? -14 : 14));
+      await page.mouse.up();
+      await page.getByRole("button", { name: "Finish and create PDF" }).click();
+    },
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 4, `expected 3 pages + summary, got ${p}`); return `${p} pages signed`; } },
 
   // -------- images --------
   { slug: "image-converter", files: [PNG], clicks: [/convert/i],
@@ -153,6 +170,23 @@ const SPECS = [
     check: async (b) => { const t = b.toString("utf8"); assert(/name/i.test(t) && /Widget/.test(t), "cell values missing"); return `${t.trim().split("\n").length} rows`; } },
   { slug: "excel-to-json", files: [XLS], clicks: [/convert|download/i],
     check: async (b) => { const j = JSON.parse(b.toString("utf8")); assert(Array.isArray(j) ? j.length >= 2 : Object.keys(j).length > 0, "empty JSON"); return `${Array.isArray(j) ? j.length : 1} records`; } },
+  // -------- Phase 5 extension (top 60) --------
+  ...["jpg-compressor", "png-compressor", "webp-compressor"].map((slug) => ({ slug, files: [slug.startsWith("png") ? PNG : slug.startsWith("webp") ? WEBP : JPG], clicks: [/compress/i],
+    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b) || isZip(b), "not an image"); return `${b.length}B`; } })),
+  { slug: "image-upscaler", files: [PNG], clicks: [],
+    check: async (b) => { assert(isPng(b), "not a PNG"); const { w } = pngSize(b); assert(w === 128, `expected 128px wide, got ${w}`); return `${w}px wide`; } },
+  ...["jpg-to-webp", "png-to-webp"].map((slug) => ({ slug, files: [slug.startsWith("png") ? PNG : JPG], clicks: [/convert/i],
+    check: async (b) => { assert(isWebp(b) || isZip(b), "not WebP"); return "webp"; } })),
+  ...[["webp-to-jpg", WEBP], ["gif-to-jpg", GIF], ["svg-to-jpg", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/convert/i],
+    check: async (b) => { assert(isJpg(b) || isZip(b), "not a JPG"); return "jpg"; } })),
+  ...[["webp-to-png", WEBP], ["bmp-to-png", BMP], ["svg-to-png", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/convert/i],
+    check: async (b) => { assert(isPng(b) || isZip(b), "not a PNG"); return "png"; } })),
+  ...["image-flipper", "image-cropper", "image-border", "image-filters", "image-pixelate", "image-saturation", "image-background-blur"].map((slug) => ({ slug, files: [PNG], clicks: [/apply|flip|crop|process|download/i],
+    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const sz = imgSize(b); return sz ? `${sz.w}x${sz.h}` : "image"; } })),
+  ...["unlock-pdf", "pdf-to-pdfa", "pdf-blank-page-remover", "pdf-bookmark-editor"].map((slug) => ({ slug, files: [PDF], clicks: [/unlock|convert|remove|save|apply|process/i],
+    check: async (b) => { assert(isPdf(b) || isZip(b), "not a PDF"); return isPdf(b) ? `${await pdfPages(b)} pages` : "zip"; } })),
+  { slug: "json-to-excel", files: [JSONF], clicks: [/convert/i],
+    check: async (b) => { assert(isZip(b), "xlsx should be a zip container"); return "xlsx"; } },
 ];
 
 // ---------- runner ----------
@@ -199,6 +233,8 @@ async function runSpec(context, spec) {
       await page.mouse.up();
       await page.waitForTimeout(400);
     }
+
+    if (spec.steps) await spec.steps(page);
 
     if (spec.fillTextInputs) {
       const ti = page.locator('main input[type="text"], main input:not([type])');
