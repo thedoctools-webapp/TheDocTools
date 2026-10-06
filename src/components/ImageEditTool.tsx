@@ -50,6 +50,7 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
   const [outputFormat, setOutputFormat] = useState<"png" | "jpeg" | "webp">("png");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const [imgReady, setImgReady] = useState(0);
 
   // Undo/Redo
   const [history, setHistory] = useState<Record<string, number>[]>([]);
@@ -80,7 +81,7 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
     setFile(f);
     setPreviewUrl(url);
     const img = new window.Image();
-    img.onload = () => { imgRef.current = img; };
+    img.onload = () => { imgRef.current = img; setImgReady((n) => n + 1); };
     img.src = url;
     const defaultVals: Record<string, number> = {};
     controls.forEach((c) => (defaultVals[c.key] = c.defaultValue));
@@ -108,7 +109,7 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
     });
     // resultUrl intentionally omitted: including it would create a new object URL on every revoke and thrash memory.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [values, file, processImage]);
+  }, [values, file, processImage, imgReady]);
 
   const updateValue = (key: string, val: number) => {
     const newValues = { ...values, [key]: val };
@@ -120,7 +121,7 @@ const ImageEditTool = ({ title, description, icon, colorClass, href, controls, p
   };
 
   const handleDownload = async () => {
-    if (!canvasRef.current || !file) return;
+    if (!canvasRef.current || !file || !imgRef.current) { toast.error("The image is still loading. Try again in a moment."); return; }
     setProcessing(true);
     await run(async () => {
       const mime = `image/${outputFormat}`;

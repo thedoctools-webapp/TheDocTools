@@ -27,7 +27,7 @@ const PdfBlankPageRemover = () => {
     setProcessing(true);
     const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
-      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      const pdf = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
       const blank: number[] = [];
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
@@ -48,6 +48,8 @@ const PdfBlankPageRemover = () => {
       resultBlobRef.current = out.blob;
       setResults({ total: out.total, blank: out.blank, kept: out.total - out.blank.length });
       toast.success(`Found ${out.blank.length} blank page(s)!`);
+    } else {
+      setFile(null);
     }
     setProcessing(false);
   }, [run]);
