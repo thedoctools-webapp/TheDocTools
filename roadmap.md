@@ -103,4 +103,5 @@
 - [x] Phase 4 Support: ticket detail (conversation, reply, internal note, AI draft, status), search, Closed filter
 - [x] Phase 4: Growth top + no-result searches, Developer webhook deliveries; Team already has members, invites and seats
 - [x] Phase 5: new-features e2e (e-sign phone+desktop, upscaler, cancel) 4/4; a11y suite 52/52 after tap-target fixes
-- [ ] Phase 5: output checks top 60 tools; admin page tests (needs user 2FA session)
+- [x] Phase 5: output checks 59/59 desktop+mobile (fixed blank image-editor output, blank-page remover freeze, BMP/HEIC/TIFF/ICO/AVIF rejected at upload)
+- [ ] Admin page tests (needs user 2FA session)

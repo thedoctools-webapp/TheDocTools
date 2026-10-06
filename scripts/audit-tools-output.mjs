@@ -42,6 +42,7 @@ const GIF = FIX("sample.gif");
 const BMP = FIX("sample.bmp");
 const SVG = FIX("sample.svg");
 const JSONF = FIX("sample.json");
+const PDF_BLANK = FIX("sample-blank.pdf"); // 1 text page + 1 blank page
 
 // ---------- assertion helpers ----------
 const isPdf = (b) => b.subarray(0, 5).toString("latin1") === "%PDF-";
@@ -179,11 +180,12 @@ const SPECS = [
     check: async (b) => { assert(isWebp(b) || isZip(b), "not WebP"); return "webp"; } })),
   ...[["webp-to-jpg", WEBP], ["gif-to-jpg", GIF], ["svg-to-jpg", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/convert/i],
     check: async (b) => { assert(isJpg(b) || isZip(b), "not a JPG"); return "jpg"; } })),
-  ...[["webp-to-png", WEBP], ["bmp-to-png", BMP], ["svg-to-png", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/convert/i],
+  ...[["webp-to-png", WEBP], ["bmp-to-png", BMP], ["svg-to-png", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/^convert/i],
     check: async (b) => { assert(isPng(b) || isZip(b), "not a PNG"); return "png"; } })),
-  ...["image-flipper", "image-cropper", "image-border", "image-filters", "image-pixelate", "image-saturation", "image-background-blur"].map((slug) => ({ slug, files: [PNG], clicks: [/apply|flip|crop|process|download/i],
-    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const sz = imgSize(b); return sz ? `${sz.w}x${sz.h}` : "image"; } })),
-  ...["unlock-pdf", "pdf-to-pdfa", "pdf-blank-page-remover", "pdf-bookmark-editor"].map((slug) => ({ slug, files: [PDF], clicks: [/unlock|convert|remove|save|apply|process/i],
+  ...[["image-flipper", [/^flip horizontal$/i, /^flip image$/i]], ["image-border", [/add border to image/i]], ["image-filters", [/grayscale/i, /apply/i]],
+      ["image-cropper", [/apply|crop|download/i]], ["image-pixelate", []], ["image-saturation", []], ["image-background-blur", []]].map(([slug, clicks]) => ({ slug, files: [PNG], clicks,
+    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b) || isZip(b), "not an image"); const sz = imgSize(b); if (sz) assert(sz.w === 64 || sz.w === 48 || sz.w > 64, `wrong size ${sz.w}x${sz.h}`); if (sz && ["image-pixelate","image-saturation","image-background-blur"].includes(slug)) assert(sz.w === 64 && sz.h === 48, `blank default canvas ${sz.w}x${sz.h}`); return sz ? `${sz.w}x${sz.h}` : "image"; } })),
+  ...[["unlock-pdf", PDF, [/unlock/i]], ["pdf-to-pdfa", PDF, []], ["pdf-blank-page-remover", PDF_BLANK, []], ["pdf-bookmark-editor", PDF, [/add bookmark/i, /save bookmarks/i]]].map(([slug, f, clicks]) => ({ slug, files: [f], clicks, fillTextInputs: slug === "pdf-bookmark-editor",
     check: async (b) => { assert(isPdf(b) || isZip(b), "not a PDF"); return isPdf(b) ? `${await pdfPages(b)} pages` : "zip"; } })),
   { slug: "json-to-excel", files: [JSONF], clicks: [/convert/i],
     check: async (b) => { assert(isZip(b), "xlsx should be a zip container"); return "xlsx"; } },
