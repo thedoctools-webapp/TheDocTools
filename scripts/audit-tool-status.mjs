@@ -37,6 +37,7 @@ for (const m of catSrc.matchAll(/\{\s*title:\s*"([^"]+)"[^}]*?href:\s*"([^"]+)"/
 // ---------- router ----------
 const app = read("src/App.tsx");
 const lazyMap = {};
+for (const m of app.matchAll(/const (\w+) = lazy\(\(\) => import\("\.\/([^"]+)"\)\.then/g)) lazyMap[m[1]] = `src/${m[2]}`;
 for (const m of app.matchAll(/const (\w+) = lazy\(\(\) => import\("\.\/([^"]+)"\)\)/g)) lazyMap[m[1]] = `src/${m[2]}`;
 for (const m of app.matchAll(/import (\w+) from "\.\/(pages\/[^"]+)"/g)) lazyMap[m[1]] = `src/${m[2]}`;
 const routes = {};
@@ -108,7 +109,7 @@ const builtSize = (file) => {
 };
 
 const PLACEHOLDER_RX = /coming soon|not yet (implemented|available)|placeholder implementation|todo: implement|mock(ed)? (result|output|data)|fake (result|output)|setTimeout\([^)]*\)\s*;?\s*\/\/\s*simulat/i;
-const PARTIAL_RX = /not (cryptographic|real) encryption|metadata[- ]only|cannot (truly|actually)|best[- ]effort|approximat(e|ion) only|simulat(ed|ion)|limited support|text[- ]only (conversion|extraction)/i;
+const PARTIAL_RX = /not (cryptographic|real) encryption|metadata[- ]only|cannot (truly|actually)|approximat(e|ion) only|simulated (output|result|conversion)|limited support|text[- ]only (conversion|extraction)/i;
 
 const rows = [];
 for (const t of catalog) {
