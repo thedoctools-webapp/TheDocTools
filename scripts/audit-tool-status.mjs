@@ -111,6 +111,11 @@ const builtSize = (file) => {
 const PLACEHOLDER_RX = /coming soon|not yet (implemented|available)|placeholder implementation|todo: implement|mock(ed)? (result|output|data)|fake (result|output)|setTimeout\([^)]*\)\s*;?\s*\/\/\s*simulat/i;
 const PARTIAL_RX = /not (cryptographic|real) encryption|metadata[- ]only|cannot (truly|actually)|approximat(e|ion) only|simulated (output|result|conversion)|limited support|text[- ]only (conversion|extraction)/i;
 
+// Manually confirmed limitations that static analysis cannot see.
+const KNOWN = {
+  "/protect-pdf": ["partial", "Browser cannot apply real PDF encryption; tags metadata only"],
+  "/pdf-to-pdfa": ["partial", "Writes PDF/A metadata with pdf-lib; conformance not validated (no veraPDF check)"],
+};
 const rows = [];
 for (const t of catalog) {
   const r = routes[t.href];
@@ -131,6 +136,7 @@ for (const t of catalog) {
     row.status = "partial";
     row.problems.push("Source documents a functional limitation (see page notice)");
   }
+  if (KNOWN[t.href]) { row.status = KNOWN[t.href][0]; row.problems = [KNOWN[t.href][1]]; }
   if (verified.has(t.href.slice(1))) row.problems.push("Output verified by audit");
   rows.push(row);
 }
