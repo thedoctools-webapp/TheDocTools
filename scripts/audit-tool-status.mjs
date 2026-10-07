@@ -69,15 +69,15 @@ function analyse(file) {
   const libs = new Set();
   let text = "";
   const visit = (f, depth) => {
-    if (!f || seen.has(f) || depth > 2) return;
+    if (!f || seen.has(f) || depth > 3) return;
     seen.add(f);
     const src = read(f);
-    if (depth === 0 || /src\/(components\/tool|components\/tools|lib\/(?!toolCategories|seoConfig)|pages|workers)/.test(f)) text += "\n" + src;
+    text += "\n" + src;
     for (const spec of importsOf(src)) {
       const lib = LIBS.find((l) => spec === l || spec.startsWith(l + "/"));
       if (lib) libs.add(lib);
       const lf = localFile(spec, f);
-      if (lf && /src\/(components\/tool|components\/tools|lib|pages|workers|hooks\/use(Tool|Pdf|Image))/.test(lf)) visit(lf, depth + 1);
+      if (lf && /src\/(components|lib|pages|workers|hooks)\//.test(lf) && !/components\/(ui|layout|seo|landing)\/|ToolPageLayout|ToolPageShell|toolCategories|seoConfig/.test(lf)) visit(lf, depth + 1);
     }
     if (/new Worker|workers\//.test(src)) libs.add("web worker");
     if (/getContext\(["']2d["']\)|OffscreenCanvas/.test(src)) libs.add("canvas");
@@ -122,7 +122,7 @@ for (const t of catalog) {
   row.libs = a.libs.length ? a.libs.join(", ") : "native JS";
   const built = builtSize(file);
   row.size = built ? kb(built) : `~${kb(a.bytes)} src`;
-  const hasHandler = /onClick|onSubmit|onChange|useToolRun|BatchRunner|process\w*\(/.test(a.text);
+  const hasHandler = /onClick|onSubmit|onChange|useToolRun|BatchRunner|handle\w+\s*=|run\w*\(|transform|process\w*\(|const \w+ = (async )?\([^)]*\)\s*(:\s*[\w<>\[\]]+)?\s*=>/.test(a.text);
   if (PLACEHOLDER_RX.test(a.text) || (!hasHandler && a.libs.length === 0)) {
     row.status = "placeholder";
     row.problems.push(hasHandler ? "Placeholder/mock wording in source" : "No processing handler found");
