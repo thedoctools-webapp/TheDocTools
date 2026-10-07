@@ -1,0 +1,59 @@
+// Shared contract for every tool under src/tools/<slug>/.
+// Configs must stay plain data (no React, no heavy imports) so the registry
+// can be read by Node scripts (sitemap, QA) and by the home page cheaply.
+
+export type ToolTier = "free" | "pro" | "team";
+export type PrivacyMode = "local" | "hybrid" | "server";
+
+export interface ToolFaq { q: string; a: string }
+
+export interface ToolConfig {
+  name: string;
+  slug: string;              // URL slug, route is `/${slug}`
+  category: string;          // matches a label in src/lib/toolCategories
+  description: string;
+  tier: ToolTier;
+  keywords: string[];
+  faq: ToolFaq[];
+  howToSteps: string[];
+  related: string[];         // slugs of related tools
+  privacy: PrivacyMode;
+  input: { accept: string; multiple: boolean; minFiles?: number; maxFiles?: number; maxSizeMb?: number };
+  output: { mime: string; fileName: string };
+}
+
+export interface EngineLogger {
+  info(msg: string, data?: unknown): void;
+  warn(msg: string, data?: unknown): void;
+  error(msg: string, data?: unknown): void;
+}
+
+export interface EngineContext {
+  onProgress(percent: number, message?: string): void;
+  signal: AbortSignal;
+  logger: EngineLogger;
+}
+
+export interface EngineSuccess<T = Uint8Array> {
+  ok: true;
+  data: T;
+  stats: { bytesIn: number; bytesOut: number; itemsIn: number; itemsOut?: number; note?: string };
+}
+export interface EngineFailure {
+  ok: false;
+  error: { code: "cancelled" | "invalid_input" | "processing_failed"; message: string };
+}
+export type EngineResult<T = Uint8Array> = EngineSuccess<T> | EngineFailure;
+
+/** Engine input for file tools: raw bytes keep engines DOM-free and Node-testable. */
+export interface FileInput { name: string; bytes: Uint8Array }
+
+export const silentLogger: EngineLogger = { info() {}, warn() {}, error() {} };
+
+export function throwIfAborted(signal: AbortSignal) {
+  if (signal.aborted) {
+    const e = new Error("Cancelled");
+    e.name = "AbortError";
+    throw e;
+  }
+}
