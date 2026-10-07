@@ -1,0 +1,57 @@
+// Single source for tools built on the src/tools/<slug>/ pattern.
+// Configs are plain data, so Node scripts (sitemap, QA) can import this file;
+// Tool.tsx modules are only referenced through lazy loaders.
+import type { ComponentType } from "react";
+import type { ToolConfig } from "./types";
+import mergePdf from "./merge-pdf/tool.config";
+
+type Loader = () => Promise<{ default: ComponentType }>;
+
+interface RegisteredTool { config: ToolConfig; load: Loader }
+
+export const TOOL_REGISTRY: RegisteredTool[] = [
+  { config: mergePdf, load: () => import("./merge-pdf/Tool") },
+];
+
+export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
+export const getToolConfig = (slug: string) => toolConfigs.find((c) => c.slug === slug);
+
+/** Routes for App.tsx (path + lazy loader). */
+export const toolRoutes = TOOL_REGISTRY.map((t) => ({ path: `/${t.config.slug}`, load: t.load }));
+
+/** Menu entries grouped by category. */
+export const toolMenu = toolConfigs.reduce<Record<string, { name: string; href: string; tier: string }[]>>((acc, c) => {
+  (acc[c.category] ||= []).push({ name: c.name, href: `/${c.slug}`, tier: c.tier });
+  return acc;
+}, {});
+
+/** Search index entries. */
+export const toolSearchIndex = toolConfigs.map((c) => ({
+  slug: c.slug,
+  href: `/${c.slug}`,
+  title: c.name,
+  description: c.description,
+  category: c.category,
+  terms: [c.name, ...c.keywords].map((k) => k.toLowerCase()),
+}));
+
+/** Sitemap data. */
+export const toolSitemapEntries = toolConfigs.map((c) => ({
+  path: `/${c.slug}`,
+  changefreq: "weekly" as const,
+  priority: "0.8",
+}));
+
+/** QA page data: what each tool should accept and produce. */
+export const toolQaData = toolConfigs.map((c) => ({
+  slug: c.slug,
+  name: c.name,
+  route: `/${c.slug}`,
+  accept: c.input.accept,
+  minFiles: c.input.minFiles ?? 1,
+  maxFiles: c.input.maxFiles ?? 1,
+  outputMime: c.output.mime,
+  privacy: c.privacy,
+  hasFaq: c.faq.length > 0,
+  hasHowTo: c.howToSteps.length > 0,
+}));
