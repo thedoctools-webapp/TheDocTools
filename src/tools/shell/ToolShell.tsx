@@ -91,7 +91,7 @@ export default function ToolShell<O>({
           error: (m, d) => { appLogger.error(m, d); },
         },
       });
-      if (res.ok) { setResult(res); setStage("done"); }
+      if (!("error" in res)) { setResult(res); setStage("done"); }
       else if (res.error.code === "cancelled") { setStage("input"); setInputNote(res.error.message); }
       else { setError(res.error.message); setStage("error"); }
     } catch {
