@@ -43,6 +43,8 @@ const marketing: Entry[] = [
   { path: "/pricing", changefreq: "monthly", priority: "0.7" },
   { path: "/docs", changefreq: "weekly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.7" },
+  ...["reduce-pdf-file-size", "merge-pdf-files-guide", "pdf-to-word-guide", "ocr-explained", "compress-images-for-web"]
+    .map((s) => ({ path: `/blog/${s}`, changefreq: "monthly" as const, priority: "0.6" })),
   { path: "/about", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", changefreq: "monthly", priority: "0.5" },
   { path: "/careers", changefreq: "monthly", priority: "0.5" },
