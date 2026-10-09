@@ -427,6 +427,7 @@ const AiUsage = lazy(() => import("./pages/settings/AiUsage"));
 const WorkspaceBilling = lazy(() => import("./pages/WorkspaceBilling"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
 
 const AiSummarize = lazy(() => import("./pages/ai/AiSummarize"));
 const Community = lazy(() => import("./pages/community/Community"));
@@ -1155,6 +1156,7 @@ const App = () => (
               <Route path="/docs" element={<Docs />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/community" element={<Community />} />
               <Route path="/community/leaderboard" element={<CommunityLeaderboard />} />
               <Route path="/community/:slug" element={<CommunityThread />} />
