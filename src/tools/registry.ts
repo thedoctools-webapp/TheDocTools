@@ -4,6 +4,7 @@
 import type { ComponentType } from "react";
 import type { ToolConfig } from "./types";
 import mergePdf from "./merge-pdf/tool.config";
+import rotatePdf from "./rotate-pdf/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -11,6 +12,7 @@ interface RegisteredTool { config: ToolConfig; load: Loader }
 
 export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: mergePdf, load: () => import("./merge-pdf/Tool") },
+  { config: rotatePdf, load: () => import("./rotate-pdf/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
