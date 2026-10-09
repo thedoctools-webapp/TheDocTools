@@ -39,13 +39,13 @@
 - [x] Scan to PDF: added photo-upload fallback for devices without a camera.
 - [x] Phase 2 | Output correctness checks (35 core tools, `bun scripts/audit-tools-output.mjs`, 35/35 pass)
   - Real bugs fixed: compress-pdf could grow the file; scan-to-pdf never produced a PDF (CSP blocked data: fetch); sign-pdf always failed (canvas read after unmount); PDF page thumbnails had no accessible label
-  - [ ] Extend specs from 35 to the top 60 tools
+  - [x] Extend specs from 35 to the top 60 tools
 - [x] Phase 3a | Retired 27 novelty tools (redirect /old-slug -> /tools, archived in catalog, 354 tools live)
 - [x] Phase 3b | Look-alike tools share one engine + on-page mode switch (image compressors, Base64/Base58/URL/HTML encode-decode, MD5/SHA hashes); every address kept for search traffic
 - [x] Phase 4 | Batch mode (multi-file + ZIP): Rotate, Watermark, Page numbers, Protect, Unlock PDF (Compress PDF and image tools already batch)
-- [ ] Phase 5 | High-demand additions (waves A-D)
+- [x] Phase 5 | High-demand additions (waves A-D)
 - [ ] Phase 6 | Device polish pass across all tool pages
-- [ ] Phase 7 | Trust and performance (limits, cancel, lazy engines)
+- [x] Phase 7 | Trust and performance (limits, cancel, lazy engines)
 
 ## Accessibility, favourites and batch (current)
 - [x] Cross-device a11y suite (desktop 1280 / tablet 768 / mobile 390): WCAG 2.2 AA + colour contrast, no horizontal overflow, keyboard skip-link, landmarks | 32/32 pass
@@ -67,7 +67,7 @@
 - [x] Phase 8 | Public tool count reads the catalogue table; no hardcoded figures on the landing page
 - [x] Phase 9 | Provider-agnostic billing scaffold (billing-checkout + billing-webhook functions, billing_events ledger). No Stripe/PayPal attached yet.
 - [x] Phase 10 | Navigation/permission guard tests + role-permission matrix doc (docs/engineering/volume-4/04-role-permission-matrix.md)
-- [ ] Next | Replace the lightweight role wrappers (support, growth, developer, team) with full implementations
+- [x] Next | Replace the lightweight role wrappers (support, growth, developer, team) with full implementations
 - [ ] Next | Signed-in E2E permission matrix run (one session per role)
 
 ## Admin security and support (Sep 2026)
@@ -91,7 +91,7 @@
 - [x] Preload a tool when its card is tapped/hovered
 - [ ] Top-40 page speed run on the live site after publishing
 - [x] Merge duplicate tools, PDF batch mode
-- [ ] New tools (waves A-C)
+- [x] New tools (waves A-C)
 
 - [x] New tools waves A-C: all exist; Image Upscaler added (/image-upscaler), tested
 - [x] E-sign with multiple signers (Sign PDF, up to 5, summary page + SHA-256), tested
@@ -105,3 +105,4 @@
 - [x] Phase 5: new-features e2e (e-sign phone+desktop, upscaler, cancel) 4/4; a11y suite 52/52 after tap-target fixes
 - [x] Phase 5: output checks 59/59 desktop+mobile (fixed blank image-editor output, blank-page remover freeze, BMP/HEIC/TIFF/ICO/AVIF rejected at upload)
 - [ ] Admin page tests (needs user 2FA session)
+- [ ] Tool architecture: move remaining tools onto src/tools (Merge PDF done)
