@@ -32,7 +32,7 @@
       }
     </script>
     <!-- CSP: no third-party asset origins remain after self-hosting fonts and pdf.worker. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://*.lovable.dev wss://*.supabase.co; worker-src 'self' blob:; child-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://*.lovable.dev wss://*.supabase.co; worker-src 'self' blob:; child-src 'self' blob:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
     <!-- P18 | Permissions-Policy: disable powerful browser APIs the app never uses.
          All processing is client-side on user-provided files; we never need camera,
          mic, geolocation, USB/serial/HID, payment API, or FLoC/interest cohorts. -->
