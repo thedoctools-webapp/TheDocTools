@@ -1,10 +1,11 @@
-import { useEffect, useId, useState } from "react";
+import { useId } from "react";
 import { Scissors } from "lucide-react";
 import ToolShell from "../shell/ToolShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import PdfThumbnailGrid from "@/components/PdfThumbnailGrid";
+import { usePdfPageCount } from "../shared/PagePicker";
 import config from "./tool.config";
 import type { SplitMode, SplitOptions } from "./engine";
 
@@ -15,28 +16,8 @@ const MODES: { value: SplitMode; label: string }[] = [
   { value: "select", label: "Pick pages" },
 ];
 
-function usePageCount(file: File | undefined) {
-  const [count, setCount] = useState<number | null>(null);
-  useEffect(() => {
-    if (!file) return;
-    let alive = true;
-    setCount(null);
-    (async () => {
-      try {
-        const { PDFDocument } = await import("pdf-lib");
-        const doc = await PDFDocument.load(new Uint8Array(await file.arrayBuffer()));
-        if (alive) setCount(doc.getPageCount());
-      } catch {
-        if (alive) setCount(0);
-      }
-    })();
-    return () => { alive = false; };
-  }, [file]);
-  return count;
-}
-
 function SplitOptionsPanel({ file, options, setOptions }: { file: File; options: SplitOptions; setOptions: (o: SplitOptions) => void }) {
-  const count = usePageCount(file);
+  const count = usePdfPageCount(file);
   const rangeId = useId();
   const everyId = useId();
   const selected = new Set(options.selected ?? []);

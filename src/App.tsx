@@ -115,8 +115,6 @@ const ProtectPdf = lazy(() => import("./pages/ProtectPdf"));
 const UnlockPdf = lazy(() => import("./pages/UnlockPdf"));
 const OcrPdf = lazy(() => import("./pages/OcrPdf"));
 const OrganizePages = lazy(() => import("./pages/OrganizePages"));
-const RemovePages = lazy(() => import("./pages/RemovePages"));
-const ExtractPages = lazy(() => import("./pages/ExtractPages"));
 const AddPageNumbers = lazy(() => import("./pages/AddPageNumbers"));
 const CropPdf = lazy(() => import("./pages/CropPdf"));
 const SignPdf = lazy(() => import("./pages/SignPdf"));
@@ -741,8 +739,6 @@ const App = () => (
               <Route path="/unlock-pdf" element={<UnlockPdf />} />
               <Route path="/ocr-pdf" element={<OcrPdf />} />
               <Route path="/organize-pages" element={<OrganizePages />} />
-              <Route path="/remove-pages" element={<RemovePages />} />
-              <Route path="/extract-pages" element={<ExtractPages />} />
               <Route path="/add-page-numbers" element={<AddPageNumbers />} />
               <Route path="/crop-pdf" element={<CropPdf />} />
               <Route path="/sign-pdf" element={<SignPdf />} />
