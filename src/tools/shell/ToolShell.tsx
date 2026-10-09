@@ -26,6 +26,19 @@ export interface ToolShellProps<O> {
   reorderable?: boolean;
 }
 
+/** Packs named outputs into one ZIP; duplicate names get a -1, -2 suffix. jszip loads on demand. */
+async function zipFiles(outs: { name: string; data: Uint8Array }[]) {
+  const { default: JSZip } = await import("jszip");
+  const zip = new JSZip();
+  const used = new Set<string>();
+  for (const o of outs) {
+    let n = o.name, k = 1;
+    while (used.has(n)) n = o.name.replace(/(\.[^.]+)?$/, `-${k++}$1`);
+    used.add(n); zip.file(n, o.data);
+  }
+  return zip.generateAsync({ type: "uint8array" });
+}
+
 const fmt = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 const PRIVACY_TEXT = { local: "Runs on your device. Files are never uploaded.", hybrid: "Processed on your device where possible.", server: "Processed securely on our servers." };
 
@@ -96,7 +109,20 @@ export default function ToolShell<O>({
           onProgress: (p, m) => { setProgress(p); if (m) setMessage(m); },
           logger,
         });
-        if (!("error" in res)) setOutput({ name: config.output.fileName, mime: config.output.mime });
+        if (!("error" in res)) {
+          const many = res.files ?? [];
+          if (many.length === 1) {
+            res = { ...res, data: many[0].data };
+            setOutput({ name: many[0].name, mime: config.output.mime });
+          } else if (many.length > 1) {
+            setMessage("Packing ZIP");
+            const zipped = await zipFiles(many);
+            res = { ...res, data: zipped, stats: { ...res.stats, bytesOut: zipped.byteLength, note: res.stats.note ?? `ZIP with ${many.length} files` } };
+            setOutput({ name: `${config.slug}.zip`, mime: "application/zip" });
+          } else {
+            setOutput({ name: config.output.fileName, mime: config.output.mime });
+          }
+        }
       } else {
         // Batch: the engine runs once per file; several outputs are packed into one ZIP.
         const outs: { name: string; data: Uint8Array }[] = [];
@@ -129,15 +155,7 @@ export default function ToolShell<O>({
             setOutput({ name: config.output.prefix ? outs[0].name : config.output.fileName, mime: config.output.mime });
           } else {
             setMessage("Packing ZIP");
-            const { default: JSZip } = await import("jszip");
-            const zip = new JSZip();
-            const used = new Set<string>();
-            for (const o of outs) {
-              let n = o.name, k = 1;
-              while (used.has(n)) n = o.name.replace(/(\.[^.]+)?$/, `-${k++}$1`);
-              used.add(n); zip.file(n, o.data);
-            }
-            const data = await zip.generateAsync({ type: "uint8array" });
+            const data = await zipFiles(outs);
             res = { ok: true, data, stats: { bytesIn, bytesOut: data.byteLength, itemsIn: outs.length, note: `ZIP with ${outs.length} files` } };
             setOutput({ name: `${config.slug}.zip`, mime: "application/zip" });
           }
