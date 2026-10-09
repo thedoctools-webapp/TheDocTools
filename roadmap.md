@@ -106,6 +106,6 @@
 - [x] Phase 5: new-features e2e (e-sign phone+desktop, upscaler, cancel) 4/4; a11y suite 52/52 after tap-target fixes
 - [x] Phase 5: output checks 59/59 desktop+mobile (fixed blank image-editor output, blank-page remover freeze, BMP/HEIC/TIFF/ICO/AVIF rejected at upload)
 - [ ] Admin page tests (needs user 2FA session)
-- [ ] Tool architecture: move remaining tools onto src/tools (Merge PDF, Rotate PDF, Split PDF done; shell now supports batch + ZIP)
+- [ ] Tool architecture: move remaining tools onto src/tools (Merge, Rotate, Split, Remove Pages, Extract Pages done; shell now supports batch + ZIP)
 - [x] Pricing page: plans were hidden (no public read + empty hook); now loads Free/Pro/Business with yearly -20%
 - [x] Blog: 5 full articles (compress PDF, merge PDF, PDF to Word, OCR, image compression), article pages at /blog/<slug>, blog switched on, 3 placeholder posts hidden

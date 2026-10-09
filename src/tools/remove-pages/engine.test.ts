@@ -23,7 +23,8 @@ describe("remove-pages engine", () => {
   it("refuses to remove every page or none", async () => {
     const all = await run([{ name: "a.pdf", bytes: await makePdf(2) }], { pages: [0, 1] }, ctx());
     const none = await run([{ name: "a.pdf", bytes: await makePdf(2) }], { pages: [] }, ctx());
-    expect(all.ok || none.ok).toBe(false);
+    expect(all.ok).toBe(false);
+    expect(none.ok).toBe(false);
     if ("error" in all) expect(all.error.message).toContain("at least one page");
   });
 

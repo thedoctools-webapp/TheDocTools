@@ -6,6 +6,8 @@ import type { ToolConfig } from "./types";
 import mergePdf from "./merge-pdf/tool.config";
 import rotatePdf from "./rotate-pdf/tool.config";
 import splitPdf from "./split-pdf/tool.config";
+import removePages from "./remove-pages/tool.config";
+import extractPages from "./extract-pages/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -15,6 +17,8 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: mergePdf, load: () => import("./merge-pdf/Tool") },
   { config: rotatePdf, load: () => import("./rotate-pdf/Tool") },
   { config: splitPdf, load: () => import("./split-pdf/Tool") },
+  { config: removePages, load: () => import("./remove-pages/Tool") },
+  { config: extractPages, load: () => import("./extract-pages/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
