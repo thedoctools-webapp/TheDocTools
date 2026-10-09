@@ -4,7 +4,7 @@
 - [x] Harden shared tool-page crash recovery for stale bundles and route navigation.
 - [x] Repair the OCR PDF route crash caused by its browser-library import.
 - [x] Complete a reliable catalog-wide runtime smoke check (381 routes); all tool routes render after excluding non-fatal backend/font notices.
-- [ ] Resolve non-fatal React ref warnings in shared page/footer elements.
+- [x] Background warnings: ref warnings are editor-preview only (absent on live site); removed ignored frame-ancestors from page meta (still enforced via server headers)
 - [ ] Finish the reviewed backend cleanup: remove unused services/tables/files and consolidate admin pages.
 - [ ] Complete remaining tool-page rollout: attach registry IDs everywhere and verify category coverage.
 ## Backend hardening (2026-09-13)
