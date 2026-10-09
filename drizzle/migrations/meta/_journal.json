@@ -78,6 +78,13 @@
       "when": 1791142709744,
       "tag": "0010_drop_unused_empty_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1791554479629,
+      "tag": "0011_public_read_active_plans",
+      "breakpoints": true
     }
   ]
 }
