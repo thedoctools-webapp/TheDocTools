@@ -116,7 +116,8 @@ export default function ToolShell<O>({
             setOutput({ name: many[0].name, mime: config.output.mime });
           } else if (many.length > 1) {
             setMessage("Packing ZIP");
-            res = { ...res, data: await zipFiles(many), stats: { ...res.stats, note: res.stats.note ?? `ZIP with ${many.length} files` } };
+            const zipped = await zipFiles(many);
+            res = { ...res, data: zipped, stats: { ...res.stats, bytesOut: zipped.byteLength, note: res.stats.note ?? `ZIP with ${many.length} files` } };
             setOutput({ name: `${config.slug}.zip`, mime: "application/zip" });
           } else {
             setOutput({ name: config.output.fileName, mime: config.output.mime });
