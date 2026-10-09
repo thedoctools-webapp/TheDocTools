@@ -8,6 +8,8 @@ import rotatePdf from "./rotate-pdf/tool.config";
 import splitPdf from "./split-pdf/tool.config";
 import removePages from "./remove-pages/tool.config";
 import extractPages from "./extract-pages/tool.config";
+import organizePages from "./organize-pages/tool.config";
+import addPageNumbers from "./add-page-numbers/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -19,6 +21,8 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: splitPdf, load: () => import("./split-pdf/Tool") },
   { config: removePages, load: () => import("./remove-pages/Tool") },
   { config: extractPages, load: () => import("./extract-pages/Tool") },
+  { config: organizePages, load: () => import("./organize-pages/Tool") },
+  { config: addPageNumbers, load: () => import("./add-page-numbers/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
