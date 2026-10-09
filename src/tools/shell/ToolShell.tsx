@@ -86,9 +86,9 @@ export default function ToolShell<O>({
         signal: ac.signal,
         onProgress: (p, m) => { setProgress(p); if (m) setMessage(m); },
         logger: {
-          info: (m, d) => appLogger.info?.(m, d as never),
-          warn: (m, d) => appLogger.warn?.(m, d as never),
-          error: (m, d) => appLogger.error?.(m, d as never),
+          info: (m, d) => { appLogger.info(m, { data: d }); },
+          warn: (m, d) => { appLogger.warn(m, { data: d }); },
+          error: (m, d) => { appLogger.error(m, d); },
         },
       });
       if (res.ok) { setResult(res); setStage("done"); }

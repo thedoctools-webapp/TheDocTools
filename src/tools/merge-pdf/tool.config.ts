@@ -3,7 +3,7 @@ import type { ToolConfig } from "../types";
 const config: ToolConfig = {
   name: "Merge PDF",
   slug: "merge-pdf",
-  category: "PDF Tools",
+  category: "Organize PDF",
   description: "Combine multiple PDFs into one document",
   tier: "free",
   keywords: ["merge", "combine", "join", "pdf"],
