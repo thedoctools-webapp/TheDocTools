@@ -34,7 +34,7 @@ describe("merge-pdf engine", () => {
   it("rejects fewer than two files", async () => {
     const res = await run([{ name: "a.pdf", bytes: await makePdf(1) }], {}, ctx());
     expect(res.ok).toBe(false);
-    if (!res.ok) expect(res.error.code).toBe("invalid_input");
+    if ("error" in res) expect(res.error.code).toBe("invalid_input");
   });
 
   it("reports an unreadable file by name", async () => {
@@ -44,7 +44,7 @@ describe("merge-pdf engine", () => {
       ctx(),
     );
     expect(res.ok).toBe(false);
-    if (!res.ok) expect(res.error.message).toContain("bad.pdf");
+    if ("error" in res) expect(res.error.message).toContain("bad.pdf");
   });
 
   it("stops when cancelled", async () => {
@@ -56,6 +56,6 @@ describe("merge-pdf engine", () => {
       ctx(ac.signal),
     );
     expect(res.ok).toBe(false);
-    if (!res.ok) expect(res.error.code).toBe("cancelled");
+    if ("error" in res) expect(res.error.code).toBe("cancelled");
   });
 });

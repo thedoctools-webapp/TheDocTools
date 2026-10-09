@@ -19,6 +19,7 @@ import { converterPairs } from "../src/lib/converterPairs";
 import { CATEGORIES } from "../src/seo/registry/categories";
 import { TOOLS } from "../src/seo/registry/tools";
 import { WORKFLOWS } from "../src/seo/registry/workflows";
+import { toolSitemapEntries } from "../src/tools/registry";
 
 const BASE = "https://thedoctools.lovable.app";
 const NOW = new Date().toISOString().slice(0, 10);
@@ -97,7 +98,13 @@ for (const t of TOOLS) {
     toolEntries.push({ path: canonical, changefreq: "weekly", priority: "0.8", lastmod: t.updatedAt });
   }
 }
-// 2) Legacy flat tool routes not yet in registry
+// 2) Tools built on the src/tools/<slug>/ pattern
+for (const e of toolSitemapEntries) {
+  if (seen.has(e.path)) continue;
+  seen.add(e.path);
+  toolEntries.push({ ...e, lastmod: NOW });
+}
+// 3) Legacy flat tool routes not yet in registry
 for (const cat of legacyCategories) {
   for (const tool of cat.tools) {
     if (seen.has(tool.href)) continue;

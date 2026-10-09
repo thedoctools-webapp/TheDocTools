@@ -3,3 +3,4 @@
 - Tool cards warm their page code on hover/touch/focus via src/lib/routePreload (glob over src/pages, PascalCase slug match) | faster first open without manual chunks.
 - Batch-capable tools expose a pure per-file transform and render BatchModeTabs + BatchRunner | one queue/ZIP implementation for every multi-file tool.
 - Tool cancel flows through src/lib/toolCancel (useToolRun opens the signal, ProcessingView shows Cancel, runBatch stops between files) | one cancel path for every tool.
+- New and migrated tools live in src/tools/<slug>/ (tool.config.ts data, pure engine.ts with run(input, options, ctx), Tool.tsx on src/tools/shell/ToolShell, engine.test.ts) and are listed once in src/tools/registry.ts, which feeds routes, preload, menu, search, sitemap and QA data | one build pattern and Node-testable engines.

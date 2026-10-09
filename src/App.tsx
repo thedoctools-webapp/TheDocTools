@@ -102,7 +102,9 @@ const History = lazy(() => import("./pages/History"));
 const Executions = lazy(() => import("./pages/Executions"));
 const Trust = lazy(() => import("./pages/Trust"));
 const StatusPage = lazy(() => import("./pages/Status"));
-const MergePdf = lazy(() => import("./pages/MergePdf"));
+// Merge PDF now comes from the src/tools registry (see registryToolRoutes below).
+import { toolRoutes } from "@/tools/registry";
+const registryToolRoutes = toolRoutes.map((r) => ({ path: r.path, Component: lazy(r.load) }));
 const SplitPdf = lazy(() => import("./pages/SplitPdf"));
 const CompressPdf = lazy(() => import("./pages/CompressPdf"));
 const RotatePdf = lazy(() => import("./pages/RotatePdf"));
@@ -729,7 +731,7 @@ const App = () => (
               <Route path="/status" element={<StatusPage />} />
               <Route path="/internal/design" element={<InternalDesign />} />
               {/* PDF Tools */}
-              <Route path="/merge-pdf" element={<MergePdf />} />
+              {registryToolRoutes.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
               <Route path="/split-pdf" element={<SplitPdf />} />
               <Route path="/compress-pdf" element={<CompressPdf />} />
               <Route path="/rotate-pdf" element={<RotatePdf />} />

@@ -5,6 +5,9 @@ for (const [path, loader] of Object.entries(pages)) {
   const name = path.split("/").pop()!.replace(/\.tsx$/, "");
   if (!byName.has(name)) byName.set(name, loader);
 }
+// Tools on the src/tools pattern register their lazy loader in the registry.
+import { toolRoutes } from "@/tools/registry";
+for (const r of toolRoutes) byName.set(`registry:${r.path.slice(1)}`, r.load);
 const done = new Set<string>();
 
 const toPascal = (slug: string) =>
@@ -14,6 +17,6 @@ export function preloadRoute(href: string) {
   const slug = href.split(/[?#]/)[0].replace(/^\/+|\/+$/g, "");
   if (!slug || slug.includes("/") || done.has(slug)) return;
   done.add(slug);
-  const loader = byName.get(toPascal(slug));
+  const loader = byName.get(`registry:${slug}`) ?? byName.get(toPascal(slug));
   if (loader) loader().catch(() => done.delete(slug));
 }
