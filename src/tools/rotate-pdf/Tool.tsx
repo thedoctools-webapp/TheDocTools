@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RotateCw } from "lucide-react";
 import ToolShell from "../shell/ToolShell";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,14 @@ const ANGLES = [
 /** Per-page grid, shown only when a single file is selected. */
 function PageGrid({ file, options, setOptions }: { file: File; options: RotateOptions; setOptions: (o: RotateOptions) => void }) {
   const [count, setCount] = useState<number | null>(null);
+  // Per-page turns only apply to this file: clear them when the grid goes away
+  // (file removed or more files added) so a batch never inherits them.
+  const latest = useRef({ options, setOptions });
+  latest.current = { options, setOptions };
+  useEffect(() => () => {
+    const { options: o, setOptions: set } = latest.current;
+    if (o.perPage) set({ ...o, perPage: undefined });
+  }, []);
   useEffect(() => {
     let alive = true;
     setCount(null);

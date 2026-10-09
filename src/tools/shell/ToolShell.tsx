@@ -151,7 +151,7 @@ export default function ToolShell<O>({
     } finally { abortRef.current = null; }
   };
 
-  const reset = () => { setFiles([]); setResult(null); setStage("input"); setProgress(0); setInputNote(""); };
+  const reset = () => { setFiles([]); setOptions(defaultOptions); setResult(null); setStage("input"); setProgress(0); setInputNote(""); };
   const related = config.related.map((s) => allTools.find((t) => t.href === `/${s}`)).filter(Boolean) as typeof allTools;
 
   return (
