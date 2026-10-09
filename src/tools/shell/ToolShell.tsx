@@ -82,15 +82,66 @@ export default function ToolShell<O>({
         loadEngine(),
         Promise.all(files.map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) }))),
       ]);
-      const res = await engine.run(input, options, {
-        signal: ac.signal,
-        onProgress: (p, m) => { setProgress(p); if (m) setMessage(m); },
-        logger: {
-          info: (m, d) => { appLogger.info(m, { data: d }); },
-          warn: (m, d) => { appLogger.warn(m, { data: d }); },
-          error: (m, d) => { appLogger.error(m, d); },
-        },
-      });
+      const logger = {
+        info: (m: string, d?: unknown) => { appLogger.info(m, { data: d }); },
+        warn: (m: string, d?: unknown) => { appLogger.warn(m, { data: d }); },
+        error: (m: string, d?: unknown) => { appLogger.error(m, d); },
+      };
+      const perFile = config.input.batch === true;
+      let res: EngineResult;
+      if (!perFile) {
+        res = await engine.run(input, options, {
+          signal: ac.signal,
+          onProgress: (p, m) => { setProgress(p); if (m) setMessage(m); },
+          logger,
+        });
+        if (!("error" in res)) setOutput({ name: config.output.fileName, mime: config.output.mime });
+      } else {
+        // Batch: the engine runs once per file; several outputs are packed into one ZIP.
+        const outs: { name: string; data: Uint8Array }[] = [];
+        let bytesOut = 0;
+        res = { ok: false, error: { code: "processing_failed", message: "Nothing was processed." } };
+        for (let i = 0; i < input.length; i++) {
+          const share = 100 / input.length;
+          const r = await engine.run([input[i]], options, {
+            signal: ac.signal,
+            onProgress: (p, m) => {
+              setProgress(Math.round(i * share + (p * share) / 100));
+              setMessage(input.length > 1 ? `File ${i + 1} of ${input.length}: ${m ?? input[i].name}` : m ?? "Working");
+            },
+            logger,
+          });
+          if ("error" in r) {
+            res = r.error.code === "cancelled" || input.length === 1
+              ? r
+              : { ok: false, error: { ...r.error, message: `${input[i].name}: ${r.error.message}` } };
+            outs.length = 0;
+            break;
+          }
+          outs.push({ name: `${config.output.prefix ?? ""}${input[i].name}`, data: r.data });
+          bytesOut += r.data.byteLength;
+        }
+        if (outs.length === input.length) {
+          const bytesIn = input.reduce((s, f) => s + f.bytes.byteLength, 0);
+          if (outs.length === 1) {
+            res = { ok: true, data: outs[0].data, stats: { bytesIn, bytesOut, itemsIn: 1 } };
+            setOutput({ name: config.output.prefix ? outs[0].name : config.output.fileName, mime: config.output.mime });
+          } else {
+            setMessage("Packing ZIP");
+            const { default: JSZip } = await import("jszip");
+            const zip = new JSZip();
+            const used = new Set<string>();
+            for (const o of outs) {
+              let n = o.name, k = 1;
+              while (used.has(n)) n = o.name.replace(/(\.[^.]+)?$/, `-${k++}$1`);
+              used.add(n); zip.file(n, o.data);
+            }
+            const data = await zip.generateAsync({ type: "uint8array" });
+            res = { ok: true, data, stats: { bytesIn, bytesOut: data.byteLength, itemsIn: outs.length, note: `ZIP with ${outs.length} files` } };
+            setOutput({ name: `${config.slug}.zip`, mime: "application/zip" });
+          }
+        }
+      }
       if (!("error" in res)) { setResult(res); setStage("done"); }
       else if (res.error.code === "cancelled") { setStage("input"); setInputNote(res.error.message); }
       else { setError(res.error.message); setStage("error"); }
