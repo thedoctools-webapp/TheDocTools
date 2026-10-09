@@ -106,3 +106,4 @@
 - [x] Phase 5: output checks 59/59 desktop+mobile (fixed blank image-editor output, blank-page remover freeze, BMP/HEIC/TIFF/ICO/AVIF rejected at upload)
 - [ ] Admin page tests (needs user 2FA session)
 - [ ] Tool architecture: move remaining tools onto src/tools (Merge PDF done)
+- [x] Pricing page: plans were hidden (no public read + empty hook); now loads Free/Pro/Business with yearly -20%
