@@ -40,6 +40,8 @@ export interface EngineSuccess<T = Uint8Array> {
   ok: true;
   data: T;
   stats: { bytesIn: number; bytesOut: number; itemsIn: number; itemsOut?: number; note?: string };
+  /** Several named outputs from one run (e.g. Split PDF). The shell zips them when there is more than one. */
+  files?: { name: string; data: Uint8Array }[];
 }
 export interface EngineFailure {
   ok: false;
