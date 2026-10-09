@@ -97,6 +97,7 @@
 - [x] E-sign with multiple signers (Sign PDF, up to 5, summary page + SHA-256), tested
 - [x] Trust/speed: shared Cancel button (all tools using the progress screen), size limits already enforced at upload; heavy engines already lazy per page
 - [x] 2FA hardening: fresh code before recovery codes, 5/hour recovery limit, 30-day device expiry, sign out everywhere
+- [x] Estimated time-left hint on tool progress screens
 - [ ] 2FA: email alerts on recovery use / new device; passkeys
 - [ ] Admin page tests (user signs in with own 2FA code)
 
