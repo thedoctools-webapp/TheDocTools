@@ -21,7 +21,7 @@ export interface ToolShellProps<O> {
   /** Lazy engine loader, so heavy libraries load only when the user runs the tool. */
   loadEngine: () => Promise<{ run: (input: FileInput[], options: O, ctx: EngineContext) => Promise<EngineResult> }>;
   defaultOptions: O;
-  renderOptions?: (options: O, setOptions: (o: O) => void) => ReactNode;
+  renderOptions?: (options: O, setOptions: (o: O) => void, files: File[]) => ReactNode;
   actionLabel?: (count: number) => string;
   reorderable?: boolean;
 }
@@ -41,14 +41,15 @@ export default function ToolShell<O>({
   const [inputNote, setInputNote] = useState("");
   const [result, setResult] = useState<Extract<EngineResult, { ok: true }> | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [output, setOutput] = useState({ name: config.output.fileName, mime: config.output.mime });
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const hintId = useId();
   const { minFiles = 1, maxFiles = 1, maxSizeMb = 100, accept, multiple } = config.input;
 
   const downloadUrl = useMemo(
-    () => (result ? URL.createObjectURL(new Blob([result.data as BlobPart], { type: config.output.mime })) : ""),
-    [result, config.output.mime],
+    () => (result ? URL.createObjectURL(new Blob([result.data as BlobPart], { type: output.mime })) : ""),
+    [result, output.mime],
   );
   useEffect(() => () => { if (downloadUrl) URL.revokeObjectURL(downloadUrl); }, [downloadUrl]);
 
@@ -209,7 +210,7 @@ export default function ToolShell<O>({
             {renderOptions && files.length > 0 && (
               <section aria-labelledby="ts-options" className="space-y-3 rounded-2xl border border-border bg-card p-4">
                 <h2 id="ts-options" className="text-sm font-semibold text-foreground">Options</h2>
-                {renderOptions(options, setOptions)}
+                {renderOptions(options, setOptions, files)}
               </section>
             )}
 
@@ -245,7 +246,7 @@ export default function ToolShell<O>({
               <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">After</dt><dd className="font-medium text-foreground">1 file{result.stats.note ? `, ${result.stats.note}` : ""}, {fmt(result.stats.bytesOut)}</dd></div>
             </dl>
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg"><a href={downloadUrl} download={config.output.fileName}><Download className="h-4 w-4" aria-hidden="true" /> Download {config.output.fileName}</a></Button>
+              <Button asChild size="lg"><a href={downloadUrl} download={output.name}><Download className="h-4 w-4" aria-hidden="true" /> Download {output.name}</a></Button>
               <Button variant="outline" size="lg" onClick={reset}><RotateCcw className="h-4 w-4" aria-hidden="true" /> Start over</Button>
             </div>
           </section>

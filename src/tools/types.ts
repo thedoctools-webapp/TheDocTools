@@ -18,8 +18,10 @@ export interface ToolConfig {
   howToSteps: string[];
   related: string[];         // slugs of related tools
   privacy: PrivacyMode;
-  input: { accept: string; multiple: boolean; minFiles?: number; maxFiles?: number; maxSizeMb?: number };
-  output: { mime: string; fileName: string };
+  /** batch: the engine runs once per file; several outputs are delivered as one ZIP. */
+  input: { accept: string; multiple: boolean; minFiles?: number; maxFiles?: number; maxSizeMb?: number; batch?: boolean };
+  /** prefix: batch tools name each output `${prefix}${originalName}`. */
+  output: { mime: string; fileName: string; prefix?: string };
 }
 
 export interface EngineLogger {
