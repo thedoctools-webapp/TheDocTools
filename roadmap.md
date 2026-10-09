@@ -107,3 +107,4 @@
 - [ ] Admin page tests (needs user 2FA session)
 - [ ] Tool architecture: move remaining tools onto src/tools (Merge PDF done)
 - [x] Pricing page: plans were hidden (no public read + empty hook); now loads Free/Pro/Business with yearly -20%
+- [x] Blog: 5 full articles (compress PDF, merge PDF, PDF to Word, OCR, image compression), article pages at /blog/<slug>, blog switched on, 3 placeholder posts hidden
