@@ -110,7 +110,6 @@ const PdfToWord = lazy(() => import("./pages/PdfToWord"));
 const WordToPdf = lazy(() => import("./pages/WordToPdf"));
 const JpgToPdf = lazy(() => import("./pages/JpgToPdf"));
 const PdfToJpg = lazy(() => import("./pages/PdfToJpg"));
-const AddWatermark = lazy(() => import("./pages/AddWatermark"));
 const ProtectPdf = lazy(() => import("./pages/ProtectPdf"));
 const UnlockPdf = lazy(() => import("./pages/UnlockPdf"));
 const OcrPdf = lazy(() => import("./pages/OcrPdf"));
@@ -132,7 +131,6 @@ const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
 const PdfPageSizeChanger = lazy(() => import("./pages/PdfPageSizeChanger"));
 const AddHeaderFooter = lazy(() => import("./pages/AddHeaderFooter"));
 const ExtractImagesPdf = lazy(() => import("./pages/ExtractImagesPdf"));
-const FlattenPdf = lazy(() => import("./pages/FlattenPdf"));
 const PdfMetadataEditor = lazy(() => import("./pages/PdfMetadataEditor"));
 const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 // New PDF tools
@@ -732,7 +730,6 @@ const App = () => (
               <Route path="/word-to-pdf" element={<WordToPdf />} />
               <Route path="/jpg-to-pdf" element={<JpgToPdf />} />
               <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
-              <Route path="/add-watermark" element={<AddWatermark />} />
               <Route path="/protect-pdf" element={<ProtectPdf />} />
               <Route path="/unlock-pdf" element={<UnlockPdf />} />
               <Route path="/ocr-pdf" element={<OcrPdf />} />
@@ -754,7 +751,6 @@ const App = () => (
               <Route path="/pdf-page-size-changer" element={<PdfPageSizeChanger />} />
               <Route path="/add-header-footer" element={<AddHeaderFooter />} />
               <Route path="/extract-images-pdf" element={<ExtractImagesPdf />} />
-              <Route path="/flatten-pdf" element={<FlattenPdf />} />
               <Route path="/pdf-metadata-editor" element={<PdfMetadataEditor />} />
               <Route path="/annotate-pdf" element={<AnnotatePdf />} />
               {/* New PDF Tools */}
