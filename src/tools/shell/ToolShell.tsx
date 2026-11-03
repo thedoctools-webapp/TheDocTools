@@ -178,7 +178,7 @@ export default function ToolShell<O>({
 
   return (
     <ToolPageShell title={config.name} description={config.description} icon={icon} colorClass={colorClass}
-      specs={{ input: accept.split(",")[0].replace(".", "").toUpperCase(), output: config.output.fileName.split(".").pop()?.toUpperCase(), maxSize: `${maxSizeMb} MB`, batch: maxFiles > 1 ? `${maxFiles} files` : undefined }}>
+      specs={{ input: accept.split(",")[0].replace(".", "").toUpperCase(), output: config.output.fileName.split(".").pop()?.toUpperCase(), maxSize: `${maxSizeMb} MB`, batch: maxFiles > 1 && minFiles < maxFiles ? `${maxFiles} files` : undefined }}>
       <div className="space-y-6">
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground">
           <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" /> {PRIVACY_TEXT[config.privacy]}
@@ -204,7 +204,7 @@ export default function ToolShell<O>({
               <Upload className="h-8 w-8 text-muted-foreground" aria-hidden="true" />
               <span className="font-medium text-foreground">Drop files here or press to choose</span>
               <span id={hintId} className="text-sm text-muted-foreground">
-                {multiple ? `${minFiles} to ${maxFiles} files` : "One file"}, up to {maxSizeMb} MB each
+                {!multiple ? "One file" : minFiles === maxFiles ? `${maxFiles} files` : `${minFiles} to ${maxFiles} files`}, up to {maxSizeMb} MB each
               </span>
               <input ref={inputRef} type="file" className="sr-only" tabIndex={-1} accept={accept} multiple={multiple}
                 aria-label={`Choose files for ${config.name}`}
