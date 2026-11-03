@@ -20,6 +20,9 @@ import removePdfRestrictions from "./remove-pdf-restrictions/tool.config";
 import duplicatePdfPages from "./duplicate-pdf-pages/tool.config";
 import insertPagePdf from "./insert-page-pdf/tool.config";
 import replacePdfPage from "./replace-pdf-page/tool.config";
+import cropPdf from "./crop-pdf/tool.config";
+import pdfPageSizeChanger from "./pdf-page-size-changer/tool.config";
+import addHeaderFooter from "./add-header-footer/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -43,6 +46,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: duplicatePdfPages, load: () => import("./duplicate-pdf-pages/Tool") },
   { config: insertPagePdf, load: () => import("./insert-page-pdf/Tool") },
   { config: replacePdfPage, load: () => import("./replace-pdf-page/Tool") },
+  { config: cropPdf, load: () => import("./crop-pdf/Tool") },
+  { config: pdfPageSizeChanger, load: () => import("./pdf-page-size-changer/Tool") },
+  { config: addHeaderFooter, load: () => import("./add-header-footer/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
