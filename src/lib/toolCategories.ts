@@ -111,8 +111,8 @@ export const categories: ToolCategory[] = [
   {
     label: "PDF Security",
     tools: [
-      { title: "Unlock PDF", description: "Remove password protection from PDFs", icon: Unlock, colorClass: "bg-role-security", href: "/unlock-pdf", tags: ["unlock", "password", "remove", "pdf"] },
-      { title: "Protect PDF", description: "Encrypt your PDFs with a password", icon: Lock, colorClass: "bg-role-security", href: "/protect-pdf", tags: ["protect", "encrypt", "password", "secure", "pdf"] },
+      { title: "Unlock PDF", description: "Remove the password from a PDF you can open", icon: Unlock, colorClass: "bg-role-security", href: "/unlock-pdf", tags: ["unlock", "password", "remove", "pdf"] },
+      { title: "Protect PDF", description: "Lock your PDFs with a password using AES-256", icon: Lock, colorClass: "bg-role-security", href: "/protect-pdf", tags: ["protect", "encrypt", "password", "secure", "pdf"] },
       { title: "Sign PDF", description: "Draw your signature on a PDF", icon: PenTool, colorClass: "bg-role-security", href: "/sign-pdf", tags: ["sign", "signature", "pdf"] },
       { title: "Redact PDF", description: "Black out sensitive information", icon: EyeOff, colorClass: "bg-role-security", href: "/redact-pdf", tags: ["redact", "blackout", "sensitive", "pdf"] },
       { title: "Compare PDF", description: "Compare two PDFs side by side", icon: GitCompare, colorClass: "bg-role-security", href: "/compare-pdf", tags: ["compare", "diff", "side", "pdf"] },
