@@ -125,8 +125,8 @@ export const categories: ToolCategory[] = [
   {
     label: "Advanced PDF",
     tools: [
-      { title: "PDF Page Size Changer", description: "Resize PDF pages to any standard format", icon: Maximize2, colorClass: "bg-role-document", href: "/pdf-page-size-changer", tags: ["resize", "page", "size", "a4", "letter", "pdf"], isNew: true },
-      { title: "Add Header/Footer", description: "Insert headers and footers on every page", icon: BookOpen, colorClass: "bg-role-document", href: "/add-header-footer", tags: ["header", "footer", "text", "pdf"], isNew: true },
+      { title: "PDF Page Size Changer", description: "Change pages to A4, Letter and more, content scaled to fit", icon: Maximize2, colorClass: "bg-role-document", href: "/pdf-page-size-changer", tags: ["resize", "page", "size", "a4", "letter", "pdf"], isNew: true },
+      { title: "Add Header/Footer", description: "Print a header and footer on every page, with page numbers", icon: BookOpen, colorClass: "bg-role-document", href: "/add-header-footer", tags: ["header", "footer", "text", "pdf"], isNew: true },
       { title: "Extract Images", description: "Pull all images out of a PDF file", icon: Images, colorClass: "bg-role-document", href: "/extract-images-pdf", tags: ["extract", "images", "pdf", "pictures"], isNew: true },
       { title: "Flatten PDF", description: "Lock filled-in form fields into the page", icon: Layers, colorClass: "bg-role-document", href: "/flatten-pdf", tags: ["flatten", "forms", "annotations", "pdf"] },
       { title: "PDF Metadata Editor", description: "Edit title, author and document properties", icon: Info, colorClass: "bg-role-document", href: "/pdf-metadata-editor", tags: ["metadata", "title", "author", "properties", "pdf"] },
