@@ -17,6 +17,9 @@ import unlockPdf from "./unlock-pdf/tool.config";
 import pdfMetadataEditor from "./pdf-metadata-editor/tool.config";
 import addPdfPermissions from "./add-pdf-permissions/tool.config";
 import removePdfRestrictions from "./remove-pdf-restrictions/tool.config";
+import duplicatePdfPages from "./duplicate-pdf-pages/tool.config";
+import insertPagePdf from "./insert-page-pdf/tool.config";
+import replacePdfPage from "./replace-pdf-page/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -37,6 +40,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: pdfMetadataEditor, load: () => import("./pdf-metadata-editor/Tool") },
   { config: addPdfPermissions, load: () => import("./add-pdf-permissions/Tool") },
   { config: removePdfRestrictions, load: () => import("./remove-pdf-restrictions/Tool") },
+  { config: duplicatePdfPages, load: () => import("./duplicate-pdf-pages/Tool") },
+  { config: insertPagePdf, load: () => import("./insert-page-pdf/Tool") },
+  { config: replacePdfPage, load: () => import("./replace-pdf-page/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
