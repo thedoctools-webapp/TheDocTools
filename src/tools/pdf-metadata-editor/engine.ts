@@ -19,7 +19,7 @@ export async function readMeta(bytes: Uint8Array): Promise<PdfMeta> {
     title: doc.getTitle() ?? "",
     author: doc.getAuthor() ?? "",
     subject: doc.getSubject() ?? "",
-    keywords: (doc.getKeywords() ?? "").split(/\s*[,;]\s*|\s{2,}/).filter(Boolean).join(", "),
+    keywords: doc.getKeywords() ?? "",
     creator: doc.getCreator() ?? "",
   };
 }
@@ -47,7 +47,8 @@ export async function run(input: FileInput[], o: MetadataOptions, ctx: EngineCon
     doc.setTitle(o.title.trim());
     doc.setAuthor(o.author.trim());
     doc.setSubject(o.subject.trim());
-    doc.setKeywords(splitKeywords(o.keywords));
+    // One comma-separated entry: pdf-lib joins array items with spaces, which merges multi-word keywords.
+    doc.setKeywords([splitKeywords(o.keywords).join(", ")]);
     doc.setCreator(o.creator.trim());
     doc.setModificationDate(new Date());
     ctx.onProgress(85, "Saving PDF");
