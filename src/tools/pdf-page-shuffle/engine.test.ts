@@ -27,7 +27,7 @@ describe("pdf-page-shuffle engine", () => {
 
   it("keeps the first and last page in place when asked", async () => {
     const res = await run([{ name: "a.pdf", bytes: await makePdf(6) }], { seed: 7, keepFirst: true, keepLast: true }, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if (!res.ok) throw new Error("expected ok");
     const m = await marks(res.data);
     expect(m[0]).toBe(0);
     expect(m[5]).toBe(5);
@@ -37,7 +37,7 @@ describe("pdf-page-shuffle engine", () => {
 
   it("explains when there is nothing to shuffle", async () => {
     const res = await run([{ name: "a.pdf", bytes: await makePdf(2) }], { keepFirst: true }, ctx());
-    if (res.ok) throw new Error("expected error");
+    if (!("error" in res)) throw new Error("expected error");
     expect(res.error.message).toContain("nothing to shuffle");
   });
 });

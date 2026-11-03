@@ -21,7 +21,7 @@ describe("pdf-booklet-creator engine", () => {
 
   it("puts 2 pages on each landscape side and adds blanks", async () => {
     const res = await run([{ name: "a.pdf", bytes: await makePdf(5) }], { layout: "sheets" }, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if (!res.ok) throw new Error("expected ok");
     const doc = await PDFDocument.load(res.data);
     expect(doc.getPageCount()).toBe(4); // 2 sheets, front + back
     expect(doc.getPage(0).getSize()).toEqual({ width: 408, height: 300 }); // widest page 204 x 2
@@ -30,7 +30,7 @@ describe("pdf-booklet-creator engine", () => {
 
   it("page order only keeps one page per side, blanks matching the first page", async () => {
     const res = await run([{ name: "a.pdf", bytes: await makePdf(4) }], { layout: "order" }, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if (!res.ok) throw new Error("expected ok");
     const widths = (await PDFDocument.load(res.data)).getPages().map((p) => p.getWidth() - 200);
     expect(widths).toEqual([3, 0, 1, 2]);
   });
@@ -54,14 +54,14 @@ describe("pdf-booklet-creator engine", () => {
     t.drawText("Turned", { x: 20, y: 20 });
     t.setRotation(degrees(90));
     const res = await run([{ name: "a.pdf", bytes: await doc.save() }], {}, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if (!res.ok) throw new Error("expected ok");
     // Both pages look 200 x 300 to the viewer, so each half is 200 x 300.
     expect((await PDFDocument.load(res.data)).getPage(0).getSize()).toEqual({ width: 400, height: 300 });
   });
 
   it("needs at least 2 pages", async () => {
     const res = await run([{ name: "a.pdf", bytes: await makePdf(1) }], {}, ctx());
-    if (res.ok) throw new Error("expected error");
+    if (!("error" in res)) throw new Error("expected error");
     expect(res.error.message).toContain("at least 2");
   });
 });
