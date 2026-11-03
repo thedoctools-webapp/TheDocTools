@@ -2,6 +2,7 @@ import { Image } from "lucide-react";
 import ToolShell from "../shell/ToolShell";
 import { Button } from "@/components/ui/button";
 import config from "./tool.config";
+import type { ToolConfig } from "../types";
 import type { JpgToPdfOptions, Margin, Orientation, PageSize } from "./engine";
 
 function Choice<T extends string>({ legend, value, items, onPick }: { legend: string; value: T; items: { v: T; label: string }[]; onPick: (v: T) => void }) {
@@ -39,9 +40,10 @@ function Options({ o, set }: { o: JpgToPdfOptions; set: (o: JpgToPdfOptions) => 
   );
 }
 
-const JpgToPdfTool = () => (
+/** Shared by JPG to PDF and PNG to PDF: same engine, separate pages. */
+export const ImagesToPdfTool = ({ config: cfg = config }: { config?: ToolConfig }) => (
   <ToolShell<JpgToPdfOptions>
-    config={config}
+    config={cfg}
     icon={Image}
     colorClass="bg-role-document"
     loadEngine={() => import("./engine")}
@@ -51,5 +53,7 @@ const JpgToPdfTool = () => (
     renderOptions={(o, set) => <Options o={o} set={set} />}
   />
 );
+
+const JpgToPdfTool = () => <ImagesToPdfTool />;
 
 export default JpgToPdfTool;
