@@ -25,7 +25,7 @@ describe("pdf-metadata-editor engine", () => {
   it("writes new details, keeps multi-word keywords and the original producer", async () => {
     const res = await run([{ name: "a.pdf", bytes: await makePdf() }],
       { ...EMPTY_META, title: "Invoice 42", author: "Ada", keywords: "tax return, 2026 , ,receipts" }, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if ("error" in res) throw new Error(res.error.message);
     const out = await PDFDocument.load(res.data, { updateMetadata: false });
     expect(out.getTitle()).toBe("Invoice 42");
     expect(out.getAuthor()).toBe("Ada");
@@ -48,9 +48,9 @@ describe("pdf-metadata-editor engine", () => {
 
   it("names an unreadable file and honours cancel", async () => {
     const bad = await run([{ name: "bad.pdf", bytes: new Uint8Array([1]) }], EMPTY_META, ctx());
-    if (bad.ok) throw new Error("expected error"); else expect(bad.error.message).toContain("bad.pdf");
+    if (!("error" in bad)) throw new Error("expected error"); else expect(bad.error.message).toContain("bad.pdf");
     const ac = new AbortController(); ac.abort();
     const c = await run([{ name: "a.pdf", bytes: await makePdf() }], EMPTY_META, ctx(ac.signal));
-    if (c.ok) throw new Error("expected cancel"); else expect(c.error.code).toBe("cancelled");
+    if (!("error" in c)) throw new Error("expected cancel"); else expect(c.error.code).toBe("cancelled");
   });
 });

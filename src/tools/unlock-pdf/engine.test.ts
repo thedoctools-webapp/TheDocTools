@@ -20,7 +20,7 @@ describe("unlock-pdf engine", () => {
     const locked = await run([{ name: "a.pdf", bytes: await makePdf(2) }], opts(), ctx());
     if (!locked.ok) throw new Error("expected ok");
     const res = await unlock([{ name: "a.pdf", bytes: locked.data }], { password: "s3cret!" }, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if ("error" in res) throw new Error(res.error.message);
     expect((await isEncrypted(res.data)).encrypted).toBe(false);
     expect((await PDFDocument.load(res.data)).getPageCount()).toBe(2);
   });
@@ -29,9 +29,9 @@ describe("unlock-pdf engine", () => {
     const locked = await run([{ name: "a.pdf", bytes: await makePdf() }], opts(), ctx());
     if (!locked.ok) throw new Error("expected ok");
     const wrong = await unlock([{ name: "a.pdf", bytes: locked.data }], { password: "nope" }, ctx());
-    if (wrong.ok) throw new Error("expected error"); else expect(wrong.error.message).toContain("doesn't open");
+    if (!("error" in wrong)) throw new Error("expected error"); else expect(wrong.error.message).toContain("doesn't open");
     const none = await unlock([{ name: "a.pdf", bytes: locked.data }], { password: "" }, ctx());
-    if (none.ok) throw new Error("expected error"); else expect(none.error.message).toContain("needs its password");
+    if (!("error" in none)) throw new Error("expected error"); else expect(none.error.message).toContain("needs its password");
   });
 
   it("passes an unlocked PDF through unchanged and names a damaged file", async () => {
@@ -40,6 +40,6 @@ describe("unlock-pdf engine", () => {
     if (!res.ok) throw new Error("expected ok");
     expect(res.stats.note).toBe("This PDF had no password | saved unchanged");
     const bad = await unlock([{ name: "bad.pdf", bytes: new Uint8Array([1, 2, 3]) }], { password: "" }, ctx());
-    if (bad.ok) throw new Error("expected error"); else expect(bad.error.message).toContain("bad.pdf");
+    if (!("error" in bad)) throw new Error("expected error"); else expect(bad.error.message).toContain("bad.pdf");
   });
 });

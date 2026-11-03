@@ -18,7 +18,7 @@ async function makePdf(pages = 3) {
 describe("protect-pdf engine", () => {
   it("really encrypts with AES-256 and only the right password opens it", async () => {
     const res = await run([{ name: "a.pdf", bytes: await makePdf() }], opts(), ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if ("error" in res) throw new Error(res.error.message);
     const info = await isEncrypted(res.data);
     expect(info.encrypted).toBe(true);
     expect(info.algorithm).toBe("AES-256");
@@ -33,19 +33,19 @@ describe("protect-pdf engine", () => {
     expect(checkPassword({ password: "abc", confirm: "abc" })).toBe("Use at least 4 characters.");
     expect(checkPassword({ password: "abcd", confirm: "abce" })).toBe("The two passwords don't match.");
     const r = await run([{ name: "a.pdf", bytes: await makePdf() }], opts("abcd", "abce"), ctx());
-    if (r.ok) throw new Error("expected error"); else expect(r.error.code).toBe("invalid_input");
+    if (!("error" in r)) throw new Error("expected error"); else expect(r.error.code).toBe("invalid_input");
   });
 
   it("refuses a PDF that already has a password", async () => {
     const first = await run([{ name: "a.pdf", bytes: await makePdf() }], opts(), ctx());
     if (!first.ok) throw new Error("expected ok");
     const again = await run([{ name: "locked.pdf", bytes: first.data }], opts(), ctx());
-    if (again.ok) throw new Error("expected error"); else expect(again.error.message).toContain("already has a password");
+    if (!("error" in again)) throw new Error("expected error"); else expect(again.error.message).toContain("already has a password");
   });
 
   it("honours cancel", async () => {
     const ac = new AbortController(); ac.abort();
     const r = await run([{ name: "a.pdf", bytes: await makePdf() }], opts(), ctx(ac.signal));
-    if (r.ok) throw new Error("expected cancel"); else expect(r.error.code).toBe("cancelled");
+    if (!("error" in r)) throw new Error("expected cancel"); else expect(r.error.code).toBe("cancelled");
   });
 });
