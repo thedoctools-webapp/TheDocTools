@@ -44,13 +44,17 @@ const routes = {};
 for (const m of app.matchAll(/<Route path="([^"]+)" element=\{<(\w+)([^>]*)\/?>/g)) {
   routes[m[1]] = m[2] === "Navigate" ? { redirect: (m[3].match(/to="([^"]+)"/) || [])[1] || "?" } : { component: m[2] };
 }
+// Tools on the src/tools/<slug>/ pattern are routed from src/tools/registry.ts.
+for (const m of read("src/tools/registry.ts").matchAll(/import\("\.\/([\w-]+)\/Tool"\)/g)) {
+  routes[`/${m[1]}`] = { file: `src/tools/${m[1]}/Tool.tsx` };
+}
 const resolveFile = (base) => {
   for (const ext of [".tsx", ".ts", "/index.tsx", "/index.ts"]) if (exists(base + ext)) return base + ext;
   return exists(base) ? base : null;
 };
 
 // ---------- libraries that indicate real processing ----------
-const LIBS = ["pdf-lib", "pdfjs-dist", "jspdf", "tesseract.js", "jszip", "xlsx", "exceljs", "mammoth", "docx",
+const LIBS = ["pdf-lib", "@pdfsmaller/pdf-encrypt", "@pdfsmaller/pdf-decrypt", "pdfjs-dist", "jspdf", "tesseract.js", "jszip", "xlsx", "exceljs", "mammoth", "docx",
   "heic2any", "browser-image-compression", "@imgly/background-removal", "qrcode", "jsqr", "crypto-js", "spark-md5",
   "marked", "turndown", "papaparse", "ffmpeg", "@ffmpeg/ffmpeg", "html2canvas", "fabric", "pica", "js-yaml", "diff",
   "sql-formatter", "prettier", "jsbarcode", "upng-js", "gifenc", "exifr", "piexifjs", "pptxgenjs"];
@@ -78,7 +82,7 @@ function analyse(file) {
       const lib = LIBS.find((l) => spec === l || spec.startsWith(l + "/"));
       if (lib) libs.add(lib);
       const lf = localFile(spec, f);
-      if (lf && /src\/(components|lib|pages|workers|hooks)\//.test(lf) && !/components\/(ui|layout|seo|landing)\/|ToolPageLayout|ToolPageShell|toolCategories|seoConfig/.test(lf)) visit(lf, depth + 1);
+      if (lf && /src\/(components|lib|pages|workers|hooks|tools)\//.test(lf) && !/components\/(ui|layout|seo|landing)\/|ToolPageLayout|ToolPageShell|toolCategories|seoConfig/.test(lf)) visit(lf, depth + 1);
     }
     if (/new Worker|workers\//.test(src)) libs.add("web worker");
     if (/getContext\(["']2d["']\)|OffscreenCanvas/.test(src)) libs.add("canvas");
@@ -113,7 +117,6 @@ const PARTIAL_RX = /not (cryptographic|real) encryption|metadata[- ]only|cannot 
 
 // Manually confirmed limitations that static analysis cannot see.
 const KNOWN = {
-  "/protect-pdf": ["partial", "Browser cannot apply real PDF encryption; tags metadata only"],
   "/pdf-to-pdfa": ["partial", "Writes PDF/A metadata with pdf-lib; conformance not validated (no veraPDF check)"],
 };
 const rows = [];
@@ -122,7 +125,7 @@ for (const t of catalog) {
   const row = { name: t.title, route: t.href, status: "real", libs: "-", problems: [], size: "-" };
   if (!r) { row.status = "placeholder"; row.problems.push("No route in App.tsx (404)"); rows.push(row); continue; }
   if (r.redirect) { row.status = "placeholder"; row.problems.push(`Redirects to ${r.redirect} (retired)`); rows.push(row); continue; }
-  const file = lazyMap[r.component] && resolveFile(lazyMap[r.component].replace(/\.tsx?$/, ""));
+  const file = r.file || lazyMap[r.component] && resolveFile(lazyMap[r.component].replace(/\.tsx?$/, ""));
   if (!file) { row.status = "placeholder"; row.problems.push(`Component ${r.component} file not found`); rows.push(row); continue; }
   const a = analyse(file);
   row.libs = a.libs.length ? a.libs.join(", ") : "native JS";
