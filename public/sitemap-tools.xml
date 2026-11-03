@@ -265,13 +265,37 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thedoctools.lovable.app/scan-to-pdf</loc>
+    <loc>https://thedoctools.lovable.app/add-background-pdf</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://thedoctools.lovable.app/split-pdf-by-size</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/clean-pdf</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/remove-hidden-data</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/remove-unused-objects</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/scan-to-pdf</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -301,12 +325,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://thedoctools.lovable.app/remove-unused-objects</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://thedoctools.lovable.app/compress-images-pdf</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -314,18 +332,6 @@
   </url>
   <url>
     <loc>https://thedoctools.lovable.app/reduce-pdf-resolution</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/clean-pdf</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/remove-hidden-data</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -422,12 +428,6 @@
   </url>
   <url>
     <loc>https://thedoctools.lovable.app/add-image-to-pdf</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/add-background-pdf</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
