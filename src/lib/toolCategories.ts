@@ -60,7 +60,7 @@ export const categories: ToolCategory[] = [
       { title: "Compress Images in PDF", description: "Reduce embedded image sizes", icon: Minimize2, colorClass: "bg-role-document", href: "/compress-images-pdf", tags: ["compress", "images", "reduce", "pdf"], isNew: true },
       { title: "Reduce Resolution", description: "Lower PDF resolution for smaller files", icon: Minimize2, colorClass: "bg-role-document", href: "/reduce-pdf-resolution", tags: ["reduce", "resolution", "dpi", "pdf"], isNew: true },
       { title: "Clean PDF", description: "Strip metadata and rebuild clean PDF", icon: Sparkles, colorClass: "bg-role-document", href: "/clean-pdf", tags: ["clean", "strip", "metadata", "pdf"], isNew: true },
-      { title: "Remove Hidden Data", description: "Remove hidden metadata and layers", icon: EyeOff, colorClass: "bg-role-document", href: "/remove-hidden-data", tags: ["hidden", "metadata", "remove", "privacy", "pdf"], isNew: true },
+      { title: "Remove Hidden Data", description: "Remove details, scripts, attached files and comments", icon: EyeOff, colorClass: "bg-role-document", href: "/remove-hidden-data", tags: ["hidden", "metadata", "remove", "privacy", "pdf"], isNew: true },
     ],
   },
   {
@@ -98,7 +98,7 @@ export const categories: ToolCategory[] = [
       { title: "Replace Text in PDF", description: "Search and replace text in PDF pages", icon: Replace, colorClass: "bg-role-document", href: "/replace-text-pdf", tags: ["replace", "search", "text", "pdf"], isNew: true },
       { title: "Remove Watermark", description: "Remove watermark overlays from PDFs", icon: Eraser, colorClass: "bg-role-document", href: "/remove-watermark-pdf", tags: ["remove", "watermark", "clean", "pdf"], isNew: true },
       { title: "Add Image to PDF", description: "Insert images into PDF pages", icon: ImagePlus, colorClass: "bg-role-document", href: "/add-image-to-pdf", tags: ["image", "insert", "add", "pdf"], isNew: true },
-      { title: "Add Background", description: "Add colored background to PDF pages", icon: Layers, colorClass: "bg-role-document", href: "/add-background-pdf", tags: ["background", "color", "pdf"], isNew: true },
+      { title: "Add Background", description: "Put a colour behind your PDF pages", icon: Layers, colorClass: "bg-role-document", href: "/add-background-pdf", tags: ["background", "color", "pdf"], isNew: true },
       { title: "Remove Background", description: "Strip background from PDF pages", icon: Eraser, colorClass: "bg-role-document", href: "/remove-background-pdf", tags: ["remove", "background", "pdf"], isNew: true },
       { title: "Add Shapes", description: "Draw shapes on PDF pages", icon: Pentagon, colorClass: "bg-role-document", href: "/add-shapes-pdf", tags: ["shapes", "rectangle", "circle", "draw", "pdf"], isNew: true },
       { title: "Underline Text", description: "Add underlined text to PDF", icon: Underline, colorClass: "bg-role-document", href: "/underline-pdf-text", tags: ["underline", "text", "pdf"], isNew: true },

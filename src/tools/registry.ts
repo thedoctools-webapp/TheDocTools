@@ -29,6 +29,11 @@ import pdfBookmarkEditor from "./pdf-bookmark-editor/tool.config";
 import pngToPdf from "./png-to-pdf/tool.config";
 import pdfPageShuffle from "./pdf-page-shuffle/tool.config";
 import pdfBookletCreator from "./pdf-booklet-creator/tool.config";
+import addBackgroundPdf from "./add-background-pdf/tool.config";
+import splitPdfBySize from "./split-pdf-by-size/tool.config";
+import cleanPdf from "./clean-pdf/tool.config";
+import removeHiddenData from "./remove-hidden-data/tool.config";
+import removeUnusedObjects from "./remove-unused-objects/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -61,6 +66,11 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: pngToPdf, load: () => import("./png-to-pdf/Tool") },
   { config: pdfPageShuffle, load: () => import("./pdf-page-shuffle/Tool") },
   { config: pdfBookletCreator, load: () => import("./pdf-booklet-creator/Tool") },
+  { config: addBackgroundPdf, load: () => import("./add-background-pdf/Tool") },
+  { config: splitPdfBySize, load: () => import("./split-pdf-by-size/Tool") },
+  { config: cleanPdf, load: () => import("./clean-pdf/Tool") },
+  { config: removeHiddenData, load: () => import("./remove-hidden-data/Tool") },
+  { config: removeUnusedObjects, load: () => import("./remove-unused-objects/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
