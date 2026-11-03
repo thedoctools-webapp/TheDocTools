@@ -23,6 +23,9 @@ import replacePdfPage from "./replace-pdf-page/tool.config";
 import cropPdf from "./crop-pdf/tool.config";
 import pdfPageSizeChanger from "./pdf-page-size-changer/tool.config";
 import addHeaderFooter from "./add-header-footer/tool.config";
+import jpgToPdf from "./jpg-to-pdf/tool.config";
+import repairPdf from "./repair-pdf/tool.config";
+import pdfBookmarkEditor from "./pdf-bookmark-editor/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -49,6 +52,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: cropPdf, load: () => import("./crop-pdf/Tool") },
   { config: pdfPageSizeChanger, load: () => import("./pdf-page-size-changer/Tool") },
   { config: addHeaderFooter, load: () => import("./add-header-footer/Tool") },
+  { config: jpgToPdf, load: () => import("./jpg-to-pdf/Tool") },
+  { config: repairPdf, load: () => import("./repair-pdf/Tool") },
+  { config: pdfBookmarkEditor, load: () => import("./pdf-bookmark-editor/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

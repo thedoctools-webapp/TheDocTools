@@ -108,13 +108,11 @@ const registryToolRoutes = toolRoutes.map((r) => ({ path: r.path, Component: laz
 const CompressPdf = lazy(() => import("./pages/CompressPdf"));
 const PdfToWord = lazy(() => import("./pages/PdfToWord"));
 const WordToPdf = lazy(() => import("./pages/WordToPdf"));
-const JpgToPdf = lazy(() => import("./pages/JpgToPdf"));
 const PdfToJpg = lazy(() => import("./pages/PdfToJpg"));
 const OcrPdf = lazy(() => import("./pages/OcrPdf"));
 const SignPdf = lazy(() => import("./pages/SignPdf"));
 const RedactPdf = lazy(() => import("./pages/RedactPdf"));
 const OptimizePdf = lazy(() => import("./pages/OptimizePdf"));
-const RepairPdf = lazy(() => import("./pages/RepairPdf"));
 const PdfToPdfa = lazy(() => import("./pages/PdfToPdfa"));
 const PptToPdf = lazy(() => import("./pages/PptToPdf"));
 const ExcelToPdf = lazy(() => import("./pages/ExcelToPdf"));
@@ -134,7 +132,6 @@ const HighlightPdf = lazy(() => import("./pages/HighlightPdf"));
 const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 const BulkPdfCompression = lazy(() => import("./pages/BulkPdfCompression"));
-const PdfBookmarkEditor = lazy(() => import("./pages/PdfBookmarkEditor"));
 const DigitalSignatureValidator = lazy(() => import("./pages/DigitalSignatureValidator"));
 // Image Tools
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
@@ -717,13 +714,11 @@ const App = () => (
               <Route path="/compress-pdf" element={<CompressPdf />} />
               <Route path="/pdf-to-word" element={<PdfToWord />} />
               <Route path="/word-to-pdf" element={<WordToPdf />} />
-              <Route path="/jpg-to-pdf" element={<JpgToPdf />} />
               <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
               <Route path="/ocr-pdf" element={<OcrPdf />} />
               <Route path="/sign-pdf" element={<SignPdf />} />
               <Route path="/redact-pdf" element={<RedactPdf />} />
               <Route path="/optimize-pdf" element={<OptimizePdf />} />
-              <Route path="/repair-pdf" element={<RepairPdf />} />
               <Route path="/pdf-to-pdfa" element={<PdfToPdfa />} />
               <Route path="/ppt-to-pdf" element={<PptToPdf />} />
               <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
@@ -743,7 +738,6 @@ const App = () => (
               <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
               <Route path="/bulk-pdf-compression" element={<BulkPdfCompression />} />
-              <Route path="/pdf-bookmark-editor" element={<PdfBookmarkEditor />} />
               <Route path="/digital-signature-validator" element={<DigitalSignatureValidator />} />
               {/* Image Tools */}
               <Route path="/image-converter" element={<ImageConverter />} />
