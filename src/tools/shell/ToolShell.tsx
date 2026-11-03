@@ -59,7 +59,7 @@ function ReportTable({ report, note }: { report: ToolReport; note?: string }) {
           <tbody>
             {shown.map((r, i) => (
               <tr key={i} className="border-t border-border">
-                {r.map((c, k) => <td key={k} className="break-all px-3 py-2 align-top text-foreground">{c || <span className="text-muted-foreground">-</span>}</td>)}
+                {r.map((c, k) => <td key={k} className="min-w-[6rem] px-3 py-2 align-top text-foreground [overflow-wrap:anywhere]">{c || <span className="text-muted-foreground">-</span>}</td>)}
               </tr>
             ))}
           </tbody>
@@ -303,7 +303,7 @@ export default function ToolShell<O>({
             )}
             <div className="flex flex-wrap gap-3">
               {(!result.report || result.report.rows.length > 0) && (
-                <Button asChild size="lg" className="h-auto min-h-11 max-w-full py-2"><a href={downloadUrl} download={output.name} title={output.name}><Download className="h-4 w-4 shrink-0" aria-hidden="true" /> <span className="truncate">{result.report ? "Download spreadsheet (CSV)" : `Download ${output.name}`}</span></a></Button>
+                <Button asChild size="lg" className="h-auto min-h-11 max-w-full py-2"><a href={downloadUrl} download={output.name} title={output.name}><Download className="h-4 w-4 shrink-0" aria-hidden="true" /> <span className="truncate">{result.report ? "Download CSV" : `Download ${output.name}`}</span></a></Button>
               )}
               <Button variant="outline" size="lg" onClick={reset}><RotateCcw className="h-4 w-4" aria-hidden="true" /> {result.report ? "Check another file" : "Start over"}</Button>
             </div>
