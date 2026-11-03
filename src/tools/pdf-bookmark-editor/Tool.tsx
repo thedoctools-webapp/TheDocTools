@@ -69,7 +69,7 @@ function Options({ o, set, file }: { o: BookmarkOptions; set: (o: BookmarkOption
       {status && <p className="text-sm text-muted-foreground" aria-live="polite">{status}</p>}
       <ol className="space-y-2" aria-label="Bookmarks">
         {list.map((b, i) => (
-          <li key={i} className="rounded-xl border bg-card p-3" style={{ marginInlineStart: `${b.level * 1.25}rem` }}>
+          <li key={i} className="rounded-xl border bg-card p-3" style={{ marginInlineStart: `${b.level * 0.75}rem` }}>
             <div className="flex flex-wrap items-end gap-2">
               <div className="min-w-0 flex-1 basis-40 space-y-1">
                 <Label htmlFor={`bm-title-${i}`} className="text-xs">Name</Label>
@@ -80,7 +80,7 @@ function Options({ o, set, file }: { o: BookmarkOptions; set: (o: BookmarkOption
                 <Input id={`bm-page-${i}`} className="min-h-11" type="number" inputMode="numeric" min={1} max={pageCount || undefined}
                   value={Number.isFinite(b.page) ? b.page : ""} onChange={(e) => update(i, { page: Math.trunc(Number(e.target.value)) })} />
               </div>
-              <div className="flex gap-1">
+              <div className="flex flex-wrap gap-1">
                 <Button type="button" variant="outline" size="icon" className="h-11 w-11" aria-label={`Move "${b.title}" left`}
                   disabled={b.level === 0} onClick={() => {
                     const next = list.map((x, k) => (k === i ? { ...x, level: x.level - 1 } : x));
