@@ -28,7 +28,7 @@ describe("split-pdf-by-size engine", () => {
     }
     const bytes = await doc.save();
     const res = await run([{ name: "big.pdf", bytes }], { maxMb: 0.25 }, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if ("error" in res) throw new Error(res.error.message);
     expect(res.files!.length).toBeGreaterThanOrEqual(3);
     for (const f of res.files!) expect(f.data.byteLength).toBeLessThanOrEqual(0.25 * 1048576);
     const counts = await Promise.all(res.files!.map(async (f) => (await PDFDocument.load(f.data)).getPageCount()));
