@@ -229,6 +229,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thedoctools.lovable.app/jpg-to-pdf</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/repair-pdf</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/pdf-bookmark-editor</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thedoctools.lovable.app/scan-to-pdf</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -254,12 +272,6 @@
   </url>
   <url>
     <loc>https://thedoctools.lovable.app/optimize-pdf-printing</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/repair-pdf</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -299,12 +311,6 @@
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/jpg-to-pdf</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://thedoctools.lovable.app/png-to-pdf</loc>
@@ -512,12 +518,6 @@
   </url>
   <url>
     <loc>https://thedoctools.lovable.app/extract-pdf-form-data</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/pdf-bookmark-editor</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

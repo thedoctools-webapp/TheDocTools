@@ -26,6 +26,9 @@ import addHeaderFooter from "./add-header-footer/tool.config";
 import jpgToPdf from "./jpg-to-pdf/tool.config";
 import repairPdf from "./repair-pdf/tool.config";
 import pdfBookmarkEditor from "./pdf-bookmark-editor/tool.config";
+import pngToPdf from "./png-to-pdf/tool.config";
+import pdfPageShuffle from "./pdf-page-shuffle/tool.config";
+import pdfBookletCreator from "./pdf-booklet-creator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -55,6 +58,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: jpgToPdf, load: () => import("./jpg-to-pdf/Tool") },
   { config: repairPdf, load: () => import("./repair-pdf/Tool") },
   { config: pdfBookmarkEditor, load: () => import("./pdf-bookmark-editor/Tool") },
+  { config: pngToPdf, load: () => import("./png-to-pdf/Tool") },
+  { config: pdfPageShuffle, load: () => import("./pdf-page-shuffle/Tool") },
+  { config: pdfBookletCreator, load: () => import("./pdf-booklet-creator/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

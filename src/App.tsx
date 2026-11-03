@@ -288,7 +288,6 @@ const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 const PdfBlankPageRemover = lazy(() => import("./pages/PdfBlankPageRemover"));
 // New PDF Tools (47-tool expansion)
 const PdfToPng = lazy(() => import("./pages/pdf/PdfToPng"));
-const PngToPdf = lazy(() => import("./pages/pdf/PngToPdf"));
 const AddImageToPdf = lazy(() => import("./pages/pdf/AddImageToPdf"));
 const AddBackgroundPdf = lazy(() => import("./pages/pdf/AddBackgroundPdf"));
 const RemoveBackgroundPdf = lazy(() => import("./pages/pdf/RemoveBackgroundPdf"));
@@ -312,7 +311,6 @@ const RemoveHiddenData = lazy(() => import("./pages/pdf/RemoveHiddenData"));
 const ExtractPdfFormData = lazy(() => import("./pages/pdf/ExtractPdfFormData"));
 const PdfThumbnailGenerator = lazy(() => import("./pages/pdf/PdfThumbnailGenerator"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
-const PdfBookletCreator = lazy(() => import("./pages/pdf/PdfBookletCreator"));
 const BatchPdfRenamer = lazy(() => import("./pages/pdf/BatchPdfRenamer"));
 const PdfBookmarkExtractor = lazy(() => import("./pages/pdf/PdfBookmarkExtractor"));
 const SecurePdfSharing = lazy(() => import("./pages/pdf/SecurePdfSharing"));
@@ -527,7 +525,6 @@ const PdfFontExtractor = lazy(() => import("./pages/pdf/PdfFontExtractor"));
 const PdfLinkExtractor = lazy(() => import("./pages/pdf/PdfLinkExtractor"));
 const PdfAccessibilityChecker = lazy(() => import("./pages/pdf/PdfAccessibilityChecker"));
 const PdfStructureViewer = lazy(() => import("./pages/pdf/PdfStructureViewer"));
-const PdfPageShuffle = lazy(() => import("./pages/pdf/PdfPageShuffle"));
 const ImageHistogram = lazy(() => import("./pages/image/ImageHistogram"));
 const ImageChannelSplitter = lazy(() => import("./pages/image/ImageChannelSplitter"));
 const ImageGamma = lazy(() => import("./pages/image/ImageGamma"));
@@ -948,7 +945,6 @@ const App = () => (
               <Route path="/pdf-blank-page-remover" element={<PdfBlankPageRemover />} />
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/pdf-to-png" element={<PdfToPng />} />
-              <Route path="/png-to-pdf" element={<PngToPdf />} />
               <Route path="/add-image-to-pdf" element={<AddImageToPdf />} />
               <Route path="/add-background-pdf" element={<AddBackgroundPdf />} />
               <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
@@ -972,7 +968,6 @@ const App = () => (
               <Route path="/extract-pdf-form-data" element={<ExtractPdfFormData />} />
               <Route path="/pdf-thumbnail-generator" element={<PdfThumbnailGenerator />} />
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
-              <Route path="/pdf-booklet-creator" element={<PdfBookletCreator />} />
               <Route path="/batch-pdf-renamer" element={<BatchPdfRenamer />} />
               <Route path="/pdf-bookmark-extractor" element={<PdfBookmarkExtractor />} />
               <Route path="/secure-pdf-sharing" element={<SecurePdfSharing />} />
@@ -982,7 +977,6 @@ const App = () => (
               <Route path="/pdf-link-extractor" element={<PdfLinkExtractor />} />
               <Route path="/pdf-accessibility-checker" element={<PdfAccessibilityChecker />} />
               <Route path="/pdf-structure-viewer" element={<PdfStructureViewer />} />
-              <Route path="/pdf-page-shuffle" element={<PdfPageShuffle />} />
               <Route path="/image-histogram" element={<ImageHistogram />} />
               <Route path="/image-channel-splitter" element={<ImageChannelSplitter />} />
               <Route path="/image-gamma" element={<ImageGamma />} />
