@@ -1,3 +1,4 @@
+import type { PDFDocument as Doc, PDFDict as Dict } from "pdf-lib";
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 
@@ -34,7 +35,6 @@ function toTree(list: Bookmark[]): Node[] {
 const countAll = (ns: Node[]): number => ns.reduce((s, n) => s + 1 + countAll(n.kids), 0);
 
 type PdfLib = typeof import("pdf-lib");
-type Doc = InstanceType<PdfLib["PDFDocument"]>;
 
 /** Reads the current bookmarks as a flat list. Named targets are resolved; ones that cannot be are skipped. */
 export async function readOutline(bytes: Uint8Array): Promise<{ pageCount: number; bookmarks: Bookmark[]; skipped: number; flattened: number }> {
@@ -136,7 +136,7 @@ export async function run(input: FileInput[], o: BookmarkOptions, ctx: EngineCon
       const build = (nodes: Node[], parent: typeof rootRef) => {
         const refs = nodes.map(() => c.nextRef());
         nodes.forEach((n, i) => {
-          const d = c.obj({}) as InstanceType<typeof lib.PDFDict>;
+          const d = c.obj({}) as Dict;
           d.set(PDFName.of("Title"), PDFHexString.fromText(n.b.title));
           d.set(PDFName.of("Parent"), parent);
           d.set(PDFName.of("Dest"), c.obj([pages[n.b.page - 1].ref, PDFName.of("Fit")]));

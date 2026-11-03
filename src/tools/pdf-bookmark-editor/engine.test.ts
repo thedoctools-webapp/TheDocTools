@@ -49,11 +49,11 @@ describe("pdf-bookmark-editor engine", () => {
 
   it("refuses a page past the end and honours cancel", async () => {
     const bad = await run([{ name: "a.pdf", bytes: await pdf(2) }], { bookmarks: [{ title: "X", page: 3, level: 0 }] }, ctx());
-    if (bad.ok) throw new Error("expected error");
+    if (!("error" in bad)) throw new Error("expected error");
     expect(bad.error.code).toBe("invalid_input");
     const ac = new AbortController(); ac.abort();
     const c = await run([{ name: "a.pdf", bytes: await pdf() }], { bookmarks: [] }, ctx(ac.signal));
-    if (c.ok) throw new Error("expected cancel");
+    if (!("error" in c)) throw new Error("expected cancel");
     expect(c.error.code).toBe("cancelled");
   });
 });

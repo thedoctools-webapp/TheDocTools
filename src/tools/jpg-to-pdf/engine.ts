@@ -80,7 +80,7 @@ export function layout(imgW: number, imgH: number, o: JpgToPdfOptions) {
     const w = imgW * k, h = imgH * k;
     return { pageW: w, pageH: h, x: 0, y: 0, w, h };
   }
-  let [pw, ph] = SIZES[size];
+  let [pw, ph]: number[] = [...SIZES[size]];
   const orient = o.orientation ?? "auto";
   const landscape = orient === "landscape" || (orient === "auto" && imgW > imgH);
   if (landscape) [pw, ph] = [ph, pw];

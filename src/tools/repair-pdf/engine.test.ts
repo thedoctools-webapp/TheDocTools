@@ -43,11 +43,11 @@ describe("repair-pdf engine", () => {
 
   it("names a file with nothing readable and honours cancel", async () => {
     const bad = await run([{ name: "junk.pdf", bytes: bytes("not a pdf at all") }], {}, ctx());
-    if (bad.ok) throw new Error("expected error");
+    if (!("error" in bad)) throw new Error("expected error");
     expect(bad.error.message).toContain("junk.pdf");
     const ac = new AbortController(); ac.abort();
     const c = await run([{ name: "a.pdf", bytes: await threePages() }], {}, ctx(ac.signal));
-    if (c.ok) throw new Error("expected cancel");
+    if (!("error" in c)) throw new Error("expected cancel");
     expect(c.error.code).toBe("cancelled");
   });
 });

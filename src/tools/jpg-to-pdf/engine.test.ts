@@ -64,11 +64,11 @@ describe("jpg-to-pdf engine", () => {
 
   it("names a file that is not a picture and honours cancel", async () => {
     const bad = await run([{ name: "notes.jpg", bytes: new Uint8Array([1, 2, 3, 4]) }], {}, ctx());
-    if (bad.ok) throw new Error("expected error");
+    if (!("error" in bad)) throw new Error("expected error");
     expect(bad.error.message).toBe('"notes.jpg" is not a JPG or PNG picture.');
     const ac = new AbortController(); ac.abort();
     const c = await run([{ name: "a.jpg", bytes: jpeg(10, 10) }], {}, ctx(ac.signal));
-    if (c.ok) throw new Error("expected cancel");
+    if (!("error" in c)) throw new Error("expected cancel");
     expect(c.error.code).toBe("cancelled");
   });
 });
