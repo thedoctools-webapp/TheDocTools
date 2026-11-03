@@ -16,13 +16,15 @@ export function pdfText(lib: PdfLib, o: PDFObject | undefined): string {
 
 /**
  * Runs a read-only report: opens the PDF, lets `build` collect rows, returns a CSV plus the on-screen table.
- * Files that need a password to open are refused with a pointer to Unlock PDF.
+ * Locked files are unlocked first (empty password); files that need a password are refused with a pointer to Unlock PDF.
  */
 export async function runReport(
   input: FileInput[],
   ctx: EngineContext,
   build: (lib: PdfLib, doc: PDFDocument, file: FileInput) => Promise<{ report: ToolReport; note: string }> | { report: ToolReport; note: string },
   failMessage: string,
+  /** raw: report on the file as stored, without unlocking (only for structure that encryption leaves readable). */
+  opts: { locked?: "decrypt" | "raw" } = {},
 ): Promise<EngineResult> {
   if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one PDF file." } };
   const [file] = input;
@@ -36,7 +38,7 @@ export async function runReport(
     } catch {
       return { ok: false, error: { code: "invalid_input", message: `"${file.name}" could not be read. It may be damaged.` } };
     }
-    if (doc.isEncrypted) {
+    if (doc.isEncrypted && opts.locked !== "raw") {
       // Locked text reads as scrambled bytes, so open a decrypted copy first. Files with only
       // print/copy limits open with an empty password; files that need a real password are refused.
       const { run: unlock } = await import("../unlock-pdf/engine");
