@@ -89,6 +89,8 @@ export async function run(input: FileInput[], o: BookletOptions, ctx: EngineCont
           const i = sides[s][half];
           if (i >= total) continue;
           const p = pages[i];
+          // A page with no drawing instructions is blank; there is nothing to place.
+          if (!p.node.Contents()) continue;
           const box = p.getCropBox();
           const emb = await out.embedPage(p, { left: box.x, bottom: box.y, right: box.x + box.width, top: box.y + box.height });
           const at = placeInCell(box.width, box.height, p.getRotation().angle, { x: half * cw, y: 0, width: cw, height: ch });

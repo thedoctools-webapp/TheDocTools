@@ -6,7 +6,7 @@ import { silentLogger } from "../types";
 
 async function makePdf(pages: number, size: [number, number] = [200, 300]) {
   const doc = await PDFDocument.create();
-  for (let i = 0; i < pages; i++) doc.addPage([size[0] + i, size[1]]);
+  for (let i = 0; i < pages; i++) doc.addPage([size[0] + i, size[1]]).drawText(`Page ${i + 1}`, { x: 20, y: 20 });
   return doc.save();
 }
 const ctx = () => ({ signal: new AbortController().signal, logger: silentLogger, onProgress: () => {} });
@@ -50,7 +50,9 @@ describe("pdf-booklet-creator engine", () => {
   it("keeps a turned page in landscape halves", async () => {
     const doc = await PDFDocument.create();
     doc.addPage([200, 300]);
-    doc.addPage([300, 200]).setRotation(degrees(90));
+    const t = doc.addPage([300, 200]);
+    t.drawText("Turned", { x: 20, y: 20 });
+    t.setRotation(degrees(90));
     const res = await run([{ name: "a.pdf", bytes: await doc.save() }], {}, ctx());
     if (!res.ok) throw new Error(res.error.message);
     // Both pages look 200 x 300 to the viewer, so each half is 200 x 300.
