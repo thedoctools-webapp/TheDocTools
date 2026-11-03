@@ -13,7 +13,7 @@ import { run as protect } from "../protect-pdf/engine";
 
 const ctx = (signal = new AbortController().signal) => ({ signal, logger: silentLogger, onProgress: () => {} });
 const ok = (r: EngineResult) => { if ("error" in r) throw new Error(r.error.message); return r; };
-const csvText = (d: Uint8Array) => new TextDecoder().decode(d);
+const csvText = (d: Uint8Array) => new TextDecoder("utf-8", { ignoreBOM: true }).decode(d);
 
 async function linkedPdf() {
   const doc = await PDFDocument.create();
