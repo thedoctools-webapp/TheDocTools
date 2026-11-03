@@ -2,10 +2,10 @@
 // Fires only after the browser is idle and connection isn't save-data/2g.
 // Non-blocking; safe to import from the landing page.
 const PREFETCH_IMPORTS: Array<() => Promise<unknown>> = [
-  () => import("@/pages/MergePdf"),
+  () => import("@/tools/merge-pdf/Tool"),
   () => import("@/pages/CompressPdf"),
-  () => import("@/pages/SplitPdf"),
-  () => import("@/pages/JpgToPdf"),
+  () => import("@/tools/split-pdf/Tool"),
+  () => import("@/tools/jpg-to-pdf/Tool"),
   () => import("@/pages/PdfToJpg"),
 ];
 
