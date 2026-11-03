@@ -37,14 +37,16 @@ export async function runReport(
       return { ok: false, error: { code: "invalid_input", message: `"${file.name}" could not be read. It may be damaged.` } };
     }
     if (doc.isEncrypted) {
-      // Without the password the text inside is scrambled, so any report would be wrong.
-      const userLocked = lib.PDFDict && doc.context.trailerInfo.Encrypt ? true : false;
-      if (userLocked) {
-        try {
-          doc.getPages()[0]?.node.Contents();
-        } catch { /* fall through */ }
+      // Locked text reads as scrambled bytes, so open a decrypted copy first. Files with only
+      // print/copy limits open with an empty password; files that need a real password are refused.
+      const { run: unlock } = await import("../unlock-pdf/engine");
+      const quiet = { ...ctx, onProgress: () => {} };
+      const res = await unlock([file], { password: "" }, quiet);
+      if ("error" in res) {
+        if (res.error.code === "cancelled") return res;
+        return { ok: false, error: { code: "invalid_input", message: `"${file.name}" needs a password to open. Remove it with Unlock PDF first, then try again.` } };
       }
-      return { ok: false, error: { code: "invalid_input", message: `"${file.name}" is locked. Remove the password with Unlock PDF first, then try again.` } };
+      doc = await lib.PDFDocument.load(res.data, { updateMetadata: false });
     }
     throwIfAborted(ctx.signal);
     ctx.onProgress(50, "Collecting details");
