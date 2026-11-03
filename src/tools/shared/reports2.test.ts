@@ -51,7 +51,7 @@ describe("pdf-file-size-checker", () => {
     const parts = r.report!.rows.map((x) => x[0]);
     expect(parts).toContain("Pictures");
     expect(parts).toContain("Page content");
-    expect(r.report?.title).toBe(`${formatBytes(bytes.byteLength)} | 1 pages`);
+    expect(r.report?.title).toBe(`${formatBytes(bytes.byteLength)} | 1 page`);
     const pct = r.report!.rows.reduce((s, x) => s + parseInt(x[2]), 0);
     expect(pct).toBeGreaterThanOrEqual(98);
     expect(pct).toBeLessThanOrEqual(102);
