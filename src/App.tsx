@@ -138,7 +138,6 @@ const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 const BulkPdfCompression = lazy(() => import("./pages/BulkPdfCompression"));
 const PdfBookmarkEditor = lazy(() => import("./pages/PdfBookmarkEditor"));
-const AddPdfPermissions = lazy(() => import("./pages/AddPdfPermissions"));
 const DigitalSignatureValidator = lazy(() => import("./pages/DigitalSignatureValidator"));
 // Image Tools
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
@@ -326,7 +325,6 @@ const PdfBookletCreator = lazy(() => import("./pages/pdf/PdfBookletCreator"));
 const BatchPdfRenamer = lazy(() => import("./pages/pdf/BatchPdfRenamer"));
 const PdfBookmarkExtractor = lazy(() => import("./pages/pdf/PdfBookmarkExtractor"));
 const SecurePdfSharing = lazy(() => import("./pages/pdf/SecurePdfSharing"));
-const RemovePdfRestrictions = lazy(() => import("./pages/pdf/RemovePdfRestrictions"));
 const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Playground (Category 1: CSS & Design)
 const FlexboxPlayground = lazy(() => import("./pages/playground/FlexboxPlayground"));
@@ -755,7 +753,6 @@ const App = () => (
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
               <Route path="/bulk-pdf-compression" element={<BulkPdfCompression />} />
               <Route path="/pdf-bookmark-editor" element={<PdfBookmarkEditor />} />
-              <Route path="/add-pdf-permissions" element={<AddPdfPermissions />} />
               <Route path="/digital-signature-validator" element={<DigitalSignatureValidator />} />
               {/* Image Tools */}
               <Route path="/image-converter" element={<ImageConverter />} />
@@ -997,7 +994,6 @@ const App = () => (
               <Route path="/batch-pdf-renamer" element={<BatchPdfRenamer />} />
               <Route path="/pdf-bookmark-extractor" element={<PdfBookmarkExtractor />} />
               <Route path="/secure-pdf-sharing" element={<SecurePdfSharing />} />
-              <Route path="/remove-pdf-restrictions" element={<RemovePdfRestrictions />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
               <Route path="/pdf-font-extractor" element={<PdfFontExtractor />} />
