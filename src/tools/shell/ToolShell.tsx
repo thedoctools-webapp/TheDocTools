@@ -59,7 +59,7 @@ function ReportTable({ report, note }: { report: ToolReport; note?: string }) {
           <tbody>
             {shown.map((r, i) => (
               <tr key={i} className="border-t border-border">
-                {r.map((c, k) => <td key={k} className="min-w-[6rem] px-3 py-2 align-top text-foreground [overflow-wrap:anywhere]">{c || <span className="text-muted-foreground">-</span>}</td>)}
+                {r.map((c, k) => <td key={k} className="min-w-[4rem] px-3 py-2 align-top text-foreground [overflow-wrap:anywhere]">{c || <span className="text-muted-foreground">-</span>}</td>)}
               </tr>
             ))}
           </tbody>
