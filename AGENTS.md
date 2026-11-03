@@ -7,4 +7,5 @@
 - Multi-file tools on src/tools set input.batch: the engine handles one file and ToolShell runs it per file and packs a ZIP | engines stay single-file and simple to test.
 - PDF encryption and decryption use @pdfsmaller/pdf-encrypt and @pdfsmaller/pdf-decrypt (AES-256/RC4 on pdf-lib), loaded only inside engines | real locking stays in the browser without a heavy WASM build.
 - Page-placement tools take user input as the viewer sees the page and convert via src/tools/shared/pageGeometry (crop box + /Rotate) | turned and pre-cropped pages behave the same as plain ones.
+- Read-only report tools return a report table plus a CSV via src/tools/shared/pdfRead runReport; CSV cells go through shared/csv (formula-safe) | one on-screen table and safe spreadsheet export for every checker/extractor.
 - ToolShell sends invalid_input errors back to the options panel instead of re-running | wrong passwords or ranges need the user to change a setting first.

@@ -34,6 +34,10 @@ import splitPdfBySize from "./split-pdf-by-size/tool.config";
 import cleanPdf from "./clean-pdf/tool.config";
 import removeHiddenData from "./remove-hidden-data/tool.config";
 import removeUnusedObjects from "./remove-unused-objects/tool.config";
+import pdfLinkExtractor from "./pdf-link-extractor/tool.config";
+import pdfBookmarkExtractor from "./pdf-bookmark-extractor/tool.config";
+import extractPdfFormData from "./extract-pdf-form-data/tool.config";
+import pdfPageSizeChecker from "./pdf-page-size-checker/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -71,6 +75,10 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: cleanPdf, load: () => import("./clean-pdf/Tool") },
   { config: removeHiddenData, load: () => import("./remove-hidden-data/Tool") },
   { config: removeUnusedObjects, load: () => import("./remove-unused-objects/Tool") },
+  { config: pdfLinkExtractor, load: () => import("./pdf-link-extractor/Tool") },
+  { config: pdfBookmarkExtractor, load: () => import("./pdf-bookmark-extractor/Tool") },
+  { config: extractPdfFormData, load: () => import("./extract-pdf-form-data/Tool") },
+  { config: pdfPageSizeChecker, load: () => import("./pdf-page-size-checker/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

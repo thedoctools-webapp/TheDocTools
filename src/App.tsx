@@ -299,15 +299,12 @@ const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
 const PdfPageCounter = lazy(() => import("./pages/pdf/PdfPageCounter"));
 const PdfWordCounter = lazy(() => import("./pages/pdf/PdfWordCounter"));
 const PdfFileSizeChecker = lazy(() => import("./pages/pdf/PdfFileSizeChecker"));
-const PdfPageSizeChecker = lazy(() => import("./pages/pdf/PdfPageSizeChecker"));
 const OptimizePdfPrinting = lazy(() => import("./pages/pdf/OptimizePdfPrinting"));
 const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
 const ReducePdfResolution = lazy(() => import("./pages/pdf/ReducePdfResolution"));
-const ExtractPdfFormData = lazy(() => import("./pages/pdf/ExtractPdfFormData"));
 const PdfThumbnailGenerator = lazy(() => import("./pages/pdf/PdfThumbnailGenerator"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
 const BatchPdfRenamer = lazy(() => import("./pages/pdf/BatchPdfRenamer"));
-const PdfBookmarkExtractor = lazy(() => import("./pages/pdf/PdfBookmarkExtractor"));
 const SecurePdfSharing = lazy(() => import("./pages/pdf/SecurePdfSharing"));
 const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Playground (Category 1: CSS & Design)
@@ -517,7 +514,6 @@ const PublicStatusPage = lazy(() => import("./pages/StatusPage"));
 
 // Expansion tools - lazy imports
 const PdfFontExtractor = lazy(() => import("./pages/pdf/PdfFontExtractor"));
-const PdfLinkExtractor = lazy(() => import("./pages/pdf/PdfLinkExtractor"));
 const PdfAccessibilityChecker = lazy(() => import("./pages/pdf/PdfAccessibilityChecker"));
 const PdfStructureViewer = lazy(() => import("./pages/pdf/PdfStructureViewer"));
 const ImageHistogram = lazy(() => import("./pages/image/ImageHistogram"));
@@ -951,20 +947,16 @@ const App = () => (
               <Route path="/pdf-page-counter" element={<PdfPageCounter />} />
               <Route path="/pdf-word-counter" element={<PdfWordCounter />} />
               <Route path="/pdf-file-size-checker" element={<PdfFileSizeChecker />} />
-              <Route path="/pdf-page-size-checker" element={<PdfPageSizeChecker />} />
               <Route path="/optimize-pdf-printing" element={<OptimizePdfPrinting />} />
               <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
               <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
-              <Route path="/extract-pdf-form-data" element={<ExtractPdfFormData />} />
               <Route path="/pdf-thumbnail-generator" element={<PdfThumbnailGenerator />} />
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
               <Route path="/batch-pdf-renamer" element={<BatchPdfRenamer />} />
-              <Route path="/pdf-bookmark-extractor" element={<PdfBookmarkExtractor />} />
               <Route path="/secure-pdf-sharing" element={<SecurePdfSharing />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
               <Route path="/pdf-font-extractor" element={<PdfFontExtractor />} />
-              <Route path="/pdf-link-extractor" element={<PdfLinkExtractor />} />
               <Route path="/pdf-accessibility-checker" element={<PdfAccessibilityChecker />} />
               <Route path="/pdf-structure-viewer" element={<PdfStructureViewer />} />
               <Route path="/image-histogram" element={<ImageHistogram />} />

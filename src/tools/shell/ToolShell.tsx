@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { allTools } from "@/lib/toolCategories";
 import { logger as appLogger } from "@/lib/logger";
-import type { EngineContext, EngineResult, EngineSuccess, FileInput, ToolConfig } from "../types";
+import type { EngineContext, EngineResult, EngineSuccess, FileInput, ToolConfig, ToolReport } from "../types";
 
 type Stage = "input" | "processing" | "done" | "error";
 
@@ -41,6 +41,36 @@ async function zipFiles(outs: { name: string; data: Uint8Array }[]) {
 
 const fmt = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 const PRIVACY_TEXT = { local: "Runs on your device. Files are never uploaded.", hybrid: "Processed on your device where possible.", server: "Processed securely on our servers." };
+
+const REPORT_ROWS_SHOWN = 500;
+
+/** On-screen findings for read-only tools. Cells are plain text on purpose: values come from the user's file. */
+function ReportTable({ report, note }: { report: ToolReport; note?: string }) {
+  if (report.rows.length === 0) return <p className="text-sm text-foreground">{report.empty ?? "Nothing found."}</p>;
+  const shown = report.rows.slice(0, REPORT_ROWS_SHOWN);
+  return (
+    <div className="space-y-2">
+      {note && <p className="text-sm text-muted-foreground">{note}</p>}
+      <div className="max-h-[28rem] overflow-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label={report.title}>
+        <table className="w-full text-left text-sm">
+          <thead className="sticky top-0 bg-muted">
+            <tr>{report.headers.map((h) => <th key={h} scope="col" className="px-3 py-2 font-medium text-foreground">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {shown.map((r, i) => (
+              <tr key={i} className="border-t border-border">
+                {r.map((c, k) => <td key={k} className="min-w-[4rem] px-3 py-2 align-top text-foreground [overflow-wrap:anywhere]">{c || <span className="text-muted-foreground">-</span>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {report.rows.length > shown.length && (
+        <p className="text-sm text-muted-foreground">Showing the first {shown.length} of {report.rows.length}. The download has them all.</p>
+      )}
+    </div>
+  );
+}
 
 export default function ToolShell<O>({
   config, icon, colorClass = "bg-role-document", loadEngine, defaultOptions, renderOptions, actionLabel, reorderable = true,
@@ -262,14 +292,20 @@ export default function ToolShell<O>({
 
         {stage === "done" && result && (
           <section aria-labelledby="ts-result" className="space-y-4 rounded-2xl border border-border bg-card p-6">
-            <h2 id="ts-result" className="text-lg font-semibold text-foreground">Your file is ready</h2>
-            <dl className="grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">Before</dt><dd className="font-medium text-foreground">{result.stats.itemsIn} file(s), {fmt(result.stats.bytesIn)}</dd></div>
-              <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">After</dt><dd className="font-medium text-foreground">1 file{result.stats.note ? `, ${result.stats.note}` : ""}, {fmt(result.stats.bytesOut)}</dd></div>
-            </dl>
+            <h2 id="ts-result" className="text-lg font-semibold text-foreground">{result.report ? result.report.title : "Your file is ready"}</h2>
+            {result.report ? (
+              <ReportTable report={result.report} note={result.stats.note} />
+            ) : (
+              <dl className="grid grid-cols-2 gap-3 text-sm">
+                <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">Before</dt><dd className="font-medium text-foreground">{result.stats.itemsIn} file(s), {fmt(result.stats.bytesIn)}</dd></div>
+                <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">After</dt><dd className="font-medium text-foreground">1 file{result.stats.note ? `, ${result.stats.note}` : ""}, {fmt(result.stats.bytesOut)}</dd></div>
+              </dl>
+            )}
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg" className="h-auto min-h-11 max-w-full py-2"><a href={downloadUrl} download={output.name} title={output.name}><Download className="h-4 w-4 shrink-0" aria-hidden="true" /> <span className="truncate">Download {output.name}</span></a></Button>
-              <Button variant="outline" size="lg" onClick={reset}><RotateCcw className="h-4 w-4" aria-hidden="true" /> Start over</Button>
+              {(!result.report || result.report.rows.length > 0) && (
+                <Button asChild size="lg" className="h-auto min-h-11 max-w-full py-2"><a href={downloadUrl} download={output.name} title={output.name}><Download className="h-4 w-4 shrink-0" aria-hidden="true" /> <span className="truncate">{result.report ? "Download CSV" : `Download ${output.name}`}</span></a></Button>
+              )}
+              <Button variant="outline" size="lg" onClick={reset}><RotateCcw className="h-4 w-4" aria-hidden="true" /> {result.report ? "Check another file" : "Start over"}</Button>
             </div>
           </section>
         )}

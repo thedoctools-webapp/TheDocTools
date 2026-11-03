@@ -42,12 +42,16 @@ export interface EngineSuccess<T = Uint8Array> {
   stats: { bytesIn: number; bytesOut: number; itemsIn: number; itemsOut?: number; note?: string };
   /** Several named outputs from one run (e.g. Split PDF). The shell zips them when there is more than one. */
   files?: { name: string; data: Uint8Array }[];
+  /** Read-only tools (extractors, checkers) show their findings on screen as a table; data is the downloadable copy. */
+  report?: ToolReport;
 }
 export interface EngineFailure {
   ok: false;
   error: { code: "cancelled" | "invalid_input" | "processing_failed"; message: string };
 }
 export type EngineResult<T = Uint8Array> = EngineSuccess<T> | EngineFailure;
+
+export interface ToolReport { title: string; headers: string[]; rows: string[][]; empty?: string }
 
 /** Engine input for file tools: raw bytes keep engines DOM-free and Node-testable. */
 export interface FileInput { name: string; bytes: Uint8Array }
