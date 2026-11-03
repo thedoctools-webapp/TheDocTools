@@ -211,6 +211,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thedoctools.lovable.app/crop-pdf</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/pdf-page-size-changer</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/add-header-footer</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thedoctools.lovable.app/scan-to-pdf</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -361,12 +379,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://thedoctools.lovable.app/crop-pdf</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://thedoctools.lovable.app/edit-pdf</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -470,18 +482,6 @@
   </url>
   <url>
     <loc>https://thedoctools.lovable.app/digital-signature-validator</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/pdf-page-size-changer</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/add-header-footer</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
