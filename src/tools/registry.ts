@@ -15,6 +15,8 @@ import flattenPdf from "./flatten-pdf/tool.config";
 import protectPdf from "./protect-pdf/tool.config";
 import unlockPdf from "./unlock-pdf/tool.config";
 import pdfMetadataEditor from "./pdf-metadata-editor/tool.config";
+import addPdfPermissions from "./add-pdf-permissions/tool.config";
+import removePdfRestrictions from "./remove-pdf-restrictions/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -33,6 +35,8 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: protectPdf, load: () => import("./protect-pdf/Tool") },
   { config: unlockPdf, load: () => import("./unlock-pdf/Tool") },
   { config: pdfMetadataEditor, load: () => import("./pdf-metadata-editor/Tool") },
+  { config: addPdfPermissions, load: () => import("./add-pdf-permissions/Tool") },
+  { config: removePdfRestrictions, load: () => import("./remove-pdf-restrictions/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
