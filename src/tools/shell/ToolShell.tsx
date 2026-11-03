@@ -145,13 +145,14 @@ export default function ToolShell<O>({
             outs.length = 0;
             break;
           }
+          lastStats = r.stats;
           outs.push({ name: `${config.output.prefix ?? ""}${input[i].name}`, data: r.data });
           bytesOut += r.data.byteLength;
         }
         if (outs.length === input.length) {
           const bytesIn = input.reduce((s, f) => s + f.bytes.byteLength, 0);
           if (outs.length === 1) {
-            res = { ok: true, data: outs[0].data, stats: { bytesIn, bytesOut, itemsIn: 1 } };
+            res = { ok: true, data: outs[0].data, stats: { bytesIn, bytesOut, itemsIn: 1, itemsOut: lastStats?.itemsOut, note: lastStats?.note } };
             setOutput({ name: config.output.prefix ? outs[0].name : config.output.fileName, mime: config.output.mime });
           } else {
             setMessage("Packing ZIP");
@@ -264,7 +265,7 @@ export default function ToolShell<O>({
               <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">After</dt><dd className="font-medium text-foreground">1 file{result.stats.note ? `, ${result.stats.note}` : ""}, {fmt(result.stats.bytesOut)}</dd></div>
             </dl>
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg"><a href={downloadUrl} download={output.name}><Download className="h-4 w-4" aria-hidden="true" /> Download {output.name}</a></Button>
+              <Button asChild size="lg" className="h-auto min-h-11 max-w-full py-2"><a href={downloadUrl} download={output.name} title={output.name}><Download className="h-4 w-4 shrink-0" aria-hidden="true" /> <span className="truncate">Download {output.name}</span></a></Button>
               <Button variant="outline" size="lg" onClick={reset}><RotateCcw className="h-4 w-4" aria-hidden="true" /> Start over</Button>
             </div>
           </section>
