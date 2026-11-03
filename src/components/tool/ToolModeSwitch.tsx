@@ -12,6 +12,7 @@ const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[]
     { label: "PNG", href: "/png-compressor" },
     { label: "WebP", href: "/webp-compressor" },
   ] },
+  { label: "Picture type", modes: [{ label: "JPG", href: "/jpg-to-pdf" }, { label: "PNG", href: "/png-to-pdf" }] },
   { label: "Mode", modes: [{ label: "Encode", href: "/base64-encoder" }, { label: "Decode", href: "/base64-decoder" }] },
   { label: "Mode", modes: [{ label: "Encode", href: "/base58-encoder" }, { label: "Decode", href: "/base58-decoder" }] },
   { label: "Mode", modes: [{ label: "Encode", href: "/url-encoder" }, { label: "Decode", href: "/url-decoder" }] },
