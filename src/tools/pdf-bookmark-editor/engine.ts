@@ -181,5 +181,3 @@ export async function run(input: FileInput[], o: BookmarkOptions, ctx: EngineCon
   }
 }
 
-/** For tests: read bookmarks back from saved bytes. */
-export const readBack = readOutline;
