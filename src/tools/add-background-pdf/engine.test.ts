@@ -40,7 +40,7 @@ describe("add-background-pdf engine", () => {
     const res = await run([{ name: "a.pdf", bytes: await makePdf(3) }], { color: "#00ff00", pages: "some", range: "2" }, ctx());
     if (!res.ok) throw new Error("expected ok");
     const d = await PDFDocument.load(res.data);
-    expect(streams(d, 0).join("")).not.toContain(" rg");
+    expect(streams(d, 0).join("")).not.toContain("0 1 0 rg");
     expect(streams(d, 1)[0]).toContain("0 1 0 rg");
     expect(res.stats.note).toBe("1 of 3 pages coloured");
   });

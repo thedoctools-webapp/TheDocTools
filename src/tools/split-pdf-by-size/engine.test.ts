@@ -18,12 +18,19 @@ describe("split-pdf-by-size engine", () => {
 
   it("every part of a real file stays under the limit and no page is lost", async () => {
     const doc = await PDFDocument.create();
-    const noise = (n: number) => Array.from({ length: n }, (_, i) => String.fromCharCode(33 + ((i * 7919) % 90))).join("");
-    for (let i = 0; i < 12; i++) doc.addPage([300, 300]).drawText(noise(1500), { x: 5, y: 150, size: 4, maxWidth: 290 });
+    // ~60 KB of hard-to-squash drawing data per page, about 720 KB in total.
+    let seed = 1;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 12; i++) {
+      const page = doc.addPage([300, 300]);
+      const ops = Array.from({ length: 4000 }, () => `${(rnd() * 300).toFixed(3)} ${(rnd() * 300).toFixed(3)} 1 1 re`).join("\n") + "\nf";
+      page.node.addContentStream(doc.context.register(doc.context.stream(ops)));
+    }
     const bytes = await doc.save();
-    const limitMb = bytes.byteLength / 3 / 1048576;
-    const res = await run([{ name: "big.pdf", bytes }], { maxMb: Math.max(0.1, limitMb) }, ctx());
-    if (!res.ok) throw new Error("expected ok");
+    const res = await run([{ name: "big.pdf", bytes }], { maxMb: 0.25 }, ctx());
+    if (!res.ok) throw new Error(res.error.message);
+    expect(res.files!.length).toBeGreaterThanOrEqual(3);
+    for (const f of res.files!) expect(f.data.byteLength).toBeLessThanOrEqual(0.25 * 1048576);
     const counts = await Promise.all(res.files!.map(async (f) => (await PDFDocument.load(f.data)).getPageCount()));
     expect(counts.reduce((a, b) => a + b, 0)).toBe(12);
     expect(res.files![0].name).toMatch(/^big_part1_pages1-\d+\.pdf$/);
