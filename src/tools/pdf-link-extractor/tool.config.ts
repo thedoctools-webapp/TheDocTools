@@ -14,7 +14,7 @@ const config: ToolConfig = {
     { q: "Can I open the list in Excel?", a: "Yes. Download the CSV file and open it in Excel, Google Sheets or Numbers." },
   ],
   howToSteps: ["Add a PDF", "Press Find links", "Check the list and download it as a spreadsheet"],
-  related: ["pdf-bookmark-extractor", "extract-pdf-form-data", "pdf-metadata-editor", "pdf-to-text"],
+  related: ["pdf-bookmark-extractor", "extract-pdf-form-data", "pdf-metadata-editor", "pdf-page-size-checker"],
   privacy: "local",
   input: { accept: ".pdf,application/pdf", multiple: false, minFiles: 1, maxFiles: 1, maxSizeMb: 200 },
   output: { mime: "text/csv", fileName: "links.csv" },
