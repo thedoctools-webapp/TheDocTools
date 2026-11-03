@@ -319,6 +319,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thedoctools.lovable.app/pdf-page-counter</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/pdf-file-size-checker</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thedoctools.lovable.app/pdf-font-extractor</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thedoctools.lovable.app/scan-to-pdf</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -553,19 +571,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://thedoctools.lovable.app/pdf-page-counter</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://thedoctools.lovable.app/pdf-word-counter</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/pdf-file-size-checker</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1754,12 +1760,6 @@
   </url>
   <url>
     <loc>https://thedoctools.lovable.app/pdf-blank-page-remover</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/pdf-font-extractor</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
