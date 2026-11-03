@@ -127,6 +127,7 @@ export default function ToolShell<O>({
         // Batch: the engine runs once per file; several outputs are packed into one ZIP.
         const outs: { name: string; data: Uint8Array }[] = [];
         let bytesOut = 0;
+        let lastStats: EngineSuccess["stats"] | undefined;
         res = { ok: false, error: { code: "processing_failed", message: "Nothing was processed." } };
         for (let i = 0; i < input.length; i++) {
           const share = 100 / input.length;
