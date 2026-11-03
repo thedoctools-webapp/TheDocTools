@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { allTools } from "@/lib/toolCategories";
 import { logger as appLogger } from "@/lib/logger";
-import type { EngineContext, EngineResult, FileInput, ToolConfig } from "../types";
+import type { EngineContext, EngineResult, EngineSuccess, FileInput, ToolConfig } from "../types";
 
 type Stage = "input" | "processing" | "done" | "error";
 
