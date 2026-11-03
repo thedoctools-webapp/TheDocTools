@@ -144,7 +144,7 @@ export default function ToolShell<O>({
           if ("error" in r) {
             res = r.error.code === "cancelled" || input.length === 1
               ? r
-              : { ok: false, error: { ...r.error, message: `${input[i].name}: ${r.error.message}` } };
+              : { ok: false, error: { ...r.error, message: r.error.message.includes(input[i].name) ? r.error.message : `${input[i].name}: ${r.error.message}` } };
             outs.length = 0;
             break;
           }
