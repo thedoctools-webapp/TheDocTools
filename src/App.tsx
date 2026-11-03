@@ -296,9 +296,7 @@ const StrikethroughPdfText = lazy(() => import("./pages/pdf/StrikethroughPdfText
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
 const AddArrowsPdf = lazy(() => import("./pages/pdf/AddArrowsPdf"));
 const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
-const PdfPageCounter = lazy(() => import("./pages/pdf/PdfPageCounter"));
 const PdfWordCounter = lazy(() => import("./pages/pdf/PdfWordCounter"));
-const PdfFileSizeChecker = lazy(() => import("./pages/pdf/PdfFileSizeChecker"));
 const OptimizePdfPrinting = lazy(() => import("./pages/pdf/OptimizePdfPrinting"));
 const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
 const ReducePdfResolution = lazy(() => import("./pages/pdf/ReducePdfResolution"));
@@ -513,7 +511,6 @@ const PublicStatusPage = lazy(() => import("./pages/StatusPage"));
 
 
 // Expansion tools - lazy imports
-const PdfFontExtractor = lazy(() => import("./pages/pdf/PdfFontExtractor"));
 const PdfAccessibilityChecker = lazy(() => import("./pages/pdf/PdfAccessibilityChecker"));
 const PdfStructureViewer = lazy(() => import("./pages/pdf/PdfStructureViewer"));
 const ImageHistogram = lazy(() => import("./pages/image/ImageHistogram"));
@@ -944,9 +941,7 @@ const App = () => (
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
               <Route path="/add-arrows-pdf" element={<AddArrowsPdf />} />
               <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
-              <Route path="/pdf-page-counter" element={<PdfPageCounter />} />
               <Route path="/pdf-word-counter" element={<PdfWordCounter />} />
-              <Route path="/pdf-file-size-checker" element={<PdfFileSizeChecker />} />
               <Route path="/optimize-pdf-printing" element={<OptimizePdfPrinting />} />
               <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
               <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
@@ -956,7 +951,6 @@ const App = () => (
               <Route path="/secure-pdf-sharing" element={<SecurePdfSharing />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
-              <Route path="/pdf-font-extractor" element={<PdfFontExtractor />} />
               <Route path="/pdf-accessibility-checker" element={<PdfAccessibilityChecker />} />
               <Route path="/pdf-structure-viewer" element={<PdfStructureViewer />} />
               <Route path="/image-histogram" element={<ImageHistogram />} />
