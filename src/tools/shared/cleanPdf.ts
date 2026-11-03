@@ -13,8 +13,6 @@ export interface CleanOptions {
   attachments?: boolean;
   /** Notes, highlights and other comments. Links and form fields stay. */
   comments?: boolean;
-  /** Prefix for the output name. */
-  prefix?: string;
 }
 
 export interface CleanCounts { details: boolean; scripts: number; attachments: number; comments: number; unused: number }
@@ -153,7 +151,6 @@ export async function runClean(input: FileInput[], o: CleanOptions, ctx: EngineC
     return {
       ok: true,
       data,
-      files: [{ name: `${o.prefix ?? "clean_"}${file.name}`, data }],
       stats: { bytesIn: file.bytes.byteLength, bytesOut: data.byteLength, itemsIn: 1, itemsOut: 1, note: describeCounts(counts) + sizeNote },
     };
   } catch (e) {
