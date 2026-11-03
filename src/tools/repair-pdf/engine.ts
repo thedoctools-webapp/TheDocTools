@@ -12,7 +12,7 @@ export async function run(input: FileInput[], _o: RepairOptions, ctx: EngineCont
   if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one PDF file." } };
   const [file] = input;
   try {
-    const { PDFDocument, PDFDict, PDFName, PDFNumber, PDFRef } = await import("pdf-lib");
+    const { PDFDocument, PDFDict, PDFName, PDFRef } = await import("pdf-lib");
     throwIfAborted(ctx.signal);
     ctx.onProgress(15, `Reading ${file.name}`);
     let doc;
@@ -52,7 +52,6 @@ export async function run(input: FileInput[], _o: RepairOptions, ctx: EngineCont
       }
       doc.catalog.set(PDFName.of("Pages"), treeRef);
       rebuilt = found.length;
-      void PDFNumber;
     }
 
     throwIfAborted(ctx.signal);
