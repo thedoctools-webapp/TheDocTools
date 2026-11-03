@@ -38,6 +38,9 @@ import pdfLinkExtractor from "./pdf-link-extractor/tool.config";
 import pdfBookmarkExtractor from "./pdf-bookmark-extractor/tool.config";
 import extractPdfFormData from "./extract-pdf-form-data/tool.config";
 import pdfPageSizeChecker from "./pdf-page-size-checker/tool.config";
+import pdfPageCounter from "./pdf-page-counter/tool.config";
+import pdfFileSizeChecker from "./pdf-file-size-checker/tool.config";
+import pdfFontExtractor from "./pdf-font-extractor/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -79,6 +82,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: pdfBookmarkExtractor, load: () => import("./pdf-bookmark-extractor/Tool") },
   { config: extractPdfFormData, load: () => import("./extract-pdf-form-data/Tool") },
   { config: pdfPageSizeChecker, load: () => import("./pdf-page-size-checker/Tool") },
+  { config: pdfPageCounter, load: () => import("./pdf-page-counter/Tool") },
+  { config: pdfFileSizeChecker, load: () => import("./pdf-file-size-checker/Tool") },
+  { config: pdfFontExtractor, load: () => import("./pdf-font-extractor/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
