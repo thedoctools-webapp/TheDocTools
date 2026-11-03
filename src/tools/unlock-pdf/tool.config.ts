@@ -3,7 +3,7 @@ import type { ToolConfig } from "../types";
 const config: ToolConfig = {
   name: "Unlock PDF",
   slug: "unlock-pdf",
-  category: "Security",
+  category: "PDF Security",
   description: "Remove the password from a PDF you can open",
   tier: "free",
   keywords: ["unlock", "password", "remove", "decrypt", "pdf"],

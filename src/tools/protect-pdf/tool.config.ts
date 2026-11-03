@@ -3,7 +3,7 @@ import type { ToolConfig } from "../types";
 const config: ToolConfig = {
   name: "Protect PDF",
   slug: "protect-pdf",
-  category: "Security",
+  category: "PDF Security",
   description: "Lock your PDFs with a password using AES-256 encryption",
   tier: "free",
   keywords: ["protect", "encrypt", "password", "secure", "lock", "aes", "pdf"],

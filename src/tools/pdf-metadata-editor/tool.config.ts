@@ -16,8 +16,8 @@ const config: ToolConfig = {
   howToSteps: ["Add a PDF", "Change the details you want", "Press Save details and download"],
   related: ["protect-pdf", "flatten-pdf", "merge-pdf", "add-watermark"],
   privacy: "local",
-  input: { accept: ".pdf,application/pdf", multiple: false, minFiles: 1, maxFiles: 1, maxSizeMb: 100 },
-  output: { mime: "application/pdf", fileName: "edited.pdf" },
+  input: { accept: ".pdf,application/pdf", multiple: false, minFiles: 1, maxFiles: 1, maxSizeMb: 100, batch: true },
+  output: { mime: "application/pdf", fileName: "edited.pdf", prefix: "edited_" },
 };
 
 export default config;
