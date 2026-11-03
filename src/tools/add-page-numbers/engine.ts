@@ -17,6 +17,24 @@ export const formatLabel = (format: NumberFormat, n: number, total: number) =>
 
 const MARGIN = 30;
 
+export interface Box { x: number; y: number; width: number; height: number }
+
+/**
+ * Pure: where to draw a label so it reads upright in the chosen corner as the viewer shows the page.
+ * Handles pages saved with a built-in turn (/Rotate 90, 180, 270), common in scans.
+ */
+export function placeLabel(box: Box, rotation: number, position: NumberPosition, textWidth: number, size: number) {
+  const r = (((Math.round(rotation / 90) * 90) % 360) + 360) % 360;
+  const sideways = r === 90 || r === 270;
+  const vw = sideways ? box.height : box.width;
+  const vh = sideways ? box.width : box.height;
+  const vx = position.endsWith("center") ? (vw - textWidth) / 2 : position.endsWith("left") ? MARGIN : vw - textWidth - MARGIN;
+  const vy = position.startsWith("bottom") ? MARGIN : vh - MARGIN - size;
+  const { width: W, height: H } = box;
+  const [x, y] = r === 90 ? [W - vy, vx] : r === 180 ? [W - vx, H - vy] : r === 270 ? [vy, H - vx] : [vx, vy];
+  return { x: box.x + x, y: box.y + y, rotate: r };
+}
+
 /** Pure: stamps a number on every page. Uses the visible page area, so cropped PDFs are numbered correctly. */
 export async function run(input: FileInput[], o: PageNumberOptions, ctx: EngineContext): Promise<EngineResult> {
   if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one PDF file." } };
@@ -25,7 +43,7 @@ export async function run(input: FileInput[], o: PageNumberOptions, ctx: EngineC
   const start = Number.isFinite(o.startAt) ? Math.floor(o.startAt as number) : 1;
   const size = Math.min(36, Math.max(6, o.fontSize ?? 10));
   try {
-    const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
+    const { PDFDocument, StandardFonts, rgb, degrees } = await import("pdf-lib");
     throwIfAborted(ctx.signal);
     ctx.onProgress(10, `Reading ${file.name}`);
     let doc;
@@ -41,11 +59,8 @@ export async function run(input: FileInput[], o: PageNumberOptions, ctx: EngineC
       const box = page.getCropBox();
       const text = formatLabel(format, start + i, lastNumber);
       const tw = font.widthOfTextAtSize(text, size);
-      const x = o.position.endsWith("center") ? box.x + (box.width - tw) / 2
-        : o.position.endsWith("left") ? box.x + MARGIN
-        : box.x + box.width - tw - MARGIN;
-      const y = o.position.startsWith("bottom") ? box.y + MARGIN : box.y + box.height - MARGIN - size;
-      page.drawText(text, { x, y, size, font, color: rgb(0.3, 0.3, 0.3) });
+      const at = placeLabel(box, page.getRotation().angle, o.position, tw, size);
+      page.drawText(text, { x: at.x, y: at.y, rotate: degrees(at.rotate), size, font, color: rgb(0.3, 0.3, 0.3) });
       if (i % 20 === 0) ctx.onProgress(10 + Math.round((i / pages.length) * 70), `Numbering page ${i + 1} of ${pages.length}`);
     });
     throwIfAborted(ctx.signal);

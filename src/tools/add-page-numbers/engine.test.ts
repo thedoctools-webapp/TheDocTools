@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
 import { PDFDocument } from "pdf-lib";
-import { run, formatLabel } from "./engine";
+import { run, formatLabel, placeLabel } from "./engine";
 import { silentLogger } from "../types";
 
 async function makePdf(pages: number) {
@@ -26,6 +26,27 @@ describe("add-page-numbers engine", () => {
     expect(out.getPageCount()).toBe(3);
     expect(res.data.byteLength).toBeGreaterThan(src.byteLength);
     expect(res.stats.note).toBe("3 pages numbered");
+  });
+
+  it("centres the number at the bottom of an upright page", () => {
+    expect(placeLabel({ x: 0, y: 0, width: 600, height: 800 }, 0, "bottom-center", 20, 10)).toEqual({ x: 290, y: 30, rotate: 0 });
+  });
+
+  it("keeps the number inside the visible area of a cropped page", () => {
+    expect(placeLabel({ x: 50, y: 100, width: 400, height: 500 }, 0, "bottom-left", 20, 10)).toEqual({ x: 80, y: 130, rotate: 0 });
+  });
+
+  it("puts the number at the visual bottom of a page saved turned 90 degrees", () => {
+    // 600x800 page shown as 800 wide x 600 tall; visual bottom edge is the page's right edge (x = 600).
+    expect(placeLabel({ x: 0, y: 0, width: 600, height: 800 }, 90, "bottom-center", 20, 10)).toEqual({ x: 570, y: 390, rotate: 90 });
+  });
+
+  it("puts the number at the visual top-right of a page saved upside down", () => {
+    expect(placeLabel({ x: 0, y: 0, width: 600, height: 800 }, 180, "top-right", 20, 10)).toEqual({ x: 50, y: 40, rotate: 180 });
+  });
+
+  it("puts the number at the visual bottom-left of a page saved turned 270 degrees", () => {
+    expect(placeLabel({ x: 0, y: 0, width: 600, height: 800 }, 270, "bottom-left", 20, 10)).toEqual({ x: 30, y: 770, rotate: 270 });
   });
 
   it("names an unreadable file and honours cancel", async () => {
