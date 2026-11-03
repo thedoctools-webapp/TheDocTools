@@ -1,3 +1,4 @@
+import type { PDFDict as Dict, PDFRef as Ref } from "pdf-lib";
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 
@@ -12,7 +13,7 @@ export async function run(input: FileInput[], _o: RepairOptions, ctx: EngineCont
   if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one PDF file." } };
   const [file] = input;
   try {
-    const { PDFDocument, PDFDict, PDFName, PDFRef } = await import("pdf-lib");
+    const { PDFDocument, PDFDict, PDFName } = await import("pdf-lib");
     throwIfAborted(ctx.signal);
     ctx.onProgress(15, `Reading ${file.name}`);
     let doc;
@@ -34,7 +35,7 @@ export async function run(input: FileInput[], _o: RepairOptions, ctx: EngineCont
     if (reachable === 0) {
       // The page list is lost or empty: gather every page object in the file, in file order.
       const pageType = PDFName.of("Page");
-      const found: { ref: InstanceType<typeof PDFRef>; dict: InstanceType<typeof PDFDict> }[] = [];
+      const found: { ref: Ref; dict: Dict }[] = [];
       for (const [ref, obj] of doc.context.enumerateIndirectObjects()) {
         if (obj instanceof PDFDict && obj.get(PDFName.of("Type")) === pageType) found.push({ ref, dict: obj });
       }
