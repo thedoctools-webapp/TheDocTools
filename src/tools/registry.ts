@@ -12,6 +12,9 @@ import organizePages from "./organize-pages/tool.config";
 import addPageNumbers from "./add-page-numbers/tool.config";
 import addWatermark from "./add-watermark/tool.config";
 import flattenPdf from "./flatten-pdf/tool.config";
+import protectPdf from "./protect-pdf/tool.config";
+import unlockPdf from "./unlock-pdf/tool.config";
+import pdfMetadataEditor from "./pdf-metadata-editor/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -27,6 +30,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: addPageNumbers, load: () => import("./add-page-numbers/Tool") },
   { config: addWatermark, load: () => import("./add-watermark/Tool") },
   { config: flattenPdf, load: () => import("./flatten-pdf/Tool") },
+  { config: protectPdf, load: () => import("./protect-pdf/Tool") },
+  { config: unlockPdf, load: () => import("./unlock-pdf/Tool") },
+  { config: pdfMetadataEditor, load: () => import("./pdf-metadata-editor/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
