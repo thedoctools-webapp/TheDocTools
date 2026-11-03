@@ -10,6 +10,8 @@ import removePages from "./remove-pages/tool.config";
 import extractPages from "./extract-pages/tool.config";
 import organizePages from "./organize-pages/tool.config";
 import addPageNumbers from "./add-page-numbers/tool.config";
+import addWatermark from "./add-watermark/tool.config";
+import flattenPdf from "./flatten-pdf/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -23,6 +25,8 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: extractPages, load: () => import("./extract-pages/Tool") },
   { config: organizePages, load: () => import("./organize-pages/Tool") },
   { config: addPageNumbers, load: () => import("./add-page-numbers/Tool") },
+  { config: addWatermark, load: () => import("./add-watermark/Tool") },
+  { config: flattenPdf, load: () => import("./flatten-pdf/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

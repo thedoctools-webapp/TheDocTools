@@ -91,7 +91,7 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "Rotate PDF", description: "Rotate pages to the correct orientation", icon: RotateCw, colorClass: "bg-role-document", href: "/rotate-pdf", tags: ["rotate", "orientation", "pdf"] },
       { title: "Add Page Numbers", description: "Number every page of your PDF", icon: Hash, colorClass: "bg-role-document", href: "/add-page-numbers", tags: ["page", "numbers", "pdf"] },
-      { title: "Add Watermark", description: "Stamp text or images on your PDFs", icon: Droplets, colorClass: "bg-role-document", href: "/add-watermark", tags: ["watermark", "stamp", "text", "pdf"] },
+      { title: "Add Watermark", description: "Stamp text across every page of your PDFs", icon: Droplets, colorClass: "bg-role-document", href: "/add-watermark", tags: ["watermark", "stamp", "text", "pdf"] },
       { title: "Crop PDF", description: "Trim margins from your PDF pages", icon: Crop, colorClass: "bg-role-document", href: "/crop-pdf", tags: ["crop", "trim", "margin", "pdf"] },
       { title: "Edit PDF", description: "Edit text and images in your PDF", icon: Edit, colorClass: "bg-role-document", href: "/edit-pdf", tags: ["edit", "text", "modify", "pdf"] },
       { title: "Highlight PDF", description: "Highlight matching text in your PDF", icon: Highlighter, colorClass: "bg-role-document", href: "/highlight-pdf", tags: ["highlight", "marker", "text", "pdf"], isNew: true },
@@ -128,7 +128,7 @@ export const categories: ToolCategory[] = [
       { title: "PDF Page Size Changer", description: "Resize PDF pages to any standard format", icon: Maximize2, colorClass: "bg-role-document", href: "/pdf-page-size-changer", tags: ["resize", "page", "size", "a4", "letter", "pdf"], isNew: true },
       { title: "Add Header/Footer", description: "Insert headers and footers on every page", icon: BookOpen, colorClass: "bg-role-document", href: "/add-header-footer", tags: ["header", "footer", "text", "pdf"], isNew: true },
       { title: "Extract Images", description: "Pull all images out of a PDF file", icon: Images, colorClass: "bg-role-document", href: "/extract-images-pdf", tags: ["extract", "images", "pdf", "pictures"], isNew: true },
-      { title: "Flatten PDF", description: "Flatten form fields and annotations", icon: Layers, colorClass: "bg-role-document", href: "/flatten-pdf", tags: ["flatten", "forms", "annotations", "pdf"] },
+      { title: "Flatten PDF", description: "Lock filled-in form fields into the page", icon: Layers, colorClass: "bg-role-document", href: "/flatten-pdf", tags: ["flatten", "forms", "annotations", "pdf"] },
       { title: "PDF Metadata Editor", description: "Edit title, author and document properties", icon: Info, colorClass: "bg-role-document", href: "/pdf-metadata-editor", tags: ["metadata", "title", "author", "properties", "pdf"] },
       { title: "Annotate PDF", description: "Add text annotations and notes to PDF", icon: StickyNote, colorClass: "bg-role-document", href: "/annotate-pdf", tags: ["annotate", "notes", "comments", "pdf"] },
       { title: "Fill PDF Forms", description: "Detect and fill form fields in PDFs", icon: FileInput, colorClass: "bg-role-document", href: "/fill-pdf-forms", tags: ["fill", "forms", "fields", "pdf"], isNew: true },
