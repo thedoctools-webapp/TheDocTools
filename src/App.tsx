@@ -289,10 +289,8 @@ const PdfBlankPageRemover = lazy(() => import("./pages/PdfBlankPageRemover"));
 // New PDF Tools (47-tool expansion)
 const PdfToPng = lazy(() => import("./pages/pdf/PdfToPng"));
 const AddImageToPdf = lazy(() => import("./pages/pdf/AddImageToPdf"));
-const AddBackgroundPdf = lazy(() => import("./pages/pdf/AddBackgroundPdf"));
 const RemoveBackgroundPdf = lazy(() => import("./pages/pdf/RemoveBackgroundPdf"));
 const AddShapesToPdf = lazy(() => import("./pages/pdf/AddShapesToPdf"));
-const SplitPdfBySize = lazy(() => import("./pages/pdf/SplitPdfBySize"));
 const UnderlinePdfText = lazy(() => import("./pages/pdf/UnderlinePdfText"));
 const StrikethroughPdfText = lazy(() => import("./pages/pdf/StrikethroughPdfText"));
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
@@ -303,11 +301,8 @@ const PdfWordCounter = lazy(() => import("./pages/pdf/PdfWordCounter"));
 const PdfFileSizeChecker = lazy(() => import("./pages/pdf/PdfFileSizeChecker"));
 const PdfPageSizeChecker = lazy(() => import("./pages/pdf/PdfPageSizeChecker"));
 const OptimizePdfPrinting = lazy(() => import("./pages/pdf/OptimizePdfPrinting"));
-const RemoveUnusedObjects = lazy(() => import("./pages/pdf/RemoveUnusedObjects"));
 const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
 const ReducePdfResolution = lazy(() => import("./pages/pdf/ReducePdfResolution"));
-const CleanPdf = lazy(() => import("./pages/pdf/CleanPdf"));
-const RemoveHiddenData = lazy(() => import("./pages/pdf/RemoveHiddenData"));
 const ExtractPdfFormData = lazy(() => import("./pages/pdf/ExtractPdfFormData"));
 const PdfThumbnailGenerator = lazy(() => import("./pages/pdf/PdfThumbnailGenerator"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
@@ -946,10 +941,8 @@ const App = () => (
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/pdf-to-png" element={<PdfToPng />} />
               <Route path="/add-image-to-pdf" element={<AddImageToPdf />} />
-              <Route path="/add-background-pdf" element={<AddBackgroundPdf />} />
               <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
               <Route path="/add-shapes-pdf" element={<AddShapesToPdf />} />
-              <Route path="/split-pdf-by-size" element={<SplitPdfBySize />} />
               <Route path="/underline-pdf-text" element={<UnderlinePdfText />} />
               <Route path="/strikethrough-pdf-text" element={<StrikethroughPdfText />} />
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
@@ -960,11 +953,8 @@ const App = () => (
               <Route path="/pdf-file-size-checker" element={<PdfFileSizeChecker />} />
               <Route path="/pdf-page-size-checker" element={<PdfPageSizeChecker />} />
               <Route path="/optimize-pdf-printing" element={<OptimizePdfPrinting />} />
-              <Route path="/remove-unused-objects" element={<RemoveUnusedObjects />} />
               <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
               <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
-              <Route path="/clean-pdf" element={<CleanPdf />} />
-              <Route path="/remove-hidden-data" element={<RemoveHiddenData />} />
               <Route path="/extract-pdf-form-data" element={<ExtractPdfFormData />} />
               <Route path="/pdf-thumbnail-generator" element={<PdfThumbnailGenerator />} />
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
