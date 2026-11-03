@@ -299,9 +299,6 @@ const AddImageToPdf = lazy(() => import("./pages/pdf/AddImageToPdf"));
 const AddBackgroundPdf = lazy(() => import("./pages/pdf/AddBackgroundPdf"));
 const RemoveBackgroundPdf = lazy(() => import("./pages/pdf/RemoveBackgroundPdf"));
 const AddShapesToPdf = lazy(() => import("./pages/pdf/AddShapesToPdf"));
-const DuplicatePdfPages = lazy(() => import("./pages/pdf/DuplicatePdfPages"));
-const InsertPagePdf = lazy(() => import("./pages/pdf/InsertPagePdf"));
-const ReplacePdfPage = lazy(() => import("./pages/pdf/ReplacePdfPage"));
 const SplitPdfBySize = lazy(() => import("./pages/pdf/SplitPdfBySize"));
 const UnderlinePdfText = lazy(() => import("./pages/pdf/UnderlinePdfText"));
 const StrikethroughPdfText = lazy(() => import("./pages/pdf/StrikethroughPdfText"));
@@ -968,9 +965,6 @@ const App = () => (
               <Route path="/add-background-pdf" element={<AddBackgroundPdf />} />
               <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
               <Route path="/add-shapes-pdf" element={<AddShapesToPdf />} />
-              <Route path="/duplicate-pdf-pages" element={<DuplicatePdfPages />} />
-              <Route path="/insert-page-pdf" element={<InsertPagePdf />} />
-              <Route path="/replace-pdf-page" element={<ReplacePdfPage />} />
               <Route path="/split-pdf-by-size" element={<SplitPdfBySize />} />
               <Route path="/underline-pdf-text" element={<UnderlinePdfText />} />
               <Route path="/strikethrough-pdf-text" element={<StrikethroughPdfText />} />
