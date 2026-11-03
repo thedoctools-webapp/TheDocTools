@@ -51,6 +51,8 @@ export default function ToolShell<O>({
   const [progress, setProgress] = useState(0);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  // invalid_input errors (wrong password, bad range) need a settings change, so retry goes back to the options.
+  const [fixable, setFixable] = useState(false);
   const [inputNote, setInputNote] = useState("");
   const [result, setResult] = useState<Extract<EngineResult, { ok: true }> | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -165,9 +167,9 @@ export default function ToolShell<O>({
       }
       if (!("error" in res)) { setResult(res); setStage("done"); }
       else if (res.error.code === "cancelled") { setStage("input"); setInputNote(res.error.message); }
-      else { setError(res.error.message); setStage("error"); }
+      else { setError(res.error.message); setFixable(res.error.code === "invalid_input"); setStage("error"); }
     } catch {
-      setError("Something went wrong while processing. Please try again."); setStage("error");
+      setError("Something went wrong while processing. Please try again."); setFixable(false); setStage("error");
     } finally { abortRef.current = null; }
   };
 
@@ -277,7 +279,9 @@ export default function ToolShell<O>({
             <h2 id="ts-error" className="font-semibold text-destructive">That didn't work</h2>
             <p className="text-sm text-foreground">{error}</p>
             <div className="flex flex-wrap gap-3">
-              <Button onClick={start}>Try again</Button>
+              {fixable
+                ? <Button onClick={() => setStage("input")}>Change settings</Button>
+                : <Button onClick={start}>Try again</Button>}
               <Button variant="outline" onClick={() => setStage("input")}>Change files</Button>
             </div>
           </section>
