@@ -110,7 +110,7 @@ export async function runMark(input: FileInput[], o: MarkOptions, kind: MarkKind
   if (!c) return { ok: false, error: { code: "invalid_input", message: "Pick a colour." } };
   try {
     const lib = await import("pdf-lib");
-    const { PDFDocument, PDFName, PDFString, PDFNumber } = lib;
+    const { PDFDocument, PDFName, PDFString } = lib;
     throwIfAborted(ctx.signal);
     ctx.onProgress(5, `Reading ${file.name}`);
     let doc;
@@ -166,10 +166,9 @@ export async function runMark(input: FileInput[], o: MarkOptions, kind: MarkKind
           });
           const annot = cx.obj({
             Type: "Annot", Subtype: kind, Rect: rect, QuadPoints: quads.flat(), C: [...c], F: 4,
-            CA: kind === "Highlight" ? 0.45 : 1, M: now, P: pages[i].ref, AP: { N: cx.register(ap) },
+            CA: 1, M: now, P: pages[i].ref, AP: { N: cx.register(ap) },
           });
           annot.set(PDFName.of("Contents"), PDFString.of(o.query.trim().slice(0, 200)));
-          if (kind === "Highlight") annot.set(PDFName.of("CA"), PDFNumber.of(1));
           pages[i].node.addAnnot(cx.register(annot));
           total++;
         }
