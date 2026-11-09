@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
-import { PDFDocument, PDFName, PDFNumber, PDFHexString, PDFArray, PDFDict } from "pdf-lib";
+import { PDFDocument, PDFName, PDFHexString, PDFDict } from "pdf-lib";
 import { zlibSync, unzlibSync } from "fflate";
 import { run, cmykToRgb } from "./engine";
 import { silentLogger } from "../types";
@@ -140,5 +140,3 @@ describe("extract-images-pdf engine", () => {
   });
 });
 
-// keep imports used
-void PDFNumber; void PDFArray;
