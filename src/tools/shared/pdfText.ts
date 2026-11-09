@@ -12,6 +12,13 @@ async function loadPdfJs(): Promise<PdfJs> {
   // A dynamic import of this CommonJS bundle may put the API on `default`, so accept both shapes.
   const mod = (await import("pdfjs-dist")) as PdfJs & { default?: PdfJs };
   const lib = mod.GlobalWorkerOptions ? mod : (mod.default as PdfJs);
+  const g = globalThis as { pdfjsWorker?: unknown };
+  if (import.meta.env?.DEV && !g.pdfjsWorker) {
+    // The editor preview server rewrites the worker file so it can't start as a worker.
+    // In preview only, run pdf.js's worker code on the page; published builds use the real worker.
+    const w = (await import("pdfjs-dist/build/pdf.worker.js")) as { WorkerMessageHandler?: unknown; default?: unknown };
+    g.pdfjsWorker = w.WorkerMessageHandler ? w : w.default;
+  }
   if (!lib.GlobalWorkerOptions.workerSrc) {
     const { default: workerUrl } = await import("pdfjs-dist/build/pdf.worker.min.js?url");
     lib.GlobalWorkerOptions.workerSrc = workerUrl;
