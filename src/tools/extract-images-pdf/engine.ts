@@ -282,7 +282,7 @@ function makeReader(lib: PdfLib, doc: PDFDocument) {
   return { collect, image };
 }
 
-const fail = (code: "invalid_input" | "processing_failed", message: string): EngineResult => ({ ok: false, error: { code, message } });
+const fail = (code: "cancelled" | "invalid_input" | "processing_failed", message: string): EngineResult => ({ ok: false, error: { code, message } });
 
 export async function run(input: FileInput[], options: ExtractImagesOptions, ctx: EngineContext): Promise<EngineResult> {
   if (input.length !== 1) return fail("invalid_input", "Add one PDF file.");
@@ -362,7 +362,7 @@ export async function run(input: FileInput[], options: ExtractImagesOptions, ctx
       stats: { bytesIn: file.bytes.byteLength, bytesOut: files.reduce((s, f) => s + f.data.byteLength, 0), itemsIn: 1, itemsOut: files.length, note: notes.join(" | ") },
     };
   } catch (e) {
-    if ((e as Error)?.name === "AbortError") return fail("cancelled" as "invalid_input", "Cancelled. Nothing was saved.");
+    if ((e as Error)?.name === "AbortError") return fail("cancelled", "Cancelled. Nothing was saved.");
     ctx.logger.error("extract-images-pdf failed", e);
     return fail("processing_failed", "The pictures could not be saved. Please try again.");
   }
