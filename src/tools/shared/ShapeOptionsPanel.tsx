@@ -21,7 +21,7 @@ function Preview({ o }: { o: DrawOptions }) {
   const stroke = Math.max(0.6, o.thickness / 4);
   const marker = o.shape === "arrow" || o.shape === "double-arrow";
   return (
-    <svg viewBox="0 0 100 141" role="img" aria-label="Preview of where the drawing goes on a page" className="h-44 w-auto rounded-sm border border-border bg-background">
+    <svg viewBox="0 0 100 141" role="img" aria-label="Preview of where the drawing goes on a page" className="h-44 w-auto self-center rounded-sm border border-border bg-muted/40 sm:self-start">
       <defs>
         <marker id="shape-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
           <path d="M0 0 L10 5 L0 10 Z" fill={o.color} />
@@ -68,7 +68,7 @@ export function ShapeOptionsPanel({ o, set, kinds }: { o: DrawOptions; set: (o: 
           </div>
         </fieldset>
       )}
-      <div className="flex flex-wrap items-start gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <Preview o={o} />
         <div className="grid min-w-0 flex-1 grid-cols-2 gap-3">
           <Pct id="shape-x1" label={isBox ? "Left edge %" : "Start across %"} value={o.x1} onChange={(v) => set({ ...o, x1: v })} />
