@@ -46,6 +46,9 @@ import pdfStructureViewer from "./pdf-structure-viewer/tool.config";
 import pdfAccessibilityChecker from "./pdf-accessibility-checker/tool.config";
 import pdfBlankPageRemover from "./pdf-blank-page-remover/tool.config";
 import batchPdfRenamer from "./batch-pdf-renamer/tool.config";
+import addImageToPdf from "./add-image-to-pdf/tool.config";
+import securePdfSharing from "./secure-pdf-sharing/tool.config";
+import optimizePdfPrinting from "./optimize-pdf-printing/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -95,6 +98,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: pdfAccessibilityChecker, load: () => import("./pdf-accessibility-checker/Tool") },
   { config: pdfBlankPageRemover, load: () => import("./pdf-blank-page-remover/Tool") },
   { config: batchPdfRenamer, load: () => import("./batch-pdf-renamer/Tool") },
+  { config: addImageToPdf, load: () => import("./add-image-to-pdf/Tool") },
+  { config: securePdfSharing, load: () => import("./secure-pdf-sharing/Tool") },
+  { config: optimizePdfPrinting, load: () => import("./optimize-pdf-printing/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
