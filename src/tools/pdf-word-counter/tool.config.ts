@@ -14,7 +14,7 @@ const config: ToolConfig = {
     { q: "How is reading time worked out?", a: "It assumes an average of 230 words a minute." },
   ],
   howToSteps: ["Add a PDF", "Press Count words", "See the totals and each page's count"],
-  related: ["word-counter", "ocr-pdf", "pdf-page-counter", "pdf-to-text"],
+  related: ["word-counter", "ocr-pdf", "pdf-page-counter", "pdf-structure-viewer"],
   privacy: "local",
   input: { accept: ".pdf,application/pdf", multiple: false, minFiles: 1, maxFiles: 1, maxSizeMb: 200 },
   output: { mime: "text/csv", fileName: "word-count.csv" },
