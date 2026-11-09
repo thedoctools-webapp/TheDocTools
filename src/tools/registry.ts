@@ -49,6 +49,8 @@ import batchPdfRenamer from "./batch-pdf-renamer/tool.config";
 import addImageToPdf from "./add-image-to-pdf/tool.config";
 import securePdfSharing from "./secure-pdf-sharing/tool.config";
 import optimizePdfPrinting from "./optimize-pdf-printing/tool.config";
+import addShapesPdf from "./add-shapes-pdf/tool.config";
+import addArrowsPdf from "./add-arrows-pdf/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -101,6 +103,8 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: addImageToPdf, load: () => import("./add-image-to-pdf/Tool") },
   { config: securePdfSharing, load: () => import("./secure-pdf-sharing/Tool") },
   { config: optimizePdfPrinting, load: () => import("./optimize-pdf-printing/Tool") },
+  { config: addShapesPdf, load: () => import("./add-shapes-pdf/Tool") },
+  { config: addArrowsPdf, load: () => import("./add-arrows-pdf/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
