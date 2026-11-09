@@ -5,7 +5,7 @@ export interface TextItemLike { str: string; transform: number[]; width: number;
 
 type PdfJs = typeof import("pdfjs-dist");
 
-async function loadPdfJs(): Promise<PdfJs> {
+export async function loadPdfJs(): Promise<PdfJs> {
   if (typeof window === "undefined") {
     return (await import("pdfjs-dist/legacy/build/pdf.js")) as unknown as PdfJs;
   }
