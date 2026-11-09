@@ -3,7 +3,7 @@ import type { ToolConfig } from "../types";
 const config: ToolConfig = {
   name: "Compare PDF",
   slug: "compare-pdf",
-  category: "Advanced PDF",
+  category: "PDF Security",
   description: "Find every word that changed between two versions of a PDF",
   tier: "free",
   keywords: ["compare", "difference", "diff", "changes", "versions", "revision", "pdf"],

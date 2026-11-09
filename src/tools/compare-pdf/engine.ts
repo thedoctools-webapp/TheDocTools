@@ -46,11 +46,11 @@ export function compareWords(A: Words, B: Words, ignoreCase: boolean): { rows: s
     // Where the change would sit when one side has no words: the page of the word just before it.
     const at = (p: number[], i: number) => p[Math.max(0, i - 1)] ?? 1;
     rows.push([
-      pageSpan(A.page, h.delFrom, h.delTo, at(A.page, h.delFrom)),
-      pageSpan(B.page, h.addFrom, h.addTo, at(B.page, h.addFrom)),
       kind,
       clip(before),
       clip(after),
+      pageSpan(A.page, h.delFrom, h.delTo, at(A.page, h.delFrom)),
+      pageSpan(B.page, h.addFrom, h.addTo, at(B.page, h.addFrom)),
       clip(A.words.slice(Math.max(0, h.delFrom - 5), h.delFrom).join(" ")),
     ]);
   }
@@ -89,7 +89,7 @@ export async function run(input: FileInput[], options: CompareOptions, ctx: Engi
       return fail("invalid_input", "Neither file has text to compare. They may be scans: run OCR PDF on both first, then compare them.");
     }
     ctx.onProgress(85, "Comparing words");
-    const headers = [`Page in ${first.name}`, `Page in ${second.name}`, "Change", `In ${first.name}`, `In ${second.name}`, "Just after"];
+    const headers = ["Change", `In ${first.name}`, `In ${second.name}`, `Page in ${first.name}`, `Page in ${second.name}`, "Just after"];
     const res = compareWords(A, B, options.ignoreCase);
     const pagesNote = pa.length === pb.length ? `${plural(pa.length, "page")} each` : `${plural(pa.length, "page")} vs ${plural(pb.length, "page")}`;
     let report: ToolReport;
@@ -100,7 +100,7 @@ export async function run(input: FileInput[], options: CompareOptions, ctx: Engi
       for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
         const x = (pa[i] ?? "").split(/\s+/).join(" ").trim(), y = (pb[i] ?? "").split(/\s+/).join(" ").trim();
         const same = options.ignoreCase ? x.toLocaleLowerCase() === y.toLocaleLowerCase() : x === y;
-        if (!same) rows.push([i < pa.length ? String(i + 1) : "-", i < pb.length ? String(i + 1) : "-", i >= pa.length ? "Added" : i >= pb.length ? "Removed" : "Changed", clip(x), clip(y), ""]);
+        if (!same) rows.push([i >= pa.length ? "Added" : i >= pb.length ? "Removed" : "Changed", clip(x), clip(y), i < pa.length ? String(i + 1) : "-", i < pb.length ? String(i + 1) : "-", ""]);
       }
       report = { title: "Pages that differ", headers, rows, empty: "The two files have the same text." };
       note = `These files differ in too many places to list each change, so pages are compared one by one | ${pagesNote}`;

@@ -115,7 +115,7 @@ export const categories: ToolCategory[] = [
       { title: "Protect PDF", description: "Lock your PDFs with a password using AES-256", icon: Lock, colorClass: "bg-role-security", href: "/protect-pdf", tags: ["protect", "encrypt", "password", "secure", "pdf"] },
       { title: "Sign PDF", description: "Draw your signature on a PDF", icon: PenTool, colorClass: "bg-role-security", href: "/sign-pdf", tags: ["sign", "signature", "pdf"] },
       { title: "Redact PDF", description: "Black out sensitive information", icon: EyeOff, colorClass: "bg-role-security", href: "/redact-pdf", tags: ["redact", "blackout", "sensitive", "pdf"] },
-      { title: "Compare PDF", description: "Compare two PDFs side by side", icon: GitCompare, colorClass: "bg-role-security", href: "/compare-pdf", tags: ["compare", "diff", "side", "pdf"] },
+      { title: "Compare PDF", description: "Find every word that changed between two PDFs", icon: GitCompare, colorClass: "bg-role-security", href: "/compare-pdf", tags: ["compare", "diff", "side", "pdf"] },
       { title: "Add PDF Permissions", description: "Set print, copy, and edit restrictions", icon: ShieldCheck, colorClass: "bg-role-security", href: "/add-pdf-permissions", tags: ["permissions", "restrict", "print", "copy", "pdf"], isNew: true },
       { title: "Remove Restrictions", description: "Remove editing and printing restrictions", icon: Unlock, colorClass: "bg-role-security", href: "/remove-pdf-restrictions", tags: ["remove", "restrictions", "unlock", "pdf"], isNew: true },
       { title: "Secure Sharing", description: "Prepare PDF for secure sharing", icon: Shield, colorClass: "bg-role-security", href: "/secure-pdf-sharing", tags: ["secure", "sharing", "privacy", "pdf"], isNew: true },
@@ -127,7 +127,7 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "PDF Page Size Changer", description: "Change pages to A4, Letter and more, content scaled to fit", icon: Maximize2, colorClass: "bg-role-document", href: "/pdf-page-size-changer", tags: ["resize", "page", "size", "a4", "letter", "pdf"], isNew: true },
       { title: "Add Header/Footer", description: "Print a header and footer on every page, with page numbers", icon: BookOpen, colorClass: "bg-role-document", href: "/add-header-footer", tags: ["header", "footer", "text", "pdf"], isNew: true },
-      { title: "Extract Images", description: "Pull all images out of a PDF file", icon: Images, colorClass: "bg-role-document", href: "/extract-images-pdf", tags: ["extract", "images", "pdf", "pictures"], isNew: true },
+      { title: "Extract Images", description: "Save the pictures inside a PDF at full quality", icon: Images, colorClass: "bg-role-document", href: "/extract-images-pdf", tags: ["extract", "images", "pdf", "pictures"], isNew: true },
       { title: "Flatten PDF", description: "Lock filled-in form fields into the page", icon: Layers, colorClass: "bg-role-document", href: "/flatten-pdf", tags: ["flatten", "forms", "annotations", "pdf"] },
       { title: "PDF Metadata Editor", description: "Edit title, author and document properties", icon: Info, colorClass: "bg-role-document", href: "/pdf-metadata-editor", tags: ["metadata", "title", "author", "properties", "pdf"] },
       { title: "Annotate PDF", description: "Add text annotations and notes to PDF", icon: StickyNote, colorClass: "bg-role-document", href: "/annotate-pdf", tags: ["annotate", "notes", "comments", "pdf"] },
