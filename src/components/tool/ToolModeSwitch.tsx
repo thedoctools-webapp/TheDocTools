@@ -17,6 +17,7 @@ const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[]
     { label: "Hidden data", href: "/remove-hidden-data" },
     { label: "Unused parts", href: "/remove-unused-objects" },
   ] },
+  { label: "Mark", modes: [{ label: "Highlight", href: "/highlight-pdf" }, { label: "Underline", href: "/underline-pdf-text" }, { label: "Strike through", href: "/strikethrough-pdf-text" }] },
   { label: "Draw", modes: [{ label: "Shapes", href: "/add-shapes-pdf" }, { label: "Arrows", href: "/add-arrows-pdf" }] },
   { label: "Picture type", modes: [{ label: "JPG", href: "/jpg-to-pdf" }, { label: "PNG", href: "/png-to-pdf" }] },
   { label: "Mode", modes: [{ label: "Encode", href: "/base64-encoder" }, { label: "Decode", href: "/base64-decoder" }] },

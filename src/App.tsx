@@ -128,7 +128,6 @@ const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 // New PDF tools
 const RemoveWatermarkPdf = lazy(() => import("./pages/RemoveWatermarkPdf"));
 const ReplaceTextPdf = lazy(() => import("./pages/ReplaceTextPdf"));
-const HighlightPdf = lazy(() => import("./pages/HighlightPdf"));
 const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 const BulkPdfCompression = lazy(() => import("./pages/BulkPdfCompression"));
@@ -288,8 +287,6 @@ const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // New PDF Tools (47-tool expansion)
 const PdfToPng = lazy(() => import("./pages/pdf/PdfToPng"));
 const RemoveBackgroundPdf = lazy(() => import("./pages/pdf/RemoveBackgroundPdf"));
-const UnderlinePdfText = lazy(() => import("./pages/pdf/UnderlinePdfText"));
-const StrikethroughPdfText = lazy(() => import("./pages/pdf/StrikethroughPdfText"));
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
 const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
 const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
@@ -709,7 +706,6 @@ const App = () => (
               {/* New PDF Tools */}
               <Route path="/remove-watermark-pdf" element={<RemoveWatermarkPdf />} />
               <Route path="/replace-text-pdf" element={<ReplaceTextPdf />} />
-              <Route path="/highlight-pdf" element={<HighlightPdf />} />
               <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
               <Route path="/bulk-pdf-compression" element={<BulkPdfCompression />} />
@@ -923,8 +919,6 @@ const App = () => (
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/pdf-to-png" element={<PdfToPng />} />
               <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
-              <Route path="/underline-pdf-text" element={<UnderlinePdfText />} />
-              <Route path="/strikethrough-pdf-text" element={<StrikethroughPdfText />} />
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
               <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
               <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
