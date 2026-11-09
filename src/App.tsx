@@ -288,11 +288,9 @@ const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // New PDF Tools (47-tool expansion)
 const PdfToPng = lazy(() => import("./pages/pdf/PdfToPng"));
 const RemoveBackgroundPdf = lazy(() => import("./pages/pdf/RemoveBackgroundPdf"));
-const AddShapesToPdf = lazy(() => import("./pages/pdf/AddShapesToPdf"));
 const UnderlinePdfText = lazy(() => import("./pages/pdf/UnderlinePdfText"));
 const StrikethroughPdfText = lazy(() => import("./pages/pdf/StrikethroughPdfText"));
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
-const AddArrowsPdf = lazy(() => import("./pages/pdf/AddArrowsPdf"));
 const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
 const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
 const ReducePdfResolution = lazy(() => import("./pages/pdf/ReducePdfResolution"));
@@ -925,11 +923,9 @@ const App = () => (
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/pdf-to-png" element={<PdfToPng />} />
               <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
-              <Route path="/add-shapes-pdf" element={<AddShapesToPdf />} />
               <Route path="/underline-pdf-text" element={<UnderlinePdfText />} />
               <Route path="/strikethrough-pdf-text" element={<StrikethroughPdfText />} />
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
-              <Route path="/add-arrows-pdf" element={<AddArrowsPdf />} />
               <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
               <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
               <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
