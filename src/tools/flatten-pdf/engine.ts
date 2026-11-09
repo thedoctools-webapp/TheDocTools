@@ -1,5 +1,6 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
+import { flattenForm } from "../shared/flattenForm";
 
 export type FlattenOptions = Record<string, never>;
 
@@ -21,7 +22,7 @@ export async function run(input: FileInput[], _o: FlattenOptions, ctx: EngineCon
     const fields = form.getFields().length;
     throwIfAborted(ctx.signal);
     ctx.onProgress(50, fields ? `Flattening ${fields} form fields` : "No form fields found");
-    if (fields) form.flatten();
+    if (fields) await flattenForm(doc);
     ctx.onProgress(85, "Saving PDF");
     const data = await doc.save();
     ctx.onProgress(100, "Done");

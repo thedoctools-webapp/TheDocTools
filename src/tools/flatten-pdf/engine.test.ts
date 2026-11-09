@@ -30,6 +30,16 @@ describe("flatten-pdf engine", () => {
     expect(res.stats.note).toBe("2 form fields flattened");
   });
 
+  it("leaves no broken references to removed fields on the page", async () => {
+    const res = await run([{ name: "form.pdf", bytes: await makeForm() }], {}, ctx());
+    if ("error" in res) throw new Error(res.error.message);
+    const out = await PDFDocument.load(res.data);
+    for (const page of out.getPages()) {
+      const annots = page.node.Annots();
+      for (const ref of annots?.asArray() ?? []) expect(out.context.lookup(ref)).toBeDefined();
+    }
+  });
+
   it("says so when a PDF has no form fields", async () => {
     const doc = await PDFDocument.create();
     doc.addPage();

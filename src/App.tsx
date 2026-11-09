@@ -287,7 +287,6 @@ const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // PDF Viewer Tools
 // New PDF Tools (47-tool expansion)
 const PdfToPng = lazy(() => import("./pages/pdf/PdfToPng"));
-const AddImageToPdf = lazy(() => import("./pages/pdf/AddImageToPdf"));
 const RemoveBackgroundPdf = lazy(() => import("./pages/pdf/RemoveBackgroundPdf"));
 const AddShapesToPdf = lazy(() => import("./pages/pdf/AddShapesToPdf"));
 const UnderlinePdfText = lazy(() => import("./pages/pdf/UnderlinePdfText"));
@@ -295,12 +294,10 @@ const StrikethroughPdfText = lazy(() => import("./pages/pdf/StrikethroughPdfText
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
 const AddArrowsPdf = lazy(() => import("./pages/pdf/AddArrowsPdf"));
 const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
-const OptimizePdfPrinting = lazy(() => import("./pages/pdf/OptimizePdfPrinting"));
 const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
 const ReducePdfResolution = lazy(() => import("./pages/pdf/ReducePdfResolution"));
 const PdfThumbnailGenerator = lazy(() => import("./pages/pdf/PdfThumbnailGenerator"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
-const SecurePdfSharing = lazy(() => import("./pages/pdf/SecurePdfSharing"));
 const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Playground (Category 1: CSS & Design)
 const FlexboxPlayground = lazy(() => import("./pages/playground/FlexboxPlayground"));
@@ -927,7 +924,6 @@ const App = () => (
                             <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/pdf-to-png" element={<PdfToPng />} />
-              <Route path="/add-image-to-pdf" element={<AddImageToPdf />} />
               <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
               <Route path="/add-shapes-pdf" element={<AddShapesToPdf />} />
               <Route path="/underline-pdf-text" element={<UnderlinePdfText />} />
@@ -935,12 +931,10 @@ const App = () => (
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
               <Route path="/add-arrows-pdf" element={<AddArrowsPdf />} />
               <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
-              <Route path="/optimize-pdf-printing" element={<OptimizePdfPrinting />} />
               <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
               <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
               <Route path="/pdf-thumbnail-generator" element={<PdfThumbnailGenerator />} />
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
-              <Route path="/secure-pdf-sharing" element={<SecurePdfSharing />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
               <Route path="/image-histogram" element={<ImageHistogram />} />
