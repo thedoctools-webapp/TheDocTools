@@ -38,6 +38,7 @@ export async function run(input: FileInput[], _o: WordCountOptions, ctx: EngineC
     } catch (e) {
       const name = (e as Error)?.name;
       if (name === "AbortError") throw e;
+      ctx.logger.warn("pdf-word-counter could not open file", e);
       if (name === "PasswordException") return { ok: false, error: { code: "invalid_input", message: `"${file.name}" needs a password to open. Remove it with Unlock PDF first, then try again.` } };
       return { ok: false, error: { code: "invalid_input", message: `"${file.name}" could not be read. It may be damaged.` } };
     }
