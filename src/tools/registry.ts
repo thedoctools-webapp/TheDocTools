@@ -41,6 +41,9 @@ import pdfPageSizeChecker from "./pdf-page-size-checker/tool.config";
 import pdfPageCounter from "./pdf-page-counter/tool.config";
 import pdfFileSizeChecker from "./pdf-file-size-checker/tool.config";
 import pdfFontExtractor from "./pdf-font-extractor/tool.config";
+import pdfWordCounter from "./pdf-word-counter/tool.config";
+import pdfStructureViewer from "./pdf-structure-viewer/tool.config";
+import pdfAccessibilityChecker from "./pdf-accessibility-checker/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -85,6 +88,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: pdfPageCounter, load: () => import("./pdf-page-counter/Tool") },
   { config: pdfFileSizeChecker, load: () => import("./pdf-file-size-checker/Tool") },
   { config: pdfFontExtractor, load: () => import("./pdf-font-extractor/Tool") },
+  { config: pdfWordCounter, load: () => import("./pdf-word-counter/Tool") },
+  { config: pdfStructureViewer, load: () => import("./pdf-structure-viewer/Tool") },
+  { config: pdfAccessibilityChecker, load: () => import("./pdf-accessibility-checker/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
