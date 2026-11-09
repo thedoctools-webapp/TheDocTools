@@ -52,21 +52,34 @@ export function buildPattern(query: string, matchCase: boolean, wholeWord: boole
   return new RegExp(src, `gu${matchCase ? "" : "i"}`);
 }
 
+// Helvetica letter widths (1/1000 em) for printable ASCII; a good stand-in for most Latin fonts.
+const ASCII_W = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+
+/** Pure: an estimated width for one character, relative to other characters. */
+export function charWeight(ch: string): number {
+  const code = ch.codePointAt(0) ?? 32;
+  if (code >= 32 && code <= 126) return ASCII_W[code - 32];
+  if (/[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7af\uf900-\ufaff\uff00-\uff60]/u.test(ch)) return 1000;
+  return 556;
+}
+
 /**
  * Pure: the four corners (in page space) around characters [from, to) of one text piece.
- * Character widths are estimated evenly across the piece. Order follows the PDF convention:
- * top-left, top-right, bottom-left, bottom-right.
+ * pdf.js gives only the whole piece's width, so it is shared out by typical letter widths.
+ * Order follows the PDF convention: top-left, top-right, bottom-left, bottom-right.
  */
 export function quadFor(it: TextItemLike, from: number, to: number): number[] {
   const [a, b, c, d, e, f] = it.transform;
-  const len = Math.max(1, it.str.length);
   const sx = Math.hypot(a, b) || 1;
   const ux = a / sx, uy = b / sx;                     // along the text
   const h = Math.hypot(c, d) || it.height || sx;
   const vx = -uy, vy = ux;                             // up from the baseline
-  const per = it.width / len;
-  const x0 = e + ux * per * from, y0 = f + uy * per * from;
-  const x1 = e + ux * per * to, y1 = f + uy * per * to;
+  const weights = [...it.str].length === it.str.length ? Array.from(it.str, charWeight) : it.str.split("").map(charWeight);
+  const sum = weights.reduce((s, w) => s + w, 0) || 1;
+  const upTo = (k: number) => (weights.slice(0, k).reduce((s, w) => s + w, 0) / sum) * it.width;
+  const s0 = upTo(from), s1 = upTo(to);
+  const x0 = e + ux * s0, y0 = f + uy * s0;
+  const x1 = e + ux * s1, y1 = f + uy * s1;
   const lo = -0.22 * h, hi = 0.9 * h;
   return [
     x0 + vx * hi, y0 + vy * hi, x1 + vx * hi, y1 + vy * hi,
