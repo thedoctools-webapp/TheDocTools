@@ -73,7 +73,7 @@ export async function runRenderPages(
     if (options.pages === "some") {
       const g = parseRanges(options.range ?? "", total);
       if (typeof g === "string") return { ok: false, error: { code: "invalid_input", message: g } };
-      pages = [...new Set(g.flat())].sort((a, b) => a - b);
+      pages = [...new Set(g.flat().map((i) => i + 1))].sort((a, b) => a - b);
     } else pages = Array.from({ length: total }, (_, i) => i + 1);
     if (pages.length > MAX_PAGES) {
       return { ok: false, error: { code: "invalid_input", message: `That is ${pages.length} pages. Save up to ${MAX_PAGES} pages at a time by choosing Some pages.` } };
