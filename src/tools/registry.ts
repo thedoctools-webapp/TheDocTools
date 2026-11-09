@@ -55,6 +55,7 @@ import highlightPdf from "./highlight-pdf/tool.config";
 import underlinePdfText from "./underline-pdf-text/tool.config";
 import strikethroughPdfText from "./strikethrough-pdf-text/tool.config";
 import extractImagesPdf from "./extract-images-pdf/tool.config";
+import comparePdf from "./compare-pdf/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -113,6 +114,7 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: underlinePdfText, load: () => import("./underline-pdf-text/Tool") },
   { config: strikethroughPdfText, load: () => import("./strikethrough-pdf-text/Tool") },
   { config: extractImagesPdf, load: () => import("./extract-images-pdf/Tool") },
+  { config: comparePdf, load: () => import("./compare-pdf/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
