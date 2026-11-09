@@ -41,7 +41,7 @@ export interface EngineSuccess<T = Uint8Array> {
   data: T;
   stats: { bytesIn: number; bytesOut: number; itemsIn: number; itemsOut?: number; note?: string };
   /** Several named outputs from one run (e.g. Split PDF). The shell zips them when there is more than one. */
-  files?: { name: string; data: Uint8Array }[];
+  files?: { name: string; data: Uint8Array; mime?: string }[];
   /** Read-only tools (extractors, checkers) show their findings on screen as a table; data is the downloadable copy. */
   report?: ToolReport;
 }

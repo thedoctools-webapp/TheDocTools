@@ -123,7 +123,6 @@ const EditPdf = lazy(() => import("./pages/EditPdf"));
 const ComparePdf = lazy(() => import("./pages/ComparePdf"));
 const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
 // Advanced PDF
-const ExtractImagesPdf = lazy(() => import("./pages/ExtractImagesPdf"));
 const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 // New PDF tools
 const RemoveWatermarkPdf = lazy(() => import("./pages/RemoveWatermarkPdf"));
@@ -701,7 +700,6 @@ const App = () => (
               <Route path="/compare-pdf" element={<ComparePdf />} />
               <Route path="/scan-to-pdf" element={<ScanToPdf />} />
               {/* Advanced PDF */}
-              <Route path="/extract-images-pdf" element={<ExtractImagesPdf />} />
               <Route path="/annotate-pdf" element={<AnnotatePdf />} />
               {/* New PDF Tools */}
               <Route path="/remove-watermark-pdf" element={<RemoveWatermarkPdf />} />

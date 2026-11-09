@@ -145,7 +145,7 @@ export default function ToolShell<O>({
           const many = res.files ?? [];
           if (many.length === 1) {
             res = { ...res, data: many[0].data };
-            setOutput({ name: many[0].name, mime: config.output.mime });
+            setOutput({ name: many[0].name, mime: many[0].mime ?? config.output.mime });
           } else if (many.length > 1) {
             setMessage("Packing ZIP");
             const zipped = await zipFiles(many);
