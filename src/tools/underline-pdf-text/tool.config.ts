@@ -14,7 +14,7 @@ const config: ToolConfig = {
     { q: "Are my files uploaded?", a: "No. The search happens in your browser and your file never leaves your device." },
   ],
   howToSteps: ["Add a PDF", "Type the words to find and pick a colour", "Press Underline and download the PDF"],
-  related: ["highlight-pdf", "underline-pdf-text", "strikethrough-pdf-text", "ocr-pdf"].filter((s) => s !== "underline-pdf-text").concat("annotate-pdf"),
+  related: ["highlight-pdf", "strikethrough-pdf-text", "ocr-pdf", "annotate-pdf"],
   privacy: "local",
   input: { accept: ".pdf,application/pdf", multiple: false, minFiles: 1, maxFiles: 1, maxSizeMb: 100 },
   output: { mime: "application/pdf", fileName: "underlined.pdf" },
