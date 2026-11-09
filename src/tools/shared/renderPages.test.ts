@@ -42,7 +42,7 @@ describe("renderPages", () => {
 
   it("saves only the chosen pages, as JPG for PDF to JPG", async () => {
     const calls: { page: number; scale: number; format: string }[] = [];
-    const res = await runRenderPages([file], { ...base, format: "jpg", pages: "some", range: "4, 2-3, 3" }, ctx(), fake(5, [], calls));
+    const res = await toJpg([file], { ...base, pages: "some", range: "4, 2-3, 3" }, ctx(), fake(5, [], calls));
     if ("error" in res) throw new Error(res.error.message);
     expect(calls.map((c) => c.page)).toEqual([2, 3, 4]);
     expect(res.files?.map((f) => f.name)).toEqual(["Report_page2.jpg", "Report_page3.jpg", "Report_page4.jpg"]);
@@ -52,13 +52,10 @@ describe("renderPages", () => {
 
   it("makes thumbnails the same width whatever the page size", async () => {
     const calls: { page: number; scale: number; format: string }[] = [];
-    // The PDF to JPG engine always uses JPG; the thumbnail engine keeps width fixed.
-    await thumbs([file], { ...base, width: 128 }, ctx(), );
-    const res = await runRenderPages([file], { ...base, width: 128 }, ctx(), fake(2, [[595, 842], [842, 595]], calls), "thumb");
+    const res = await thumbs([file], { ...base, width: 128 }, ctx(), fake(2, [[595, 842], [842, 595]], calls));
     if ("error" in res) throw new Error(res.error.message);
     expect(calls.map((c) => Math.round(c.scale * (c.page === 1 ? 595 : 842)))).toEqual([128, 128]);
     expect(res.files?.[1].name).toBe("Report_thumb2.png");
-    expect(typeof toJpg).toBe("function");
   });
 
   it("explains password-locked files, bad ranges and damaged files in plain words", async () => {
