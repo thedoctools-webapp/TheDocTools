@@ -285,7 +285,6 @@ const SvgPathEditor = lazy(() => import("./pages/design/SvgPathEditor"));
 const CssClipPathGenerator = lazy(() => import("./pages/design/CssClipPathGenerator"));
 const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // PDF Viewer Tools
-const PdfBlankPageRemover = lazy(() => import("./pages/PdfBlankPageRemover"));
 // New PDF Tools (47-tool expansion)
 const PdfToPng = lazy(() => import("./pages/pdf/PdfToPng"));
 const AddImageToPdf = lazy(() => import("./pages/pdf/AddImageToPdf"));
@@ -301,7 +300,6 @@ const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
 const ReducePdfResolution = lazy(() => import("./pages/pdf/ReducePdfResolution"));
 const PdfThumbnailGenerator = lazy(() => import("./pages/pdf/PdfThumbnailGenerator"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
-const BatchPdfRenamer = lazy(() => import("./pages/pdf/BatchPdfRenamer"));
 const SecurePdfSharing = lazy(() => import("./pages/pdf/SecurePdfSharing"));
 const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Playground (Category 1: CSS & Design)
@@ -927,7 +925,6 @@ const App = () => (
               {/* PDF Viewer */}
                             <Route path="/pdf-page-zoom" element={<Navigate to="/tools" replace />} />
                             <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
-              <Route path="/pdf-blank-page-remover" element={<PdfBlankPageRemover />} />
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/pdf-to-png" element={<PdfToPng />} />
               <Route path="/add-image-to-pdf" element={<AddImageToPdf />} />
@@ -943,7 +940,6 @@ const App = () => (
               <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
               <Route path="/pdf-thumbnail-generator" element={<PdfThumbnailGenerator />} />
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
-              <Route path="/batch-pdf-renamer" element={<BatchPdfRenamer />} />
               <Route path="/secure-pdf-sharing" element={<SecurePdfSharing />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
