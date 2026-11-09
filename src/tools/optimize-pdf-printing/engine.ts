@@ -14,11 +14,11 @@ export interface PrintOptions {
   copies: number;
 }
 
-const PRINT = 4, HIDDEN = 2, NO_VIEW = 32;
+const PRINT = 4, HIDDEN = 2;
 
-/** Pure: annotation flags with Print on and Hidden off (NoView stays as the author set it, minus Hidden). */
+/** Pure: annotation flags with Print turned on and Hidden turned off. Other flags stay as they were. */
 export function printFlags(f: number): number {
-  return ((f | PRINT) & ~HIDDEN) & ~(f & NO_VIEW ? 0 : 0);
+  return (f | PRINT) & ~HIDDEN;
 }
 
 /** Sets a PDF up to print well: form answers and comments that show on paper, plus print-window defaults. */
