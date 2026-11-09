@@ -51,6 +51,9 @@ import securePdfSharing from "./secure-pdf-sharing/tool.config";
 import optimizePdfPrinting from "./optimize-pdf-printing/tool.config";
 import addShapesPdf from "./add-shapes-pdf/tool.config";
 import addArrowsPdf from "./add-arrows-pdf/tool.config";
+import highlightPdf from "./highlight-pdf/tool.config";
+import underlinePdfText from "./underline-pdf-text/tool.config";
+import strikethroughPdfText from "./strikethrough-pdf-text/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -105,6 +108,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: optimizePdfPrinting, load: () => import("./optimize-pdf-printing/Tool") },
   { config: addShapesPdf, load: () => import("./add-shapes-pdf/Tool") },
   { config: addArrowsPdf, load: () => import("./add-arrows-pdf/Tool") },
+  { config: highlightPdf, load: () => import("./highlight-pdf/Tool") },
+  { config: underlinePdfText, load: () => import("./underline-pdf-text/Tool") },
+  { config: strikethroughPdfText, load: () => import("./strikethrough-pdf-text/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
