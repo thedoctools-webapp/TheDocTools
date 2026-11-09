@@ -74,7 +74,7 @@ export function quadFor(it: TextItemLike, from: number, to: number): number[] {
   const ux = a / sx, uy = b / sx;                     // along the text
   const h = Math.hypot(c, d) || it.height || sx;
   const vx = -uy, vy = ux;                             // up from the baseline
-  const weights = [...it.str].length === it.str.length ? Array.from(it.str, charWeight) : it.str.split("").map(charWeight);
+  const weights = it.str.split("").map(charWeight); // per UTF-16 unit, matching the page text index
   const sum = weights.reduce((s, w) => s + w, 0) || 1;
   const upTo = (k: number) => (weights.slice(0, k).reduce((s, w) => s + w, 0) / sum) * it.width;
   const s0 = upTo(from), s1 = upTo(to);

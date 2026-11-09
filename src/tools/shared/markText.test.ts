@@ -48,7 +48,7 @@ describe("mark text engine", () => {
     expect(m.length).toBe(1);
     expect(m[0].length).toBe(2);           // spans two pieces
     expect(m[0][0][0]).toBeCloseTo(100);   // starts at the H
-    expect(m[0][1][2]).toBeCloseTo(150);   // ends after "lo"
+    expect(m[0][1][2]).toBeCloseTo(130 + (80 * 778) / 3445); // ends after "lo", by letter widths
   });
 
   it("adds real highlight comments on every match, only where the words are", async () => {
