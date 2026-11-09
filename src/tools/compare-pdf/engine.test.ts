@@ -53,7 +53,7 @@ describe("compare-pdf", () => {
     const b = await pdf([["Contract for services"], ["Payment due in 45 days", "Late fees apply"]]);
     const res = await run([{ name: "v1.pdf", bytes: a }, { name: "v2.pdf", bytes: b }], { ignoreCase: false }, ctx());
     if ("error" in res) throw new Error(res.error.message);
-    expect(res.report!.rows.map((r) => r.slice(0, 5))).toEqual([["2", "2", "Changed", "30", "45"], ["2", "2", "Added", "", "Late fees apply"]]);
+    expect(res.report!.rows.map((r) => r.slice(0, 5))).toEqual([["2", "2", "Changed", "30 days", "45 days Late fees apply"]]); // changes one word apart read as one
     expect(new TextDecoder().decode(res.data)).toContain("Late fees apply");
   });
 
