@@ -9,8 +9,13 @@ async function loadPdfJs(): Promise<PdfJs> {
   if (typeof window === "undefined") {
     return (await import("pdfjs-dist/legacy/build/pdf.js")) as unknown as PdfJs;
   }
-  const lib = await import("pdfjs-dist");
-  await import("@/lib/pdfWorker");
+  // A dynamic import of this CommonJS bundle may put the API on `default`, so accept both shapes.
+  const mod = (await import("pdfjs-dist")) as PdfJs & { default?: PdfJs };
+  const lib = mod.GlobalWorkerOptions ? mod : (mod.default as PdfJs);
+  if (!lib.GlobalWorkerOptions.workerSrc) {
+    const { default: workerUrl } = await import("pdfjs-dist/build/pdf.worker.min.js?url");
+    lib.GlobalWorkerOptions.workerSrc = workerUrl;
+  }
   return lib;
 }
 
