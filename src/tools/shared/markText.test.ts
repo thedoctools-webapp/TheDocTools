@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
 import { PDFDocument, StandardFonts, degrees } from "pdf-lib";
-import { buildPattern, findMatches, type MarkOptions, type TextItemLike } from "./markText";
+import { buildPattern, findMatches, type MarkOptions } from "./markText";
+import type { TextItemLike } from "./pdfText";
 import { run as highlight } from "../highlight-pdf/engine";
 import { run as underline } from "../underline-pdf-text/engine";
 import { run as strike } from "../strikethrough-pdf-text/engine";
