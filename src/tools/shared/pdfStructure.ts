@@ -99,8 +99,7 @@ export function structureReader(lib: PdfLib, doc: PDFDocument) {
     }
   } catch { /* no usable form */ }
 
-  const hasScripts = nameTreeCount(dict(names?.get(N("JavaScript")))) > 0
-    || (openAction?.get(N("S")) instanceof lib.PDFName && (openAction.get(N("S")) as InstanceType<PdfLib["PDFName"]>).decodeText() === "JavaScript");
+  const hasScripts = nameTreeCount(dict(names?.get(N("JavaScript")))) > 0 || openAction?.get(N("S")) === N("JavaScript");
 
   return {
     N, deref, dict, pageAnnots, pageHasFonts, figures,
