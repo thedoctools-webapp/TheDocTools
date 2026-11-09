@@ -6,7 +6,7 @@ const PREFETCH_IMPORTS: Array<() => Promise<unknown>> = [
   () => import("@/pages/CompressPdf"),
   () => import("@/tools/split-pdf/Tool"),
   () => import("@/tools/jpg-to-pdf/Tool"),
-  () => import("@/pages/PdfToJpg"),
+  () => import("@/tools/pdf-to-jpg/Tool"),
 ];
 
 let prefetched = false;

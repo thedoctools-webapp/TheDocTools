@@ -108,7 +108,6 @@ const registryToolRoutes = toolRoutes.map((r) => ({ path: r.path, Component: laz
 const CompressPdf = lazy(() => import("./pages/CompressPdf"));
 const PdfToWord = lazy(() => import("./pages/PdfToWord"));
 const WordToPdf = lazy(() => import("./pages/WordToPdf"));
-const PdfToJpg = lazy(() => import("./pages/PdfToJpg"));
 const OcrPdf = lazy(() => import("./pages/OcrPdf"));
 const SignPdf = lazy(() => import("./pages/SignPdf"));
 const RedactPdf = lazy(() => import("./pages/RedactPdf"));
@@ -283,13 +282,11 @@ const CssClipPathGenerator = lazy(() => import("./pages/design/CssClipPathGenera
 const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // PDF Viewer Tools
 // New PDF Tools (47-tool expansion)
-const PdfToPng = lazy(() => import("./pages/pdf/PdfToPng"));
 const RemoveBackgroundPdf = lazy(() => import("./pages/pdf/RemoveBackgroundPdf"));
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
 const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
 const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
 const ReducePdfResolution = lazy(() => import("./pages/pdf/ReducePdfResolution"));
-const PdfThumbnailGenerator = lazy(() => import("./pages/pdf/PdfThumbnailGenerator"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
 const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Playground (Category 1: CSS & Design)
@@ -684,7 +681,6 @@ const App = () => (
               <Route path="/compress-pdf" element={<CompressPdf />} />
               <Route path="/pdf-to-word" element={<PdfToWord />} />
               <Route path="/word-to-pdf" element={<WordToPdf />} />
-              <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
               <Route path="/ocr-pdf" element={<OcrPdf />} />
               <Route path="/sign-pdf" element={<SignPdf />} />
               <Route path="/redact-pdf" element={<RedactPdf />} />
@@ -913,13 +909,11 @@ const App = () => (
                             <Route path="/pdf-page-zoom" element={<Navigate to="/tools" replace />} />
                             <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
               {/* New PDF Tools (47-tool expansion) */}
-              <Route path="/pdf-to-png" element={<PdfToPng />} />
               <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
               <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
               <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
               <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
-              <Route path="/pdf-thumbnail-generator" element={<PdfThumbnailGenerator />} />
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
