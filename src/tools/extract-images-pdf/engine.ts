@@ -1,7 +1,7 @@
 // Extract Images from PDF: saves the pictures stored inside a PDF, as they are stored.
 // JPEG pictures are copied byte for byte (no quality loss); other pictures are saved as PNG.
 // Pure and Node-testable: pdf-lib + fflate only, no canvas.
-import type { PDFDict, PDFDocument, PDFObject } from "pdf-lib";
+import type { PDFDict, PDFDocument, PDFObject, PDFRawStream } from "pdf-lib";
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 import { parseRanges } from "../split-pdf/engine";
@@ -128,14 +128,15 @@ export function samplesToPng(w: number, h: number, bpc: number, cs: Cs, samples:
 // ---------- PDF reading ----------
 
 function makeReader(lib: PdfLib, doc: PDFDocument) {
-  const { PDFName, PDFArray, PDFDict, PDFNumber, PDFRawStream, PDFString, PDFHexString, PDFBool } = lib;
+  const { PDFName, PDFArray, PDFDict, PDFNumber, PDFString, PDFHexString, PDFBool } = lib;
+  const RawStream = lib.PDFRawStream;
   const N = (s: string) => PDFName.of(s);
   const look = (o: PDFObject | undefined) => (o ? doc.context.lookup(o) : undefined);
   const num = (o: PDFObject | undefined, d: number) => { const v = look(o); return v instanceof PDFNumber ? v.asNumber() : d; };
   const name = (o: PDFObject | undefined) => { const v = look(o); return v instanceof PDFName ? v.decodeText() : ""; };
 
   /** Runs the stream's packing filters. Returns bytes plus the final picture format, or a skip reason. */
-  function decode(stream: InstanceType<PdfLib["PDFRawStream"]>, unzlib: (b: Uint8Array) => Uint8Array):
+  function decode(stream: PDFRawStream, unzlib: (b: Uint8Array) => Uint8Array):
     { bytes: Uint8Array; kind: "raw" | "jpg" | "jp2" } | { skip: string } {
     const f = look(stream.dict.get(N("Filter")));
     const p = look(stream.dict.get(N("DecodeParms")) ?? stream.dict.get(N("DP")));
@@ -180,7 +181,7 @@ function makeReader(lib: PdfLib, doc: PDFDocument) {
       if (head === "CalRGB") return { kind: "rgb" };
       if (head === "ICCBased") {
         const s = look(v.get(1));
-        if (s instanceof PDFRawStream) {
+        if (s instanceof RawStream) {
           const n = num(s.dict.get(N("N")), 0);
           if (n === 1) return { kind: "gray" };
           if (n === 3) return { kind: "rgb" };
@@ -197,7 +198,7 @@ function makeReader(lib: PdfLib, doc: PDFDocument) {
         const lk = look(v.get(3));
         let lookup: Uint8Array | null = null;
         if (lk instanceof PDFHexString || lk instanceof PDFString) lookup = lk.asBytes();
-        else if (lk instanceof PDFRawStream) { const d = decode(lk, unzlib); if (!("skip" in d) && d.kind === "raw") lookup = d.bytes; }
+        else if (lk instanceof RawStream) { const d = decode(lk, unzlib); if (!("skip" in d) && d.kind === "raw") lookup = d.bytes; }
         if (!lookup) return { kind: "unsupported", why: WHY.colour };
         return { kind: "indexed", base: base.kind, hival, lookup };
       }
@@ -206,7 +207,7 @@ function makeReader(lib: PdfLib, doc: PDFDocument) {
   }
 
   /** Saves one picture stream. */
-  function image(stream: InstanceType<PdfLib["PDFRawStream"]>, unzlib: (b: Uint8Array) => Uint8Array): ImageResult {
+  function image(stream: PDFRawStream, unzlib: (b: Uint8Array) => Uint8Array): ImageResult {
     const d = stream.dict;
     const w = num(d.get(N("Width")) ?? d.get(N("W")), 0), h = num(d.get(N("Height")) ?? d.get(N("H")), 0);
     if (!(w > 0 && h > 0)) return { skip: WHY.damaged };
@@ -231,7 +232,7 @@ function makeReader(lib: PdfLib, doc: PDFDocument) {
 
     let alpha: Uint8Array | null = null;
     const sm = look(d.get(N("SMask")));
-    if (sm instanceof PDFRawStream && num(sm.dict.get(N("Width")), 0) === w && num(sm.dict.get(N("Height")), 0) === h && num(sm.dict.get(N("BitsPerComponent")), 8) === 8) {
+    if (sm instanceof RawStream && num(sm.dict.get(N("Width")), 0) === w && num(sm.dict.get(N("Height")), 0) === h && num(sm.dict.get(N("BitsPerComponent")), 8) === 8) {
       const md = decode(sm, unzlib);
       if (!("skip" in md) && md.kind === "raw" && md.bytes.length >= w * h) alpha = md.bytes.subarray(0, w * h);
     }
@@ -240,7 +241,7 @@ function makeReader(lib: PdfLib, doc: PDFDocument) {
 
   /** Finds every picture used by the chosen pages (also inside reused drawings), each once, with the first page it is on. */
   function collect(pageNumbers: number[]) {
-    const found: { key: string; stream: InstanceType<PdfLib["PDFRawStream"]>; page: number; w: number; h: number }[] = [];
+    const found: { key: string; stream: PDFRawStream; page: number; w: number; h: number }[] = [];
     const seen = new Set<string>();
     const pages = doc.getPages();
     for (const pn of pageNumbers) {
@@ -252,7 +253,7 @@ function makeReader(lib: PdfLib, doc: PDFDocument) {
         for (const [, ref] of xo.entries()) {
           const key = ref instanceof lib.PDFRef ? ref.toString() : "";
           const s = look(ref);
-          if (!(s instanceof PDFRawStream)) continue;
+          if (!(s instanceof RawStream)) continue;
           const sub = name(s.dict.get(N("Subtype")));
           if (sub === "Image") {
             if (key && seen.has(key)) continue;

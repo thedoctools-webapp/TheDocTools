@@ -105,7 +105,7 @@ describe("extract-images-pdf engine", () => {
     const doc = await PDFDocument.create();
     const img = await doc.embedJpg(jpeg(64, 64));
     await img.embed();
-    const res0 = new PDFDict(new Map(), doc.context);
+    const res0 = doc.context.obj({}) as PDFDict;
     const xo = doc.context.obj({ Im0: img.ref });
     res0.set(PDFName.of("XObject"), xo);
     const form = doc.context.register(doc.context.stream("q Q", { Type: "XObject", Subtype: "Form", BBox: [0, 0, 10, 10], Resources: res0 }));
@@ -114,7 +114,7 @@ describe("extract-images-pdf engine", () => {
     const all = await run([{ name: "a.pdf", bytes }], { pages: "all", minPx: 24 }, ctx());
     if ("error" in all) throw new Error(all.error.message);
     expect(all.files!.map((f) => f.name)).toEqual(["page1_image1.jpg"]);
-    const some = await run([{ name: "a.pdf", bytes }], { pages: "some", range: "3" }, ctx());
+    const some = await run([{ name: "a.pdf", bytes }], { pages: "some", range: "3", minPx: 24 }, ctx());
     if ("error" in some) throw new Error(some.error.message);
     expect(some.files!.map((f) => f.name)).toEqual(["page3_image1.jpg"]);
   });
