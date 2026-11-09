@@ -28,7 +28,7 @@ describe("batch-pdf-renamer", () => {
   it("keeps the file contents byte for byte", async () => {
     const a = await pdf(), b = await pdf();
     const res = await run([{ name: "a.pdf", bytes: a }, { name: "b.pdf", bytes: b }], { pattern: "doc-{n}", start: 1, digits: 2 }, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if ("error" in res) throw new Error(res.error.message);
     expect(res.files?.map((f) => f.name)).toEqual(["doc-01.pdf", "doc-02.pdf"]);
     expect(res.files?.[0].data).toBe(a);
     expect(res.files?.[1].data).toBe(b);
@@ -36,7 +36,7 @@ describe("batch-pdf-renamer", () => {
 
   it("rejects files that are not PDFs", async () => {
     const res = await run([{ name: "note.pdf", bytes: new TextEncoder().encode("hello") }], { pattern: "{n}", start: 1, digits: 1 }, ctx());
-    if (res.ok) throw new Error("expected failure");
+    if (!("error" in res)) throw new Error("expected failure");
     expect(res.error.message).toContain("not a PDF");
   });
 });

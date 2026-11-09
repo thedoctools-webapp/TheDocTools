@@ -26,14 +26,14 @@ async function sample() {
 describe("pdf-blank-page-remover engine", () => {
   it("removes empty and white-background pages, keeps text, lines, shapes and form fields", async () => {
     const res = await run([{ name: "a.pdf", bytes: await sample() }], { ignorePageNumbers: false }, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if ("error" in res) throw new Error(res.error.message);
     expect(await widths(res.data)).toEqual([201, 204, 205, 206, 207]);
     expect(res.stats.note).toContain("pages 2-3");
   });
 
   it("also removes page-number-only pages when that switch is on", async () => {
     const res = await run([{ name: "a.pdf", bytes: await sample() }], { ignorePageNumbers: true }, ctx());
-    if (!res.ok) throw new Error(res.error.message);
+    if ("error" in res) throw new Error(res.error.message);
     expect(await widths(res.data)).toEqual([201, 204, 206, 207]);
   });
 
@@ -50,7 +50,7 @@ describe("pdf-blank-page-remover engine", () => {
     full.addPage().drawLine({ start: { x: 0, y: 0 }, end: { x: 9, y: 9 } });
     const bytes = await full.save();
     const none = await run([{ name: "f.pdf", bytes }], { ignorePageNumbers: true }, ctx());
-    if (!none.ok) throw new Error("expected ok");
+    if ("error" in none) throw new Error("expected ok");
     expect(none.data).toBe(bytes);
     expect(none.stats.note).toContain("No blank pages");
   });
