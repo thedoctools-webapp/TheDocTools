@@ -1,6 +1,7 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 import { runClean } from "../shared/cleanPdf";
+import { flattenForm } from "../shared/flattenForm";
 import { checkPassword, run as protect } from "../protect-pdf/engine";
 
 export interface SecureShareOptions {
@@ -46,10 +47,8 @@ export async function run(input: FileInput[], o: SecureShareOptions, ctx: Engine
         const locked = /encrypt/i.test(String((e as Error)?.message));
         return { ok: false, error: { code: "invalid_input", message: locked ? `"${file.name}" is locked. Unlock it first with Unlock PDF.` : `"${file.name}" could not be read. It may be damaged.` } };
       }
-      const form = doc.getForm();
-      const n = form.getFields().length;
+      const n = await flattenForm(doc);
       if (n) {
-        form.flatten();
         bytes = await doc.save({ updateFieldAppearances: false });
         notes.push(`${n} form ${n === 1 ? "field" : "fields"} fixed in place`);
       }

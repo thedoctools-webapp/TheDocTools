@@ -1,5 +1,6 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
+import { flattenForm } from "../shared/flattenForm";
 
 export interface PrintOptions {
   /** Bake form answers into the page so every printer shows them. */
@@ -38,9 +39,8 @@ export async function run(input: FileInput[], o: PrintOptions, ctx: EngineContex
     }
     const notes: string[] = [];
     if (o.flattenForms) {
-      const form = doc.getForm();
-      const n = form.getFields().length;
-      if (n) { form.flatten(); notes.push(`${n} form ${n === 1 ? "field" : "fields"} fixed in place`); }
+      const n = await flattenForm(doc);
+      if (n) { notes.push(`${n} form ${n === 1 ? "field" : "fields"} fixed in place`); }
     }
     throwIfAborted(ctx.signal);
     ctx.onProgress(40, "Checking comments");
