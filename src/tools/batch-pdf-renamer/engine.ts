@@ -19,9 +19,6 @@ export async function run(input: FileInput[], options: RenameOptions, ctx: Engin
     if (notPdf.length) {
       return { ok: false, error: { code: "invalid_input", message: `${notPdf.length === 1 ? `"${notPdf[0]}" is` : `${notPdf.length} files are`} not a PDF. Remove ${notPdf.length === 1 ? "it" : "them"} and try again.` } };
     }
-    if (!/\{n\}|\{name\}/i.test(options.pattern) && input.length > 1) {
-      ctx.logger.info("batch-pdf-renamer pattern without {n} or {name}; numbering added for repeats");
-    }
     ctx.onProgress(30, "Naming files");
     const names = buildNames(input.map((f) => f.name), options);
     const files = input.map((f, i) => ({ name: names[i], data: f.bytes }));

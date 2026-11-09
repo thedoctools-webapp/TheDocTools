@@ -44,6 +44,8 @@ import pdfFontExtractor from "./pdf-font-extractor/tool.config";
 import pdfWordCounter from "./pdf-word-counter/tool.config";
 import pdfStructureViewer from "./pdf-structure-viewer/tool.config";
 import pdfAccessibilityChecker from "./pdf-accessibility-checker/tool.config";
+import pdfBlankPageRemover from "./pdf-blank-page-remover/tool.config";
+import batchPdfRenamer from "./batch-pdf-renamer/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -91,6 +93,8 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: pdfWordCounter, load: () => import("./pdf-word-counter/Tool") },
   { config: pdfStructureViewer, load: () => import("./pdf-structure-viewer/Tool") },
   { config: pdfAccessibilityChecker, load: () => import("./pdf-accessibility-checker/Tool") },
+  { config: pdfBlankPageRemover, load: () => import("./pdf-blank-page-remover/Tool") },
+  { config: batchPdfRenamer, load: () => import("./batch-pdf-renamer/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
