@@ -2,6 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { planScale, pageFileName, runRenderPages, MAX_PIXELS, type Renderer, type RenderPagesOptions } from "./renderPages";
 import { run as toJpg } from "../pdf-to-jpg/engine";
+import { run as toPng } from "../pdf-to-png/engine";
 import { run as thumbs } from "../pdf-thumbnail-generator/engine";
 import { silentLogger } from "../types";
 
@@ -67,6 +68,12 @@ describe("renderPages", () => {
     const broken: Renderer = { open: async () => { throw new Error("bad xref"); } };
     const c = await runRenderPages([file], base, ctx(), broken);
     expect("error" in c && c.error.message).toMatch(/damaged/);
+  });
+
+  it("always saves PNG from PDF to PNG, even if JPG was asked", async () => {
+    const res = await toPng([file], { ...base, format: "jpg" }, ctx(), fake(1));
+    if ("error" in res) throw new Error(res.error.message);
+    expect(res.files?.[0]).toMatchObject({ name: "Report_page1.png", mime: "image/png" });
   });
 
   it("stops when cancelled", async () => {
