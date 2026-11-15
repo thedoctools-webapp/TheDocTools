@@ -110,7 +110,6 @@ const PdfToWord = lazy(() => import("./pages/PdfToWord"));
 const WordToPdf = lazy(() => import("./pages/WordToPdf"));
 const OcrPdf = lazy(() => import("./pages/OcrPdf"));
 const SignPdf = lazy(() => import("./pages/SignPdf"));
-const RedactPdf = lazy(() => import("./pages/RedactPdf"));
 const OptimizePdf = lazy(() => import("./pages/OptimizePdf"));
 const PdfToPdfa = lazy(() => import("./pages/PdfToPdfa"));
 const PptToPdf = lazy(() => import("./pages/PptToPdf"));
@@ -683,7 +682,6 @@ const App = () => (
               <Route path="/word-to-pdf" element={<WordToPdf />} />
               <Route path="/ocr-pdf" element={<OcrPdf />} />
               <Route path="/sign-pdf" element={<SignPdf />} />
-              <Route path="/redact-pdf" element={<RedactPdf />} />
               <Route path="/optimize-pdf" element={<OptimizePdf />} />
               <Route path="/pdf-to-pdfa" element={<PdfToPdfa />} />
               <Route path="/ppt-to-pdf" element={<PptToPdf />} />

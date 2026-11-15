@@ -59,6 +59,7 @@ import comparePdf from "./compare-pdf/tool.config";
 import pdfToJpg from "./pdf-to-jpg/tool.config";
 import pdfToPng from "./pdf-to-png/tool.config";
 import pdfThumbnailGenerator from "./pdf-thumbnail-generator/tool.config";
+import redactPdf from "./redact-pdf/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -121,6 +122,7 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: pdfToJpg, load: () => import("./pdf-to-jpg/Tool") },
   { config: pdfToPng, load: () => import("./pdf-to-png/Tool") },
   { config: pdfThumbnailGenerator, load: () => import("./pdf-thumbnail-generator/Tool") },
+  { config: redactPdf, load: () => import("./redact-pdf/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
