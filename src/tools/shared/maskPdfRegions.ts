@@ -1,0 +1,131 @@
+import type { EngineContext, EngineResult, FileInput } from "../types";
+import { throwIfAborted } from "../types";
+import { hasExistingSignatureOrCertification } from "./pdfSignatureSafety";
+import { planScale, MAX_PIXELS } from "./renderPages";
+import { normRotation, viewerPointToPdf } from "./pageGeometry";
+import type { RedactDocument, RedactPage, RedactRenderer } from "../redact-pdf/engine";
+
+export interface MaskRegion { page: number; x: number; y: number; width: number; height: number }
+export interface MaskPdfRegionsOptions { regions: MaskRegion[] }
+export const MAX_MASK_REGIONS = 100;
+const MAX_FILE_BYTES = 100 * 1024 * 1024;
+const MAX_PAGES = 500;
+const DEFAULT_DPI = 150;
+
+/** Rebuilds each PDF page as a raster image with selected visible areas covered in white. */
+export async function runMaskPdfRegions(
+  input: FileInput[], options: MaskPdfRegionsOptions, ctx: EngineContext, renderer?: RedactRenderer, outputPrefix = "masked_",
+): Promise<EngineResult> {
+  if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one PDF file." } };
+  const [file] = input;
+  if (file.bytes.byteLength > MAX_FILE_BYTES) return { ok: false, error: { code: "invalid_input", message: "This PDF is larger than 100 MB. Choose a smaller file." } };
+  if (!Array.isArray(options.regions) || options.regions.length < 1 || options.regions.length > MAX_MASK_REGIONS) {
+    return { ok: false, error: { code: "invalid_input", message: `Select between 1 and ${MAX_MASK_REGIONS} page regions to cover.` } };
+  }
+  let source: RedactDocument | undefined;
+  try {
+    throwIfAborted(ctx.signal);
+    const lib = await import("pdf-lib");
+    let original;
+    try {
+      original = await lib.PDFDocument.load(file.bytes, { updateMetadata: false });
+    } catch {
+      return { ok: false, error: { code: "invalid_input", message: `"${file.name}" could not be opened. If it is password-protected, unlock it first.` } };
+    }
+    if (original.isEncrypted) return { ok: false, error: { code: "invalid_input", message: `"${file.name}" is password-protected. Unlock it first.` } };
+    if (hasExistingSignatureOrCertification(original, lib)) {
+      return { ok: false, error: { code: "invalid_input", message: "This PDF already contains signature data. Editing it could invalidate an existing signature, so no changes were made." } };
+    }
+    if (original.getPageCount() < 1 || original.getPageCount() > MAX_PAGES) {
+      return { ok: false, error: { code: "invalid_input", message: `Choose a PDF with 1 to ${MAX_PAGES} pages.` } };
+    }
+    const pdfRenderer = renderer ?? (await import("../redact-pdf/renderPagesBrowser")).redactBrowserRenderer;
+    ctx.onProgress(5, `Opening ${file.name}`);
+    let opened: Awaited<ReturnType<RedactRenderer["open"]>>;
+    try {
+      opened = await pdfRenderer.open(file.bytes);
+    } catch {
+      return { ok: false, error: { code: "invalid_input", message: `"${file.name}" could not be rendered. Try repairing the PDF first.` } };
+    }
+    if ("needsPassword" in opened) return { ok: false, error: { code: "invalid_input", message: `"${file.name}" is password-protected. Unlock it first.` } };
+    source = opened;
+    if (source.numPages !== original.getPageCount()) return { ok: false, error: { code: "processing_failed", message: "The PDF page count could not be verified. No output was created." } };
+    const pageInfos: { pageNumber: number; page: RedactPage; regions: MaskRegion[]; scale: number }[] = [];
+    const byPage = new Map<number, MaskRegion[]>();
+    for (let index = 0; index < options.regions.length; index++) {
+      const region = options.regions[index];
+      if (![region.page, region.x, region.y, region.width, region.height].every(Number.isFinite) || !Number.isInteger(region.page) || region.width <= 0 || region.height <= 0) {
+        return { ok: false, error: { code: "invalid_input", message: `Enter a valid page and positive region size for region ${index + 1}.` } };
+      }
+      if (region.page < 1 || region.page > source.numPages) return { ok: false, error: { code: "invalid_input", message: `Choose a page from 1 to ${source.numPages} for region ${index + 1}.` } };
+      const list = byPage.get(region.page) ?? [];
+      list.push(region);
+      byPage.set(region.page, list);
+    }
+    const output = await lib.PDFDocument.create({ updateMetadata: false });
+    let pixelBudget = 0;
+    for (let pageNumber = 1; pageNumber <= source.numPages; pageNumber++) {
+      throwIfAborted(ctx.signal);
+      const page = await source.page(pageNumber);
+      const regions = byPage.get(pageNumber) ?? [];
+      const sourcePage = original.getPages()[pageNumber - 1];
+      const crop = sourcePage.getCropBox();
+      const rotation = normRotation(sourcePage.getRotation().angle);
+      for (let index = 0; index < regions.length; index++) {
+        const region = regions[index];
+        if (region.x < 0 || region.y < 0 || region.x + region.width > page.widthPt || region.y + region.height > page.heightPt) {
+          return { ok: false, error: { code: "invalid_input", message: `Region ${index + 1} extends beyond the visible bounds of page ${pageNumber}.` } };
+        }
+      }
+      const plan = planScale(page.widthPt, page.heightPt, { dpi: DEFAULT_DPI });
+      pixelBudget += plan.w * plan.h;
+      const pdfRegions = regions.map((region) => {
+        const corners = [
+          viewerPointToPdf(crop, rotation, region.x, region.y),
+          viewerPointToPdf(crop, rotation, region.x + region.width, region.y),
+          viewerPointToPdf(crop, rotation, region.x, region.y + region.height),
+          viewerPointToPdf(crop, rotation, region.x + region.width, region.y + region.height),
+        ];
+        const xs = corners.map((point) => point.x);
+        const ys = corners.map((point) => point.y);
+        return { page: region.page, x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+      });
+      pageInfos.push({ pageNumber, page, regions: pdfRegions, scale: plan.scale });
+      ctx.onProgress(8 + Math.round((pageNumber / source.numPages) * 22), `Checking page ${pageNumber} of ${source.numPages}`);
+    }
+    const reduction = pixelBudget > MAX_PIXELS ? Math.sqrt(MAX_PIXELS / pixelBudget) : 1;
+    let regionsCovered = 0;
+    for (let index = 0; index < pageInfos.length; index++) {
+      throwIfAborted(ctx.signal);
+      const item = pageInfos[index];
+      const boxes = item.regions.map(({ x, y, width, height }) => ({ x, y, width, height }));
+      const png = await item.page.render(item.scale * reduction, boxes, "white");
+      throwIfAborted(ctx.signal);
+      const image = await output.embedPng(png);
+      const page = output.addPage([item.page.widthPt, item.page.heightPt]);
+      page.drawImage(image, { x: 0, y: 0, width: item.page.widthPt, height: item.page.heightPt });
+      regionsCovered += item.regions.length;
+      ctx.onProgress(35 + Math.round(((index + 1) / pageInfos.length) * 55), `Rebuilding page ${index + 1} of ${pageInfos.length}`);
+    }
+    throwIfAborted(ctx.signal);
+    ctx.onProgress(94, "Saving flattened PDF");
+    const data = await output.save({ useObjectStreams: true });
+    const verified = await lib.PDFDocument.load(data, { updateMetadata: false });
+    if (verified.getPageCount() !== source.numPages) return { ok: false, error: { code: "processing_failed", message: "The rebuilt PDF did not pass its page-count check. No output was created." } };
+    const base = file.name.replace(/\.pdf$/i, "").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_").trim().slice(0, 80) || "document";
+    const name = `${outputPrefix}${base}.pdf`;
+    ctx.onProgress(100, "Done");
+    return {
+      ok: true,
+      data,
+      files: [{ name, data, mime: "application/pdf" }],
+      stats: { bytesIn: file.bytes.byteLength, bytesOut: data.byteLength, itemsIn: 1, itemsOut: regionsCovered, note: `${regionsCovered} selected ${regionsCovered === 1 ? "region" : "regions"} covered with white; all pages rebuilt as non-searchable images` },
+    };
+  } catch (error) {
+    if ((error as Error)?.name === "AbortError") return { ok: false, error: { code: "cancelled", message: "Cancelled. Nothing was saved." } };
+    ctx.logger.error("pdf region masking failed", error);
+    return { ok: false, error: { code: "processing_failed", message: "The PDF pages could not be safely rebuilt. Please try another file." } };
+  } finally {
+    try { await source?.close(); } catch { /* already closed */ }
+  }
+}

@@ -37,7 +37,7 @@ export const redactBrowserRenderer: RedactRenderer = {
             fieldValue: annotation.fieldValue,
             rect: annotation.rect,
           })),
-          async render(scale, boxes) {
+          async render(scale, boxes, mask) {
             const scaledViewport = page.getViewport({ scale });
             const canvas = document.createElement("canvas");
             canvas.width = Math.max(1, Math.floor(scaledViewport.width));
@@ -47,7 +47,7 @@ export const redactBrowserRenderer: RedactRenderer = {
             context.fillStyle = "white";
             context.fillRect(0, 0, canvas.width, canvas.height);
             await page.render({ canvasContext: context, viewport: scaledViewport, annotationMode: lib.AnnotationMode.ENABLE_STORAGE }).promise;
-            context.fillStyle = "black";
+            context.fillStyle = mask === "white" ? "white" : "black";
             for (const box of boxes) {
               const corners = [
                 scaledViewport.convertToViewportPoint(box.x, box.y),

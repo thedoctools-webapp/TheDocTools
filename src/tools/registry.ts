@@ -62,6 +62,10 @@ import pdfThumbnailGenerator from "./pdf-thumbnail-generator/tool.config";
 import redactPdf from "./redact-pdf/tool.config";
 import digitalSignatureValidator from "./digital-signature-validator/tool.config";
 import signPdf from "./sign-pdf/tool.config";
+import pdfToPdfa from "./pdf-to-pdfa/tool.config";
+import editPdf from "./edit-pdf/tool.config";
+import removeWatermarkPdf from "./remove-watermark-pdf/tool.config";
+import removeBackgroundPdf from "./remove-background-pdf/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -127,6 +131,10 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: redactPdf, load: () => import("./redact-pdf/Tool") },
   { config: digitalSignatureValidator, load: () => import("./digital-signature-validator/Tool") },
   { config: signPdf, load: () => import("./sign-pdf/Tool") },
+  { config: pdfToPdfa, load: () => import("./pdf-to-pdfa/Tool") },
+  { config: editPdf, load: () => import("./edit-pdf/Tool") },
+  { config: removeWatermarkPdf, load: () => import("./remove-watermark-pdf/Tool") },
+  { config: removeBackgroundPdf, load: () => import("./remove-background-pdf/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

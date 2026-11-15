@@ -110,18 +110,15 @@ const PdfToWord = lazy(() => import("./pages/PdfToWord"));
 const WordToPdf = lazy(() => import("./pages/WordToPdf"));
 const OcrPdf = lazy(() => import("./pages/OcrPdf"));
 const OptimizePdf = lazy(() => import("./pages/OptimizePdf"));
-const PdfToPdfa = lazy(() => import("./pages/PdfToPdfa"));
 const PptToPdf = lazy(() => import("./pages/PptToPdf"));
 const ExcelToPdf = lazy(() => import("./pages/ExcelToPdf"));
 const HtmlToPdf = lazy(() => import("./pages/HtmlToPdf"));
 const PdfToPpt = lazy(() => import("./pages/PdfToPpt"));
 const PdfToExcel = lazy(() => import("./pages/PdfToExcel"));
-const EditPdf = lazy(() => import("./pages/EditPdf"));
 const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
 // Advanced PDF
 const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 // New PDF tools
-const RemoveWatermarkPdf = lazy(() => import("./pages/RemoveWatermarkPdf"));
 const ReplaceTextPdf = lazy(() => import("./pages/ReplaceTextPdf"));
 const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
@@ -279,7 +276,6 @@ const CssClipPathGenerator = lazy(() => import("./pages/design/CssClipPathGenera
 const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // PDF Viewer Tools
 // New PDF Tools (47-tool expansion)
-const RemoveBackgroundPdf = lazy(() => import("./pages/pdf/RemoveBackgroundPdf"));
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
 const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
 const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
@@ -680,18 +676,15 @@ const App = () => (
               <Route path="/word-to-pdf" element={<WordToPdf />} />
               <Route path="/ocr-pdf" element={<OcrPdf />} />
               <Route path="/optimize-pdf" element={<OptimizePdf />} />
-              <Route path="/pdf-to-pdfa" element={<PdfToPdfa />} />
               <Route path="/ppt-to-pdf" element={<PptToPdf />} />
               <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
               <Route path="/html-to-pdf" element={<HtmlToPdf />} />
               <Route path="/pdf-to-ppt" element={<PdfToPpt />} />
               <Route path="/pdf-to-excel" element={<PdfToExcel />} />
-              <Route path="/edit-pdf" element={<EditPdf />} />
               <Route path="/scan-to-pdf" element={<ScanToPdf />} />
               {/* Advanced PDF */}
               <Route path="/annotate-pdf" element={<AnnotatePdf />} />
               {/* New PDF Tools */}
-              <Route path="/remove-watermark-pdf" element={<RemoveWatermarkPdf />} />
               <Route path="/replace-text-pdf" element={<ReplaceTextPdf />} />
               <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
@@ -903,7 +896,6 @@ const App = () => (
                             <Route path="/pdf-page-zoom" element={<Navigate to="/tools" replace />} />
                             <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
               {/* New PDF Tools (47-tool expansion) */}
-              <Route path="/remove-background-pdf" element={<RemoveBackgroundPdf />} />
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
               <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
               <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />

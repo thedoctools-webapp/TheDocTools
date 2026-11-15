@@ -1,6 +1,7 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 import { dataUrlToBytes } from "@/lib/dataUrl";
+import { hasExistingSignatureOrCertification } from "../shared/pdfSignatureSafety";
 
 export const MAX_SIGNERS = 5;
 export const MAX_SIGNATURE_PAGES = 500;
@@ -135,20 +136,6 @@ function validateSigners(signers: SignerInput[], pageCount: number): string | nu
     if (signer.style !== "drawn" && signer.style !== "typed") return `Choose a signature style for signer ${index + 1}.`;
   }
   return null;
-}
-
-function hasExistingSignatureOrCertification(doc: import("pdf-lib").PDFDocument, lib: typeof import("pdf-lib")) {
-  const context = doc.context;
-  const name = (value: string) => lib.PDFName.of(value);
-  const deref = (object: import("pdf-lib").PDFObject | undefined) => object instanceof lib.PDFRef ? context.lookup(object) : object;
-  const signatureFields = doc.getForm().getFields().some((field) => {
-    if (!(field instanceof lib.PDFSignature)) return false;
-    const value = field.acroField.getInheritableAttribute(name("V"));
-    return value !== undefined && value !== lib.PDFNull;
-  });
-  if (signatureFields) return true;
-  const permissions = deref(doc.catalog.get(name("Perms")));
-  return permissions instanceof lib.PDFDict && deref(permissions.get(name("DocMDP"))) !== undefined;
 }
 
 /** Adds visible signature marks and an explicit disclosure page. This is not cryptographic e-signature signing. */

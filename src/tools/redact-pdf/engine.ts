@@ -17,7 +17,7 @@ export interface RedactPage {
   heightPt: number;
   textItems: TextItemLike[];
   annotations: RedactionAnnotation[];
-  render(scale: number, boxes: RedactionBox[]): Promise<Uint8Array>;
+  render(scale: number, boxes: RedactionBox[], mask: "black" | "white"): Promise<Uint8Array>;
 }
 export interface RedactDocument {
   numPages: number;
@@ -179,7 +179,7 @@ export async function run(
       const item = pages[i];
       if (item.matches) pagesWithMatches++;
       completedMatches += item.matches;
-      const png = await item.page.render(item.scale * reduction, item.boxes);
+      const png = await item.page.render(item.scale * reduction, item.boxes, "black");
       throwIfAborted(ctx.signal);
       const image = await output.embedPng(png);
       const page = output.addPage([item.page.widthPt, item.page.heightPt]);
