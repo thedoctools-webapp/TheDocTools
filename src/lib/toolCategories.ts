@@ -51,14 +51,14 @@ export const categories: ToolCategory[] = [
   {
     label: "Optimize PDF",
     tools: [
-      { title: "Compress PDF", description: "Reduce file size without losing quality", icon: Minimize2, colorClass: "bg-role-document", href: "/compress-pdf", tags: ["compress", "reduce", "size", "optimize", "pdf"], isPopular: true },
-      { title: "Optimize PDF", description: "Optimize PDF for fast web viewing", icon: Zap, colorClass: "bg-role-document", href: "/optimize-pdf", tags: ["optimize", "web", "fast", "pdf"] },
+      { title: "Compress PDF", description: "Rebuild pages as compressed images; text is flattened", icon: Minimize2, colorClass: "bg-role-document", href: "/compress-pdf", tags: ["compress", "reduce", "size", "optimize", "pdf"], isPopular: true },
+      { title: "Optimize PDF", description: "Rebuild PDF pages as smaller web-ready images", icon: Zap, colorClass: "bg-role-document", href: "/optimize-pdf", tags: ["optimize", "web", "fast", "pdf"] },
       { title: "Optimize for Printing", description: "Optimize PDF for high-quality print", icon: Printer, colorClass: "bg-role-document", href: "/optimize-pdf-printing", tags: ["optimize", "print", "quality", "pdf"], isNew: true },
       { title: "Repair PDF", description: "Fix broken or corrupted PDF files", icon: Wrench, colorClass: "bg-role-document", href: "/repair-pdf", tags: ["repair", "fix", "broken", "corrupted", "pdf"] },
       { title: "OCR PDF", description: "Make scanned PDFs searchable with OCR", icon: ScanText, colorClass: "bg-role-document", href: "/ocr-pdf", tags: ["ocr", "scan", "text", "recognize", "searchable", "pdf"] },
       { title: "Remove Unused Objects", description: "Strip unused objects to reduce size", icon: Trash2, colorClass: "bg-role-document", href: "/remove-unused-objects", tags: ["remove", "unused", "objects", "clean", "pdf"], isNew: true },
-      { title: "Compress Images in PDF", description: "Reduce embedded image sizes", icon: Minimize2, colorClass: "bg-role-document", href: "/compress-images-pdf", tags: ["compress", "images", "reduce", "pdf"], isNew: true },
-      { title: "Reduce Resolution", description: "Lower PDF resolution for smaller files", icon: Minimize2, colorClass: "bg-role-document", href: "/reduce-pdf-resolution", tags: ["reduce", "resolution", "dpi", "pdf"], isNew: true },
+      { title: "Compress Images in PDF", description: "Rebuild PDF pages with compressed JPEG images", icon: Minimize2, colorClass: "bg-role-document", href: "/compress-images-pdf", tags: ["compress", "images", "reduce", "pdf"], isNew: true },
+      { title: "Reduce Resolution", description: "Rasterize PDF pages at a lower resolution", icon: Minimize2, colorClass: "bg-role-document", href: "/reduce-pdf-resolution", tags: ["reduce", "resolution", "dpi", "pdf"], isNew: true },
       { title: "Clean PDF", description: "Strip metadata and rebuild clean PDF", icon: Sparkles, colorClass: "bg-role-document", href: "/clean-pdf", tags: ["clean", "strip", "metadata", "pdf"], isNew: true },
       { title: "Remove Hidden Data", description: "Remove details, scripts, attached files and comments", icon: EyeOff, colorClass: "bg-role-document", href: "/remove-hidden-data", tags: ["hidden", "metadata", "remove", "privacy", "pdf"], isNew: true },
     ],

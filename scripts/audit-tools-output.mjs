@@ -32,6 +32,7 @@ const SETTLE = Number(flag("settle", 60_000));
 
 const FIX = (n) => path.resolve("tests/fixtures", n);
 const PDF = FIX("sample.pdf"); // 3 pages, 595x842, real text
+const PDF_COMPRESS = FIX("compression-sample.pdf"); // 3 image-heavy pages, used to test real size reduction
 const PNG = FIX("sample.png"); // 64x48
 const JPG = FIX("sample.jpg");
 const CSV = FIX("sample.csv");
@@ -102,8 +103,10 @@ const SPECS = [
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 6, `expected 6 pages, got ${p}`); return `${p} pages`; } },
   { slug: "split-pdf", files: [PDF], clicks: [/split/i],
     check: async (b, n) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); const c = Object.keys(z.files).filter((k) => k.endsWith(".pdf")).length; assert(c === 3, `expected 3 PDFs in zip, got ${c}`); return `zip of ${c} PDFs`; } assert(isPdf(b), "not a PDF/zip"); return `pdf ${await pdfPages(b)}p (${n})`; } },
-  { slug: "compress-pdf", files: [PDF], clicks: [/compress/i],
-    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); assert(b.length <= statSync(PDF).size * 1.1, `grew: ${b.length} vs ${statSync(PDF).size}`); return `${p} pages, ${b.length}B`; } },
+  { slug: "compress-pdf", files: [PDF_COMPRESS], clicks: [/^Compress PDF$/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); assert(b.length < statSync(PDF_COMPRESS).size, `did not reduce size: ${b.length} vs ${statSync(PDF_COMPRESS).size}`); const text = await pdfText(b); assert(!text.includes("compression fixture page"), "source text remained searchable"); return `${p} pages; reduced ${statSync(PDF_COMPRESS).size - b.length} bytes; page text flattened`; } },
+  ...[["optimize-pdf", /^Optimize PDF$/i], ["compress-images-pdf", /^Compress Images in PDF$/i], ["reduce-pdf-resolution", /^Reduce PDF Resolution$/i]].map(([slug, action]) => ({ slug, files: [PDF_COMPRESS], clicks: [action],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const pages = await pdfPages(b); assert(pages === 3, `expected 3 pages, got ${pages}`); assert(b.length < statSync(PDF_COMPRESS).size, `did not reduce size: ${b.length} vs ${statSync(PDF_COMPRESS).size}`); const text = await pdfText(b); assert(!text.includes("compression fixture page"), "source text remained searchable"); return `${pages} pages; reduced ${statSync(PDF_COMPRESS).size - b.length} bytes; page text flattened`; } })),
   { slug: "rotate-pdf", files: [PDF], clicks: [/^rotate all \+90°$/i, /^apply rotation$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const r = d.getPage(0).getRotation().angle; assert(r % 360 !== 0, `page not rotated (${r}deg)`); return `rotated ${r}deg, ${d.getPageCount()} pages`; } },
   { slug: "remove-pages", files: [PDF], clicks: [/^page 2$/i, /^remove \d+ page/i],
@@ -120,8 +123,6 @@ const SPECS = [
     check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const box = d.getPage(0).getCropBox(); assert(box.width < 595, `crop box not applied (${Math.round(box.width)})`); return `crop box ${Math.round(box.width)}x${Math.round(box.height)}pt`; } },
   { slug: "flatten-pdf", files: [PDF], clicks: [/flatten/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
-  { slug: "optimize-pdf", files: [PDF], clicks: [/optimi/i],
-    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} pages, ${b.length}B`; } },
   { slug: "repair-pdf", files: [PDF], clicks: [/repair/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `expected 3 pages, got ${p}`); return `${p} pages`; } },
   { slug: "protect-pdf", files: [PDF], clicks: [/protect|encrypt/i], fill: { password: "DocTools#2026" },

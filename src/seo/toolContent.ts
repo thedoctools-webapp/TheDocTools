@@ -295,6 +295,9 @@ const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
   if (shape.isAnalyzer) {
     return `${tool.title} parses your input in the browser and walks its structure to collect the measurements shown on screen. ${tool.title} is read-only: the source is held in memory for the session and discarded when you close the tab.`;
   }
+  if (["/compress-pdf", "/optimize-pdf", "/compress-images-pdf", "/reduce-pdf-resolution"].includes(tool.href)) {
+    return `${tool.title} renders each PDF page as a compressed JPEG in your browser and builds a new PDF, retaining its page count and visible layout but flattening selectable text and interactive content.`;
+  }
   return `${tool.title} loads ${inputNoun(tool, shape)} into memory, applies the change you requested to the underlying data rather than to a screenshot of it, and writes a fresh copy for download. Your original stays untouched on disk, and every step of ${tool.title} happens inside your browser sandbox.`;
 };
 

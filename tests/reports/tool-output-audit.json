@@ -1,10 +1,26 @@
 {
-  "generatedAt": "2026-11-15T11:54:10.217Z",
+  "generatedAt": "2026-11-15T12:47:26.996Z",
   "viewport": "mixed",
-  "total": 10,
-  "passed": 10,
+  "total": 14,
+  "passed": 14,
   "results": [
     {
+      "slug": "compress-images-pdf",
+      "status": "pass",
+      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
+      "file": "compressed_images.pdf (1870782B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "compress-pdf",
+      "status": "pass",
+      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
+      "file": "compressed_compression-sample.pdf (1870782B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
       "slug": "edit-pdf",
       "status": "pass",
       "detail": "annotation readable; source text preserved",
@@ -21,6 +37,14 @@
       "viewport": "mobile"
     },
     {
+      "slug": "optimize-pdf",
+      "status": "pass",
+      "detail": "3 pages; reduced 8058506 bytes; page text flattened",
+      "file": "optimized_compression-sample.pdf (595125B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
       "slug": "pdf-to-pdfa",
       "status": "pass",
       "detail": "3 readable pages; metadata preparation only",
@@ -35,6 +59,14 @@
       "file": "prepared_sample.pdf (2518B)",
       "errors": [],
       "viewport": "mobile"
+    },
+    {
+      "slug": "reduce-pdf-resolution",
+      "status": "pass",
+      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
+      "file": "reduced_resolution.pdf (1870782B)",
+      "errors": [],
+      "viewport": "desktop"
     },
     {
       "slug": "remove-background-pdf",

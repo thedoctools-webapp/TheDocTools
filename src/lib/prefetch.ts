@@ -3,7 +3,7 @@
 // Non-blocking; safe to import from the landing page.
 const PREFETCH_IMPORTS: Array<() => Promise<unknown>> = [
   () => import("@/tools/merge-pdf/Tool"),
-  () => import("@/pages/CompressPdf"),
+  () => import("@/tools/compress-pdf/Tool"),
   () => import("@/tools/split-pdf/Tool"),
   () => import("@/tools/jpg-to-pdf/Tool"),
   () => import("@/tools/pdf-to-jpg/Tool"),

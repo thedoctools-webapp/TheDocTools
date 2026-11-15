@@ -13,3 +13,4 @@
 - Redact PDF creates a new raster-only document and never copies source PDF objects | visual cover-up alone leaves recoverable content and is not safe redaction.
 - Sign PDF adds visible marks only, discloses that cryptographic signing and identity checks are absent, and refuses edits to certified or signed PDFs | avoid invalidating existing signatures or misrepresenting trust.
 - Manual PDF region masks and text replacement share `src/tools/shared/maskPdfRegions.ts`; rasterize every page before drawing covers, map viewer coordinates through crop/rotation geometry, and refuse signed or certified inputs | prevent recoverable source content and misplaced masks.
+- PDF compression tools share `src/tools/shared/compressPdf.ts` with an injectable browser renderer and explicit rasterization-loss disclosures | keep output behavior consistent, testable, and client-side.

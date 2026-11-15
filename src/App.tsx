@@ -105,11 +105,9 @@ const StatusPage = lazy(() => import("./pages/Status"));
 // Merge PDF now comes from the src/tools registry (see registryToolRoutes below).
 import { toolRoutes } from "@/tools/registry";
 const registryToolRoutes = toolRoutes.map((r) => ({ path: r.path, Component: lazy(r.load) }));
-const CompressPdf = lazy(() => import("./pages/CompressPdf"));
 const PdfToWord = lazy(() => import("./pages/PdfToWord"));
 const WordToPdf = lazy(() => import("./pages/WordToPdf"));
 const OcrPdf = lazy(() => import("./pages/OcrPdf"));
-const OptimizePdf = lazy(() => import("./pages/OptimizePdf"));
 const PptToPdf = lazy(() => import("./pages/PptToPdf"));
 const ExcelToPdf = lazy(() => import("./pages/ExcelToPdf"));
 const HtmlToPdf = lazy(() => import("./pages/HtmlToPdf"));
@@ -277,8 +275,6 @@ const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // New PDF Tools (47-tool expansion)
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
 const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
-const CompressImagesPdf = lazy(() => import("./pages/pdf/CompressImagesPdf"));
-const ReducePdfResolution = lazy(() => import("./pages/pdf/ReducePdfResolution"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
 const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Playground (Category 1: CSS & Design)
@@ -670,11 +666,9 @@ const App = () => (
               <Route path="/internal/design" element={<InternalDesign />} />
               {/* PDF Tools */}
               {registryToolRoutes.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
-              <Route path="/compress-pdf" element={<CompressPdf />} />
               <Route path="/pdf-to-word" element={<PdfToWord />} />
               <Route path="/word-to-pdf" element={<WordToPdf />} />
               <Route path="/ocr-pdf" element={<OcrPdf />} />
-              <Route path="/optimize-pdf" element={<OptimizePdf />} />
               <Route path="/ppt-to-pdf" element={<PptToPdf />} />
               <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
               <Route path="/html-to-pdf" element={<HtmlToPdf />} />
@@ -896,8 +890,6 @@ const App = () => (
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
               <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
-              <Route path="/compress-images-pdf" element={<CompressImagesPdf />} />
-              <Route path="/reduce-pdf-resolution" element={<ReducePdfResolution />} />
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}

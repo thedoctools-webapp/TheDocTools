@@ -6,6 +6,12 @@ import { cn } from "@/lib/utils";
  * without hunting. Every page keeps its own address (and search traffic).
  */
 const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[] = [
+  { label: "Compression", modes: [
+    { label: "Compress PDF", href: "/compress-pdf" },
+    { label: "Web optimize", href: "/optimize-pdf" },
+    { label: "Compress page images", href: "/compress-images-pdf" },
+    { label: "Lower resolution", href: "/reduce-pdf-resolution" },
+  ] },
   { label: "Format", modes: [
     { label: "Any image", href: "/image-compressor" },
     { label: "JPG", href: "/jpg-compressor" },
