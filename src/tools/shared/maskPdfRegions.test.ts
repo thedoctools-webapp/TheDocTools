@@ -35,7 +35,7 @@ describe("shared PDF region masking", () => {
     const state = { masks: [] as string[], boxes: [] as { x: number; y: number; width: number; height: number }[][] };
     const page: RedactPage = { widthPt: 100, heightPt: 200, textItems: [], annotations: [], render: async () => png };
     const result = await runMaskPdfRegions([{ name: "source.pdf", bytes: await makePdf() }], { regions: [{ page: 1, x: 10, y: 20, width: 30, height: 40 }] }, ctx(), renderer([page], state));
-    if (!result.ok) throw new Error(result.error.message);
+    if (!("files" in result)) throw new Error("expected masked PDF output");
     const output = await PDFDocument.load(result.data, { updateMetadata: false });
     expect(output.getPageCount()).toBe(1);
     expect(state.masks).toEqual(["white"]);

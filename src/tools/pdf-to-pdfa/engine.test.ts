@@ -19,7 +19,7 @@ describe("pdf archival metadata preparation", () => {
   it("preserves readable pages and clearly labels output as non-conforming metadata preparation", async () => {
     const source = await makePdf();
     const result = await run([{ name: "archive.pdf", bytes: source }], {}, ctx());
-    if (!result.ok) throw new Error(result.error.message);
+    if (!("files" in result)) throw new Error("expected prepared PDF output");
     const output = await PDFDocument.load(result.data, { updateMetadata: false });
     expect(output.getPageCount()).toBe(1);
     expect(output.getTitle()).toBe("archive");

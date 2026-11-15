@@ -6,7 +6,9 @@ import { normRotation, viewerPointToPdf } from "./pageGeometry";
 import type { RedactDocument, RedactPage, RedactRenderer } from "../redact-pdf/engine";
 
 export interface MaskRegion { page: number; x: number; y: number; width: number; height: number }
+export interface ReplaceRegion extends MaskRegion { replacementText: string; fontSize: number }
 export interface MaskPdfRegionsOptions { regions: MaskRegion[] }
+export interface ReplaceTextPdfOptions { regions: ReplaceRegion[] }
 export const MAX_MASK_REGIONS = 100;
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
 const MAX_PAGES = 500;
@@ -127,5 +129,63 @@ export async function runMaskPdfRegions(
     return { ok: false, error: { code: "processing_failed", message: "The PDF pages could not be safely rebuilt. Please try another file." } };
   } finally {
     try { await source?.close(); } catch { /* already closed */ }
+  }
+}
+
+/** Covers selected source regions in the raster pass, then places replacement text on the new image-only page. */
+export async function runReplaceTextPdf(
+  input: FileInput[], options: ReplaceTextPdfOptions, ctx: EngineContext, renderer?: RedactRenderer,
+): Promise<EngineResult> {
+  if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one PDF file." } };
+  const [file] = input;
+  if (!Array.isArray(options.regions) || options.regions.length < 1 || options.regions.length > MAX_MASK_REGIONS) {
+    return { ok: false, error: { code: "invalid_input", message: `Add between 1 and ${MAX_MASK_REGIONS} replacement regions.` } };
+  }
+  for (let index = 0; index < options.regions.length; index++) {
+    const region = options.regions[index];
+    if (typeof region.replacementText !== "string" || !region.replacementText.trim() || region.replacementText.length > 2000 || !Number.isFinite(region.fontSize) || region.fontSize < 6 || region.fontSize > 72) {
+      return { ok: false, error: { code: "invalid_input", message: `Enter replacement text up to 2,000 characters and a font size from 6 to 72 for region ${index + 1}.` } };
+    }
+  }
+  const basicRegions = options.regions.map(({ replacementText: _replacementText, fontSize: _fontSize, ...region }) => region);
+  const masked = await runMaskPdfRegions(input, { regions: basicRegions }, ctx, renderer, "replaced_");
+  if (!masked.ok) return masked;
+  try {
+    throwIfAborted(ctx.signal);
+    const lib = await import("pdf-lib");
+    const doc = await lib.PDFDocument.load(masked.data, { updateMetadata: false });
+    const font = await doc.embedFont(lib.StandardFonts.Helvetica);
+    for (let index = 0; index < options.regions.length; index++) {
+      throwIfAborted(ctx.signal);
+      const region = options.regions[index];
+      const width = font.widthOfTextAtSize(region.replacementText, region.fontSize);
+      if (width > region.width || region.fontSize > region.height) {
+        return { ok: false, error: { code: "invalid_input", message: `Replacement text ${index + 1} does not fit inside its white region. Widen the region or reduce the text or font size.` } };
+      }
+      const page = doc.getPages()[region.page - 1];
+      page.drawText(region.replacementText, {
+        x: region.x,
+        y: region.y + (region.height - region.fontSize) / 2,
+        size: region.fontSize,
+        font,
+        color: lib.rgb(0, 0, 0),
+      });
+      ctx.onProgress(90 + Math.round(((index + 1) / options.regions.length) * 8), `Adding replacement ${index + 1} of ${options.regions.length}`);
+    }
+    throwIfAborted(ctx.signal);
+    const data = await doc.save({ useObjectStreams: true });
+    const verified = await lib.PDFDocument.load(data, { updateMetadata: false });
+    if (verified.getPageCount() !== doc.getPageCount()) return { ok: false, error: { code: "processing_failed", message: "The replaced PDF did not pass its page-count check. No output was created." } };
+    ctx.onProgress(100, "Done");
+    return {
+      ok: true,
+      data,
+      files: [{ name: masked.files?.[0]?.name ?? "replaced_document.pdf", data, mime: "application/pdf" }],
+      stats: { ...masked.stats, bytesOut: data.byteLength, note: `${options.regions.length} selected ${options.regions.length === 1 ? "region" : "regions"} covered and replacement text added; original page content is flattened` },
+    };
+  } catch (error) {
+    if ((error as Error)?.name === "AbortError") return { ok: false, error: { code: "cancelled", message: "Cancelled. Nothing was saved." } };
+    ctx.logger.error("replace-text-pdf failed", error);
+    return { ok: false, error: { code: "processing_failed", message: "The replacement text could not be saved. Please try again." } };
   }
 }

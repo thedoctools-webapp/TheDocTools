@@ -66,6 +66,7 @@ import pdfToPdfa from "./pdf-to-pdfa/tool.config";
 import editPdf from "./edit-pdf/tool.config";
 import removeWatermarkPdf from "./remove-watermark-pdf/tool.config";
 import removeBackgroundPdf from "./remove-background-pdf/tool.config";
+import replaceTextPdf from "./replace-text-pdf/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -135,6 +136,7 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: editPdf, load: () => import("./edit-pdf/Tool") },
   { config: removeWatermarkPdf, load: () => import("./remove-watermark-pdf/Tool") },
   { config: removeBackgroundPdf, load: () => import("./remove-background-pdf/Tool") },
+  { config: replaceTextPdf, load: () => import("./replace-text-pdf/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

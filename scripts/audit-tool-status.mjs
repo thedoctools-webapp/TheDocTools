@@ -117,7 +117,7 @@ const PARTIAL_RX = /not (cryptographic|real) encryption|metadata[- ]only|cannot 
 
 // Manually confirmed limitations that static analysis cannot see.
 const KNOWN = {
-  "/pdf-to-pdfa": ["partial", "Writes PDF/A metadata with pdf-lib; conformance not validated (no veraPDF check)"],
+  "/pdf-to-pdfa": ["partial", "Prepares basic metadata only; does not create or certify ISO PDF/A"],
 };
 const rows = [];
 for (const t of catalog) {

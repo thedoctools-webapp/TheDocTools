@@ -119,7 +119,6 @@ const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
 // Advanced PDF
 const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 // New PDF tools
-const ReplaceTextPdf = lazy(() => import("./pages/ReplaceTextPdf"));
 const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 const BulkPdfCompression = lazy(() => import("./pages/BulkPdfCompression"));
@@ -685,7 +684,6 @@ const App = () => (
               {/* Advanced PDF */}
               <Route path="/annotate-pdf" element={<AnnotatePdf />} />
               {/* New PDF Tools */}
-              <Route path="/replace-text-pdf" element={<ReplaceTextPdf />} />
               <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
               <Route path="/bulk-pdf-compression" element={<BulkPdfCompression />} />

@@ -68,7 +68,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/remove-duplicate-lines": { title: "Remove Duplicate Lines - Deduplicate Text", description: "Remove repeated lines from your text instantly. Free online tool." },
   "/remove-watermark-pdf": { title: "Cover Watermark Areas in PDF", description: "Manually cover selected visible PDF page regions with white. Pages are rebuilt as non-searchable images; watermarks are not automatically detected." },
   "/remove-background-pdf": { title: "Cover Background Areas in PDF", description: "Manually cover selected PDF page regions with white. Pages are rebuilt as non-searchable images; backgrounds are not automatically detected." },
-  "/replace-text-pdf": { title: "Replace Text in PDF - Search & Replace Online", description: "Search and replace text content inside PDF pages. Free online tool." },
+  "/replace-text-pdf": { title: "Replace Text in PDF | Cover and Re-add Text", description: "Select text regions to cover and add replacement text. Pages become flattened, non-searchable images to avoid retaining recoverable source text." },
   "/highlight-pdf": { title: "Highlight PDF - Mark Text in PDF Online", description: "Highlight matching text in your PDF with a yellow marker. Free online." },
   "/fill-pdf-forms": { title: "Fill PDF Forms - Complete PDF Forms Online", description: "Detect and fill form fields in PDF documents. Free online form filler." },
   "/batch-pdf-converter": { title: "Batch PDF Converter - Convert Multiple PDFs", description: "Convert multiple PDF files to images at once. Download as ZIP. Free online." },
