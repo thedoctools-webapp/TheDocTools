@@ -508,7 +508,7 @@ export const TOOLS: Tool[] = [
       expandedFaqs: [
         { q: "Do formulas and equations render?", a: "Yes. Word equations and OMML formulas are rasterized into vector paths so they display sharply at any zoom." },
         { q: "Are comments and tracked changes included?", a: "By default comments and tracked changes are hidden. Toggle the option to keep them visible in the exported PDF." },
-        { q: "Is the output PDF/A compliant?", a: "The tool ships PDF 1.7 by default. Choose the PDF/A profile in options for archival compliance." },
+        { q: "Is the output PDF/A compliant?", a: "No. This tool creates a standard PDF and does not create or certify an ISO PDF/A file." },
         { q: "Can I password protect the PDF?", a: "Yes. Set an open password before export, or use the Protect PDF tool after conversion." },
       ],
       cta: { primary: "Convert a Word file now", secondary: "Try PDF to Word" },

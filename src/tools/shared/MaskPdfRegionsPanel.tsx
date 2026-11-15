@@ -93,6 +93,7 @@ function PageRegionPreview({ file, pageNumber, regions, onSelect, onSizeChange }
     dragBounds.current = { left: bounds.left, top: bounds.top, width: bounds.width, height: bounds.height };
     const point = normalizedPoint(event);
     if (!point) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
     dragStart.current = point;
     setDrag({ left: point.x, top: point.y, width: 0, height: 0 });
   };
@@ -119,7 +120,7 @@ function PageRegionPreview({ file, pageNumber, regions, onSelect, onSizeChange }
   };
   const pointerCancel = () => { dragStart.current = null; dragBounds.current = null; setDrag(null); };
   const pageRegions = regions.filter((region) => region.page === pageNumber);
-  const hasCurrentPageRegions = pageRegions.some((region) => {
+  const hasCurrentPageRegions = pageRegions.every((region) => {
     const pageSize = size ?? { width: 0, height: 0 };
     return region.x >= 0 && region.y >= 0 && region.width > 0 && region.height > 0 && region.x + region.width <= pageSize.width && region.y + region.height <= pageSize.height;
   });

@@ -55,6 +55,24 @@ async function pdfPages(b) {
   const doc = await PDFDocument.load(b, { ignoreEncryption: true });
   return doc.getPageCount();
 }
+async function pdfText(b) {
+  const imported = await import("pdfjs-dist/legacy/build/pdf.js");
+  const pdfjs = imported.getDocument ? imported : imported.default;
+  const task = pdfjs.getDocument({ data: Uint8Array.from(b), isEvalSupported: false, useSystemFonts: false, verbosity: 0 });
+  const doc = await task.promise;
+  try {
+    const pages = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const page = await doc.getPage(i);
+      const content = await page.getTextContent();
+      pages.push(content.items.map((item) => item.str || "").join(" "));
+      page.cleanup();
+    }
+    return pages.join("\n");
+  } finally {
+    await doc.destroy();
+  }
+}
 function pngSize(b) {
   return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
 }
@@ -142,6 +160,38 @@ const SPECS = [
       await page.getByLabel("Typed signature").fill("Test Signature");
     },
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 4, `expected 3 pages + disclosure, got ${p}`); const doc = await PDFDocument.load(b); assert(doc.getPageCount() === 4, "missing disclosure page"); return `${p} pages | visible marks, not cryptographically signed`; } },
+  { slug: "pdf-to-pdfa", files: [PDF], clicks: [],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `expected 3 pages, got ${p}`); const text = await pdfText(b); assert(/DocTools sample page 1/.test(text), "source page text was not preserved"); const doc = await PDFDocument.load(b); assert(/Archival metadata preparation/.test(doc.getCreator()), "metadata preparation label missing"); return `${p} readable pages; metadata preparation only`; } },
+  { slug: "edit-pdf", files: [PDF], fillTextInputs: false, clicks: [/^add text annotations$/i],
+    steps: async (page) => { await page.getByLabel("Text to add").first().fill("QA annotation"); },
+    check: async (b) => { assert(isPdf(b), "not a PDF"); assert((await pdfPages(b)) === 3, "page count changed"); const text = await pdfText(b); assert(text.includes("QA annotation"), "added annotation is not readable"); assert(text.includes("DocTools sample page 1"), "original text was lost"); return "annotation readable; source text preserved"; } },
+  { slug: "replace-text-pdf", files: [PDF], clicks: [/^cover text and add replacements$/i],
+    steps: async (page) => {
+      const preview = page.locator('img[alt="PDF page 1 preview"]');
+      await preview.waitFor({ state: "visible", timeout: 20_000 });
+      await preview.scrollIntoViewIfNeeded();
+      const box = await preview.boundingBox();
+      assert(box, "page preview has no bounds");
+      await page.mouse.move(box.x + box.width * 0.07, box.y + box.height * 0.065);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.60, box.y + box.height * 0.14, { steps: 8 });
+      await page.mouse.up();
+      await page.getByLabel("Replacement text").first().fill("Revised title");
+    },
+    check: async (b) => { assert(isPdf(b), "not a PDF"); assert((await pdfPages(b)) === 3, "page count changed"); const text = await pdfText(b); assert(text.includes("Revised title"), "replacement text is missing"); assert(!text.includes("DocTools sample page 1"), "original page text remains searchable"); return "replacement readable; source page text flattened"; } },
+  ...["remove-watermark-pdf", "remove-background-pdf"].map((slug) => ({ slug, files: [PDF], clicks: [/^cover selected areas$/i],
+    steps: async (page) => {
+      const preview = page.locator('img[alt="PDF page 1 preview"]');
+      await preview.waitFor({ state: "visible", timeout: 20_000 });
+      await preview.scrollIntoViewIfNeeded();
+      const box = await preview.boundingBox();
+      assert(box, "page preview has no bounds");
+      await page.mouse.move(box.x + box.width * 0.07, box.y + box.height * 0.065);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.60, box.y + box.height * 0.14, { steps: 8 });
+      await page.mouse.up();
+    },
+    check: async (b) => { assert(isPdf(b), "not a PDF"); assert((await pdfPages(b)) === 3, "page count changed"); const text = await pdfText(b); assert(!text.includes("DocTools sample page 1"), "source page text remains searchable"); return "3 pages flattened; no source text is searchable"; } })),
 
   // -------- images --------
   { slug: "image-converter", files: [PNG], clicks: [/convert/i],
@@ -284,7 +334,7 @@ async function runSpec(context, spec) {
 
 const queue = [...specs];
 const results = [];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined });
 async function worker() {
   const context = await browser.newContext({
     viewport: MOBILE ? { width: 390, height: 844 } : { width: 1280, height: 1800 },

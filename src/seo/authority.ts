@@ -39,7 +39,7 @@ export const OUTBOUND_CITATIONS: Citation[] = [
   {
     label: "PDF/A (ISO 19005)",
     url: "https://www.iso.org/standard/71399.html",
-    rationale: "Archival PDF standard | cited on /pdf-to-pdfa.",
+    rationale: "Archival PDF standard | background reference only; the metadata preparation tool does not create PDF/A output.",
     topic: "pdf",
   },
   {
@@ -159,7 +159,7 @@ export const BACKLINK_TARGETS: BacklinkTarget[] = [
   {
     domain: "en.wikipedia.org",
     kind: "editorial",
-    angle: "Cite DocTools implementation notes on PDF/A article once we ship strict PDF/A output.",
+    angle: "Cite implementation notes only after strict PDF/A output is independently validated.",
     landingUrl: "/tools/pdf-to-pdfa",
     priority: "P2",
   },

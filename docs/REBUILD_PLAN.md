@@ -8,9 +8,9 @@ Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prom
 | --- | --- | --- |
 | Live catalog tools | 355 (27 retired tools redirect to /tools) | `src/lib/toolCategories.ts`, `docs/TOOL_STATUS.md` |
 | Categories | 41 | same |
-| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 61 | `src/tools/registry.ts` |
-| Output-verified by the output audit script or a recorded output check | 63 | `scripts/audit-tools-output.mjs` and this phase's tool checks |
-| Still on the old page-per-tool setup | ~294 | catalog minus registry |
+| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 66 | `src/tools/registry.ts` |
+| Output-verified by the output audit script or a recorded output check | 68 | `scripts/audit-tools-output.mjs` and this phase's tool checks |
+| Still on the old page-per-tool setup | ~289 | catalog minus registry |
 | Static status | 354 "real", 1 "partial" (PDF to PDF/A) | static scan only, so "real" means "has processing code", not "verified correct" |
 
 Processing location: every tool runs in the browser. No server-side file processing (privacy rule). Backend is used only for accounts, catalogue, blog, support, billing scaffold and analytics; no file bytes are stored.
@@ -37,12 +37,12 @@ So every remaining tool is treated as "Partially Functional" until its engine is
 
 Each phase: tools | libraries | backend needs | tasks | tests | done when | risks | size.
 
-### Phase 1 | Unsafe or fake PDF tools (in progress)
+### Phase 1 | Unsafe or fake PDF tools (complete for the listed items)
 - Tools: Redact PDF, Sign PDF, Digital Signature Validator, PDF to PDF/A, Edit PDF, Replace Text, Remove Watermark, Remove Background (PDF).
 - Libraries: pdf-lib, pdf.js (already installed). No new dependencies.
 - Backend: none.
-- Tasks: real redaction (every page rebuilt as a picture with black boxes; original text, forms, comments, bookmarks, layers and document details are not copied); honest signature checks (report "signed, not verified" when a certificate chain can't be checked in the browser); visible Sign PDF marks clearly disclose they are not cryptographic signatures and never edit signed or certified inputs; PDF/A states clearly it is not a certified conversion.
-- Tests: Redact PDF engine tests read saved output back and confirm no source text, form values, or document details remain; browser run confirms only the search match is blacked out visually. Sign PDF tests confirm visible marks, accurate disclosure, rotated/cropped placement, and refusal to edit signed files.
+- Tasks: real redaction (every page rebuilt as a picture with black boxes; original text, forms, comments, bookmarks, layers and document details are not copied); honest signature checks (report "signed, not verified" when a certificate chain can't be checked in the browser); visible Sign PDF marks clearly disclose they are not cryptographic signatures and never edit signed or certified inputs; PDF/A states clearly it is not a certified conversion; the other five legacy tools are rebuilt with honest, limited claims and signature guards where they edit source documents.
+- Tests: Redact PDF engine tests read saved output back and confirm no source text, form values, or document details remain; browser run confirms selected coverage visually. Sign PDF tests confirm visible marks, accurate disclosure, rotated/cropped placement, and refusal to edit signed files. PDF region tests verify crop/rotation mapping, raster-only output, bounds, cancellation, and refusing signed/certified documents. Browser flow selected a region and downloaded a one-page PDF with no searchable source text.
 - Done when: no page claims an effect the output doesn't have.
 - Risks: redacted pages lose selectable text (stated on screen). Size: L.
 
@@ -109,5 +109,5 @@ No removed features, no mockups, no success message without a changed and valid 
 ## 7. Progress
 | Phase | Status |
 | --- | --- |
-| 1 | Redact PDF rebuilt and output-verified; signature inspection and visible signing are accurately disclosed; 5 listed tools remain |
-| 2-10 | Not started (57 PDF tools already done in earlier rounds) |
+| 1 | Complete for listed tools; metadata preparation, annotations, manual watermark/background masks, and region-based text replacement disclose their limitations. Signed/certified files are refused by editing and flattening tools. |
+| 2-10 | Remaining work, not yet completed |

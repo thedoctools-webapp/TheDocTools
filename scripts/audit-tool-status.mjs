@@ -118,6 +118,9 @@ const PARTIAL_RX = /not (cryptographic|real) encryption|metadata[- ]only|cannot 
 // Manually confirmed limitations that static analysis cannot see.
 const KNOWN = {
   "/pdf-to-pdfa": ["partial", "Prepares basic metadata only; does not create or certify ISO PDF/A"],
+  "/remove-watermark-pdf": ["partial", "Requires manual region selection; it does not automatically detect or remove watermark objects"],
+  "/remove-background-pdf": ["partial", "Requires manual region selection; it does not automatically remove PDF backgrounds"],
+  "/replace-text-pdf": ["partial", "Requires manual region selection and adds text over a rasterized page; it does not edit source text objects"],
 };
 const rows = [];
 for (const t of catalog) {
