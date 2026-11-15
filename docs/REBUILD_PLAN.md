@@ -49,8 +49,8 @@ Each phase: tools | libraries | backend needs | tasks | tests | done when | risk
 ### Phase 2 | Remaining core PDF tools
 - Tools: Compress PDF, Optimize PDF, Compress Images in PDF, Reduce Resolution, OCR PDF, Scan to PDF, Annotate, Fill Forms, Create Fillable PDF, Draw on PDF, Markup Tool, Batch PDF Converter, Bulk Compression.
 - Libraries: pdf-lib, pdf.js, tesseract.js (installed, lazy).
-- Tasks: one shared image-recompression engine for the four compressors; OCR adds an invisible text layer; forms keep real fields.
-- Tests: output smaller or explained; OCR text searchable; filled fields readable by other readers.
+- Tasks: one shared image-recompression engine for the four compressors; OCR uses self-hosted Tesseract runtime/language assets and overlays invisible text while retaining original pages; forms keep real fields.
+- Tests: output smaller or explained; OCR output is searchable and retains source page content; filled fields readable by other readers.
 - Risks: memory on phones for big scans. Size: L.
 
 ### Phase 3 | Core image tools (51)

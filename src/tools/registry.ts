@@ -71,6 +71,7 @@ import compressPdf from "./compress-pdf/tool.config";
 import optimizePdf from "./optimize-pdf/tool.config";
 import compressImagesPdf from "./compress-images-pdf/tool.config";
 import reducePdfResolution from "./reduce-pdf-resolution/tool.config";
+import ocrPdf from "./ocr-pdf/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -81,6 +82,7 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },
   { config: reducePdfResolution, load: () => import("./reduce-pdf-resolution/Tool") },
+  { config: ocrPdf, load: () => import("./ocr-pdf/Tool") },
   { config: mergePdf, load: () => import("./merge-pdf/Tool") },
   { config: rotatePdf, load: () => import("./rotate-pdf/Tool") },
   { config: splitPdf, load: () => import("./split-pdf/Tool") },

@@ -1,6 +1,6 @@
 // Generates the sample files used by the per-tool functional audit.
 // Run: bun scripts/make-fixtures.mjs
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { PDFDocument, StandardFonts } from "pdf-lib";
 import * as XLSX from "xlsx";
 
@@ -16,6 +16,13 @@ for (let i = 1; i <= 3; i++) {
   page.drawText("The quick brown fox jumps over the lazy dog.", { x: 60, y: 720, size: 12, font });
 }
 writeFileSync(`${DIR}/sample.pdf`, await pdf.save());
+
+// ---- Scanned page for OCR output tests (image only, no embedded text) ----
+const scanned = await PDFDocument.create();
+const scanImage = await scanned.embedPng(readFileSync(`${DIR}/ocr-scan.png`));
+const scanPage = scanned.addPage([612, 816]);
+scanPage.drawImage(scanImage, { x: 0, y: 0, width: 612, height: 816 });
+writeFileSync(`${DIR}/ocr-scan.pdf`, await scanned.save());
 
 // ---- PNG (8x8 solid, hand-built so no image deps are needed) ----
 import { deflateSync } from "node:zlib";

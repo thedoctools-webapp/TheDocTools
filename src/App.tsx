@@ -107,7 +107,6 @@ import { toolRoutes } from "@/tools/registry";
 const registryToolRoutes = toolRoutes.map((r) => ({ path: r.path, Component: lazy(r.load) }));
 const PdfToWord = lazy(() => import("./pages/PdfToWord"));
 const WordToPdf = lazy(() => import("./pages/WordToPdf"));
-const OcrPdf = lazy(() => import("./pages/OcrPdf"));
 const PptToPdf = lazy(() => import("./pages/PptToPdf"));
 const ExcelToPdf = lazy(() => import("./pages/ExcelToPdf"));
 const HtmlToPdf = lazy(() => import("./pages/HtmlToPdf"));
@@ -668,7 +667,6 @@ const App = () => (
               {registryToolRoutes.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
               <Route path="/pdf-to-word" element={<PdfToWord />} />
               <Route path="/word-to-pdf" element={<WordToPdf />} />
-              <Route path="/ocr-pdf" element={<OcrPdf />} />
               <Route path="/ppt-to-pdf" element={<PptToPdf />} />
               <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
               <Route path="/html-to-pdf" element={<HtmlToPdf />} />

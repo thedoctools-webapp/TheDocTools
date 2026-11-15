@@ -20,7 +20,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/add-watermark": { title: "Add Watermark to PDF – Stamp PDF Online", description: "Add a text watermark to every page of your PDF files, in your browser. Free online watermark tool." },
   "/protect-pdf": { title: "Protect PDF – Add Password to PDF Online", description: "Lock PDF files with a password using AES-256 encryption, right in your browser. Free, and files are never uploaded." },
   "/unlock-pdf": { title: "Unlock PDF – Remove PDF Password Online", description: "Remove the password from a PDF you can open, right in your browser. Free, and files are never uploaded." },
-  "/ocr-pdf": { title: "OCR PDF – Extract Text from Scanned PDFs", description: "Use OCR to convert scanned PDFs into searchable and editable text. Free online." },
+  "/ocr-pdf": { title: "OCR PDF – Make Scanned PDFs Searchable", description: "Add searchable text to scanned PDFs in your browser while keeping original pages intact. Choose pages and from 10 OCR languages." },
   "/organize-pages": { title: "Organize PDF Pages – Reorder PDF Online", description: "Drag and drop to reorder, delete, or rotate PDF pages. Free online tool." },
   "/remove-pages": { title: "Remove PDF Pages – Delete Pages from PDF", description: "Remove specific pages from your PDF document. Free and easy." },
   "/extract-pages": { title: "Extract PDF Pages – Pull Pages from PDF", description: "Extract specific pages from a PDF file into a new document. Free online." },

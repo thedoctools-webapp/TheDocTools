@@ -1,7 +1,7 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 import { parseRanges } from "../split-pdf/engine";
-import { planScale, MAX_PAGES } from "../shared/renderPages";
+import { planScale } from "../shared/renderPages";
 import { hasExistingSignatureOrCertification } from "../shared/pdfSignatureSafety";
 import { normRotation } from "../shared/pageGeometry";
 
@@ -18,7 +18,7 @@ export interface OcrRenderedPage {
   widthPt: number;
   heightPt: number;
   hasText: boolean;
-  render(scale: number): Promise<unknown>;
+  render(scale: number): Promise<{ image: unknown; cleanup(): void }>;
   cleanup(): void;
 }
 
@@ -43,7 +43,6 @@ export interface OcrRuntime {
 
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
 export const MAX_OCR_PAGES = 200;
-export const MAX_OCR_TOTAL_PIXELS = 200_000_000;
 const OCR_DPI = 300;
 
 function selectedPageNumbers(value: string, total: number): number[] | string {
@@ -53,15 +52,20 @@ function selectedPageNumbers(value: string, total: number): number[] | string {
   return [...new Set(parsed.flat().map((index) => index + 1))].sort((a, b) => a - b);
 }
 
-function attachTextPage(sourcePage: import("pdf-lib").PDFPage, textPage: import("pdf-lib").PDFEmbeddedPage, rotation: number) {
+function attachTextPage(
+  sourcePage: import("pdf-lib").PDFPage,
+  textPage: import("pdf-lib").PDFEmbeddedPage,
+  rotation: number,
+  lib: typeof import("pdf-lib"),
+) {
   const crop = sourcePage.getCropBox();
   const normalized = normRotation(rotation);
   if (normalized === 90) {
-    sourcePage.drawPage(textPage, { x: crop.x + crop.width, y: crop.y, width: crop.height, height: crop.width, rotate: { type: "degrees", angle: 90 } });
+    sourcePage.drawPage(textPage, { x: crop.x + crop.width, y: crop.y, width: crop.height, height: crop.width, rotate: lib.degrees(90) });
   } else if (normalized === 180) {
-    sourcePage.drawPage(textPage, { x: crop.x + crop.width, y: crop.y + crop.height, width: crop.width, height: crop.height, rotate: { type: "degrees", angle: 180 } });
+    sourcePage.drawPage(textPage, { x: crop.x + crop.width, y: crop.y + crop.height, width: crop.width, height: crop.height, rotate: lib.degrees(180) });
   } else if (normalized === 270) {
-    sourcePage.drawPage(textPage, { x: crop.x, y: crop.y + crop.height, width: crop.height, height: crop.width, rotate: { type: "degrees", angle: 270 } });
+    sourcePage.drawPage(textPage, { x: crop.x, y: crop.y + crop.height, width: crop.height, height: crop.width, rotate: lib.degrees(270) });
   } else {
     sourcePage.drawPage(textPage, { x: crop.x, y: crop.y, width: crop.width, height: crop.height });
   }
@@ -119,9 +123,8 @@ export async function run(
     if (document.numPages !== pageCount) return { ok: false, error: { code: "processing_failed", message: "The PDF page count could not be verified. No output was created." } };
 
     const sourcePages = source.getPages();
-    const work: { number: number; page: OcrRenderedPage; scale: number; reduced: boolean }[] = [];
+    const work: { number: number; scale: number; reduced: boolean }[] = [];
     const skipped: number[] = [];
-    let totalPixels = 0;
     for (let index = 0; index < pages.length; index++) {
       throwIfAborted(ctx.signal);
       const number = pages[index];
@@ -132,13 +135,8 @@ export async function run(
         continue;
       }
       const plan = planScale(page.widthPt, page.heightPt, { dpi: OCR_DPI });
-      totalPixels += plan.w * plan.h;
-      if (totalPixels > MAX_OCR_TOTAL_PIXELS) {
-        page.cleanup();
-        work.forEach((item) => item.page.cleanup());
-        return { ok: false, error: { code: "invalid_input", message: "This selection needs too much memory for OCR. Choose fewer pages or a smaller page range." } };
-      }
-      work.push({ number, page, scale: plan.scale, reduced: plan.reduced });
+      work.push({ number, scale: plan.scale, reduced: plan.reduced });
+      page.cleanup();
     }
     if (work.length === 0) return { ok: false, error: { code: "invalid_input", message: "The selected pages already contain text. Turn off ‘Only scanned pages’ to OCR them anyway." } };
 
@@ -163,9 +161,11 @@ export async function run(
       const item = work[index];
       ctx.onProgress(20 + Math.round((index / work.length) * 72), `Recognizing page ${item.number} of ${pageCount}`);
       if (item.reduced) reducedPages.push(item.number);
-      const canvas = await item.page.render(item.scale);
+      const page = await document.page(item.number);
+      let raster: Awaited<ReturnType<OcrRenderedPage["render"]>> | undefined;
       try {
-        const result = await worker.recognize(canvas, { pdfTitle: baseName, pdfTextOnly: true }, { pdf: true });
+        raster = await page.render(item.scale);
+        const result = await worker.recognize(raster.image, { pdfTitle: baseName, pdfTextOnly: true }, { pdf: true });
         throwIfAborted(ctx.signal);
         const text = result.data.text.trim();
         if (!text) continue;
@@ -175,10 +175,11 @@ export async function run(
         const [textPage] = await source.embedPdf(result.data.pdf);
         if (!textPage) return { ok: false, error: { code: "processing_failed", message: `The OCR text layer for page ${item.number} could not be added. No output was saved.` } };
         const sourcePage = sourcePages[item.number - 1];
-        attachTextPage(sourcePage, textPage, sourcePage.getRotation().angle);
+        attachTextPage(sourcePage, textPage, sourcePage.getRotation().angle, pdfLib);
         recognizedPages++;
       } finally {
-        item.page.cleanup();
+        raster?.cleanup();
+        page.cleanup();
       }
     }
     if (recognizedPages === 0) return { ok: false, error: { code: "invalid_input", message: "No text was recognized on the selected pages. Try a clearer scan or choose another language." } };
