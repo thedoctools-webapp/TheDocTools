@@ -33,6 +33,7 @@ const SETTLE = Number(flag("settle", 60_000));
 const FIX = (n) => path.resolve("tests/fixtures", n);
 const PDF = FIX("sample.pdf"); // 3 pages, 595x842, real text
 const PDF_COMPRESS = FIX("compression-sample.pdf"); // 3 image-heavy pages, used to test real size reduction
+const PDF_OCR = FIX("ocr-scan.pdf"); // upright and rotated image-only pages with known printed text
 const PNG = FIX("sample.png"); // 64x48
 const JPG = FIX("sample.jpg");
 const CSV = FIX("sample.csv");
@@ -107,6 +108,8 @@ const SPECS = [
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); assert(b.length < statSync(PDF_COMPRESS).size, `did not reduce size: ${b.length} vs ${statSync(PDF_COMPRESS).size}`); const text = await pdfText(b); assert(!text.includes("compression fixture page"), "source text remained searchable"); return `${p} pages; reduced ${statSync(PDF_COMPRESS).size - b.length} bytes; page text flattened`; } },
   ...[["optimize-pdf", /^Optimize PDF$/i], ["compress-images-pdf", /^Compress Images in PDF$/i], ["reduce-pdf-resolution", /^Reduce PDF Resolution$/i]].map(([slug, action]) => ({ slug, files: [PDF_COMPRESS], clicks: [action],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const pages = await pdfPages(b); assert(pages === 3, `expected 3 pages, got ${pages}`); assert(b.length < statSync(PDF_COMPRESS).size, `did not reduce size: ${b.length} vs ${statSync(PDF_COMPRESS).size}`); const text = await pdfText(b); assert(!text.includes("compression fixture page"), "source text remained searchable"); return `${pages} pages; reduced ${statSync(PDF_COMPRESS).size - b.length} bytes; page text flattened`; } })),
+  { slug: "ocr-pdf", files: [PDF_OCR], waitAfterUpload: 1000, clicks: [/^make pdf searchable$/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const pages = await pdfPages(b); assert(pages === 2, `expected 2 pages, got ${pages}`); const text = await pdfText(b); const headingCount = text.match(/DOCTOOLS\s+OCR\s+FIXTURE/gi)?.length ?? 0; assert(headingCount === 2, `expected recognized heading on both upright and rotated pages, got ${headingCount}`); assert(/Invoice\s+number\s+91827/i.test(text), "invoice number was not recognized"); assert(/Total:\s*42\.50/.test(text), "total was not recognized"); return "2 pages; upright and rotated scan text searchable"; } },
   { slug: "rotate-pdf", files: [PDF], clicks: [/^rotate all \+90°$/i, /^apply rotation$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const r = d.getPage(0).getRotation().angle; assert(r % 360 !== 0, `page not rotated (${r}deg)`); return `rotated ${r}deg, ${d.getPageCount()} pages`; } },
   { slug: "remove-pages", files: [PDF], clicks: [/^page 2$/i, /^remove \d+ page/i],

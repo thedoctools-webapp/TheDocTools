@@ -1,7 +1,7 @@
 // Generates the sample files used by the per-tool functional audit.
 // Run: bun scripts/make-fixtures.mjs
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { PDFDocument, StandardFonts } from "pdf-lib";
+import { PDFDocument, StandardFonts, degrees } from "pdf-lib";
 import * as XLSX from "xlsx";
 
 const DIR = "tests/fixtures";
@@ -22,6 +22,9 @@ const scanned = await PDFDocument.create();
 const scanImage = await scanned.embedPng(readFileSync(`${DIR}/ocr-scan.png`));
 const scanPage = scanned.addPage([612, 816]);
 scanPage.drawImage(scanImage, { x: 0, y: 0, width: 612, height: 816 });
+const rotatedScanPage = scanned.addPage([612, 816]);
+rotatedScanPage.drawImage(scanImage, { x: 0, y: 0, width: 612, height: 816 });
+rotatedScanPage.setRotation(degrees(90));
 writeFileSync(`${DIR}/ocr-scan.pdf`, await scanned.save());
 
 // ---- PNG (8x8 solid, hand-built so no image deps are needed) ----

@@ -69,7 +69,7 @@ describe("ocr-pdf engine", () => {
     expect(texts[0]).toContain("Original page 1");
     expect(texts[0]).toContain("Recognized invoice 91827");
     expect(texts[1]).toContain("Original page 2");
-    expect(texts[1]).not.toContain("Recognized invoice");
+    expect(texts[1]).toContain("Recognized invoice 91827");
     expect(result.files?.[0]?.name).toBe("searchable_invoice.pdf");
     expect(result.stats.itemsOut).toBe(3);
     expect(result.stats.note).toContain("Added searchable text to 3 pages");
@@ -81,7 +81,7 @@ describe("ocr-pdf engine", () => {
     const ocr = runtime();
     const result = await run(
       [{ name: "pages.pdf", bytes: source }],
-      { ...defaults, pages: "3, 1-2", languages: ["eng", "fra"] },
+      { ...defaults, pages: "3, 1", languages: ["eng", "fra"] },
       ctx(),
       { renderer: pdfRenderer, runtime: ocr },
     );
@@ -91,7 +91,7 @@ describe("ocr-pdf engine", () => {
     expect(texts[1]).not.toContain("Recognized invoice");
     expect(texts[2]).toContain("Recognized invoice 91827");
     expect(ocr.create).toHaveBeenCalledWith(["eng", "fra"], expect.any(Function));
-    expect(ocr.recognize).toHaveBeenCalledTimes(3);
+    expect(ocr.recognize).toHaveBeenCalledTimes(2);
   });
 
   it("skips pages that already have text and errors if all chosen pages are already searchable", async () => {

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-15T12:49:16.554Z",
+  "generatedAt": "2026-11-15T14:18:46.682Z",
   "viewport": "mixed",
-  "total": 18,
-  "passed": 18,
+  "total": 20,
+  "passed": 19,
   "results": [
     {
       "slug": "compress-images-pdf",
@@ -49,6 +49,22 @@
       "status": "pass",
       "detail": "annotation readable; source text preserved",
       "file": "edited_sample.pdf (1941B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "ocr-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "ocr-pdf",
+      "status": "pass",
+      "detail": "1 page; expected printed text searchable",
+      "file": "searchable_ocr-scan.pdf (27190B)",
       "errors": [],
       "viewport": "mobile"
     },
