@@ -1,6 +1,6 @@
 # Content scorecard
 
-Generated 2026-07-11 across **18** registry tools.
+Generated 2026-11-15 across **18** registry tools.
 
 ## Platform averages
 
@@ -32,5 +32,5 @@ Generated 2026-07-11 across **18** registry tools.
 | image-compressor | gold | Y | 90 | 80 | 100 | 100 | 100 | 55 |
 | csv-to-excel | gold | Y | 90 | 80 | 100 | 100 | 100 | 52 |
 | excel-to-csv | gold | Y | 100 | 80 | 100 | 100 | 100 | 55 |
-| json-to-excel | gold | Y | 90 | 80 | 100 | 100 | 100 | 49 |
+| json-to-excel | gold | Y | 90 | 80 | 100 | 100 | 100 | 44 |
 | ocr-pdf | gold | Y | 100 | 80 | 100 | 100 | 100 | 62 |
