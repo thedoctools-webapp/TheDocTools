@@ -9,9 +9,9 @@ Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prom
 | Live catalog tools | 355 (27 retired tools redirect to /tools) | `src/lib/toolCategories.ts`, `docs/TOOL_STATUS.md` |
 | Categories | 41 | same |
 | On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 66 | `src/tools/registry.ts` |
-| Output-verified by the output audit script or a recorded output check | 68 | `scripts/audit-tools-output.mjs` and this phase's tool checks |
+| Output-verified by `scripts/audit-tools-output.mjs` | 5 | `docs/TOOL_STATUS.md`; five Phase 1 PDF outputs pass on desktop |
 | Still on the old page-per-tool setup | ~289 | catalog minus registry |
-| Static status | 354 "real", 1 "partial" (PDF to PDF/A) | static scan only, so "real" means "has processing code", not "verified correct" |
+| Static status | 351 "real", 4 "partial", 0 placeholders | `docs/TOOL_STATUS.md`; static status means code exists, not that behavior is correct |
 
 Processing location: every tool runs in the browser. No server-side file processing (privacy rule). Backend is used only for accounts, catalogue, blog, support, billing scaffold and analytics; no file bytes are stored.
 

@@ -3,7 +3,7 @@
 - [x] Redact PDF rebuilt as picture-only pages; verified downloaded PDF has no searchable source text, form values, or metadata, and the browser render visibly blacks out the selected match.
 - [x] Digital Signature Validator inspects actual signature fields and byte ranges; reports "Signed, not verified" without claiming certificate or cryptographic validation.
 - [x] Sign PDF migrated to the shared tool setup: adds disclosed visible marks only, confirms source page selections, blocks password-protected inputs, and preserves existing signature/certification data by refusing edits.
-- [ ] Continue Phase 1 audit: PDF to PDF/A, Edit PDF, Replace Text, Remove Watermark, Remove Background (PDF).
+- [x] Phase 1 PDF safety audit: PDF to PDF/A metadata preparation, Edit PDF, Replace Text, Remove Watermark, and Remove Background (PDF); outputs checked and limitations disclosed. Signed/certified inputs refused by editing and flattening tools.
 
 - [x] Reproduce representative tool pages locally, in preview, and on the published site.
 - [x] Harden shared tool-page crash recovery for stale bundles and route navigation.

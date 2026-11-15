@@ -1,50 +1,88 @@
 {
-  "generatedAt": "2026-11-15T11:45:54.076Z",
-  "viewport": "desktop",
-  "total": 6,
-  "passed": 4,
+  "generatedAt": "2026-11-15T11:54:10.217Z",
+  "viewport": "mixed",
+  "total": 10,
+  "passed": 10,
   "results": [
     {
       "slug": "edit-pdf",
       "status": "pass",
       "detail": "annotation readable; source text preserved",
       "file": "edited_sample.pdf (1941B)",
-      "errors": []
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "edit-pdf",
+      "status": "pass",
+      "detail": "annotation readable; source text preserved",
+      "file": "edited_sample.pdf (1941B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "pdf-to-pdfa",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
-      "errors": []
+      "status": "pass",
+      "detail": "3 readable pages; metadata preparation only",
+      "file": "prepared_sample.pdf (2518B)",
+      "errors": [],
+      "viewport": "desktop"
     },
     {
       "slug": "pdf-to-pdfa",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
-      "errors": []
+      "status": "pass",
+      "detail": "3 readable pages; metadata preparation only",
+      "file": "prepared_sample.pdf (2518B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "remove-background-pdf",
       "status": "pass",
       "detail": "3 pages flattened; no source text is searchable",
       "file": "background-covered_sample.pdf (53239B)",
-      "errors": []
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "remove-background-pdf",
+      "status": "pass",
+      "detail": "3 pages flattened; no source text is searchable",
+      "file": "background-covered_sample.pdf (53239B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "remove-watermark-pdf",
       "status": "pass",
       "detail": "3 pages flattened; no source text is searchable",
       "file": "watermark-covered_sample.pdf (53239B)",
-      "errors": []
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "remove-watermark-pdf",
+      "status": "pass",
+      "detail": "3 pages flattened; no source text is searchable",
+      "file": "watermark-covered_sample.pdf (53239B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "replace-text-pdf",
       "status": "pass",
       "detail": "replacement readable; source page text flattened",
       "file": "replaced_sample.pdf (53676B)",
-      "errors": []
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "replace-text-pdf",
+      "status": "pass",
+      "detail": "replacement readable; source page text flattened",
+      "file": "replaced_sample.pdf (53676B)",
+      "errors": [],
+      "viewport": "mobile"
     }
   ]
 }

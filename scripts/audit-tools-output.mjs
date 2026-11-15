@@ -160,7 +160,7 @@ const SPECS = [
       await page.getByLabel("Typed signature").fill("Test Signature");
     },
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 4, `expected 3 pages + disclosure, got ${p}`); const doc = await PDFDocument.load(b); assert(doc.getPageCount() === 4, "missing disclosure page"); return `${p} pages | visible marks, not cryptographically signed`; } },
-  { slug: "pdf-to-pdfa", files: [PDF], clicks: [],
+  { slug: "pdf-to-pdfa", files: [PDF], clicks: [/prepare/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `expected 3 pages, got ${p}`); const text = await pdfText(b); assert(/DocTools sample page 1/.test(text), "source page text was not preserved"); const doc = await PDFDocument.load(b); assert(/Archival metadata preparation/.test(doc.getCreator()), "metadata preparation label missing"); return `${p} readable pages; metadata preparation only`; } },
   { slug: "edit-pdf", files: [PDF], fillTextInputs: false, clicks: [/^add text annotations$/i],
     steps: async (page) => { await page.getByLabel("Text to add").first().fill("QA annotation"); },
@@ -228,7 +228,7 @@ const SPECS = [
   ...[["image-flipper", [/^flip horizontal$/i, /^flip image$/i]], ["image-border", [/add border to image/i]], ["image-filters", [/grayscale/i, /apply/i]],
       ["image-cropper", [/apply|crop|download/i]], ["image-pixelate", []], ["image-saturation", []], ["image-background-blur", []]].map(([slug, clicks]) => ({ slug, files: [PNG], clicks,
     check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b) || isZip(b), "not an image"); const sz = imgSize(b); if (sz) assert(sz.w === 64 || sz.w === 48 || sz.w > 64, `wrong size ${sz.w}x${sz.h}`); if (sz && ["image-pixelate","image-saturation","image-background-blur"].includes(slug)) assert(sz.w === 64 && sz.h === 48, `blank default canvas ${sz.w}x${sz.h}`); return sz ? `${sz.w}x${sz.h}` : "image"; } })),
-  ...[["unlock-pdf", PDF, [/unlock/i]], ["pdf-to-pdfa", PDF, []], ["pdf-blank-page-remover", PDF_BLANK, []], ["pdf-bookmark-editor", PDF, [/add bookmark/i, /save bookmarks/i]]].map(([slug, f, clicks]) => ({ slug, files: [f], clicks, fillTextInputs: slug === "pdf-bookmark-editor",
+  ...[["unlock-pdf", PDF, [/unlock/i]], ["pdf-blank-page-remover", PDF_BLANK, []], ["pdf-bookmark-editor", PDF, [/add bookmark/i, /save bookmarks/i]]].map(([slug, f, clicks]) => ({ slug, files: [f], clicks, fillTextInputs: slug === "pdf-bookmark-editor",
     check: async (b) => { assert(isPdf(b) || isZip(b), "not a PDF"); return isPdf(b) ? `${await pdfPages(b)} pages` : "zip"; } })),
   { slug: "json-to-excel", files: [JSONF], clicks: [/convert/i],
     check: async (b) => { assert(isZip(b), "xlsx should be a zip container"); return "xlsx"; } },
@@ -333,6 +333,21 @@ async function runSpec(context, spec) {
 }
 
 const queue = [...specs];
+const currentViewport = MOBILE ? "mobile" : "desktop";
+const previousResults = onlySlugs.length
+  ? (() => {
+      try {
+        const report = JSON.parse(readFileSync("tests/reports/tool-output-audit.json", "utf8"));
+        return Array.isArray(report.results)
+          ? report.results
+              .map((result) => ({ ...result, viewport: result.viewport || report.viewport || "desktop" }))
+              .filter((result) => !(onlySlugs.includes(result.slug) && result.viewport === currentViewport))
+          : [];
+      } catch {
+        return [];
+      }
+    })()
+  : [];
 const results = [];
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined });
 async function worker() {
@@ -352,14 +367,16 @@ async function worker() {
 await Promise.all([...Array(WORKERS)].map(worker));
 await browser.close();
 
-results.sort((a, b) => a.slug.localeCompare(b.slug));
-const passed = results.filter((r) => r.status === "pass");
+const mergedResults = [...previousResults, ...results.map((result) => ({ ...result, viewport: currentViewport }))]
+  .sort((a, b) => a.slug.localeCompare(b.slug) || a.viewport.localeCompare(b.viewport));
+const passed = mergedResults.filter((r) => r.status === "pass");
+const viewports = [...new Set(mergedResults.map((result) => result.viewport))];
 mkdirSync("tests/reports", { recursive: true });
 writeFileSync(
   "tests/reports/tool-output-audit.json",
-  JSON.stringify({ generatedAt: new Date().toISOString(), viewport: MOBILE ? "mobile" : "desktop", total: results.length, passed: passed.length, results }, null, 2)
+  JSON.stringify({ generatedAt: new Date().toISOString(), viewport: viewports.length > 1 ? "mixed" : currentViewport, total: mergedResults.length, passed: passed.length, results: mergedResults }, null, 2)
 );
 
-console.log(`\n\nOutput correctness: ${passed.length}/${results.length} (${MOBILE ? "mobile" : "desktop"})`);
+console.log(`\n\nOutput correctness: ${results.filter((r) => r.status === "pass").length}/${results.length} (${MOBILE ? "mobile" : "desktop"})`);
 for (const r of results) console.log(`  ${r.status === "pass" ? "PASS" : "FAIL"} ${r.slug.padEnd(24)} ${r.detail}${r.file ? ` [${r.file}]` : ""}`);
 console.log("\nreport: tests/reports/tool-output-audit.json");

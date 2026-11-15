@@ -11,6 +11,7 @@ export default function PdfToPdfaTool() {
       loadEngine={() => import("./engine")}
       defaultOptions={{}}
       reorderable={false}
+      actionLabel={() => "Prepare archival metadata"}
       renderOptions={() => (
         <div className="space-y-2 rounded-md border border-warning-border bg-warning-subtle p-4" role="note">
           <p className="text-sm font-semibold text-foreground">Metadata preparation only</p>
