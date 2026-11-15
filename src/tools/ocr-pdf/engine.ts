@@ -61,11 +61,11 @@ function attachTextPage(
   const crop = sourcePage.getCropBox();
   const normalized = normRotation(rotation);
   if (normalized === 90) {
-    sourcePage.drawPage(textPage, { x: crop.x, y: crop.y + crop.height, width: crop.height, height: crop.width, rotate: lib.degrees(270) });
+    sourcePage.drawPage(textPage, { x: crop.x + crop.width, y: crop.y, width: crop.height, height: crop.width, rotate: lib.degrees(90) });
   } else if (normalized === 180) {
     sourcePage.drawPage(textPage, { x: crop.x + crop.width, y: crop.y + crop.height, width: crop.width, height: crop.height, rotate: lib.degrees(180) });
   } else if (normalized === 270) {
-    sourcePage.drawPage(textPage, { x: crop.x + crop.width, y: crop.y, width: crop.height, height: crop.width, rotate: lib.degrees(90) });
+    sourcePage.drawPage(textPage, { x: crop.x, y: crop.y + crop.height, width: crop.height, height: crop.width, rotate: lib.degrees(270) });
   } else {
     sourcePage.drawPage(textPage, { x: crop.x, y: crop.y, width: crop.width, height: crop.height });
   }

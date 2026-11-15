@@ -22,8 +22,8 @@ const scanned = await PDFDocument.create();
 const scanImage = await scanned.embedPng(readFileSync(`${DIR}/ocr-scan.png`));
 const scanPage = scanned.addPage([612, 816]);
 scanPage.drawImage(scanImage, { x: 0, y: 0, width: 612, height: 816 });
-const rotatedScanPage = scanned.addPage([612, 816]);
-rotatedScanPage.drawImage(scanImage, { x: 0, y: 0, width: 612, height: 816 });
+const rotatedScanPage = scanned.addPage([816, 612]);
+rotatedScanPage.drawImage(scanImage, { x: 816, y: 0, width: 612, height: 816, rotate: degrees(90) });
 rotatedScanPage.setRotation(degrees(90));
 writeFileSync(`${DIR}/ocr-scan.pdf`, await scanned.save());
 
