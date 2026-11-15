@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
-import { PDFDocument, PDFName, PDFString, StandardFonts } from "pdf-lib";
+import { PDFDocument, PDFName, PDFString, StandardFonts, TextRenderingMode, setTextRenderingMode } from "pdf-lib";
 import { readPageTexts } from "../shared/pdfText";
 import { run, type OcrDocument, type OcrLanguage, type OcrPdfOptions, type OcrRenderedPage, type OcrRuntime, type OcrWorker } from "./engine";
 import { silentLogger } from "../types";
@@ -22,6 +22,7 @@ async function makeOcrTextPdf(text = "Recognized invoice 91827") {
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const page = doc.addPage([300, 400]);
+  page.pushOperators(setTextRenderingMode(TextRenderingMode.Invisible));
   page.drawText(text, { x: 24, y: 350, size: 12, font });
   return doc.save();
 }
