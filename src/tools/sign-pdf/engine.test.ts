@@ -76,7 +76,10 @@ describe("sign-pdf engine", () => {
     const protectedPdf = await encryptPDF(await makePdf(), "open-sesame", { algorithm: "AES-256" });
     const result = await run([{ name: "protected.pdf", bytes: protectedPdf }], { signers: [typedSigner] }, ctx());
     expect("error" in result).toBe(true);
-    if ("error" in result) expect(result.error.message).toContain("password-protected. Unlock it first");
+    if ("error" in result) {
+      expect(result.error.message).toContain("password-protected");
+      expect(result.error.message).toContain("unlock it first");
+    }
   });
 
   it("enforces one to five signers and verifies page numbers", async () => {
