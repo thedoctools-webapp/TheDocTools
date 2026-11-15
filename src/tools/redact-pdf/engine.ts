@@ -1,6 +1,6 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
-import { buildPattern, findMatches } from "../shared/markText";
+import { buildPattern, indexItems, quadFor } from "../shared/markText";
 import { planScale } from "../shared/renderPages";
 import type { TextItemLike } from "../shared/pdfText";
 
@@ -30,7 +30,7 @@ export interface RedactRenderer {
 
 export const MAX_REDACT_PAGES = 100;
 export const MAX_REDACTION_BOXES = 10_000;
-export const MAX_TOTAL_PIXELS = 60_000_000;
+export const MAX_TOTAL_PIXELS = 32_000_000;
 const MAX_FILE_BYTES = 200 * 1024 * 1024;
 const DEFAULT_DPI = 200;
 
@@ -49,7 +49,8 @@ export function findRedactionBoxes(
   const patterns = usablePatterns(options);
   const boxes: RedactionBox[] = [];
   const seen = new Set<string>();
-  let matches = 0;
+  const seenMatches = new Set<string>();
+  let annotationMatches = 0;
 
   const add = (box: RedactionBox) => {
     if (![box.x, box.y, box.width, box.height].every(Number.isFinite) || box.width <= 0 || box.height <= 0) return false;
@@ -57,20 +58,41 @@ export function findRedactionBoxes(
     if (seen.has(key)) return false;
     seen.add(key);
     boxes.push(box);
-    matches++;
-    return matches > MAX_REDACTION_BOXES;
+    return boxes.length > MAX_REDACTION_BOXES;
   };
 
+  const indexed = indexItems(textItems);
   for (const pattern of patterns) {
-    for (const quads of findMatches(textItems, pattern)) {
-      const xs = quads.flatMap((quad) => [quad[0], quad[2], quad[4], quad[6]]);
-      const ys = quads.flatMap((quad) => [quad[1], quad[3], quad[5], quad[7]]);
-      if (add({
-        x: Math.min(...xs) - 1,
-        y: Math.min(...ys) - 1,
-        width: Math.max(...xs) - Math.min(...xs) + 2,
-        height: Math.max(...ys) - Math.min(...ys) + 2,
-      })) return { boxes, matches, overflow: true };
+    pattern.lastIndex = 0;
+    for (const match of indexed.text.matchAll(pattern)) {
+      if (!match[0]) continue;
+      const start = match.index ?? 0;
+      const matchKey = `${start}:${start + match[0].length}`;
+      if (seenMatches.has(matchKey)) continue;
+      seenMatches.add(matchKey);
+      if (seenMatches.size > MAX_REDACTION_BOXES) return { boxes, matches: seenMatches.size, overflow: true };
+
+      // pdf.js exposes the width of a text run, not exact glyph positions. Redact each
+      // entire run touched by a match, rather than estimating glyph widths and risking
+      // a few sensitive characters remaining visible at an edge.
+      const itemIndexes = new Set<number>();
+      for (let i = start; i < start + match[0].length; i++) {
+        const ref = indexed.map[i];
+        if (ref) itemIndexes.add(ref.item);
+      }
+      for (const itemIndex of itemIndexes) {
+        const item = textItems[itemIndex];
+        const quad = quadFor(item, 0, item.str.length);
+        const quads = [quad];
+        const xs = quads.flatMap((quad) => [quad[0], quad[2], quad[4], quad[6]]);
+        const ys = quads.flatMap((quad) => [quad[1], quad[3], quad[5], quad[7]]);
+        if (add({
+          x: Math.min(...xs) - 1,
+          y: Math.min(...ys) - 1,
+          width: Math.max(...xs) - Math.min(...xs) + 2,
+          height: Math.max(...ys) - Math.min(...ys) + 2,
+        })) return { boxes, matches: seenMatches.size + annotationMatches, overflow: true };
+      }
     }
   }
 
@@ -85,11 +107,12 @@ export function findRedactionBoxes(
     if (!hasMatch(annotation.contents) && !hasMatch(annotation.fieldValue)) continue;
     if (!Array.isArray(annotation.rect) || annotation.rect.length < 4) continue;
     const [x1, y1, x2, y2] = annotation.rect.map(Number);
+    annotationMatches++;
     if (add({ x: Math.min(x1, x2) - 1, y: Math.min(y1, y2) - 1, width: Math.abs(x2 - x1) + 2, height: Math.abs(y2 - y1) + 2 })) {
-      return { boxes, matches, overflow: true };
+      return { boxes, matches: seenMatches.size + annotationMatches, overflow: true };
     }
   }
-  return { boxes, matches, overflow: false };
+  return { boxes, matches: seenMatches.size + annotationMatches, overflow: false };
 }
 
 function outputName(source: string) {
@@ -177,7 +200,7 @@ export async function run(
         bytesOut: data.byteLength,
         itemsIn: 1,
         itemsOut: completedMatches,
-        note: `Removed ${completedMatches} ${completedMatches === 1 ? "match" : "matches"} on ${pagesWithMatches} ${pagesWithMatches === 1 ? "page" : "pages"} | ${effectiveDpi} dpi raster copy`,
+        note: `Removed ${completedMatches} ${completedMatches === 1 ? "match" : "matches"} on ${pagesWithMatches} ${pagesWithMatches === 1 ? "page" : "pages"} | up to ${effectiveDpi} dpi raster copy`,
       },
     };
   } catch (error) {

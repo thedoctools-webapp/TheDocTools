@@ -8,9 +8,9 @@ Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prom
 | --- | --- | --- |
 | Live catalog tools | 355 (27 retired tools redirect to /tools) | `src/lib/toolCategories.ts`, `docs/TOOL_STATUS.md` |
 | Categories | 41 | same |
-| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 57 | `src/tools/registry.ts` |
-| Output-verified by the output audit script | 59 | `scripts/audit-tools-output.mjs` |
-| Still on the old page-per-tool setup | ~298 | catalog minus registry |
+| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 59 | `src/tools/registry.ts` |
+| Output-verified by the output audit script or a recorded output check | 61 | `scripts/audit-tools-output.mjs` and this phase's tool checks |
+| Still on the old page-per-tool setup | ~296 | catalog minus registry |
 | Static status | 354 "real", 1 "partial" (PDF to PDF/A) | static scan only, so "real" means "has processing code", not "verified correct" |
 
 Processing location: every tool runs in the browser. No server-side file processing (privacy rule). Backend is used only for accounts, catalogue, blog, support, billing scaffold and analytics; no file bytes are stored.
@@ -22,7 +22,7 @@ Static scans call almost every old tool "real", but migrating 57 of them found t
 - Fake effect: Protect PDF only tagged metadata; Add Permissions blocked nothing; Bookmark Editor wrote no bookmarks; Underline/Strikethrough wrote new text instead of marking existing words; Booklet only reordered pages.
 - Wrong output: shapes, numbers and crops placed wrongly on turned or pre-cropped pages; phone photos sideways; background painted over the text.
 - Data loss: tools rebuilt files from scratch and dropped forms, links and bookmarks.
-- Unsafe claims: **Redact PDF says "permanently" but leaves the hidden text in the file** (fixed in Phase 1).
+- Unsafe claims: **Redact PDF used to say "permanently" while leaving hidden text in the file** (now rebuilt as picture-only pages; output text removal verified).
 
 So every remaining tool is treated as "Partially Functional" until its engine is rebuilt and tested.
 
@@ -41,8 +41,8 @@ Each phase: tools | libraries | backend needs | tasks | tests | done when | risk
 - Tools: Redact PDF, Sign PDF, Digital Signature Validator, PDF to PDF/A, Edit PDF, Replace Text, Remove Watermark, Remove Background (PDF).
 - Libraries: pdf-lib, pdf.js (already installed). No new dependencies.
 - Backend: none.
-- Tasks: real redaction (matched pages rebuilt as pictures with black boxes, leftovers deleted, form answers, comments, bookmarks and document details checked); honest signature checks (report "signed, not verified" when a certificate chain can't be checked in the browser); PDF/A states clearly it is not a certified conversion.
-- Tests: engine tests prove the hidden text is gone from the saved file, not just covered.
+- Tasks: real redaction (every page rebuilt as a picture with black boxes; original text, forms, comments, bookmarks, layers and document details are not copied); honest signature checks (report "signed, not verified" when a certificate chain can't be checked in the browser); PDF/A states clearly it is not a certified conversion.
+- Tests: Redact PDF engine tests read saved output back and confirm no source text, form values, or document details remain; browser run confirms only the search match is blacked out visually.
 - Done when: no page claims an effect the output doesn't have.
 - Risks: redacted pages lose selectable text (stated on screen). Size: L.
 
@@ -109,5 +109,5 @@ No removed features, no mockups, no success message without a changed and valid 
 ## 7. Progress
 | Phase | Status |
 | --- | --- |
-| 1 | Redact PDF rebuilt; others next |
+| 1 | Redact PDF rebuilt and output-verified; signature checker now reports evidence without claiming validity; 6 listed tools remain |
 | 2-10 | Not started (57 PDF tools already done in earlier rounds) |

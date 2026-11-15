@@ -1,5 +1,9 @@
 # Current roadmap
 
+- [x] Redact PDF rebuilt as picture-only pages; verified downloaded PDF has no searchable source text, form values, or metadata, and the browser render visibly blacks out the selected match.
+- [x] Digital Signature Validator inspects actual signature fields and byte ranges; reports "Signed, not verified" without claiming certificate or cryptographic validation.
+- [ ] Continue Phase 1 audit: Sign PDF, PDF to PDF/A, Edit PDF, Replace Text, Remove Watermark, Remove Background (PDF).
+
 - [x] Reproduce representative tool pages locally, in preview, and on the published site.
 - [x] Harden shared tool-page crash recovery for stale bundles and route navigation.
 - [x] Repair the OCR PDF route crash caused by its browser-library import.

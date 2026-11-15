@@ -74,7 +74,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/bulk-pdf-compression": { title: "Bulk PDF Compression - Compress Multiple PDFs", description: "Compress multiple PDF files at once and download as ZIP. Free online." },
   "/pdf-bookmark-editor": { title: "PDF Bookmark Editor - Add Bookmarks to PDF", description: "Add, edit, and manage bookmarks in your PDF documents. Free online." },
   "/add-pdf-permissions": { title: "Add PDF Permissions - Restrict PDF Access", description: "Set print, copy, and edit restrictions on PDF files. Free online." },
-  "/digital-signature-validator": { title: "Digital Signature Validator - Verify PDF Signatures", description: "Detect and inspect digital signature fields in PDF documents. Free online." },
+  "/digital-signature-validator": { title: "Digital Signature Validator | Inspect PDF Signature Fields", description: "Inspect PDF signature fields and identify saved signature data. Certificate chains and cryptographic validity are not checked." },
   "/word-to-jpg": { title: "Word to JPG - Convert DOCX to JPG Online", description: "Convert Word documents to JPG images. Free online converter." },
   "/word-to-png": { title: "Word to PNG - Convert DOCX to PNG Online", description: "Convert Word documents to PNG images. Free online converter." },
   "/word-splitter": { title: "Word Splitter - Split DOCX by Headings", description: "Split Word documents into sections by headings. Free online tool." },

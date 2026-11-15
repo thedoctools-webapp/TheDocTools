@@ -119,7 +119,7 @@ export const categories: ToolCategory[] = [
       { title: "Add PDF Permissions", description: "Set print, copy, and edit restrictions", icon: ShieldCheck, colorClass: "bg-role-security", href: "/add-pdf-permissions", tags: ["permissions", "restrict", "print", "copy", "pdf"], isNew: true },
       { title: "Remove Restrictions", description: "Remove editing and printing restrictions", icon: Unlock, colorClass: "bg-role-security", href: "/remove-pdf-restrictions", tags: ["remove", "restrictions", "unlock", "pdf"], isNew: true },
       { title: "Secure Sharing", description: "Prepare PDF for secure sharing", icon: Shield, colorClass: "bg-role-security", href: "/secure-pdf-sharing", tags: ["secure", "sharing", "privacy", "pdf"], isNew: true },
-      { title: "Digital Signature Validator", description: "Verify digital signatures in PDFs", icon: BadgeCheck, colorClass: "bg-role-security", href: "/digital-signature-validator", tags: ["signature", "verify", "validate", "digital", "pdf"], isNew: true },
+      { title: "Digital Signature Validator", description: "Inspect digital signature fields | cryptographic validity is not checked", icon: BadgeCheck, colorClass: "bg-role-security", href: "/digital-signature-validator", tags: ["signature", "inspect", "validate", "digital", "pdf"], isNew: true },
     ],
   },
   {

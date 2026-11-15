@@ -127,7 +127,6 @@ const ReplaceTextPdf = lazy(() => import("./pages/ReplaceTextPdf"));
 const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 const BulkPdfCompression = lazy(() => import("./pages/BulkPdfCompression"));
-const DigitalSignatureValidator = lazy(() => import("./pages/DigitalSignatureValidator"));
 // Image Tools
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
 const ImageResizer = lazy(() => import("./pages/ImageResizer"));
@@ -699,7 +698,6 @@ const App = () => (
               <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
               <Route path="/bulk-pdf-compression" element={<BulkPdfCompression />} />
-              <Route path="/digital-signature-validator" element={<DigitalSignatureValidator />} />
               {/* Image Tools */}
               <Route path="/image-converter" element={<ImageConverter />} />
               <Route path="/image-resizer" element={<ImageResizer />} />

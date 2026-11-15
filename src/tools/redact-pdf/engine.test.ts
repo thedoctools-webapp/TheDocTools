@@ -56,7 +56,9 @@ describe("redact-pdf engine", () => {
     ], options);
     expect(found.matches).toBe(3);
     expect(found.overflow).toBe(false);
-    expect(found.boxes).toHaveLength(3);
+    expect(found.boxes).toHaveLength(4);
+    expect(found.boxes[0].x).toBeLessThanOrEqual(10);
+    expect(found.boxes[0].width).toBeGreaterThan(20);
   });
 
   it("saves a new picture-only PDF with no original text, form values, or document details", async () => {
