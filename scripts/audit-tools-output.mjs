@@ -135,20 +135,13 @@ const SPECS = [
   { slug: "scan-to-pdf", files: [PNG], clicks: [/^convert \d+ scans? to pdf$/i, /^convert to pdf$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
 
-  { slug: "sign-pdf", files: [PDF], clicks: [],
+  { slug: "sign-pdf", files: [PDF], clicks: [/^add signature marks$/i],
     steps: async (page) => {
-      await page.getByLabel("Signer 1 name").fill("Test Signer");
-      await page.getByRole("button", { name: "Start signing" }).click();
-      const pad = page.getByLabel("Signature drawing area");
-      await pad.scrollIntoViewIfNeeded();
-      const box = await pad.boundingBox();
-      await page.mouse.move(box.x + 20, box.y + box.height / 2);
-      await page.mouse.down();
-      for (let i = 1; i <= 8; i++) await page.mouse.move(box.x + 20 + i * 12, box.y + box.height / 2 + (i % 2 ? -14 : 14));
-      await page.mouse.up();
-      await page.getByRole("button", { name: "Finish and create PDF" }).click();
+      await page.getByLabel("Name on signing record").fill("Test Signer");
+      await page.getByRole("group", { name: "Signature style for signer 1" }).getByRole("button", { name: "Type signature" }).click();
+      await page.getByLabel("Typed signature").fill("Test Signature");
     },
-    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 4, `expected 3 pages + summary, got ${p}`); return `${p} pages signed`; } },
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 4, `expected 3 pages + disclosure, got ${p}`); const doc = await PDFDocument.load(b); assert(doc.getPageCount() === 4, "missing disclosure page"); return `${p} pages | visible marks, not cryptographically signed`; } },
 
   // -------- images --------
   { slug: "image-converter", files: [PNG], clicks: [/convert/i],

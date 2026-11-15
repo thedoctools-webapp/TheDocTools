@@ -61,6 +61,7 @@ import pdfToPng from "./pdf-to-png/tool.config";
 import pdfThumbnailGenerator from "./pdf-thumbnail-generator/tool.config";
 import redactPdf from "./redact-pdf/tool.config";
 import digitalSignatureValidator from "./digital-signature-validator/tool.config";
+import signPdf from "./sign-pdf/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -125,6 +126,7 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: pdfThumbnailGenerator, load: () => import("./pdf-thumbnail-generator/Tool") },
   { config: redactPdf, load: () => import("./redact-pdf/Tool") },
   { config: digitalSignatureValidator, load: () => import("./digital-signature-validator/Tool") },
+  { config: signPdf, load: () => import("./sign-pdf/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

@@ -113,7 +113,7 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "Unlock PDF", description: "Remove the password from a PDF you can open", icon: Unlock, colorClass: "bg-role-security", href: "/unlock-pdf", tags: ["unlock", "password", "remove", "pdf"] },
       { title: "Protect PDF", description: "Lock your PDFs with a password using AES-256", icon: Lock, colorClass: "bg-role-security", href: "/protect-pdf", tags: ["protect", "encrypt", "password", "secure", "pdf"] },
-      { title: "Sign PDF", description: "Draw your signature on a PDF", icon: PenTool, colorClass: "bg-role-security", href: "/sign-pdf", tags: ["sign", "signature", "pdf"] },
+      { title: "Sign PDF", description: "Add visible signature marks | no cryptographic signing", icon: PenTool, colorClass: "bg-role-security", href: "/sign-pdf", tags: ["sign", "signature", "pdf", "typed", "drawn"] },
       { title: "Redact PDF", description: "Remove matched text and rebuild the PDF as page pictures", icon: EyeOff, colorClass: "bg-role-security", href: "/redact-pdf", tags: ["redact", "blackout", "remove text", "sensitive", "pdf"] },
       { title: "Compare PDF", description: "Find every word that changed between two PDFs", icon: GitCompare, colorClass: "bg-role-security", href: "/compare-pdf", tags: ["compare", "diff", "side", "pdf"] },
       { title: "Add PDF Permissions", description: "Set print, copy, and edit restrictions", icon: ShieldCheck, colorClass: "bg-role-security", href: "/add-pdf-permissions", tags: ["permissions", "restrict", "print", "copy", "pdf"], isNew: true },

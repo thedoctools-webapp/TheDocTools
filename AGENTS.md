@@ -11,3 +11,4 @@
 - ToolShell sends invalid_input errors back to the options panel instead of re-running | wrong passwords or ranges need the user to change a setting first.
 - Engines read PDF text only via src/tools/shared/pdfText (legacy pdf.js in Node; in non-PROD browsers the worker runs on the page) | the editor preview server cannot start the pdf.js worker file.
 - Redact PDF creates a new raster-only document and never copies source PDF objects | visual cover-up alone leaves recoverable content and is not safe redaction.
+- Sign PDF adds visible marks only, discloses that cryptographic signing and identity checks are absent, and refuses edits to certified or signed PDFs | avoid invalidating existing signatures or misrepresenting trust.

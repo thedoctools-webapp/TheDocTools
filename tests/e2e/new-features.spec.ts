@@ -1,6 +1,7 @@
 // Multi-signer e-sign, shared Cancel button and Image Upscaler output checks.
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { PDFDocument } from "pdf-lib";
+import { readPageTexts } from "../../src/tools/shared/pdfText";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
@@ -15,36 +16,34 @@ async function threePagePdf() {
   return p;
 }
 
-async function drawSignature(page: Page) {
-  const pad = page.getByLabel("Signature drawing area");
-  await pad.scrollIntoViewIfNeeded();
-  const box = (await pad.boundingBox())!;
-  await page.mouse.move(box.x + 20, box.y + 40);
-  await page.mouse.down();
-  for (let i = 0; i < 8; i++) await page.mouse.move(box.x + 30 + i * 25, box.y + 50 + (i % 3) * 15);
-  await page.mouse.up();
-}
-
 for (const viewport of [{ width: 390, height: 900 }, { width: 1280, height: 900 }]) {
-  test(`two signers sign a 3-page PDF (${viewport.width}px)`, async ({ page }) => {
+  test(`two people add disclosed signature marks to a 3-page PDF (${viewport.width}px)`, async ({ page }) => {
     await page.setViewportSize(viewport);
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/sign-pdf");
-    await page.setInputFiles("input[type=file]", await threePagePdf());
-    await page.getByLabel("Signer 1 name").fill("Ana Smith");
+    await page.getByLabel("Choose files for Sign PDF").setInputFiles(await threePagePdf());
+    await page.getByLabel("Name on signing record").nth(0).fill("Ana Smith");
+    await page.getByRole("group", { name: "Signature style for signer 1" }).getByRole("button", { name: "Type signature" }).click();
+    await page.getByLabel("Typed signature").nth(0).fill("Ana S.");
+    await page.getByLabel("Page").nth(0).selectOption("2");
     await page.getByRole("button", { name: "Add signer" }).click();
-    await page.getByLabel("Signer 2 name").fill("Bob Lee");
-    await page.getByRole("button", { name: "Start signing" }).click();
-    await drawSignature(page);
-    await page.getByRole("button", { name: "Sign and pass to next" }).click();
-    await drawSignature(page);
-    await page.getByRole("button", { name: "Finish and create PDF" }).click();
+    await page.getByLabel("Name on signing record").nth(1).fill("Bob Lee");
+    await page.getByRole("group", { name: "Signature style for signer 2" }).getByRole("button", { name: "Type signature" }).click();
+    await page.getByLabel("Typed signature").nth(1).fill("Bob L.");
+    await page.getByRole("button", { name: "Add signature marks" }).click();
+    await expect(page.getByText(/not cryptographically signed/)).toBeVisible();
     const dl = page.waitForEvent("download");
-    await page.getByRole("button", { name: "Download" }).first().click();
+    await page.getByRole("link", { name: /Download signed_esign-3p\.pdf/ }).click();
     const file = await (await dl).path();
-    const out = await PDFDocument.load(fs.readFileSync(file!));
-    expect(out.getPageCount()).toBe(4); // 3 pages + signing summary
+    if (!file) throw new Error("The signed PDF was not downloaded.");
+    const bytes = new Uint8Array(fs.readFileSync(file));
+    const out = await PDFDocument.load(bytes);
+    expect(out.getPageCount()).toBe(4); // 3 source pages + disclosure page
+    const text = (await readPageTexts(bytes)).join(" ");
+    expect(text).toContain("Ana S.");
+    expect(text).toContain("Bob L.");
+    expect(text).toContain("not cryptographic digital signatures");
     expect(errors).toEqual([]);
   });
 }

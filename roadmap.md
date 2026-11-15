@@ -2,7 +2,8 @@
 
 - [x] Redact PDF rebuilt as picture-only pages; verified downloaded PDF has no searchable source text, form values, or metadata, and the browser render visibly blacks out the selected match.
 - [x] Digital Signature Validator inspects actual signature fields and byte ranges; reports "Signed, not verified" without claiming certificate or cryptographic validation.
-- [ ] Continue Phase 1 audit: Sign PDF, PDF to PDF/A, Edit PDF, Replace Text, Remove Watermark, Remove Background (PDF).
+- [x] Sign PDF migrated to the shared tool setup: adds disclosed visible marks only, confirms source page selections, blocks password-protected inputs, and preserves existing signature/certification data by refusing edits.
+- [ ] Continue Phase 1 audit: PDF to PDF/A, Edit PDF, Replace Text, Remove Watermark, Remove Background (PDF).
 
 - [x] Reproduce representative tool pages locally, in preview, and on the published site.
 - [x] Harden shared tool-page crash recovery for stale bundles and route navigation.
@@ -98,7 +99,7 @@
 - [x] New tools (waves A-C)
 
 - [x] New tools waves A-C: all exist; Image Upscaler added (/image-upscaler), tested
-- [x] E-sign with multiple signers (Sign PDF, up to 5, summary page + SHA-256), tested
+- [x] Sign PDF visible marks with up to 5 people, disclosed record page + SHA-256 source reference, tested | not cryptographic e-signing
 - [x] Trust/speed: shared Cancel button (all tools using the progress screen), size limits already enforced at upload; heavy engines already lazy per page
 - [x] 2FA hardening: fresh code before recovery codes, 5/hour recovery limit, 30-day device expiry, sign out everywhere
 - [x] Estimated time-left hint on tool progress screens

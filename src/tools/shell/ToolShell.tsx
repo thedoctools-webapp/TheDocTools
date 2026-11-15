@@ -296,9 +296,9 @@ export default function ToolShell<O>({
             {result.report ? (
               <ReportTable report={result.report} note={result.stats.note} />
             ) : (
-              <dl className="grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">Before</dt><dd className="font-medium text-foreground">{result.stats.itemsIn} file(s), {fmt(result.stats.bytesIn)}</dd></div>
-                <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">After</dt><dd className="font-medium text-foreground">1 file{result.stats.note ? `, ${result.stats.note}` : ""}, {fmt(result.stats.bytesOut)}</dd></div>
+              <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+                <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">Before</dt><dd className="break-words font-medium text-foreground">{result.stats.itemsIn} file(s), {fmt(result.stats.bytesIn)}</dd></div>
+                <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">After</dt><dd className="break-words font-medium text-foreground">1 file{result.stats.note ? `, ${result.stats.note}` : ""}, {fmt(result.stats.bytesOut)}</dd></div>
               </dl>
             )}
             <div className="flex flex-wrap gap-3">

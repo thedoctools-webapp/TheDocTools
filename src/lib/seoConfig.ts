@@ -26,7 +26,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/extract-pages": { title: "Extract PDF Pages – Pull Pages from PDF", description: "Extract specific pages from a PDF file into a new document. Free online." },
   "/add-page-numbers": { title: "Add Page Numbers to PDF Online Free", description: "Automatically add page numbers to your PDF documents. Customize position and format." },
   "/crop-pdf": { title: "Crop PDF – Trim PDF Pages Online", description: "Trim margins and white space from PDF pages, right in your browser. Free, and files are never uploaded." },
-  "/sign-pdf": { title: "Sign PDF – Add Signature to PDF Online", description: "Sign PDF documents online with drawn or typed signatures. Free e-sign tool." },
+  "/sign-pdf": { title: "Sign PDF | Add Visible Signature Marks", description: "Add drawn or typed signature marks to a PDF in your browser. This tool does not create cryptographic signatures or verify signer identity." },
   "/redact-pdf": { title: "Redact PDF – Remove Sensitive Text Permanently", description: "Remove matched text and rebuild every PDF page as an image, with files processed privately in your browser." },
   "/optimize-pdf": { title: "Optimize PDF – Reduce PDF Size for Web", description: "Optimize PDF files for web publishing. Reduce file size while maintaining quality." },
   "/repair-pdf": { title: "Repair PDF – Fix Corrupted PDF Files", description: "Repair damaged or corrupted PDF files online. Free PDF repair tool." },
