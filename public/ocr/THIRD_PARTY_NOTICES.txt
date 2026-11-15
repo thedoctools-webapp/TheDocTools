@@ -1,0 +1,17 @@
+DocTools OCR runtime notices
+
+Tesseract.js browser worker
+- Package: tesseract.js 7.0.0
+- License: Apache License 2.0
+- Full license: LICENSE_TESSERACT_JS.txt
+
+Tesseract.js WebAssembly core
+- Package: tesseract.js-core 7.0.0
+- License: Apache License 2.0
+- Full license: LICENSE_TESSERACT_CORE.txt
+
+OCR language models
+- Packages: @tesseract.js-data/{eng,fra,deu,spa,ita,por,ara,chi_sim,jpn,kor} 1.0.0
+- License: MIT (each package declares MIT)
+- Upstream: https://github.com/naptha/tessdata
+- Compressed best_int model data is stored in lang/4.0.0_best_int/ and loaded only when a language is selected.
