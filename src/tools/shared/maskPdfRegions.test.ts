@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { PDFDocument, degrees } from "pdf-lib";
+import { PDFDocument, PDFName, PDFString, degrees } from "pdf-lib";
 import { encodePng } from "../extract-images-pdf/png";
 import { readPageTexts } from "./pdfText";
 import { runMaskPdfRegions } from "./maskPdfRegions";
@@ -16,6 +16,23 @@ async function makePdf() {
   page.setCropBox(50, 60, 200, 100);
   page.setRotation(degrees(90));
   return doc.save();
+}
+
+async function makeSignedPdf() {
+  const doc = await PDFDocument.create();
+  doc.addPage([300, 400]);
+  const signature = doc.context.register(doc.context.obj({ Type: PDFName.of("Sig"), Contents: PDFString.of("existing signature bytes") }));
+  doc.catalog.getOrCreateAcroForm().addField(doc.context.register(doc.context.obj({ FT: PDFName.of("Sig"), T: PDFString.of("Existing"), V: signature })));
+  return doc.save({ useObjectStreams: false });
+}
+
+async function makeCertifiedPdf() {
+  const doc = await PDFDocument.create();
+  doc.addPage([300, 400]);
+  const signature = doc.context.register(doc.context.obj({ Type: PDFName.of("Sig"), Contents: PDFString.of("certification bytes") }));
+  const permissions = doc.context.register(doc.context.obj({ DocMDP: signature }));
+  doc.catalog.set(PDFName.of("Perms"), permissions);
+  return doc.save({ useObjectStreams: false });
 }
 
 function renderer(pages: RedactPage[], state: { masks: string[]; boxes: { x: number; y: number; width: number; height: number }[][] }): RedactRenderer {
@@ -55,6 +72,26 @@ describe("shared PDF region masking", () => {
     const outside = await runMaskPdfRegions(file, { regions: [{ page: 1, x: 90, y: 0, width: 20, height: 10 }] }, ctx(), pdfRenderer);
     if (!("error" in outside)) throw new Error("expected bounds failure");
     expect(outside.error.message).toContain("visible bounds");
+  });
+
+  it("refuses to flatten a PDF that already has saved signature data", async () => {
+    const state = { masks: [] as string[], boxes: [] as { x: number; y: number; width: number; height: number }[][] };
+    const page: RedactPage = { widthPt: 300, heightPt: 400, textItems: [], annotations: [], render: async () => png };
+    const result = await runMaskPdfRegions([{ name: "signed.pdf", bytes: await makeSignedPdf() }], { regions: [{ page: 1, x: 0, y: 0, width: 20, height: 20 }] }, ctx(), renderer([page], state));
+    if (!("error" in result)) throw new Error("expected signed PDF refusal");
+    expect(result.error.code).toBe("invalid_input");
+    expect(result.error.message).toContain("already contains signature data");
+    expect(state.masks).toEqual([]);
+  });
+
+  it("refuses to flatten a certified PDF", async () => {
+    const state = { masks: [] as string[], boxes: [] as { x: number; y: number; width: number; height: number }[][] };
+    const page: RedactPage = { widthPt: 300, heightPt: 400, textItems: [], annotations: [], render: async () => png };
+    const result = await runMaskPdfRegions([{ name: "certified.pdf", bytes: await makeCertifiedPdf() }], { regions: [{ page: 1, x: 0, y: 0, width: 20, height: 20 }] }, ctx(), renderer([page], state));
+    if (!("error" in result)) throw new Error("expected certified PDF refusal");
+    expect(result.error.code).toBe("invalid_input");
+    expect(result.error.message).toContain("already contains signature data");
+    expect(state.masks).toEqual([]);
   });
 
   it("honours cancellation before opening the PDF", async () => {

@@ -1,14 +1,14 @@
 import type { ToolConfig } from "../types";
 
 const config: ToolConfig = {
-  name: "Cover Watermark Areas in PDF",
+  name: "Remove Watermark",
   slug: "remove-watermark-pdf",
   category: "Edit PDF",
-  description: "Cover selected visible watermark areas with white and flatten PDF pages",
+  description: "Manually cover selected visible watermark areas with white and flatten PDF pages",
   tier: "free",
   keywords: ["pdf", "watermark", "cover", "mask", "flatten", "white region"],
   faq: [
-    { q: "Does this automatically detect or remove watermarks?", a: "No. Select regions manually. White covers visible content only; everything outside them remains." },
+    { q: "Does this automatically detect or remove watermarks?", a: "No. Select visible regions manually. White covers only those selected areas; content outside them is kept." },
     { q: "Will the output remain searchable?", a: "No. Every page is rebuilt as an image, so page text and elements are no longer selectable or searchable." },
     { q: "Can I use this on a signed PDF?", a: "No. PDFs with saved signature or certification data are not modified." },
     { q: "Are my files uploaded?", a: "No. The PDF is processed in your browser and never leaves your device." },
