@@ -112,7 +112,6 @@ const ExcelToPdf = lazy(() => import("./pages/ExcelToPdf"));
 const HtmlToPdf = lazy(() => import("./pages/HtmlToPdf"));
 const PdfToPpt = lazy(() => import("./pages/PdfToPpt"));
 const PdfToExcel = lazy(() => import("./pages/PdfToExcel"));
-const ScanToPdf = lazy(() => import("./pages/ScanToPdf"));
 // Advanced PDF
 const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 // New PDF tools
@@ -672,7 +671,6 @@ const App = () => (
               <Route path="/html-to-pdf" element={<HtmlToPdf />} />
               <Route path="/pdf-to-ppt" element={<PdfToPpt />} />
               <Route path="/pdf-to-excel" element={<PdfToExcel />} />
-              <Route path="/scan-to-pdf" element={<ScanToPdf />} />
               {/* Advanced PDF */}
               <Route path="/annotate-pdf" element={<AnnotatePdf />} />
               {/* New PDF Tools */}

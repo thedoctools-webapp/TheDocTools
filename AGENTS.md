@@ -4,6 +4,7 @@
 - Batch-capable tools expose a pure per-file transform and render BatchModeTabs + BatchRunner | one queue/ZIP implementation for every multi-file tool.
 - Tool cancel flows through src/lib/toolCancel (useToolRun opens the signal, ProcessingView shows Cancel, runBatch stops between files) | one cancel path for every tool.
 - New and migrated tools live in src/tools/<slug>/ (tool.config.ts data, pure engine.ts with run(input, options, ctx), Tool.tsx on src/tools/shell/ToolShell, engine.test.ts) and are listed once in src/tools/registry.ts, which feeds routes, preload, menu, search, sitemap and QA data | one build pattern and Node-testable engines.
+- ToolShell can expose an optional tool-owned input header for capture or import controls | specialized intake stays in the shared accessible file, processing, and result flow.
 - Multi-file tools on src/tools set input.batch: the engine handles one file and ToolShell runs it per file and packs a ZIP | engines stay single-file and simple to test.
 - PDF encryption and decryption use @pdfsmaller/pdf-encrypt and @pdfsmaller/pdf-decrypt (AES-256/RC4 on pdf-lib), loaded only inside engines | real locking stays in the browser without a heavy WASM build.
 - Page-placement tools take user input as the viewer sees the page and convert via src/tools/shared/pageGeometry (crop box + /Rotate) | turned and pre-cropped pages behave the same as plain ones.

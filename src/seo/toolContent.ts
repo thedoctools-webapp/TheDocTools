@@ -168,6 +168,7 @@ const detectShape = (tool: ToolDef, category: string): Shape => {
 
 /** Input noun used across the copy ("your PDF files", "your text", ...). */
 const inputNoun = (tool: ToolDef, shape: Shape) => {
+  if (tool.href === "/scan-to-pdf") return "your scan pages";
   if (shape.input) return `your ${shape.input} file`;
   if (shape.isCalculator) return "your figures";
   if (shape.isGenerator) return "your settings";
@@ -212,6 +213,14 @@ const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
 };
 
 const buildSteps = (tool: ToolDef, shape: Shape, seed: number): ToolStep[] => {
+  if (tool.href === "/scan-to-pdf") {
+    return [
+      { title: "Capture pages or choose photos", text: "Use your device camera or select JPG and PNG document photos." },
+      { title: "Arrange the pages", text: "Add pages in order and move or remove any selected photo before creating the PDF." },
+      { title: "Create the PDF", text: "The images are combined into one PDF on your device; OCR PDF can add searchable text afterward." },
+      { title: "Download the result", text: "Save the image-backed PDF directly to your device." },
+    ];
+  }
   const noun = inputNoun(tool, shape);
   const first = shape.fileBased
     ? { title: `Add ${noun}`, text: `Drag ${noun} onto the drop zone or pick it from your device.` }
@@ -283,6 +292,9 @@ const buildPersonas = (tool: ToolDef, shape: Shape, category: string, seed: numb
   }));
 
 const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
+  if (tool.href === "/scan-to-pdf") {
+    return "Scan to PDF turns each camera capture or selected JPG or PNG photo into a page in a new PDF, using the photo's orientation information when available. The original photos are not changed. The PDF is assembled locally in your browser; use OCR PDF afterward if you need selectable or searchable text.";
+  }
   if (shape.isConverter && shape.input && shape.output) {
     return `${tool.title} reads the ${shape.input} structure in your browser, decodes its content into an in-memory representation, then re-encodes that data as ${shape.output}. Both the decode and encode steps of ${tool.title} run on your device, so nothing is transmitted and accuracy never depends on network conditions.`;
   }
@@ -325,6 +337,17 @@ const buildFaqs = (tool: ToolDef, shape: Shape, seed: number): ToolFaq[] => {
       a: `No installation is needed. ${name} runs in Chrome, Edge, Firefox and Safari, on desktop and on mobile, with no extension or plugin.`,
     },
   ];
+  if (tool.href === "/scan-to-pdf") {
+    faqs.splice(0, faqs.length,
+      { q: "Can I capture pages with my camera?", a: "Yes. Open the live camera to capture pages one at a time, or use your device's photo picker. Camera permission is required for live capture." },
+      { q: "Can I use photos I already have?", a: "Yes. Select JPG or PNG photos, then add more pages, change their order, or remove a page before making the PDF." },
+      { q: "Will the PDF have searchable text?", a: "This tool creates image-backed PDF pages. Run OCR PDF afterward to add a searchable text layer." },
+      { q: "How many photos can I add?", a: "Add up to 200 photos. Each JPG or PNG file can be up to 50 MB." },
+      { q: "Are my photos uploaded?", a: "No. Camera captures and selected photos are combined in your browser and are never uploaded." },
+      { q: "Are phone photos turned upright?", a: "Yes. Sideways photos with orientation information are displayed upright in the PDF." },
+    );
+    return faqs;
+  }
   if (shape.isConverter && shape.input && shape.output) {
     faqs.push({
       q: `Will ${name} keep the original quality?`,

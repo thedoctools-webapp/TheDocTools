@@ -58,14 +58,14 @@ export const WORKFLOWS: Workflow[] = [
     name: "Turn a scan into a searchable PDF",
     h1: "Turn a scan into a searchable PDF",
     answer:
-      "To turn a scan into a searchable PDF, run OCR on the scanned document to add a hidden text layer, then compress the result so it stays lightweight while remaining searchable in any PDF viewer.",
-    description: "Run OCR on a scanned PDF and compress it in your browser to produce a searchable, shareable document.",
+      "Capture document pages or choose photos to create a PDF, then run OCR to add a hidden text layer. Avoid image-based compression afterward because it removes searchable text.",
+    description: "Create a PDF from camera captures or photos, then add searchable text with OCR in your browser.",
     steps: [
-      { toolId: "ocr-pdf", purpose: "Recognize text in the scanned pages." },
-      { toolId: "compress-pdf", purpose: "Shrink the OCR'd PDF for easy sharing." },
+      { toolId: "scan-to-pdf", purpose: "Capture document pages or combine photos into a PDF." },
+      { toolId: "ocr-pdf", purpose: "Recognize text while preserving the original page images." },
     ],
     audience: ["students", "researchers", "legal"],
-    updatedAt: "2026-07-09",
+    updatedAt: "2026-11-15",
     indexable: true,
   },
   {

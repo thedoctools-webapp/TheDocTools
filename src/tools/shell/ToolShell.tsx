@@ -21,6 +21,8 @@ export interface ToolShellProps<O> {
   /** Lazy engine loader, so heavy libraries load only when the user runs the tool. */
   loadEngine: () => Promise<{ run: (input: FileInput[], options: O, ctx: EngineContext) => Promise<EngineResult> }>;
   defaultOptions: O;
+  /** Optional tool-specific capture or import controls above the shared file picker. */
+  renderInputHeader?: (files: File[], addFiles: (list: FileList | File[]) => void) => ReactNode;
   renderOptions?: (options: O, setOptions: (o: O) => void, files: File[]) => ReactNode;
   actionLabel?: (count: number) => string;
   reorderable?: boolean;
@@ -73,7 +75,7 @@ function ReportTable({ report, note }: { report: ToolReport; note?: string }) {
 }
 
 export default function ToolShell<O>({
-  config, icon, colorClass = "bg-role-document", loadEngine, defaultOptions, renderOptions, actionLabel, reorderable = true,
+  config, icon, colorClass = "bg-role-document", loadEngine, defaultOptions, renderInputHeader, renderOptions, actionLabel, reorderable = true,
 }: ToolShellProps<O>) {
   const [files, setFiles] = useState<File[]>([]);
   const [options, setOptions] = useState<O>(defaultOptions);
@@ -222,6 +224,7 @@ export default function ToolShell<O>({
         {stage === "input" && (
           <section aria-labelledby="ts-input" className="space-y-4">
             <h2 id="ts-input" className="sr-only">Add files</h2>
+            {renderInputHeader?.(files, addFiles)}
             <div
               role="button" tabIndex={0} aria-describedby={hintId}
               onClick={() => inputRef.current?.click()}

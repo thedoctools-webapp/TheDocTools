@@ -40,7 +40,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/pdf-to-excel": { title: "PDF to Excel – Convert PDF to Spreadsheet", description: "Extract tables from PDF into Excel spreadsheets. Free online converter." },
   "/edit-pdf": { title: "Edit PDF | Add Text Annotations", description: "Add positioned text annotations to PDF pages in your browser. Existing page text is not replaced." },
   "/compare-pdf": { title: "Compare PDF | Find Differences Between Two PDFs", description: "Compare two PDF versions word by word and list every change with page numbers. Free, runs in your browser." },
-  "/scan-to-pdf": { title: "Scan to PDF – Convert Scans to PDF", description: "Convert scanned images and documents to searchable PDF files. Free online." },
+  "/scan-to-pdf": { title: "Scan to PDF – Capture Document Pages", description: "Capture document pages with your camera or combine photos into an image-backed PDF in your browser. Use OCR PDF to add searchable text." },
   "/image-converter": { title: "Image Converter – Convert Images Online Free", description: "Convert between image formats: JPG, PNG, WEBP, GIF, and more. Free online." },
   "/image-resizer": { title: "Image Resizer – Resize Images Online Free", description: "Resize images to any dimension. Free online image resizer with quality control." },
   "/image-upscaler": { title: "Image Upscaler - Enlarge Images Online Free", description: "Upscale images 2x, 3x or 4x in your browser with smoothing and sharpening. Private and free." },
