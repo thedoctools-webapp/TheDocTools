@@ -15,6 +15,7 @@
 - [x] Reproduce representative tool pages locally, in preview, and on the published site.
 - [x] Harden shared tool-page crash recovery for stale bundles and route navigation.
 - [x] Repair the OCR PDF route crash caused by its browser-library import.
+- [x] Standardize PDF.js access through the shared loader; verified local preview worker handling and real PDF-to-Word, PDF-to-Excel, page-extraction, merge, numbering, and annotation downloads.
 - [x] Complete a reliable catalog-wide runtime smoke check (381 routes); all tool routes render after excluding non-fatal backend/font notices.
 - [x] Background warnings: ref warnings are editor-preview only (absent on live site); removed ignored frame-ancestors from page meta (still enforced via server headers)
 - [ ] Finish the reviewed backend cleanup: remove unused services/tables/files and consolidate admin pages.

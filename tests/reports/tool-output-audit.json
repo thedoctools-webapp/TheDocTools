@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-17T17:53:35.550Z",
+  "generatedAt": "2026-11-17T18:02:07.645Z",
   "viewport": "mixed",
-  "total": 76,
-  "passed": 54,
+  "total": 80,
+  "passed": 61,
   "results": [
     {
       "slug": "add-header-footer",
@@ -102,11 +102,19 @@
     },
     {
       "slug": "extract-pages",
-      "status": "fail",
-      "detail": "for: Timeout 45000ms exceeded.",
-      "file": "",
+      "status": "pass",
+      "detail": "1 page",
+      "file": "extracted_sample.pdf (950B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "extract-pages",
+      "status": "pass",
+      "detail": "1 page",
+      "file": "extracted_sample.pdf (950B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "flatten-pdf",
@@ -376,6 +384,14 @@
       "viewport": "desktop"
     },
     {
+      "slug": "pdf-to-excel",
+      "status": "pass",
+      "detail": "8 rows",
+      "file": "sample.csv (249B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "pdf-to-jpg",
       "status": "fail",
       "detail": "no file was downloaded",
@@ -393,13 +409,10 @@
     },
     {
       "slug": "pdf-to-ppt",
-      "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
-      "file": "",
-      "errors": [
-        "Cannot set properties of undefined (setting 'workerSrc')",
-        "Cannot set properties of undefined (setting 'workerSrc')"
-      ],
+      "status": "pass",
+      "detail": "262948B",
+      "file": "sample.ppt (262948B)",
+      "errors": [],
       "viewport": "desktop"
     },
     {
@@ -409,6 +422,14 @@
       "file": "sample.doc (678B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-to-word",
+      "status": "pass",
+      "detail": "678 chars, text found",
+      "file": "sample.doc (678B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "png-compressor",
@@ -464,12 +485,9 @@
     {
       "slug": "remove-pages",
       "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
+      "detail": "no file was downloaded",
       "file": "",
-      "errors": [
-        "Cannot set properties of undefined (setting 'workerSrc')",
-        "Cannot set properties of undefined (setting 'workerSrc')"
-      ],
+      "errors": [],
       "viewport": "desktop"
     },
     {
@@ -579,14 +597,19 @@
     },
     {
       "slug": "split-pdf",
-      "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
-      "file": "",
-      "errors": [
-        "Cannot set properties of undefined (setting 'workerSrc')",
-        "Cannot set properties of undefined (setting 'workerSrc')"
-      ],
+      "status": "pass",
+      "detail": "zip of 3 PDFs",
+      "file": "split-pdf.zip (3161B)",
+      "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "split-pdf",
+      "status": "pass",
+      "detail": "zip of 3 PDFs",
+      "file": "split-pdf.zip (3159B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "svg-to-jpg",

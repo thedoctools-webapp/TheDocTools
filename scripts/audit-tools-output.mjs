@@ -29,7 +29,6 @@ const BASE = flag("base", "http://localhost:8080");
 const MOBILE = has("mobile");
 const WORKERS = Number(flag("workers", 3));
 const SETTLE = Number(flag("settle", 60_000));
-const UPLOAD_SETTLE = Number(flag("upload-settle", 3000));
 
 const FIX = (n) => path.resolve("tests/fixtures", n);
 const PDF = FIX("sample.pdf"); // 3 pages, 595x842, real text
@@ -120,7 +119,7 @@ const SPECS = [
       await picker.getByRole("button", { name: "Page 1", exact: true }).waitFor({ state: "visible", timeout: 20_000 });
       await picker.getByRole("button", { name: "Page 1", exact: true }).click();
       await page.getByRole("button", { name: "Extract picked pages", exact: true }).waitFor({ state: "visible", timeout: 10_000 });
-    }, clicks: [/^extract picked pages$/i], resultAction: /^Download$/i,
+    }, clicks: [/^extract picked pages$/i], resultDownload: /Download extracted_sample\.pdf/i,
     check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); return `zip of ${Object.keys(z.files).length}`; } assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 1, `expected 1 extracted page, got ${p}`); return `${p} page`; } },
   { slug: "add-page-numbers", files: [PDF], clicks: [/add page numbers|add numbers/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} numbered pages`; } },
@@ -354,10 +353,10 @@ async function runSpec(context, spec) {
       }
     }
 
-    if (spec.resultAction) {
-      const resultAction = page.getByRole("button", { name: spec.resultAction }).first();
-      await resultAction.waitFor({ state: "visible", timeout: SETTLE });
-      await resultAction.click({ timeout: 8000 });
+    if (spec.resultDownload) {
+      const resultDownload = page.getByRole("link", { name: spec.resultDownload }).first();
+      await resultDownload.waitFor({ state: "visible", timeout: SETTLE });
+      await resultDownload.click({ timeout: 8000 });
     }
 
     if (spec.waitForDownload) await page.locator("main a[download]").first().waitFor({ state: "visible", timeout: SETTLE });
