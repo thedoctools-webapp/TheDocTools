@@ -17,3 +17,4 @@
 - PDF compression tools share `src/tools/shared/compressPdf.ts` with an injectable browser renderer and explicit rasterization-loss disclosures | keep output behavior consistent, testable, and client-side.
 - OCR tools use local static Tesseract assets, retain source PDF pages, overlay text-only OCR layers, and refuse signed inputs | preserve client-side privacy and source visuals.
 - Text-only utilities use a shared `src/tools/text/TextToolShell` with lazy, pure per-tool engines and known-answer tests | keep simple developer/data/text tools consistent without involving file processing.
+- Secure random generation uses Web Crypto with rejection sampling, never biased modulo selection | unbiased randomness is required for password and token quality.
