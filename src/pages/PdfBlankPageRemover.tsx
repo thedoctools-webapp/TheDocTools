@@ -1,8 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { FileX, Download } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import { saveAs } from "file-saver";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -27,6 +26,7 @@ const PdfBlankPageRemover = () => {
     setProcessing(true);
     const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
+      const pdfjsLib = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
       const blank: number[] = [];
       for (let i = 1; i <= pdf.numPages; i++) {

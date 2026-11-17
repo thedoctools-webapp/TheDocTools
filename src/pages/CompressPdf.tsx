@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Minimize2 } from "lucide-react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
@@ -63,6 +62,7 @@ const CompressPdf = () => {
         },
         process: async (f) => {
           const bytes = new Uint8Array(await f.arrayBuffer());
+          const pdfjsLib = await loadPdfJs();
           const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
           const totalPages = pdfJs.numPages;
           const pages: ImagePage[] = [];

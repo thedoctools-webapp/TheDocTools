@@ -7,6 +7,7 @@ import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 
 const PdfLinkExtractor = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -17,7 +18,7 @@ const PdfLinkExtractor = () => {
     if (!file) return;
     setProcessing(true);
     try {
-      const pdfjs = await import("pdfjs-dist");
+      const pdfjs = await loadPdfJs();
       const buf = await file.arrayBuffer();
       const doc = await pdfjs.getDocument({ data: buf }).promise;
       const linkSet = new Set<string>();

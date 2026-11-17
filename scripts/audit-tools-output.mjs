@@ -116,8 +116,11 @@ const SPECS = [
   { slug: "remove-pages", files: [PDF], clicks: [/^page 2$/i, /^remove \d+ page/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p < 3, `expected fewer than 3 pages, got ${p}`); return `${p} pages left`; } },
   { slug: "extract-pages", files: [PDF], steps: async (page) => {
-      await page.locator('main section[aria-labelledby="ts-input"]').getByRole("button", { name: "Page 1", exact: true }).click();
-    }, clicks: [/^extract 1 page$/i],
+      const picker = page.locator('main section[aria-labelledby="ts-input"]');
+      await picker.getByRole("button", { name: "Page 1", exact: true }).waitFor({ state: "visible", timeout: 20_000 });
+      await picker.getByRole("button", { name: "Page 1", exact: true }).click();
+      await page.getByRole("button", { name: "Extract picked pages", exact: true }).waitFor({ state: "visible", timeout: 10_000 });
+    }, clicks: [/^extract picked pages$/i], resultAction: /^Download$/i,
     check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); return `zip of ${Object.keys(z.files).length}`; } assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 1, `expected 1 extracted page, got ${p}`); return `${p} page`; } },
   { slug: "add-page-numbers", files: [PDF], clicks: [/add page numbers|add numbers/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} numbered pages`; } },
@@ -143,9 +146,9 @@ const SPECS = [
   // -------- PDF conversions --------
   { slug: "pdf-to-jpg", files: [PDF], clicks: [/convert/i],
     check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); const c = Object.keys(z.files).filter((k) => /\.(jpe?g|png)$/i.test(k)).length; assert(c === 3, `expected 3 images, got ${c}`); return `zip of ${c} images`; } assert(isJpg(b) || isPng(b), "not an image"); const s = imgSize(b); assert(s.w > 100, `tiny image ${s.w}x${s.h}`); return `${s.w}x${s.h}`; } },
-  { slug: "pdf-to-word", files: [PDF], waitAfterUpload: UPLOAD_SETTLE, clicks: [/^Download \.DOC$/i],
+  { slug: "pdf-to-word", files: [PDF], waitForReady: /^Download \.DOC$/i, clicks: [/^Download \.DOC$/i],
     check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "extracted text missing"); assert(/page 1/i.test(t) || /sample page/i.test(t), "page markers missing"); return `${t.length} chars, text found`; } },
-  { slug: "pdf-to-excel", files: [PDF], waitAfterUpload: UPLOAD_SETTLE, clicks: [/^Download \.CSV$/i],
+  { slug: "pdf-to-excel", files: [PDF], waitForReady: /^Download \.CSV$/i, clicks: [/^Download \.CSV$/i],
     check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "row text missing"); return `${t.split("\n").length} rows`; } },
   { slug: "pdf-to-ppt", files: [PDF], clicks: [/convert|download/i],
     check: async (b) => { assert(b.length > 500, `suspiciously small: ${b.length}B`); return `${b.length}B`; } },
@@ -338,15 +341,23 @@ async function runSpec(context, spec) {
       // "no file was downloaded" failures when the audit clicked an FAQ.
       const inputPanel = page.locator('main section[aria-labelledby="ts-input"]');
       const primaryMatches = inputPanel.getByRole("button", { name: re });
-      const btn = (await primaryMatches.count())
-        ? primaryMatches.last()
-        : page.getByRole("button", { name: re }).first();
+      const btn = spec.resultAction
+        ? page.locator("main").getByRole("button", { name: re }).first()
+        : (await primaryMatches.count())
+          ? primaryMatches.last()
+          : page.getByRole("button", { name: re }).first();
       await btn.waitFor({ state: "visible", timeout: 20_000 }).catch(() => {});
       if (await btn.count().catch(() => 0)) {
         for (let i = 0; i < 12 && (await btn.isDisabled().catch(() => false)); i++) await page.waitForTimeout(500);
         await btn.click({ timeout: 8000 }).catch(() => {});
         await page.waitForTimeout(1500);
       }
+    }
+
+    if (spec.resultAction) {
+      const resultAction = page.getByRole("button", { name: spec.resultAction }).first();
+      await resultAction.waitFor({ state: "visible", timeout: SETTLE });
+      await resultAction.click({ timeout: 8000 });
     }
 
     if (spec.waitForDownload) await page.locator("main a[download]").first().waitFor({ state: "visible", timeout: SETTLE });

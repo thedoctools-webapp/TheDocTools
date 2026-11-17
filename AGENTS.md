@@ -10,7 +10,7 @@
 - Page-placement tools take user input as the viewer sees the page and convert via src/tools/shared/pageGeometry (crop box + /Rotate) | turned and pre-cropped pages behave the same as plain ones.
 - Read-only report tools return a report table plus a CSV via src/tools/shared/pdfRead runReport; CSV cells go through shared/csv (formula-safe) | one on-screen table and safe spreadsheet export for every checker/extractor.
 - ToolShell sends invalid_input errors back to the options panel instead of re-running | wrong passwords or ranges need the user to change a setting first.
-- Engines read PDF text only via src/tools/shared/pdfText (legacy pdf.js in Node; in non-PROD browsers the worker runs on the page) | the editor preview server cannot start the pdf.js worker file.
+- All browser PDF.js access goes through src/tools/shared/pdfText.loadPdfJs (local worker in production; in-page worker in preview) | one compatible module shape and worker setup prevents legacy PDF routes from crashing in the editor preview.
 - Redact PDF creates a new raster-only document and never copies source PDF objects | visual cover-up alone leaves recoverable content and is not safe redaction.
 - Sign PDF adds visible marks only, discloses that cryptographic signing and identity checks are absent, and refuses edits to certified or signed PDFs | avoid invalidating existing signatures or misrepresenting trust.
 - Manual PDF region masks and text replacement share `src/tools/shared/maskPdfRegions.ts`; rasterize every page before drawing covers, map viewer coordinates through crop/rotation geometry, and refuse signed or certified inputs | prevent recoverable source content and misplaced masks.

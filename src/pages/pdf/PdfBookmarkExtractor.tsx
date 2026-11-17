@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Bookmark } from "lucide-react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import { Button } from "@/components/ui/button";
@@ -19,6 +18,7 @@ const PdfBookmarkExtractor = () => {
     const f = files[0]; if (!f) return;
     try {
       const bytes = new Uint8Array(await f.arrayBuffer());
+      const pdfjsLib = await loadPdfJs();
       const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
       const outline = await doc.getOutline();
       if (!outline || outline.length === 0) {

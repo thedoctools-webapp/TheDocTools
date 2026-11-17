@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Presentation, Download, RotateCcw } from "lucide-react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
@@ -27,6 +26,7 @@ const PdfToPpt = () => {
 
     const out = await run(async () => {
       const bytes = new Uint8Array(await f.arrayBuffer());
+      const pdfjsLib = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       const results: string[] = [];
 

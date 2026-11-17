@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Replace } from "lucide-react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -30,6 +29,7 @@ const ReplaceTextPdf = () => {
     setStage("processing"); setProgress(10);
     const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
+      const pdfjsLib = await loadPdfJs();
       const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
       const pdfDoc = await PDFDocument.load(bytes);
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);

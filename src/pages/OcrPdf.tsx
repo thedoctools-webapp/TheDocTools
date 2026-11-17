@@ -1,7 +1,6 @@
 import { useState, useRef } from "react";
 import { ScanText } from "lucide-react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import { createWorker } from "tesseract.js";
 import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -49,6 +48,7 @@ const OcrPdf = () => {
 
     const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
+      const pdfjsLib = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       const totalPages = pdf.numPages;
 

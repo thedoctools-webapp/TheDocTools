@@ -1,8 +1,7 @@
 // Client-side preview generation for file assets. Privacy-preserving:
 // the file bytes are streamed from a signed URL, rendered locally, and
 // the resulting data URL is cached in memory only. No server upload.
-import "@/lib/pdfWorker";
-import pdfjsLib from "pdfjs-dist";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import { getDownloadUrl } from "./client";
 import type { FileAsset } from "./types";
 
@@ -38,6 +37,7 @@ async function renderImage(url: string): Promise<string> {
 
 async function renderPdfFirstPage(url: string): Promise<string> {
   const buf = await (await fetch(url)).arrayBuffer();
+  const pdfjsLib = await loadPdfJs();
   const doc = await pdfjsLib.getDocument({ data: buf }).promise;
   try {
     const page = await doc.getPage(1);

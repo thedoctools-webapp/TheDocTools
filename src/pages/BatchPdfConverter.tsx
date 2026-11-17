@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Files } from "lucide-react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import ToolPageLayout from "@/components/ToolPageLayout";
@@ -38,6 +37,7 @@ const BatchPdfConverter = () => {
 
       for (let fi = 0; fi < totalFiles; fi++) {
         const bytes = new Uint8Array(await files[fi].arrayBuffer());
+        const pdfjsLib = await loadPdfJs();
         const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
         const baseName = files[fi].name.replace(/\.pdf$/i, "");
 

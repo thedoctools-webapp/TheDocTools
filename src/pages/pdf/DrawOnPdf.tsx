@@ -1,8 +1,7 @@
 import { useState, useRef } from "react";
 import { Pencil } from "lucide-react";
 import { PDFDocument, rgb } from "pdf-lib";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import DownloadResult from "@/components/DownloadResult";
@@ -30,6 +29,7 @@ const DrawOnPdf = () => {
     setFile(f);
     try {
       const bytes = new Uint8Array(await f.arrayBuffer());
+      const pdfjsLib = await loadPdfJs();
       const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
       const page = await doc.getPage(1);
       const vp = page.getViewport({ scale: 1.5 });

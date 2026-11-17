@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Eraser } from "lucide-react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import { PDFDocument } from "pdf-lib";
 import ToolPageShell from "@/components/ToolPageShell";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -27,6 +26,7 @@ const RemoveWatermarkPdf = () => {
     setProgress(5);
     const out = await run(async () => {
       const bytes = new Uint8Array(await file.arrayBuffer());
+      const pdfjsLib = await loadPdfJs();
       const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
       const totalPages = pdfJs.numPages;
       const newDoc = await PDFDocument.create();

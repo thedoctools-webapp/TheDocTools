@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 interface PdfThumbnailGridProps {
@@ -28,6 +27,7 @@ const PdfThumbnailGrid = ({
     setLoading(true);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
+      const pdfjsLib = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
       const thumbMap = new Map<number, string>();
 

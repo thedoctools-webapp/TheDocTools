@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { AlignLeft } from "lucide-react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
@@ -16,6 +15,7 @@ const PdfWordCounter = () => {
     setStage("processing"); setProgress(10);
     try {
       const bytes = new Uint8Array(await f.arrayBuffer());
+      const pdfjsLib = await loadPdfJs();
       const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
       let totalText = "";
       for (let i = 1; i <= doc.numPages; i++) {

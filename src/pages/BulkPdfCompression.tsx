@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Minimize2 } from "lucide-react";
-import pdfjsLib from "pdfjs-dist";
-import "@/lib/pdfWorker";
+import { loadPdfJs } from "@/tools/shared/pdfText";
 import JSZip from "jszip";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -39,6 +38,7 @@ const BulkPdfCompression = () => {
 
       for (let fi = 0; fi < files.length; fi++) {
         const bytes = new Uint8Array(await files[fi].arrayBuffer());
+        const pdfjsLib = await loadPdfJs();
         const pdfJs = await pdfjsLib.getDocument({ data: bytes }).promise;
         const pages: ImagePage[] = [];
 
