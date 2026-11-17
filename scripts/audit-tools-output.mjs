@@ -110,9 +110,9 @@ const SPECS = [
     check: async (b) => { assert(isPdf(b), "not a PDF"); const pages = await pdfPages(b); assert(pages === 3, `expected 3 pages, got ${pages}`); assert(b.length < statSync(PDF_COMPRESS).size, `did not reduce size: ${b.length} vs ${statSync(PDF_COMPRESS).size}`); const text = await pdfText(b); assert(!text.includes("compression fixture page"), "source text remained searchable"); return `${pages} pages; reduced ${statSync(PDF_COMPRESS).size - b.length} bytes; page text flattened`; } })),
   { slug: "ocr-pdf", files: [PDF_OCR], waitAfterUpload: 1000, waitForDownload: true, clicks: [/^make pdf searchable$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const pages = await pdfPages(b); assert(pages === 2, `expected 2 pages, got ${pages}`); const text = await pdfText(b); const headingCount = text.match(/DOCTOOLS\s+OCR\s+FIXTURE/gi)?.length ?? 0; assert(headingCount === 2, `expected recognized heading on both upright and rotated pages, got ${headingCount}`); assert(/Invoice\s+number\s+91827/i.test(text), "invoice number was not recognized"); assert(/Total:\s*42\.50/.test(text), "total was not recognized"); return "2 pages; upright and rotated scan text searchable"; } },
-  { slug: "rotate-pdf", files: [PDF], clicks: [/^rotate all \+90°$/i, /^apply rotation$/i],
+  { slug: "rotate-pdf", files: [PDF], clicks: [/^\+90° clockwise$/i, /^rotate pdf$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const r = d.getPage(0).getRotation().angle; assert(r % 360 !== 0, `page not rotated (${r}deg)`); return `rotated ${r}deg, ${d.getPageCount()} pages`; } },
-  { slug: "remove-pages", files: [PDF], clicks: [/^page 2$/i, /^remove \d+ page/i],
+  { slug: "remove-pages", files: [PDF], clicks: [/^page 2$/i, /^remove picked pages$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p < 3, `expected fewer than 3 pages, got ${p}`); return `${p} pages left`; } },
   { slug: "extract-pages", files: [PDF], steps: async (page) => {
       const picker = page.locator('main section[aria-labelledby="ts-input"]');
@@ -143,7 +143,7 @@ const SPECS = [
     check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const { width, height } = d.getPage(0).getSize(); return `${Math.round(width)}x${Math.round(height)}pt`; } },
 
   // -------- PDF conversions --------
-  { slug: "pdf-to-jpg", files: [PDF], clicks: [/convert/i],
+  { slug: "pdf-to-jpg", files: [PDF], clicks: [/^save as jpg$/i],
     check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); const c = Object.keys(z.files).filter((k) => /\.(jpe?g|png)$/i.test(k)).length; assert(c === 3, `expected 3 images, got ${c}`); return `zip of ${c} images`; } assert(isJpg(b) || isPng(b), "not an image"); const s = imgSize(b); assert(s.w > 100, `tiny image ${s.w}x${s.h}`); return `${s.w}x${s.h}`; } },
   { slug: "pdf-to-word", files: [PDF], waitForReady: /^Download \.DOC$/i, clicks: [/^Download \.DOC$/i],
     check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "extracted text missing"); assert(/page 1/i.test(t) || /sample page/i.test(t), "page markers missing"); return `${t.length} chars, text found`; } },
@@ -153,13 +153,13 @@ const SPECS = [
     check: async (b) => { assert(b.length > 500, `suspiciously small: ${b.length}B`); return `${b.length}B`; } },
 
   // -------- into PDF --------
-  { slug: "jpg-to-pdf", files: [PNG, JPG], clicks: [/^convert \d+ images? to pdf$/i],
+  { slug: "jpg-to-pdf", files: [PNG, JPG], clicks: [/^convert \d+ (?:images?|pictures?) to pdf$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 2, `expected 2 pages, got ${p}`); return `${p} pages`; } },
   { slug: "excel-to-pdf", files: [XLS], clicks: [/convert/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
   { slug: "html-to-pdf", clicks: [/convert|generate/i], typeText: "<h1>DocTools</h1><p>The quick brown fox.</p>",
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
-  { slug: "scan-to-pdf", files: [PNG], clicks: [/^convert \d+ scans? to pdf$/i, /^convert to pdf$/i],
+  { slug: "scan-to-pdf", files: [PNG], clicks: [/^create pdf from \d+ pages?$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
 
   { slug: "sign-pdf", files: [PDF], clicks: [/^add signature marks$/i],
@@ -237,7 +237,7 @@ const SPECS = [
   ...[["image-flipper", [/^flip horizontal$/i, /^flip image$/i]], ["image-border", [/add border to image/i]], ["image-filters", [/grayscale/i, /apply/i]],
       ["image-cropper", [/apply|crop|download/i]], ["image-pixelate", []], ["image-saturation", []], ["image-background-blur", []]].map(([slug, clicks]) => ({ slug, files: [PNG], clicks,
     check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b) || isZip(b), "not an image"); const sz = imgSize(b); if (sz) assert(sz.w === 64 || sz.w === 48 || sz.w > 64, `wrong size ${sz.w}x${sz.h}`); if (sz && ["image-pixelate","image-saturation","image-background-blur"].includes(slug)) assert(sz.w === 64 && sz.h === 48, `blank default canvas ${sz.w}x${sz.h}`); return sz ? `${sz.w}x${sz.h}` : "image"; } })),
-  ...[["unlock-pdf", PDF, [/unlock/i]], ["pdf-blank-page-remover", PDF_BLANK, []], ["pdf-bookmark-editor", PDF, [/add bookmark/i, /save bookmarks/i]]].map(([slug, f, clicks]) => ({ slug, files: [f], clicks, fillTextInputs: slug === "pdf-bookmark-editor",
+  ...[["unlock-pdf", PDF, [/unlock/i]], ["pdf-blank-page-remover", PDF_BLANK, [/^remove blank pages$/i]], ["pdf-bookmark-editor", PDF, [/add bookmark/i, /save bookmarks/i]]].map(([slug, f, clicks]) => ({ slug, files: [f], clicks, fillTextInputs: slug === "pdf-bookmark-editor",
     check: async (b) => { assert(isPdf(b) || isZip(b), "not a PDF"); return isPdf(b) ? `${await pdfPages(b)} pages` : "zip"; } })),
   { slug: "json-to-excel", files: [JSONF], clicks: [/convert/i],
     check: async (b) => { assert(isZip(b), "xlsx should be a zip container"); return "xlsx"; } },
