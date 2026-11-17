@@ -1,56 +1,294 @@
 {
-  "generatedAt": "2026-11-17T15:39:54.132Z",
-  "viewport": "mixed",
-  "total": 26,
-  "passed": 26,
+  "generatedAt": "2026-11-17T15:55:01.975Z",
+  "viewport": "desktop",
+  "total": 70,
+  "passed": 41,
   "results": [
     {
-      "slug": "compress-images-pdf",
+      "slug": "add-header-footer",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "add-page-numbers",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "add-watermark",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "bmp-to-png",
       "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "compressed_images.pdf (1870782B)",
+      "detail": "png",
+      "file": "sample.png (230B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "compress-images-pdf",
-      "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "compressed_images.pdf (1870782B)",
-      "errors": [],
-      "viewport": "mobile"
-    },
-    {
-      "slug": "compress-pdf",
-      "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "compressed_compression-sample.pdf (1870782B)",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "compress-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "compressed_compression-sample.pdf (1870782B)",
+      "detail": "3 pages; reduced 6782848 bytes; page text flattened",
+      "file": "compressed_compression-sample.pdf (1870783B)",
       "errors": [],
-      "viewport": "mobile"
+      "viewport": "desktop"
     },
     {
-      "slug": "edit-pdf",
+      "slug": "crop-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "csv-to-excel",
       "status": "pass",
-      "detail": "annotation readable; source text preserved",
-      "file": "edited_sample.pdf (1941B)",
+      "detail": "4 rows",
+      "file": "sample.xlsx (16199B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "edit-pdf",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "excel-to-csv",
       "status": "pass",
-      "detail": "annotation readable; source text preserved",
-      "file": "edited_sample.pdf (1941B)",
+      "detail": "3 rows",
+      "file": "sample.csv (26B)",
       "errors": [],
-      "viewport": "mobile"
+      "viewport": "desktop"
+    },
+    {
+      "slug": "excel-to-json",
+      "status": "pass",
+      "detail": "1 records",
+      "file": "sample.json (124B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "excel-to-pdf",
+      "status": "pass",
+      "detail": "1 pages",
+      "file": "sample.pdf (3660B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "extract-pages",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "flatten-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "gif-to-jpg",
+      "status": "pass",
+      "detail": "jpg",
+      "file": "sample.jpg (780B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "html-to-pdf",
+      "status": "pass",
+      "detail": "1 pages",
+      "file": "document.pdf (3154B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-background-blur",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-edited.png (2983B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-border",
+      "status": "pass",
+      "detail": "104x88",
+      "file": "sample-bordered.png (535B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-compressor",
+      "status": "pass",
+      "detail": "779B",
+      "file": "sample-compressed.jpg (779B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-converter",
+      "status": "pass",
+      "detail": "webp output",
+      "file": "sample.webp (568B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-cropper",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-cropped.png (230B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-filters",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-grayscale.png (228B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-flipper",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-flipped.png (230B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-pixelate",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-edited.png (230B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-resizer",
+      "status": "pass",
+      "detail": "1080x1080",
+      "file": "sample-1080x1080.png (27136B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-rotator",
+      "status": "pass",
+      "detail": "48x64",
+      "file": "sample-rotated.png (286B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-saturation",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-edited.png (230B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-upscaler",
+      "status": "pass",
+      "detail": "128px wide",
+      "file": "sample_2x.png (666B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "jpg-compressor",
+      "status": "pass",
+      "detail": "779B",
+      "file": "sample-compressed.jpg (779B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "jpg-to-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "jpg-to-png",
+      "status": "pass",
+      "detail": "png 64x48",
+      "file": "sample.png (230B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "jpg-to-webp",
+      "status": "pass",
+      "detail": "webp",
+      "file": "sample.webp (570B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "json-to-excel",
+      "status": "pass",
+      "detail": "xlsx",
+      "file": "converted.xlsx (18488B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "md5-generator",
+      "status": "pass",
+      "detail": "32-character digest matches the abc known-answer vector",
+      "file": "md5.txt (32B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "merge-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
     },
     {
       "slug": "ocr-pdf",
@@ -61,28 +299,74 @@
       "viewport": "desktop"
     },
     {
-      "slug": "ocr-pdf",
-      "status": "pass",
-      "detail": "2 pages; upright and rotated scan text searchable",
-      "file": "searchable_ocr-scan.pdf (29936B)",
-      "errors": [],
-      "viewport": "mobile"
-    },
-    {
       "slug": "optimize-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 8058506 bytes; page text flattened",
-      "file": "optimized_compression-sample.pdf (595125B)",
+      "detail": "3 pages; reduced 8058505 bytes; page text flattened",
+      "file": "optimized_compression-sample.pdf (595126B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
-      "slug": "optimize-pdf",
-      "status": "pass",
-      "detail": "3 pages; reduced 8058506 bytes; page text flattened",
-      "file": "optimized_compression-sample.pdf (595125B)",
+      "slug": "organize-pages",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-blank-page-remover",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
       "errors": [],
-      "viewport": "mobile"
+      "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-bookmark-editor",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "bookmarked.pdf (1665B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-metadata-editor",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "edited_sample.pdf (1568B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-page-size-changer",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-to-excel",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-to-jpg",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
     },
     {
       "slug": "pdf-to-pdfa",
@@ -93,76 +377,134 @@
       "viewport": "desktop"
     },
     {
-      "slug": "pdf-to-pdfa",
-      "status": "pass",
-      "detail": "3 readable pages; metadata preparation only",
-      "file": "prepared_sample.pdf (2518B)",
-      "errors": [],
-      "viewport": "mobile"
+      "slug": "pdf-to-ppt",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
     },
     {
-      "slug": "reduce-pdf-resolution",
+      "slug": "pdf-to-word",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "png-compressor",
       "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "reduced_resolution.pdf (1870782B)",
+      "detail": "230B",
+      "file": "sample-compressed.png (230B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "png-to-jpg",
+      "status": "pass",
+      "detail": "jpg 64x48",
+      "file": "sample.jpg (780B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "png-to-webp",
+      "status": "pass",
+      "detail": "webp",
+      "file": "sample.webp (568B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "protect-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "reduce-pdf-resolution",
-      "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "reduced_resolution.pdf (1870782B)",
-      "errors": [],
-      "viewport": "mobile"
-    },
-    {
-      "slug": "remove-background-pdf",
-      "status": "pass",
-      "detail": "3 pages flattened; no source text is searchable",
-      "file": "background-covered_sample.pdf (53239B)",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "remove-background-pdf",
-      "status": "pass",
-      "detail": "3 pages flattened; no source text is searchable",
-      "file": "background-covered_sample.pdf (53239B)",
-      "errors": [],
-      "viewport": "mobile"
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
     },
     {
-      "slug": "remove-watermark-pdf",
-      "status": "pass",
-      "detail": "3 pages flattened; no source text is searchable",
-      "file": "watermark-covered_sample.pdf (53239B)",
-      "errors": [],
+      "slug": "remove-pages",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
       "viewport": "desktop"
     },
     {
       "slug": "remove-watermark-pdf",
-      "status": "pass",
-      "detail": "3 pages flattened; no source text is searchable",
-      "file": "watermark-covered_sample.pdf (53239B)",
-      "errors": [],
-      "viewport": "mobile"
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
     },
     {
-      "slug": "replace-text-pdf",
-      "status": "pass",
-      "detail": "replacement readable; source page text flattened",
-      "file": "replaced_sample.pdf (53676B)",
+      "slug": "repair-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "replace-text-pdf",
-      "status": "pass",
-      "detail": "replacement readable; source page text flattened",
-      "file": "replaced_sample.pdf (53676B)",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "rotate-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
       "errors": [],
-      "viewport": "mobile"
+      "viewport": "desktop"
+    },
+    {
+      "slug": "scan-to-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
     },
     {
       "slug": "sha1-generator",
@@ -173,28 +515,12 @@
       "viewport": "desktop"
     },
     {
-      "slug": "sha1-generator",
-      "status": "pass",
-      "detail": "40-character digest matches the abc known-answer vector",
-      "file": "sha1.txt (40B)",
-      "errors": [],
-      "viewport": "mobile"
-    },
-    {
       "slug": "sha256-generator",
       "status": "pass",
       "detail": "64-character digest matches the abc known-answer vector",
       "file": "sha256.txt (64B)",
       "errors": [],
       "viewport": "desktop"
-    },
-    {
-      "slug": "sha256-generator",
-      "status": "pass",
-      "detail": "64-character digest matches the abc known-answer vector",
-      "file": "sha256.txt (64B)",
-      "errors": [],
-      "viewport": "mobile"
     },
     {
       "slug": "sha512-generator",
@@ -205,12 +531,74 @@
       "viewport": "desktop"
     },
     {
-      "slug": "sha512-generator",
+      "slug": "sign-pdf",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "split-pdf",
+      "status": "fail",
+      "detail": "for: Timeout 15000ms exceeded.",
+      "file": "",
+      "errors": [
+        "Cannot set properties of undefined (setting 'workerSrc')",
+        "Cannot set properties of undefined (setting 'workerSrc')"
+      ],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "svg-to-jpg",
       "status": "pass",
-      "detail": "128-character digest matches the abc known-answer vector",
-      "file": "sha512.txt (128B)",
+      "detail": "jpg",
+      "file": "sample.jpg (1126B)",
       "errors": [],
-      "viewport": "mobile"
+      "viewport": "desktop"
+    },
+    {
+      "slug": "svg-to-png",
+      "status": "pass",
+      "detail": "png",
+      "file": "sample.png (797B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "unlock-pdf",
+      "status": "fail",
+      "detail": "no file was downloaded",
+      "file": "",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "webp-compressor",
+      "status": "pass",
+      "detail": "568B",
+      "file": "sample-compressed.webp (568B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "webp-to-jpg",
+      "status": "pass",
+      "detail": "jpg",
+      "file": "sample.jpg (780B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "webp-to-png",
+      "status": "pass",
+      "detail": "png",
+      "file": "sample.png (230B)",
+      "errors": [],
+      "viewport": "desktop"
     }
   ]
 }

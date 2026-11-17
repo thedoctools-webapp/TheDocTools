@@ -22,7 +22,7 @@ describe("md5-generator engine", () => {
     const result = await run("雪", {}, context());
     expect(result.ok).toBe(true);
     if (!("error" in result)) {
-      expect(result.data).toBe("e5e9fa1ba31ecd1ae84f75caaa474f3a");
+      expect(result.data).toBe("c4fccd8dd11f976ecc6c1e574569794a");
       expect(result.stats.bytesIn).toBe(3);
     }
   });

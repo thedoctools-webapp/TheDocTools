@@ -3,6 +3,7 @@
 - [x] Build a reusable text-tool shell; migrate MD5, SHA-1, SHA-256, and SHA-512 generators with known-answer tests and prominent legacy-security warnings.
 - [x] Verify all four hash tools in desktop/mobile output audits, including known digest downloads and visible warnings for MD5 and SHA-1.
 - [ ] Continue migrating remaining developer, data, text, and calculator families in later batches.
+- [ ] Investigate the full downloaded-output audit: latest attempt timed out after 10 minutes at 41/70 passing; rerun remaining checks in smaller batches and separate true failures from runner timeouts.
 - [x] Migrate Scan to PDF into the shared tool architecture while retaining camera capture and photo uploads; verify route, catalog, camera lifecycle, and downloaded PDF output.
 - [x] Phase 2 rollout: migrate the PDF compression family (Compress PDF, Optimize PDF, Compress Images in PDF, Reduce Resolution) to one shared, client-side engine; tests and downloaded-output checks confirm valid page counts, size reduction on image-heavy PDFs, and rasterized/unsearchable content.
 - [x] Redact PDF rebuilt as picture-only pages; verified downloaded PDF has no searchable source text, form values, or metadata, and the browser render visibly blacks out the selected match.

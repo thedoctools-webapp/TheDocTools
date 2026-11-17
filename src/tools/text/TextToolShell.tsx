@@ -94,7 +94,7 @@ export default function TextToolShell({ config, icon, colorClass, loadEngine, de
         <div className="space-y-2">
           <CodeEditor
             value={input}
-          onChange={(value) => {
+            onChange={(value) => {
               if (new TextEncoder().encode(value).byteLength > maxBytes) {
                 setOutput("");
               setHasOutput(false);
@@ -104,7 +104,7 @@ export default function TextToolShell({ config, icon, colorClass, loadEngine, de
               setInput(value);
               setError("");
               setOutput("");
-            setHasOutput(false);
+              setHasOutput(false);
             }}
             placeholder="Enter or paste text here..."
             label="Text to process"
