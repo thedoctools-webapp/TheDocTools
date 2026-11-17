@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { ScanText } from "lucide-react";
-import * as pdfjsLib from "pdfjs-dist";
+import pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import { createWorker } from "tesseract.js";
 import ToolPageShell from "@/components/ToolPageShell";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bookmark } from "lucide-react";
-import * as pdfjsLib from "pdfjs-dist";
+import pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";

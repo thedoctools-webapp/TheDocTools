@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { Pencil } from "lucide-react";
 import { PDFDocument, rgb } from "pdf-lib";
-import * as pdfjsLib from "pdfjs-dist";
+import pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";

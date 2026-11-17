@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Highlighter } from "lucide-react";
-import * as pdfjsLib from "pdfjs-dist";
+import pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import { PDFDocument, rgb } from "pdf-lib";
 import ToolPageLayout from "@/components/ToolPageLayout";

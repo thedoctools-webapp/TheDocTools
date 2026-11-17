@@ -2,7 +2,7 @@
 // the file bytes are streamed from a signed URL, rendered locally, and
 // the resulting data URL is cached in memory only. No server upload.
 import "@/lib/pdfWorker";
-import * as pdfjsLib from "pdfjs-dist";
+import pdfjsLib from "pdfjs-dist";
 import { getDownloadUrl } from "./client";
 import type { FileAsset } from "./types";
 

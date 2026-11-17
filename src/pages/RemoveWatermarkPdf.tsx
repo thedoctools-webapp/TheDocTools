@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Eraser } from "lucide-react";
-import * as pdfjsLib from "pdfjs-dist";
+import pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import { PDFDocument } from "pdf-lib";
 import ToolPageShell from "@/components/ToolPageShell";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Replace } from "lucide-react";
-import * as pdfjsLib from "pdfjs-dist";
+import pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import ToolPageLayout from "@/components/ToolPageLayout";

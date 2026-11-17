@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-17T17:27:35.118Z",
+  "generatedAt": "2026-11-17T17:33:48.986Z",
   "viewport": "mixed",
   "total": 76,
   "passed": 52,
@@ -103,7 +103,7 @@
     {
       "slug": "extract-pages",
       "status": "fail",
-      "detail": "click: Timeout 30000ms exceeded.",
+      "detail": "no file was downloaded",
       "file": "",
       "errors": [],
       "viewport": "desktop"

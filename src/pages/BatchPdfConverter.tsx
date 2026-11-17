@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Files } from "lucide-react";
-import * as pdfjsLib from "pdfjs-dist";
+import pdfjsLib from "pdfjs-dist";
 import "@/lib/pdfWorker";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";

@@ -29,6 +29,7 @@ const BASE = flag("base", "http://localhost:8080");
 const MOBILE = has("mobile");
 const WORKERS = Number(flag("workers", 3));
 const SETTLE = Number(flag("settle", 60_000));
+const UPLOAD_SETTLE = Number(flag("upload-settle", 3000));
 
 const FIX = (n) => path.resolve("tests/fixtures", n);
 const PDF = FIX("sample.pdf"); // 3 pages, 595x842, real text
@@ -115,7 +116,7 @@ const SPECS = [
   { slug: "remove-pages", files: [PDF], clicks: [/^page 2$/i, /^remove \d+ page/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p < 3, `expected fewer than 3 pages, got ${p}`); return `${p} pages left`; } },
   { slug: "extract-pages", files: [PDF], steps: async (page) => {
-      await page.getByRole("button", { name: /^1$/ }).click();
+      await page.locator('main section[aria-labelledby="ts-input"]').getByRole("button", { name: "Page 1", exact: true }).click();
     }, clicks: [/^extract 1 page$/i],
     check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); return `zip of ${Object.keys(z.files).length}`; } assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 1, `expected 1 extracted page, got ${p}`); return `${p} page`; } },
   { slug: "add-page-numbers", files: [PDF], clicks: [/add page numbers|add numbers/i],
@@ -142,9 +143,9 @@ const SPECS = [
   // -------- PDF conversions --------
   { slug: "pdf-to-jpg", files: [PDF], clicks: [/convert/i],
     check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); const c = Object.keys(z.files).filter((k) => /\.(jpe?g|png)$/i.test(k)).length; assert(c === 3, `expected 3 images, got ${c}`); return `zip of ${c} images`; } assert(isJpg(b) || isPng(b), "not an image"); const s = imgSize(b); assert(s.w > 100, `tiny image ${s.w}x${s.h}`); return `${s.w}x${s.h}`; } },
-  { slug: "pdf-to-word", waitForUpload: "Drop your PDF file here", clicks: [/^Download \.DOC$/i],
+  { slug: "pdf-to-word", files: [PDF], waitAfterUpload: UPLOAD_SETTLE, clicks: [/^Download \.DOC$/i],
     check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "extracted text missing"); assert(/page 1/i.test(t) || /sample page/i.test(t), "page markers missing"); return `${t.length} chars, text found`; } },
-  { slug: "pdf-to-excel", waitForUpload: "Drop your PDF file here", clicks: [/^Download \.CSV$/i],
+  { slug: "pdf-to-excel", files: [PDF], waitAfterUpload: UPLOAD_SETTLE, clicks: [/^Download \.CSV$/i],
     check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "row text missing"); return `${t.split("\n").length} rows`; } },
   { slug: "pdf-to-ppt", files: [PDF], clicks: [/convert|download/i],
     check: async (b) => { assert(b.length > 500, `suspiciously small: ${b.length}B`); return `${b.length}B`; } },
