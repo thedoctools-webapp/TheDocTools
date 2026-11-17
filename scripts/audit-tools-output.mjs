@@ -114,7 +114,9 @@ const SPECS = [
     check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const r = d.getPage(0).getRotation().angle; assert(r % 360 !== 0, `page not rotated (${r}deg)`); return `rotated ${r}deg, ${d.getPageCount()} pages`; } },
   { slug: "remove-pages", files: [PDF], clicks: [/^page 2$/i, /^remove \d+ page/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p < 3, `expected fewer than 3 pages, got ${p}`); return `${p} pages left`; } },
-  { slug: "extract-pages", files: [PDF], clicks: [/^page 1$/i, /^extract \d+ page/i],
+  { slug: "extract-pages", files: [PDF], steps: async (page) => {
+      await page.getByRole("button", { name: /^1$/ }).click();
+    }, clicks: [/^extract 1 page$/i],
     check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); return `zip of ${Object.keys(z.files).length}`; } assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 1, `expected 1 extracted page, got ${p}`); return `${p} page`; } },
   { slug: "add-page-numbers", files: [PDF], clicks: [/add page numbers|add numbers/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} numbered pages`; } },
@@ -140,9 +142,9 @@ const SPECS = [
   // -------- PDF conversions --------
   { slug: "pdf-to-jpg", files: [PDF], clicks: [/convert/i],
     check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); const c = Object.keys(z.files).filter((k) => /\.(jpe?g|png)$/i.test(k)).length; assert(c === 3, `expected 3 images, got ${c}`); return `zip of ${c} images`; } assert(isJpg(b) || isPng(b), "not an image"); const s = imgSize(b); assert(s.w > 100, `tiny image ${s.w}x${s.h}`); return `${s.w}x${s.h}`; } },
-  { slug: "pdf-to-word", files: [PDF], clicks: [/\.doc$|download \.doc/i],
+  { slug: "pdf-to-word", waitForUpload: "Drop your PDF file here", clicks: [/^Download \.DOC$/i],
     check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "extracted text missing"); assert(/page 1/i.test(t) || /sample page/i.test(t), "page markers missing"); return `${t.length} chars, text found`; } },
-  { slug: "pdf-to-excel", files: [PDF], clicks: [/\.csv/i],
+  { slug: "pdf-to-excel", waitForUpload: "Drop your PDF file here", clicks: [/^Download \.CSV$/i],
     check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "row text missing"); return `${t.split("\n").length} rows`; } },
   { slug: "pdf-to-ppt", files: [PDF], clicks: [/convert|download/i],
     check: async (b) => { assert(b.length > 500, `suspiciously small: ${b.length}B`); return `${b.length}B`; } },
@@ -283,7 +285,11 @@ async function runSpec(context, spec) {
       const input = page.locator("input[type=file]").first();
       await input.waitFor({ state: "attached", timeout: 15_000 });
       await input.setInputFiles(spec.files);
-      await page.waitForTimeout(spec.waitAfterUpload ?? 4000);
+      if (spec.waitForUpload) {
+        await page.getByText(spec.waitForUpload, { exact: false }).waitFor({ state: "visible", timeout: SETTLE });
+      } else {
+        await page.waitForTimeout(spec.waitAfterUpload ?? 4000);
+      }
     }
     if (spec.typeText) {
       const ta = page.locator("textarea").first();
@@ -315,6 +321,10 @@ async function runSpec(context, spec) {
       const n = Math.min(await ti.count(), 3);
       for (let i = 0; i < n; i++) await ti.nth(i).fill("DocTools").catch(() => {});
       await page.waitForTimeout(300);
+    }
+
+    if (spec.waitForReady) {
+      await page.getByRole("button", { name: spec.waitForReady }).waitFor({ state: "visible", timeout: SETTLE });
     }
 
     // Some tools download straight from their action button, others show a

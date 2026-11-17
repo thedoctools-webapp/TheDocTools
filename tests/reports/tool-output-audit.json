@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-17T17:16:32.224Z",
+  "generatedAt": "2026-11-17T17:27:35.118Z",
   "viewport": "mixed",
   "total": 76,
   "passed": 52,
@@ -8,7 +8,7 @@
       "slug": "add-header-footer",
       "status": "pass",
       "detail": "3 pages",
-      "file": "header-footer_sample.pdf (2371B)",
+      "file": "header-footer_sample.pdf (2373B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -103,7 +103,7 @@
     {
       "slug": "extract-pages",
       "status": "fail",
-      "detail": "no file was downloaded",
+      "detail": "click: Timeout 30000ms exceeded.",
       "file": "",
       "errors": [],
       "viewport": "desktop"
