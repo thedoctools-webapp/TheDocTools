@@ -1,7 +1,7 @@
 # Current roadmap
 
-- [x] Build a reusable text-tool shell; migrate SHA-1, SHA-256, and SHA-512 generators with known-answer tests and retain the SHA-1 security warning.
-- [x] Verify all three hash tools in desktop browser flows, including matching digests, downloads, visible SHA-1 warning, and no runtime errors.
+- [x] Build a reusable text-tool shell; migrate MD5, SHA-1, SHA-256, and SHA-512 generators with known-answer tests and prominent legacy-security warnings.
+- [x] Verify all four hash tools in desktop/mobile output audits, including known digest downloads and visible warnings for MD5 and SHA-1.
 - [ ] Continue migrating remaining developer, data, text, and calculator families in later batches.
 - [x] Migrate Scan to PDF into the shared tool architecture while retaining camera capture and photo uploads; verify route, catalog, camera lifecycle, and downloaded PDF output.
 - [x] Phase 2 rollout: migrate the PDF compression family (Compress PDF, Optimize PDF, Compress Images in PDF, Reduce Resolution) to one shared, client-side engine; tests and downloaded-output checks confirm valid page counts, size reduction on image-heavy PDFs, and rasterized/unsearchable content.
@@ -116,6 +116,7 @@
 - [x] Phase 5: new-features e2e (e-sign phone+desktop, upscaler, cancel) 4/4; a11y suite 52/52 after tap-target fixes
 - [x] Phase 5: output checks 59/59 desktop+mobile (fixed blank image-editor output, blank-page remover freeze, BMP/HEIC/TIFF/ICO/AVIF rejected at upload)
 - [ ] Admin page tests (needs user 2FA session)
-- [ ] Tool architecture: move remaining tools onto src/tools (Merge, Rotate, Split, Remove Pages, Extract Pages, Organize Pages, Add Page Numbers, Add Watermark, Flatten PDF, Protect PDF (real AES-256), Unlock PDF (real password removal), PDF Metadata Editor, Add PDF Permissions (real reader limits), Remove PDF Restrictions, Duplicate Pages, Insert Page, Replace Page, Crop PDF, Page Size Changer, Add Header/Footer, JPG to PDF (phone photos upright), Repair PDF (rebuilds lost page lists), PDF Bookmark Editor (real nested bookmarks), PNG to PDF (shares JPG engine + switch), PDF Page Shuffle (repeatable, keep first/last), PDF Booklet Creator (real 2-up sheets), Add Background (now behind content), Split by Size (accurate parts), Clean PDF + Remove Hidden Data + Remove Unused Objects (one shared clean-up engine, keeps forms/links), Link Extractor (with page numbers), Bookmark Extractor (levels + pages), Extract Form Data (choice buttons now read, safe CSV), Page Size Checker (visible size, turned pages), Page Counter (many files at once), File Size Checker (shows what takes up space), Font Extractor (real font names, built-in check), Word Counter (per page, no split-word overcount, scan hints), Structure Viewer (tags, forms, attachments, scripts, per page), Accessibility Checker (10 real checks incl. language, tags, picture descriptions), PDF to JPG + PDF to PNG + Thumbnails (one shared page drawer, form answers included, page choice, sharpness) done | 56 of 354; page-number placement verified incl. turned/cropped pages; shell now supports batch + ZIP)
+- [x] Listed PDF migrations through the page-rendering family are complete; the current registry contains 73 tools total.
+- [ ] Continue the remaining tool rollout from the generated status report; developer hash tools now use the shared text shell.
 - [x] Pricing page: plans were hidden (no public read + empty hook); now loads Free/Pro/Business with yearly -20%
 - [x] Blog: 5 full articles (compress PDF, merge PDF, PDF to Word, OCR, image compression), article pages at /blog/<slug>, blog switched on, 3 placeholder posts hidden

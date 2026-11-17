@@ -291,7 +291,7 @@ export const categories: ToolCategory[] = [
   {
     label: "Hash & Security",
     tools: [
-      { title: "MD5 Hash Generator", description: "Generate MD5 hash from text", icon: Fingerprint, colorClass: "bg-role-security", href: "/md5-generator", tags: ["md5", "hash", "checksum", "developer"], isNew: true },
+      { title: "MD5 Hash Generator", description: "Generate an MD5 digest for legacy checksum comparisons; not for security-sensitive use", icon: Fingerprint, colorClass: "bg-role-security", href: "/md5-generator", tags: ["md5", "hash", "checksum", "developer"], isNew: true },
       { title: "SHA1 Hash Generator", description: "Generate a SHA-1 digest locally for compatibility checks; not for security-sensitive use", icon: Fingerprint, colorClass: "bg-role-security", href: "/sha1-generator", tags: ["sha1", "hash", "developer"], isNew: true },
       { title: "SHA256 Hash Generator", description: "Generate a SHA-256 digest locally from text", icon: Fingerprint, colorClass: "bg-role-security", href: "/sha256-generator", tags: ["sha256", "hash", "developer"], isNew: true },
       { title: "SHA512 Hash Generator", description: "Generate a SHA-512 digest locally from text", icon: Fingerprint, colorClass: "bg-role-security", href: "/sha512-generator", tags: ["sha512", "hash", "developer"], isNew: true },

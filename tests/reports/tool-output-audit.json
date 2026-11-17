@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-15T14:33:26.063Z",
+  "generatedAt": "2026-11-17T15:39:54.132Z",
   "viewport": "mixed",
-  "total": 20,
-  "passed": 20,
+  "total": 26,
+  "passed": 26,
   "results": [
     {
       "slug": "compress-images-pdf",
@@ -161,6 +161,54 @@
       "status": "pass",
       "detail": "replacement readable; source page text flattened",
       "file": "replaced_sample.pdf (53676B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "sha1-generator",
+      "status": "pass",
+      "detail": "40-character digest matches the abc known-answer vector",
+      "file": "sha1.txt (40B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "sha1-generator",
+      "status": "pass",
+      "detail": "40-character digest matches the abc known-answer vector",
+      "file": "sha1.txt (40B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "sha256-generator",
+      "status": "pass",
+      "detail": "64-character digest matches the abc known-answer vector",
+      "file": "sha256.txt (64B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "sha256-generator",
+      "status": "pass",
+      "detail": "64-character digest matches the abc known-answer vector",
+      "file": "sha256.txt (64B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "sha512-generator",
+      "status": "pass",
+      "detail": "128-character digest matches the abc known-answer vector",
+      "file": "sha512.txt (128B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "sha512-generator",
+      "status": "pass",
+      "detail": "128-character digest matches the abc known-answer vector",
+      "file": "sha512.txt (128B)",
       "errors": [],
       "viewport": "mobile"
     }

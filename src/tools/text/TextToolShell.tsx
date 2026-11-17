@@ -23,6 +23,7 @@ interface TextToolShellProps {
 export default function TextToolShell({ config, icon, colorClass, loadEngine, defaultOptions = {}, actionLabel, safetyNotice }: TextToolShellProps) {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
+  const [hasOutput, setHasOutput] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -32,6 +33,7 @@ export default function TextToolShell({ config, icon, colorClass, loadEngine, de
     setBusy(true);
     setError("");
     setOutput("");
+    setHasOutput(false);
     setStatus("Processing");
     const controller = new AbortController();
     try {
@@ -46,6 +48,7 @@ export default function TextToolShell({ config, icon, colorClass, loadEngine, de
         setStatus("Processing failed");
       } else {
         setOutput(result.data);
+        setHasOutput(true);
         setStatus("Result ready");
       }
     } catch {
@@ -91,14 +94,17 @@ export default function TextToolShell({ config, icon, colorClass, loadEngine, de
         <div className="space-y-2">
           <CodeEditor
             value={input}
-            onChange={(value) => {
+          onChange={(value) => {
               if (new TextEncoder().encode(value).byteLength > maxBytes) {
+                setOutput("");
+              setHasOutput(false);
                 setError(`Text must be no larger than ${config.input.maxSizeMb ?? 1} MB.`);
                 return;
               }
               setInput(value);
               setError("");
               setOutput("");
+            setHasOutput(false);
             }}
             placeholder="Enter or paste text here..."
             label="Text to process"
@@ -116,7 +122,7 @@ export default function TextToolShell({ config, icon, colorClass, loadEngine, de
         </div>
         <p className="sr-only" aria-live="polite">{status}</p>
         {error && <p role="alert" className="rounded-md border border-destructive p-3 text-sm text-destructive">{error}</p>}
-        {output !== "" && (
+        {hasOutput && (
           <section aria-label="Result" className="space-y-3">
             <CodeEditor value={output} readOnly label="Result" language="text" minHeight={100} maxHeight={220} showCopyButton={false} />
             <div className="flex flex-wrap gap-3">

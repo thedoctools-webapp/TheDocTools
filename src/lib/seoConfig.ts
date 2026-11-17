@@ -147,7 +147,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/css-minifier": { title: "CSS Minifier – Minify CSS Online Free", description: "Minify CSS by removing whitespace and comments. Free online CSS minifier." },
   "/js-minifier": { title: "JavaScript Minifier – Minify JS Online Free", description: "Minify JavaScript by removing whitespace and comments. Free online JS minifier." },
   // Developer Tools - Hash & Security
-  "/md5-generator": { title: "MD5 Hash Generator – Generate MD5 Online", description: "Generate MD5 hash from any text string. Free online MD5 generator." },
+  "/md5-generator": { title: "MD5 Hash Generator – Generate MD5 Online", description: "Calculate an MD5 digest privately in your browser for legacy checksum comparisons. MD5 is not secure for modern security use." },
   "/sha1-generator": { title: "SHA1 Hash Generator – Generate SHA-1 Online", description: "Generate a SHA-1 digest privately in your browser for legacy compatibility checks. SHA-1 is not secure for new systems." },
   "/sha256-generator": { title: "SHA256 Hash Generator – Generate SHA-256 Online", description: "Generate a SHA-256 digest from text privately in your browser. SHA-256 is a one-way hash, not encryption." },
   "/sha512-generator": { title: "SHA512 Hash Generator – Generate SHA-512 Online", description: "Generate a SHA-512 digest from text privately in your browser. SHA-512 is a one-way hash, not encryption." },

@@ -169,6 +169,7 @@ const detectShape = (tool: ToolDef, category: string): Shape => {
 /** Input noun used across the copy ("your PDF files", "your text", ...). */
 const inputNoun = (tool: ToolDef, shape: Shape) => {
   if (tool.href === "/scan-to-pdf") return "your scan pages";
+  if (["/md5-generator", "/sha1-generator", "/sha256-generator", "/sha512-generator"].includes(tool.href)) return "your text";
   if (shape.input) return `your ${shape.input} file`;
   if (shape.isCalculator) return "your figures";
   if (shape.isGenerator) return "your settings";
@@ -178,11 +179,27 @@ const inputNoun = (tool: ToolDef, shape: Shape) => {
   return "your file";
 };
 
+const hashAlgorithmFor = (href: string) =>
+  href === "/md5-generator" ? "MD5" : href === "/sha1-generator" ? "SHA-1" : href === "/sha256-generator" ? "SHA-256" : href === "/sha512-generator" ? "SHA-512" : null;
+
 /* ------------------------------------------------------------------ */
 /* Section builders                                                    */
 /* ------------------------------------------------------------------ */
 
 const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
+  const hashAlgorithm = hashAlgorithmFor(tool.href);
+  if (hashAlgorithm === "MD5") {
+    return "MD5 Hash Generator converts exact UTF-8 text into a 32-character hexadecimal MD5 digest using browser code. Enter text and run the tool to calculate it on request; your input stays on your device. MD5 has practical collision weaknesses, so use it only for legacy checksum matching, never for passwords, signatures, or security decisions.";
+  }
+  if (hashAlgorithm === "SHA-1") {
+    return "SHA1 Hash Generator converts exact UTF-8 text into a 40-character hexadecimal SHA-1 digest using browser cryptography. Enter text and run the tool to calculate it on request; the input remains on your device. SHA-1 has known collision weaknesses, so use this page only for legacy checksum matching, never for passwords, signatures, or security decisions.";
+  }
+  if (hashAlgorithm === "SHA-256") {
+    return "SHA256 Hash Generator converts exact UTF-8 text into a 64-character lowercase hexadecimal SHA-256 digest using browser cryptography. Enter text and choose Generate SHA-256 to calculate it on request; the input stays on your device. SHA-256 is a one-way hash, not encryption, and is not a password-storage method on its own.";
+  }
+  if (hashAlgorithm === "SHA-512") {
+    return "SHA512 Hash Generator converts exact UTF-8 text into a 128-character lowercase hexadecimal SHA-512 digest using browser cryptography. Enter text and choose Generate SHA-512 to calculate it on request; the input stays on your device. SHA-512 is a one-way hash, not encryption, and is not a password-storage method on its own.";
+  }
   const noun = inputNoun(tool, shape);
   const purpose = lower(tool.description.replace(/\.$/, ""));
   const openers = [
@@ -213,6 +230,13 @@ const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
 };
 
 const buildSteps = (tool: ToolDef, shape: Shape, seed: number): ToolStep[] => {
+  if (["/md5-generator", "/sha1-generator", "/sha256-generator", "/sha512-generator"].includes(tool.href)) {
+    return [
+      { title: "Enter text", text: "Type or paste the exact text you want to hash." },
+      { title: "Generate the digest", text: `Choose Generate ${tool.title.match(/SHA-\d+/)?.[0] ?? "SHA"} to calculate the hash locally.` },
+      { title: "Copy or download", text: "Copy the digest or download it as a text file." },
+    ];
+  }
   if (tool.href === "/scan-to-pdf") {
     return [
       { title: "Capture pages or choose photos", text: "Use your device camera or select JPG and PNG document photos." },
@@ -241,6 +265,22 @@ const buildSteps = (tool: ToolDef, shape: Shape, seed: number): ToolStep[] => {
 };
 
 const buildBenefits = (tool: ToolDef, shape: Shape, seed: number): ToolBenefit[] => {
+  const hashAlgorithm = hashAlgorithmFor(tool.href);
+  if (hashAlgorithm) {
+    const localPrivacy = hashAlgorithm === "MD5"
+      ? "MD5 text is handled locally in temporary memory for a legacy digest comparison."
+      : hashAlgorithm === "SHA-1"
+      ? "SHA-1 input exists only in temporary browser memory while you compare the value."
+      : hashAlgorithm === "SHA-256"
+        ? "SHA-256 input is processed locally and is never transmitted to the DocTools service."
+        : "SHA-512 hashing takes place on the current device without uploading your text.";
+    return [
+      { title: "Local calculation", body: `${tool.title} hashes text in the browser. ${localPrivacy}` },
+      { title: "Exact input matters", body: `${tool.title} includes spaces, punctuation, line breaks, and Unicode encoded as UTF-8 bytes.` },
+      { title: "Copy or save", body: `${tool.title} presents the digest only after you run it, with separate copy and text-download actions.` },
+      { title: "Known output size", body: `${tool.title} returns a ${hashAlgorithm === "MD5" ? "32" : hashAlgorithm === "SHA-1" ? "40" : hashAlgorithm === "SHA-256" ? "64" : "128"}-character hexadecimal digest for direct comparison.` },
+    ];
+  }
   const noun = inputNoun(tool, shape);
   const speed = pick(
     [
@@ -292,6 +332,17 @@ const buildPersonas = (tool: ToolDef, shape: Shape, category: string, seed: numb
   }));
 
 const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
+  if (["/md5-generator", "/sha1-generator", "/sha256-generator", "/sha512-generator"].includes(tool.href)) {
+    const algorithm = hashAlgorithmFor(tool.href) ?? "SHA";
+    const algorithmDetail = algorithm === "MD5"
+      ? "Use this 128-bit output only for legacy checksum matching; MD5 has practical collision weaknesses and is unsuitable for security decisions."
+      : algorithm === "SHA-1"
+      ? "Use this 160-bit output only for legacy compatibility checks; SHA-1 is collision-broken and unsuitable for security decisions."
+      : algorithm === "SHA-256"
+        ? "Its 256-bit output is commonly used for file checksums and integrity comparisons, but it is not a password-storage scheme."
+        : "Its 512-bit output is longer than SHA-256 and can support checksum comparisons, but it is not a password-storage scheme.";
+    return `${tool.title} encodes the exact text as UTF-8 bytes and passes those bytes to the browser's SubtleCrypto ${algorithm} digest implementation. The result is a fixed-length ${algorithm} hexadecimal digest shown only after you request it; your text is not sent to a server. ${algorithmDetail}`;
+  }
   if (tool.href === "/scan-to-pdf") {
     return "Scan to PDF turns each camera capture or selected JPG or PNG photo into a page in a new PDF, using the photo's orientation information when available. The original photos are not changed. The PDF is assembled locally in your browser; use OCR PDF afterward if you need selectable or searchable text.";
   }
@@ -317,6 +368,37 @@ const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
 const buildFaqs = (tool: ToolDef, shape: Shape, seed: number): ToolFaq[] => {
   const noun = inputNoun(tool, shape);
   const name = tool.title;
+  if (["/md5-generator", "/sha1-generator", "/sha256-generator", "/sha512-generator"].includes(tool.href)) {
+    const algorithm = hashAlgorithmFor(tool.href) ?? "SHA";
+    const algorithmFaq = tool.href === "/md5-generator"
+      ? { q: "Is MD5 safe for passwords or signatures?", a: "No. MD5 has practical collision attacks and is unsuitable for passwords, signatures, or any security decision." }
+      : tool.href === "/sha1-generator"
+      ? { q: "Is SHA-1 safe for new applications?", a: "No. SHA-1 is vulnerable to practical collision attacks. Use SHA-256 or a modern password-hashing algorithm instead." }
+      : tool.href === "/sha256-generator"
+        ? { q: "Can I decrypt a SHA-256 digest?", a: "No. SHA-256 only creates a digest; it does not encrypt the text. Predictable inputs may still be guessed and hashed again." }
+        : { q: "Can I decrypt a SHA-512 digest?", a: "No. SHA-512 creates a one-way digest, not ciphertext. It cannot be reversed to recover the original text." };
+    return [
+      { q: "Is my text uploaded?", a: `No. ${name} calculates the digest in your browser, and your text remains on your device.` },
+      algorithmFaq,
+      { q: `Does ${algorithm} return the same digest for the same text?`, a: tool.href === "/md5-generator"
+        ? "Yes. The same exact input produces the same 32-character MD5 value; matching it does not make MD5 collision-resistant."
+        : tool.href === "/sha1-generator"
+        ? "Yes. Matching the same characters, including spaces and line breaks, returns the same 40-character SHA-1 value."
+        : tool.href === "/sha256-generator"
+          ? "Yes. Identical text produces an identical 64-character SHA-256 value, while even a small input change alters the result."
+          : tool.href === "/sha512-generator"
+            ? "Yes. Identical input produces an identical 128-character SHA-512 value; changes to the text produce a different digest."
+            : "Yes. The same input produces the same digest each time." },
+      { q: `How much can I enter in ${name}?`, a: `${name} accepts text up to 1 MB. Inputs larger than this limit are rejected before a digest is calculated.` },
+      { q: `What happens when I close ${name}?`, a: tool.href === "/md5-generator"
+        ? "The MD5 input and digest live in temporary page memory and disappear when you close the browser page."
+        : tool.href === "/sha1-generator"
+        ? "The SHA-1 input and result exist in the open browser page only; closing it clears that temporary working state."
+        : tool.href === "/sha256-generator"
+          ? "The SHA-256 input and result are temporary page data; closing the browser page clears them from the tool."
+          : "The SHA-512 input and result stay in temporary page memory; they disappear when you close the browser page." },
+    ];
+  }
   const faqs: ToolFaq[] = [
     {
       q: `Is ${name} free to use?`,

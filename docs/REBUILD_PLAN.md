@@ -1,6 +1,6 @@
 # DocTools rebuild plan | phase by phase
 
-Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prompts.md`, `docs/TOOL_STATUS.md` (generated 2026-11-09), engine tests and browser checks.
+Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prompts.md`, `docs/TOOL_STATUS.md` (generated 2026-11-17), engine tests and browser checks.
 
 ## 1. Inventory (evidence, not claims)
 
@@ -8,9 +8,9 @@ Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prom
 | --- | --- | --- |
 | Live catalog tools | 355 (27 retired tools redirect to /tools) | `src/lib/toolCategories.ts`, `docs/TOOL_STATUS.md` |
 | Categories | 41 | same |
-| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 66 | `src/tools/registry.ts` |
-| Output-verified by `scripts/audit-tools-output.mjs` | 5 | `docs/TOOL_STATUS.md`; five Phase 1 PDF outputs pass on desktop |
-| Still on the old page-per-tool setup | ~289 | catalog minus registry |
+| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 74 | `src/tools/registry.ts` (generated status: 74 entries) |
+| Output-verified tools | 11 | `docs/TOOL_STATUS.md`; desktop and mobile checks are recorded separately |
+| Still on the old page-per-tool setup | ~281 | catalog minus registry |
 | Static status | 351 "real", 4 "partial", 0 placeholders | `docs/TOOL_STATUS.md`; static status means code exists, not that behavior is correct |
 
 Processing location: every tool runs in the browser. No server-side file processing (privacy rule). Backend is used only for accounts, catalogue, blog, support, billing scaffold and analytics; no file bytes are stored.
@@ -110,4 +110,7 @@ No removed features, no mockups, no success message without a changed and valid 
 | Phase | Status |
 | --- | --- |
 | 1 | Complete for listed tools; metadata preparation, annotations, manual watermark/background masks, and region-based text replacement disclose their limitations. Signed/certified files are refused by editing and flattening tools. |
-| 2-10 | Remaining work, not yet completed |
+| 2 | Partial; compression family, OCR, Scan to PDF, and PDF safety audits completed. Forms, drawing, and batch converters remain. |
+| 3-4 | Remaining work, not yet completed |
+| 5 | Started; shared text shell and MD5, SHA-1, SHA-256, SHA-512 generators migrated with known-answer tests and legacy security warnings. |
+| 6-10 | Remaining work, not yet completed |

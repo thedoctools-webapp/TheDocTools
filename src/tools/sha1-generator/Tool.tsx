@@ -10,7 +10,7 @@ export default function Sha1GeneratorTool() {
       colorClass="bg-role-security"
       loadEngine={() => import("./engine")}
       actionLabel="Generate SHA-1"
-      safetyNotice="SHA-1 is obsolete and collision-broken. Use it only to compare legacy checksums, never for passwords, signatures, or security decisions."
+      safetyNotice="SHA-1 is vulnerable to practical collision attacks. Use it only to compare legacy checksums, never for passwords, signatures, or security decisions."
     />
   );
 }

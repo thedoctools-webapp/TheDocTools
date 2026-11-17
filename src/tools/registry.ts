@@ -76,12 +76,14 @@ import scanToPdf from "./scan-to-pdf/tool.config";
 import sha256Generator from "./sha256-generator/tool.config";
 import sha1Generator from "./sha1-generator/tool.config";
 import sha512Generator from "./sha512-generator/tool.config";
+import md5Generator from "./md5-generator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
 interface RegisteredTool { config: ToolConfig; load: Loader }
 
 export const TOOL_REGISTRY: RegisteredTool[] = [
+  { config: md5Generator, load: () => import("./md5-generator/Tool") },
   { config: sha1Generator, load: () => import("./sha1-generator/Tool") },
   { config: sha256Generator, load: () => import("./sha256-generator/Tool") },
   { config: sha512Generator, load: () => import("./sha512-generator/Tool") },
