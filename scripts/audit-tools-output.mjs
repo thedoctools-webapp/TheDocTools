@@ -132,7 +132,7 @@ const SPECS = [
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${b.length}B protected PDF`; } },
   { slug: "pdf-metadata-editor", files: [PDF], clicks: [/save|apply|update/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
-  { slug: "add-header-footer", files: [PDF], fillTextInputs: true, clicks: [/^add header\/footer$/i],
+  { slug: "add-header-footer", files: [PDF], fillTextInputs: true, clicks: [/^add header(?:\/| and )footer$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 3, `pages changed: ${p}`); return `${p} pages`; } },
   { slug: "pdf-page-size-changer", files: [PDF], clicks: [/change|apply|resize/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const d = await PDFDocument.load(b); const { width, height } = d.getPage(0).getSize(); return `${Math.round(width)}x${Math.round(height)}pt`; } },
@@ -322,7 +322,14 @@ async function runSpec(context, spec) {
     const downloadPromise = page.waitForEvent("download", { timeout: SETTLE }).catch(() => null);
 
     for (const re of spec.clicks || []) {
-      const btn = page.getByRole("button", { name: re }).first();
+      // Prefer the primary tool panel. Broad labels such as /add page numbers/i
+      // also match FAQ accordion buttons lower on the page, causing false
+      // "no file was downloaded" failures when the audit clicked an FAQ.
+      const inputPanel = page.locator('main section[aria-labelledby="ts-input"]');
+      const primaryMatches = inputPanel.getByRole("button", { name: re });
+      const btn = (await primaryMatches.count())
+        ? primaryMatches.last()
+        : page.getByRole("button", { name: re }).first();
       await btn.waitFor({ state: "visible", timeout: 20_000 }).catch(() => {});
       if (await btn.count().catch(() => 0)) {
         for (let i = 0; i < 12 && (await btn.isDisabled().catch(() => false)); i++) await page.waitForTimeout(500);

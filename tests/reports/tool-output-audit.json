@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-11-17T16:59:20.310Z",
+  "generatedAt": "2026-11-17T17:16:32.224Z",
   "viewport": "mixed",
   "total": 76,
-  "passed": 47,
+  "passed": 52,
   "results": [
     {
       "slug": "add-header-footer",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "header-footer_sample.pdf (2371B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "add-page-numbers",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
+      "status": "pass",
+      "detail": "3 numbered pages",
+      "file": "numbered_sample.pdf (2253B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "add-watermark",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
+      "status": "pass",
+      "detail": "3 pages watermarked",
+      "file": "watermarked_sample.pdf (2500B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -70,13 +70,10 @@
     },
     {
       "slug": "edit-pdf",
-      "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
-      "file": "",
-      "errors": [
-        "Cannot set properties of undefined (setting 'workerSrc')",
-        "Cannot set properties of undefined (setting 'workerSrc')"
-      ],
+      "status": "pass",
+      "detail": "annotation readable; source text preserved",
+      "file": "edited_sample.pdf (1941B)",
+      "errors": [],
       "viewport": "desktop"
     },
     {
@@ -106,12 +103,9 @@
     {
       "slug": "extract-pages",
       "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
+      "detail": "no file was downloaded",
       "file": "",
-      "errors": [
-        "Cannot set properties of undefined (setting 'workerSrc')",
-        "Cannot set properties of undefined (setting 'workerSrc')"
-      ],
+      "errors": [],
       "viewport": "desktop"
     },
     {
@@ -292,9 +286,9 @@
     },
     {
       "slug": "merge-pdf",
-      "status": "fail",
-      "detail": "no file was downloaded",
-      "file": "",
+      "status": "pass",
+      "detail": "6 pages",
+      "file": "merged.pdf (2370B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -376,12 +370,9 @@
     {
       "slug": "pdf-to-excel",
       "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
+      "detail": "no file was downloaded",
       "file": "",
-      "errors": [
-        "Cannot set properties of undefined (setting 'workerSrc')",
-        "Cannot set properties of undefined (setting 'workerSrc')"
-      ],
+      "errors": [],
       "viewport": "desktop"
     },
     {
@@ -414,12 +405,9 @@
     {
       "slug": "pdf-to-word",
       "status": "fail",
-      "detail": "for: Timeout 15000ms exceeded.",
+      "detail": "no file was downloaded",
       "file": "",
-      "errors": [
-        "Cannot set properties of undefined (setting 'workerSrc')",
-        "Cannot set properties of undefined (setting 'workerSrc')"
-      ],
+      "errors": [],
       "viewport": "desktop"
     },
     {

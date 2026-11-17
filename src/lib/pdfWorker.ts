@@ -6,4 +6,15 @@ import * as pdfjsLib from "pdfjs-dist";
 // eslint-disable-next-line import/no-unresolved
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.js?url";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+// Vite's optimized dependency wrapper can expose the PDF.js API only on its
+// default export in the editor preview, while published bundles use named
+// exports. Resolve both module shapes before configuring the local worker.
+const pdfjsApi = (
+  pdfjsLib.GlobalWorkerOptions ? pdfjsLib : pdfjsLib.default
+) as typeof import("pdfjs-dist");
+
+if (!pdfjsApi?.GlobalWorkerOptions) {
+  throw new Error("PDF.js did not expose its worker configuration.");
+}
+
+pdfjsApi.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
