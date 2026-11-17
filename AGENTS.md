@@ -16,3 +16,4 @@
 - Manual PDF region masks and text replacement share `src/tools/shared/maskPdfRegions.ts`; rasterize every page before drawing covers, map viewer coordinates through crop/rotation geometry, and refuse signed or certified inputs | prevent recoverable source content and misplaced masks.
 - PDF compression tools share `src/tools/shared/compressPdf.ts` with an injectable browser renderer and explicit rasterization-loss disclosures | keep output behavior consistent, testable, and client-side.
 - OCR tools use local static Tesseract assets, retain source PDF pages, overlay text-only OCR layers, and refuse signed inputs | preserve client-side privacy and source visuals.
+- Text-only utilities use a shared `src/tools/text/TextToolShell` with lazy, pure per-tool engines and known-answer tests | keep simple developer/data/text tools consistent without involving file processing.

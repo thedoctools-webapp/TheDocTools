@@ -212,9 +212,6 @@ const HtmlMinifier = lazy(() => import("./pages/developer/HtmlMinifier"));
 const CssMinifier = lazy(() => import("./pages/developer/CssMinifier"));
 const JsMinifier = lazy(() => import("./pages/developer/JsMinifier"));
 const Md5Generator = lazy(() => import("./pages/developer/Md5Generator"));
-const Sha1GeneratorPage = lazy(() => import("./pages/developer/ShaGenerator").then(m => ({ default: m.Sha1Generator })));
-const Sha256GeneratorPage = lazy(() => import("./pages/developer/ShaGenerator").then(m => ({ default: m.Sha256Generator })));
-const Sha512GeneratorPage = lazy(() => import("./pages/developer/ShaGenerator").then(m => ({ default: m.Sha512Generator })));
 const PasswordGenerator = lazy(() => import("./pages/developer/PasswordGenerator"));
 const UuidGenerator = lazy(() => import("./pages/developer/UuidGenerator"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
@@ -770,9 +767,6 @@ const App = () => (
               <Route path="/css-minifier" element={<CssMinifier />} />
               <Route path="/js-minifier" element={<JsMinifier />} />
               <Route path="/md5-generator" element={<Md5Generator />} />
-              <Route path="/sha1-generator" element={<Sha1GeneratorPage />} />
-              <Route path="/sha256-generator" element={<Sha256GeneratorPage />} />
-              <Route path="/sha512-generator" element={<Sha512GeneratorPage />} />
               <Route path="/password-generator" element={<PasswordGenerator />} />
               <Route path="/uuid-generator" element={<UuidGenerator />} />
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />

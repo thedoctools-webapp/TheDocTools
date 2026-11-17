@@ -292,9 +292,9 @@ export const categories: ToolCategory[] = [
     label: "Hash & Security",
     tools: [
       { title: "MD5 Hash Generator", description: "Generate MD5 hash from text", icon: Fingerprint, colorClass: "bg-role-security", href: "/md5-generator", tags: ["md5", "hash", "checksum", "developer"], isNew: true },
-      { title: "SHA1 Hash Generator", description: "Generate SHA-1 hash from text", icon: Fingerprint, colorClass: "bg-role-security", href: "/sha1-generator", tags: ["sha1", "hash", "developer"], isNew: true },
-      { title: "SHA256 Hash Generator", description: "Generate SHA-256 hash from text", icon: Fingerprint, colorClass: "bg-role-security", href: "/sha256-generator", tags: ["sha256", "hash", "developer"], isNew: true },
-      { title: "SHA512 Hash Generator", description: "Generate SHA-512 hash from text", icon: Fingerprint, colorClass: "bg-role-security", href: "/sha512-generator", tags: ["sha512", "hash", "developer"], isNew: true },
+      { title: "SHA1 Hash Generator", description: "Generate a SHA-1 digest locally for compatibility checks; not for security-sensitive use", icon: Fingerprint, colorClass: "bg-role-security", href: "/sha1-generator", tags: ["sha1", "hash", "developer"], isNew: true },
+      { title: "SHA256 Hash Generator", description: "Generate a SHA-256 digest locally from text", icon: Fingerprint, colorClass: "bg-role-security", href: "/sha256-generator", tags: ["sha256", "hash", "developer"], isNew: true },
+      { title: "SHA512 Hash Generator", description: "Generate a SHA-512 digest locally from text", icon: Fingerprint, colorClass: "bg-role-security", href: "/sha512-generator", tags: ["sha512", "hash", "developer"], isNew: true },
       { title: "Password Generator", description: "Generate secure random passwords", icon: KeyRound, colorClass: "bg-role-security", href: "/password-generator", tags: ["password", "generate", "secure", "developer"], isNew: true },
       { title: "UUID Generator", description: "Generate random UUID v4 identifiers", icon: Hash, colorClass: "bg-role-security", href: "/uuid-generator", tags: ["uuid", "guid", "generate", "developer"], isNew: true },
     ],

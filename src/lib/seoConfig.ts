@@ -148,9 +148,9 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/js-minifier": { title: "JavaScript Minifier – Minify JS Online Free", description: "Minify JavaScript by removing whitespace and comments. Free online JS minifier." },
   // Developer Tools - Hash & Security
   "/md5-generator": { title: "MD5 Hash Generator – Generate MD5 Online", description: "Generate MD5 hash from any text string. Free online MD5 generator." },
-  "/sha1-generator": { title: "SHA1 Hash Generator – Generate SHA-1 Online", description: "Generate SHA-1 hash from any text string. Free online SHA1 generator." },
-  "/sha256-generator": { title: "SHA256 Hash Generator – Generate SHA-256 Online", description: "Generate SHA-256 hash from text. Free online SHA256 generator." },
-  "/sha512-generator": { title: "SHA512 Hash Generator – Generate SHA-512 Online", description: "Generate SHA-512 hash from text. Free online SHA512 generator." },
+  "/sha1-generator": { title: "SHA1 Hash Generator – Generate SHA-1 Online", description: "Generate a SHA-1 digest privately in your browser for legacy compatibility checks. SHA-1 is not secure for new systems." },
+  "/sha256-generator": { title: "SHA256 Hash Generator – Generate SHA-256 Online", description: "Generate a SHA-256 digest from text privately in your browser. SHA-256 is a one-way hash, not encryption." },
+  "/sha512-generator": { title: "SHA512 Hash Generator – Generate SHA-512 Online", description: "Generate a SHA-512 digest from text privately in your browser. SHA-512 is a one-way hash, not encryption." },
   "/password-generator": { title: "Password Generator – Create Secure Passwords", description: "Generate secure random passwords with custom length and character options. Free online." },
   "/uuid-generator": { title: "UUID Generator – Generate UUID v4 Online", description: "Generate random UUID v4 identifiers instantly. Free online UUID generator." },
   // Developer Tools - Text Processing

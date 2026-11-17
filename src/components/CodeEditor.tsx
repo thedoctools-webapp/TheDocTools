@@ -118,6 +118,7 @@ const CodeEditor = ({
         )}
         <textarea
           ref={textareaRef}
+          aria-label={label ?? "Text input"}
           value={value}
           onChange={(e) => onChange?.(e.target.value)}
           onScroll={syncScroll}
