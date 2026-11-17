@@ -2,6 +2,7 @@
 
 - [x] Build a reusable text-tool shell; migrate MD5, SHA-1, SHA-256, and SHA-512 generators with known-answer tests and prominent legacy-security warnings.
 - [x] Verify all four hash tools in desktop/mobile output audits, including known digest downloads and visible warnings for MD5 and SHA-1.
+- [x] Migrate Password Generator into the shared registry with Random, EFF Diceware Passphrase, and Bulk modes; use unbiased Web Crypto sampling and verify generated downloads on desktop and mobile.
 - [ ] Continue migrating remaining developer, data, text, and calculator families in later batches.
 - [ ] Investigate the full downloaded-output audit: latest attempt timed out after 10 minutes at 41/70 passing; rerun remaining checks in smaller batches and separate true failures from runner timeouts.
 - [x] Migrate Scan to PDF into the shared tool architecture while retaining camera capture and photo uploads; verify route, catalog, camera lifecycle, and downloaded PDF output.

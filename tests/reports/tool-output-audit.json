@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-17T15:59:22.608Z",
+  "generatedAt": "2026-11-17T16:35:13.212Z",
   "viewport": "mixed",
-  "total": 74,
-  "passed": 45,
+  "total": 76,
+  "passed": 47,
   "results": [
     {
       "slug": "add-header-footer",
@@ -324,6 +324,22 @@
         "Cannot set properties of undefined (setting 'workerSrc')"
       ],
       "viewport": "desktop"
+    },
+    {
+      "slug": "password-generator",
+      "status": "pass",
+      "detail": "16-character download includes all four selected character sets",
+      "file": "passwords.txt (16B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "password-generator",
+      "status": "pass",
+      "detail": "16-character download includes all four selected character sets",
+      "file": "passwords.txt (16B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "pdf-blank-page-remover",

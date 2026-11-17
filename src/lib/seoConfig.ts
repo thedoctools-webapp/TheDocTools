@@ -151,7 +151,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/sha1-generator": { title: "SHA1 Hash Generator – Generate SHA-1 Online", description: "Generate a SHA-1 digest privately in your browser for legacy compatibility checks. SHA-1 is not secure for new systems." },
   "/sha256-generator": { title: "SHA256 Hash Generator – Generate SHA-256 Online", description: "Generate a SHA-256 digest from text privately in your browser. SHA-256 is a one-way hash, not encryption." },
   "/sha512-generator": { title: "SHA512 Hash Generator – Generate SHA-512 Online", description: "Generate a SHA-512 digest from text privately in your browser. SHA-512 is a one-way hash, not encryption." },
-  "/password-generator": { title: "Password Generator – Create Secure Passwords", description: "Generate secure random passwords with custom length and character options. Free online." },
+  "/password-generator": { title: "Password Generator | Random Passwords and Diceware Passphrases", description: "Generate random passwords, EFF Diceware passphrases, or bulk password lists locally in your browser with unbiased Web Crypto randomness." },
   "/uuid-generator": { title: "UUID Generator – Generate UUID v4 Online", description: "Generate random UUID v4 identifiers instantly. Free online UUID generator." },
   // Developer Tools - Text Processing
   "/text-diff-checker": { title: "Text Diff Checker – Compare Text Online", description: "Compare two texts and highlight differences line by line. Free online diff tool." },

@@ -169,6 +169,7 @@ const detectShape = (tool: ToolDef, category: string): Shape => {
 /** Input noun used across the copy ("your PDF files", "your text", ...). */
 const inputNoun = (tool: ToolDef, shape: Shape) => {
   if (tool.href === "/scan-to-pdf") return "your scan pages";
+  if (tool.href === "/password-generator") return "your password settings";
   if (["/md5-generator", "/sha1-generator", "/sha256-generator", "/sha512-generator"].includes(tool.href)) return "your text";
   if (shape.input) return `your ${shape.input} file`;
   if (shape.isCalculator) return "your figures";
@@ -187,6 +188,9 @@ const hashAlgorithmFor = (href: string) =>
 /* ------------------------------------------------------------------ */
 
 const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
+  if (tool.href === "/password-generator") {
+    return "Password Generator creates random passwords, EFF Diceware passphrases, or bulk lists locally in your browser. Choose a mode and its options, then generate, copy, or download the result. Web Crypto and rejection sampling provide secure, unbiased random choices; values stay in temporary page memory until you close the page.";
+  }
   const hashAlgorithm = hashAlgorithmFor(tool.href);
   if (hashAlgorithm === "MD5") {
     return "MD5 Hash Generator converts exact UTF-8 text into a 32-character hexadecimal MD5 digest using browser code. Enter text and run the tool to calculate it on request; your input stays on your device. MD5 has practical collision weaknesses, so use it only for legacy checksum matching, never for passwords, signatures, or security decisions.";
@@ -230,6 +234,13 @@ const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
 };
 
 const buildSteps = (tool: ToolDef, shape: Shape, seed: number): ToolStep[] => {
+  if (tool.href === "/password-generator") {
+    return [
+      { title: "Choose a mode", text: "Select Random, Passphrase, or Bulk." },
+      { title: "Set your options", text: "Choose character types and length, word count and separator, or password count." },
+      { title: "Generate and save", text: "Create the values locally, then copy them or download the text file." },
+    ];
+  }
   if (["/md5-generator", "/sha1-generator", "/sha256-generator", "/sha512-generator"].includes(tool.href)) {
     const algorithm = hashAlgorithmFor(tool.href) ?? "hash";
     return [
@@ -333,6 +344,9 @@ const buildPersonas = (tool: ToolDef, shape: Shape, category: string, seed: numb
   }));
 
 const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
+  if (tool.href === "/password-generator") {
+    return "Password Generator uses the browser's Web Crypto random source with rejection sampling to select password characters and words without modulo bias. Passphrases use the local 7,776-word EFF Diceware list. Generation runs only on your device; results and recent values remain in temporary page memory and are never uploaded.";
+  }
   if (["/md5-generator", "/sha1-generator", "/sha256-generator", "/sha512-generator"].includes(tool.href)) {
     const algorithm = hashAlgorithmFor(tool.href) ?? "SHA";
     const algorithmDetail = algorithm === "MD5"
@@ -367,6 +381,14 @@ const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
 
 
 const buildFaqs = (tool: ToolDef, shape: Shape, seed: number): ToolFaq[] => {
+  if (tool.href === "/password-generator") {
+    return [
+      { q: "Are passwords generated on a server?", a: "No. Passwords and passphrases are generated locally in your browser with Web Crypto." },
+      { q: "How are passphrase words selected?", a: "Words are selected from the full 7,776-word EFF Diceware list using unbiased random sampling." },
+      { q: "What are the supported limits?", a: "Random passwords are 4 to 128 characters. Bulk passwords are 8 to 64 characters each, with 5 to 50 outputs. Passphrases contain 3 to 8 words." },
+      { q: "Are recent passwords saved?", a: "No. Current and recent results are kept only in temporary memory on this page and are not saved to an account." },
+    ];
+  }
   const noun = inputNoun(tool, shape);
   const name = tool.title;
   if (["/md5-generator", "/sha1-generator", "/sha256-generator", "/sha512-generator"].includes(tool.href)) {
@@ -465,7 +487,9 @@ const buildChecklist = (tool: ToolDef, shape: Shape, seed: number): string[] => 
     `${name} needs no account, email address or payment details`,
     shape.fileBased
       ? `${name} is batch-friendly: reuse it immediately on the next file`
-      : `${name} shows live output that updates as you type`,
+      : tool.href === "/password-generator"
+        ? `${name} generates only when you press the button, so passwords are not created until you ask for them`
+        : `${name} shows live output that updates as you type`,
     `${name} is keyboard accessible and screen-reader friendly`,
     `${name} is free forever, with no watermark on the result`,
   ];

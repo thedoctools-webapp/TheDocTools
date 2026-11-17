@@ -211,7 +211,6 @@ const JsBeautifier = lazy(() => import("./pages/developer/JsBeautifier"));
 const HtmlMinifier = lazy(() => import("./pages/developer/HtmlMinifier"));
 const CssMinifier = lazy(() => import("./pages/developer/CssMinifier"));
 const JsMinifier = lazy(() => import("./pages/developer/JsMinifier"));
-const PasswordGenerator = lazy(() => import("./pages/developer/PasswordGenerator"));
 const UuidGenerator = lazy(() => import("./pages/developer/UuidGenerator"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
 const LineSorter = lazy(() => import("./pages/developer/LineSorter"));
@@ -765,7 +764,6 @@ const App = () => (
               <Route path="/html-minifier" element={<HtmlMinifier />} />
               <Route path="/css-minifier" element={<CssMinifier />} />
               <Route path="/js-minifier" element={<JsMinifier />} />
-              <Route path="/password-generator" element={<PasswordGenerator />} />
               <Route path="/uuid-generator" element={<UuidGenerator />} />
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />
               <Route path="/line-sorter" element={<LineSorter />} />

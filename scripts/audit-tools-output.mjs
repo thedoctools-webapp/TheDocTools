@@ -252,6 +252,15 @@ const SPECS = [
       return `${length}-character digest matches the abc known-answer vector`;
     },
   })),
+  { slug: "password-generator", clicks: [/^Generate password$/i, /^Download result$/i],
+    check: async (b, name) => {
+      const passwords = b.toString("utf8").trim().split("\n");
+      assert(name === "passwords.txt", `unexpected download name: ${name}`);
+      assert(passwords.length === 1, `expected one password, got ${passwords.length}`);
+      assert(passwords[0].length === 16, `expected 16 characters, got ${passwords[0].length}`);
+      assert(/[A-Z]/.test(passwords[0]) && /[a-z]/.test(passwords[0]) && /\d/.test(passwords[0]) && /[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]/.test(passwords[0]), "password is missing a selected character type");
+      return "16-character download includes all four selected character sets";
+    } },
 ];
 
 // ---------- runner ----------
