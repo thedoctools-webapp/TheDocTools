@@ -231,9 +231,10 @@ const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
 
 const buildSteps = (tool: ToolDef, shape: Shape, seed: number): ToolStep[] => {
   if (["/md5-generator", "/sha1-generator", "/sha256-generator", "/sha512-generator"].includes(tool.href)) {
+    const algorithm = hashAlgorithmFor(tool.href) ?? "hash";
     return [
       { title: "Enter text", text: "Type or paste the exact text you want to hash." },
-      { title: "Generate the digest", text: `Choose Generate ${tool.title.match(/SHA-\d+/)?.[0] ?? "SHA"} to calculate the hash locally.` },
+      { title: "Generate the digest", text: `Choose Generate ${algorithm} to calculate the hash locally.` },
       { title: "Copy or download", text: "Copy the digest or download it as a text file." },
     ];
   }

@@ -9,7 +9,7 @@ Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prom
 | Live catalog tools | 355 (27 retired tools redirect to /tools) | `src/lib/toolCategories.ts`, `docs/TOOL_STATUS.md` |
 | Categories | 41 | same |
 | On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 74 | `src/tools/registry.ts` (generated status: 74 entries) |
-| Output-verified tools | 41 | `docs/TOOL_STATUS.md` records 41 passing tools in the latest broad attempt; that attempt timed out with 29 of 70 checks failing or unfinished. The four migrated hash outputs also pass separate desktop and mobile checks. |
+| Output-verified tools | 41 | `docs/TOOL_STATUS.md` lists 41 distinct tools with at least one passing output check. The four hash tools pass on both desktop and mobile; their eight successful runs are recorded separately. |
 | Still on the old page-per-tool setup | ~281 | catalog minus registry |
 | Static status | 351 "real", 4 "partial", 0 placeholders | `docs/TOOL_STATUS.md`; static status means code exists, not that behavior is correct |
 

@@ -6,6 +6,7 @@ import ToolPageShell from "@/components/ToolPageShell";
 import CodeEditor from "@/components/CodeEditor";
 import { toast } from "sonner";
 import type { EngineContext, EngineResult, ToolConfig } from "../types";
+import { isWithinTextLimit } from "./textInputLimit";
 
 interface TextEngineOptions { [key: string]: unknown }
 interface TextEngine { run: (input: string, options: TextEngineOptions, ctx: EngineContext) => Promise<EngineResult<string>> }
@@ -95,7 +96,7 @@ export default function TextToolShell({ config, icon, colorClass, loadEngine, de
           <CodeEditor
             value={input}
             onChange={(value) => {
-              if (new TextEncoder().encode(value).byteLength > maxBytes) {
+              if (!isWithinTextLimit(value, maxBytes)) {
                 setOutput("");
               setHasOutput(false);
                 setError(`Text must be no larger than ${config.input.maxSizeMb ?? 1} MB.`);
