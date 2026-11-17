@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-17T21:04:49.978Z",
+  "generatedAt": "2026-11-17T21:06:40.316Z",
   "viewport": "mixed",
-  "total": 80,
-  "passed": 80,
+  "total": 99,
+  "passed": 99,
   "results": [
     {
       "slug": "add-header-footer",
@@ -45,6 +45,14 @@
       "viewport": "desktop"
     },
     {
+      "slug": "compress-images-pdf",
+      "status": "pass",
+      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
+      "file": "compressed_images.pdf (1870782B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "compress-pdf",
       "status": "pass",
       "detail": "3 pages; reduced 6782848 bytes; page text flattened",
@@ -59,6 +67,14 @@
       "file": "cropped_sample.pdf (1584B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "crop-pdf",
+      "status": "pass",
+      "detail": "crop box 538x785pt",
+      "file": "cropped_sample.pdf (1585B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "csv-to-excel",
@@ -123,6 +139,14 @@
       "file": "flattened_sample.pdf (1572B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "flatten-pdf",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "flattened_sample.pdf (1572B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "gif-to-jpg",
@@ -253,6 +277,14 @@
       "viewport": "desktop"
     },
     {
+      "slug": "jpg-to-pdf",
+      "status": "pass",
+      "detail": "2 pages",
+      "file": "pictures.pdf (1959B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "jpg-to-png",
       "status": "pass",
       "detail": "png 64x48",
@@ -325,6 +357,14 @@
       "viewport": "desktop"
     },
     {
+      "slug": "organize-pages",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "organized_sample.pdf (1531B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "password-generator",
       "status": "pass",
       "detail": "16-character download includes all four selected character sets",
@@ -347,6 +387,14 @@
       "file": "no-blanks_sample-blank.pdf (975B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-blank-page-remover",
+      "status": "pass",
+      "detail": "1 pages",
+      "file": "no-blanks_sample-blank.pdf (976B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "pdf-bookmark-editor",
@@ -373,6 +421,14 @@
       "viewport": "desktop"
     },
     {
+      "slug": "pdf-page-size-changer",
+      "status": "pass",
+      "detail": "595x842pt",
+      "file": "resized_sample.pdf (2637B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "pdf-to-excel",
       "status": "pass",
       "detail": "8 rows",
@@ -395,6 +451,14 @@
       "file": "pdf-to-jpg.zip (91422B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-to-jpg",
+      "status": "pass",
+      "detail": "zip of 3 images",
+      "file": "pdf-to-jpg.zip (91422B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "pdf-to-pdfa",
@@ -461,12 +525,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "protect-pdf",
+      "status": "pass",
+      "detail": "3374B protected PDF",
+      "file": "protected_sample.pdf (3374B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "reduce-pdf-resolution",
       "status": "pass",
       "detail": "3 pages; reduced 6782849 bytes; page text flattened",
       "file": "reduced_resolution.pdf (1870782B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "reduce-pdf-resolution",
+      "status": "pass",
+      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
+      "file": "reduced_resolution.pdf (1870782B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "remove-background-pdf",
@@ -477,12 +557,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "remove-background-pdf",
+      "status": "pass",
+      "detail": "3 pages flattened; no source text is searchable",
+      "file": "background-covered_sample.pdf (53239B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "remove-pages",
       "status": "pass",
       "detail": "2 pages left",
       "file": "trimmed_sample.pdf (1247B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "remove-pages",
+      "status": "pass",
+      "detail": "2 pages left",
+      "file": "trimmed_sample.pdf (1247B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "remove-watermark-pdf",
@@ -493,12 +589,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "remove-watermark-pdf",
+      "status": "pass",
+      "detail": "3 pages flattened; no source text is searchable",
+      "file": "watermark-covered_sample.pdf (53239B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "repair-pdf",
       "status": "pass",
       "detail": "3 pages",
       "file": "repaired_sample.pdf (2438B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "repair-pdf",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "repaired_sample.pdf (2438B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "replace-text-pdf",
@@ -509,10 +621,34 @@
       "viewport": "desktop"
     },
     {
+      "slug": "replace-text-pdf",
+      "status": "pass",
+      "detail": "replacement readable; source page text flattened",
+      "file": "replaced_sample.pdf (53676B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "rotate-pdf",
       "status": "pass",
       "detail": "rotated 90deg, 3 pages",
       "file": "rotated_sample.pdf (1544B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "rotate-pdf",
+      "status": "pass",
+      "detail": "rotated 90deg, 3 pages",
+      "file": "rotated_sample.pdf (1545B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "scan-to-pdf",
+      "status": "pass",
+      "detail": "1 pages",
+      "file": "scanned_document.pdf (961B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -522,7 +658,7 @@
       "detail": "1 pages",
       "file": "scanned_document.pdf (961B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "sha1-generator",
@@ -581,6 +717,14 @@
       "viewport": "desktop"
     },
     {
+      "slug": "sign-pdf",
+      "status": "pass",
+      "detail": "4 pages | visible marks, not cryptographically signed",
+      "file": "signed_sample.pdf (2721B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "split-pdf",
       "status": "pass",
       "detail": "zip of 3 PDFs",
@@ -619,6 +763,14 @@
       "file": "unlocked_sample.pdf (1532B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "unlock-pdf",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "unlocked_sample.pdf (1532B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "webp-compressor",
