@@ -80,6 +80,9 @@ import md5Generator from "./md5-generator/tool.config";
 import passwordGenerator from "./password-generator/tool.config";
 import jsonValidator from "./json-validator/tool.config";
 import jsonMinifier from "./json-minifier/tool.config";
+import jsonToCsv from "./json-to-csv/tool.config";
+import jsonToXml from "./json-to-xml/tool.config";
+import jsonToYaml from "./json-to-yaml/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -93,6 +96,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: sha512Generator, load: () => import("./sha512-generator/Tool") },
   { config: jsonValidator, load: () => import("./json-validator/Tool") },
   { config: jsonMinifier, load: () => import("./json-minifier/Tool") },
+  { config: jsonToCsv, load: () => import("./json-to-csv/Tool") },
+  { config: jsonToXml, load: () => import("./json-to-xml/Tool") },
+  { config: jsonToYaml, load: () => import("./json-to-yaml/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },
