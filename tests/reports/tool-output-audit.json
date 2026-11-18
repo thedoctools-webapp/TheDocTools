@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-18T01:32:59.908Z",
-  "viewport": "mixed",
-  "total": 142,
-  "passed": 142,
+  "generatedAt": "2026-11-18T04:27:26.131Z",
+  "viewport": "desktop+mobile",
+  "total": 176,
+  "passed": 176,
   "results": [
     {
       "slug": "add-header-footer",
@@ -40,7 +40,7 @@
       "slug": "add-watermark",
       "status": "pass",
       "detail": "3 pages watermarked",
-      "file": "watermarked_sample.pdf (2500B)",
+      "file": "watermarked_sample.pdf (2502B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -69,10 +69,26 @@
       "viewport": "mobile"
     },
     {
+      "slug": "case-converter",
+      "status": "pass",
+      "detail": "uppercase conversion preserves emoji",
+      "file": "converted-text.txt (10B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "case-converter",
+      "status": "pass",
+      "detail": "uppercase conversion preserves emoji",
+      "file": "converted-text.txt (10B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "compress-images-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 6782848 bytes; page text flattened",
-      "file": "compressed_images.pdf (1870783B)",
+      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
+      "file": "compressed_images.pdf (1870782B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -87,16 +103,16 @@
     {
       "slug": "compress-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 6782848 bytes; page text flattened",
-      "file": "compressed_compression-sample.pdf (1870783B)",
+      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
+      "file": "compressed_compression-sample.pdf (1870782B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "compress-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 6782848 bytes; page text flattened",
-      "file": "compressed_compression-sample.pdf (1870783B)",
+      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
+      "file": "compressed_compression-sample.pdf (1870782B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -104,7 +120,7 @@
       "slug": "crop-pdf",
       "status": "pass",
       "detail": "crop box 538x785pt",
-      "file": "cropped_sample.pdf (1584B)",
+      "file": "cropped_sample.pdf (1586B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -112,7 +128,7 @@
       "slug": "crop-pdf",
       "status": "pass",
       "detail": "crop box 538x785pt",
-      "file": "cropped_sample.pdf (1585B)",
+      "file": "cropped_sample.pdf (1586B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -208,7 +224,7 @@
       "slug": "extract-pages",
       "status": "pass",
       "detail": "1 page",
-      "file": "extracted_sample.pdf (950B)",
+      "file": "extracted_sample.pdf (951B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -529,6 +545,22 @@
       "status": "pass",
       "detail": "xlsx",
       "file": "converted.xlsx (18488B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "line-sorter",
+      "status": "pass",
+      "detail": "alphabetical sort preserves all lines",
+      "file": "sorted-lines.txt (16B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "line-sorter",
+      "status": "pass",
+      "detail": "alphabetical sort preserves all lines",
+      "file": "sorted-lines.txt (16B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -560,7 +592,7 @@
       "slug": "merge-pdf",
       "status": "pass",
       "detail": "6 pages",
-      "file": "merged.pdf (2370B)",
+      "file": "merged.pdf (2371B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -583,16 +615,16 @@
     {
       "slug": "optimize-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 8058505 bytes; page text flattened",
-      "file": "optimized_compression-sample.pdf (595126B)",
+      "detail": "3 pages; reduced 8058506 bytes; page text flattened",
+      "file": "optimized_compression-sample.pdf (595125B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "optimize-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 8058505 bytes; page text flattened",
-      "file": "optimized_compression-sample.pdf (595126B)",
+      "detail": "3 pages; reduced 8058506 bytes; page text flattened",
+      "file": "optimized_compression-sample.pdf (595125B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -600,7 +632,7 @@
       "slug": "organize-pages",
       "status": "pass",
       "detail": "3 pages",
-      "file": "organized_sample.pdf (1532B)",
+      "file": "organized_sample.pdf (1531B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -632,7 +664,7 @@
       "slug": "pdf-blank-page-remover",
       "status": "pass",
       "detail": "1 pages",
-      "file": "no-blanks_sample-blank.pdf (975B)",
+      "file": "no-blanks_sample-blank.pdf (976B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -640,7 +672,7 @@
       "slug": "pdf-blank-page-remover",
       "status": "pass",
       "detail": "1 pages",
-      "file": "no-blanks_sample-blank.pdf (976B)",
+      "file": "no-blanks_sample-blank.pdf (975B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -656,7 +688,7 @@
       "slug": "pdf-bookmark-editor",
       "status": "pass",
       "detail": "3 pages",
-      "file": "bookmarked.pdf (1665B)",
+      "file": "bookmarked.pdf (1667B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -675,20 +707,20 @@
       "file": "edited_sample.pdf (1568B)",
       "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "pdf-page-size-changer",
-      "status": "pass",
-      "detail": "595x842pt",
-      "file": "resized_sample.pdf (2638B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "pdf-page-size-changer",
       "status": "pass",
       "detail": "595x842pt",
       "file": "resized_sample.pdf (2637B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-page-size-changer",
+      "status": "pass",
+      "detail": "595x842pt",
+      "file": "resized_sample.pdf (2638B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -831,8 +863,8 @@
     {
       "slug": "protect-pdf",
       "status": "pass",
-      "detail": "3374B protected PDF",
-      "file": "protected_sample.pdf (3374B)",
+      "detail": "3375B protected PDF",
+      "file": "protected_sample.pdf (3375B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -869,6 +901,54 @@
       "viewport": "mobile"
     },
     {
+      "slug": "remove-duplicate-lines",
+      "status": "pass",
+      "detail": "first matching line and blank lines preserved",
+      "file": "unique-lines.txt (14B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "remove-duplicate-lines",
+      "status": "pass",
+      "detail": "first matching line and blank lines preserved",
+      "file": "unique-lines.txt (14B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "remove-duplicate-words",
+      "status": "pass",
+      "detail": "case-insensitive duplicate words removed",
+      "file": "unique-words.txt (45B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "remove-duplicate-words",
+      "status": "pass",
+      "detail": "case-insensitive duplicate words removed",
+      "file": "unique-words.txt (45B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "remove-extra-spaces",
+      "status": "pass",
+      "detail": "whitespace cleanup and line-spacing limits verified",
+      "file": "cleaned-text.txt (17B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "remove-extra-spaces",
+      "status": "pass",
+      "detail": "whitespace cleanup and line-spacing limits verified",
+      "file": "cleaned-text.txt (17B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "remove-pages",
       "status": "pass",
       "detail": "2 pages left",
@@ -880,7 +960,7 @@
       "slug": "remove-pages",
       "status": "pass",
       "detail": "2 pages left",
-      "file": "trimmed_sample.pdf (1247B)",
+      "file": "trimmed_sample.pdf (1246B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -896,7 +976,7 @@
       "slug": "remove-watermark-pdf",
       "status": "pass",
       "detail": "3 pages flattened; no source text is searchable",
-      "file": "watermark-covered_sample.pdf (53239B)",
+      "file": "watermark-covered_sample.pdf (53654B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -931,14 +1011,6 @@
       "file": "replaced_sample.pdf (53676B)",
       "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "rotate-pdf",
-      "status": "pass",
-      "detail": "rotated 90deg, 3 pages",
-      "file": "rotated_sample.pdf (1544B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "rotate-pdf",
@@ -946,6 +1018,14 @@
       "detail": "rotated 90deg, 3 pages",
       "file": "rotated_sample.pdf (1545B)",
       "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "rotate-pdf",
+      "status": "pass",
+      "detail": "rotated 90deg, 3 pages",
+      "file": "rotated_sample.pdf (1544B)",
+      "errors": [],
       "viewport": "mobile"
     },
     {
@@ -961,6 +1041,22 @@
       "status": "pass",
       "detail": "1 pages",
       "file": "scanned_document.pdf (961B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "sentence-counter",
+      "status": "pass",
+      "detail": "sentence count and sentence-length statistics verified",
+      "file": "sentence-count.txt (97B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "sentence-counter",
+      "status": "pass",
+      "detail": "sentence count and sentence-length statistics verified",
+      "file": "sentence-count.txt (97B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1029,6 +1125,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "slugify-text",
+      "status": "pass",
+      "detail": "diacritics, punctuation, and multiple lines verified",
+      "file": "slugs.txt (24B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "slugify-text",
+      "status": "pass",
+      "detail": "diacritics, punctuation, and multiple lines verified",
+      "file": "slugs.txt (24B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "split-pdf",
       "status": "pass",
       "detail": "zip of 3 PDFs",
@@ -1040,7 +1152,39 @@
       "slug": "split-pdf",
       "status": "pass",
       "detail": "zip of 3 PDFs",
-      "file": "split-pdf.zip (3159B)",
+      "file": "split-pdf.zip (3161B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "string-escape",
+      "status": "pass",
+      "detail": "quotes, backslashes, newline, and tab escapes verified",
+      "file": "escaped-string.txt (27B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "string-escape",
+      "status": "pass",
+      "detail": "quotes, backslashes, newline, and tab escapes verified",
+      "file": "escaped-string.txt (27B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "string-unescape",
+      "status": "pass",
+      "detail": "quotes, backslashes, newline, and tab round-trip verified",
+      "file": "unescaped-string.txt (22B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "string-unescape",
+      "status": "pass",
+      "detail": "quotes, backslashes, newline, and tab round-trip verified",
+      "file": "unescaped-string.txt (22B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1077,6 +1221,86 @@
       "viewport": "mobile"
     },
     {
+      "slug": "text-repeater",
+      "status": "pass",
+      "detail": "repeat count and comma separator verified",
+      "file": "repeated-text.txt (10B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "text-repeater",
+      "status": "pass",
+      "detail": "repeat count and comma separator verified",
+      "file": "repeated-text.txt (10B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "text-reverser",
+      "status": "pass",
+      "detail": "character reversal preserves Unicode code points",
+      "file": "reversed-text.txt (6B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "text-reverser",
+      "status": "pass",
+      "detail": "character reversal preserves Unicode code points",
+      "file": "reversed-text.txt (6B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "text-sorter",
+      "status": "pass",
+      "detail": "numeric text sorting verified",
+      "file": "sorted-text.txt (6B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "text-sorter",
+      "status": "pass",
+      "detail": "numeric text sorting verified",
+      "file": "sorted-text.txt (6B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "unicode-escape",
+      "status": "pass",
+      "detail": "accented, CJK, and emoji escapes verified",
+      "file": "unicode-escaped.txt (38B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "unicode-escape",
+      "status": "pass",
+      "detail": "accented, CJK, and emoji escapes verified",
+      "file": "unicode-escaped.txt (38B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "unicode-unescape",
+      "status": "pass",
+      "detail": "accented, CJK, and emoji round-trip verified",
+      "file": "unicode-decoded.txt (20B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "unicode-unescape",
+      "status": "pass",
+      "detail": "accented, CJK, and emoji round-trip verified",
+      "file": "unicode-decoded.txt (20B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "unlock-pdf",
       "status": "pass",
       "detail": "3 pages",
@@ -1089,6 +1313,38 @@
       "status": "pass",
       "detail": "3 pages",
       "file": "unlocked_sample.pdf (1532B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "url-decoder",
+      "status": "pass",
+      "detail": "Unicode URL-component round-trip verified",
+      "file": "url-decoded.txt (32B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "url-decoder",
+      "status": "pass",
+      "detail": "Unicode URL-component round-trip verified",
+      "file": "url-decoded.txt (32B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "url-encoder",
+      "status": "pass",
+      "detail": "Unicode URL-component encoding verified",
+      "file": "url-encoded.txt (76B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "url-encoder",
+      "status": "pass",
+      "detail": "Unicode URL-component encoding verified",
+      "file": "url-encoded.txt (76B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1137,6 +1393,22 @@
       "status": "pass",
       "detail": "png",
       "file": "sample.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "word-counter",
+      "status": "pass",
+      "detail": "word, character, sentence, paragraph, and duration counts verified",
+      "file": "word-count.txt (118B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "word-counter",
+      "status": "pass",
+      "detail": "word, character, sentence, paragraph, and duration counts verified",
+      "file": "word-count.txt (118B)",
       "errors": [],
       "viewport": "mobile"
     }

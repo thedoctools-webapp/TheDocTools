@@ -43,7 +43,7 @@ export default function NotificationSettings() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <SEOHead title="Notification settings | DocTools" description="Choose which emails and in-app notifications you receive." />
       <Header />
       <main className="container mx-auto px-4 py-10 max-w-3xl">

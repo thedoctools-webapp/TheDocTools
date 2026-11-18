@@ -104,7 +104,7 @@ export default function OAuthAppAnalytics() {
     : "0.00";
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-dvh flex flex-col bg-background">
       <Header />
       <main className="flex-1 container mx-auto px-4 py-8 space-y-6">
         <div className="flex items-center gap-3">

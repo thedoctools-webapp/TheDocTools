@@ -53,7 +53,7 @@ export default function Assistant() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-dvh bg-background flex flex-col">
       <SEOHead
         title="AI Assistant | DocTools"
         description="Chat with the DocTools assistant to find the right tool for your document task."

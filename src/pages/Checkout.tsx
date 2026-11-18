@@ -151,7 +151,7 @@ export default function Checkout() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <SEOHead title="Checkout | DocTools" description="Complete your DocTools plan upgrade." />
       <Header />
       <main className="container mx-auto px-4 py-10 max-w-4xl">

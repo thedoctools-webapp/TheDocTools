@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { TOOL_REGISTRY, toolConfigs, toolMenu, toolQaData, toolRoutes, toolSearchIndex, toolSitemapEntries } from "./registry";
 
 describe("tool registry", () => {
-  it.each(["md5-generator", "sha1-generator", "sha256-generator", "sha512-generator", "password-generator", "json-validator", "json-minifier", "json-to-csv", "json-to-xml", "json-to-yaml", "json-to-base64"])("registers %s across app discovery and QA", (slug) => {
+  it.each(["md5-generator", "sha1-generator", "sha256-generator", "sha512-generator", "password-generator", "json-validator", "json-minifier", "json-to-csv", "json-to-xml", "json-to-yaml", "json-to-base64", "url-encoder", "url-decoder", "string-escape", "string-unescape", "unicode-escape", "unicode-unescape", "slugify-text", "text-reverser", "line-sorter", "word-counter", "case-converter", "remove-duplicate-lines", "sentence-counter", "text-sorter", "remove-extra-spaces", "remove-duplicate-words", "text-repeater"])("registers %s across app discovery and QA", (slug) => {
     const config = toolConfigs.find((item) => item.slug === slug);
     expect(config).toBeDefined();
     expect(toolRoutes.filter((route) => route.path === `/${slug}`)).toHaveLength(1);
@@ -30,5 +30,38 @@ describe("tool registry", () => {
     expect(slugs).toContain("/json-to-xml");
     expect(slugs).toContain("/json-to-yaml");
     expect(slugs).toContain("/json-to-base64");
+  });
+
+  it("includes URL encoding tools in the Encoding Tools menu", () => {
+    const slugs = toolMenu["Encoding Tools"]?.map((tool) => tool.href) ?? [];
+    expect(slugs).toContain("/url-encoder");
+    expect(slugs).toContain("/url-decoder");
+  });
+
+  it("includes developer codecs in the Advanced Developer menu", () => {
+    const slugs = toolMenu["Advanced Developer"]?.map((tool) => tool.href) ?? [];
+    expect(slugs).toContain("/string-escape");
+    expect(slugs).toContain("/string-unescape");
+    expect(slugs).toContain("/unicode-escape");
+    expect(slugs).toContain("/unicode-unescape");
+    expect(slugs).toContain("/slugify-text");
+  });
+
+  it("includes text tools in the Text Processing menu", () => {
+    const slugs = toolMenu["Text Processing"]?.map((tool) => tool.href) ?? [];
+    expect(slugs).toContain("/text-reverser");
+    expect(slugs).toContain("/line-sorter");
+  });
+
+  it("includes Word Counter in the Text Tools menu", () => {
+    const slugs = toolMenu["Text Tools"]?.map((tool) => tool.href) ?? [];
+    expect(slugs).toContain("/word-counter");
+    expect(slugs).toContain("/case-converter");
+    expect(slugs).toContain("/remove-duplicate-lines");
+    expect(toolMenu["Text Utilities"]?.map((tool) => tool.href) ?? []).toContain("/sentence-counter");
+    expect(toolMenu["Text Utilities"]?.map((tool) => tool.href) ?? []).toContain("/text-sorter");
+    expect(toolMenu["Text Utilities"]?.map((tool) => tool.href) ?? []).toContain("/remove-extra-spaces");
+    expect(toolMenu["Text Utilities"]?.map((tool) => tool.href) ?? []).toContain("/remove-duplicate-words");
+    expect(toolMenu["Text Utilities"]?.map((tool) => tool.href) ?? []).toContain("/text-repeater");
   });
 });

@@ -84,6 +84,23 @@ import jsonToCsv from "./json-to-csv/tool.config";
 import jsonToXml from "./json-to-xml/tool.config";
 import jsonToYaml from "./json-to-yaml/tool.config";
 import jsonToBase64 from "./json-to-base64/tool.config";
+import urlEncoder from "./url-encoder/tool.config";
+import urlDecoder from "./url-decoder/tool.config";
+import stringEscape from "./string-escape/tool.config";
+import stringUnescape from "./string-unescape/tool.config";
+import unicodeEscape from "./unicode-escape/tool.config";
+import unicodeUnescape from "./unicode-unescape/tool.config";
+import slugifyText from "./slugify-text/tool.config";
+import textReverser from "./text-reverser/tool.config";
+import lineSorter from "./line-sorter/tool.config";
+import wordCounter from "./word-counter/tool.config";
+import caseConverter from "./case-converter/tool.config";
+import removeDuplicateLines from "./remove-duplicate-lines/tool.config";
+import sentenceCounter from "./sentence-counter/tool.config";
+import textSorter from "./text-sorter/tool.config";
+import removeExtraSpaces from "./remove-extra-spaces/tool.config";
+import removeDuplicateWords from "./remove-duplicate-words/tool.config";
+import textRepeater from "./text-repeater/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -101,6 +118,23 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: jsonToXml, load: () => import("./json-to-xml/Tool") },
   { config: jsonToYaml, load: () => import("./json-to-yaml/Tool") },
   { config: jsonToBase64, load: () => import("./json-to-base64/Tool") },
+  { config: urlEncoder, load: () => import("./url-encoder/Tool") },
+  { config: urlDecoder, load: () => import("./url-decoder/Tool") },
+  { config: stringEscape, load: () => import("./string-escape/Tool") },
+  { config: stringUnescape, load: () => import("./string-unescape/Tool") },
+  { config: unicodeEscape, load: () => import("./unicode-escape/Tool") },
+  { config: unicodeUnescape, load: () => import("./unicode-unescape/Tool") },
+  { config: slugifyText, load: () => import("./slugify-text/Tool") },
+  { config: textReverser, load: () => import("./text-reverser/Tool") },
+  { config: lineSorter, load: () => import("./line-sorter/Tool") },
+  { config: wordCounter, load: () => import("./word-counter/Tool") },
+  { config: caseConverter, load: () => import("./case-converter/Tool") },
+  { config: removeDuplicateLines, load: () => import("./remove-duplicate-lines/Tool") },
+  { config: sentenceCounter, load: () => import("./sentence-counter/Tool") },
+  { config: textSorter, load: () => import("./text-sorter/Tool") },
+  { config: removeExtraSpaces, load: () => import("./remove-extra-spaces/Tool") },
+  { config: removeDuplicateWords, load: () => import("./remove-duplicate-words/Tool") },
+  { config: textRepeater, load: () => import("./text-repeater/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

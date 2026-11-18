@@ -147,7 +147,7 @@ export default function WebhookPlatform() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <Helmet>
         <title>Webhook Platform | DocTools</title>
         <meta name="description" content="Manage webhook subscriptions, monitor delivery health, inspect attempts and replay events across your DocTools organization." />
@@ -513,7 +513,7 @@ export default function WebhookPlatform() {
           </DialogHeader>
           <div className="flex items-center gap-2">
             <code className="flex-1 break-all rounded-md bg-muted p-3 text-xs">{revealedSecret}</code>
-            <Button size="icon" variant="outline" onClick={() => {
+            <Button size="icon" variant="outline" aria-label="Copy signing secret" onClick={() => {
               navigator.clipboard.writeText(revealedSecret ?? "");
               toast.success("Secret copied");
             }}>

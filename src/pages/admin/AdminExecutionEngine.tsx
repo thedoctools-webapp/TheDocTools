@@ -352,7 +352,7 @@ export default function AdminExecutionEngine() {
                       {o.expires_at ? new Date(o.expires_at).toLocaleString() : "never"}
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button size="icon" variant="ghost" onClick={() => revokeOverride.mutate(o.id)}>
+                      <Button size="icon" variant="ghost" aria-label="Revoke override" onClick={() => revokeOverride.mutate(o.id)}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </TableCell>

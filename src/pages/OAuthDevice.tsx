@@ -37,7 +37,7 @@ export default function OAuthDevice() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <SEOHead title="Approve Device | DocTools" description="Approve or deny a device sign-in request." />
       <Header />
       <main className="container mx-auto px-4 py-12 max-w-lg">

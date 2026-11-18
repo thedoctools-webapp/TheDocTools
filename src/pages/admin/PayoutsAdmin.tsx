@@ -67,7 +67,7 @@ export default function PayoutsAdmin() {
   if (isLoading) return <PageSkeleton />;
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-dvh flex flex-col bg-background">
       <Header />
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-10 space-y-6">
         <div className="flex items-center gap-3">

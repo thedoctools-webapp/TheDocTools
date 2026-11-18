@@ -20,6 +20,8 @@ interface TextToolShellProps<O extends object> {
   actionLabel?: string | ((options: O) => string);
   safetyNotice?: string;
   renderCustomInput?: (options: O, setOptions: (options: O) => void) => ReactNode;
+  renderInputFeedback?: (input: string) => ReactNode;
+  renderOptions?: (options: O, setOptions: (options: O) => void) => ReactNode;
   renderResult?: (output: string, options: O) => ReactNode;
   onResult?: (output: string, options: O) => void;
   copyLabel?: (options: O) => string;
@@ -29,7 +31,7 @@ interface TextToolShellProps<O extends object> {
   showHistory?: (options: O) => boolean;
 }
 
-export default function TextToolShell<O extends object>({ config, icon, colorClass, loadEngine, defaultOptions, actionLabel, safetyNotice, renderCustomInput, renderResult, onResult, copyLabel, history = [], onCopy, specs, showHistory }: TextToolShellProps<O>) {
+export default function TextToolShell<O extends object>({ config, icon, colorClass, loadEngine, defaultOptions, actionLabel, safetyNotice, renderCustomInput, renderInputFeedback, renderOptions, renderResult, onResult, copyLabel, history = [], onCopy, specs, showHistory }: TextToolShellProps<O>) {
   const [input, setInput] = useState("");
   const [options, setOptions] = useState<O>((defaultOptions ?? {}) as O);
   const [output, setOutput] = useState("");
@@ -38,6 +40,14 @@ export default function TextToolShell<O extends object>({ config, icon, colorCla
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const maxBytes = (config.input.maxSizeMb ?? 1) * 1048576;
+
+  const updateOptions = (next: O) => {
+    setOptions(next);
+    setError("");
+    setOutput("");
+    setHasOutput(false);
+    setStatus("");
+  };
 
   const run = async () => {
     setBusy(true);
@@ -102,13 +112,10 @@ export default function TextToolShell<O extends object>({ config, icon, colorCla
           <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" /> Your content stays on this device.
         </p>
         {safetyNotice && <p role="note" className="rounded-md border border-destructive bg-destructive/10 p-3 text-sm text-foreground">{safetyNotice}</p>}
+        {renderOptions?.(options, updateOptions)}
         {renderCustomInput ? renderCustomInput(options, (next) => {
-          setError("");
-          setOutput("");
-          setHasOutput(false);
-          setStatus("");
+          updateOptions(next);
           setInput("");
-          setOptions(next);
         }) : (
           <div className="space-y-2">
             <CodeEditor
@@ -138,6 +145,7 @@ export default function TextToolShell<O extends object>({ config, icon, colorCla
             </div>
           </div>
         )}
+        {renderInputFeedback?.(input)}
         <div className="flex flex-wrap gap-3">
           <Button size="lg" onClick={run} disabled={busy || (!renderCustomInput && !input.trim())}>
             {busy ? "Processing..." : typeof actionLabel === "function" ? actionLabel(options) : actionLabel ?? `Run ${config.name}`}

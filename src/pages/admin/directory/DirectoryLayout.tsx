@@ -66,7 +66,7 @@ export default function AdminDirectoryLayout() {
   useAdminOrgs(); // prefetch
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-background">
+      <div className="min-h-dvh flex w-full bg-background">
         <DirectoryNav />
         <div className="flex-1 flex flex-col">
           <header className="h-12 flex items-center border-b border-border px-2">

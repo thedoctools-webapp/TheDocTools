@@ -6,10 +6,24 @@
 - [x] Migrate JSON Validator and JSON Minifier into the shared text-tool architecture with local engines, validation/minification tests, and registry discovery coverage.
 - [x] Migrate JSON to CSV, XML, and YAML into the shared text-tool architecture with local converters, format-safety tests, and registry discovery coverage.
 - [x] Verify JSON-to-CSV/XML/YAML displayed and downloaded outputs in the browser, including CSV formula safety.
-- [ ] Continue migrating remaining developer, data, text, and calculator families in later batches.
+- [ ] Continue migrating remaining developer, data, text, and calculator families in later batches; next priority: data utilities and calculator coverage.
 - [x] Migrate JSON to Base64 into the shared text-tool architecture with Unicode-safe local encoding, tests, and registry discovery.
 - [x] Verify JSON-to-Base64 output and downloaded file on desktop and phone sizes, in both themes.
-- [x] Downloaded-output audit: 71/71 checks pass on desktop and phone size; compression checks now wait for the result instead of failing during longer mobile processing.
+- [x] Migrate URL Encoder and URL Decoder into the shared text-tool architecture with a local shared codec, malformed-input handling, and registry tests.
+- [x] Verify URL Encoder and Decoder on desktop and phone sizes, including Unicode round-trip, downloaded output, malformed-input errors, and mobile overflow.
+- [x] Migrate String Escape and String Unescape into the shared text-tool architecture with a local codec, explicit malformed-escape errors, and registry discovery.
+- [x] Migrate Unicode Escape and Unicode Unescape with code-point-aware emoji handling, strict invalid-sequence errors, and registry discovery.
+- [x] Verify URL, string, and Unicode codec downloads on desktop and mobile; all 6 tools pass both viewport output checks.
+- [x] Migrate Slugify Text to the shared local text-tool pattern with accent normalization, multiline handling, tests, and output verification.
+- [x] Migrate Text Reverser and Line Sorter with existing modes/options, Unicode-safe reversal, unbiased local shuffle, and engine tests.
+- [x] Verify Slugify Text, Text Reverser, and Line Sorter downloads on desktop and mobile; preserve accents, emoji, line sorting, and text options.
+- [x] Migrate Word Counter into the shared text-tool architecture, retain live counts and existing reading/speaking estimates, and verify its report download.
+- [x] Migrate Case Converter with all six original conversion modes and Unicode-safe alternating/inverse behavior.
+- [x] Migrate Remove Duplicate Lines, retaining first occurrences, trimmed comparisons, blank lines, and case sensitivity.
+- [x] Migrate Sentence Counter with live statistics and sentence-length analysis, preserving existing punctuation-based counting behavior.
+- [x] Migrate Text Sorter and Remove Extra Spaces with alphabetical/reverse/numeric modes and the existing whitespace-cleanup behavior.
+- [x] Migrate Remove Duplicate Words and Text Repeater, preserving case-insensitive deduplication, repeat limit, and separators.
+- [x] Downloaded-output audit: 88/88 tools pass on desktop and phone size (176/176 viewport checks), including URL, string, Unicode, and text utilities.
 - [x] Migrate Scan to PDF into the shared tool architecture while retaining camera capture and photo uploads; verify route, catalog, camera lifecycle, and downloaded PDF output.
 - [x] Phase 2 rollout: migrate the PDF compression family (Compress PDF, Optimize PDF, Compress Images in PDF, Reduce Resolution) to one shared, client-side engine; tests and downloaded-output checks confirm valid page counts, size reduction on image-heavy PDFs, and rasterized/unsearchable content.
 - [x] Redact PDF rebuilt as picture-only pages; verified downloaded PDF has no searchable source text, form values, or metadata, and the browser render visibly blacks out the selected match.
@@ -123,8 +137,9 @@
 - [x] Phase 4: Growth top + no-result searches, Developer webhook deliveries; Team already has members, invites and seats
 - [x] Phase 5: new-features e2e (e-sign phone+desktop, upscaler, cancel) 4/4; a11y suite 52/52 after tap-target fixes
 - [x] Phase 5: output checks 59/59 desktop+mobile (fixed blank image-editor output, blank-page remover freeze, BMP/HEIC/TIFF/ICO/AVIF rejected at upload)
+- [x] Accessibility scan: 0 findings after adding labels to icon-only actions and using dynamic viewport-height minimums on 16 pages.
 - [ ] Admin page tests (needs user 2FA session)
-- [x] Listed PDF migrations through the page-rendering family are complete; the current registry contains 73 tools total.
-- [ ] Continue the remaining tool rollout from the generated status report; developer hash tools now use the shared text shell.
+- [x] Current inventory reconciled from source: 355 catalog tools, 98 registry tools, 257 catalog tools still outside the shared registry.
+- [ ] Continue the remaining tool rollout; 257 of 355 catalog tools remain outside the shared registry.
 - [x] Pricing page: plans were hidden (no public read + empty hook); now loads Free/Pro/Business with yearly -20%
 - [x] Blog: 5 full articles (compress PDF, merge PDF, PDF to Word, OCR, image compression), article pages at /blog/<slug>, blog switched on, 3 placeholder posts hidden

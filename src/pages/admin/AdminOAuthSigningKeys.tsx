@@ -51,7 +51,7 @@ export default function AdminOAuthSigningKeys() {
   const active = keys.find((k) => k.status === "active");
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <SEOHead title="OAuth Signing Keys | Admin" description="Manage OIDC id_token signing keys." />
       <Header />
       <main className="container mx-auto px-4 py-8 max-w-5xl">

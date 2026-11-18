@@ -75,7 +75,7 @@ export default function CustomerPortal() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <SEOHead title="Customer Portal | DocTools" description="Manage your subscription, payment method, and invoices." />
       <Header />
       <main className="container mx-auto px-4 py-10 max-w-4xl">

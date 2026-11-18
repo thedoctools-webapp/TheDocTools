@@ -58,7 +58,7 @@ export default function SharePage() {
   }, [token]);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md items-center justify-center p-4">
+    <main className="mx-auto flex min-h-dvh max-w-md items-center justify-center p-4">
       <Helmet>
         <title>Shared file | DocTools</title>
         <meta name="robots" content="noindex, nofollow" />

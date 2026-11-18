@@ -30,6 +30,8 @@ const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[]
   { label: "Mode", modes: [{ label: "Encode", href: "/base64-encoder" }, { label: "Decode", href: "/base64-decoder" }] },
   { label: "Mode", modes: [{ label: "Encode", href: "/base58-encoder" }, { label: "Decode", href: "/base58-decoder" }] },
   { label: "Mode", modes: [{ label: "Encode", href: "/url-encoder" }, { label: "Decode", href: "/url-decoder" }] },
+  { label: "Mode", modes: [{ label: "Escape", href: "/string-escape" }, { label: "Unescape", href: "/string-unescape" }] },
+  { label: "Mode", modes: [{ label: "Escape", href: "/unicode-escape" }, { label: "Unescape", href: "/unicode-unescape" }] },
   { label: "Mode", modes: [{ label: "Encode", href: "/html-encoder" }, { label: "Decode", href: "/html-decoder" }] },
   { label: "Algorithm", modes: [
     { label: "MD5", href: "/md5-generator" },

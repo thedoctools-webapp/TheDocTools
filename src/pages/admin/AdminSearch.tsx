@@ -96,7 +96,7 @@ export default function AdminSearch() {
                   <TableRow key={s.id}>
                     <TableCell className="font-medium">{s.term}</TableCell>
                     <TableCell><div className="flex flex-wrap gap-1">{s.synonyms.map((x) => <Badge key={x} variant="secondary">{x}</Badge>)}</div></TableCell>
-                    <TableCell><Button size="icon" variant="ghost" onClick={() => delSynonym(s.id)}><Trash2 className="h-4 w-4" /></Button></TableCell>
+                    <TableCell><Button size="icon" variant="ghost" aria-label={`Delete synonym ${s.term}`} onClick={() => delSynonym(s.id)}><Trash2 className="h-4 w-4" /></Button></TableCell>
                   </TableRow>
                 ))}
               </TableBody>

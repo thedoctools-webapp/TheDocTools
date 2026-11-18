@@ -107,7 +107,7 @@ export default function OAuthApps() {
   });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <Header />
       <main className="container mx-auto px-4 py-10 max-w-5xl">
         <header className="mb-8 flex flex-wrap items-start justify-between gap-4">

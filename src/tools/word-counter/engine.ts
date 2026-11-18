@@ -1,0 +1,29 @@
+import type { EngineContext, EngineResult } from "../types";
+import { countText } from "../shared/textStats";
+import { throwIfAborted } from "../types";
+
+export async function run(input: string, _options: Record<string, never>, ctx: EngineContext): Promise<EngineResult<string>> {
+  try {
+    throwIfAborted(ctx.signal);
+    const stats = countText(input);
+    const result = [
+      `Words: ${stats.words}`,
+      `Characters: ${stats.characters}`,
+      `Characters (no spaces): ${stats.charactersNoSpaces}`,
+      `Sentences: ${stats.sentences}`,
+      `Paragraphs: ${stats.paragraphs}`,
+      `Reading time: ${stats.readingTime} min`,
+      `Speaking time: ${stats.speakingTime} min`,
+    ].join("\n");
+    ctx.onProgress(100, "Counts ready");
+    return {
+      ok: true,
+      data: result,
+      stats: { bytesIn: new TextEncoder().encode(input).byteLength, bytesOut: new TextEncoder().encode(result).byteLength, itemsIn: 1, itemsOut: 7, note: "Estimated at 200 reading words per minute and 130 speaking words per minute." },
+    };
+  } catch {
+    return ctx.signal.aborted
+      ? { ok: false, error: { code: "cancelled", message: "Counting was cancelled." } }
+      : { ok: false, error: { code: "processing_failed", message: "Could not count this text." } };
+  }
+}

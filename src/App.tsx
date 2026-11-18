@@ -145,9 +145,6 @@ const ExcelFormulaExtractor = lazy(() => import("./pages/ExcelFormulaExtractor")
 // Text Tools
 const TextToSpeech = lazy(() => import("./pages/TextToSpeech"));
 const SpeechToText = lazy(() => import("./pages/SpeechToText"));
-const WordCounter = lazy(() => import("./pages/WordCounter"));
-const CaseConverter = lazy(() => import("./pages/CaseConverter"));
-const RemoveDuplicateLines = lazy(() => import("./pages/RemoveDuplicateLines"));
 // PowerPoint Tools
 const PptToImages = lazy(() => import("./pages/PptToImages"));
 const PptSplitter = lazy(() => import("./pages/PptSplitter"));
@@ -195,8 +192,6 @@ const ImageDpiChecker = lazy(() => import("./pages/ImageDpiChecker"));
 const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
 const Base64Encoder = lazy(() => import("./pages/developer/Base64Encoder"));
 const Base64Decoder = lazy(() => import("./pages/developer/Base64Decoder"));
-const UrlEncoderPage = lazy(() => import("./pages/developer/UrlEncoder"));
-const UrlDecoderPage = lazy(() => import("./pages/developer/UrlDecoder"));
 const HtmlEncoderPage = lazy(() => import("./pages/developer/HtmlEncoder"));
 const HtmlDecoderPage = lazy(() => import("./pages/developer/HtmlDecoder"));
 const HtmlBeautifier = lazy(() => import("./pages/developer/HtmlBeautifier"));
@@ -207,8 +202,6 @@ const CssMinifier = lazy(() => import("./pages/developer/CssMinifier"));
 const JsMinifier = lazy(() => import("./pages/developer/JsMinifier"));
 const UuidGenerator = lazy(() => import("./pages/developer/UuidGenerator"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
-const LineSorter = lazy(() => import("./pages/developer/LineSorter"));
-const TextReverser = lazy(() => import("./pages/developer/TextReverser"));
 const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
 const TimestampConverter = lazy(() => import("./pages/developer/TimestampConverter"));
 const UnixTimeConverter = lazy(() => import("./pages/developer/UnixTimeConverter"));
@@ -309,11 +302,6 @@ const TipCalculator = lazy(() => import("./pages/productivity/TipCalculator"));
 const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificCalculator"));
 const AverageCalculator = lazy(() => import("./pages/productivity/AverageCalculator"));
 const CharacterCounter = lazy(() => import("./pages/productivity/CharacterCounter"));
-const SentenceCounter = lazy(() => import("./pages/productivity/SentenceCounter"));
-const TextSorter = lazy(() => import("./pages/productivity/TextSorter"));
-const RemoveExtraSpaces = lazy(() => import("./pages/productivity/RemoveExtraSpaces"));
-const RemoveDuplicateWords = lazy(() => import("./pages/productivity/RemoveDuplicateWords"));
-const TextRepeater = lazy(() => import("./pages/productivity/TextRepeater"));
 const TextToList = lazy(() => import("./pages/productivity/TextToList"));
 const ListToText = lazy(() => import("./pages/productivity/ListToText"));
 const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
@@ -523,7 +511,6 @@ const SqlFormatter = lazy(() => import("./pages/developer/SqlFormatter"));
 const SqlMinifier = lazy(() => import("./pages/developer/SqlMinifier"));
 const GraphqlFormatter = lazy(() => import("./pages/developer/GraphqlFormatter"));
 const CronExpressionParser = lazy(() => import("./pages/developer/CronExpressionParser"));
-const SlugifyText = lazy(() => import("./pages/developer/SlugifyText"));
 const QueryStringParser = lazy(() => import("./pages/developer/QueryStringParser"));
 const QueryStringBuilder = lazy(() => import("./pages/developer/QueryStringBuilder"));
 const EnvFileFormatter = lazy(() => import("./pages/developer/EnvFileFormatter"));
@@ -532,10 +519,6 @@ const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTabl
 const CurlToFetch = lazy(() => import("./pages/developer/CurlToFetch"));
 const HttpRequestBuilder = lazy(() => import("./pages/developer/HttpRequestBuilder"));
 const UnicodeInspector = lazy(() => import("./pages/developer/UnicodeInspector"));
-const UnicodeEscape = lazy(() => import("./pages/developer/UnicodeEscape"));
-const UnicodeUnescape = lazy(() => import("./pages/developer/UnicodeUnescape"));
-const StringEscape = lazy(() => import("./pages/developer/StringEscape"));
-const StringUnescape = lazy(() => import("./pages/developer/StringUnescape"));
 const IpAddressLookup = lazy(() => import("./pages/developer/IpAddressLookup"));
 // Advanced Text & Content (Category 3)
 const ReadingTimeCalculator = lazy(() => import("./pages/text/ReadingTimeCalculator"));
@@ -693,9 +676,6 @@ const App = () => (
               {/* Text Tools */}
               <Route path="/text-to-speech" element={<TextToSpeech />} />
               <Route path="/speech-to-text" element={<SpeechToText />} />
-              <Route path="/word-counter" element={<WordCounter />} />
-              <Route path="/case-converter" element={<CaseConverter />} />
-              <Route path="/remove-duplicate-lines" element={<RemoveDuplicateLines />} />
               {/* PowerPoint Tools */}
               <Route path="/ppt-to-images" element={<PptToImages />} />
               <Route path="/ppt-splitter" element={<PptSplitter />} />
@@ -742,8 +722,6 @@ const App = () => (
               <Route path="/json-formatter" element={<JsonFormatter />} />
               <Route path="/base64-encoder" element={<Base64Encoder />} />
               <Route path="/base64-decoder" element={<Base64Decoder />} />
-              <Route path="/url-encoder" element={<UrlEncoderPage />} />
-              <Route path="/url-decoder" element={<UrlDecoderPage />} />
               <Route path="/html-encoder" element={<HtmlEncoderPage />} />
               <Route path="/html-decoder" element={<HtmlDecoderPage />} />
               <Route path="/html-beautifier" element={<HtmlBeautifier />} />
@@ -754,8 +732,6 @@ const App = () => (
               <Route path="/js-minifier" element={<JsMinifier />} />
               <Route path="/uuid-generator" element={<UuidGenerator />} />
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />
-              <Route path="/line-sorter" element={<LineSorter />} />
-              <Route path="/text-reverser" element={<TextReverser />} />
               <Route path="/regex-tester" element={<RegexTester />} />
               <Route path="/timestamp-converter" element={<TimestampConverter />} />
               <Route path="/unix-time-converter" element={<UnixTimeConverter />} />
@@ -793,11 +769,6 @@ const App = () => (
               <Route path="/scientific-calculator" element={<ScientificCalculator />} />
               <Route path="/average-calculator" element={<AverageCalculator />} />
               <Route path="/character-counter" element={<CharacterCounter />} />
-              <Route path="/sentence-counter" element={<SentenceCounter />} />
-              <Route path="/text-sorter" element={<TextSorter />} />
-              <Route path="/remove-extra-spaces" element={<RemoveExtraSpaces />} />
-              <Route path="/remove-duplicate-words" element={<RemoveDuplicateWords />} />
-              <Route path="/text-repeater" element={<TextRepeater />} />
               <Route path="/text-to-list" element={<TextToList />} />
               <Route path="/list-to-text" element={<ListToText />} />
               <Route path="/gradient-generator" element={<GradientGenerator />} />
@@ -941,7 +912,6 @@ const App = () => (
               <Route path="/graphql-formatter" element={<GraphqlFormatter />} />
               <Route path="/cron-expression-parser" element={<CronExpressionParser />} />
                             <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
-              <Route path="/slugify-text" element={<SlugifyText />} />
               <Route path="/query-string-parser" element={<QueryStringParser />} />
               <Route path="/query-string-builder" element={<QueryStringBuilder />} />
               <Route path="/env-file-formatter" element={<EnvFileFormatter />} />
@@ -951,10 +921,6 @@ const App = () => (
               <Route path="/curl-to-fetch" element={<CurlToFetch />} />
               <Route path="/http-request-builder" element={<HttpRequestBuilder />} />
               <Route path="/unicode-inspector" element={<UnicodeInspector />} />
-              <Route path="/unicode-escape" element={<UnicodeEscape />} />
-              <Route path="/unicode-unescape" element={<UnicodeUnescape />} />
-              <Route path="/string-escape" element={<StringEscape />} />
-              <Route path="/string-unescape" element={<StringUnescape />} />
               <Route path="/ip-address-inspector" element={<IpAddressLookup />} />
               {/* Advanced Text & Content (Category 3) */}
               <Route path="/reading-time-calculator" element={<ReadingTimeCalculator />} />

@@ -112,7 +112,7 @@ export default function AdminAiObservability() {
               {Object.keys(RANGES).map((k) => <SelectItem key={k} value={k}>{k}</SelectItem>)}
             </SelectContent>
           </Select>
-          <Button variant="outline" size="icon" onClick={load} disabled={loading}>
+          <Button variant="outline" size="icon" aria-label="Refresh AI observability" onClick={load} disabled={loading}>
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
           </Button>
         </div>

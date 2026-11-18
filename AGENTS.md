@@ -16,8 +16,14 @@
 - Manual PDF region masks and text replacement share `src/tools/shared/maskPdfRegions.ts`; rasterize every page before drawing covers, map viewer coordinates through crop/rotation geometry, and refuse signed or certified inputs | prevent recoverable source content and misplaced masks.
 - PDF compression tools share `src/tools/shared/compressPdf.ts` with an injectable browser renderer and explicit rasterization-loss disclosures | keep output behavior consistent, testable, and client-side.
 - OCR tools use local static Tesseract assets, retain source PDF pages, overlay text-only OCR layers, and refuse signed inputs | preserve client-side privacy and source visuals.
-- Text-only utilities use a shared `src/tools/text/TextToolShell` with lazy, pure per-tool engines and known-answer tests | keep simple developer/data/text tools consistent without involving file processing.
+- Text-only utilities use a shared `src/tools/text/TextToolShell` with lazy pure engines and support for option controls | keep developer/data/text tools consistent without involving file processing.
+- Live text-analysis utilities use a pure shared statistics helper and expose current counts beside their input | preserve immediate feedback while keeping counts easy to test.
 - Option-driven generators may provide custom controls, result rendering and in-memory recent outputs through `TextToolShell` | preserve shared privacy, download, accessibility and route behavior without forcing text-entry UI.
 - Secure random generation uses Web Crypto with rejection sampling, never biased modulo selection | unbiased randomness is required for password and token quality.
 - JSON-to-CSV/XML/YAML engines share a pure local converter module; CSV output uses the formula-safe shared CSV encoder | structured-data exports must preserve values and avoid spreadsheet formula injection.
 - JSON-to-Base64 encodes UTF-8 bytes locally and states that Base64 is not encryption | preserve Unicode text while preventing encoding from being mistaken for confidentiality.
+- URL encoder and decoder routes share a pure local URL-component codec while retaining separate registry entries | keep paired tools consistent without losing their individual search URLs.
+- String escape and unescape routes share a pure local codec with explicit malformed-escape errors | keep round trips consistent and avoid silently corrupting pasted text.
+- Unicode escape and unescape routes share a local code-point-aware codec and reject malformed or out-of-range escapes | preserve emoji and avoid invalid Unicode output.
+- Simple text normalization tools use pure local engines with fixed-input tests and the shared text shell | keep behavior deterministic and privacy-preserving.
+- Simple text normalization tools use pure local engines with fixed-input tests and the shared text shell | keep behavior deterministic and privacy-preserving.

@@ -1,6 +1,6 @@
 # DocTools rebuild plan | phase by phase
 
-Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prompts.md`, `docs/TOOL_STATUS.md` (generated 2026-11-17), engine tests and browser checks.
+Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prompts.md`, `docs/TOOL_STATUS.md` (generated 2026-11-18), engine tests and browser checks.
 
 ## 1. Inventory (evidence, not claims)
 
@@ -8,9 +8,9 @@ Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prom
 | --- | --- | --- |
 | Live catalog tools | 355 (27 retired tools redirect to /tools) | `src/lib/toolCategories.ts`, `docs/TOOL_STATUS.md` |
 | Categories | 41 | same |
-| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 74 | `src/tools/registry.ts` (generated status: 74 entries) |
-| Output-verified tools | 41 | `docs/TOOL_STATUS.md` lists 41 distinct tools with at least one passing output check. The four hash tools pass on both desktop and mobile; their eight successful runs are recorded separately. |
-| Still on the old page-per-tool setup | ~281 | catalog minus registry |
+| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 98 | `src/tools/registry.ts` (current source count) |
+| Output-verified tools | 88 | `docs/TOOL_STATUS.md` lists 88 distinct tools with passing desktop and mobile output checks. |
+| Still outside the shared registry | 257 | 355 catalog tools minus 98 registered tools; computed from the current source |
 | Static status | 351 "real", 4 "partial", 0 placeholders | `docs/TOOL_STATUS.md`; static status means code exists, not that behavior is correct |
 
 Processing location: every tool runs in the browser. No server-side file processing (privacy rule). Backend is used only for accounts, catalogue, blog, support, billing scaffold and analytics; no file bytes are stored.
@@ -31,7 +31,7 @@ So every remaining tool is treated as "Partially Functional" until its engine is
 - `src/tools/<slug>/`: `tool.config.ts` (data), `engine.ts` (pure `run(input, options, ctx)`), `Tool.tsx` on `ToolShell`, `engine.test.ts`.
 - `src/tools/registry.ts` feeds routes, preload, menu, search, sitemap and QA.
 - Shared engines: page subset, splice, geometry, clean-up, flatten, text marking, shapes, render pages, reports + safe CSV, pdf.js text.
-- Missing piece for later phases: a **TextToolShell** (text or numbers in, text out, no file) for developer, data, text and calculator tools. Built at the start of Phase 5.
+- TextToolShell is in place for developer, data, text and calculator tools; migration and per-tool output verification remain in progress.
 
 ## 4. Phases
 
@@ -112,5 +112,5 @@ No removed features, no mockups, no success message without a changed and valid 
 | 1 | Complete for listed tools; metadata preparation, annotations, manual watermark/background masks, and region-based text replacement disclose their limitations. Signed/certified files are refused by editing and flattening tools. |
 | 2 | Partial; compression family, OCR, Scan to PDF, and PDF safety audits completed. Forms, drawing, and batch converters remain. |
 | 3-4 | Remaining work, not yet completed |
-| 5 | Started; shared text shell and MD5, SHA-1, SHA-256, SHA-512 generators migrated with known-answer tests and legacy security warnings. Their downloaded outputs pass on desktop and mobile. |
-| 6-10 | Remaining work, not yet completed |
+| 5 | In progress; shared text shell, hash/password generators, JSON utilities, URL/string/Unicode codecs, and text utilities (slugify, reverse, sort, word/sentence count, case conversion, duplicate removal, cleanup, repetition) are registered and tested. The 88 migrated tools pass desktop and phone output checks. |
+| 6-10 | Remaining work, not yet completed; data converters and text utilities have begun, while image, Office, calculator, design, and SEO families need continued rollout. |

@@ -38,7 +38,7 @@ export default function Billing() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <SEOHead title="Billing | DocTools" description="Manage your subscription, invoices, and billing details." />
       <Header />
       <main className="container mx-auto px-4 py-10 max-w-4xl">
