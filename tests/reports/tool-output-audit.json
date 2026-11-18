@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-17T21:06:40.316Z",
+  "generatedAt": "2026-11-18T01:32:59.908Z",
   "viewport": "mixed",
-  "total": 99,
-  "passed": 99,
+  "total": 142,
+  "passed": 142,
   "results": [
     {
       "slug": "add-header-footer",
@@ -13,12 +13,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "add-header-footer",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "header-footer_sample.pdf (2373B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "add-page-numbers",
       "status": "pass",
       "detail": "3 numbered pages",
       "file": "numbered_sample.pdf (2254B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "add-page-numbers",
+      "status": "pass",
+      "detail": "3 numbered pages",
+      "file": "numbered_sample.pdf (2254B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "add-watermark",
@@ -29,12 +45,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "add-watermark",
+      "status": "pass",
+      "detail": "3 pages watermarked",
+      "file": "watermarked_sample.pdf (2502B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "bmp-to-png",
       "status": "pass",
       "detail": "png",
       "file": "sample.png (230B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "bmp-to-png",
+      "status": "pass",
+      "detail": "png",
+      "file": "sample.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "compress-images-pdf",
@@ -61,6 +93,14 @@
       "viewport": "desktop"
     },
     {
+      "slug": "compress-pdf",
+      "status": "pass",
+      "detail": "3 pages; reduced 6782848 bytes; page text flattened",
+      "file": "compressed_compression-sample.pdf (1870783B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "crop-pdf",
       "status": "pass",
       "detail": "crop box 538x785pt",
@@ -85,12 +125,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "csv-to-excel",
+      "status": "pass",
+      "detail": "4 rows",
+      "file": "sample.xlsx (16199B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "edit-pdf",
       "status": "pass",
       "detail": "annotation readable; source text preserved",
       "file": "edited_sample.pdf (1941B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "edit-pdf",
+      "status": "pass",
+      "detail": "annotation readable; source text preserved",
+      "file": "edited_sample.pdf (1941B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "excel-to-csv",
@@ -101,10 +157,34 @@
       "viewport": "desktop"
     },
     {
+      "slug": "excel-to-csv",
+      "status": "pass",
+      "detail": "3 rows",
+      "file": "sample.csv (26B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "excel-to-json",
       "status": "pass",
       "detail": "1 records",
       "file": "sample.json (124B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "excel-to-json",
+      "status": "pass",
+      "detail": "1 records",
+      "file": "sample.json (124B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "excel-to-pdf",
+      "status": "pass",
+      "detail": "1 pages",
+      "file": "sample.pdf (3660B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -114,7 +194,7 @@
       "detail": "1 pages",
       "file": "sample.pdf (3660B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "extract-pages",
@@ -157,12 +237,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "gif-to-jpg",
+      "status": "pass",
+      "detail": "jpg",
+      "file": "sample.jpg (780B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "html-to-pdf",
       "status": "pass",
       "detail": "1 pages",
       "file": "document.pdf (3154B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "html-to-pdf",
+      "status": "pass",
+      "detail": "1 pages",
+      "file": "document.pdf (3154B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "image-background-blur",
@@ -173,12 +269,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "image-background-blur",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-edited.png (2983B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-border",
       "status": "pass",
       "detail": "104x88",
       "file": "sample-bordered.png (535B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "image-border",
+      "status": "pass",
+      "detail": "104x88",
+      "file": "sample-bordered.png (535B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "image-compressor",
@@ -189,12 +301,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "image-compressor",
+      "status": "pass",
+      "detail": "779B",
+      "file": "sample-compressed.jpg (779B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-converter",
       "status": "pass",
       "detail": "webp output",
       "file": "sample.webp (568B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "image-converter",
+      "status": "pass",
+      "detail": "webp output",
+      "file": "sample.webp (568B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "image-cropper",
@@ -205,12 +333,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "image-cropper",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-cropped.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-filters",
       "status": "pass",
       "detail": "64x48",
       "file": "sample-grayscale.png (228B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "image-filters",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-grayscale.png (228B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "image-flipper",
@@ -221,12 +365,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "image-flipper",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-flipped.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-pixelate",
       "status": "pass",
       "detail": "64x48",
       "file": "sample-edited.png (230B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "image-pixelate",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-edited.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "image-resizer",
@@ -237,12 +397,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "image-resizer",
+      "status": "pass",
+      "detail": "1080x1080",
+      "file": "sample-1080x1080.png (27136B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-rotator",
       "status": "pass",
       "detail": "48x64",
       "file": "sample-rotated.png (286B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "image-rotator",
+      "status": "pass",
+      "detail": "48x64",
+      "file": "sample-rotated.png (286B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "image-saturation",
@@ -253,10 +429,34 @@
       "viewport": "desktop"
     },
     {
+      "slug": "image-saturation",
+      "status": "pass",
+      "detail": "64x48",
+      "file": "sample-edited.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-upscaler",
       "status": "pass",
       "detail": "128px wide",
       "file": "sample_2x.png (666B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-upscaler",
+      "status": "pass",
+      "detail": "128px wide",
+      "file": "sample_2x.png (666B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "jpg-compressor",
+      "status": "pass",
+      "detail": "779B",
+      "file": "sample-compressed.jpg (779B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -266,7 +466,7 @@
       "detail": "779B",
       "file": "sample-compressed.jpg (779B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "jpg-to-pdf",
@@ -293,10 +493,34 @@
       "viewport": "desktop"
     },
     {
+      "slug": "jpg-to-png",
+      "status": "pass",
+      "detail": "png 64x48",
+      "file": "sample.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "jpg-to-webp",
       "status": "pass",
       "detail": "webp",
       "file": "sample.webp (570B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "jpg-to-webp",
+      "status": "pass",
+      "detail": "webp",
+      "file": "sample.webp (570B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "json-to-excel",
+      "status": "pass",
+      "detail": "xlsx",
+      "file": "converted.xlsx (18488B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -306,7 +530,7 @@
       "detail": "xlsx",
       "file": "converted.xlsx (18488B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "md5-generator",
@@ -333,10 +557,34 @@
       "viewport": "desktop"
     },
     {
+      "slug": "merge-pdf",
+      "status": "pass",
+      "detail": "6 pages",
+      "file": "merged.pdf (2370B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "ocr-pdf",
       "status": "pass",
       "detail": "2 pages; upright and rotated scan text searchable",
       "file": "searchable_ocr-scan.pdf (29936B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "ocr-pdf",
+      "status": "pass",
+      "detail": "2 pages; upright and rotated scan text searchable",
+      "file": "searchable_ocr-scan.pdf (29936B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "optimize-pdf",
+      "status": "pass",
+      "detail": "3 pages; reduced 8058505 bytes; page text flattened",
+      "file": "optimized_compression-sample.pdf (595126B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -346,7 +594,7 @@
       "detail": "3 pages; reduced 8058505 bytes; page text flattened",
       "file": "optimized_compression-sample.pdf (595126B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "organize-pages",
@@ -405,12 +653,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "pdf-bookmark-editor",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "bookmarked.pdf (1665B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "pdf-metadata-editor",
       "status": "pass",
       "detail": "3 pages",
       "file": "edited_sample.pdf (1568B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-metadata-editor",
+      "status": "pass",
+      "detail": "3 pages",
+      "file": "edited_sample.pdf (1568B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "pdf-page-size-changer",
@@ -469,12 +733,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "pdf-to-pdfa",
+      "status": "pass",
+      "detail": "3 readable pages; metadata preparation only",
+      "file": "prepared_sample.pdf (2518B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "pdf-to-ppt",
       "status": "pass",
       "detail": "262948B",
       "file": "sample.ppt (262948B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "pdf-to-ppt",
+      "status": "pass",
+      "detail": "262948B",
+      "file": "sample.ppt (262948B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "pdf-to-word",
@@ -501,10 +781,34 @@
       "viewport": "desktop"
     },
     {
+      "slug": "png-compressor",
+      "status": "pass",
+      "detail": "230B",
+      "file": "sample-compressed.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "png-to-jpg",
       "status": "pass",
       "detail": "jpg 64x48",
       "file": "sample.jpg (780B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "png-to-jpg",
+      "status": "pass",
+      "detail": "jpg 64x48",
+      "file": "sample.jpg (780B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "png-to-webp",
+      "status": "pass",
+      "detail": "webp",
+      "file": "sample.webp (568B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -514,7 +818,7 @@
       "detail": "webp",
       "file": "sample.webp (568B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "protect-pdf",
@@ -749,12 +1053,28 @@
       "viewport": "desktop"
     },
     {
+      "slug": "svg-to-jpg",
+      "status": "pass",
+      "detail": "jpg",
+      "file": "sample.jpg (1126B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "svg-to-png",
       "status": "pass",
       "detail": "png",
       "file": "sample.png (797B)",
       "errors": [],
       "viewport": "desktop"
+    },
+    {
+      "slug": "svg-to-png",
+      "status": "pass",
+      "detail": "png",
+      "file": "sample.png (797B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "unlock-pdf",
@@ -781,10 +1101,34 @@
       "viewport": "desktop"
     },
     {
+      "slug": "webp-compressor",
+      "status": "pass",
+      "detail": "568B",
+      "file": "sample-compressed.webp (568B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "webp-to-jpg",
       "status": "pass",
       "detail": "jpg",
       "file": "sample.jpg (780B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "webp-to-jpg",
+      "status": "pass",
+      "detail": "jpg",
+      "file": "sample.jpg (780B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "webp-to-png",
+      "status": "pass",
+      "detail": "png",
+      "file": "sample.png (230B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -794,7 +1138,7 @@
       "detail": "png",
       "file": "sample.png (230B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     }
   ]
 }
