@@ -7,6 +7,8 @@
 - [x] Migrate JSON to CSV, XML, and YAML into the shared text-tool architecture with local converters, format-safety tests, and registry discovery coverage.
 - [x] Verify JSON-to-CSV/XML/YAML displayed and downloaded outputs in the browser, including CSV formula safety.
 - [ ] Continue migrating remaining developer, data, text, and calculator families in later batches.
+- [x] Migrate JSON to Base64 into the shared text-tool architecture with Unicode-safe local encoding, tests, and registry discovery.
+- [x] Verify JSON-to-Base64 output and downloaded file on desktop and phone sizes, in both themes.
 - [x] Downloaded-output audit: 71/71 checks pass on desktop and phone size; compression checks now wait for the result instead of failing during longer mobile processing.
 - [x] Migrate Scan to PDF into the shared tool architecture while retaining camera capture and photo uploads; verify route, catalog, camera lifecycle, and downloaded PDF output.
 - [x] Phase 2 rollout: migrate the PDF compression family (Compress PDF, Optimize PDF, Compress Images in PDF, Reduce Resolution) to one shared, client-side engine; tests and downloaded-output checks confirm valid page counts, size reduction on image-heavy PDFs, and rasterized/unsearchable content.

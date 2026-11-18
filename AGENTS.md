@@ -20,3 +20,4 @@
 - Option-driven generators may provide custom controls, result rendering and in-memory recent outputs through `TextToolShell` | preserve shared privacy, download, accessibility and route behavior without forcing text-entry UI.
 - Secure random generation uses Web Crypto with rejection sampling, never biased modulo selection | unbiased randomness is required for password and token quality.
 - JSON-to-CSV/XML/YAML engines share a pure local converter module; CSV output uses the formula-safe shared CSV encoder | structured-data exports must preserve values and avoid spreadsheet formula injection.
+- JSON-to-Base64 encodes UTF-8 bytes locally and states that Base64 is not encryption | preserve Unicode text while preventing encoding from being mistaken for confidentiality.

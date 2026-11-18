@@ -83,6 +83,7 @@ import jsonMinifier from "./json-minifier/tool.config";
 import jsonToCsv from "./json-to-csv/tool.config";
 import jsonToXml from "./json-to-xml/tool.config";
 import jsonToYaml from "./json-to-yaml/tool.config";
+import jsonToBase64 from "./json-to-base64/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -99,6 +100,7 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: jsonToCsv, load: () => import("./json-to-csv/Tool") },
   { config: jsonToXml, load: () => import("./json-to-xml/Tool") },
   { config: jsonToYaml, load: () => import("./json-to-yaml/Tool") },
+  { config: jsonToBase64, load: () => import("./json-to-base64/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },
