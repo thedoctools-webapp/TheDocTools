@@ -5,7 +5,15 @@
 // affordance and the keyboard shortcut everywhere.
 import { lazy, Suspense, useEffect, useState } from "react";
 
-const CommandPalette = lazy(() => import("@/components/CommandPalette"));
+// The palette is optional: a failed chunk fetch (dev reload, flaky network,
+// stale deploy) retries once, then renders nothing instead of crashing the app.
+const Nothing = () => null;
+const loadPalette = () => import("@/components/CommandPalette");
+const CommandPalette = lazy(() =>
+  loadPalette()
+    .catch(() => new Promise<void>((r) => setTimeout(r, 1000)).then(loadPalette))
+    .catch(() => ({ default: Nothing })),
+);
 
 const GlobalCommandPalette = () => {
   const [ready, setReady] = useState(false);
