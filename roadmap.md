@@ -23,7 +23,9 @@
 - [x] Migrate Sentence Counter with live statistics and sentence-length analysis, preserving existing punctuation-based counting behavior.
 - [x] Migrate Text Sorter and Remove Extra Spaces with alphabetical/reverse/numeric modes and the existing whitespace-cleanup behavior.
 - [x] Migrate Remove Duplicate Words and Text Repeater, preserving case-insensitive deduplication, repeat limit, and separators.
-- [x] Downloaded-output audit: 88/88 tools pass on desktop and phone size (176/176 viewport checks), including URL, string, Unicode, and text utilities.
+- [x] Migrate Text to List and List to Text with numbered, bulleted, escaped HTML, and plain-text modes.
+- [x] Migrate Character Counter into the shared tool architecture with live character, word, sentence, line, paragraph, and reading-time stats.
+- [x] Downloaded-output audit: 91/91 tools pass on desktop and phone size (182/182 viewport checks), including list converters and character counts.
 - [x] Migrate Scan to PDF into the shared tool architecture while retaining camera capture and photo uploads; verify route, catalog, camera lifecycle, and downloaded PDF output.
 - [x] Phase 2 rollout: migrate the PDF compression family (Compress PDF, Optimize PDF, Compress Images in PDF, Reduce Resolution) to one shared, client-side engine; tests and downloaded-output checks confirm valid page counts, size reduction on image-heavy PDFs, and rasterized/unsearchable content.
 - [x] Redact PDF rebuilt as picture-only pages; verified downloaded PDF has no searchable source text, form values, or metadata, and the browser render visibly blacks out the selected match.
@@ -139,7 +141,7 @@
 - [x] Phase 5: output checks 59/59 desktop+mobile (fixed blank image-editor output, blank-page remover freeze, BMP/HEIC/TIFF/ICO/AVIF rejected at upload)
 - [x] Accessibility scan: 0 findings after adding labels to icon-only actions and using dynamic viewport-height minimums on 16 pages.
 - [ ] Admin page tests (needs user 2FA session)
-- [x] Current inventory reconciled from source: 355 catalog tools, 98 registry tools, 257 catalog tools still outside the shared registry.
-- [ ] Continue the remaining tool rollout; 257 of 355 catalog tools remain outside the shared registry.
+- [x] Current inventory reconciled from source: 355 catalog tools, 101 registry tools, 254 catalog tools still outside the shared registry.
+- [ ] Continue the remaining tool rollout; 254 of 355 catalog tools remain outside the shared registry.
 - [x] Pricing page: plans were hidden (no public read + empty hook); now loads Free/Pro/Business with yearly -20%
 - [x] Blog: 5 full articles (compress PDF, merge PDF, PDF to Word, OCR, image compression), article pages at /blog/<slug>, blog switched on, 3 placeholder posts hidden

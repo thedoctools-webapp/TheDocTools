@@ -8,9 +8,9 @@ Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prom
 | --- | --- | --- |
 | Live catalog tools | 355 (27 retired tools redirect to /tools) | `src/lib/toolCategories.ts`, `docs/TOOL_STATUS.md` |
 | Categories | 41 | same |
-| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 98 | `src/tools/registry.ts` (current source count) |
-| Output-verified tools | 88 | `docs/TOOL_STATUS.md` lists 88 distinct tools with passing desktop and mobile output checks. |
-| Still outside the shared registry | 257 | 355 catalog tools minus 98 registered tools; computed from the current source |
+| On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 101 | `src/tools/registry.ts` (current source count) |
+| Output-verified tools | 91 | `docs/TOOL_STATUS.md` lists 91 distinct tools with passing desktop and mobile output checks. |
+| Still outside the shared registry | 254 | 355 catalog tools minus 101 registered tools; computed from the current source |
 | Static status | 351 "real", 4 "partial", 0 placeholders | `docs/TOOL_STATUS.md`; static status means code exists, not that behavior is correct |
 
 Processing location: every tool runs in the browser. No server-side file processing (privacy rule). Backend is used only for accounts, catalogue, blog, support, billing scaffold and analytics; no file bytes are stored.
@@ -112,5 +112,5 @@ No removed features, no mockups, no success message without a changed and valid 
 | 1 | Complete for listed tools; metadata preparation, annotations, manual watermark/background masks, and region-based text replacement disclose their limitations. Signed/certified files are refused by editing and flattening tools. |
 | 2 | Partial; compression family, OCR, Scan to PDF, and PDF safety audits completed. Forms, drawing, and batch converters remain. |
 | 3-4 | Remaining work, not yet completed |
-| 5 | In progress; shared text shell, hash/password generators, JSON utilities, URL/string/Unicode codecs, and text utilities (slugify, reverse, sort, word/sentence count, case conversion, duplicate removal, cleanup, repetition) are registered and tested. The 88 migrated tools pass desktop and phone output checks. |
+| 5 | In progress; shared text shell, hash/password generators, JSON utilities, URL/string/Unicode codecs, list converters, character counts, and text utilities are registered and tested. The 91 migrated tools pass desktop and phone output checks. |
 | 6-10 | Remaining work, not yet completed; data converters and text utilities have begun, while image, Office, calculator, design, and SEO families need continued rollout. |

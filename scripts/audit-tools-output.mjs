@@ -301,6 +301,12 @@ const SPECS = [
   { slug: "text-repeater", typeText: "Hi", clicks: [/^Repeat text$/i],
     steps: async (page) => { await page.getByLabel("Repeat count").fill("3"); await page.getByLabel("Separator").click(); await page.getByRole("option", { name: "Comma" }).click(); },
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "repeated-text.txt", `unexpected download name: ${name}`); assert(text === "Hi, Hi, Hi", `repeated text mismatch: ${JSON.stringify(text)}`); return "repeat count and comma separator verified"; } },
+  { slug: "text-to-list", typeText: "alpha\nbeta", clicks: [/^Create Numbered list$/i],
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "text-list.txt", `unexpected download name: ${name}`); assert(text === "1. alpha\n2. beta", `numbered list mismatch: ${JSON.stringify(text)}`); return "numbered lines verified"; } },
+  { slug: "list-to-text", typeText: "- alpha\n1. beta\n• gamma", clicks: [/^Convert to plain text$/i],
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "plain-text.txt", `unexpected download name: ${name}`); assert(text === "alpha\nbeta\ngamma", `plain list output mismatch: ${JSON.stringify(text)}`); return "bullets and numbering removed"; } },
+  { slug: "character-counter", typeText: "Hello world.\n\nSecond paragraph!", clicks: [/^Count text$/i],
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "character-count.txt", `unexpected download name: ${name}`); assert(text === "Characters: 31\nCharacters (no spaces): 27\nWords: 4\nSentences: 2\nLines: 3\nParagraphs: 2\nReading time: ~1 min", `character count mismatch: ${JSON.stringify(text)}`); return "character, word, line, paragraph, sentence, and reading counts verified"; } },
 ];
 
 // ---------- runner ----------

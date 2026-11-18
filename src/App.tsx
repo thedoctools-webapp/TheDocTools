@@ -301,9 +301,6 @@ const DiscountCalculator = lazy(() => import("./pages/productivity/DiscountCalcu
 const TipCalculator = lazy(() => import("./pages/productivity/TipCalculator"));
 const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificCalculator"));
 const AverageCalculator = lazy(() => import("./pages/productivity/AverageCalculator"));
-const CharacterCounter = lazy(() => import("./pages/productivity/CharacterCounter"));
-const TextToList = lazy(() => import("./pages/productivity/TextToList"));
-const ListToText = lazy(() => import("./pages/productivity/ListToText"));
 const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
 const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
 const BorderRadiusGenerator = lazy(() => import("./pages/productivity/BorderRadiusGenerator"));
@@ -768,9 +765,6 @@ const App = () => (
               <Route path="/tip-calculator" element={<TipCalculator />} />
               <Route path="/scientific-calculator" element={<ScientificCalculator />} />
               <Route path="/average-calculator" element={<AverageCalculator />} />
-              <Route path="/character-counter" element={<CharacterCounter />} />
-              <Route path="/text-to-list" element={<TextToList />} />
-              <Route path="/list-to-text" element={<ListToText />} />
               <Route path="/gradient-generator" element={<GradientGenerator />} />
               <Route path="/css-shadow-generator" element={<CssShadowGenerator />} />
               <Route path="/border-radius-generator" element={<BorderRadiusGenerator />} />

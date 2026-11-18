@@ -101,6 +101,9 @@ import textSorter from "./text-sorter/tool.config";
 import removeExtraSpaces from "./remove-extra-spaces/tool.config";
 import removeDuplicateWords from "./remove-duplicate-words/tool.config";
 import textRepeater from "./text-repeater/tool.config";
+import textToList from "./text-to-list/tool.config";
+import listToText from "./list-to-text/tool.config";
+import characterCounter from "./character-counter/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -135,6 +138,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: removeExtraSpaces, load: () => import("./remove-extra-spaces/Tool") },
   { config: removeDuplicateWords, load: () => import("./remove-duplicate-words/Tool") },
   { config: textRepeater, load: () => import("./text-repeater/Tool") },
+  { config: textToList, load: () => import("./text-to-list/Tool") },
+  { config: listToText, load: () => import("./list-to-text/Tool") },
+  { config: characterCounter, load: () => import("./character-counter/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-18T04:27:26.131Z",
-  "viewport": "desktop+mobile",
-  "total": 176,
-  "passed": 176,
+  "generatedAt": "2026-11-18T04:46:36.595Z",
+  "viewport": "mixed",
+  "total": 182,
+  "passed": 182,
   "results": [
     {
       "slug": "add-header-footer",
@@ -81,6 +81,22 @@
       "status": "pass",
       "detail": "uppercase conversion preserves emoji",
       "file": "converted-text.txt (10B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "character-counter",
+      "status": "pass",
+      "detail": "character, word, line, paragraph, sentence, and reading counts verified",
+      "file": "character-count.txt (107B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "character-counter",
+      "status": "pass",
+      "detail": "character, word, line, paragraph, sentence, and reading counts verified",
+      "file": "character-count.txt (107B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -216,7 +232,7 @@
       "slug": "extract-pages",
       "status": "pass",
       "detail": "1 page",
-      "file": "extracted_sample.pdf (950B)",
+      "file": "extracted_sample.pdf (951B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -565,6 +581,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "list-to-text",
+      "status": "pass",
+      "detail": "bullets and numbering removed",
+      "file": "plain-text.txt (16B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "list-to-text",
+      "status": "pass",
+      "detail": "bullets and numbering removed",
+      "file": "plain-text.txt (16B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "md5-generator",
       "status": "pass",
       "detail": "32-character digest matches the abc known-answer vector",
@@ -672,7 +704,7 @@
       "slug": "pdf-blank-page-remover",
       "status": "pass",
       "detail": "1 pages",
-      "file": "no-blanks_sample-blank.pdf (975B)",
+      "file": "no-blanks_sample-blank.pdf (976B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -688,7 +720,7 @@
       "slug": "pdf-bookmark-editor",
       "status": "pass",
       "detail": "3 pages",
-      "file": "bookmarked.pdf (1667B)",
+      "file": "bookmarked.pdf (1665B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -720,7 +752,7 @@
       "slug": "pdf-page-size-changer",
       "status": "pass",
       "detail": "595x842pt",
-      "file": "resized_sample.pdf (2638B)",
+      "file": "resized_sample.pdf (2637B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -855,16 +887,16 @@
     {
       "slug": "protect-pdf",
       "status": "pass",
-      "detail": "3375B protected PDF",
-      "file": "protected_sample.pdf (3375B)",
+      "detail": "3376B protected PDF",
+      "file": "protected_sample.pdf (3376B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "protect-pdf",
       "status": "pass",
-      "detail": "3375B protected PDF",
-      "file": "protected_sample.pdf (3375B)",
+      "detail": "3377B protected PDF",
+      "file": "protected_sample.pdf (3377B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -976,7 +1008,7 @@
       "slug": "remove-watermark-pdf",
       "status": "pass",
       "detail": "3 pages flattened; no source text is searchable",
-      "file": "watermark-covered_sample.pdf (53654B)",
+      "file": "watermark-covered_sample.pdf (53239B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1024,7 +1056,7 @@
       "slug": "rotate-pdf",
       "status": "pass",
       "detail": "rotated 90deg, 3 pages",
-      "file": "rotated_sample.pdf (1544B)",
+      "file": "rotated_sample.pdf (1545B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1107,6 +1139,14 @@
       "file": "sha512.txt (128B)",
       "errors": [],
       "viewport": "mobile"
+    },
+    {
+      "slug": "sign-pdf",
+      "status": "pass",
+      "detail": "4 pages | visible marks, not cryptographically signed",
+      "file": "signed_sample.pdf (2722B)",
+      "errors": [],
+      "viewport": "desktop"
     },
     {
       "slug": "sign-pdf",
@@ -1114,14 +1154,6 @@
       "detail": "4 pages | visible marks, not cryptographically signed",
       "file": "signed_sample.pdf (2723B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "sign-pdf",
-      "status": "pass",
-      "detail": "4 pages | visible marks, not cryptographically signed",
-      "file": "signed_sample.pdf (2721B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
@@ -1265,6 +1297,22 @@
       "status": "pass",
       "detail": "numeric text sorting verified",
       "file": "sorted-text.txt (6B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "text-to-list",
+      "status": "pass",
+      "detail": "numbered lines verified",
+      "file": "text-list.txt (16B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "text-to-list",
+      "status": "pass",
+      "detail": "numbered lines verified",
+      "file": "text-list.txt (16B)",
       "errors": [],
       "viewport": "mobile"
     },

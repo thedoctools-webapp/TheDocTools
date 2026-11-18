@@ -39,6 +39,8 @@ const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[]
     { label: "SHA-256", href: "/sha256-generator" },
     { label: "SHA-512", href: "/sha512-generator" },
   ] },
+  { label: "List format", modes: [{ label: "Text to list", href: "/text-to-list" }, { label: "List to text", href: "/list-to-text" }] },
+  { label: "Text counts", modes: [{ label: "Character Counter", href: "/character-counter" }, { label: "Word Counter", href: "/word-counter" }] },
 ];
 
 const ToolModeSwitch = () => {
