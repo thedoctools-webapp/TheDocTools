@@ -25,6 +25,7 @@
 - [x] Migrate Remove Duplicate Words and Text Repeater, preserving case-insensitive deduplication, repeat limit, and separators.
 - [x] Migrate Text to List and List to Text with numbered, bulleted, escaped HTML, and plain-text modes.
 - [x] Migrate Character Counter into the shared tool architecture with live character, word, sentence, line, paragraph, and reading-time stats.
+- [x] Migrate JWT Decoder (signature not verified, notice shown; expiry/not-before status; JWE refused), Query String Parser/Builder (repeated keys, fragment ignored, nested values rejected) and UUID Generator (secure v4, 1 to 100) to the shared setup; 4/4 desktop and mobile download checks pass.
 - [x] Downloaded-output audit: 91/91 tools pass on desktop and phone size (182/182 viewport checks), including list converters and character counts.
 - [x] Migrate Scan to PDF into the shared tool architecture while retaining camera capture and photo uploads; verify route, catalog, camera lifecycle, and downloaded PDF output.
 - [x] Phase 2 rollout: migrate the PDF compression family (Compress PDF, Optimize PDF, Compress Images in PDF, Reduce Resolution) to one shared, client-side engine; tests and downloaded-output checks confirm valid page counts, size reduction on image-heavy PDFs, and rasterized/unsearchable content.

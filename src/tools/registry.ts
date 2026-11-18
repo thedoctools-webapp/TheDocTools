@@ -108,6 +108,10 @@ import textRepeater from "./text-repeater/tool.config";
 import textToList from "./text-to-list/tool.config";
 import listToText from "./list-to-text/tool.config";
 import characterCounter from "./character-counter/tool.config";
+import jwtDecoder from "./jwt-decoder/tool.config";
+import queryStringParser from "./query-string-parser/tool.config";
+import queryStringBuilder from "./query-string-builder/tool.config";
+import uuidGenerator from "./uuid-generator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -149,6 +153,10 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: textToList, load: () => import("./text-to-list/Tool") },
   { config: listToText, load: () => import("./list-to-text/Tool") },
   { config: characterCounter, load: () => import("./character-counter/Tool") },
+  { config: jwtDecoder, load: () => import("./jwt-decoder/Tool") },
+  { config: queryStringParser, load: () => import("./query-string-parser/Tool") },
+  { config: queryStringBuilder, load: () => import("./query-string-builder/Tool") },
+  { config: uuidGenerator, load: () => import("./uuid-generator/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

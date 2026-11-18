@@ -28,3 +28,4 @@
 - Simple text normalization tools use pure local engines with fixed-input tests and the shared text shell | keep behavior deterministic and privacy-preserving.
 - Simple text normalization tools use pure local engines with fixed-input tests and the shared text shell | keep behavior deterministic and privacy-preserving.
 - Base64 and HTML entity encoder/decoder routes share pure local codecs (`shared/base64Codec`, `shared/htmlEntityCodec`); decoding never renders markup and rejects non-UTF-8 Base64 | avoids script execution from pasted HTML and garbled binary output.
+- Simple string-to-string engines use `src/tools/shared/textTransform.runTextTransform` and throw `InvalidTextInput` for user-fixable input | one progress, cancel and error contract without per-tool boilerplate.

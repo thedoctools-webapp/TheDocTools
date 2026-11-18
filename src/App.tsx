@@ -196,7 +196,6 @@ const JsBeautifier = lazy(() => import("./pages/developer/JsBeautifier"));
 const HtmlMinifier = lazy(() => import("./pages/developer/HtmlMinifier"));
 const CssMinifier = lazy(() => import("./pages/developer/CssMinifier"));
 const JsMinifier = lazy(() => import("./pages/developer/JsMinifier"));
-const UuidGenerator = lazy(() => import("./pages/developer/UuidGenerator"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
 const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
 const TimestampConverter = lazy(() => import("./pages/developer/TimestampConverter"));
@@ -499,13 +498,10 @@ const CssCardGenerator = lazy(() => import("./pages/design/CssCardGenerator"));
 const ShadowLayerGenerator = lazy(() => import("./pages/design/ShadowLayerGenerator"));
 
 // Advanced Developer (Category 2)
-const JwtDecoder = lazy(() => import("./pages/developer/JwtDecoder"));
 const SqlFormatter = lazy(() => import("./pages/developer/SqlFormatter"));
 const SqlMinifier = lazy(() => import("./pages/developer/SqlMinifier"));
 const GraphqlFormatter = lazy(() => import("./pages/developer/GraphqlFormatter"));
 const CronExpressionParser = lazy(() => import("./pages/developer/CronExpressionParser"));
-const QueryStringParser = lazy(() => import("./pages/developer/QueryStringParser"));
-const QueryStringBuilder = lazy(() => import("./pages/developer/QueryStringBuilder"));
 const EnvFileFormatter = lazy(() => import("./pages/developer/EnvFileFormatter"));
 const EnvToJson = lazy(() => import("./pages/developer/EnvToJson"));
 const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTableGenerator"));
@@ -719,7 +715,6 @@ const App = () => (
               <Route path="/html-minifier" element={<HtmlMinifier />} />
               <Route path="/css-minifier" element={<CssMinifier />} />
               <Route path="/js-minifier" element={<JsMinifier />} />
-              <Route path="/uuid-generator" element={<UuidGenerator />} />
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />
               <Route path="/regex-tester" element={<RegexTester />} />
               <Route path="/timestamp-converter" element={<TimestampConverter />} />
@@ -892,14 +887,11 @@ const App = () => (
               <Route path="/neumorphism-generator" element={<NeumorphismGenerator />} />
               <Route path="/color-accessibility-checker" element={<ColorAccessibilityChecker />} />
               {/* Advanced Developer (Category 2) */}
-              <Route path="/jwt-decoder" element={<JwtDecoder />} />
               <Route path="/sql-formatter" element={<SqlFormatter />} />
               <Route path="/sql-minifier" element={<SqlMinifier />} />
               <Route path="/graphql-formatter" element={<GraphqlFormatter />} />
               <Route path="/cron-expression-parser" element={<CronExpressionParser />} />
                             <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
-              <Route path="/query-string-parser" element={<QueryStringParser />} />
-              <Route path="/query-string-builder" element={<QueryStringBuilder />} />
               <Route path="/env-file-formatter" element={<EnvFileFormatter />} />
               <Route path="/env-to-json" element={<EnvToJson />} />
               <Route path="/markdown-table-generator" element={<MarkdownTableGenerator />} />

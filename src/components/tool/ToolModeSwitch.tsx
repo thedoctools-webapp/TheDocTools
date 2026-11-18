@@ -40,6 +40,7 @@ const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[]
     { label: "SHA-512", href: "/sha512-generator" },
   ] },
   { label: "List format", modes: [{ label: "Text to list", href: "/text-to-list" }, { label: "List to text", href: "/list-to-text" }] },
+  { label: "Mode", modes: [{ label: "Parse", href: "/query-string-parser" }, { label: "Build", href: "/query-string-builder" }] },
   { label: "Text counts", modes: [{ label: "Character Counter", href: "/character-counter" }, { label: "Word Counter", href: "/word-counter" }] },
 ];
 

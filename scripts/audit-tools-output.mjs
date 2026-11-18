@@ -315,6 +315,14 @@ const SPECS = [
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "plain-text.txt", `unexpected download name: ${name}`); assert(text === "alpha\nbeta\ngamma", `plain list output mismatch: ${JSON.stringify(text)}`); return "bullets and numbering removed"; } },
   { slug: "character-counter", typeText: "Hello world.\n\nSecond paragraph!", clicks: [/^Count text$/i],
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "character-count.txt", `unexpected download name: ${name}`); assert(text === "Characters: 31\nCharacters (no spaces): 27\nWords: 4\nSentences: 2\nLines: 3\nParagraphs: 2\nReading time: ~1 min", `character count mismatch: ${JSON.stringify(text)}`); return "character, word, line, paragraph, sentence, and reading counts verified"; } },
+  { slug: "jwt-decoder", typeText: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MiIsImV4cCI6MTAwMH0.c2ln", clicks: [/^Decode JWT$/i],
+    check: async (b, name) => { const out = JSON.parse(b.toString("utf8")); assert(name === "decoded-jwt.json", `unexpected download name: ${name}`); assert(out.header.alg === "HS256" && out.payload.sub === "42", "decoded claims mismatch"); assert(out.timing.status === "Expired" && out.signature === "present, not verified", `timing/signature mismatch: ${JSON.stringify(out.timing)}`); return "header, payload, expiry and not-verified signature status verified"; } },
+  { slug: "query-string-parser", typeText: "https://example.com/p?q=hello+world&tags=a&tags=b&city=M%C3%BCnchen#top", clicks: [/^Parse query string$/i],
+    check: async (b, name) => { const out = JSON.parse(b.toString("utf8")); assert(name === "query-parameters.json", `unexpected download name: ${name}`); assert(JSON.stringify(out) === JSON.stringify({ q: "hello world", tags: ["a", "b"], city: "München" }), `parsed mismatch: ${JSON.stringify(out)}`); return "decoded values, repeated keys and fragment removal verified"; } },
+  { slug: "query-string-builder", typeText: '{"page": 2, "tags": ["a", "b"], "q": "hello world & more", "city": "München"}', clicks: [/^Build query string$/i],
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "query-string.txt", `unexpected download name: ${name}`); assert(text === "?page=2&tags=a&tags=b&q=hello+world+%26+more&city=M%C3%BCnchen", `built mismatch: ${text}`); return "encoded values and repeated list keys verified"; } },
+  { slug: "uuid-generator", clicks: [/^Generate UUID$/i, /^Download result$/i],
+    check: async (b, name) => { const list = b.toString("utf8").trim().split("\n"); assert(name === "uuids.txt", `unexpected download name: ${name}`); assert(list.length === 1 && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(list[0]), `not a v4 UUID: ${list[0]}`); return "downloaded value is a valid version 4 UUID"; } },
 ];
 
 // ---------- runner ----------
