@@ -193,8 +193,6 @@ const ImageFormatDetector = lazy(() => import("./pages/ImageFormatDetector"));
 const ImageDpiChecker = lazy(() => import("./pages/ImageDpiChecker"));
 // Developer Tools
 const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
-const JsonValidator = lazy(() => import("./pages/developer/JsonValidator"));
-const JsonMinifier = lazy(() => import("./pages/developer/JsonMinifier"));
 const JsonToCsvDev = lazy(() => import("./pages/developer/JsonToCsv"));
 const JsonToXml = lazy(() => import("./pages/developer/JsonToXml"));
 const JsonToYaml = lazy(() => import("./pages/developer/JsonToYaml"));
@@ -746,8 +744,6 @@ const App = () => (
               <Route path="/image-dpi-checker" element={<ImageDpiChecker />} />
               {/* Developer Tools */}
               <Route path="/json-formatter" element={<JsonFormatter />} />
-              <Route path="/json-validator" element={<JsonValidator />} />
-              <Route path="/json-minifier" element={<JsonMinifier />} />
               <Route path="/json-to-csv" element={<JsonToCsvDev />} />
               <Route path="/json-to-xml" element={<JsonToXml />} />
               <Route path="/json-to-yaml" element={<JsonToYaml />} />

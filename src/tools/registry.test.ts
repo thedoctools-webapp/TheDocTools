@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { TOOL_REGISTRY, toolConfigs, toolMenu, toolQaData, toolRoutes, toolSearchIndex, toolSitemapEntries } from "./registry";
 
 describe("tool registry", () => {
-  it.each(["md5-generator", "sha1-generator", "sha256-generator", "sha512-generator", "password-generator"])("registers %s across app discovery and QA", (slug) => {
+  it.each(["md5-generator", "sha1-generator", "sha256-generator", "sha512-generator", "password-generator", "json-validator", "json-minifier"])("registers %s across app discovery and QA", (slug) => {
     const config = toolConfigs.find((item) => item.slug === slug);
     expect(config).toBeDefined();
     expect(toolRoutes.filter((route) => route.path === `/${slug}`)).toHaveLength(1);
@@ -20,5 +20,11 @@ describe("tool registry", () => {
     expect(slugs).toContain("/sha512-generator");
     expect(slugs).toContain("/md5-generator");
     expect(slugs).toContain("/password-generator");
+  });
+
+  it("includes the JSON tools in the JSON Tools menu", () => {
+    const slugs = toolMenu["JSON Tools"]?.map((tool) => tool.href) ?? [];
+    expect(slugs).toContain("/json-validator");
+    expect(slugs).toContain("/json-minifier");
   });
 });
