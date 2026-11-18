@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { TOOL_REGISTRY, toolConfigs, toolMenu, toolQaData, toolRoutes, toolSearchIndex, toolSitemapEntries } from "./registry";
 
 describe("tool registry", () => {
-  it.each(["md5-generator", "sha1-generator", "sha256-generator", "sha512-generator", "password-generator", "json-validator", "json-minifier", "json-to-csv", "json-to-xml", "json-to-yaml", "json-to-base64", "url-encoder", "url-decoder", "string-escape", "string-unescape", "unicode-escape", "unicode-unescape", "slugify-text", "text-reverser", "line-sorter", "word-counter", "case-converter", "remove-duplicate-lines", "sentence-counter", "text-sorter", "remove-extra-spaces", "remove-duplicate-words", "text-repeater", "text-to-list", "list-to-text", "character-counter"])("registers %s across app discovery and QA", (slug) => {
+  it.each(["md5-generator", "sha1-generator", "sha256-generator", "sha512-generator", "password-generator", "json-validator", "json-minifier", "json-to-csv", "json-to-xml", "json-to-yaml", "json-to-base64", "url-encoder", "url-decoder", "base64-encoder", "base64-decoder", "html-encoder", "html-decoder", "string-escape", "string-unescape", "unicode-escape", "unicode-unescape", "slugify-text", "text-reverser", "line-sorter", "word-counter", "case-converter", "remove-duplicate-lines", "sentence-counter", "text-sorter", "remove-extra-spaces", "remove-duplicate-words", "text-repeater", "text-to-list", "list-to-text", "character-counter"])("registers %s across app discovery and QA", (slug) => {
     const config = toolConfigs.find((item) => item.slug === slug);
     expect(config).toBeDefined();
     expect(toolRoutes.filter((route) => route.path === `/${slug}`)).toHaveLength(1);
@@ -36,6 +36,10 @@ describe("tool registry", () => {
     const slugs = toolMenu["Encoding Tools"]?.map((tool) => tool.href) ?? [];
     expect(slugs).toContain("/url-encoder");
     expect(slugs).toContain("/url-decoder");
+    expect(slugs).toContain("/base64-encoder");
+    expect(slugs).toContain("/base64-decoder");
+    expect(slugs).toContain("/html-encoder");
+    expect(slugs).toContain("/html-decoder");
   });
 
   it("includes developer codecs in the Advanced Developer menu", () => {

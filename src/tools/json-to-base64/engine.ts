@@ -1,28 +1,7 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
 import { parseJsonText } from "../shared/jsonText";
-
-const BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-
-function encodeUtf8Base64(input: string): string {
-  const bytes = new TextEncoder().encode(input);
-  let output = "";
-
-  for (let offset = 0; offset < bytes.length; offset += 3) {
-    const first = bytes[offset];
-    if (first === undefined) break;
-    const second = bytes[offset + 1] ?? 0;
-    const third = bytes[offset + 2] ?? 0;
-    const triplet = (first << 16) | (second << 8) | third;
-
-    output += BASE64[(triplet >> 18) & 63] ?? "";
-    output += BASE64[(triplet >> 12) & 63] ?? "";
-    output += offset + 1 < bytes.length ? BASE64[(triplet >> 6) & 63] ?? "" : "=";
-    output += offset + 2 < bytes.length ? BASE64[triplet & 63] ?? "" : "=";
-  }
-
-  return output;
-}
+import { encodeUtf8Base64 } from "../shared/base64Codec";
 
 export async function run(input: string, _options: Record<string, never>, ctx: EngineContext): Promise<EngineResult<string>> {
   try {

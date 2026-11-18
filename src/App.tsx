@@ -190,10 +190,6 @@ const ImageFormatDetector = lazy(() => import("./pages/ImageFormatDetector"));
 const ImageDpiChecker = lazy(() => import("./pages/ImageDpiChecker"));
 // Developer Tools
 const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
-const Base64Encoder = lazy(() => import("./pages/developer/Base64Encoder"));
-const Base64Decoder = lazy(() => import("./pages/developer/Base64Decoder"));
-const HtmlEncoderPage = lazy(() => import("./pages/developer/HtmlEncoder"));
-const HtmlDecoderPage = lazy(() => import("./pages/developer/HtmlDecoder"));
 const HtmlBeautifier = lazy(() => import("./pages/developer/HtmlBeautifier"));
 const CssBeautifier = lazy(() => import("./pages/developer/CssBeautifier"));
 const JsBeautifier = lazy(() => import("./pages/developer/JsBeautifier"));
@@ -717,10 +713,6 @@ const App = () => (
               <Route path="/image-dpi-checker" element={<ImageDpiChecker />} />
               {/* Developer Tools */}
               <Route path="/json-formatter" element={<JsonFormatter />} />
-              <Route path="/base64-encoder" element={<Base64Encoder />} />
-              <Route path="/base64-decoder" element={<Base64Decoder />} />
-              <Route path="/html-encoder" element={<HtmlEncoderPage />} />
-              <Route path="/html-decoder" element={<HtmlDecoderPage />} />
               <Route path="/html-beautifier" element={<HtmlBeautifier />} />
               <Route path="/css-beautifier" element={<CssBeautifier />} />
               <Route path="/js-beautifier" element={<JsBeautifier />} />

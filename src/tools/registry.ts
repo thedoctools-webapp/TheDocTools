@@ -86,6 +86,10 @@ import jsonToYaml from "./json-to-yaml/tool.config";
 import jsonToBase64 from "./json-to-base64/tool.config";
 import urlEncoder from "./url-encoder/tool.config";
 import urlDecoder from "./url-decoder/tool.config";
+import base64Encoder from "./base64-encoder/tool.config";
+import base64Decoder from "./base64-decoder/tool.config";
+import htmlEncoder from "./html-encoder/tool.config";
+import htmlDecoder from "./html-decoder/tool.config";
 import stringEscape from "./string-escape/tool.config";
 import stringUnescape from "./string-unescape/tool.config";
 import unicodeEscape from "./unicode-escape/tool.config";
@@ -123,6 +127,10 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: jsonToBase64, load: () => import("./json-to-base64/Tool") },
   { config: urlEncoder, load: () => import("./url-encoder/Tool") },
   { config: urlDecoder, load: () => import("./url-decoder/Tool") },
+  { config: base64Encoder, load: () => import("./base64-encoder/Tool") },
+  { config: base64Decoder, load: () => import("./base64-decoder/Tool") },
+  { config: htmlEncoder, load: () => import("./html-encoder/Tool") },
+  { config: htmlDecoder, load: () => import("./html-decoder/Tool") },
   { config: stringEscape, load: () => import("./string-escape/Tool") },
   { config: stringUnescape, load: () => import("./string-unescape/Tool") },
   { config: unicodeEscape, load: () => import("./unicode-escape/Tool") },

@@ -27,3 +27,4 @@
 - Unicode escape and unescape routes share a local code-point-aware codec and reject malformed or out-of-range escapes | preserve emoji and avoid invalid Unicode output.
 - Simple text normalization tools use pure local engines with fixed-input tests and the shared text shell | keep behavior deterministic and privacy-preserving.
 - Simple text normalization tools use pure local engines with fixed-input tests and the shared text shell | keep behavior deterministic and privacy-preserving.
+- Base64 and HTML entity encoder/decoder routes share pure local codecs (`shared/base64Codec`, `shared/htmlEntityCodec`); decoding never renders markup and rejects non-UTF-8 Base64 | avoids script execution from pasted HTML and garbled binary output.

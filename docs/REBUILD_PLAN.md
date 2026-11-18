@@ -10,7 +10,7 @@ Source: `DOCTOOLS MASTER FUNCTIONAL AUDIT & REBUILD PLAN`, `88_tools_master_prom
 | Categories | 41 | same |
 | On the new tool setup (`src/tools/<slug>`, pure engine + Node tests) | 101 | `src/tools/registry.ts` (current source count) |
 | Output-verified tools | 91 | `docs/TOOL_STATUS.md` lists 91 distinct tools with passing desktop and mobile output checks. |
-| Still outside the shared registry | 254 | 355 catalog tools minus 101 registered tools; computed from the current source |
+| Still outside the shared registry | 250 | 355 catalog tools minus 105 registered tools; computed from the current source |
 | Static status | 351 "real", 4 "partial", 0 placeholders | `docs/TOOL_STATUS.md`; static status means code exists, not that behavior is correct |
 
 Processing location: every tool runs in the browser. No server-side file processing (privacy rule). Backend is used only for accounts, catalogue, blog, support, billing scaffold and analytics; no file bytes are stored.

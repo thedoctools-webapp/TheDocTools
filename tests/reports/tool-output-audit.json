@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-18T04:46:36.595Z",
+  "generatedAt": "2026-11-18T16:58:18.474Z",
   "viewport": "mixed",
-  "total": 182,
-  "passed": 182,
+  "total": 190,
+  "passed": 190,
   "results": [
     {
       "slug": "add-header-footer",
@@ -53,6 +53,38 @@
       "viewport": "mobile"
     },
     {
+      "slug": "base64-decoder",
+      "status": "pass",
+      "detail": "UTF-8 Base64 round-trip verified",
+      "file": "base64-decoded.txt (18B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "base64-decoder",
+      "status": "pass",
+      "detail": "UTF-8 Base64 round-trip verified",
+      "file": "base64-decoded.txt (18B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "base64-encoder",
+      "status": "pass",
+      "detail": "UTF-8 Base64 encoding verified",
+      "file": "base64-encoded.txt (24B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "base64-encoder",
+      "status": "pass",
+      "detail": "UTF-8 Base64 encoding verified",
+      "file": "base64-encoded.txt (24B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "bmp-to-png",
       "status": "pass",
       "detail": "png",
@@ -273,6 +305,38 @@
       "status": "pass",
       "detail": "jpg",
       "file": "sample.jpg (780B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "html-decoder",
+      "status": "pass",
+      "detail": "named and hex entities decoded without rendering",
+      "file": "html-decoded.txt (23B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "html-decoder",
+      "status": "pass",
+      "detail": "named and hex entities decoded without rendering",
+      "file": "html-decoded.txt (23B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "html-encoder",
+      "status": "pass",
+      "detail": "HTML special characters escaped",
+      "file": "html-encoded.txt (41B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "html-encoder",
+      "status": "pass",
+      "detail": "HTML special characters escaped",
+      "file": "html-encoded.txt (41B)",
       "errors": [],
       "viewport": "mobile"
     },
