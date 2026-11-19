@@ -46,6 +46,9 @@ const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[]
     { label: "Percentage", href: "/percentage-calculator" },
     { label: "BMI", href: "/bmi-calculator" },
     { label: "Average", href: "/average-calculator" },
+    { label: "Discount", href: "/discount-calculator" },
+    { label: "Tip", href: "/tip-calculator" },
+    { label: "Loan", href: "/loan-calculator" },
   ] },
 ];
 

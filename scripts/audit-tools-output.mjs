@@ -335,6 +335,23 @@ const SPECS = [
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "bmi-results.txt", `unexpected download name: ${name}`); assert(text === "BMI: 22.9\nCategory: Normal weight\n\nHealthy range: 18.5 - 24.9\nYour weight: 70 kg\nYour height: 175 cm", `BMI report mismatch: ${JSON.stringify(text)}`); return "BMI estimate, category, and result report verified"; } },
   { slug: "average-calculator", typeText: "10, 20, 20, 40, 50", clicks: [/^Calculate statistics$/i],
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "average-results.txt", `unexpected download name: ${name}`); assert(text === "Count: 5\nSum: 140\nMean: 28.0000\nMedian: 20\nMode: 20\nMin: 10\nMax: 50\nRange: 40", `average report mismatch: ${JSON.stringify(text)}`); return "count, sum, mean, median, mode, minimum, maximum, and range verified"; } },
+  { slug: "discount-calculator", clicks: [/^Calculate discount$/i], steps: async (page) => {
+      await page.getByLabel("Original Price ($)", { exact: true }).fill("99.99");
+      await page.getByLabel("Discount (%)", { exact: true }).fill("25");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "discount-results.txt", `unexpected download name: ${name}`); assert(text === "Original Price: $99.99\nDiscount: 25% (-$25.00)\nFinal Price: $74.99", `discount report mismatch: ${JSON.stringify(text)}`); return "discount amount and final price verified"; } },
+  { slug: "tip-calculator", clicks: [/^Calculate tip$/i], steps: async (page) => {
+      await page.getByLabel("Bill Amount ($)", { exact: true }).fill("85");
+      await page.getByLabel("Tip (%)", { exact: true }).fill("18");
+      await page.getByLabel("Split Between", { exact: true }).fill("2");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "tip-results.txt", `unexpected download name: ${name}`); assert(text === "Bill: $85.00\nTip (18%): $15.30\nTotal: $100.30\nPer person: $50.15", `tip report mismatch: ${JSON.stringify(text)}`); return "tip, total, and per-person share verified"; } },
+  { slug: "loan-calculator", clicks: [/^Calculate loan payment$/i], steps: async (page) => {
+      await page.getByLabel("Loan Amount ($)", { exact: true }).fill("250000");
+      await page.getByLabel("Annual Interest Rate (%)", { exact: true }).fill("6.5");
+      await page.getByLabel("Loan Term (Years, max 100)", { exact: true }).fill("30");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "loan-results.txt", `unexpected download name: ${name}`); assert(text === "Monthly Payment: $1580.17\nTotal Payment: $568861.22\nTotal Interest: $318861.22\nInterest/Principal Ratio: 127.5%", `loan report mismatch: ${JSON.stringify(text)}`); return "monthly payment, total cost, interest, and ratio verified"; } },
 ];
 
 // ---------- runner ----------

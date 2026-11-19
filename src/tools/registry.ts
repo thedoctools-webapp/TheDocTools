@@ -115,6 +115,9 @@ import uuidGenerator from "./uuid-generator/tool.config";
 import percentageCalculator from "./percentage-calculator/tool.config";
 import bmiCalculator from "./bmi-calculator/tool.config";
 import averageCalculator from "./average-calculator/tool.config";
+import discountCalculator from "./discount-calculator/tool.config";
+import tipCalculator from "./tip-calculator/tool.config";
+import loanCalculator from "./loan-calculator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -163,6 +166,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: percentageCalculator, load: () => import("./percentage-calculator/Tool") },
   { config: bmiCalculator, load: () => import("./bmi-calculator/Tool") },
   { config: averageCalculator, load: () => import("./average-calculator/Tool") },
+  { config: discountCalculator, load: () => import("./discount-calculator/Tool") },
+  { config: tipCalculator, load: () => import("./tip-calculator/Tool") },
+  { config: loanCalculator, load: () => import("./loan-calculator/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },
