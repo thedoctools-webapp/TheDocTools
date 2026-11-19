@@ -16,6 +16,10 @@ describe("date-difference-calculator engine", () => {
     expect(calculateDateDifference({ startDate: "2025-12-31", endDate: "2024-01-01" })).toContain("Difference: 730 days");
   });
 
+  it("handles valid years below 0100 without JavaScript date remapping", () => {
+    expect(calculateDateDifference({ startDate: "0001-01-01", endDate: "0001-01-02" })).toContain("Difference: 1 days");
+  });
+
   it.each([
     [{ startDate: "2024-02-30", endDate: "2025-01-01" }],
     [{ startDate: "2024-01-01", endDate: "" }],

@@ -11,13 +11,20 @@ interface CalendarDate {
   day: number;
 }
 
+function utcDate(year: number, month: number, day: number): Date {
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, month - 1, day);
+  return date;
+}
+
 function parseDate(value: string, label: string): CalendarDate {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) throw new InvalidTextInput(`Enter a valid ${label} in YYYY-MM-DD format.`);
   const year = Number(match[1]);
   const month = Number(match[2]);
   const day = Number(match[3]);
-  const date = new Date(Date.UTC(year, month - 1, day));
+  const date = utcDate(year, month, day);
   if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
     throw new InvalidTextInput(`Enter a valid ${label} in YYYY-MM-DD format.`);
   }
@@ -25,7 +32,7 @@ function parseDate(value: string, label: string): CalendarDate {
 }
 
 function toDayNumber(date: CalendarDate): number {
-  return Math.floor(Date.UTC(date.year, date.month - 1, date.day) / 86_400_000);
+  return Math.floor(utcDate(date.year, date.month, date.day).getTime() / 86_400_000);
 }
 
 export function calculateAge(options: AgeOptions, today = new Date()): string {

@@ -17,4 +17,8 @@ describe("age-calculator engine", () => {
     const result = await run("", { dateOfBirth }, context());
     expect(result).toMatchObject({ ok: false, error: { code: "invalid_input" } });
   });
+
+  it("accepts a valid date in a year below 0100", () => {
+    expect(calculateAge({ dateOfBirth: "0001-01-01" }, fixedToday())).toContain("Age: 2024 years");
+  });
 });
