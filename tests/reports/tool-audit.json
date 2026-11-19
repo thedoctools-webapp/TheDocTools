@@ -1,22 +1,14 @@
 {
-  "generatedAt": "2026-09-22T21:02:38.208Z",
-  "viewport": "mobile",
-  "total": 381,
+  "generatedAt": "2026-11-19T18:07:42.854Z",
+  "viewport": "tablet",
+  "theme": "dark",
+  "total": 355,
   "byStatus": {
-    "ok": 379,
+    "ok": 350,
+    "exception": 3,
     "ok-preset": 2
   },
   "results": [
-    {
-      "slug": "acronym-generator",
-      "title": "Acronym Generator",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
     {
       "slug": "add-arrows-pdf",
       "title": "Add Arrows",
@@ -135,17 +127,7 @@
       "status": "ok",
       "detail": "download",
       "errors": [],
-      "fed": "input"
-    },
-    {
-      "slug": "anagram-generator",
-      "title": "Anagram Generator",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
-      "errors": [],
-      "fed": "input"
+      "fed": "button"
     },
     {
       "slug": "annotate-pdf",
@@ -168,24 +150,14 @@
       "fed": "number"
     },
     {
-      "slug": "ascii-table-generator",
-      "title": "ASCII Table Generator",
-      "category": "Advanced Developer",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
       "slug": "average-calculator",
       "title": "Average Calculator",
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "barcode-generator",
@@ -223,7 +195,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -233,7 +205,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -293,7 +265,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -323,7 +295,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download",
       "errors": [],
       "fed": "number"
     },
@@ -342,8 +314,8 @@
       "title": "Caesar Cipher",
       "category": "Advanced Text & Content",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "exception",
+      "detail": "forTimeout: Target page, context or browser has been closed",
       "errors": [],
       "fed": "textarea"
     },
@@ -363,7 +335,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -453,7 +425,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -658,26 +630,6 @@
       "fed": "input"
     },
     {
-      "slug": "css-tooltip-generator",
-      "title": "CSS Tooltip Generator",
-      "category": "CSS Generators",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "css-triangle-generator",
-      "title": "CSS Triangle Generator",
-      "category": "CSS Playground",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
-      "errors": [],
-      "fed": "slider"
-    },
-    {
       "slug": "css-unit-converter",
       "title": "CSS Unit Converter",
       "category": "Advanced Developer",
@@ -793,9 +745,9 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
-      "fed": "input"
+      "fed": "button"
     },
     {
       "slug": "digital-signature-validator",
@@ -813,7 +765,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -863,7 +815,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -1063,7 +1015,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -1173,7 +1125,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1183,17 +1135,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "html-entity-lookup",
-      "title": "HTML Entity Lookup",
-      "category": "Advanced Developer",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1438,39 +1380,9 @@
       "fed": "file:image"
     },
     {
-      "slug": "image-mosaic",
-      "title": "Image Mosaic",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-noise",
-      "title": "Image Noise",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
       "slug": "image-orientation-fixer",
       "title": "Orientation Fixer",
       "category": "Advanced Image",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-perspective",
-      "title": "Image Perspective",
-      "category": "Image Effects",
       "kind": "image",
       "status": "ok",
       "detail": "download+canvas",
@@ -1491,16 +1403,6 @@
       "slug": "image-posterize",
       "title": "Posterize Image",
       "category": "Advanced Image",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-reflection",
-      "title": "Image Reflection",
-      "category": "Image Effects",
       "kind": "image",
       "status": "ok",
       "detail": "download+canvas",
@@ -1548,29 +1450,19 @@
       "fed": "file:image"
     },
     {
-      "slug": "image-tiler",
-      "title": "Image Tiler",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-to-ascii",
-      "title": "Image to ASCII Art",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
       "slug": "image-transparency-checker",
       "title": "Image Transparency Checker",
       "category": "Image Effects",
+      "kind": "image",
+      "status": "ok",
+      "detail": "download",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-upscaler",
+      "title": "Image Upscaler",
+      "category": "Image Editing",
       "kind": "image",
       "status": "ok",
       "detail": "download",
@@ -1743,7 +1635,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1753,7 +1645,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1763,7 +1655,7 @@
       "category": "JSON Tools",
       "kind": "csv",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1803,7 +1695,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1813,7 +1705,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1823,7 +1715,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1833,7 +1725,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1888,22 +1780,12 @@
       "fed": "textarea"
     },
     {
-      "slug": "lipogram-checker",
-      "title": "Lipogram Checker",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
       "slug": "list-to-text",
       "title": "List to Text",
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1913,7 +1795,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -1973,7 +1855,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2023,7 +1905,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2113,7 +1995,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "slider"
     },
@@ -2263,26 +2145,6 @@
       "category": "Advanced PDF",
       "kind": "pdf",
       "status": "ok",
-      "detail": "download+output",
-      "errors": [],
-      "fed": "file:pdf"
-    },
-    {
-      "slug": "pdf-page-zoom",
-      "title": "PDF Page Zoom",
-      "category": "PDF Viewer",
-      "kind": "pdf",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:pdf"
-    },
-    {
-      "slug": "pdf-reading-mode",
-      "title": "PDF Reading Mode",
-      "category": "PDF Viewer",
-      "kind": "pdf",
-      "status": "ok",
       "detail": "download",
       "errors": [],
       "fed": "file:pdf"
@@ -2329,7 +2191,7 @@
     },
     {
       "slug": "pdf-to-pdfa",
-      "title": "PDF to PDF/A",
+      "title": "PDF Archival Metadata Preparation",
       "category": "Convert from PDF",
       "kind": "pdf",
       "status": "ok",
@@ -2383,7 +2245,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2396,16 +2258,6 @@
       "detail": "download",
       "errors": [],
       "fed": "file:image"
-    },
-    {
-      "slug": "pig-latin-translator",
-      "title": "Pig Latin Translator",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
     },
     {
       "slug": "png-compressor",
@@ -2493,7 +2345,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2523,7 +2375,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2533,17 +2385,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "random-case",
-      "title": "Random Case",
-      "category": "Text Conversion",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2554,26 +2396,6 @@
       "kind": "text",
       "status": "ok",
       "detail": "download+output",
-      "errors": [],
-      "fed": "number"
-    },
-    {
-      "slug": "random-date-generator",
-      "title": "Random Date Generator",
-      "category": "Generators",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "number"
-    },
-    {
-      "slug": "random-name-generator",
-      "title": "Random Name Generator",
-      "category": "Generators",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
       "errors": [],
       "fed": "number"
     },
@@ -2608,16 +2430,6 @@
       "fed": "number"
     },
     {
-      "slug": "random-text-generator",
-      "title": "Random Text Generator",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy",
-      "errors": [],
-      "fed": "slider"
-    },
-    {
       "slug": "reading-time-calculator",
       "title": "Reading Time Calculator",
       "category": "Advanced Text & Content",
@@ -2648,16 +2460,6 @@
       "fed": "file:pdf"
     },
     {
-      "slug": "regex-cheatsheet",
-      "title": "Regex Cheatsheet",
-      "category": "Advanced Developer",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
       "slug": "regex-tester",
       "title": "Regex Tester",
       "category": "Web Utilities",
@@ -2679,7 +2481,7 @@
     },
     {
       "slug": "remove-background-pdf",
-      "title": "Remove Background",
+      "title": "Remove Background from PDF",
       "category": "Edit PDF",
       "kind": "pdf",
       "status": "ok",
@@ -2693,7 +2495,7 @@
       "category": "Text Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2703,7 +2505,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2713,7 +2515,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2843,7 +2645,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2863,7 +2665,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2896,16 +2698,6 @@
       "detail": "download",
       "errors": [],
       "fed": "input"
-    },
-    {
-      "slug": "screenshot-to-image",
-      "title": "Screenshot to Image",
-      "category": "Image Utilities",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download",
-      "errors": [],
-      "fed": "file:image"
     },
     {
       "slug": "secure-pdf-sharing",
@@ -2943,7 +2735,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2963,7 +2755,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2973,7 +2765,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2983,7 +2775,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3023,7 +2815,7 @@
       "category": "Advanced Developer",
       "kind": "image",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3088,16 +2880,6 @@
       "fed": "textarea"
     },
     {
-      "slug": "stop-words-highlighter",
-      "title": "Stop Words Highlighter",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
       "slug": "strikethrough-pdf-text",
       "title": "Strikethrough Text",
       "category": "Edit PDF",
@@ -3113,7 +2895,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3123,7 +2905,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3192,8 +2974,8 @@
       "title": "Syllable Counter",
       "category": "Advanced Text & Content",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "exception",
+      "detail": "forTimeout: Target page, context or browser has been closed",
       "errors": [],
       "fed": "textarea"
     },
@@ -3238,16 +3020,6 @@
       "fed": "textarea"
     },
     {
-      "slug": "text-mirror",
-      "title": "Text Mirror",
-      "category": "Text Conversion",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
       "slug": "text-prefix-suffix",
       "title": "Text Prefix/Suffix",
       "category": "Text Conversion",
@@ -3263,9 +3035,9 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "text-reverser",
@@ -3293,7 +3065,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3308,22 +3080,12 @@
       "fed": "textarea"
     },
     {
-      "slug": "text-to-ascii-art",
-      "title": "Text to ASCII Art",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "input"
-    },
-    {
       "slug": "text-to-list",
       "title": "Text to List",
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3358,16 +3120,6 @@
       "fed": "textarea"
     },
     {
-      "slug": "text-tone-analyzer",
-      "title": "Text Tone Analyzer",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
       "slug": "text-wrap",
       "title": "Text Wrap",
       "category": "Text Conversion",
@@ -3393,7 +3145,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -3433,7 +3185,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -3442,18 +3194,8 @@
       "title": "Title Case Converter",
       "category": "Advanced Text & Content",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "tongue-twister-analyzer",
-      "title": "Tongue Twister Analyzer",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "exception",
+      "detail": "forTimeout: Target page, context or browser has been closed",
       "errors": [],
       "fed": "textarea"
     },
@@ -3483,7 +3225,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3503,7 +3245,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3543,7 +3285,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3553,7 +3295,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3663,7 +3405,7 @@
       "category": "Text Tools",
       "kind": "pdf",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },

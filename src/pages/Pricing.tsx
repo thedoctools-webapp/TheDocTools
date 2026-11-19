@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
-import { Check, Minus, Shield, Zap, Users } from "lucide-react";
+import { Check, Minus, Shield, Zap, LockKeyhole } from "lucide-react";
 import { motion } from "framer-motion";
 import {
   Accordion,
@@ -239,8 +239,8 @@ const Pricing = () => {
             <div className="mt-16 grid gap-4 rounded-2xl border bg-card/50 p-6 sm:grid-cols-3">
               {[
                 { icon: Shield, label: "Browser-only", body: "Files never touch our servers." },
-                { icon: Zap, label: "Instant", body: "WebAssembly compute, zero round-trips." },
-                { icon: Users, label: "Trusted", body: "Used by 50,000+ professionals." },
+                { icon: Zap, label: "No upload", body: "Processing happens on your device." },
+                { icon: LockKeyhole, label: "Private", body: "Your files stay on your device." },
               ].map((it) => (
                 <div key={it.label} className="flex items-start gap-3">
                   <div className="rounded-lg bg-primary/10 p-2">

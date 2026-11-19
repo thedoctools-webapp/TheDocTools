@@ -62,7 +62,6 @@ const Index = () => {
           operatingSystem: "Web",
           url: `${SITE_ORIGIN}/`,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "1240" },
         },
         {
           "@type": "FAQPage",

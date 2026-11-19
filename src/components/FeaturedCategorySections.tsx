@@ -51,7 +51,7 @@ const FeaturedCategorySections = () => (
                 <p className="mt-1 text-sm text-muted-foreground">{block.desc}</p>
               </div>
               <Link
-                to={`/#tools`}
+                to={`/?category=${block.filter}#tools`}
                 className="inline-flex min-h-[44px] shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
               >
                 View all <ArrowRight className="h-3.5 w-3.5" />

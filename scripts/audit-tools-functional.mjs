@@ -22,6 +22,8 @@ const slugs = args.reduce((acc, a, i) => (a === "--slug" ? [...acc, args[i + 1]]
 
 const BASE = flag("base", "http://localhost:8080");
 const MOBILE = has("mobile");
+const TABLET = has("tablet");
+const DARK = has("dark");
 const WORKERS = Number(flag("workers", 4));
 const LIMIT = Number(flag("limit", 0));
 const SETTLE = Number(flag("settle", 4500));
@@ -161,11 +163,12 @@ async function auditTool(context, tool) {
 
 const queue = [...catalog];
 const results = [];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined });
 
 async function worker(id) {
   const context = await browser.newContext({
-    viewport: MOBILE ? { width: 390, height: 844 } : { width: 1280, height: 1800 },
+    viewport: MOBILE ? { width: 390, height: 844 } : TABLET ? { width: 820, height: 1180 } : { width: 1280, height: 1800 },
+    colorScheme: DARK ? "dark" : "light",
     ...(MOBILE ? { isMobile: true, hasTouch: true } : {}),
   });
   while (queue.length) {
@@ -187,10 +190,10 @@ const byStatus = results.reduce((acc, r) => ({ ...acc, [r.status]: (acc[r.status
 mkdirSync("tests/reports", { recursive: true });
 writeFileSync(
   "tests/reports/tool-audit.json",
-  JSON.stringify({ generatedAt: new Date().toISOString(), viewport: MOBILE ? "mobile" : "desktop", total: results.length, byStatus, results }, null, 2)
+  JSON.stringify({ generatedAt: new Date().toISOString(), viewport: MOBILE ? "mobile" : TABLET ? "tablet" : "desktop", theme: DARK ? "dark" : "light", total: results.length, byStatus, results }, null, 2)
 );
 
-console.log(`\n\nTools audited: ${results.length} (${MOBILE ? "mobile" : "desktop"})`);
+console.log(`\n\nTools audited: ${results.length} (${MOBILE ? "mobile" : TABLET ? "tablet" : "desktop"}, ${DARK ? "dark" : "light"})`);
 for (const [k, v] of Object.entries(byStatus).sort((a, b) => b[1] - a[1])) console.log(`  ${k.padEnd(18)} ${v}`);
 const bad = results.filter((r) => !r.status.startsWith("ok"));
 if (bad.length) {

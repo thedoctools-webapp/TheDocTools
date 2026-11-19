@@ -8,7 +8,6 @@ import NewsletterSignup from "@/components/NewsletterSignup";
 import { cn } from "@/lib/utils";
 import BrandMark from "@/components/BrandMark";
 import { allTools } from "@/lib/toolCategories";
-import { useToolCount } from "@/hooks/useToolCount";
 
 const columns = [
   {
@@ -47,7 +46,7 @@ const promises = ["Files stay on your device", "No signup needed", "No watermark
 
 const Footer = () => {
   const [openCol, setOpenCol] = useState<string | null>(null);
-  const count = useToolCount(allTools.length);
+  const count = allTools.length;
 
   return (
     <footer className="border-t border-border bg-card/40">
@@ -56,7 +55,7 @@ const Footer = () => {
           <div className="lg:col-span-5">
             <BrandMark size="md" />
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              Private, browser-based tools for documents, images and data. {count}+ tools, processed locally.
+              Private, browser-based tools for documents, images and data. {count} tools, processed locally.
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {promises.map((c) => (

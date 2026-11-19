@@ -1,12 +1,15 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Search, Sparkles, Star, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ToolCard from "./ToolCard";
 import { allTools, categories, filterCategories } from "@/lib/toolCategories";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useFavoriteTools } from "@/hooks/useFavoriteTools";
 import { useRecentTools } from "@/hooks/useRecentTools";
+
+const PAGE_SIZE = 32;
 
 interface ToolGridProps {
   initialFilter?: string;
@@ -33,8 +36,13 @@ const ToolGrid = ({
   const [showPopular, setShowPopular] = useState(false);
   const [showFavorites, setShowFavorites] = useState(false);
   const [showRecent, setShowRecent] = useState(false);
-  const { favorites, isFavorite } = useFavoriteTools();
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const { favorites } = useFavoriteTools();
   const { recentHrefs } = useRecentTools();
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [search, activeFilter, showPopular, showFavorites, showRecent]);
 
   const filteredTools = useMemo(() => {
     let tools = allTools;
@@ -101,7 +109,7 @@ const ToolGrid = ({
             All Tools
           </h2>
           <p className="mt-2 text-muted-foreground">
-            {allTools.length}+ free tools to work with files instantly
+            {allTools.length} free tools to work with files instantly
           </p>
         </div>
 
@@ -184,9 +192,9 @@ const ToolGrid = ({
         </div>
 
         {/* Tool grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div id="tool-results" className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           <AnimatePresence mode="popLayout">
-            {filteredTools.map((tool, index) => (
+            {filteredTools.slice(0, visibleCount).map((tool, index) => (
               <motion.div
                 key={tool.href}
                 layout
@@ -200,6 +208,19 @@ const ToolGrid = ({
             ))}
           </AnimatePresence>
         </div>
+
+        {filteredTools.length > 0 && (
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
+              Showing {Math.min(visibleCount, filteredTools.length)} of {filteredTools.length} tools
+            </p>
+            {visibleCount < filteredTools.length && (
+              <Button aria-controls="tool-results" variant="outline" onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, filteredTools.length))}>
+                Show more tools
+              </Button>
+            )}
+          </div>
+        )}
 
         {filteredTools.length === 0 && (
           <motion.div

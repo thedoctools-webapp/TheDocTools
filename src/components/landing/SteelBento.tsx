@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Lock, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, Lock, Search } from "lucide-react";
 import { allTools, categories, filterCategories } from "@/lib/toolCategories";
 import { cn } from "@/lib/utils";
-import { useToolCount } from "@/hooks/useToolCount";
 
 const quickTags = ["Merge PDF", "Compress Image", "JSON Formatter", "QR Code", "Word to PDF", "Remove Background"];
 
@@ -12,15 +11,16 @@ const categoryChips: { label: string; filter: string }[] = [
   { label: "PDF Tools", filter: "pdf" },
   { label: "Image Tools", filter: "image" },
   { label: "Developer Tools", filter: "dev" },
-  { label: "Converters", filter: "convert" },
-  { label: "Generators", filter: "productivity" },
+  { label: "Text Tools", filter: "text" },
+  { label: "Productivity", filter: "productivity" },
 ];
 
 const countFor = (filterValue: string) => {
   const def = filterCategories.find((f) => f.value === filterValue);
   if (!def?.match) return allTools.length;
   const labels = new Set(def.match);
-  return categories.filter((c) => labels.has(c.label)).flatMap((c) => c.tools).length;
+  const matchingHrefs = new Set(categories.filter((c) => labels.has(c.label)).flatMap((c) => c.tools.map((tool) => tool.href)));
+  return allTools.filter((tool) => matchingHrefs.has(tool.href)).length;
 };
 
 interface Props {
@@ -29,7 +29,7 @@ interface Props {
 
 const SteelBento = ({ onFilterChange }: Props) => {
   // Live count from the catalogue table | never a hardcoded figure.
-  const toolCount = useToolCount(allTools.length);
+  const toolCount = allTools.length;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(-1);
@@ -71,15 +71,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
     }
   };
 
-  const reveal = (delay: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 14 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: "-60px" },
-          transition: { duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] as const },
-        };
+  const reveal = () => ({});
 
   const handleCategory = (filter: string) => {
     onFilterChange?.(filter);
@@ -91,8 +83,8 @@ const SteelBento = ({ onFilterChange }: Props) => {
       <div className="mx-auto grid w-full max-w-7xl auto-rows-min grid-cols-1 gap-6 md:grid-cols-12">
         {/* Hero bay */}
         <motion.div
-          {...reveal(0)}
-          className="steel-bay relative flex flex-col justify-between overflow-hidden p-8 md:col-span-8 md:row-span-2 md:p-10"
+          {...reveal()}
+          className="steel-bay relative flex flex-col justify-start overflow-hidden p-8 md:col-span-8 md:row-span-2 md:p-10"
         >
           <div
             aria-hidden
@@ -107,14 +99,14 @@ const SteelBento = ({ onFilterChange }: Props) => {
               </span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-tight text-foreground md:text-6xl">
-              {toolCount}+ <span className="text-primary">private</span> tools. One spot.
+              {toolCount} <span className="text-primary">private</span> tools. One spot.
             </h1>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">
               Browser-based utilities for PDFs, images and code. Files never leave your device.
             </p>
           </div>
 
-          <div ref={boxRef} className="relative z-10 mt-10 w-full max-w-lg">
+          <div ref={boxRef} className="relative z-10 mt-8 w-full max-w-lg md:mt-10">
             <div className="relative">
               <Search aria-hidden className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" />
               <input
@@ -186,19 +178,18 @@ const SteelBento = ({ onFilterChange }: Props) => {
 
         {/* Stats bay */}
         <motion.div
-          {...reveal(0.05)}
+          {...reveal()}
           className="steel-bay flex flex-col items-center justify-center p-8 text-center md:col-span-4"
         >
-          <div className="font-display text-5xl font-bold text-foreground">{toolCount}+</div>
-          <div className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">Tools available</div>
+          <div className="font-display text-5xl font-bold text-foreground">{toolCount}</div>
+          <div className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">Tools in catalog</div>
           <div className="mt-6 h-px w-full bg-border/40" />
-          <div className="mt-6 font-display text-3xl font-bold text-foreground">0</div>
-          <div className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">Files uploaded</div>
+          <div className="mt-6 text-sm font-medium text-foreground">Files stay on your device</div>
         </motion.div>
 
         {/* Trust bay */}
         <motion.div
-          {...reveal(0.1)}
+          {...reveal()}
           className="steel-bay steel-bay-inset flex flex-col justify-between gap-6 p-8 md:col-span-4"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted/30 text-muted-foreground">
@@ -211,12 +202,12 @@ const SteelBento = ({ onFilterChange }: Props) => {
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck aria-hidden className="h-4 w-4" /> Trusted by 50,000+ professionals
+            <Lock aria-hidden className="h-4 w-4" /> Designed for private, local processing
           </div>
         </motion.div>
 
         {/* Popular tools bay */}
-        <motion.div {...reveal(0.15)} className="steel-bay flex flex-col p-8 md:col-span-6">
+        <motion.div {...reveal()} className="steel-bay flex flex-col p-8 md:col-span-6">
           <div className="mb-6 flex items-center justify-between">
             <h2 className="font-display text-lg font-bold text-foreground">Popular today</h2>
             <Link to="/tools" className="inline-flex min-h-[44px] items-center px-2 text-xs uppercase tracking-wide text-muted-foreground hover:text-foreground">
@@ -245,7 +236,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
 
         {/* Categories bay */}
         <motion.div
-          {...reveal(0.2)}
+          {...reveal()}
           className="steel-bay group relative flex flex-col overflow-hidden p-8 md:col-span-6"
         >
           <div className="relative z-10">
