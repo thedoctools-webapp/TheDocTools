@@ -10,6 +10,7 @@ import { isWithinTextLimit } from "./textInputLimit";
 
 interface TextEngine<O extends object> { run: (input: string, options: O, ctx: EngineContext) => Promise<EngineResult<string>> }
 interface ToolSpecs { input?: string; output?: string; maxSize?: string }
+type SafetyNoticeTone = "caution" | "info";
 
 interface TextToolShellProps<O extends object> {
   config: ToolConfig;
@@ -19,6 +20,7 @@ interface TextToolShellProps<O extends object> {
   defaultOptions?: O;
   actionLabel?: string | ((options: O) => string);
   safetyNotice?: string;
+  safetyNoticeTone?: SafetyNoticeTone;
   renderCustomInput?: (options: O, setOptions: (options: O) => void) => ReactNode;
   renderInputFeedback?: (input: string) => ReactNode;
   renderOptions?: (options: O, setOptions: (options: O) => void) => ReactNode;
@@ -31,7 +33,7 @@ interface TextToolShellProps<O extends object> {
   showHistory?: (options: O) => boolean;
 }
 
-export default function TextToolShell<O extends object>({ config, icon, colorClass, loadEngine, defaultOptions, actionLabel, safetyNotice, renderCustomInput, renderInputFeedback, renderOptions, renderResult, onResult, copyLabel, history = [], onCopy, specs, showHistory }: TextToolShellProps<O>) {
+export default function TextToolShell<O extends object>({ config, icon, colorClass, loadEngine, defaultOptions, actionLabel, safetyNotice, safetyNoticeTone = "caution", renderCustomInput, renderInputFeedback, renderOptions, renderResult, onResult, copyLabel, history = [], onCopy, specs, showHistory }: TextToolShellProps<O>) {
   const [input, setInput] = useState("");
   const [options, setOptions] = useState<O>((defaultOptions ?? {}) as O);
   const [output, setOutput] = useState("");
@@ -111,7 +113,7 @@ export default function TextToolShell<O extends object>({ config, icon, colorCla
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground">
           <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" /> Your content stays on this device.
         </p>
-        {safetyNotice && <p role="note" className="rounded-md border border-destructive bg-destructive/10 p-3 text-sm text-foreground">{safetyNotice}</p>}
+        {safetyNotice && <p role="note" className={`rounded-md border p-3 text-sm text-foreground ${safetyNoticeTone === "info" ? "border-border bg-muted" : "border-destructive bg-destructive/10"}`}>{safetyNotice}</p>}
         {renderOptions?.(options, updateOptions)}
         {renderCustomInput ? renderCustomInput(options, (next) => {
           updateOptions(next);

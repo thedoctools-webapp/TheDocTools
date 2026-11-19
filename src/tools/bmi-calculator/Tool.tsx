@@ -15,6 +15,7 @@ export default function BmiCalculatorTool() {
       loadEngine={() => import("./engine")}
       defaultOptions={{ weightKg: "70", heightCm: "175" }}
       actionLabel="Calculate BMI"
+      safetyNoticeTone="info"
       safetyNotice="BMI is a screening estimate, not a diagnosis or a substitute for professional medical advice."
       renderCustomInput={(options, setOptions) => (
         <div className="grid gap-4 sm:grid-cols-2">
