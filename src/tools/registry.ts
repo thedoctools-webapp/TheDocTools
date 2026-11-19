@@ -118,6 +118,9 @@ import averageCalculator from "./average-calculator/tool.config";
 import discountCalculator from "./discount-calculator/tool.config";
 import tipCalculator from "./tip-calculator/tool.config";
 import loanCalculator from "./loan-calculator/tool.config";
+import ageCalculator from "./age-calculator/tool.config";
+import dateDifferenceCalculator from "./date-difference-calculator/tool.config";
+import timeDurationCalculator from "./time-duration-calculator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -169,6 +172,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: discountCalculator, load: () => import("./discount-calculator/Tool") },
   { config: tipCalculator, load: () => import("./tip-calculator/Tool") },
   { config: loanCalculator, load: () => import("./loan-calculator/Tool") },
+  { config: ageCalculator, load: () => import("./age-calculator/Tool") },
+  { config: dateDifferenceCalculator, load: () => import("./date-difference-calculator/Tool") },
+  { config: timeDurationCalculator, load: () => import("./time-duration-calculator/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

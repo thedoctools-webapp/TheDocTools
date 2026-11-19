@@ -286,9 +286,6 @@ const SpeedConverter = lazy(() => import("./pages/productivity/SpeedConverter"))
 const TimeConverter = lazy(() => import("./pages/productivity/TimeConverter"));
 const DataStorageConverter = lazy(() => import("./pages/productivity/DataStorageConverter"));
 const CurrencyConverter = lazy(() => import("./pages/productivity/CurrencyConverter"));
-const AgeCalculator = lazy(() => import("./pages/productivity/AgeCalculator"));
-const DateDifferenceCalculator = lazy(() => import("./pages/productivity/DateDifferenceCalculator"));
-const TimeDurationCalculator = lazy(() => import("./pages/productivity/TimeDurationCalculator"));
 const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificCalculator"));
 const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
 const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
@@ -736,9 +733,6 @@ const App = () => (
               <Route path="/time-converter" element={<TimeConverter />} />
               <Route path="/data-storage-converter" element={<DataStorageConverter />} />
               <Route path="/currency-converter" element={<CurrencyConverter />} />
-              <Route path="/age-calculator" element={<AgeCalculator />} />
-              <Route path="/date-difference-calculator" element={<DateDifferenceCalculator />} />
-              <Route path="/time-duration-calculator" element={<TimeDurationCalculator />} />
               <Route path="/scientific-calculator" element={<ScientificCalculator />} />
               <Route path="/gradient-generator" element={<GradientGenerator />} />
               <Route path="/css-shadow-generator" element={<CssShadowGenerator />} />

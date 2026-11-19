@@ -352,6 +352,24 @@ const SPECS = [
       await page.getByLabel("Loan Term (Years, max 100)", { exact: true }).fill("30");
     },
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "loan-results.txt", `unexpected download name: ${name}`); assert(text === "Monthly Payment: $1580.17\nTotal Payment: $568861.22\nTotal Interest: $318861.22\nInterest/Principal Ratio: 127.5%", `loan report mismatch: ${JSON.stringify(text)}`); return "monthly payment, total cost, interest, and ratio verified"; } },
+  { slug: "age-calculator", clicks: [/^Calculate age$/i], steps: async (page) => {
+      const today = new Date();
+      const dob = new Date(today.getFullYear() - 25, today.getMonth(), today.getDate());
+      await page.getByLabel("Date of Birth", { exact: true }).fill(`${dob.getFullYear()}-${String(dob.getMonth() + 1).padStart(2, "0")}-${String(dob.getDate()).padStart(2, "0")}`);
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "age-results.txt", `unexpected download name: ${name}`); assert(/^Age: 25 years, 0 months, 0 days\nTotal days lived: [\d,]+\nTotal weeks: [\d,]+\nNext birthday in: (365|366) days$/.test(text), `age report mismatch: ${JSON.stringify(text)}`); return "age and next birthday report verified"; } },
+  { slug: "date-difference-calculator", clicks: [/^Calculate difference$/i], steps: async (page) => {
+      await page.getByLabel("Start Date", { exact: true }).fill("2024-01-01");
+      await page.getByLabel("End Date", { exact: true }).fill("2025-12-31");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "date-difference-results.txt", `unexpected download name: ${name}`); assert(text === "Difference: 730 days\nWeeks: 104.3\nMonths: 24.0\nYears: 2.00", `date difference report mismatch: ${JSON.stringify(text)}`); return "day, week, month, and year differences verified"; } },
+  { slug: "time-duration-calculator", clicks: [/^Calculate duration$/i], steps: async (page) => {
+      await page.getByLabel("Hours", { exact: true }).nth(0).fill("2");
+      await page.getByLabel("Minutes (0-59)", { exact: true }).nth(0).fill("30");
+      await page.getByLabel("Hours", { exact: true }).nth(1).fill("1");
+      await page.getByLabel("Minutes (0-59)", { exact: true }).nth(1).fill("45");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "time-duration-results.txt", `unexpected download name: ${name}`); assert(text === "Total: 4h 15m\nIn minutes: 255\nIn seconds: 15300\nIn hours: 4.25", `duration report mismatch: ${JSON.stringify(text)}`); return "combined duration and time-unit conversions verified"; } },
 ];
 
 // ---------- runner ----------

@@ -49,6 +49,9 @@ const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[]
     { label: "Discount", href: "/discount-calculator" },
     { label: "Tip", href: "/tip-calculator" },
     { label: "Loan", href: "/loan-calculator" },
+    { label: "Age", href: "/age-calculator" },
+    { label: "Date difference", href: "/date-difference-calculator" },
+    { label: "Time duration", href: "/time-duration-calculator" },
   ] },
 ];
 
