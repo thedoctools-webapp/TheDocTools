@@ -189,7 +189,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/percentage-calculator": { title: "Percentage Calculator – Calculate Percentages", description: "Calculate percentages, increases, decreases instantly. Free percentage calculator." },
   "/age-calculator": { title: "Age Calculator – Calculate Your Exact Age", description: "Calculate your exact age in years, months and days from date of birth." },
   "/date-difference-calculator": { title: "Date Difference Calculator – Days Between Dates", description: "Calculate the number of days between two dates. Free date calculator." },
-  "/time-duration-calculator": { title: "Time Duration Calculator – Add Time", description: "Add or subtract time durations. Calculate total hours and minutes." },
+  "/time-duration-calculator": { title: "Time Duration Calculator – Add Time", description: "Add two time durations. Calculate total hours and minutes." },
   "/loan-calculator": { title: "Loan Calculator – Monthly Payment Calculator", description: "Calculate monthly loan payments with interest. Free loan calculator." },
   "/bmi-calculator": { title: "BMI Calculator – Body Mass Index", description: "Calculate your Body Mass Index from weight and height. Free BMI calculator." },
   "/discount-calculator": { title: "Discount Calculator – Calculate Sale Price", description: "Calculate discounted price and savings. Free discount calculator." },

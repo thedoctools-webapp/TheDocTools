@@ -285,7 +285,7 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       },
     },
     {
-      name: "Time Duration Calculator", description: "Add or subtract time durations", href: "/time-duration-calculator", category: "Calculators",
+      name: "Time Duration Calculator", description: "Add two hour and minute durations", href: "/time-duration-calculator", category: "Calculators",
       inputs: [
         { key: "hours", label: "Hours", type: "number", defaultValue: 2 },
         { key: "minutes", label: "Minutes", type: "number", defaultValue: 30 },
