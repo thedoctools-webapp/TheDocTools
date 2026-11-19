@@ -370,6 +370,41 @@ const SPECS = [
       await page.getByLabel("Minutes (0-59)", { exact: true }).nth(1).fill("45");
     },
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "time-duration-results.txt", `unexpected download name: ${name}`); assert(text === "Total: 4h 15m\nIn minutes: 255\nIn seconds: 15300\nIn hours: 4.25", `duration report mismatch: ${JSON.stringify(text)}`); return "combined duration and time-unit conversions verified"; } },
+  { slug: "emi-calculator", clicks: [/^Calculate EMI$/i], steps: async (page) => {
+      await page.getByLabel("Loan Amount ($)", { exact: true }).fill("100000");
+      await page.getByLabel("Annual Interest (%)", { exact: true }).fill("8");
+      await page.getByLabel("Tenure (months)", { exact: true }).fill("60");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "emi-results.txt", `unexpected download name: ${name}`); assert(text === "Monthly EMI: $2027.64\nTotal Payment: $121658.37\nTotal Interest: $21658.37", `EMI report mismatch: ${JSON.stringify(text)}`); return "monthly EMI, total payment, and interest verified"; } },
+  { slug: "mortgage-calculator", clicks: [/^Calculate mortgage$/i], steps: async (page) => {
+      await page.getByLabel("Home Price ($)", { exact: true }).fill("350000");
+      await page.getByLabel("Down Payment (%)", { exact: true }).fill("20");
+      await page.getByLabel("Interest Rate (%)", { exact: true }).fill("6.5");
+      await page.getByLabel("Loan Term (years)", { exact: true }).fill("30");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "mortgage-results.txt", `unexpected download name: ${name}`); assert(text === "Home Price: $350,000\nDown Payment: $70,000 (20%)\nLoan Amount: $280,000\n\nMonthly Payment: $1769.79\nTotal Paid: $637124.57\nTotal Interest: $357124.57", `mortgage report mismatch: ${JSON.stringify(text)}`); return "down payment, loan, monthly payment, and interest verified"; } },
+  { slug: "roi-calculator", clicks: [/^Calculate ROI$/i], steps: async (page) => {
+      await page.getByLabel("Initial Investment ($)", { exact: true }).fill("10000");
+      await page.getByLabel("Final Value ($)", { exact: true }).fill("15000");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "roi-results.txt", `unexpected download name: ${name}`); assert(text === "Investment: $10,000\nFinal Value: $15,000\n\nProfit/Loss: $5,000\nROI: 50.00%", `ROI report mismatch: ${JSON.stringify(text)}`); return "profit and return percentage verified"; } },
+  { slug: "break-even-calculator", clicks: [/^Calculate break-even$/i], steps: async (page) => {
+      await page.getByLabel("Fixed Costs ($)", { exact: true }).fill("10000");
+      await page.getByLabel("Price Per Unit ($)", { exact: true }).fill("50");
+      await page.getByLabel("Variable Cost Per Unit ($)", { exact: true }).fill("20");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "break-even-results.txt", `unexpected download name: ${name}`); assert(text === "Fixed Costs: $10,000\nPrice/Unit: $50\nVariable Cost/Unit: $20\nContribution Margin: $30\n\nBreak-even Units: 334\nBreak-even Revenue: $16,700", `break-even report mismatch: ${JSON.stringify(text)}`); return "contribution margin, break-even units, and revenue verified"; } },
+  { slug: "sales-tax-calculator", clicks: [/^Calculate sales tax$/i], steps: async (page) => {
+      await page.getByLabel("Amount ($)", { exact: true }).fill("100");
+      await page.getByLabel("Tax Rate (%)", { exact: true }).fill("8.25");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "sales-tax-results.txt", `unexpected download name: ${name}`); assert(text === "Subtotal: $100.00\nTax Rate: 8.25%\nTax Amount: $8.25\nTotal: $108.25", `sales tax report mismatch: ${JSON.stringify(text)}`); return "subtotal, tax amount, and total verified"; } },
+  { slug: "fuel-cost-calculator", clicks: [/^Calculate fuel cost$/i], steps: async (page) => {
+      await page.getByLabel("Distance (miles)", { exact: true }).fill("300");
+      await page.getByLabel("Fuel Efficiency (MPG)", { exact: true }).fill("25");
+      await page.getByLabel("Fuel Price ($/gallon)", { exact: true }).fill("3.5");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "fuel-cost-results.txt", `unexpected download name: ${name}`); assert(text === "Distance: 300 miles\nEfficiency: 25 MPG\nFuel Price: $3.5/gal\n\nFuel Needed: 12.0 gallons\nTotal Cost: $42.00\nCost per Mile: $0.140", `fuel report mismatch: ${JSON.stringify(text)}`); return "fuel quantity, trip cost, and cost per mile verified"; } },
 ];
 
 // ---------- runner ----------

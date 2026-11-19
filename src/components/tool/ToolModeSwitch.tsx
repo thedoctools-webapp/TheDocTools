@@ -52,6 +52,12 @@ const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[]
     { label: "Age", href: "/age-calculator" },
     { label: "Date difference", href: "/date-difference-calculator" },
     { label: "Time duration", href: "/time-duration-calculator" },
+    { label: "EMI", href: "/emi-calculator" },
+    { label: "Mortgage", href: "/mortgage-calculator" },
+    { label: "ROI", href: "/roi-calculator" },
+    { label: "Break-even", href: "/break-even-calculator" },
+    { label: "Sales tax", href: "/sales-tax-calculator" },
+    { label: "Fuel cost", href: "/fuel-cost-calculator" },
   ] },
 ];
 

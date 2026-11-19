@@ -121,6 +121,12 @@ import loanCalculator from "./loan-calculator/tool.config";
 import ageCalculator from "./age-calculator/tool.config";
 import dateDifferenceCalculator from "./date-difference-calculator/tool.config";
 import timeDurationCalculator from "./time-duration-calculator/tool.config";
+import emiCalculator from "./emi-calculator/tool.config";
+import mortgageCalculator from "./mortgage-calculator/tool.config";
+import roiCalculator from "./roi-calculator/tool.config";
+import breakEvenCalculator from "./break-even-calculator/tool.config";
+import salesTaxCalculator from "./sales-tax-calculator/tool.config";
+import fuelCostCalculator from "./fuel-cost-calculator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -175,6 +181,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: ageCalculator, load: () => import("./age-calculator/Tool") },
   { config: dateDifferenceCalculator, load: () => import("./date-difference-calculator/Tool") },
   { config: timeDurationCalculator, load: () => import("./time-duration-calculator/Tool") },
+  { config: emiCalculator, load: () => import("./emi-calculator/Tool") },
+  { config: mortgageCalculator, load: () => import("./mortgage-calculator/Tool") },
+  { config: roiCalculator, load: () => import("./roi-calculator/Tool") },
+  { config: breakEvenCalculator, load: () => import("./break-even-calculator/Tool") },
+  { config: salesTaxCalculator, load: () => import("./sales-tax-calculator/Tool") },
+  { config: fuelCostCalculator, load: () => import("./fuel-cost-calculator/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

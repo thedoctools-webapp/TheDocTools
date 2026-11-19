@@ -473,13 +473,7 @@ const XmlMinifier = lazy(() => import("./pages/data/XmlMinifier"));
 const CsvFormatter = lazy(() => import("./pages/data/CsvFormatter"));
 const TsvConverter = lazy(() => import("./pages/data/TsvConverter"));
 const CompoundInterestCalc = lazy(() => import("./pages/productivity/CompoundInterestCalculator"));
-const EmiCalc = lazy(() => import("./pages/productivity/EmiCalculator"));
-const MortgageCalc = lazy(() => import("./pages/productivity/MortgageCalculator"));
-const RoiCalc = lazy(() => import("./pages/productivity/RoiCalculator"));
 const ProfitMarginCalc = lazy(() => import("./pages/productivity/ProfitMarginCalculator"));
-const BreakEvenCalc = lazy(() => import("./pages/productivity/BreakEvenCalculator"));
-const SalesTaxCalc = lazy(() => import("./pages/productivity/SalesTaxCalculator"));
-const FuelCostCalc = lazy(() => import("./pages/productivity/FuelCostCalculator"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
 const CssButtonGenerator = lazy(() => import("./pages/design/CssButtonGenerator"));
 const CssLoaderGenerator = lazy(() => import("./pages/design/CssLoaderGenerator"));
@@ -833,13 +827,7 @@ const App = () => (
               <Route path="/csv-formatter" element={<CsvFormatter />} />
               <Route path="/tsv-converter" element={<TsvConverter />} />
               <Route path="/compound-interest-calculator" element={<CompoundInterestCalc />} />
-              <Route path="/emi-calculator" element={<EmiCalc />} />
-              <Route path="/mortgage-calculator" element={<MortgageCalc />} />
-              <Route path="/roi-calculator" element={<RoiCalc />} />
               <Route path="/profit-margin-calculator" element={<ProfitMarginCalc />} />
-              <Route path="/break-even-calculator" element={<BreakEvenCalc />} />
-              <Route path="/sales-tax-calculator" element={<SalesTaxCalc />} />
-              <Route path="/fuel-cost-calculator" element={<FuelCostCalc />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
               <Route path="/css-button-generator" element={<CssButtonGenerator />} />
               <Route path="/css-loader-generator" element={<CssLoaderGenerator />} />
