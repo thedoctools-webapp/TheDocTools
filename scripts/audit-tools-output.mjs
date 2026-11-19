@@ -383,6 +383,10 @@ const SPECS = [
       await page.getByLabel("Loan Term (years)", { exact: true }).fill("30");
     },
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "mortgage-results.txt", `unexpected download name: ${name}`); assert(text === "Home Price: $350,000\nDown Payment: $70,000 (20%)\nLoan Amount: $280,000\n\nMonthly Payment: $1769.79\nTotal Paid: $637124.57\nTotal Interest: $357124.57", `mortgage report mismatch: ${JSON.stringify(text)}`); return "down payment, loan, monthly payment, and interest verified"; } },
+  { slug: "compound-interest-calculator", clicks: [/^Calculate interest$/i], steps: async () => {},
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "compound-interest-results.txt", `unexpected download name: ${name}`); assert(text.includes("Final Amount: $16470.09"), `compound report mismatch: ${JSON.stringify(text)}`); return "final amount verified"; } },
+  { slug: "profit-margin-calculator", clicks: [/^Calculate margin$/i], steps: async () => {},
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "profit-margin-results.txt", `unexpected download name: ${name}`); assert(text.endsWith("Profit Margin: 50.00%\nMarkup: 100.00%"), `margin report mismatch: ${JSON.stringify(text)}`); return "margin and markup verified"; } },
   { slug: "roi-calculator", clicks: [/^Calculate ROI$/i], steps: async (page) => {
       await page.getByLabel("Initial Investment ($)", { exact: true }).fill("10000");
       await page.getByLabel("Final Value ($)", { exact: true }).fill("15000");

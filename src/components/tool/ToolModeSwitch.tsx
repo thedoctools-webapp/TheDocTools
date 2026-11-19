@@ -58,6 +58,8 @@ const MODE_GROUPS: { label: string; modes: { label: string; href: string }[] }[]
     { label: "Break-even", href: "/break-even-calculator" },
     { label: "Sales tax", href: "/sales-tax-calculator" },
     { label: "Fuel cost", href: "/fuel-cost-calculator" },
+    { label: "Compound interest", href: "/compound-interest-calculator" },
+    { label: "Profit margin", href: "/profit-margin-calculator" },
   ] },
 ];
 

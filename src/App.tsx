@@ -472,8 +472,6 @@ const XmlFormatter = lazy(() => import("./pages/data/XmlFormatter"));
 const XmlMinifier = lazy(() => import("./pages/data/XmlMinifier"));
 const CsvFormatter = lazy(() => import("./pages/data/CsvFormatter"));
 const TsvConverter = lazy(() => import("./pages/data/TsvConverter"));
-const CompoundInterestCalc = lazy(() => import("./pages/productivity/CompoundInterestCalculator"));
-const ProfitMarginCalc = lazy(() => import("./pages/productivity/ProfitMarginCalculator"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
 const CssButtonGenerator = lazy(() => import("./pages/design/CssButtonGenerator"));
 const CssLoaderGenerator = lazy(() => import("./pages/design/CssLoaderGenerator"));
@@ -826,8 +824,6 @@ const App = () => (
               <Route path="/xml-minifier" element={<XmlMinifier />} />
               <Route path="/csv-formatter" element={<CsvFormatter />} />
               <Route path="/tsv-converter" element={<TsvConverter />} />
-              <Route path="/compound-interest-calculator" element={<CompoundInterestCalc />} />
-              <Route path="/profit-margin-calculator" element={<ProfitMarginCalc />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
               <Route path="/css-button-generator" element={<CssButtonGenerator />} />
               <Route path="/css-loader-generator" element={<CssLoaderGenerator />} />

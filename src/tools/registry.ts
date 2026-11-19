@@ -127,6 +127,8 @@ import roiCalculator from "./roi-calculator/tool.config";
 import breakEvenCalculator from "./break-even-calculator/tool.config";
 import salesTaxCalculator from "./sales-tax-calculator/tool.config";
 import fuelCostCalculator from "./fuel-cost-calculator/tool.config";
+import compoundInterestCalculator from "./compound-interest-calculator/tool.config";
+import profitMarginCalculator from "./profit-margin-calculator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -187,6 +189,8 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: breakEvenCalculator, load: () => import("./break-even-calculator/Tool") },
   { config: salesTaxCalculator, load: () => import("./sales-tax-calculator/Tool") },
   { config: fuelCostCalculator, load: () => import("./fuel-cost-calculator/Tool") },
+  { config: compoundInterestCalculator, load: () => import("./compound-interest-calculator/Tool") },
+  { config: profitMarginCalculator, load: () => import("./profit-margin-calculator/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

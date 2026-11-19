@@ -72,10 +72,10 @@ describe("tool registry", () => {
     expect(slugs).toContain("/age-calculator");
     expect(slugs).toContain("/date-difference-calculator");
     expect(slugs).toContain("/time-duration-calculator");
-    for (const slug of ["emi-calculator", "mortgage-calculator", "roi-calculator", "break-even-calculator", "sales-tax-calculator", "fuel-cost-calculator"]) expect(slugs).toContain(`/${slug}`);
+    for (const slug of ["emi-calculator", "mortgage-calculator", "roi-calculator", "break-even-calculator", "sales-tax-calculator", "fuel-cost-calculator", "compound-interest-calculator", "profit-margin-calculator"]) expect(slugs).toContain(`/${slug}`);
   });
 
-  it.each(["emi-calculator", "mortgage-calculator", "roi-calculator", "break-even-calculator", "sales-tax-calculator", "fuel-cost-calculator"])("registers finance calculator %s across discovery and QA", (slug) => {
+  it.each(["emi-calculator", "mortgage-calculator", "roi-calculator", "break-even-calculator", "sales-tax-calculator", "fuel-cost-calculator", "compound-interest-calculator", "profit-margin-calculator"])("registers finance calculator %s across discovery and QA", (slug) => {
     expect(toolConfigs.some((item) => item.slug === slug)).toBe(true);
     expect(toolRoutes.filter((route) => route.path === `/${slug}`)).toHaveLength(1);
     expect(toolSearchIndex.some((item) => item.slug === slug && item.href === `/${slug}`)).toBe(true);
