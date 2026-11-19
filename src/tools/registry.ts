@@ -112,6 +112,9 @@ import jwtDecoder from "./jwt-decoder/tool.config";
 import queryStringParser from "./query-string-parser/tool.config";
 import queryStringBuilder from "./query-string-builder/tool.config";
 import uuidGenerator from "./uuid-generator/tool.config";
+import percentageCalculator from "./percentage-calculator/tool.config";
+import bmiCalculator from "./bmi-calculator/tool.config";
+import averageCalculator from "./average-calculator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -157,6 +160,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: queryStringParser, load: () => import("./query-string-parser/Tool") },
   { config: queryStringBuilder, load: () => import("./query-string-builder/Tool") },
   { config: uuidGenerator, load: () => import("./uuid-generator/Tool") },
+  { config: percentageCalculator, load: () => import("./percentage-calculator/Tool") },
+  { config: bmiCalculator, load: () => import("./bmi-calculator/Tool") },
+  { config: averageCalculator, load: () => import("./average-calculator/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

@@ -286,16 +286,13 @@ const SpeedConverter = lazy(() => import("./pages/productivity/SpeedConverter"))
 const TimeConverter = lazy(() => import("./pages/productivity/TimeConverter"));
 const DataStorageConverter = lazy(() => import("./pages/productivity/DataStorageConverter"));
 const CurrencyConverter = lazy(() => import("./pages/productivity/CurrencyConverter"));
-const PercentageCalculator = lazy(() => import("./pages/productivity/PercentageCalculator"));
 const AgeCalculator = lazy(() => import("./pages/productivity/AgeCalculator"));
 const DateDifferenceCalculator = lazy(() => import("./pages/productivity/DateDifferenceCalculator"));
 const TimeDurationCalculator = lazy(() => import("./pages/productivity/TimeDurationCalculator"));
 const LoanCalculator = lazy(() => import("./pages/productivity/LoanCalculator"));
-const BmiCalculator = lazy(() => import("./pages/productivity/BmiCalculator"));
 const DiscountCalculator = lazy(() => import("./pages/productivity/DiscountCalculator"));
 const TipCalculator = lazy(() => import("./pages/productivity/TipCalculator"));
 const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificCalculator"));
-const AverageCalculator = lazy(() => import("./pages/productivity/AverageCalculator"));
 const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
 const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
 const BorderRadiusGenerator = lazy(() => import("./pages/productivity/BorderRadiusGenerator"));
@@ -742,16 +739,13 @@ const App = () => (
               <Route path="/time-converter" element={<TimeConverter />} />
               <Route path="/data-storage-converter" element={<DataStorageConverter />} />
               <Route path="/currency-converter" element={<CurrencyConverter />} />
-              <Route path="/percentage-calculator" element={<PercentageCalculator />} />
               <Route path="/age-calculator" element={<AgeCalculator />} />
               <Route path="/date-difference-calculator" element={<DateDifferenceCalculator />} />
               <Route path="/time-duration-calculator" element={<TimeDurationCalculator />} />
               <Route path="/loan-calculator" element={<LoanCalculator />} />
-              <Route path="/bmi-calculator" element={<BmiCalculator />} />
               <Route path="/discount-calculator" element={<DiscountCalculator />} />
               <Route path="/tip-calculator" element={<TipCalculator />} />
               <Route path="/scientific-calculator" element={<ScientificCalculator />} />
-              <Route path="/average-calculator" element={<AverageCalculator />} />
               <Route path="/gradient-generator" element={<GradientGenerator />} />
               <Route path="/css-shadow-generator" element={<CssShadowGenerator />} />
               <Route path="/border-radius-generator" element={<BorderRadiusGenerator />} />

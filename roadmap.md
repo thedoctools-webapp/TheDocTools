@@ -6,7 +6,8 @@
 - [x] Migrate JSON Validator and JSON Minifier into the shared text-tool architecture with local engines, validation/minification tests, and registry discovery coverage.
 - [x] Migrate JSON to CSV, XML, and YAML into the shared text-tool architecture with local converters, format-safety tests, and registry discovery coverage.
 - [x] Verify JSON-to-CSV/XML/YAML displayed and downloaded outputs in the browser, including CSV formula safety.
-- [ ] Continue migrating remaining developer, data, text, and calculator families in later batches; next priority: data utilities and calculator coverage.
+- [x] Migrate Percentage, BMI, and Average Calculators into the shared local tool architecture; preserve routes, validate inputs, and verify calculations and downloadable results.
+- [ ] Continue migrating remaining developer, data, text, and calculator families in later batches; next priority: data utilities and remaining calculator coverage.
 - [x] Migrate JSON to Base64 into the shared text-tool architecture with Unicode-safe local encoding, tests, and registry discovery.
 - [x] Verify JSON-to-Base64 output and downloaded file on desktop and phone sizes, in both themes.
 - [x] Migrate URL Encoder and URL Decoder into the shared text-tool architecture with a local shared codec, malformed-input handling, and registry tests.
@@ -142,8 +143,8 @@
 - [x] Phase 5: output checks 59/59 desktop+mobile (fixed blank image-editor output, blank-page remover freeze, BMP/HEIC/TIFF/ICO/AVIF rejected at upload)
 - [x] Accessibility scan: 0 findings after adding labels to icon-only actions and using dynamic viewport-height minimums on 16 pages.
 - [ ] Admin page tests (needs user 2FA session)
-- [x] Current inventory reconciled from source: 355 catalog tools, 105 registry tools, 250 catalog tools still outside the shared registry.
-- [ ] Continue the remaining tool rollout; 250 of 355 catalog tools remain outside the shared registry.
+- [x] Current inventory reconciled from source: 355 catalog tools, 112 registry tools, 243 catalog tools still outside the shared registry.
+- [ ] Continue the remaining tool rollout; 243 of 355 catalog tools remain outside the shared registry.
 - [x] Base64 Encoder/Decoder and HTML Encoder/Decoder moved to shared local codecs (UTF-8, URL-safe Base64, no markup rendering); 4/4 desktop and mobile download checks pass.
 - [x] Pricing page: plans were hidden (no public read + empty hook); now loads Free/Pro/Business with yearly -20%
 - [x] Blog: 5 full articles (compress PDF, merge PDF, PDF to Word, OCR, image compression), article pages at /blog/<slug>, blog switched on, 3 placeholder posts hidden

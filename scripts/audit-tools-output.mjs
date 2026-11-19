@@ -323,6 +323,18 @@ const SPECS = [
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "query-string.txt", `unexpected download name: ${name}`); assert(text === "?page=2&tags=a&tags=b&q=hello+world+%26+more&city=M%C3%BCnchen", `built mismatch: ${text}`); return "encoded values and repeated list keys verified"; } },
   { slug: "uuid-generator", clicks: [/^Generate UUID$/i, /^Download result$/i],
     check: async (b, name) => { const list = b.toString("utf8").trim().split("\n"); assert(name === "uuids.txt", `unexpected download name: ${name}`); assert(list.length === 1 && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(list[0]), `not a v4 UUID: ${list[0]}`); return "downloaded value is a valid version 4 UUID"; } },
+  { slug: "percentage-calculator", clicks: [/^Calculate percentages$/i], steps: async (page) => {
+      await page.getByLabel("Number", { exact: true }).fill("200");
+      await page.getByLabel("Percentage (%)", { exact: true }).fill("15");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "percentage-results.txt", `unexpected download name: ${name}`); assert(text === "15% of 200 = 30.00\n200 is 93.02% of 215\nIncrease 200 by 15% = 230.00\nDecrease 200 by 15% = 170.00", `percentage report mismatch: ${JSON.stringify(text)}`); return "percentage, comparison, increase, and decrease values verified"; } },
+  { slug: "bmi-calculator", clicks: [/^Calculate BMI$/i], steps: async (page) => {
+      await page.getByLabel("Weight (kg)", { exact: true }).fill("70");
+      await page.getByLabel("Height (cm)", { exact: true }).fill("175");
+    },
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "bmi-results.txt", `unexpected download name: ${name}`); assert(text === "BMI: 22.9\nCategory: Normal weight\n\nHealthy range: 18.5 - 24.9\nYour weight: 70 kg\nYour height: 175 cm", `BMI report mismatch: ${JSON.stringify(text)}`); return "BMI estimate, category, and result report verified"; } },
+  { slug: "average-calculator", typeText: "10, 20, 20, 40, 50", clicks: [/^Calculate statistics$/i],
+    check: async (b, name) => { const text = b.toString("utf8"); assert(name === "average-results.txt", `unexpected download name: ${name}`); assert(text === "Count: 5\nSum: 140\nMean: 28.0000\nMedian: 20\nMode: 20\nMin: 10\nMax: 50\nRange: 40", `average report mismatch: ${JSON.stringify(text)}`); return "count, sum, mean, median, mode, minimum, maximum, and range verified"; } },
 ];
 
 // ---------- runner ----------
