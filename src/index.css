@@ -629,3 +629,21 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Tool content is authored across hundreds of pages. Constrain direct
+   workspace children to the available column at every screen size. */
+.tool-page-workbay > div {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tool-page-workbay > div > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tool-page-workbay svg[width] {
+  max-width: 100%;
+  height: auto;
+}

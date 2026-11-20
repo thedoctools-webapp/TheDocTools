@@ -1,5 +1,13 @@
 # Current roadmap
 
+- [x] Home page reveal no longer leaves blank phone scroll sections; verified sampled first-scroll positions on mobile in light and dark.
+- [x] Home catalog loads 32 items initially and expands to 64 after Show more; verified phone light and dark.
+- [x] Home page content, top spacing and category links checked on phone, tablet and desktop; no horizontal overflow observed in both themes.
+- [x] Run the reproducible six-configuration, all-tool responsive audit (`bun scripts/audit-tools-responsive.mjs`) and fix confirmed shared layout findings.
+- [ ] Replace the heuristic mobile functional audit's 101 `no-result` classifications with tool-specific interaction coverage; these are not confirmed tool failures.
+- [ ] Reconcile the source catalog (355 hrefs) with the published database catalog (354 rows) and the 27 database-only slugs before changing published visibility.
+- [ ] Continue migrating the 229 catalog tools not yet on the shared registry, validating each engine and downloaded output.
+
 - [x] Build a reusable text-tool shell; migrate MD5, SHA-1, SHA-256, and SHA-512 generators with known-answer tests and prominent legacy-security warnings.
 - [x] Verify all four hash tools in desktop/mobile output audits, including known digest downloads and visible warnings for MD5 and SHA-1.
 - [x] Migrate Password Generator into the shared registry with Random, EFF Diceware Passphrase, and Bulk modes; use unbiased Web Crypto sampling and verify generated downloads on desktop and mobile.

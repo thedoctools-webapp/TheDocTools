@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-11-20T12:07:38.811Z",
+  "baseUrl": "http://localhost:8080",
+  "catalogTotal": 355,
+  "checkTotal": 2130,
+  "checks": [
+    "HTTP status",
+    "visible tool title",
+    "runtime errors",
+    "horizontal page overflow",
+    "horizontally clipped visible controls"
+  ],
+  "byCombination": {
+    "mobile-light": {
+      "total": 355,
+      "clean": 355,
+      "issues": 0
+    },
+    "mobile-dark": {
+      "total": 355,
+      "clean": 355,
+      "issues": 0
+    },
+    "tablet-light": {
+      "total": 355,
+      "clean": 355,
+      "issues": 0
+    },
+    "tablet-dark": {
+      "total": 355,
+      "clean": 355,
+      "issues": 0
+    },
+    "desktop-light": {
+      "total": 355,
+      "clean": 355,
+      "issues": 0
+    },
+    "desktop-dark": {
+      "total": 355,
+      "clean": 355,
+      "issues": 0
+    }
+  },
+  "failures": []
+}

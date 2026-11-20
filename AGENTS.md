@@ -30,3 +30,4 @@
 - Base64 and HTML entity encoder/decoder routes share pure local codecs (`shared/base64Codec`, `shared/htmlEntityCodec`); decoding never renders markup and rejects non-UTF-8 Base64 | avoids script execution from pasted HTML and garbled binary output.
 - Simple string-to-string engines use `src/tools/shared/textTransform.runTextTransform` and throw `InvalidTextInput` for user-fixable input | one progress, cancel and error contract without per-tool boilerplate.
 - Long catalog grids render incrementally with shared pagination while filters and searches operate on the complete catalog | avoid oversized first renders without hiding matching tools.
+- The full tool catalog responsive audit lives in `scripts/audit-tools-responsive.mjs` and saves a six-device/theme result report | repeatable route-level checks make layout regressions visible.

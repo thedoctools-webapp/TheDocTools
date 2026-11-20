@@ -92,7 +92,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
       <SEOHead title={seo.title} description={seo.description} canonical={url} jsonLd={jsonLd} />
       <Header />
       <main id="main" className="flex-1">
-        <div className="container max-w-5xl py-10">
+        <div className="container min-w-0 max-w-5xl py-10">
           {/* Wave E: route-derived breadcrumbs (replaces hand-rolled trail). */}
           <AutoBreadcrumbs className="mb-6" />
 
@@ -122,7 +122,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
           </div>
 
           {/* Work area: the dominant element on every tool page */}
-          <div className="steel-bay p-5 sm:p-8">
+          <div className="steel-bay tool-page-workbay min-w-0 overflow-x-clip p-5 sm:p-8">
             <ToolModeSwitch />
             {children}
           </div>

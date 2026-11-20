@@ -8,6 +8,9 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:8080",
     headless: true,
+    launchOptions: {
+      executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined,
+    },
     trace: "retain-on-failure",
   },
   projects: [

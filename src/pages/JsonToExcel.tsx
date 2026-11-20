@@ -56,7 +56,7 @@ const JsonToExcel = () => {
       {stage === "input" && (
         <div className="space-y-4 py-6">
           <Textarea value={jsonText} onChange={(e) => setJsonText(e.target.value)} placeholder='Paste your JSON here, e.g. [{"name":"John","age":30}]' rows={10} className="font-mono text-sm" />
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <Button onClick={() => processJson(jsonText)} size="lg" className="flex-1" disabled={!jsonText.trim()}>Convert to Excel</Button>
             <Button variant="outline" size="lg" onClick={() => fileRef.current?.click()}>Upload JSON File</Button>
             <input ref={fileRef} type="file" accept=".json" className="hidden" onChange={handleFileUpload} />
