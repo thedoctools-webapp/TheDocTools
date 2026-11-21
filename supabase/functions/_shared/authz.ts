@@ -3,6 +3,7 @@
 
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { authenticateCronRequest } from './cron-auth.ts';
 
 export type Caller = {
   userId: string;
@@ -30,14 +31,15 @@ export async function getCaller(req: Request): Promise<Caller | null> {
   const sb = callerClient(req);
   const { data: { user }, error } = await sb.auth.getUser();
   if (error || !user) return null;
-  const [{ data: adminFlag }, { data: modFlag }] = await Promise.all([
+  const [{ data: adminFlag }, { data: superAdminFlag }, { data: modFlag }] = await Promise.all([
     sb.rpc('has_role', { _user_id: user.id, _role: 'admin' }),
+    sb.rpc('has_role', { _user_id: user.id, _role: 'super_admin' }),
     sb.rpc('has_role', { _user_id: user.id, _role: 'moderator' }),
   ]);
   return {
     userId: user.id,
     email: user.email ?? null,
-    isPlatformAdmin: adminFlag === true,
+    isPlatformAdmin: adminFlag === true || superAdminFlag === true,
     isPlatformModerator: modFlag === true,
   };
 }
@@ -164,6 +166,30 @@ export function requirePlatformAdmin(caller: Caller | null): Response | null {
   if (!caller) return problem(401, 'unauthenticated', 'Sign in required.');
   if (!caller.isPlatformAdmin) return problem(403, 'forbidden', 'Platform admin role required.');
   return null;
+}
+
+export async function requirePlatformAdminRequest(req: Request): Promise<Response | null> {
+  return requirePlatformAdmin(await getCaller(req));
+}
+
+/** Accept either the managed scheduler credential or a verified platform admin. */
+export async function requirePlatformAdminOrCronRequest(req: Request): Promise<Response | null> {
+  const cronDenied = authenticateCronRequest(req);
+  if (!cronDenied) return null;
+
+  const caller = await getCaller(req);
+  if (caller?.isPlatformAdmin) return null;
+  if (cronDenied.status === 500) return cronDenied;
+  return requirePlatformAdmin(caller);
+}
+
+export function canDecideWorkflowApproval(input: {
+  userId: string;
+  approverId: string | null;
+  matchesApproverRole: boolean;
+  isPlatformAdmin: boolean;
+}): boolean {
+  return input.isPlatformAdmin || input.approverId === input.userId || input.matchesApproverRole;
 }
 
 export function requireCaller(caller: Caller | null): Response | null {

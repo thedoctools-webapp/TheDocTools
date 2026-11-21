@@ -3,6 +3,7 @@
 // computes linear capacity forecasts, and fires budget alerts.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { requirePlatformAdminOrCronRequest } from "../_shared/authz.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -182,6 +183,8 @@ async function evaluateBudgets() {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authDenied = await requirePlatformAdminOrCronRequest(req);
+  if (authDenied) return authDenied;
   try {
     const url = new URL(req.url);
     const backfillDays = Number(url.searchParams.get("backfill") ?? "1");

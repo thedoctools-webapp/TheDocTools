@@ -63,7 +63,6 @@ export const useWorkspace = () => {
         workspace_id: workspace.id,
         email,
         role,
-        accept_url_base: window.location.origin,
       },
     });
     if (error) throw error;

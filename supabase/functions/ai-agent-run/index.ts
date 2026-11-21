@@ -2,10 +2,10 @@
 //
 // Executes an ai_agents definition against a user input using AI SDK
 // tool-calling. Records the run + every step to ai_agent_runs / ai_agent_steps.
-// Enforces max-steps (`stopWhen: stepCountIs(...)`), moderation via ai-gateway
+// Enforces the configured max-step count, moderation via ai-gateway
 // budgets/credits are enforced upstream by whichever tools the model invokes.
 
-import { generateText, stepCountIs, type StepResult } from "npm:ai@4.3.19";
+import { generateText, type StepResult } from "npm:ai@4.3.19";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
   createLovableAiGatewayProvider,
@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
   // ── Load agent definition ─────────────────────────────────────────────
   const { data: agent, error: agentErr } = await admin
     .from("ai_agents")
-    .select("id, slug, name, system_prompt, model, temperature, max_steps, allowed_tools, approval_required_tools, tenant_id, is_active")
+    .select("id, slug, name, system_prompt, model, temperature, max_steps, allowed_tools, approval_required_tools, tenant_id, created_by, is_active")
     .eq("slug", body.agent_slug)
     .maybeSingle();
   if (agentErr || !agent) return json({ error: "agent_not_found" }, { status: 404 });
@@ -99,6 +99,19 @@ Deno.serve(async (req) => {
   if (agent.tenant_id && body.tenant_id && agent.tenant_id !== body.tenant_id) {
     return json({ error: "agent_tenant_mismatch" }, { status: 403 });
   }
+  const { data: roleRows } = await admin.from("user_roles").select("role").eq("user_id", userId);
+  const isPlatformAdmin = internalKey === SERVICE_ROLE || (roleRows ?? []).some((row) =>
+    row.role === "admin" || row.role === "super_admin"
+  );
+  if (agent.tenant_id && !isPlatformAdmin && agent.created_by !== userId) {
+    return json({ error: "agent_tenant_forbidden" }, { status: 403 });
+  }
+  if (!agent.tenant_id && body.tenant_id && !isPlatformAdmin) {
+    return json({ error: "tenant_scope_forbidden" }, { status: 403 });
+  }
+  const runTenantId = isPlatformAdmin
+    ? body.tenant_id ?? agent.tenant_id ?? null
+    : agent.tenant_id ?? null;
 
   // ── Moderation ────────────────────────────────────────────────────────
   const mod = moderatePrompt({ prompt: body.input });
@@ -121,7 +134,7 @@ Deno.serve(async (req) => {
     id: runId,
     agent_id: agent.id,
     user_id: userId,
-    tenant_id: body.tenant_id ?? agent.tenant_id ?? null,
+    tenant_id: runTenantId,
     status: "running",
     input: { input: body.input, metadata: body.metadata ?? {} },
     trace_id: traceCtx.traceId,
@@ -133,9 +146,8 @@ Deno.serve(async (req) => {
   });
 
   const gateway = createLovableAiGatewayProvider(apiKey);
-  const runTenantId = body.tenant_id ?? agent.tenant_id ?? null;
   const builtInTools = buildAgentTools(agent.allowed_tools ?? [], {
-    admin, apiKey, userId, tenantId: runTenantId, agentId: agent.id,
+    admin, apiKey, userId, tenantId: runTenantId, agentId: agent.id, isPlatformAdmin,
   });
 
   // ── Wave O | Load durable agent memory for (agent, user) ─────────────
@@ -242,7 +254,7 @@ Deno.serve(async (req) => {
       prompt: body.input,
       tools,
       temperature: Number(agent.temperature ?? 0.2),
-      stopWhen: stepCountIs(Math.max(1, Math.min(50, agent.max_steps ?? 10))),
+      maxSteps: Math.max(1, Math.min(50, agent.max_steps ?? 10)),
       onStepFinish: persistStep,
     });
 

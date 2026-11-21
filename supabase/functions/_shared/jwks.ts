@@ -75,10 +75,11 @@ export async function signAsymmetricJwt(
 export async function signIdTokenBestEffort(
   payload: Record<string, unknown>,
   admin: any,
-  fallbackHmacSecret: string,
+  fallbackHmacSecret: string | undefined,
 ): Promise<string> {
   const active = await getActiveSigningKey(admin);
   if (active) return signAsymmetricJwt(payload, active);
+  if (!fallbackHmacSecret) throw new Error("id_token_signing_not_configured");
   return signHs256Jwt(payload, fallbackHmacSecret);
 }
 

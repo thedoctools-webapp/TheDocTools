@@ -31,3 +31,14 @@
 - Simple string-to-string engines use `src/tools/shared/textTransform.runTextTransform` and throw `InvalidTextInput` for user-fixable input | one progress, cancel and error contract without per-tool boilerplate.
 - Long catalog grids render incrementally with shared pagination while filters and searches operate on the complete catalog | avoid oversized first renders without hiding matching tools.
 - The full tool catalog responsive audit lives in `scripts/audit-tools-responsive.mjs` and saves a six-device/theme result report | repeatable route-level checks make layout regressions visible.
+- Privileged edge handlers use shared server-side role checks; scheduler-only callbacks use the generated cron-auth guard | browser roles and public keys never authorize service-role work.
+- Client feature checks use the narrow `get_public_feature_flags` projection; table access and flag management remain permission-gated | preserve rollout UX without exposing audience or rollout strategy configuration.
+- Public documentation sections appear only when backed by non-deleted published pages | avoid exposing unpublished documentation structure.
+- Public feature-request lists use a safe projection; author IDs and moderation fields stay behind administrative permissions | keep the public board useful without leaking private identifiers or triage data.
+- Workspace invitation links use the canonical published app origin, never caller-supplied URLs | prevent invite tokens from being redirected to an attacker-controlled site.
+- Tracking definitions stay behind administrative permission; webhook consumers read a narrow event catalogue | prevent raw schemas, classifications, and retention settings from being exposed.
+- Public SLO status uses a limited projection; telemetry writes pass through validated server handlers and raw event tables reject client writes | keep operational data private while preserving public status and measurement collection.
+- Public category RPCs expose only published public nodes and visible ancestry; raw assignment and closure tables remain administrative | prevent drafts and internal taxonomy from leaking through definer functions.
+- File deletion validates the owner, allowed bucket, and owner-prefixed path; a trigger prevents ordinary users from changing storage identity fields | prevent privileged storage calls from following edited database paths.
+- Abuse-sensitive rate checks deny requests when the shared counter is unavailable | prevent infrastructure errors from becoming a usage-limit bypass.
+- The public status snapshot contains aggregate counts and only the self-test level/time | keep operational diagnostics useful without publishing test internals.

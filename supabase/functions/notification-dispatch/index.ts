@@ -8,6 +8,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { problemResponse } from "../_shared/problem.ts";
+import { requirePlatformAdminOrCronRequest } from "../_shared/authz.ts";
 
 const MANDATORY_CATEGORIES = new Set(["transactional", "security"]);
 const BATCH = 100;
@@ -21,6 +22,8 @@ function render(tpl: string, vars: Record<string, unknown> = {}) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authDenied = await requirePlatformAdminOrCronRequest(req);
+  if (authDenied) return authDenied;
   const jsonHeaders = { ...corsHeaders, "Content-Type": "application/json" };
 
   try {

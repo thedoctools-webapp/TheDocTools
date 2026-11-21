@@ -11,11 +11,8 @@ type Snapshot = {
   events_24h: number;
   ai_runs_24h: number;
   rls_self_test: {
-    name?: string;
     level?: string;
-    message?: string;
     created_at?: string;
-    meta?: { failures?: number; results?: Array<{ test: string; passed: boolean; detail: string }> };
   } | null;
 };
 
@@ -124,24 +121,9 @@ const Status = () => {
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
                 {snapshot.rls_self_test ? (
-                  <>
-                    <p className="text-muted-foreground">
-                      Last run {snapshot.rls_self_test.created_at ? new Date(snapshot.rls_self_test.created_at).toLocaleString() : "unknown"}
-                    </p>
-                    <ul className="space-y-1">
-                      {(snapshot.rls_self_test.meta?.results ?? []).map((r) => (
-                        <li key={r.test} className="flex items-center gap-2">
-                          {r.passed ? (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-success" aria-hidden="true" />
-                          ) : (
-                            <AlertCircle className="h-3.5 w-3.5 text-destructive" />
-                          )}
-                          <span className="font-mono text-xs">{r.test}</span>
-                          <span className="text-muted-foreground text-xs">| {r.detail}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
+                  <p className="text-muted-foreground">
+                    Last run {snapshot.rls_self_test.created_at ? new Date(snapshot.rls_self_test.created_at).toLocaleString() : "unknown"}
+                  </p>
                 ) : (
                   <p className="text-muted-foreground">First scheduled run: Monday 04:00 UTC.</p>
                 )}

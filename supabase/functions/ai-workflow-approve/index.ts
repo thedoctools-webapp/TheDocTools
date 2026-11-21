@@ -1,6 +1,7 @@
 // AI Workflow | resume a run waiting on human approval.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { canDecideWorkflowApproval } from "../_shared/authz.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -37,9 +38,16 @@ Deno.serve(async (req) => {
   if (aerr || !approval) return json({ error: "approval_not_found" }, 404);
   if (approval.status !== "pending") return json({ error: "already_decided" }, 409);
 
-  // Authorization: must be the assigned approver or an admin.
-  const { data: isAdmin } = await admin.rpc("has_role", { _user_id: user.id, _role: "admin" });
-  if (!isAdmin && approval.approver_id && approval.approver_id !== user.id) {
+  const { data: roleRows } = await admin.from("user_roles").select("role").eq("user_id", user.id);
+  const roles = new Set((roleRows ?? []).map((row) => String(row.role)));
+  const isPlatformAdmin = roles.has("admin") || roles.has("super_admin");
+  const matchesApproverRole = Boolean(approval.approver_role && roles.has(approval.approver_role));
+  if (!canDecideWorkflowApproval({
+    userId: user.id,
+    approverId: approval.approver_id,
+    matchesApproverRole,
+    isPlatformAdmin,
+  })) {
     return json({ error: "forbidden" }, 403);
   }
 

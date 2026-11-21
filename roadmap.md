@@ -1,7 +1,12 @@
 # Current roadmap
 
+- [ ] Re-run the deep code security scan after saving these fixes and review any new findings. The latest database scan has one intentional public screenshot finding and no warnings.
 - [x] Investigated the uploaded public-data connection failures; client configuration and CORS are correct, and a backend restart restored SQL reads.
-- [ ] Restore public data API reads: the published app still gets network failures, timeouts, and HTTP 521 responses after restart. See `docs/audits/cloud-connectivity-incident-2026-11-21.md`; infrastructure diagnosis is required.
+- [ ] Publish the updated client so live feature-request and public SLO pages use safe public projections; the published build still receives 401 responses from the restricted direct-table reads. Current probes found no 521 or timeout.
+- [x] Tightened high-risk table access and replaced broad public reads with limited projections for feature requests, feature flags, webhook events, and public status.
+- [x] Secured high-risk handlers, file deletion paths, AI approval/workspace access, email and telemetry; rate limits now deny requests if their database check fails.
+- [x] Rechecked database health: no active resource-exhaustion alert, with low memory and connection use.
+- [ ] Rebind existing scheduled callbacks to managed credentials; the schedule-update action is unavailable in this session.
 - [x] Home page reveal no longer leaves blank phone scroll sections; verified sampled first-scroll positions on mobile in light and dark.
 - [x] Home catalog loads 32 items initially and expands to 64 after Show more; verified phone light and dark.
 - [x] Home page content, top spacing and category links checked on phone, tablet and desktop; no horizontal overflow observed in both themes.

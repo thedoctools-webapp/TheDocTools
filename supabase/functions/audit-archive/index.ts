@@ -2,12 +2,15 @@
 // Copies rows older than 30 days to Storage as JSONL, then prunes.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { authenticateCronRequest } from "../_shared/cron-auth.ts";
 
 const RETENTION_DAYS = 30;
 const BUCKET = "audit-archives";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authDenied = authenticateCronRequest(req);
+  if (authDenied) return authDenied;
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,

@@ -85,6 +85,90 @@
       "when": 1791554479629,
       "tag": "0011_public_read_active_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795273744765,
+      "tag": "0012_tighten_security_access_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795274317561,
+      "tag": "0013_tighten_security_catalog_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795274497250,
+      "tag": "0014_restrict_domain_and_feature_flag_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795274711309,
+      "tag": "0015_protect_public_docs_and_feature_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795275012919,
+      "tag": "0016_protect_tracking_and_webhook_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795275507602,
+      "tag": "0017_tighten_telemetry_admin_and_status_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795275643256,
+      "tag": "0018_restrict_event_catalog_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795275742958,
+      "tag": "0019_restrict_seo_and_tool_dependencies",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795275866282,
+      "tag": "0020_protect_file_storage_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795276069297,
+      "tag": "0021_restrict_admin_roadmap_items",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1795276143791,
+      "tag": "0022_repair_public_status_snapshot",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795276243301,
+      "tag": "0023_remove_missing_status_log_dependency",
+      "breakpoints": true
     }
   ]
 }

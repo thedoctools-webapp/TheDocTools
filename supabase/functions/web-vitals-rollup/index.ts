@@ -1,6 +1,7 @@
 // Daily rollup of web_vitals_events -> web_vitals_daily with p50/p75/p95
 // per (path, metric, device). Also prunes raw events older than 7 days.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { requirePlatformAdminOrCronRequest } from "../_shared/authz.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -21,6 +22,8 @@ function pct(sorted: number[], p: number): number {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authDenied = await requirePlatformAdminOrCronRequest(req);
+  if (authDenied) return authDenied;
 
   try {
     // Rollup yesterday (UTC)

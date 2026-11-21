@@ -92,3 +92,21 @@ export function getLovableAiGatewayResponseHeaders(
   if (exposed.size > 0) headers.set("Access-Control-Expose-Headers", Array.from(exposed).join(", "));
   return headers;
 }
+
+export async function withLovableAiGatewayRunIdHeader(
+  response: Response,
+  provider: {
+    getRunId: () => string | undefined;
+    waitForRunId: () => Promise<string | undefined>;
+  },
+  init?: HeadersInit,
+): Promise<Response> {
+  const runId = provider.getRunId() ?? await provider.waitForRunId();
+  const headers = getLovableAiGatewayResponseHeaders(response.headers, init);
+  if (runId) headers.set(LOVABLE_AIG_RUN_ID_HEADER, runId);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}

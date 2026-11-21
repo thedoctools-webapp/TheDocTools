@@ -10,6 +10,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { loggerFromRequest } from "../_shared/logger.ts";
+import { authenticateCronRequest } from "../_shared/cron-auth.ts";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -39,6 +40,8 @@ const PER_TOOL_PREFIX = "execution_engine.tool.";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authDenied = authenticateCronRequest(req);
+  if (authDenied) return authDenied;
   const log = loggerFromRequest(req, "execution-rollout-guard");
   const sb = createClient(url, serviceKey);
 

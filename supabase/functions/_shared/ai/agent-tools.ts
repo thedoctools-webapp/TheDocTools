@@ -15,6 +15,7 @@ export interface AgentToolContext {
   apiKey: string;
   userId: string;
   tenantId: string | null;
+  isPlatformAdmin: boolean;
 }
 
 /** knowledge_search: RAG lookup against an ai_knowledge_collections slug. */
@@ -35,7 +36,7 @@ export function knowledgeSearchTool(ctx: AgentToolContext) {
           collection_slug,
           query,
           top_k,
-        });
+        }, { userId: ctx.userId, isPlatformAdmin: ctx.isPlatformAdmin });
         return {
           collection_id: r.collection_id,
           count: r.chunks.length,

@@ -9,8 +9,7 @@ import { signIdTokenBestEffort } from "../_shared/jwks.ts";
 import { verifyDpop } from "../_shared/dpop.ts";
 
 const ISSUER = Deno.env.get("OAUTH_ISSUER") ?? "https://thedoctools.lovable.app";
-const ID_TOKEN_FALLBACK_SECRET =
-  Deno.env.get("OAUTH_ID_TOKEN_SECRET") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "dev-secret";
+const ID_TOKEN_FALLBACK_SECRET = Deno.env.get("OAUTH_ID_TOKEN_SECRET");
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,

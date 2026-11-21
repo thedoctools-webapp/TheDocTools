@@ -5,29 +5,23 @@ import { Badge } from "@/components/ui/badge";
 
 type Incident = { id: string; title: string; severity: string; status: string; started_at: string; resolved_at: string | null };
 type Update = { id: string; incident_id: string; status: string; body: string; created_at: string };
-type Slo = { id: string; service: string; name: string; objective: number };
-type Measurement = { slo_id: string; attainment: number; measured_at: string };
+type Slo = { slo_id: string; service: string; name: string; objective: number; attainment: number | null; measured_at: string | null };
 
 export default function StatusPage() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [updates, setUpdates] = useState<Update[]>([]);
   const [slos, setSlos] = useState<Slo[]>([]);
-  const [measurements, setMeasurements] = useState<Record<string, Measurement>>({});
 
   useEffect(() => {
     (async () => {
-      const [{ data: inc }, { data: upd }, { data: s }, { data: m }] = await Promise.all([
+      const [{ data: inc }, { data: upd }, { data: s }] = await Promise.all([
         supabase.from("incidents").select("*").eq("is_public", true).order("started_at", { ascending: false }).limit(20),
         supabase.from("incident_updates").select("*").order("created_at", { ascending: false }).limit(200),
-        supabase.from("slo_definitions").select("*").eq("enabled", true),
-        supabase.from("slo_measurements").select("*").order("measured_at", { ascending: false }).limit(500),
+        supabase.rpc("get_public_slo_status"),
       ]);
       setIncidents((inc as any) ?? []);
       setUpdates((upd as any) ?? []);
       setSlos((s as any) ?? []);
-      const map: Record<string, Measurement> = {};
-      for (const row of (m as any[]) ?? []) if (!map[row.slo_id]) map[row.slo_id] = row;
-      setMeasurements(map);
     })();
   }, []);
 
@@ -45,16 +39,15 @@ export default function StatusPage() {
         <CardHeader><CardTitle>Service health</CardTitle></CardHeader>
         <CardContent className="space-y-2">
           {slos.map(s => {
-            const m = measurements[s.id];
-            const ok = !m || m.attainment >= s.objective;
+            const ok = s.attainment == null || s.attainment >= s.objective;
             return (
-              <div key={s.id} className="flex justify-between items-center py-2 border-b last:border-b-0">
+              <div key={s.slo_id} className="flex justify-between items-center py-2 border-b last:border-b-0">
                 <div>
                   <div className="font-medium">{s.service}</div>
                   <div className="text-xs text-muted-foreground">{s.name}</div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-mono">{m ? m.attainment.toFixed(2) : "-"}%</span>
+                  <span className="text-sm font-mono">{s.attainment != null ? s.attainment.toFixed(2) : "-"}%</span>
                   <Badge variant={ok ? "secondary" : "destructive"}>{ok ? "Operational" : "Degraded"}</Badge>
                 </div>
               </div>

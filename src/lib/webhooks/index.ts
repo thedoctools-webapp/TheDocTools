@@ -99,12 +99,7 @@ export function useWebhookEventRegistry() {
   return useQuery({
     queryKey: ["wh", "registry"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("wh_event_defs")
-        .select("event_type, category, version, description, status")
-        .neq("status", "archived")
-        .order("category")
-        .order("event_type");
+      const { data, error } = await supabase.rpc("get_public_webhook_event_catalogue");
       if (error) throw new Error(error.message);
       return data ?? [];
     },

@@ -11,8 +11,8 @@ const BodySchema = z.object({
   workspace_id: z.string().uuid(),
   email: z.string().trim().toLowerCase().email().max(255),
   role: z.enum(["admin", "member"]).default("member"),
-  accept_url_base: z.string().url().max(500).optional(),
 });
+const APP_ORIGIN = "https://thedoctools.lovable.app";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -93,21 +93,22 @@ Deno.serve(async (req) => {
           return { status: 400, response: { error: "bad_request", detail: insErr.message } };
         }
 
-        const origin = body.accept_url_base ?? req.headers.get("origin") ?? "";
-        const acceptUrl = `${origin}/invite/${token}`;
+        const acceptUrl = `${APP_ORIGIN}/invite/${token}`;
 
         try {
-          await admin.functions.invoke("send-email", {
+          const { error: emailError } = await admin.functions.invoke("send-email", {
             body: {
               to: body.email,
+              requested_by: inviter.id,
               subject: "You've been invited to a DocTools workspace",
               html: `<p>You've been invited to join a workspace on DocTools.</p>
                      <p><a href="${acceptUrl}">Accept invitation</a></p>
                      <p>This link expires in 7 days.</p>`,
             },
           });
+          if (emailError) console.error("send-email failed", emailError.message);
         } catch (e) {
-          console.error("send-email failed", e);
+          console.error("send-email failed", e instanceof Error ? e.message : "unknown error");
         }
 
         return { status: 200, response: { ok: true, id: inserted.id, accept_url: acceptUrl } };

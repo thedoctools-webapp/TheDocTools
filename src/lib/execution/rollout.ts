@@ -35,11 +35,9 @@ export function useEngineToolEligibility(toolSlug: string) {
     enabled: !!user?.id,
     staleTime: 60_000,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("feature_flags")
-        .select("slug, is_enabled, rollout_percentage")
-        .in("slug", ["execution_engine.enabled", `execution_engine.tool.${toolSlug}`])
-        .is("deleted_at", null);
+      const { data, error } = await supabase.rpc("get_public_feature_flags", {
+        p_slugs: ["execution_engine.enabled", `execution_engine.tool.${toolSlug}`],
+      });
       if (error) throw error;
       return (data ?? []) as EngineFlag[];
     },

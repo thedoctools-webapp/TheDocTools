@@ -35,11 +35,7 @@ export default function FeatureRequests() {
   const { data, isLoading } = useQuery({
     queryKey: ["feature-requests"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("feature_requests")
-        .select("id, title, slug, description, status, vote_count, created_at")
-        .order("vote_count", { ascending: false, nullsFirst: false })
-        .limit(100);
+      const { data, error } = await supabase.rpc("get_public_feature_requests");
       if (error) throw error;
       return (data ?? []) as Req[];
     },

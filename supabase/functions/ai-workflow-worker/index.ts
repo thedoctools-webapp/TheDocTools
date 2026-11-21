@@ -3,6 +3,7 @@
 // Invoked by pg_cron every 10s and can also be triggered manually.
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { requirePlatformAdminRequest } from "../_shared/authz.ts";
 import { createOpenAICompatible } from "npm:@ai-sdk/openai-compatible";
 import { generateText } from "npm:ai";
 
@@ -26,6 +27,8 @@ function workerId() {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const authDenied = await requirePlatformAdminRequest(req);
+  if (authDenied) return authDenied;
 
   const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
   const wid = workerId();

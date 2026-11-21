@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface Recommendation {
   slug: string;
@@ -25,6 +26,7 @@ export default function ToolRecommender({
   query?: string;
   onPick?: (value: string) => void;
 }) {
+  const { user, loading: authLoading } = useAuth();
   const [need, setNeed] = useState(query ?? "");
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<Recommendation[]>([]);
@@ -32,6 +34,10 @@ export default function ToolRecommender({
   const ask = async () => {
     const value = need.trim();
     if (value.length < 2) return;
+    if (!user) {
+      toast.info("Sign in to get AI suggestions.");
+      return;
+    }
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("tool-recommend", {
@@ -75,7 +81,7 @@ export default function ToolRecommender({
           placeholder="e.g. shrink a scanned contract and remove page 3"
           className="h-11"
         />
-        <Button type="submit" className="h-11 shrink-0" disabled={loading || need.trim().length < 2}>
+        <Button type="submit" className="h-11 shrink-0" disabled={authLoading || !user || loading || need.trim().length < 2}>
           {loading ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> Thinking
@@ -85,6 +91,12 @@ export default function ToolRecommender({
           )}
         </Button>
       </form>
+
+      {!authLoading && !user && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          <Link to="/login" className="text-primary underline">Sign in</Link> to get suggestions.
+        </p>
+      )}
 
       {results.length > 0 && (
         <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">

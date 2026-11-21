@@ -16,6 +16,10 @@ interface Body {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  if (!serviceKey || req.headers.get("Authorization") !== `Bearer ${serviceKey}`) {
+    return json({ error: "unauthorized" }, 401);
+  }
   try {
     if (!(await rateLimit(`webhook-dispatch:${ipFromRequest(req)}`, 120, 60))) {
       return json({ error: "rate_limited" }, 429);

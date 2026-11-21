@@ -68,6 +68,20 @@ export interface RagResult {
   context_block: string;
 }
 
+export interface KnowledgeAccess {
+  userId: string;
+  isPlatformAdmin: boolean;
+}
+
+export function canReadKnowledgeCollection(
+  collection: { tenant_id: string | null; created_by: string | null },
+  access: KnowledgeAccess,
+): boolean {
+  return collection.tenant_id === null ||
+    collection.created_by === access.userId ||
+    access.isPlatformAdmin;
+}
+
 /**
  * Resolve a collection by slug, embed the query, and return the top-K matches
  * plus a formatted `context_block` suitable for prepending to a system prompt.
@@ -77,20 +91,34 @@ export async function retrieveContext(
   admin: ReturnType<typeof import("https://esm.sh/@supabase/supabase-js@2").createClient>,
   apiKey: string,
   req: RagRequest,
+  access: KnowledgeAccess,
 ): Promise<RagResult> {
   const topK = Math.max(1, Math.min(req.top_k ?? 5, 20));
   const minSim = req.min_similarity ?? 0;
 
-  const { data: collection } = await admin
+  const { data: collectionData } = await admin
     .from("ai_knowledge_collections")
-    .select("id, embedding_model")
+    .select("id, embedding_model, tenant_id, created_by")
     .eq("slug", req.collection_slug)
     .maybeSingle();
+  const collection = collectionData as {
+    id: string;
+    embedding_model: string;
+    tenant_id: string | null;
+    created_by: string | null;
+  } | null;
   if (!collection) return { collection_id: null, chunks: [], context_block: "" };
+  if (!canReadKnowledgeCollection(collection, access)) {
+    return { collection_id: null, chunks: [], context_block: "" };
+  }
 
   const embedding = await embedText(apiKey, req.query, { model: collection.embedding_model });
 
-  const { data: rows, error } = await admin.rpc("match_ai_knowledge", {
+  const matchKnowledge = admin.rpc.bind(admin) as unknown as (
+    functionName: string,
+    args: Record<string, unknown>,
+  ) => Promise<{ data: RetrievedChunk[] | null; error: { message: string } | null }>;
+  const { data: rows, error } = await matchKnowledge("match_ai_knowledge", {
     p_collection_id: collection.id,
     p_query: embedding as unknown as string,
     p_top_k: topK,

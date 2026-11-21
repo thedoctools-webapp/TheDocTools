@@ -1,12 +1,15 @@
 // File Lifecycle Tick: applies retention rules; purges expired temp uploads and hard-deletes soft-deleted files past TTL.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { requirePlatformAdminRequest } from "../_shared/authz.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const authDenied = await requirePlatformAdminRequest(req);
+  if (authDenied) return authDenied;
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
   const summary = { expired_sessions: 0, hard_deleted: 0, temp_purged: 0, errors: [] as string[] };
 

@@ -19863,8 +19863,49 @@ export type Database = {
         }[]
       }
       get_public_config: { Args: { _key: string }; Returns: Json }
+      get_public_feature_flags: {
+        Args: { p_slugs?: string[] }
+        Returns: {
+          is_enabled: boolean
+          rollout_percentage: number
+          slug: string
+        }[]
+      }
+      get_public_feature_requests: {
+        Args: never
+        Returns: {
+          created_at: string
+          description: string
+          id: string
+          slug: string
+          status: string
+          title: string
+          vote_count: number
+        }[]
+      }
       get_public_profile: { Args: { _user_id: string }; Returns: Json }
+      get_public_slo_status: {
+        Args: never
+        Returns: {
+          attainment: number
+          measured_at: string
+          name: string
+          objective: number
+          service: string
+          slo_id: string
+        }[]
+      }
       get_public_status_snapshot: { Args: never; Returns: Json }
+      get_public_webhook_event_catalogue: {
+        Args: never
+        Returns: {
+          category: string
+          description: string
+          event_type: string
+          status: string
+          version: number
+        }[]
+      }
       get_trending_categories: {
         Args: { _days?: number; _limit?: number }
         Returns: {

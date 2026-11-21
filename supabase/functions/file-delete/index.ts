@@ -1,6 +1,7 @@
 // File Delete: soft-delete a file asset (owner only). Storage object is removed by lifecycle worker.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -31,7 +32,7 @@ Deno.serve(async (req) => {
       .maybeSingle();
     if (error) throw error;
     if (!asset) return json({ error: "not found" }, 404);
-    if (asset.owner_id !== userId) return json({ error: "forbidden" }, 403);
+    if (!isSafeOwnedStorageObject(asset, userId)) return json({ error: "forbidden" }, 403);
 
     if (hard) {
       await admin.storage.from(asset.bucket).remove([asset.storage_path]);

@@ -10,6 +10,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { authenticateCronRequest } from "../_shared/cron-auth.ts";
 
 interface RunRow {
   agent_id: string | null;
@@ -28,6 +29,8 @@ function esc(s: string) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authDenied = authenticateCronRequest(req);
+  if (authDenied) return authDenied;
   const jsonHeaders = { ...corsHeaders, "Content-Type": "application/json" };
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,

@@ -1,5 +1,6 @@
 // Wave 5: AI assistant page powered by Lovable AI Gateway.
 import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import Header from "@/components/Header";
@@ -10,27 +11,30 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Send, Sparkles, User } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-chat`;
 
 export default function Assistant() {
+  const { session, loading: authLoading } = useAuth();
   const [input, setInput] = useState("");
   const [transport, setTransport] = useState<DefaultChatTransport<any> | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      const token = data.session?.access_token ?? import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-      setTransport(
-        new DefaultChatTransport({
-          api: CHAT_URL,
-          headers: { Authorization: `Bearer ${token}` },
-        }),
-      );
-    });
-  }, []);
+    const token = session?.access_token;
+    if (!token) {
+      setTransport(null);
+      return;
+    }
+    setTransport(
+      new DefaultChatTransport({
+        api: CHAT_URL,
+        headers: { Authorization: `Bearer ${token}` },
+      }),
+    );
+  }, [session?.access_token]);
 
   const { messages, sendMessage, status, error } = useChat({
     id: "assistant",
@@ -47,7 +51,7 @@ export default function Assistant() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const text = input.trim();
-    if (!text || busy || !transport) return;
+    if (!text || busy || !transport || !session) return;
     setInput("");
     await sendMessage({ text });
   };
@@ -68,6 +72,13 @@ export default function Assistant() {
             Ask about any DocTools workflow | responses cost 1 credit each.
           </p>
         </div>
+
+        {!authLoading && !session && (
+          <Card className="mb-4 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted-foreground">Sign in to use the AI assistant.</p>
+            <Button asChild><Link to="/login">Sign in</Link></Button>
+          </Card>
+        )}
 
         <Card className="flex-1 flex flex-col overflow-hidden">
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -113,9 +124,9 @@ export default function Assistant() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about a document workflow..."
-              disabled={busy || !transport}
+              disabled={authLoading || busy || !session || !transport}
             />
-            <Button type="submit" disabled={busy || !input.trim() || !transport}>
+            <Button type="submit" disabled={authLoading || busy || !session || !input.trim() || !transport}>
               <Send className="h-4 w-4" />
             </Button>
           </form>

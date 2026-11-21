@@ -3,6 +3,7 @@
 // the Phase 6 audit). Uses the SECURITY DEFINER `check_rate_limit` DB function
 // so multiple function instances agree on state. Fails open on infra error.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { rateLimitAllows } from "./rate-limit-policy.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -17,11 +18,8 @@ export async function rateLimit(bucket: string, limit = 60, windowSeconds = 60):
     _limit: limit,
     _window_seconds: windowSeconds,
   });
-  if (error) {
-    console.error("rateLimit error", error);
-    return true; // fail-open
-  }
-  return data === true;
+  if (error) console.error("rateLimit check failed");
+  return rateLimitAllows(data, Boolean(error));
 }
 
 export function ipFromRequest(req: Request): string {

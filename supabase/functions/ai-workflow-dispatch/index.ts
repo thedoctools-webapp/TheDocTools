@@ -1,6 +1,7 @@
 // AI Workflow | dispatch: publish an event, start any triggered workflows.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { requirePlatformAdminRequest } from "../_shared/authz.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -12,6 +13,8 @@ interface Body {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const authDenied = await requirePlatformAdminRequest(req);
+  if (authDenied) return authDenied;
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const body = (await req.json().catch(() => ({}))) as Body;

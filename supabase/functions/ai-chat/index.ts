@@ -1,7 +1,7 @@
 // Wave 5: Streaming AI assistant chat endpoint.
 // Uses Lovable AI Gateway via the AI SDK. Debits 1 AI credit per completed turn
 // on the authenticated user's ledger.
-import { convertToModelMessages, streamText, type UIMessage } from "npm:ai@4.3.19";
+import { convertToCoreMessages, streamText, type UIMessage } from "npm:ai@4.3.19";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
   createLovableAiGatewayProvider,
@@ -9,6 +9,7 @@ import {
   getLovableAiGatewayRunId,
   LOVABLE_AIG_RUN_ID_HEADER,
 } from "../_shared/ai-gateway.ts";
+import { enforceRateLimit } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -40,17 +41,40 @@ Deno.serve(async (req) => {
     });
   }
 
-  // Identify caller (best-effort | non-blocking for anonymous chat)
-  let userId: string | null = null;
   const authHeader = req.headers.get("Authorization");
-  if (authHeader?.startsWith("Bearer ")) {
-    try {
-      const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-      const { data } = await admin.auth.getUser(authHeader.slice(7));
-      userId = data.user?.id ?? null;
-    } catch {
-      // ignore
-    }
+  if (!authHeader?.startsWith("Bearer ")) {
+    return new Response(JSON.stringify({ error: "unauthorized" }), {
+      status: 401,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+  const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
+  const { data: authData, error: authError } = await admin.auth.getUser(authHeader.slice(7));
+  const userId = authData.user?.id;
+  if (authError || !userId) {
+    return new Response(JSON.stringify({ error: "unauthorized" }), {
+      status: 401,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+  const rateLimited = await enforceRateLimit(req, "ai-chat", 20, 60, corsHeaders);
+  if (rateLimited) return rateLimited;
+  const { data: credits, error: creditsError } = await admin
+    .from("ai_credits")
+    .select("balance")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (creditsError) {
+    return new Response(JSON.stringify({ error: "credits_unavailable" }), {
+      status: 503,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+  if (Number(credits?.balance ?? 0) < 1) {
+    return new Response(JSON.stringify({ error: "credits_exhausted", required: 1 }), {
+      status: 402,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 
   let body: { messages: UIMessage[]; model?: string };
@@ -82,13 +106,12 @@ Deno.serve(async (req) => {
   const result = streamText({
     model,
     system: SYSTEM_PROMPT,
-    messages: await convertToModelMessages(body.messages),
+    messages: convertToCoreMessages(body.messages),
     // Wave N | Redact PII from live tokens before they reach the client.
     experimental_transform: piiRedactionTransform({
       windowChars: 160,
       onFindings: (findings) => {
         if (findings.length === 0) return;
-        const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
         const rows = findings.map((f) => ({
           user_id: userId,
           tool_slug: "ai-chat",
@@ -102,7 +125,6 @@ Deno.serve(async (req) => {
       },
     }),
     onFinish: async (event: { text?: string }) => {
-      const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
       // Wave M | Audit completed output for any PII that slipped past the window.
       try {
         const out = redactPii(event.text ?? "");
@@ -121,7 +143,6 @@ Deno.serve(async (req) => {
       } catch (err) {
         console.error("chat_pii_audit_failed", err);
       }
-      if (!userId) return;
       try {
         await admin.rpc("debit_ai_credits", {
           _user_id: userId,

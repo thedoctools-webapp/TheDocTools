@@ -5,6 +5,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { generateText, Output } from "npm:ai@4.3.16";
 import { z } from "npm:zod@3.23.8";
 import { corsHeaders } from "../_shared/cors.ts";
+import { enforceRateLimit } from "../_shared/rate-limit.ts";
 import {
   createLovableAiGatewayProvider,
   getLovableAiGatewayResponseHeaders,
@@ -32,6 +33,21 @@ Deno.serve(async (req) => {
   }
 
   try {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      return Response.json({ error: "unauthorized" }, { status: 401, headers: corsHeaders });
+    }
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+    const { data: authData, error: authError } = await supabase.auth.getUser(authHeader.slice(7));
+    if (authError || !authData.user) {
+      return Response.json({ error: "unauthorized" }, { status: 401, headers: corsHeaders });
+    }
+    const rateLimited = await enforceRateLimit(req, "tool-recommend", 10, 60, corsHeaders);
+    if (rateLimited) return rateLimited;
+
     const parsed = BodySchema.safeParse(await req.json());
     if (!parsed.success) {
       return Response.json(
@@ -40,11 +56,6 @@ Deno.serve(async (req) => {
       );
     }
     const { query, limit } = parsed.data;
-
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-    );
 
     const { data: tools, error } = await supabase
       .from("tools")

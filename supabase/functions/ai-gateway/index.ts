@@ -6,7 +6,7 @@
 // the full request lifecycle to `ai_runs` with an OTel-shaped trace.
 // Routing, moderation, and semantic caching land in later waves.
 
-import { generateText, streamText, convertToModelMessages, type UIMessage } from "npm:ai@4.3.19";
+import { generateText, streamText, convertToCoreMessages, type UIMessage } from "npm:ai@4.3.19";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
   createLovableAiGatewayProvider,
@@ -112,15 +112,23 @@ Deno.serve(async (req) => {
   const { data: authData, error: authErr } = await admin.auth.getUser(authHeader.slice(7));
   if (authErr || !authData.user) return json({ error: "unauthorized" }, { status: 401 });
   const userId = authData.user.id;
+  const { data: roleRows } = await admin.from("user_roles").select("role").eq("user_id", userId);
+  const isPlatformAdmin = (roleRows ?? []).some((row) =>
+    row.role === "admin" || row.role === "super_admin"
+  );
 
   // ── Parse body ────────────────────────────────────────────────────────
   let body: GatewayRequestBody;
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, { status: 400 }); }
+  if (body.tenant_id && !isPlatformAdmin) {
+    return json({ error: "tenant_scope_forbidden" }, { status: 403 });
+  }
+  const tenantId = isPlatformAdmin ? body.tenant_id ?? null : null;
   const operation = body.operation ?? (body.messages ? "chat" : "generate");
 
   // ── Wave B: resolve prompt from ai_prompts registry ───────────────────
   // ── Wave F: honor active A/B experiments when no explicit version given
-  let resolvedSystem = body.system;
+  let resolvedSystem = isPlatformAdmin ? body.system : undefined;
   let resolvedPrompt = body.prompt;
   let promptRegistryId: string | null = null;
   let promptVersion: number | null = null;
@@ -130,7 +138,7 @@ Deno.serve(async (req) => {
     if (!versionOverride) {
       experiment = await resolveExperiment(admin, {
         promptSlug: body.prompt_slug,
-        tenantId: body.tenant_id ?? null,
+        tenantId,
         userId,
       });
       if (experiment) versionOverride = experiment.version;
@@ -176,7 +184,7 @@ Deno.serve(async (req) => {
           query: queryText,
           top_k: body.rag.top_k,
           min_similarity: body.rag.min_similarity,
-        });
+        }, { userId, isPlatformAdmin });
         ragChunks = retrieved.chunks;
         ragCollectionId = retrieved.collection_id;
         if (retrieved.context_block) {
@@ -197,8 +205,6 @@ Deno.serve(async (req) => {
   const requestedModel = body.model ?? null;
   const stream = body.stream ?? operation === "chat";
   const toolSlug = body.tool_slug ?? "ai.gateway.generic";
-  const tenantId = body.tenant_id ?? null;
-
   // ── Wave D: resolve routing chain ─────────────────────────────────────
   const routing = await resolveModelChain(admin, {
     tenantId,
@@ -433,7 +439,7 @@ Deno.serve(async (req) => {
       const result = streamText({
         model: gateway(primaryModel),
         system: resolvedSystem,
-        messages: await convertToModelMessages(body.messages!),
+        messages: convertToCoreMessages(body.messages!),
         onFinish: async ({ usage }) => {
           await finalize("completed", {
             tokens_in: usage?.promptTokens,
@@ -470,7 +476,7 @@ Deno.serve(async (req) => {
         model: gateway(modelId),
         system: resolvedSystem,
         ...(operation === "chat"
-          ? { messages: await convertToModelMessages(body.messages!) }
+          ? { messages: convertToCoreMessages(body.messages!) }
           : { prompt: resolvedPrompt! }),
       });
       const outText = safetyCfg.redact_output ? redactPii(result.text).text : result.text;
