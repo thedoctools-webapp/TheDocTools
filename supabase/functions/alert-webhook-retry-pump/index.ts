@@ -4,11 +4,15 @@
 // max_attempts the row is dead-lettered (status='dead').
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { authenticateCronRequest } from "../_shared/cron-auth.ts";
 
 const BACKOFF_MS = [60_000, 5 * 60_000, 30 * 60_000, 2 * 60 * 60_000, 6 * 60 * 60_000];
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authDenied = authenticateCronRequest(req);
+  if (authDenied) return authDenied;
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,

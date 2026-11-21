@@ -4,18 +4,17 @@
 // - GET  /dsr-verify?token=... : verifies the token and transitions the DSR
 //   request from pending_verification -> verified.
 // Tokens are stateless (HMAC over request_id + expiry) so no schema change is
-// required. Signing key: SUPABASE_JWT_SECRET (fallback SERVICE_ROLE_KEY).
+// required. Verification uses a dedicated server-only signing secret.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { requirePlatformAdminRequest } from "../_shared/authz.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
 );
 
-const SIGNING_KEY = Deno.env.get("SUPABASE_JWT_SECRET")
-  ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")
-  ?? "dev-only-key";
+const SIGNING_KEY = Deno.env.get("DSR_SIGNING_SECRET");
 
 const TOKEN_TTL_SECONDS = 24 * 60 * 60;
 
@@ -29,6 +28,7 @@ function b64urlDecode(s: string): Uint8Array {
   return new Uint8Array([...raw].map((c) => c.charCodeAt(0)));
 }
 async function hmac(payload: string): Promise<string> {
+  if (!SIGNING_KEY) throw new Error("dsr_signing_key_not_configured");
   const key = await crypto.subtle.importKey(
     "raw", new TextEncoder().encode(SIGNING_KEY),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
@@ -43,6 +43,7 @@ async function issueToken(requestId: string): Promise<string> {
   return b64url(new TextEncoder().encode(payload)) + "." + sig;
 }
 async function verifyToken(token: string): Promise<{ request_id: string } | { error: string }> {
+  if (token.length > 512) return { error: "malformed" };
   const [payloadB64, sig] = token.split(".");
   if (!payloadB64 || !sig) return { error: "malformed" };
   const payload = new TextDecoder().decode(b64urlDecode(payloadB64));
@@ -65,25 +66,29 @@ function json(body: unknown, status = 200) {
   });
 }
 
-function siteOrigin(req: Request): string {
-  const origin = req.headers.get("origin");
-  if (origin) return origin;
-  const site = Deno.env.get("SITE_URL");
-  if (site) return site;
+function siteOrigin(): string {
   return "https://thedoctools.lovable.app";
 }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (!SIGNING_KEY) return json({ error: "verification_unavailable" }, 503);
   const url = new URL(req.url);
   const path = url.pathname.replace(/^.*\/dsr-verify/, "").replace(/^\//, "");
 
   try {
     // Issue + send verification email
     if (req.method === "POST" && (path === "send" || path === "")) {
-      const body = await req.json().catch(() => ({}));
-      const request_id = String(body.request_id ?? "");
-      if (!request_id) return json({ error: "request_id_required" }, 400);
+      const authDenied = await requirePlatformAdminRequest(req);
+      if (authDenied) return authDenied;
+      const body = await req.json().catch(() => null) as Record<string, unknown> | null;
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return json({ error: "invalid_body" }, 400);
+      }
+      const request_id = typeof body.request_id === "string" ? body.request_id : "";
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(request_id)) {
+        return json({ error: "valid_request_id_required" }, 400);
+      }
       const { data: dsr } = await admin.from("dsr_requests")
         .select("id, subject_email, kind, status").eq("id", request_id).maybeSingle();
       if (!dsr) return json({ error: "not_found" }, 404);
@@ -91,7 +96,7 @@ Deno.serve(async (req) => {
         return json({ error: "not_pending", status: dsr.status }, 409);
       }
       const token = await issueToken(request_id);
-      const verify_url = `${siteOrigin(req)}/privacy/verify?token=${encodeURIComponent(token)}`;
+      const verify_url = `${siteOrigin()}/privacy/verify?token=${encodeURIComponent(token)}`;
 
       // Best-effort transactional email; do not fail the request if unavailable.
       try {
@@ -147,7 +152,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, status: "verified" });
     }
 
-    return json({ error: "not_found", path }, 404);
+    return json({ error: "method_not_allowed" }, 405);
   } catch (e) {
     console.error("dsr-verify", e);
     return json({ error: "internal" }, 500);

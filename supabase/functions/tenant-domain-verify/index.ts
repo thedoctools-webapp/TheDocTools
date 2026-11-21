@@ -5,6 +5,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { requirePlatformAdminRequest } from "../_shared/authz.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -65,12 +66,20 @@ async function checkOne(admin: ReturnType<typeof createClient>, row: DomainRow) 
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+
+  const authDenied = await requirePlatformAdminRequest(req);
+  if (authDenied) return authDenied;
 
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
-  const body = await req.json().catch(() => ({}));
+  const body = await req.json().catch(() => null) as Record<string, unknown> | null;
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "invalid_body" }, 400);
+  }
 
   try {
-    if (body?.poll) {
+    if (body.poll === true) {
+      if (body.domain_id !== undefined) return json({ error: "invalid_body" }, 400);
       const { data: rows } = await admin
         .from("tenant_domains")
         .select("id, domain, verification_token, attempts, is_verified")
@@ -79,17 +88,12 @@ Deno.serve(async (req) => {
         .limit(50);
       const results = [];
       for (const r of (rows ?? []) as DomainRow[]) results.push(await checkOne(admin, r));
-      return new Response(JSON.stringify({ checked: results.length, results }), {
-        headers: { ...corsHeaders, "content-type": "application/json" },
-      });
+      return json({ checked: results.length, results });
     }
 
     const domainId = body?.domain_id;
-    if (!domainId) {
-      return new Response(JSON.stringify({ error: "domain_id required" }), {
-        status: 400,
-        headers: { ...corsHeaders, "content-type": "application/json" },
-      });
+    if (typeof domainId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(domainId)) {
+      return json({ error: "valid_domain_id_required" }, 400);
     }
     const { data: row, error } = await admin
       .from("tenant_domains")
@@ -97,19 +101,18 @@ Deno.serve(async (req) => {
       .eq("id", domainId)
       .maybeSingle();
     if (error || !row) {
-      return new Response(JSON.stringify({ error: "not found" }), {
-        status: 404,
-        headers: { ...corsHeaders, "content-type": "application/json" },
-      });
+      return json({ error: "not_found" }, 404);
     }
     const result = await checkOne(admin, row as DomainRow);
-    return new Response(JSON.stringify(result), {
-      headers: { ...corsHeaders, "content-type": "application/json" },
-    });
+    return json(result);
   } catch (e) {
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : String(e) }), {
-      status: 500,
-      headers: { ...corsHeaders, "content-type": "application/json" },
-    });
+    return json({ error: e instanceof Error ? e.message : "verification_failed" }, 500);
   }
 });
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "content-type": "application/json" },
+  });
+}

@@ -32,6 +32,7 @@
 - Long catalog grids render incrementally with shared pagination while filters and searches operate on the complete catalog | avoid oversized first renders without hiding matching tools.
 - The full tool catalog responsive audit lives in `scripts/audit-tools-responsive.mjs` and saves a six-device/theme result report | repeatable route-level checks make layout regressions visible.
 - Privileged edge handlers use shared server-side role checks; scheduler-only callbacks use the generated cron-auth guard | browser roles and public keys never authorize service-role work.
+- Sensitive SECURITY DEFINER RPCs grant execution only to the intended server role | direct Data API calls must not bypass authorization in their calling handlers.
 - Client feature checks use the narrow `get_public_feature_flags` projection; table access and flag management remain permission-gated | preserve rollout UX without exposing audience or rollout strategy configuration.
 - Public documentation sections appear only when backed by non-deleted published pages | avoid exposing unpublished documentation structure.
 - Public feature-request lists use a safe projection; author IDs and moderation fields stay behind administrative permissions | keep the public board useful without leaking private identifiers or triage data.

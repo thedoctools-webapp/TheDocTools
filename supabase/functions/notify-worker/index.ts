@@ -2,6 +2,7 @@
 // abstraction with failover, retry/backoff, rate limits, and DLQ handling.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { authenticateCronRequest } from "../_shared/cron-auth.ts";
 import { orderProviders, sendViaProvider, type ProviderRow } from "../_shared/notify/providers.ts";
 import { DEFAULT_RETRY, isRetryable, nextDelayMs, type FailureClass } from "../_shared/notify/retry.ts";
 import { redact } from "../_shared/notify/security.ts";
@@ -38,6 +39,14 @@ async function rateLimitOk(
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authDenied = authenticateCronRequest(req);
+  if (authDenied) return authDenied;
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "method_not_allowed" }), {
+      status: 405,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
   const jsonHeaders = { ...corsHeaders, "Content-Type": "application/json" };
 
   try {

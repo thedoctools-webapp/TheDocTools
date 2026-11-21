@@ -5,6 +5,8 @@
 - [ ] Publish the updated client so live feature-request and public SLO pages use safe public projections; the published build still receives 401 responses from the restricted direct-table reads. Current probes found no 521 or timeout.
 - [x] Tightened high-risk table access and replaced broad public reads with limited projections for feature requests, feature flags, webhook events, and public status.
 - [x] Secured high-risk handlers, file deletion paths, AI approval/workspace access, email and telemetry; rate limits now deny requests if their database check fails.
+- [x] Restricted tenant-domain verification and DSR verification-email requests; protected notification and budget background workers with cron authentication.
+- [x] Confirmed the private AI knowledge search RPC is unavailable to browser roles.
 - [x] Rechecked database health: no active resource-exhaustion alert, with low memory and connection use.
 - [ ] Rebind existing scheduled callbacks to managed credentials; the schedule-update action is unavailable in this session.
 - [x] Home page reveal no longer leaves blank phone scroll sections; verified sampled first-scroll positions on mobile in light and dark.
