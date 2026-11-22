@@ -169,6 +169,20 @@
       "when": 1795276243301,
       "tag": "0023_remove_missing_status_log_dependency",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1795327062835,
+      "tag": "0024_secure_agent_approvals_and_pause_unverified_marketplace_payouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795327256101,
+      "tag": "0025_restrict_tool_screenshot_reads_to_signed_links",
+      "breakpoints": true
     }
   ]
 }

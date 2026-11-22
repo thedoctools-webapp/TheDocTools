@@ -4,6 +4,7 @@
 
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { canInitializeProvisionedProfile, outOfScopeIds } from '../_shared/security-boundaries.ts';
 
 type Ctx = { sb: SupabaseClient; orgId: string; tokenId: string; scopes: string[] };
 
@@ -125,10 +126,13 @@ function parseFilter(filter: string | null): { attr: string; value: string } | n
 
 /* -------- Users -------- */
 
-async function findOrCreateUserByEmail(sb: SupabaseClient, email: string): Promise<string | null> {
+async function findOrCreateUserByEmail(
+  sb: SupabaseClient,
+  email: string,
+): Promise<{ userId: string; newlyCreated: boolean } | null> {
   // Find profile by email
   const { data: prof } = await sb.from('profiles').select('id').eq('email', email).maybeSingle();
-  if (prof) return prof.id as string;
+  if (prof) return { userId: prof.id as string, newlyCreated: false };
   // Create a Supabase auth user via admin API (invite-style, no email)
   const { data: created, error } = await sb.auth.admin.createUser({
     email,
@@ -138,7 +142,8 @@ async function findOrCreateUserByEmail(sb: SupabaseClient, email: string): Promi
     console.error('scim_create_auth_user_failed', error);
     return null;
   }
-  return created.user?.id ?? null;
+  const userId = created.user?.id;
+  return userId ? { userId, newlyCreated: true } : null;
 }
 
 async function listUsers(ctx: Ctx, url: URL, base: string): Promise<Response> {
@@ -194,13 +199,16 @@ async function createUser(ctx: Ctx, body: any, base: string): Promise<Response> 
   const externalId = body?.externalId ?? null;
   const active = body?.active !== false;
   const fullName =
-    body?.name?.formatted ?? [body?.name?.givenName, body?.name?.familyName].filter(Boolean).join(' ') || null;
+    body?.name?.formatted ?? ([body?.name?.givenName, body?.name?.familyName].filter(Boolean).join(' ') || null);
 
-  const userId = await findOrCreateUserByEmail(ctx.sb, email);
-  if (!userId) return scimError(500, 'Failed to provision user');
+  const provisioned = await findOrCreateUserByEmail(ctx.sb, email);
+  if (!provisioned) return scimError(500, 'Failed to provision user');
+  const userId = provisioned.userId;
 
-  // Upsert profile name
-  await ctx.sb.from('profiles').upsert({ id: userId, email, full_name: fullName }, { onConflict: 'id' });
+  // Only initialize the global profile for a user created by this request.
+  if (canInitializeProvisionedProfile(provisioned.newlyCreated)) {
+    await ctx.sb.from('profiles').upsert({ id: userId, email, full_name: fullName }, { onConflict: 'id' });
+  }
 
   // Existing membership?
   const { data: existing } = await ctx.sb
@@ -248,9 +256,6 @@ async function replaceUser(ctx: Ctx, id: string, body: any, base: string): Promi
   if (gate) return gate;
   const active = body?.active !== false;
   const externalId = body?.externalId ?? null;
-  const fullName =
-    body?.name?.formatted ?? [body?.name?.givenName, body?.name?.familyName].filter(Boolean).join(' ') || null;
-
   const { data: m, error: e0 } = await ctx.sb
     .from('org_memberships')
     .update({ scim_active: active, scim_external_id: externalId, scim_managed: true })
@@ -260,7 +265,6 @@ async function replaceUser(ctx: Ctx, id: string, body: any, base: string): Promi
     .maybeSingle();
   if (e0) return scimError(500, e0.message);
   if (!m) return scimError(404, 'User not found');
-  if (fullName) await ctx.sb.from('profiles').update({ full_name: fullName }).eq('id', m.user_id);
   await emitOutbox(ctx, 'user.updated', { membership_id: id, active });
   return getUser(ctx, id, base);
 }
@@ -319,6 +323,24 @@ async function loadGroupMembers(sb: SupabaseClient, groupId: string): Promise<{ 
   return (data ?? []).map((r: any) => ({ value: r.membership_id, display: r.org_memberships?.profiles?.email }));
 }
 
+async function validateGroupMemberIds(ctx: Ctx, ids: string[]): Promise<Response | null> {
+  if (ids.some((id) => !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))) {
+    return scimError(400, 'Invalid group member ID', 'invalidValue');
+  }
+  const uniqueIds = [...new Set(ids)];
+  if (uniqueIds.length === 0) return null;
+  const { data, error } = await ctx.sb
+    .from('org_memberships')
+    .select('id')
+    .eq('org_id', ctx.orgId)
+    .in('id', uniqueIds);
+  if (error) return scimError(500, error.message);
+  if (outOfScopeIds(uniqueIds, (data ?? []).map((row: { id: string }) => row.id)).length > 0) {
+    return scimError(400, 'Group members must belong to this organization', 'invalidValue');
+  }
+  return null;
+}
+
 async function listGroups(ctx: Ctx, url: URL, base: string): Promise<Response> {
   const gate = requireScope(ctx, 'groups:read');
   if (gate) return gate;
@@ -365,13 +387,20 @@ async function createGroup(ctx: Ctx, body: any, base: string): Promise<Response>
   if (gate) return gate;
   const displayName = String(body?.displayName ?? '').trim();
   if (!displayName) return scimError(400, 'displayName required', 'invalidValue');
+  const members = Array.isArray(body?.members) ? body.members : [];
+  const rawMemberIds = members.map((member: any) => member?.value);
+  if (rawMemberIds.some((id: unknown) => typeof id !== 'string')) {
+    return scimError(400, 'Invalid group member ID', 'invalidValue');
+  }
+  const memberIds = rawMemberIds as string[];
+  const memberScopeError = await validateGroupMemberIds(ctx, memberIds);
+  if (memberScopeError) return memberScopeError;
   const { data, error } = await ctx.sb
     .from('scim_groups')
     .insert({ org_id: ctx.orgId, display_name: displayName, external_id: body?.externalId ?? null })
     .select('id')
     .single();
   if (error) return scimError(409, error.message);
-  const memberIds: string[] = Array.isArray(body?.members) ? body.members.map((m: any) => String(m.value)) : [];
   if (memberIds.length) {
     await ctx.sb.from('scim_group_members').insert(memberIds.map((mid) => ({ group_id: data.id, membership_id: mid })));
   }
@@ -383,6 +412,27 @@ async function patchGroup(ctx: Ctx, id: string, body: any, base: string): Promis
   const gate = requireScope(ctx, 'groups:write');
   if (gate) return gate;
   const ops = Array.isArray(body?.Operations) ? body.Operations : [];
+  const { data: group, error: groupError } = await ctx.sb
+    .from('scim_groups')
+    .select('id')
+    .eq('id', id)
+    .eq('org_id', ctx.orgId)
+    .maybeSingle();
+  if (groupError) return scimError(500, groupError.message);
+  if (!group) return scimError(404, 'Group not found');
+
+  for (const op of ops) {
+    const path = String(op?.path ?? '').toLowerCase();
+    const rawOp = String(op?.op ?? '').toLowerCase();
+    if (!path.startsWith('members') || !['add', 'replace'].includes(rawOp) || !Array.isArray(op?.value)) continue;
+    const rawMemberIds = op.value.map((member: any) => member?.value);
+    if (rawMemberIds.some((memberId: unknown) => typeof memberId !== 'string')) {
+      return scimError(400, 'Invalid group member ID', 'invalidValue');
+    }
+    const memberScopeError = await validateGroupMemberIds(ctx, rawMemberIds as string[]);
+    if (memberScopeError) return memberScopeError;
+  }
+
   for (const op of ops) {
     const rawOp = String(op?.op ?? '').toLowerCase();
     const path = String(op?.path ?? '').toLowerCase();
@@ -391,7 +441,7 @@ async function patchGroup(ctx: Ctx, id: string, body: any, base: string): Promis
       await ctx.sb.from('scim_groups').update({ display_name: String(val) }).eq('id', id).eq('org_id', ctx.orgId);
     } else if (path.startsWith('members')) {
       if (rawOp === 'add' && Array.isArray(val)) {
-        const rows = val.map((m: any) => ({ group_id: id, membership_id: String(m.value) }));
+        const rows = val.map((m: any) => ({ group_id: id, membership_id: m.value as string }));
         if (rows.length) await ctx.sb.from('scim_group_members').upsert(rows, { onConflict: 'group_id,membership_id' });
       } else if (rawOp === 'remove') {
         // path can be `members[value eq "id"]`
@@ -405,7 +455,7 @@ async function patchGroup(ctx: Ctx, id: string, body: any, base: string): Promis
         }
       } else if (rawOp === 'replace' && Array.isArray(val)) {
         await ctx.sb.from('scim_group_members').delete().eq('group_id', id);
-        const rows = val.map((m: any) => ({ group_id: id, membership_id: String(m.value) }));
+        const rows = val.map((m: any) => ({ group_id: id, membership_id: m.value as string }));
         if (rows.length) await ctx.sb.from('scim_group_members').insert(rows);
       }
     }

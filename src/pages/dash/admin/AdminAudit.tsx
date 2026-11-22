@@ -14,6 +14,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeading, EmptyState } from "../dashUi";
 import AuditInsights from "@/components/dash/AuditInsights";
+import { csvCell } from "@/tools/shared/csv";
 
 const PAGE = 50;
 
@@ -75,7 +76,7 @@ const AdminAudit = () => {
     const body = rows
       .map((r) =>
         [r.created_at, r.actor_id ?? "", r.action, r.entity_type, r.entity_id ?? ""]
-          .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+          .map((v) => csvCell(String(v)))
           .join(","),
       )
       .join("\n");

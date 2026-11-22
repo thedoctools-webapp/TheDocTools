@@ -1,6 +1,5 @@
-// CSV for report tools. Values that a spreadsheet would run as a formula (=, +, -, @, tab, CR)
-// get a leading apostrophe, so a hostile PDF cannot plant formulas in the user's spreadsheet.
-const FORMULA = /^[=+\-@\t\r]/;
+// Neutralize formula prefixes, including whitespace/BOM before the formula, before CSV quoting.
+const FORMULA = /^(?:[\t\r\n]|[\s\uFEFF]*[=+\-@])/;
 
 export function csvCell(v: string): string {
   const safe = FORMULA.test(v) ? `'${v}` : v;

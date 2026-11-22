@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Anyone can read tool screenshots" ON storage.objects;

@@ -3,6 +3,7 @@
 // Records a job in audit_export_jobs for compliance provenance.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { getCaller, problem, serviceClient } from "../_shared/authz.ts";
+import { csvCell } from "../_shared/csv.ts";
 
 const MAX_ROWS = 100_000;
 
@@ -39,12 +40,8 @@ Deno.serve(async (req) => {
   let contentType: string;
   if (format === "csv") {
     const header = "id,created_at,actor_id,action,entity_type,entity_id,diff\n";
-    const esc = (v: unknown) => {
-      const s = v == null ? "" : typeof v === "string" ? v : JSON.stringify(v);
-      return `"${s.replace(/"/g, '""')}"`;
-    };
     payload = header + list.map((r) =>
-      [r.id, r.created_at, r.actor_id, r.action, r.entity_type, r.entity_id, r.diff].map(esc).join(",")
+      [r.id, r.created_at, r.actor_id, r.action, r.entity_type, r.entity_id, r.diff].map(csvCell).join(",")
     ).join("\n");
     contentType = "text/csv; charset=utf-8";
   } else if (format === "ndjson") {

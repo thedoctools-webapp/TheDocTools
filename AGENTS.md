@@ -43,3 +43,4 @@
 - File deletion validates the owner, allowed bucket, and owner-prefixed path; a trigger prevents ordinary users from changing storage identity fields | prevent privileged storage calls from following edited database paths.
 - Abuse-sensitive rate checks deny requests when the shared counter is unavailable | prevent infrastructure errors from becoming a usage-limit bypass.
 - The public status snapshot contains aggregate counts and only the self-test level/time | keep operational diagnostics useful without publishing test internals.
+- Shared privileged-handler boundary checks live in `supabase/functions/_shared/security-boundaries.ts` with Deno tests; each handler still verifies organization and database ownership before service-role writes | keep authorization rules consistent without replacing data-specific checks.

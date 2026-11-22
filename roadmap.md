@@ -1,6 +1,9 @@
 # Current roadmap
 
-- [ ] Re-run the deep code security scan after saving these fixes and review any new findings. The latest database scan has one intentional public screenshot finding and no warnings.
+- [x] Harden administrator CSV exports against spreadsheet formula injection in audit records and AI cost reports.
+- [x] Remediate the eight critical findings from the Nov 22 deep scan: SCIM organization scoping and profile writes, execution artifact ownership, folder ownership, tracking session ownership, independent AI approval, and verified-purchase payout eligibility.
+- [ ] Re-run the deep code security scan after saving these fixes and review any new findings. The latest quick database scan has no errors or warnings and 15 informational findings.
+- [x] Keep the screenshot bucket private and remove unrestricted object reads; catalog pages continue using issued signed links.
 - [x] Investigated the uploaded public-data connection failures; client configuration and CORS are correct, and a backend restart restored SQL reads.
 - [ ] Publish the updated client so live feature-request and public SLO pages use safe public projections; the published build still receives 401 responses from the restricted direct-table reads. Current probes found no 521 or timeout.
 - [x] Tightened high-risk table access and replaced broad public reads with limited projections for feature requests, feature flags, webhook events, and public status.

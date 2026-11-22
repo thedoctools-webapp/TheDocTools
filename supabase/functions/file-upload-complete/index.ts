@@ -1,6 +1,7 @@
 // File Upload Complete: finalizes an upload session, creates file_asset + version, updates quota.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { isOwnedByUser } from "../_shared/security-boundaries.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -22,6 +23,12 @@ Deno.serve(async (req) => {
 
     const { session_id, checksum_sha256 = null, folder_id = null, file_id: existingFileId = null, comment = null } = await req.json();
     if (!session_id) return json({ error: "session_id required" }, 400);
+    const selectedFolderId = folder_id === "" ? null : folder_id;
+    if (!existingFileId && selectedFolderId !== null) {
+      if (typeof selectedFolderId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(selectedFolderId)) {
+        return json({ error: "Invalid folder_id" }, 400);
+      }
+    }
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
@@ -34,6 +41,16 @@ Deno.serve(async (req) => {
     if (sErr) throw sErr;
     if (!session) return json({ error: "session not found" }, 404);
     if (session.status === "completed") return json({ error: "already completed" }, 409);
+
+    if (!existingFileId && selectedFolderId !== null) {
+      const { data: folder, error: folderError } = await admin
+        .from("file_folders")
+        .select("id, owner_id")
+        .eq("id", selectedFolderId)
+        .maybeSingle();
+      if (folderError) throw folderError;
+      if (!folder || !isOwnedByUser(folder.owner_id, userId)) return json({ error: "folder not found" }, 404);
+    }
 
     // Verify the object exists in storage
     const dir = session.target_path.split("/").slice(0, -1).join("/");
@@ -111,7 +128,7 @@ Deno.serve(async (req) => {
         .from("file_assets")
         .insert({
           owner_id: userId,
-          folder_id,
+          folder_id: selectedFolderId,
           bucket: session.target_bucket,
           storage_path: session.target_path,
           original_name: session.original_name,

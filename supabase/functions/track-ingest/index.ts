@@ -4,6 +4,7 @@
 // Rejected events are routed to the dead-letter table, never silently dropped.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { isSameTrackingUser } from '../_shared/security-boundaries.ts'
 
 type Json = Record<string, unknown>
 
@@ -119,6 +120,19 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
     )
 
+    const submittedSessionIds = [...new Set(inbound
+      .map((event) => typeof event.session_id === 'string' ? event.session_id.slice(0, 128) : '')
+      .filter(Boolean))]
+    const sessionOwners = new Map<string, string | null>()
+    if (submittedSessionIds.length > 0) {
+      const { data: knownSessions, error: sessionLookupError } = await service
+        .from('track_sessions')
+        .select('session_id, user_id')
+        .in('session_id', submittedSessionIds)
+      if (sessionLookupError) return json({ error: 'session_validation_unavailable' }, 503)
+      for (const session of knownSessions ?? []) sessionOwners.set(session.session_id, session.user_id)
+    }
+
     // ---- Identity: attribute to a signed-in user when a valid bearer token is present
     let userId: string | null = null
     const authHeader = req.headers.get('Authorization')
@@ -167,6 +181,17 @@ Deno.serve(async (req) => {
 
       const properties = (e.properties && typeof e.properties === 'object' && !Array.isArray(e.properties))
         ? e.properties as Json : {}
+      const sessionId = typeof e.session_id === 'string' ? e.session_id.slice(0, 128) : null
+      if (sessionId && sessionOwners.has(sessionId) &&
+        !isSameTrackingUser(sessionOwners.get(sessionId) ?? null, userId)) {
+        dlq.push({
+          event_name: name || null,
+          reason: 'session_identity_mismatch',
+          payload: redact(e) as Json,
+          tenant_id: null,
+        })
+        continue
+      }
       if (def?.json_schema) errors.push(...validateSchema(def.json_schema as Json, properties))
       for (const key of (def?.required_properties ?? [])) {
         if (properties[key] === undefined || properties[key] === null) errors.push(`property "${key}" is required`)
@@ -199,7 +224,7 @@ Deno.serve(async (req) => {
         org_id: e.org_id ?? null,
         user_id: userId,
         anonymous_id: e.anonymous_id ? String(e.anonymous_id).slice(0, 128) : null,
-        session_id: e.session_id ? String(e.session_id).slice(0, 128) : null,
+        session_id: sessionId,
         request_id: e.request_id ? String(e.request_id).slice(0, 128) : null,
         trace_id: e.trace_id ? String(e.trace_id).slice(0, 128) : null,
         source: e.source ? String(e.source).slice(0, 32) : 'web',
@@ -241,15 +266,20 @@ Deno.serve(async (req) => {
       if (!row.session_id) continue
       const campaign = (row.properties?.utm ?? row.context?.utm ?? {}) as Json
       const path = (row.properties?.path ?? null) as string | null
-      const { data: existing } = await service
-        .from('track_sessions').select('id, event_count').eq('session_id', row.session_id).maybeSingle()
+      const { data: existing, error: existingError } = await service
+        .from('track_sessions').select('id, event_count, user_id').eq('session_id', row.session_id).maybeSingle()
+      if (existingError) continue
       if (existing) {
-        await service.from('track_sessions').update({
+        if (!isSameTrackingUser(existing.user_id, row.user_id)) continue
+        let sessionUpdate = service.from('track_sessions').update({
           last_event_at: row.occurred_at,
           exit_path: path ?? undefined,
           event_count: (existing.event_count ?? 0) + 1,
-          user_id: row.user_id ?? undefined,
         }).eq('id', existing.id)
+        sessionUpdate = existing.user_id
+          ? sessionUpdate.eq('user_id', existing.user_id)
+          : sessionUpdate.is('user_id', null)
+        await sessionUpdate
       } else {
         await service.from('track_sessions').insert({
           session_id: row.session_id,

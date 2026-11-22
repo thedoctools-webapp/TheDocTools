@@ -10,6 +10,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { corsHeaders } from "../_shared/cors.ts";
 import { problemResponse } from "../_shared/problem.ts";
+import { isExecutionArtifactKeyOwnedByUser } from "../_shared/security-boundaries.ts";
 
 const SUPA_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -64,6 +65,22 @@ Deno.serve(async (req) => {
       if (!exec || exec.user_id !== userId) {
         return problemResponse({ code: "forbidden", title: "Not your execution" }, corsHeaders);
       }
+      if (!isExecutionArtifactKeyOwnedByUser(p.storage_key, userId, p.execution_id)) {
+        return problemResponse({ code: "forbidden", title: "Artifact path is not owned by this execution" }, corsHeaders);
+      }
+
+      const keyParts = p.storage_key.split("/");
+      const objectName = keyParts[keyParts.length - 1];
+      const objectDirectory = keyParts.slice(0, -1).join("/");
+      const { data: storedObjects, error: storageError } = await service.storage
+        .from(BUCKET)
+        .list(objectDirectory, { search: objectName });
+      if (storageError) {
+        return problemResponse({ code: "not_found", title: "Artifact object is unavailable" }, corsHeaders);
+      }
+      if (!storedObjects?.some((object) => object.name === objectName)) {
+        return problemResponse({ code: "not_found", title: "Artifact object is unavailable" }, corsHeaders);
+      }
 
       const expiresAt = p.expires_in_seconds
         ? new Date(Date.now() + p.expires_in_seconds * 1000).toISOString()
@@ -107,8 +124,12 @@ Deno.serve(async (req) => {
       if (!exec || exec.user_id !== userId) {
         return problemResponse({ code: "forbidden", title: "Not your artifact" }, corsHeaders);
       }
+      const artifactBucket = art.storage_bucket ?? BUCKET;
+      if (artifactBucket !== BUCKET || !isExecutionArtifactKeyOwnedByUser(art.storage_key, exec.user_id, art.execution_id)) {
+        return problemResponse({ code: "forbidden", title: "Artifact path is not owned by this execution" }, corsHeaders);
+      }
       const { data: signed, error } = await service.storage
-        .from(art.storage_bucket ?? BUCKET)
+        .from(artifactBucket)
         .createSignedUrl(art.storage_key, ttl);
       if (error || !signed) return problemResponse({ code: "internal", title: error?.message ?? "Sign failed" }, corsHeaders);
       return json({ url: signed.signedUrl, expires_in_seconds: ttl });

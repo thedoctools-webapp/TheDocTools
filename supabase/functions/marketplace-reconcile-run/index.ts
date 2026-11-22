@@ -8,6 +8,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { requirePlatformAdminRequest } from "../_shared/authz.ts";
+import { MARKETPLACE_PAYOUTS_ENABLED } from "../_shared/marketplace-payouts.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -16,6 +17,12 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const authDenied = await requirePlatformAdminRequest(req);
   if (authDenied) return authDenied;
+  if (!MARKETPLACE_PAYOUTS_ENABLED) {
+    return json({
+      error: "verified_purchase_source_required",
+      message: "Marketplace payouts are paused until purchases can be verified.",
+    }, 409);
+  }
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
   const body = await req.json().catch(() => ({}));
   const period_start: string = body.period_start ?? new Date(Date.now() - 30 * 86400000).toISOString();

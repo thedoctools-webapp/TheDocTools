@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { csvCell } from "@/tools/shared/csv";
 
 type Run = {
   workspace_id: string | null;
@@ -125,17 +126,13 @@ export default function AdminAiCosts() {
           disabled={buckets.length === 0}
           onClick={() => {
             const header = ["workspace_id", "name", "runs", "credits", "tokens_in", "tokens_out", "errors", "top_models"];
-            const esc = (v: unknown) => {
-              const s = String(v ?? "");
-              return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-            };
-            const lines = [header.join(",")];
+            const lines = [header.map(csvCell).join(",")];
             for (const b of buckets) {
               const topModels = Object.entries(b.models)
                 .sort((a, z) => z[1].credits - a[1].credits)
                 .map(([m, v]) => `${m}:${v.runs}:${v.credits.toFixed(2)}`)
                 .join("|");
-              lines.push([b.workspace_id, b.name, b.runs, b.credits.toFixed(4), b.tokens_in, b.tokens_out, b.errors, topModels].map(esc).join(","));
+              lines.push([b.workspace_id, b.name, b.runs, b.credits.toFixed(4), b.tokens_in, b.tokens_out, b.errors, topModels].map((value) => csvCell(String(value))).join(","));
             }
             const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
             const url = URL.createObjectURL(blob);
