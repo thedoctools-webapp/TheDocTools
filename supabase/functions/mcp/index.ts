@@ -28,16 +28,20 @@ var list_tools_default = defineTool({
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ category, query, limit }, _ctx) => {
     const supabase = anonClient();
-    let q = supabase.from("tools").select("slug, name, description, category_id, is_ai").eq("status", "published").limit(limit ?? 25);
+    let q = supabase.from("tools").select("slug, name, description, category_id, is_ai").eq("status", "published").limit(1e3);
     if (category) q = q.eq("category_id", category);
-    if (query) q = q.or(`name.ilike.%${query}%,description.ilike.%${query}%`);
     const { data, error } = await q;
     if (error) {
       return { content: [{ type: "text", text: error.message }], isError: true };
     }
+    const needle = query?.toLocaleLowerCase();
+    const matchingTools = (data ?? []).filter(
+      (tool) => !needle || tool.name.toLocaleLowerCase().includes(needle) || (tool.description ?? "").toLocaleLowerCase().includes(needle)
+    );
+    const tools = matchingTools.slice(0, limit ?? 25);
     return {
-      content: [{ type: "text", text: JSON.stringify(data ?? [], null, 2) }],
-      structuredContent: { tools: data ?? [] }
+      content: [{ type: "text", text: JSON.stringify(tools, null, 2) }],
+      structuredContent: { tools }
     };
   }
 });

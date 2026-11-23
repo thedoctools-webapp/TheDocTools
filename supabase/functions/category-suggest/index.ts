@@ -6,6 +6,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { generateText, Output } from "npm:ai@4.3.16";
 import { z } from "npm:zod@3.23.8";
 import { corsHeaders } from "../_shared/cors.ts";
+import { requirePlatformAdminRequest } from "../_shared/authz.ts";
 import {
   createLovableAiGatewayProvider,
   getLovableAiGatewayResponseHeaders,
@@ -35,6 +36,8 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") {
     return new Response("Method Not Allowed", { status: 405, headers: corsHeaders });
   }
+  const authDenied = await requirePlatformAdminRequest(req);
+  if (authDenied) return authDenied;
 
   try {
     const parsed = BodySchema.safeParse(await req.json());

@@ -10,6 +10,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { safeFetch } from "../_shared/ssrf.ts";
 import { signPayload, WEBHOOK_API_VERSION } from "../_shared/webhooks/signature.ts";
+import { requirePlatformAdminOrCronRequest } from "../_shared/authz.ts";
 
 const MAX_BATCH = 50;
 
@@ -33,6 +34,8 @@ function classify(err: unknown): string {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authDenied = await requirePlatformAdminOrCronRequest(req);
+  if (authDenied) return authDenied;
 
   const started = Date.now();
   const supabase = createClient(

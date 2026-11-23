@@ -4,6 +4,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+import { getCaller } from "../_shared/authz.ts";
+import { authenticateCronRequest } from "../_shared/cron-auth.ts";
+import { canTriageLogs, trustedLogLevel } from "../_shared/log-drain-policy.ts";
 
 interface LogEntry {
   level?: "debug" | "info" | "warn" | "error" | "critical";
@@ -33,6 +36,14 @@ Deno.serve(async (req) => {
       return json({ ok: false, error: "rate_limited" }, 429);
     }
 
+    const isManagedJob = authenticateCronRequest(req) === null;
+    let isPlatformAdmin = false;
+    if (!isManagedJob && req.headers.get("Authorization")?.startsWith("Bearer ")) {
+      const caller = await getCaller(req);
+      isPlatformAdmin = caller?.isPlatformAdmin ?? false;
+    }
+    const canTriage = canTriageLogs(isManagedJob, isPlatformAdmin);
+
     const body = await req.json().catch(() => ({}));
     const entries: LogEntry[] = Array.isArray(body?.entries) ? body.entries : [];
     if (entries.length === 0 || entries.length > 50) {
@@ -49,7 +60,7 @@ Deno.serve(async (req) => {
       .slice(0, 50)
       .map((e) => ({
         name: (e.name ?? "client_log").slice(0, 120),
-        level: e.level ?? "info",
+        level: trustedLogLevel(e.level, canTriage),
         message: (e.message ?? "").slice(0, 1000),
         meta: scrub({
           correlation_id: e.correlation_id ?? null,
@@ -64,7 +75,9 @@ Deno.serve(async (req) => {
     // Wave O | Sentry-style error grouping: fingerprint error/critical rows
     // and roll them up into public.error_groups so admins can triage without
     // scanning raw log lines.
-    const errorRows = rows.filter((r) => r.level === "error" || r.level === "critical");
+    const errorRows = canTriage
+      ? rows.filter((r) => r.level === "error" || r.level === "critical")
+      : [];
     if (errorRows.length > 0) {
       for (const r of errorRows) {
         try {
@@ -250,7 +263,7 @@ Deno.serve(async (req) => {
     // Grafana Loki HTTP push / generic webhook). Failures are logged but
     // never surfaced — the primary write already succeeded.
     const sink = Deno.env.get("LOG_DRAIN_WEBHOOK_URL");
-    if (sink && rows.length) {
+    if (canTriage && sink && rows.length) {
       const authToken = Deno.env.get("LOG_DRAIN_WEBHOOK_TOKEN");
       try {
         const controller = new AbortController();

@@ -4,6 +4,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { z } from "npm:zod@3.23.8";
+import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const DEFAULT_MODEL = "google/gemini-3-pro-preview";
@@ -15,6 +17,16 @@ interface Body {
   tool_id?: string;
   prompt_id?: string;
 }
+
+const BodySchema = z.object({
+  model: z.string().min(1).max(200).optional(),
+  messages: z.array(z.object({
+    role: z.enum(["user", "assistant"]),
+    content: z.string().min(1).max(64_000),
+  })).min(1).max(200),
+  tool_id: z.string().uuid().optional(),
+  prompt_id: z.string().uuid().optional(),
+});
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -36,9 +48,11 @@ Deno.serve(async (req) => {
       return json({ error: "rate_limited" }, 429);
     }
 
-    const body: Body = await req.json();
-    if (!Array.isArray(body.messages) || body.messages.length === 0) {
-      return json({ error: "messages required" }, 400);
+    const parsed = BodySchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return json({ error: "invalid_messages_or_request" }, 400);
+    const body: Body = parsed.data;
+    if (!hasOnlyUserAssistantRoles(body.messages)) {
+      return json({ error: "only_user_and_assistant_messages_allowed" }, 400);
     }
 
     const { data: credits } = await supabase

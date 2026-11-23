@@ -2,6 +2,8 @@
 // Called by the /device page after the user enters the user_code.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { normalizeDeviceUserCode } from "../_shared/device-user-code.ts";
+import { rateLimit } from "../_shared/rate-limit.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -33,14 +35,25 @@ Deno.serve(async (req) => {
       status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
+  if (!(await rateLimit(`oauth-device-verify:${userId}`, 5, 60))) {
+    return new Response(JSON.stringify({ error: "rate_limited" }), {
+      status: 429,
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": "60" },
+    });
+  }
   try {
     const { user_code, action } = await req.json();
-    if (!user_code || !["approve", "deny"].includes(action)) {
+    if (!["approve", "deny"].includes(action)) {
       return new Response(JSON.stringify({ error: "invalid_request" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const code = String(user_code).trim().toUpperCase();
+    const code = normalizeDeviceUserCode(user_code);
+    if (!code) {
+      return new Response(JSON.stringify({ error: "invalid_request" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     const { data: row } = await admin.from("oauth_device_codes")
       .select("*, oauth_apps(name, description, client_id)")
       .eq("user_code", code).maybeSingle();

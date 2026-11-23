@@ -5,6 +5,7 @@ import { z } from "https://esm.sh/zod@3.23.8";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { problemResponse } from "../_shared/problem.ts";
+import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const DEFAULT_MODEL = "google/gemini-3-flash-preview";
@@ -14,7 +15,7 @@ const BodySchema = z.object({
   messages: z
     .array(
       z.object({
-        role: z.enum(["system", "user", "assistant", "tool"]),
+        role: z.enum(["user", "assistant"]),
         content: z.string().min(1).max(64_000),
       }),
     )
@@ -71,6 +72,9 @@ Deno.serve(async (req) => {
       );
     }
     const body = parsed.data;
+    if (!hasOnlyUserAssistantRoles(body.messages)) {
+      return problemResponse({ code: "bad_request", detail: "Only user and assistant messages are allowed." }, corsHeaders);
+    }
     const model = body.model ?? DEFAULT_MODEL;
 
     const { data: credits } = await supabase

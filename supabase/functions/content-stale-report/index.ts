@@ -3,6 +3,7 @@
 // ticket per tool per ISO week (idempotent).
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { requirePlatformAdminOrCronRequest } from "../_shared/authz.ts";
 
 interface StaleEntry {
   id: string;
@@ -27,6 +28,8 @@ function isoWeek(d: Date): string {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const authDenied = await requirePlatformAdminOrCronRequest(req);
+  if (authDenied) return authDenied;
 
   try {
     const reportUrl =

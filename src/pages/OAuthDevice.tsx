@@ -73,7 +73,8 @@ export default function OAuthDevice() {
                 <Input
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
-                  placeholder="XXXX-XXXX"
+                  placeholder="XXXX-XXXX-XXXX-XXXX"
+                  maxLength={19}
                   className="uppercase tracking-widest text-center text-lg font-mono"
                   autoFocus
                 />

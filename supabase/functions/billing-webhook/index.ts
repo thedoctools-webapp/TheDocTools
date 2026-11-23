@@ -5,6 +5,7 @@
 // and the event-name mapping below change.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { checkBillingWebhookSecret } from "../_shared/billing-webhook-auth.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -26,14 +27,15 @@ Deno.serve(async (req) => {
 
   const json = { ...corsHeaders, "Content-Type": "application/json" };
 
-  // Signature verification goes here once a provider is attached. The shared
-  // secret is read from the environment, never from the request body.
+  // No payment provider is connected yet, so this endpoint must stay closed
+  // until its shared webhook secret has been configured.
   const expected = Deno.env.get("BILLING_WEBHOOK_SECRET");
-  if (expected) {
-    const given = req.headers.get("x-webhook-secret");
-    if (given !== expected) {
-      return new Response(JSON.stringify({ error: "invalid_signature" }), { status: 401, headers: json });
-    }
+  const auth = checkBillingWebhookSecret(expected, req.headers.get("x-webhook-secret"));
+  if (auth === "missing_secret") {
+    return new Response(JSON.stringify({ error: "webhook_not_configured" }), { status: 503, headers: json });
+  }
+  if (auth !== "ok") {
+    return new Response(JSON.stringify({ error: "invalid_signature" }), { status: 401, headers: json });
   }
 
   let body: unknown;

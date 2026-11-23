@@ -1,5 +1,5 @@
 import { Replace } from "lucide-react";
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
+import { useRegexEvaluation } from "@/hooks/useRegexEvaluation";
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -20,21 +21,24 @@ const FindAndReplace = () => {
   const [useRegex, setUseRegex] = useState(false);
   const [whole, setWhole] = useState(false);
 
-  const result = useMemo(() => {
-    if (!find) return { output: text, count: 0 };
-    try {
-      let pattern = useRegex ? find : escape(find);
-      if (whole) pattern = `\\b${pattern}\\b`;
-      const re = new RegExp(pattern, caseSensitive ? "g" : "gi");
-      const matches = text.match(re);
-      return { output: text.replace(re, replace), count: matches?.length || 0 };
-    } catch {
-      return { output: text, count: -1 };
-    }
-  }, [text, find, replace, caseSensitive, useRegex, whole]);
+  const escapedPattern = useRegex ? find : escape(find);
+  const pattern = whole && !useRegex ? `\\b${escapedPattern}\\b` : escapedPattern;
+  const evaluation = useRegexEvaluation({
+    pattern,
+    flags: caseSensitive ? "g" : "gi",
+    text,
+    replacement: replace,
+  }, Boolean(find && text));
+  const result = evaluation.result;
+  const count = result?.count ?? 0;
+  const output = result && !result.error ? result.replaceResult : text;
 
-  const apply = () => { setText(result.output); toast.success(`${result.count} replacements made`); };
-  const copy = () => { navigator.clipboard.writeText(result.output); toast.success("Copied!"); };
+  const apply = () => {
+    if (!result || result.error || count === 0 || evaluation.status === "running") return;
+    setText(result.replaceResult);
+    toast.success(`${count} replacements made`);
+  };
+  const copy = () => { navigator.clipboard.writeText(output); toast.success("Copied!"); };
 
   return (
     <ToolPageLayout title="Find and Replace" description="Advanced find and replace with regex and case options" icon={Replace} colorClass="bg-role-productivity">
@@ -50,10 +54,12 @@ const FindAndReplace = () => {
           <div className="flex items-center gap-2"><Switch id="wh" checked={whole} onCheckedChange={setWhole} disabled={useRegex} /><Label htmlFor="wh">Whole word</Label></div>
         </div>
         <div className="flex gap-2 items-center">
-          <Button onClick={apply} disabled={!find || result.count === 0 || result.count === -1}>Replace All ({result.count >= 0 ? result.count : "invalid"})</Button>
+          <Button onClick={apply} disabled={!find || evaluation.status === "running" || Boolean(result?.error) || count === 0}>Replace All ({count})</Button>
           <Button variant="outline" onClick={copy}>Copy result</Button>
         </div>
-        <Textarea value={result.output} readOnly rows={8} className="font-mono text-sm" />
+        {evaluation.status === "running" && <p role="status" className="text-sm text-muted-foreground">Checking pattern…</p>}
+        {result?.error && <p role="alert" className="text-sm text-destructive">{result.error}</p>}
+        <Textarea value={output} readOnly rows={8} className="font-mono text-sm" />
       </div>
       <FAQSection toolName="Find and Replace" />
       <RelatedToolsGrid currentToolHref="/find-and-replace" />

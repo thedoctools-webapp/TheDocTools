@@ -1,6 +1,7 @@
 // File Download: verifies access and returns a signed download URL.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -32,6 +33,9 @@ Deno.serve(async (req) => {
       .maybeSingle();
     if (error) throw error;
     if (!asset || asset.status === "deleted" || asset.deleted_at) return json({ error: "not found" }, 404);
+    if (typeof asset.owner_id !== "string" || !isSafeOwnedStorageObject(asset, asset.owner_id)) {
+      return json({ error: "not found" }, 404);
+    }
 
     // Access: owner, or explicit permission
     let allowed = asset.owner_id === userId;

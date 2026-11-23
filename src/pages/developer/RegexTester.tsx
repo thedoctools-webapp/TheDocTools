@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { Code, BookOpen } from "lucide-react";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
+import { useRegexEvaluation } from "@/hooks/useRegexEvaluation";
 
 const COMMON_PATTERNS = [
   { name: "Email", pattern: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}" },
@@ -26,49 +27,21 @@ const RegexTester = () => {
   const [replacement, setReplacement] = useState("");
   const [mode, setMode] = useState<"match" | "replace">("match");
 
-  const result = useMemo(() => {
-    if (!pattern || !text) return { matches: [], error: "", groups: [] as string[][], highlighted: text };
-    try {
-      const regex = new RegExp(pattern, flags);
-      const matches: { match: string; index: number; groups: string[] }[] = [];
-      let m;
-      if (flags.includes("g")) {
-        while ((m = regex.exec(text)) !== null) {
-          matches.push({ match: m[0], index: m.index, groups: m.slice(1) });
-          if (!m[0]) regex.lastIndex++;
-        }
-      } else {
-        m = regex.exec(text);
-        if (m) matches.push({ match: m[0], index: m.index, groups: m.slice(1) });
-      }
-
-      // Build highlighted text with spans
-      let highlighted = text;
-      if (matches.length > 0) {
-        const parts: string[] = [];
-        let lastEnd = 0;
-        for (const match of matches) {
-          parts.push(text.slice(lastEnd, match.index));
-          parts.push(`\u00AB${match.match}\u00BB`);
-          lastEnd = match.index + match.match.length;
-        }
-        parts.push(text.slice(lastEnd));
-        highlighted = parts.join("");
-      }
-
-      return { matches, error: "", highlighted };
-    } catch (e: any) {
-      return { matches: [], error: e.message, highlighted: text };
-    }
-  }, [pattern, flags, text]);
-
-  const replaceResult = useMemo(() => {
-    if (mode !== "replace" || !pattern || !text || !replacement) return "";
-    try {
-      const regex = new RegExp(pattern, flags);
-      return text.replace(regex, replacement);
-    } catch { return ""; }
-  }, [pattern, flags, text, replacement, mode]);
+  const evaluation = useRegexEvaluation(
+    { pattern, flags, text, replacement },
+    Boolean(pattern && text),
+  );
+  const result = evaluation.result ?? {
+    matches: [],
+    error: "",
+    highlighted: text,
+    replaceResult: text,
+    count: 0,
+    truncated: false,
+  };
+  const replaceResult = mode === "replace" && pattern && text && replacement && !result.error
+    ? result.replaceResult
+    : "";
 
   return (
     <ToolPageLayout title="Regex Tester" description="Test regex with live matching, capture groups, and replace mode" icon={Code} colorClass="bg-role-dev">
@@ -104,7 +77,8 @@ const RegexTester = () => {
           </TabsContent>
         </Tabs>
 
-        {result.error && <div className="text-sm text-destructive rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-2 font-mono">{result.error}</div>}
+        {evaluation.status === "running" && <p role="status" className="text-sm text-muted-foreground">Checking pattern…</p>}
+        {result.error && <div role="alert" className="text-sm text-destructive rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-2 font-mono">{result.error}</div>}
 
         {result.matches.length > 0 && (
           <div className="rounded-xl border border-border bg-card overflow-hidden">
@@ -144,7 +118,7 @@ const RegexTester = () => {
           </div>
         )}
 
-        {pattern && text && result.matches.length === 0 && !result.error && (
+        {pattern && text && evaluation.status === "complete" && result.matches.length === 0 && !result.error && (
           <div className="text-sm text-muted-foreground px-4 py-3 rounded-lg bg-muted/30">No matches found.</div>
         )}
       </div>

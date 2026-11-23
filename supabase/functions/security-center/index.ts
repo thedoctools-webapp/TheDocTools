@@ -4,6 +4,7 @@
 //  - detect: run correlation rules over recent events, upsert detections, update risk scores
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { canIngestSecurityEvents, severityForSecurityEvent } from "../_shared/security-event-policy.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -39,8 +40,11 @@ async function getActor(req: Request): Promise<{ id: string | null; isAdmin: boo
   const { data } = await client.auth.getUser();
   const id = data.user?.id ?? null;
   if (!id) return { id: null, isAdmin: false };
-  const { data: isAdmin } = await admin.rpc("has_role", { _user_id: id, _role: "admin" });
-  return { id, isAdmin: Boolean(isAdmin) };
+  const [{ data: isAdmin }, { data: isSuperAdmin }] = await Promise.all([
+    admin.rpc("has_role", { _user_id: id, _role: "admin" }),
+    admin.rpc("has_role", { _user_id: id, _role: "super_admin" }),
+  ]);
+  return { id, isAdmin: Boolean(isAdmin || isSuperAdmin) };
 }
 
 function clientIp(req: Request): string | null {
@@ -48,7 +52,7 @@ function clientIp(req: Request): string | null {
   return h.split(",")[0]?.trim() || null;
 }
 
-async function ingest(req: Request, actorId: string | null, body: Record<string, unknown>) {
+async function ingest(req: Request, actor: { id: string | null; isAdmin: boolean }, body: Record<string, unknown>) {
   const rawEvents = Array.isArray(body.events) ? body.events.slice(0, 50) : [];
   if (rawEvents.length === 0) {
     return new Response(JSON.stringify({ error: "events array required" }), {
@@ -71,10 +75,10 @@ async function ingest(req: Request, actorId: string | null, body: Record<string,
       event_key: str(e.eventKey, 200),
       category,
       action,
-      severity: clampSeverity(e.severity),
+      severity: severityForSecurityEvent(e.severity, actor.isAdmin),
       outcome: str(e.outcome, 32) ?? "success",
-      actor_id: actorId,
-      actor_type: actorId ? "user" : "anonymous",
+      actor_id: actor.id,
+      actor_type: "user",
       target_type: str(e.targetType, 64),
       target_id: str(e.targetId, 200),
       source: str(e.source, 64) ?? "app",
@@ -110,7 +114,7 @@ async function ingest(req: Request, actorId: string | null, body: Record<string,
         _action: `${(row as { category: string }).category}.${(row as { action: string }).action}`,
         _payload: { event_id: (row as { id: string }).id },
         _event_id: (row as { id: string }).id,
-        _actor_id: actorId,
+        _actor_id: actor.id,
       });
     }
   }
@@ -248,7 +252,15 @@ Deno.serve(async (req) => {
     const op = String(body.op ?? "ingest");
     const actor = await getActor(req);
 
-    if (op === "ingest") return await ingest(req, actor.id, body);
+    if (op === "ingest") {
+      if (!canIngestSecurityEvents(actor.id)) {
+        return new Response(JSON.stringify({ error: "unauthorized" }), {
+          status: 401,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      return await ingest(req, actor, body);
+    }
     if (op === "detect") {
       const cronSecret = req.headers.get("x-cron-secret");
       const allowed = actor.isAdmin || cronSecret === Deno.env.get("CRON_SECRET");

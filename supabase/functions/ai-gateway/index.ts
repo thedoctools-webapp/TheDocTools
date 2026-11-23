@@ -23,6 +23,7 @@ import { enforceTenantBudget } from "../_shared/ai/budget.ts";
 import { resolveExperiment, type ExperimentAssignment } from "../_shared/ai/experiments.ts";
 import { retrieveContext, type RetrievedChunk } from "../_shared/ai/rag.ts";
 import { redactPii, type PiiFinding } from "../_shared/ai/redact.ts";
+import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -160,7 +161,7 @@ Deno.serve(async (req) => {
     promptVersion = promptRow.version;
   }
 
-  if (operation === "chat" && (!Array.isArray(body.messages) || body.messages.length === 0)) {
+  if (operation === "chat" && !hasOnlyUserAssistantRoles(body.messages)) {
     return json({ error: "messages_required" }, { status: 400 });
   }
   if (operation === "generate" && !resolvedPrompt) {

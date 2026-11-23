@@ -3,6 +3,7 @@
 // and return the verification URL where the human approves on another device.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { createDeviceUserCode } from "../_shared/device-user-code.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -16,15 +17,6 @@ function randomHex(bytes = 24) {
   crypto.getRandomValues(a);
   return Array.from(a).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-function humanCode() {
-  // 8-char alphanumeric grouped as XXXX-XXXX (no ambiguous 0/O/1/I)
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const a = new Uint8Array(8);
-  crypto.getRandomValues(a);
-  const s = Array.from(a).map((b) => alphabet[b % alphabet.length]).join("");
-  return `${s.slice(0, 4)}-${s.slice(4)}`;
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") {
@@ -52,7 +44,7 @@ Deno.serve(async (req) => {
     }
 
     const device_code = "dev_" + randomHex(24);
-    const user_code = humanCode();
+    const user_code = createDeviceUserCode();
     const scopes = (scope ?? "").split(/\s+/).filter(Boolean);
     const expires = new Date(Date.now() + DEVICE_TTL * 1000).toISOString();
 
