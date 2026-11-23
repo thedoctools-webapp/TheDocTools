@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 import { useAuth } from "@/contexts/AuthContext";
 import { aiGatewayGenerate } from "@/lib/ai/gateway";
 import { toast } from "sonner";
@@ -72,7 +73,7 @@ const TicketDetail = ({ ticket, onClose }: { ticket: TicketSummary | null; onClo
 
   const setStatus = useMutation({
     mutationFn: async (status: string) => {
-      const patch: Record<string, unknown> = { status_slug: status };
+      const patch: Database["public"]["Tables"]["cs_tickets"]["Update"] = { status_slug: status };
       if (status === "resolved") patch.resolved_at = new Date().toISOString();
       const { error } = await supabase.from("cs_tickets").update(patch).eq("id", ticket!.id);
       if (error) throw error;

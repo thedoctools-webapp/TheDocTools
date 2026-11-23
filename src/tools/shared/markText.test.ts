@@ -21,7 +21,7 @@ async function sample(rotate = 0) {
   return d.save();
 }
 const annots = async (b: Uint8Array) => {
-  const pdfjs = (await import("pdfjs-dist/legacy/build/pdf.js")) as unknown as typeof import("pdfjs-dist");
+  const pdfjs = (await import("pdfjs-dist/legacy/build/pdf.mjs")) as unknown as typeof import("pdfjs-dist");
   const doc = await pdfjs.getDocument({ data: b.slice(), verbosity: 0 }).promise;
   const out: { page: number; subtype: string; rect: number[] }[] = [];
   for (let i = 1; i <= doc.numPages; i++) for (const a of await (await doc.getPage(i)).getAnnotations()) out.push({ page: i, subtype: a.subtype, rect: a.rect });

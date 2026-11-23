@@ -1,13 +1,14 @@
 # Current roadmap
 
-- [ ] Review all 30 findings from the completed Nov 23 deep security scan against current code, fix verified issues in risk order, then re-scan; do not clear findings until fixes are validated.
+- [~] Reviewed all 30 deep-scan findings; 22 code-side issues are mitigated and marked fixed, while 8 database-only rules await Cloud resuming and live verification.
+- [x] Reduced production dependency advisories to zero known vulnerable packages; PDF tests and a real Excel-to-CSV download passed.
 - [x] Code-side remediation tranche: strengthened device codes and guessing limits, moved regex work off the page thread, failed closed on billing webhook secrets, restricted AI message roles, and hardened security-event/log processing.
 - [x] Restricted category suggestions and scheduled worker handlers; MCP search no longer interpolates user text into a database filter; file downloads validate the stored bucket/path before signing.
 - [ ] Apply database-only scan fixes after Lovable Cloud is active: function execution grants, API-key limits, AI usage records, support metrics, activity actor identity, and self-approval policies.
 - [ ] Reconcile scheduled-job credentials, deploy the guarded functions, and verify their live behavior; Lovable Cloud is currently paused, so schedule inspection and deployment are unavailable.
 - [x] Harden administrator CSV exports against spreadsheet formula injection in audit records and AI cost reports.
 - [x] Remediate the eight critical findings from the Nov 22 deep scan: SCIM organization scoping and profile writes, execution artifact ownership, folder ownership, tracking session ownership, independent AI approval, and verified-purchase payout eligibility.
-- [ ] Re-run the deep code security scan after saving these fixes and review any new findings. The latest quick database scan has no errors or warnings and 15 informational findings.
+- [ ] Re-run the quick database scan after Cloud resumes and repeat the deep scan after database fixes; the latest quick scan did not complete.
 - [x] Keep the screenshot bucket private and remove unrestricted object reads; catalog pages continue using issued signed links.
 - [x] Investigated the uploaded public-data connection failures; client configuration and CORS are correct, and a backend restart restored SQL reads.
 - [ ] Publish the updated client so live feature-request and public SLO pages use safe public projections; the published build still receives 401 responses from the restricted direct-table reads. Current probes found no 521 or timeout.

@@ -47,7 +47,7 @@ export default function CustomerPortal() {
       const cancelAt = new Date();
       if (sub.data?.current_period_end) cancelAt.setTime(new Date(sub.data.current_period_end).getTime());
       const { error } = await supabase.from("subscriptions")
-        .update({ cancel_at: cancelAt.toISOString(), cancel_at_period_end: true })
+        .update({ cancel_at: cancelAt.toISOString() })
         .eq("id", (sub.data as any)?.id);
       if (error) throw error;
       toast.success("Cancellation scheduled");
@@ -64,7 +64,7 @@ export default function CustomerPortal() {
     setBusy(true);
     try {
       const { error } = await supabase.from("subscriptions")
-        .update({ cancel_at: null, cancel_at_period_end: false })
+        .update({ cancel_at: null })
         .eq("id", (sub.data as any)?.id);
       if (error) throw error;
       toast.success("Subscription resumed");

@@ -66,6 +66,18 @@ import {
   useCategoryVersions,
   type CategoryTreeNode,
 } from "@/hooks/useCategoryEngine";
+import type { Database } from "@/integrations/supabase/types";
+
+type CategoryStatus = Database["public"]["Tables"]["category_nodes"]["Row"]["status"];
+type CategoryVisibility = Database["public"]["Tables"]["category_nodes"]["Row"]["visibility"];
+const CATEGORY_STATUSES: readonly CategoryStatus[] = ["draft", "published", "archived"];
+const CATEGORY_VISIBILITIES: readonly CategoryVisibility[] = [
+  "public", "private", "organization", "team", "internal", "hidden", "beta", "experimental",
+];
+const isCategoryStatus = (value: string): value is CategoryStatus =>
+  new Set<string>(CATEGORY_STATUSES).has(value);
+const isCategoryVisibility = (value: string): value is CategoryVisibility =>
+  new Set<string>(CATEGORY_VISIBILITIES).has(value);
 
 interface SortableRowProps {
   node: CategoryTreeNode;
@@ -246,8 +258,8 @@ interface DetailFormState {
   icon: string;
   emoji: string;
   color: string;
-  status: string;
-  visibility: string;
+  status: CategoryStatus;
+  visibility: CategoryVisibility;
   is_featured: boolean;
   seo_title: string;
   seo_description: string;
@@ -282,8 +294,8 @@ function NodeDetail({
       icon: node.icon ?? "",
       emoji: node.emoji ?? "",
       color: node.color ?? "",
-      status: node.status,
-      visibility: node.visibility,
+      status: isCategoryStatus(node.status) ? node.status : "draft",
+      visibility: isCategoryVisibility(node.visibility) ? node.visibility : "public",
       is_featured: node.is_featured,
       seo_title: seo.title ?? "",
       seo_description: seo.description ?? "",
@@ -440,7 +452,9 @@ function NodeDetail({
           <TabsContent value="visibility" className="space-y-3 mt-4">
             <div>
               <Label>Status</Label>
-              <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
+              <Select value={form.status} onValueChange={(v) => {
+                if (isCategoryStatus(v)) setForm({ ...form, status: v });
+              }}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -455,7 +469,9 @@ function NodeDetail({
               <Label>Visibility</Label>
               <Select
                 value={form.visibility}
-                onValueChange={(v) => setForm({ ...form, visibility: v })}
+                onValueChange={(v) => {
+                  if (isCategoryVisibility(v)) setForm({ ...form, visibility: v });
+                }}
               >
                 <SelectTrigger>
                   <SelectValue />

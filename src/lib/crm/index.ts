@@ -6,6 +6,7 @@
  * UI never talks to the tables directly | it calls these helpers.
  */
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 
 export type LifecycleStage =
   | "lead"
@@ -259,20 +260,12 @@ export async function createDeal(input: {
 
 /** Move a deal between stages; win/lost stages also close the deal. */
 export async function moveDeal(dealId: string, stage: PipelineStage) {
-  const patch: Record<string, unknown> = {
+  const patch: Database["public"]["Tables"]["crm_deals"]["Update"] = {
     stage_id: stage.id,
     probability: stage.win_probability,
+    status: stage.is_won ? "won" : stage.is_lost ? "lost" : "open",
+    closed_at: stage.is_won || stage.is_lost ? new Date().toISOString() : null,
   };
-  if (stage.is_won) {
-    patch.status = "won";
-    patch.closed_at = new Date().toISOString();
-  } else if (stage.is_lost) {
-    patch.status = "lost";
-    patch.closed_at = new Date().toISOString();
-  } else {
-    patch.status = "open";
-    patch.closed_at = null;
-  }
   const { error } = await supabase.from("crm_deals").update(patch).eq("id", dealId);
   if (error) throw error;
 }

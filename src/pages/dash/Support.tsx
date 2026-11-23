@@ -77,7 +77,10 @@ const Support = () => {
     : base;
 
   const update = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => {
+    mutationFn: async ({ id, patch }: {
+      id: string;
+      patch: { assignee_id?: string | null; status_slug?: string; resolved_at?: string | null };
+    }) => {
       const { error } = await supabase.from("cs_tickets").update(patch).eq("id", id);
       if (error) throw error;
     },

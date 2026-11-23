@@ -126,7 +126,12 @@ export default function AdminAlertWebhooks() {
   async function toggle(row: Hook) {
     // Wave AB | re-enabling a webhook clears the auto-disable audit trail
     // and resets the consecutive-dead streak so it starts fresh.
-    const patch: Record<string, unknown> = { enabled: !row.enabled };
+    const patch: {
+      enabled: boolean;
+      consecutive_dead?: number;
+      disabled_reason?: null;
+      disabled_at?: null;
+    } = { enabled: !row.enabled };
     if (!row.enabled) {
       patch.consecutive_dead = 0;
       patch.disabled_reason = null;

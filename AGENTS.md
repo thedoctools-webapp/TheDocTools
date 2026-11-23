@@ -46,3 +46,4 @@
 - Shared privileged-handler boundary checks live in `supabase/functions/_shared/security-boundaries.ts` with Deno tests; each handler still verifies organization and database ownership before service-role writes | keep authorization rules consistent without replacing data-specific checks.
 - User-entered regular expressions run in a dedicated terminable worker with strict input and match bounds | pathological backtracking must not freeze the page.
 - Shared Edge Function security policies live in pure `_shared` helpers with Deno tests | keep access and input rules auditable and regression-tested.
+- Spreadsheet tools keep the `xlsx` import path through a patched compatible SheetJS package alias | block known parser vulnerabilities without moving file processing off-device.

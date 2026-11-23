@@ -2,6 +2,7 @@
 // All writes go through the `security-center` edge function (service-role only);
 // reads are admin-gated by RLS.
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 
 export type SecSeverity = "info" | "low" | "medium" | "high" | "critical";
 export type SecStatus = "open" | "investigating" | "contained" | "resolved" | "false_positive";
@@ -150,7 +151,10 @@ export async function updateDetection(
   id: string,
   patch: { status?: SecStatus; assigned_to?: string | null; resolution_notes?: string },
 ): Promise<void> {
-  const body: Record<string, unknown> = { ...patch, updated_at: new Date().toISOString() };
+  const body: Database["public"]["Tables"]["sec_detections"]["Update"] = {
+    ...patch,
+    updated_at: new Date().toISOString(),
+  };
   if (patch.status === "resolved" || patch.status === "false_positive") {
     body.resolved_at = new Date().toISOString();
   }

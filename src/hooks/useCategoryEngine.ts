@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 import { toast } from "sonner";
 
 export interface CategoryTreeNode {
@@ -116,7 +117,10 @@ export function useCategoryEngine(taxonomyCode = "tools") {
   });
 
   const updateNode = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => {
+    mutationFn: async ({ id, patch }: {
+      id: string;
+      patch: Database["public"]["Tables"]["category_nodes"]["Update"];
+    }) => {
       const { data, error } = await supabase
         .from("category_nodes")
         .update(patch)

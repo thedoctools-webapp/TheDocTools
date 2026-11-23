@@ -7,9 +7,9 @@ type PdfJs = typeof import("pdfjs-dist");
 
 export async function loadPdfJs(): Promise<PdfJs> {
   if (typeof window === "undefined") {
-    return (await import("pdfjs-dist/legacy/build/pdf.js")) as unknown as PdfJs;
+    return (await import("pdfjs-dist/legacy/build/pdf.mjs")) as unknown as PdfJs;
   }
-  // A dynamic import of this CommonJS bundle may put the API on `default`, so accept both shapes.
+  // Accept both module shapes so the loader remains compatible with preview bundling.
   const mod = (await import("pdfjs-dist")) as PdfJs & { default?: PdfJs };
   const lib = (mod.GlobalWorkerOptions ? mod : mod.default) as PdfJs | undefined;
   if (!lib?.GlobalWorkerOptions || typeof lib.getDocument !== "function") {
@@ -19,11 +19,11 @@ export async function loadPdfJs(): Promise<PdfJs> {
   if (!import.meta.env?.PROD && !g.pdfjsWorker) {
     // The editor preview server rewrites the worker file so it can't start as a worker.
     // In preview only, run pdf.js's worker code on the page; published builds use the real worker.
-    const w = (await import("pdfjs-dist/build/pdf.worker.js")) as { WorkerMessageHandler?: unknown; default?: unknown };
+    const w = (await import("pdfjs-dist/build/pdf.worker.mjs")) as { WorkerMessageHandler?: unknown; default?: unknown };
     g.pdfjsWorker = w.WorkerMessageHandler ? w : w.default;
   }
   if (!lib.GlobalWorkerOptions.workerSrc) {
-    const { default: workerUrl } = await import("pdfjs-dist/build/pdf.worker.min.js?url");
+    const { default: workerUrl } = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
     lib.GlobalWorkerOptions.workerSrc = workerUrl;
   }
   return lib;
