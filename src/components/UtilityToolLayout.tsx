@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import Header from "./Header";
 import Footer from "./Footer";
 import SEOHead from "./SEOHead";
-import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
+import { getToolPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
 interface UtilityToolLayoutProps {
   title: string;
@@ -16,7 +16,7 @@ interface UtilityToolLayoutProps {
 
 const UtilityToolLayout = ({ title, description, icon: Icon, colorClass, children }: UtilityToolLayoutProps) => {
   const { pathname } = useLocation();
-  const seo = getPageSEO(pathname);
+  const seo = getToolPageSEO(pathname, title, description);
   const url = `${SITE_ORIGIN}${pathname}`;
   const seoTitle = seo.title || `${title} | DocTools`;
   const seoDescription = seo.description || description;

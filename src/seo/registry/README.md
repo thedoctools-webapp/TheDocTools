@@ -52,7 +52,7 @@ t({
 
 ## What this unlocks (subsequent waves)
 
-- **S2 URL/IA**: `toolUrl()` gives canonical `/tools/{category}/{tool-slug}` paths.
+- **S2 URL/IA**: `toolUrl()` gives the shipped canonical `/{tool-slug}` paths; nested paths remain compatibility redirects.
 - **S3 Sitemap**: `scripts/generate-sitemap.ts` iterates the registry.
 - **S4 Metadata**: `<Seo tool={tool} />` derives title/description/OG from the entry.
 - **S5 Schema**: JSON-LD builders emit `SoftwareApplication`, `FAQPage`, `HowTo`, `BreadcrumbList` from the entry.

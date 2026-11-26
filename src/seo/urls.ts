@@ -22,10 +22,9 @@ export const url = {
   category: (c: Pick<Category, "slug">) => clean(`/category/${c.slug}`),
   subcategory: (c: Pick<Category, "slug">, s: Pick<Subcategory, "slug">) =>
     clean(`/category/${c.slug}/${s.slug}`),
-  /** Canonical nested tool URL. Registry tools canonicalize to this shape. */
-  tool: (c: Pick<Category, "slug">, t: Pick<Tool, "slug">) =>
-    clean(`/tools/${c.slug}/${t.slug}`),
-  /** Legacy flat tool URL still shipped for compatibility. */
+  /** Canonical tool URL currently served by the app; nested paths remain aliases. */
+  tool: (_c: Pick<Category, "slug">, t: Pick<Tool, "slug">) => clean(`/${t.slug}`),
+  /** Explicit flat tool URL for call sites that do not have a category. */
   toolFlat: (t: Pick<Tool, "slug">) => clean(`/${t.slug}`),
   converter: (slug: string) => clean(`/convert/${slug}`),
   workflows: () => "/workflows",

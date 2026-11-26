@@ -108,7 +108,7 @@ const RemoveBackground = () => {
   return (
     <ToolPageShell specs={{ input: "JPG, PNG, WebP", output: "PNG", maxSize: "25 MB" }}
       title="Remove Background"
-      description="Cut out the subject from your photo instantly. Works best with solid or light backgrounds."
+      description="Remove similar background colors with a tolerance control. Best for plain, evenly colored backgrounds; results vary with shadows and mixed colors."
       icon={Eraser}
       colorClass="bg-role-image"
     >

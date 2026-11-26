@@ -3,7 +3,7 @@
  *
  * Hub-and-spoke IA: every tool belongs to exactly one subcategory, every
  * subcategory to one category. Category slugs are the URL segment
- * `/category/{slug}` and `/tools/{category}/{tool-slug}`.
+ * `/category/{slug}`; tools use their shipped flat `/{tool-slug}` routes.
  *
  * Never rename an existing slug; add a redirect in the router instead.
  */

@@ -10,7 +10,7 @@ import AutoBreadcrumbs from "./navigation/AutoBreadcrumbs";
 import ToolPageContent from "./tool/ToolPageContent";
 import ToolPageSections from "./tool/ToolPageSections";
 import ToolModeSwitch from "./tool/ToolModeSwitch";
-import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
+import { getToolPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { trackToolUsage } from "@/lib/trackToolUsage";
 import { useTrackToolOpen } from "@/hooks/useTrackFunnel";
 import { TOOL_MAP } from "@/seo/registry";
@@ -33,11 +33,11 @@ const cssVarFromClass = (colorClass: string) =>
 const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, toolId }: ToolPageLayoutProps) => {
   const isMobile = useIsMobile();
   const { pathname } = useLocation();
-  const seo = getPageSEO(pathname);
+  const content = getToolContent(pathname, title, description);
+  const seo = getToolPageSEO(pathname, title, description);
   const cssVar = cssVarFromClass(colorClass);
   const url = `${SITE_ORIGIN}${pathname}`;
   const registryTool = toolId ? TOOL_MAP[toolId] : undefined;
-  const content = getToolContent(pathname, title, description);
 
   useEffect(() => {
     trackToolUsage(title);
@@ -55,7 +55,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
       {
         "@type": ["SoftwareApplication", "WebApplication"],
         name: title,
-        description: content?.metaDescription ?? seo.description,
+        description: seo.description,
         applicationCategory: "UtilitiesApplication",
         browserRequirements: "Requires JavaScript. Runs in any modern browser.",
         operatingSystem: "Any",

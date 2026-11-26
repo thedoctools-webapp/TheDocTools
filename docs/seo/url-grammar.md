@@ -15,15 +15,16 @@
 | Category listing   | `/tools/{category}`                      | `/tools/pdf`                             |
 | Category hub       | `/category/{category}`                   | `/category/pdf`                          |
 | Subcategory hub    | `/category/{category}/{subcategory}`     | `/category/pdf/organize`                 |
-| Tool (canonical)   | `/tools/{category}/{tool}`               | `/tools/pdf/compress-pdf`                |
-| Tool (legacy flat) | `/{tool}`                                | `/compress-pdf`                          |
+| Tool (canonical)   | `/{tool}`                                | `/compress-pdf`                          |
+| Tool (compatibility alias) | `/tools/{category}/{tool}`        | `/tools/pdf/compress-pdf`                |
 | Converter pSEO     | `/convert/{from}-to-{to}`                | `/convert/jpg-to-pdf`                    |
 | Workflow index     | `/workflows`                             | `/workflows`                             |
 | Workflow           | `/workflows/{slug}`                      | `/workflows/prepare-pdf-for-email`       |
 
-The nested tool URL is the canonical target once registry migration completes.
-Until then, the nested URL redirects to the flat URL and both are advertised
-in the sitemap. Signals consolidate via `<link rel="canonical">`.
+The shipped flat URL is canonical. Nested tool URLs remain compatibility
+redirects and are not advertised in the sitemap or generated internal links.
+Reconsider a URL migration only when the destination can serve the canonical
+page directly and Search Console/backlink evidence has been reviewed.
 
 ## Hub-and-spoke
 
@@ -35,9 +36,9 @@ in the sitemap. Signals consolidate via `<link rel="canonical">`.
         /category/*  /convert/* /workflows/*
         /category/*/*
                 |
-        /tools/{category}/{tool}   (canonical)
+        /{tool}                    (canonical)
                 |
-              /{tool}               (legacy alias)
+        /tools/{category}/{tool}   (compatibility alias)
 ```
 
 ## Redirects

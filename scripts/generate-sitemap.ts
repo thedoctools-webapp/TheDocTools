@@ -20,6 +20,7 @@ import { CATEGORIES } from "../src/seo/registry/categories";
 import { TOOLS } from "../src/seo/registry/tools";
 import { WORKFLOWS } from "../src/seo/registry/workflows";
 import { toolSitemapEntries } from "../src/tools/registry";
+import { url } from "../src/seo/urls";
 
 const BASE = "https://thedoctools.lovable.app";
 const NOW = new Date().toISOString().slice(0, 10);
@@ -89,12 +90,12 @@ for (const c of legacyCategories) {
 const seen = new Set<string>();
 const toolEntries: Entry[] = [];
 
-// 1) Registry tools -> canonical nested URL
+// 1) Registry tools -> canonical flat URL; nested aliases redirect client-side.
 for (const t of TOOLS) {
   if (!t.indexable) continue;
   const cat = CATEGORIES.find((c) => c.id === t.categoryId);
   if (!cat) continue;
-  const canonical = `/tools/${cat.slug}/${t.slug}`;
+  const canonical = url.tool(cat, t);
   if (!seen.has(canonical)) {
     seen.add(canonical);
     toolEntries.push({ path: canonical, changefreq: "weekly", priority: "0.8", lastmod: t.updatedAt });

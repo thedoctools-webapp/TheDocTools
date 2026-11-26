@@ -15,6 +15,7 @@
  */
 
 import type { Category } from "./categories";
+import { url } from "../urls";
 
 export type ToolIntent =
   | "convert"
@@ -1388,5 +1389,5 @@ export const toolsByCategory = (categoryId: string) =>
 export const toolsBySubcategory = (categoryId: string, subcategoryId: string) =>
   TOOLS.filter((t) => t.categoryId === categoryId && t.subcategoryId === subcategoryId);
 
-/** Canonical URL for a tool: /tools/{category}/{tool-slug}. */
-export const toolUrl = (tool: Tool) => `/tools/${tool.categoryId}/${tool.slug}`;
+/** Canonical URL for a tool: /{tool-slug}. */
+export const toolUrl = (tool: Tool) => url.toolFlat(tool);

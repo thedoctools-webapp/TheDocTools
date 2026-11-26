@@ -1,5 +1,7 @@
 // Canonical site origin used across every SEOHead / JSON-LD emission.
 // Kept as a single constant so canonical, og:url and JSON-LD stay in sync.
+import { clampDescription, clampTitle } from "@/seo/meta";
+
 export const SITE_ORIGIN = "https://thedoctools.lovable.app";
 
 interface SEOMeta {
@@ -8,7 +10,7 @@ interface SEOMeta {
 }
 
 export const seoConfig: Record<string, SEOMeta> = {
-  "/": { title: "DocTools – Free Online PDF & Image Tools", description: "Edit, convert, compress, merge, and split PDFs online for free. Fast, secure, and easy-to-use PDF tools trusted by millions." },
+  "/": { title: "DocTools – Free Online PDF & Image Tools", description: "Free online tools for everyday PDF, image, document, data, and developer tasks. Choose a tool and create your result in your browser." },
   "/merge-pdf": { title: "Merge PDF – Combine PDF Files Online Free", description: "Merge multiple PDF files into one document. Fast, free, and no registration required." },
   "/split-pdf": { title: "Split PDF – Extract Pages from PDF Online", description: "Split a PDF file into separate pages or extract specific pages. Free online tool." },
   "/compress-pdf": { title: "Compress PDF – Reduce PDF File Size Online", description: "Compress PDF pages as JPEG images in your browser. Text and forms are flattened; larger outputs keep the original file." },
@@ -44,7 +46,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/image-converter": { title: "Image Converter – Convert Images Online Free", description: "Convert between image formats: JPG, PNG, WEBP, GIF, and more. Free online." },
   "/image-resizer": { title: "Image Resizer – Resize Images Online Free", description: "Resize images to any dimension. Free online image resizer with quality control." },
   "/image-upscaler": { title: "Image Upscaler - Enlarge Images Online Free", description: "Upscale images 2x, 3x or 4x in your browser with smoothing and sharpening. Private and free." },
-  "/remove-background": { title: "Remove Background – AI Background Remover", description: "Remove image backgrounds automatically with AI. Free online tool." },
+  "/remove-background": { title: "Remove Image Background | Color Tolerance Tool", description: "Remove similar background colors with a tolerance control. Best for plain, evenly colored image backgrounds." },
   "/add-text-to-photo": { title: "Add Text to Photo – Online Text Editor", description: "Add custom text overlays to your photos. Free online photo text editor." },
   "/photo-collage": { title: "Photo Collage Maker – Create Collages Online", description: "Create beautiful photo collages with customizable layouts. Free online tool." },
   "/instagram-story-maker": { title: "Instagram Story Maker - Create Stories Online", description: "Design Instagram stories with templates and custom elements. Free online creator." },
@@ -234,5 +236,16 @@ export const getPageSEO = (path: string): SEOMeta => {
   return seoConfig[path] || {
     title: "DocTools | Free Online PDF, Image & Developer Tools",
     description: "Edit, convert, compress, merge, and split PDFs, images and documents online for free. Fast, secure, and easy to use.",
+  };
+};
+
+/** Use the visible tool name and task description when no curated route entry exists. */
+export const getToolPageSEO = (path: string, title: string, description: string): SEOMeta => {
+  const curated = seoConfig[path];
+  if (curated) return curated;
+
+  return {
+    title: clampTitle(`${title.trim()} | DocTools`),
+    description: clampDescription(description),
   };
 };

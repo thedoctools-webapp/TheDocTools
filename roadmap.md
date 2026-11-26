@@ -1,5 +1,14 @@
 # Current roadmap
 
+## Catalogue optimization and SEO audit (2026-11-26)
+- [x] Read the linked catalogue and SEO audit and honor its read-only approval gate.
+- [x] Refresh the source inventory: 355 active tools, 43 populated categories, 126 shared-registry tools, and 229 still on legacy pages.
+- [x] Run non-destructive SEO and content checks; document runtime metadata, sitemap, copy-accuracy, and evidence gaps.
+- [x] Produce the full per-tool inventory and prioritized audit report in `docs/audits/`.
+- [x] Apply code-only SEO corrections: normalize metadata across 474 sitemap pages, give all 355 tool routes specific metadata, align links/sitemap with flat canonical URLs, remove unsupported claims, and allow same-site camera/microphone for existing tools.
+- [ ] Verify published SEO CMS overrides after Lovable Cloud resumes; no database records were changed.
+- [ ] Decide any retired-route changes, merges, removals, or market rankings only after Search Console, analytics, and backlink evidence is available.
+
 - [~] Reviewed all 30 deep-scan findings; 22 code-side issues are mitigated and marked fixed, while 8 database-only rules await Cloud resuming and live verification.
 - [x] Reduced production dependency advisories to zero known vulnerable packages; PDF tests and a real Excel-to-CSV download passed.
 - [x] Code-side remediation tranche: strengthened device codes and guessing limits, moved regex work off the page thread, failed closed on billing webhook secrets, restricted AI message roles, and hardened security-event/log processing.

@@ -14,6 +14,16 @@ interface SEOHeadProps {
 const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+export function containsSchemaType(value: unknown, expected: string): boolean {
+  if (Array.isArray(value)) return value.some((item) => containsSchemaType(item, expected));
+  if (!value || typeof value !== "object") return false;
+
+  const record = value as Record<string, unknown>;
+  const type = record["@type"];
+  if (type === expected || (Array.isArray(type) && type.includes(expected))) return true;
+  return Object.values(record).some((item) => containsSchemaType(item, expected));
+}
+
 // Build pathname -> { title, category } lookup once.
 const toolLookup: Record<string, { title: string; category: string }> = (() => {
   const map: Record<string, { title: string; category: string }> = {};
@@ -29,9 +39,8 @@ const toolLookup: Record<string, { title: string; category: string }> = (() => {
  * Per-route head metadata via react-helmet-async.
  *
  * Emits title, description, canonical, Open Graph, Twitter, optional
- * JSON-LD (single object or array), and an auto BreadcrumbList for
- * known tool routes. Deduplicates against the static tags in
- * `index.html` so social crawlers still fall back cleanly when JS is off.
+ * JSON-LD (single object or array), and missing tool schema for known routes.
+ * SeoOverrides normalizes the combined static and route-specific head tags.
  */
 const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SEOHeadProps) => {
   const path = typeof window !== "undefined" ? window.location.pathname : "/";
@@ -46,10 +55,8 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SE
   // Auto BreadcrumbList + SoftwareApplication for known tool routes.
   const tool = toolLookup[path];
   if (tool) {
-    // Skip auto-injection if the caller already provided a SoftwareApplication.
-    const hasSoftwareApp = jsonLdArray.some(
-      (ld) => (ld as { "@type"?: string })["@type"] === "SoftwareApplication",
-    );
+    // Caller schemas may nest entities in @graph or use an array of types.
+    const hasSoftwareApp = jsonLdArray.some((ld) => containsSchemaType(ld, "SoftwareApplication"));
     if (!hasSoftwareApp) {
       jsonLdArray.push({
         "@context": "https://schema.org",
@@ -62,21 +69,23 @@ const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SE
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       });
     }
-    jsonLdArray.push({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
-        { "@type": "ListItem", position: 2, name: "All Tools", item: `${SITE_ORIGIN}/tools` },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: tool.category,
-          item: `${SITE_ORIGIN}/tools/${slugify(tool.category)}`,
-        },
-        { "@type": "ListItem", position: 4, name: tool.title, item: `${SITE_ORIGIN}${path}` },
-      ],
-    });
+    if (!jsonLdArray.some((ld) => containsSchemaType(ld, "BreadcrumbList"))) {
+      jsonLdArray.push({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "All Tools", item: `${SITE_ORIGIN}/tools` },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: tool.category,
+            item: `${SITE_ORIGIN}/tools/${slugify(tool.category)}`,
+          },
+          { "@type": "ListItem", position: 4, name: tool.title, item: `${SITE_ORIGIN}${path}` },
+        ],
+      });
+    }
   }
 
 

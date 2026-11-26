@@ -86,7 +86,7 @@ const TestimonialsSection = () => {
           className="text-center mb-12"
         >
           <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
-            Loved by millions worldwide
+            What users are saying
           </h2>
           <p className="mt-4 text-muted-foreground">
             See what our users are saying about DocTools

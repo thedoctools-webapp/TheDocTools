@@ -1,12 +1,9 @@
 /**
- * Wave S2 | Canonical nested tool URL (`/tools/:categorySlug/:toolSlug`).
+ * Compatibility route for older nested tool links.
  *
- * Renders as a client-side redirect to the flat tool page (still shipped for
- * back-compat). Emits an accurate canonical tag so crawlers arriving at the
- * nested URL consolidate signals to the same page as the flat URL.
- *
- * Once we prerender routes (Wave S8), the flat variant can be deprecated in
- * favor of this canonical grammar via `LEGACY_REDIRECTS`.
+ * Current tool pages, internal links, structured data, and sitemaps use the
+ * existing flat routes. This route keeps nested links working without listing
+ * a client-side redirect as canonical.
  */
 import { Navigate, useParams } from "react-router-dom";
 import { CATEGORIES, TOOLS } from "@/seo/registry";

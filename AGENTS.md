@@ -47,3 +47,4 @@
 - User-entered regular expressions run in a dedicated terminable worker with strict input and match bounds | pathological backtracking must not freeze the page.
 - Shared Edge Function security policies live in pure `_shared` helpers with Deno tests | keep access and input rules auditable and regression-tested.
 - Spreadsheet tools keep the `xlsx` import path through a patched compatible SheetJS package alias | block known parser vulnerabilities without moving file processing off-device.
+- Shipped flat `/{tool-slug}` URLs remain canonical until nested routes can serve pages directly | keep internal links and sitemaps off client-only redirects.
