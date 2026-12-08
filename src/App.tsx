@@ -218,10 +218,6 @@ const ImageEdgeDetector = lazy(() => import("./pages/image/ImageEdgeDetector"));
 const ImageTransparencyChecker = lazy(() => import("./pages/image/ImageTransparencyChecker"));
 const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkPreviewer"));
 // CSV & Data Tools
-const CsvDuplicateRemover = lazy(() => import("./pages/data/CsvDuplicateRemover"));
-const CsvColumnSorter = lazy(() => import("./pages/data/CsvColumnSorter"));
-const CsvColumnFilter = lazy(() => import("./pages/data/CsvColumnFilter"));
-const CsvRowCounter = lazy(() => import("./pages/data/CsvRowCounter"));
 const XmlToJsonPage = lazy(() => import("./pages/data/XmlToJson"));
 const LogFileFormatter = lazy(() => import("./pages/data/LogFileFormatter"));
 // Text Conversion
@@ -461,11 +457,8 @@ const SaltGenerator = lazy(() => import("./pages/security/SaltGenerator"));
 const SecureTokenGenerator = lazy(() => import("./pages/security/SecureTokenGenerator"));
 const PasswordStrengthAnalyzer = lazy(() => import("./pages/security/PasswordStrengthAnalyzer"));
 const JsonToTable = lazy(() => import("./pages/data/JsonToTable"));
-const CsvToXml = lazy(() => import("./pages/data/CsvToXml"));
 const XmlToCsv = lazy(() => import("./pages/data/XmlToCsv"));
 const XmlFormatter = lazy(() => import("./pages/data/XmlFormatter"));
-const CsvFormatter = lazy(() => import("./pages/data/CsvFormatter"));
-const TsvConverter = lazy(() => import("./pages/data/TsvConverter"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
 const CssButtonGenerator = lazy(() => import("./pages/design/CssButtonGenerator"));
 const CssLoaderGenerator = lazy(() => import("./pages/design/CssLoaderGenerator"));
@@ -741,10 +734,6 @@ const App = () => (
               <Route path="/image-watermark-previewer" element={<ImageWatermarkPreviewer />} />
                             <Route path="/image-perspective" element={<Navigate to="/tools" replace />} />
               {/* CSV & Data */}
-              <Route path="/csv-duplicate-remover" element={<CsvDuplicateRemover />} />
-              <Route path="/csv-column-sorter" element={<CsvColumnSorter />} />
-              <Route path="/csv-column-filter" element={<CsvColumnFilter />} />
-              <Route path="/csv-row-counter" element={<CsvRowCounter />} />
               <Route path="/xml-to-json" element={<XmlToJsonPage />} />
               <Route path="/log-file-formatter" element={<LogFileFormatter />} />
               {/* Text Conversion */}
@@ -807,11 +796,8 @@ const App = () => (
               <Route path="/secure-token-generator" element={<SecureTokenGenerator />} />
               <Route path="/password-strength-analyzer" element={<PasswordStrengthAnalyzer />} />
               <Route path="/json-to-table" element={<JsonToTable />} />
-              <Route path="/csv-to-xml" element={<CsvToXml />} />
               <Route path="/xml-to-csv" element={<XmlToCsv />} />
               <Route path="/xml-formatter" element={<XmlFormatter />} />
-              <Route path="/csv-formatter" element={<CsvFormatter />} />
-              <Route path="/tsv-converter" element={<TsvConverter />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
               <Route path="/css-button-generator" element={<CssButtonGenerator />} />
               <Route path="/css-loader-generator" element={<CssLoaderGenerator />} />

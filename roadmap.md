@@ -36,7 +36,9 @@
 - [ ] Replace the heuristic mobile functional audit's 101 `no-result` classifications with tool-specific interaction coverage; these are not confirmed tool failures.
 - [ ] Reconcile the source catalog (355 hrefs) with the published database catalog (354 rows) and the 27 database-only slugs before changing published visibility.
 - [x] Migrate JSON Flatten, JSON Key Extractor, JSON to Query String, YAML to JSON, YAML Validator, and XML Minifier (2026-12-08); YAML to JSON now handles nested maps and lists, XML Minifier keeps text, CDATA and attribute values intact. Engine tests and desktop/mobile download checks pass 6/6.
-- [ ] Continue migrating the 221 catalog tools not yet on the shared registry (134 registered), validating each engine and downloaded output. Next: remaining CSV, XML (needs a Node-testable parser), and converter families.
+- [x] Rebuild the seven CSV tools (CSV to XML, Formatter, TSV converter, Column Filter, Column Sorter, Duplicate Remover, Row Counter) on a shared quote-aware parser (2026-12-08); Column Filter and Sorter now let the user choose columns. XML to CSV now quotes cells. Tests and desktop/mobile download checks pass 7/7; the XML to CSV edit was type-checked only.
+- [ ] Data-integrity review of remaining legacy tidy-up tools, found 2026-12-08 and not yet fixed: JS, CSS, HTML and SQL minifiers alter text inside strings (JS also drops anything after // in a URL and joins lines); XML Formatter and XML to JSON mishandle comments, CDATA and mixed content; .env to JSON keeps inline comments as values. Each needs a string-aware tokenizer or parser.
+- [ ] Continue migrating the {355-139} catalog tools not yet on the shared registry (139 registered), validating each engine and downloaded output.
 
 - [x] Build a reusable text-tool shell; migrate MD5, SHA-1, SHA-256, and SHA-512 generators with known-answer tests and prominent legacy-security warnings.
 - [x] Verify all four hash tools in desktop/mobile output audits, including known digest downloads and visible warnings for MD5 and SHA-1.

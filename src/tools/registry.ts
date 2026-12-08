@@ -135,6 +135,13 @@ import jsonToQueryString from "./json-to-query-string/tool.config";
 import yamlToJson from "./yaml-to-json/tool.config";
 import yamlValidator from "./yaml-validator/tool.config";
 import xmlMinifier from "./xml-minifier/tool.config";
+import csvToXml from "./csv-to-xml/tool.config";
+import csvFormatter from "./csv-formatter/tool.config";
+import tsvConverter from "./tsv-converter/tool.config";
+import csvColumnFilter from "./csv-column-filter/tool.config";
+import csvColumnSorter from "./csv-column-sorter/tool.config";
+import csvDuplicateRemover from "./csv-duplicate-remover/tool.config";
+import csvRowCounter from "./csv-row-counter/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -203,6 +210,13 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: yamlToJson, load: () => import("./yaml-to-json/Tool") },
   { config: yamlValidator, load: () => import("./yaml-validator/Tool") },
   { config: xmlMinifier, load: () => import("./xml-minifier/Tool") },
+  { config: csvToXml, load: () => import("./csv-to-xml/Tool") },
+  { config: csvFormatter, load: () => import("./csv-formatter/Tool") },
+  { config: tsvConverter, load: () => import("./tsv-converter/Tool") },
+  { config: csvColumnFilter, load: () => import("./csv-column-filter/Tool") },
+  { config: csvColumnSorter, load: () => import("./csv-column-sorter/Tool") },
+  { config: csvDuplicateRemover, load: () => import("./csv-duplicate-remover/Tool") },
+  { config: csvRowCounter, load: () => import("./csv-row-counter/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },
