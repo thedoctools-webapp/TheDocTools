@@ -1,6 +1,6 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
-import { parseJsonText } from "../shared/jsonText";
+import { parseJsonText, reprintJson } from "../shared/jsonText";
 
 export async function run(input: string, _options: Record<string, never>, ctx: EngineContext): Promise<EngineResult<string>> {
   try {
@@ -12,7 +12,7 @@ export async function run(input: string, _options: Record<string, never>, ctx: E
 
     let output: string;
     if (parsed.ok === true) {
-      output = `✅ Valid JSON\n\n${JSON.stringify(parsed.value, null, 2)}`;
+      output = `✅ Valid JSON\n\n${reprintJson(input, 2)}`;
     } else {
       output = `❌ Invalid JSON\n\nError: ${parsed.message}`;
     }

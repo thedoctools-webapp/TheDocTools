@@ -4,6 +4,8 @@ import { JsonNumber, jsonForSpreadsheet, parseJsonLossless, stringifyJsonLossles
 import { runJsonConverter } from "./jsonConverters";
 import { flattenJson, jsonToQueryString, parseJsonObject } from "./jsonShape";
 import { buildQueryString } from "./queryString";
+import { parseYamlText, yamlValueToJson } from "./yamlText";
+import { run as validateJson } from "../json-validator/engine";
 
 const ctx = { signal: new AbortController().signal, onProgress: () => {}, logger: { info: () => {}, warn: () => {}, error: () => {} } } as never;
 const BIG = "12345678901234567890";
@@ -48,5 +50,15 @@ describe("lossless JSON numbers", () => {
   });
   it("gives spreadsheets a number when exact and text when not", () => {
     expect(jsonForSpreadsheet(parseJsonLossless(`[{"a":1.0,"b":${BIG}}]`))).toEqual([{ a: 1, b: BIG }]);
+  });
+  it("converts YAML to JSON without rounding", async () => {
+    const parsed = await parseYamlText(`id: ${BIG}\nneg: -0${BIG}\npi: 3.14159265358979323846\nn: 42\nf: 1.50\nhex: 0x1F\nwhen: 2024-01-02\nok: yes\ns: "${BIG}"\nlist: [1, ~]`);
+    if (parsed.ok === false) throw new Error(parsed.message);
+    expect(yamlValueToJson(parsed.value).replace(/\s+/g, "")).toBe(`{"id":${BIG},"neg":-${BIG},"pi":3.14159265358979323846,"n":42,"f":1.5,"hex":31,"when":"2024-01-02T00:00:00.000Z","ok":"yes","s":"${BIG}","list":[1,null]}`);
+  });
+  it("shows validated JSON with the digits as written", async () => {
+    const result = await validateJson(`{"id":${BIG},"p":1.0}`, {} as never, ctx);
+    if (result.ok === false) throw new Error(result.error.message);
+    expect(result.data).toBe(`✅ Valid JSON\n\n{\n  "id": ${BIG},\n  "p": 1.0\n}`);
   });
 });

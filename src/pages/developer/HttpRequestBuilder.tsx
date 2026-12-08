@@ -1,16 +1,17 @@
 import { Globe } from "lucide-react";
 import DevToolLayout from "@/components/DevToolLayout";
+import { parseJsonLossless, stringifyJsonLossless } from "@/tools/shared/jsonText";
 
 interface Spec { method?: string; url: string; headers?: Record<string,string>; body?: any; }
 
 const build = (input: string): string => {
   let spec: Spec;
-  try { spec = JSON.parse(input); } catch { throw new Error("Input must be JSON: { method, url, headers, body }"); }
+  try { spec = parseJsonLossless(input) as Spec; } catch { throw new Error("Input must be JSON: { method, url, headers, body }"); }
   if (!spec.url) throw new Error("'url' is required");
   const method = (spec.method || "GET").toUpperCase();
   const headers = spec.headers || {};
   const bodyStr = spec.body !== undefined
-    ? (typeof spec.body === "string" ? spec.body : JSON.stringify(spec.body))
+    ? (typeof spec.body === "string" ? spec.body : stringifyJsonLossless(spec.body))
     : null;
 
   // cURL

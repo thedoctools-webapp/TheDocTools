@@ -7,8 +7,11 @@ import HowToUseSection from "@/components/HowToUseSection";
 import CodeEditor from "@/components/CodeEditor";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { reprintJson } from "@/tools/shared/jsonText";
+import { JsonNumber, parseJsonLossless, reprintJson } from "@/tools/shared/jsonText";
 import { toast } from "sonner";
+
+// Long numbers arrive as JsonNumber so the tree shows the digits as written.
+const kindOf = (v: unknown): string => v instanceof JsonNumber ? "number" : Array.isArray(v) ? "array" : v === null ? "null" : typeof v;
 
 interface TreeNode {
   key: string;
@@ -27,7 +30,7 @@ const JsonTreeNode = ({ node, depth = 0 }: { node: TreeNode; depth?: number }) =
     return Object.keys(val).map((k) => ({
       key: k,
       value: val[k],
-      type: Array.isArray(val[k]) ? "array" : val[k] === null ? "null" : typeof val[k],
+      type: kindOf(val[k]),
       path: `${node.path}.${k}`,
     }));
   }, [node, isExpandable]);
@@ -99,14 +102,14 @@ const JsonFormatter = () => {
 
   const treeNodes = useMemo((): TreeNode[] => {
     if (!parsed.data) return [];
-    const val = parsed.data;
+    const val = parseJsonLossless(input) as Record<string, unknown>;
     return Object.keys(val).map((k) => ({
       key: k,
       value: val[k],
-      type: Array.isArray(val[k]) ? "array" : val[k] === null ? "null" : typeof val[k],
+      type: kindOf(val[k]),
       path: `$.${k}`,
     }));
-  }, [parsed.data]);
+  }, [parsed.data, input]);
 
   const handleFormat = useCallback(() => {
     if (!input.trim()) { toast.error("Paste JSON first."); return; }

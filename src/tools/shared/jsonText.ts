@@ -72,7 +72,8 @@ const plainDigits = (text: string): string => {
   return body.replace(/^0+(?=\d)/, "");
 };
 
-function readNumber(raw: string): number | JsonNumber {
+/** Reads a JSON number literal; returns a JsonNumber when the browser number would not print the same digits. */
+export function readNumber(raw: string): number | JsonNumber {
   const value = Number(raw);
   if (String(value) === raw) return value;
   if (/[eE]/.test(raw)) return Number.isFinite(value) ? value : new JsonNumber(raw, false);
@@ -147,6 +148,7 @@ export function stringifyJsonLossless(value: unknown, indent = 0): string {
   const unit = " ".repeat(indent);
   const write = (node: unknown, depth: number): string => {
     if (node instanceof JsonNumber) return node.raw;
+    if (node instanceof Date) return JSON.stringify(node);
     if (node === null || typeof node !== "object") return JSON.stringify(node) ?? "null";
     const inner = unit.repeat(depth + 1);
     const outer = unit.repeat(depth);
