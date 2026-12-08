@@ -99,7 +99,7 @@ describe("tool registry", () => {
     expect(toolMenu["Text Utilities"]?.map((tool) => tool.href) ?? []).toContain("/character-counter");
   });
 
-  it.each(["json-flatten", "json-key-extractor", "json-to-query-string", "yaml-to-json", "yaml-validator", "xml-minifier", "csv-to-xml", "csv-formatter", "tsv-converter", "csv-column-filter", "csv-column-sorter", "csv-duplicate-remover", "csv-row-counter"])("registers data tool %s once across discovery", (slug) => {
+  it.each(["json-flatten", "json-key-extractor", "json-to-query-string", "yaml-to-json", "yaml-validator", "xml-minifier", "csv-to-xml", "csv-formatter", "tsv-converter", "csv-column-filter", "csv-column-sorter", "csv-duplicate-remover", "csv-row-counter", "xml-formatter", "xml-to-json", "env-to-json", "css-minifier", "sql-minifier"])("registers data tool %s once across discovery", (slug) => {
     expect(toolRoutes.filter((route) => route.path === `/${slug}`)).toHaveLength(1);
     expect(toolSearchIndex.some((item) => item.slug === slug && item.href === `/${slug}`)).toBe(true);
     expect(toolSitemapEntries.filter((item) => item.path === `/${slug}`)).toHaveLength(1);

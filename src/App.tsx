@@ -194,7 +194,6 @@ const HtmlBeautifier = lazy(() => import("./pages/developer/HtmlBeautifier"));
 const CssBeautifier = lazy(() => import("./pages/developer/CssBeautifier"));
 const JsBeautifier = lazy(() => import("./pages/developer/JsBeautifier"));
 const HtmlMinifier = lazy(() => import("./pages/developer/HtmlMinifier"));
-const CssMinifier = lazy(() => import("./pages/developer/CssMinifier"));
 const JsMinifier = lazy(() => import("./pages/developer/JsMinifier"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
 const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
@@ -218,7 +217,6 @@ const ImageEdgeDetector = lazy(() => import("./pages/image/ImageEdgeDetector"));
 const ImageTransparencyChecker = lazy(() => import("./pages/image/ImageTransparencyChecker"));
 const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkPreviewer"));
 // CSV & Data Tools
-const XmlToJsonPage = lazy(() => import("./pages/data/XmlToJson"));
 const LogFileFormatter = lazy(() => import("./pages/data/LogFileFormatter"));
 // Text Conversion
 const TextToMorse = lazy(() => import("./pages/text/TextToMorse"));
@@ -458,7 +456,6 @@ const SecureTokenGenerator = lazy(() => import("./pages/security/SecureTokenGene
 const PasswordStrengthAnalyzer = lazy(() => import("./pages/security/PasswordStrengthAnalyzer"));
 const JsonToTable = lazy(() => import("./pages/data/JsonToTable"));
 const XmlToCsv = lazy(() => import("./pages/data/XmlToCsv"));
-const XmlFormatter = lazy(() => import("./pages/data/XmlFormatter"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
 const CssButtonGenerator = lazy(() => import("./pages/design/CssButtonGenerator"));
 const CssLoaderGenerator = lazy(() => import("./pages/design/CssLoaderGenerator"));
@@ -469,11 +466,9 @@ const ShadowLayerGenerator = lazy(() => import("./pages/design/ShadowLayerGenera
 
 // Advanced Developer (Category 2)
 const SqlFormatter = lazy(() => import("./pages/developer/SqlFormatter"));
-const SqlMinifier = lazy(() => import("./pages/developer/SqlMinifier"));
 const GraphqlFormatter = lazy(() => import("./pages/developer/GraphqlFormatter"));
 const CronExpressionParser = lazy(() => import("./pages/developer/CronExpressionParser"));
 const EnvFileFormatter = lazy(() => import("./pages/developer/EnvFileFormatter"));
-const EnvToJson = lazy(() => import("./pages/developer/EnvToJson"));
 const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTableGenerator"));
 const CurlToFetch = lazy(() => import("./pages/developer/CurlToFetch"));
 const HttpRequestBuilder = lazy(() => import("./pages/developer/HttpRequestBuilder"));
@@ -683,7 +678,6 @@ const App = () => (
               <Route path="/css-beautifier" element={<CssBeautifier />} />
               <Route path="/js-beautifier" element={<JsBeautifier />} />
               <Route path="/html-minifier" element={<HtmlMinifier />} />
-              <Route path="/css-minifier" element={<CssMinifier />} />
               <Route path="/js-minifier" element={<JsMinifier />} />
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />
               <Route path="/regex-tester" element={<RegexTester />} />
@@ -734,7 +728,6 @@ const App = () => (
               <Route path="/image-watermark-previewer" element={<ImageWatermarkPreviewer />} />
                             <Route path="/image-perspective" element={<Navigate to="/tools" replace />} />
               {/* CSV & Data */}
-              <Route path="/xml-to-json" element={<XmlToJsonPage />} />
               <Route path="/log-file-formatter" element={<LogFileFormatter />} />
               {/* Text Conversion */}
               <Route path="/text-to-morse" element={<TextToMorse />} />
@@ -797,7 +790,6 @@ const App = () => (
               <Route path="/password-strength-analyzer" element={<PasswordStrengthAnalyzer />} />
               <Route path="/json-to-table" element={<JsonToTable />} />
               <Route path="/xml-to-csv" element={<XmlToCsv />} />
-              <Route path="/xml-formatter" element={<XmlFormatter />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
               <Route path="/css-button-generator" element={<CssButtonGenerator />} />
               <Route path="/css-loader-generator" element={<CssLoaderGenerator />} />
@@ -828,12 +820,10 @@ const App = () => (
               <Route path="/color-accessibility-checker" element={<ColorAccessibilityChecker />} />
               {/* Advanced Developer (Category 2) */}
               <Route path="/sql-formatter" element={<SqlFormatter />} />
-              <Route path="/sql-minifier" element={<SqlMinifier />} />
               <Route path="/graphql-formatter" element={<GraphqlFormatter />} />
               <Route path="/cron-expression-parser" element={<CronExpressionParser />} />
                             <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
               <Route path="/env-file-formatter" element={<EnvFileFormatter />} />
-              <Route path="/env-to-json" element={<EnvToJson />} />
               <Route path="/markdown-table-generator" element={<MarkdownTableGenerator />} />
                             <Route path="/ascii-table-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/curl-to-fetch" element={<CurlToFetch />} />

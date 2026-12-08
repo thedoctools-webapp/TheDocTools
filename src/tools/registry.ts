@@ -142,6 +142,11 @@ import csvColumnFilter from "./csv-column-filter/tool.config";
 import csvColumnSorter from "./csv-column-sorter/tool.config";
 import csvDuplicateRemover from "./csv-duplicate-remover/tool.config";
 import csvRowCounter from "./csv-row-counter/tool.config";
+import xmlFormatter from "./xml-formatter/tool.config";
+import xmlToJson from "./xml-to-json/tool.config";
+import envToJson from "./env-to-json/tool.config";
+import cssMinifier from "./css-minifier/tool.config";
+import sqlMinifier from "./sql-minifier/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -217,6 +222,11 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: csvColumnSorter, load: () => import("./csv-column-sorter/Tool") },
   { config: csvDuplicateRemover, load: () => import("./csv-duplicate-remover/Tool") },
   { config: csvRowCounter, load: () => import("./csv-row-counter/Tool") },
+  { config: xmlFormatter, load: () => import("./xml-formatter/Tool") },
+  { config: xmlToJson, load: () => import("./xml-to-json/Tool") },
+  { config: envToJson, load: () => import("./env-to-json/Tool") },
+  { config: cssMinifier, load: () => import("./css-minifier/Tool") },
+  { config: sqlMinifier, load: () => import("./sql-minifier/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },
