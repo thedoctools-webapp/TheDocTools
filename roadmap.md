@@ -35,7 +35,8 @@
 - [x] Run the reproducible six-configuration, all-tool responsive audit (`bun scripts/audit-tools-responsive.mjs`) and fix confirmed shared layout findings.
 - [ ] Replace the heuristic mobile functional audit's 101 `no-result` classifications with tool-specific interaction coverage; these are not confirmed tool failures.
 - [ ] Reconcile the source catalog (355 hrefs) with the published database catalog (354 rows) and the 27 database-only slugs before changing published visibility.
-- [ ] Continue migrating the 229 catalog tools not yet on the shared registry, validating each engine and downloaded output.
+- [x] Migrate JSON Flatten, JSON Key Extractor, JSON to Query String, YAML to JSON, YAML Validator, and XML Minifier (2026-12-08); YAML to JSON now handles nested maps and lists, XML Minifier keeps text, CDATA and attribute values intact. Engine tests and desktop/mobile download checks pass 6/6.
+- [ ] Continue migrating the 221 catalog tools not yet on the shared registry (134 registered), validating each engine and downloaded output. Next: remaining CSV, XML (needs a Node-testable parser), and converter families.
 
 - [x] Build a reusable text-tool shell; migrate MD5, SHA-1, SHA-256, and SHA-512 generators with known-answer tests and prominent legacy-security warnings.
 - [x] Verify all four hash tools in desktop/mobile output audits, including known digest downloads and visible warnings for MD5 and SHA-1.

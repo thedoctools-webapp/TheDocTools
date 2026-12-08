@@ -222,11 +222,7 @@ const CsvDuplicateRemover = lazy(() => import("./pages/data/CsvDuplicateRemover"
 const CsvColumnSorter = lazy(() => import("./pages/data/CsvColumnSorter"));
 const CsvColumnFilter = lazy(() => import("./pages/data/CsvColumnFilter"));
 const CsvRowCounter = lazy(() => import("./pages/data/CsvRowCounter"));
-const JsonKeyExtractor = lazy(() => import("./pages/data/JsonKeyExtractor"));
-const JsonFlatten = lazy(() => import("./pages/data/JsonFlatten"));
-const JsonToQueryString = lazy(() => import("./pages/data/JsonToQueryString"));
 const XmlToJsonPage = lazy(() => import("./pages/data/XmlToJson"));
-const YamlToJsonPage = lazy(() => import("./pages/data/YamlToJson"));
 const LogFileFormatter = lazy(() => import("./pages/data/LogFileFormatter"));
 // Text Conversion
 const TextToMorse = lazy(() => import("./pages/text/TextToMorse"));
@@ -467,9 +463,7 @@ const PasswordStrengthAnalyzer = lazy(() => import("./pages/security/PasswordStr
 const JsonToTable = lazy(() => import("./pages/data/JsonToTable"));
 const CsvToXml = lazy(() => import("./pages/data/CsvToXml"));
 const XmlToCsv = lazy(() => import("./pages/data/XmlToCsv"));
-const YamlValidator = lazy(() => import("./pages/data/YamlValidator"));
 const XmlFormatter = lazy(() => import("./pages/data/XmlFormatter"));
-const XmlMinifier = lazy(() => import("./pages/data/XmlMinifier"));
 const CsvFormatter = lazy(() => import("./pages/data/CsvFormatter"));
 const TsvConverter = lazy(() => import("./pages/data/TsvConverter"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
@@ -751,11 +745,7 @@ const App = () => (
               <Route path="/csv-column-sorter" element={<CsvColumnSorter />} />
               <Route path="/csv-column-filter" element={<CsvColumnFilter />} />
               <Route path="/csv-row-counter" element={<CsvRowCounter />} />
-              <Route path="/json-key-extractor" element={<JsonKeyExtractor />} />
-              <Route path="/json-flatten" element={<JsonFlatten />} />
-              <Route path="/json-to-query-string" element={<JsonToQueryString />} />
               <Route path="/xml-to-json" element={<XmlToJsonPage />} />
-              <Route path="/yaml-to-json" element={<YamlToJsonPage />} />
               <Route path="/log-file-formatter" element={<LogFileFormatter />} />
               {/* Text Conversion */}
               <Route path="/text-to-morse" element={<TextToMorse />} />
@@ -819,9 +809,7 @@ const App = () => (
               <Route path="/json-to-table" element={<JsonToTable />} />
               <Route path="/csv-to-xml" element={<CsvToXml />} />
               <Route path="/xml-to-csv" element={<XmlToCsv />} />
-              <Route path="/yaml-validator" element={<YamlValidator />} />
               <Route path="/xml-formatter" element={<XmlFormatter />} />
-              <Route path="/xml-minifier" element={<XmlMinifier />} />
               <Route path="/csv-formatter" element={<CsvFormatter />} />
               <Route path="/tsv-converter" element={<TsvConverter />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />

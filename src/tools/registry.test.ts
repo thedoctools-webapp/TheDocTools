@@ -98,4 +98,12 @@ describe("tool registry", () => {
     expect(toolMenu["Text Utilities"]?.map((tool) => tool.href) ?? []).toContain("/list-to-text");
     expect(toolMenu["Text Utilities"]?.map((tool) => tool.href) ?? []).toContain("/character-counter");
   });
+
+  it.each(["json-flatten", "json-key-extractor", "json-to-query-string", "yaml-to-json", "yaml-validator", "xml-minifier"])("registers data tool %s once across discovery", (slug) => {
+    expect(toolRoutes.filter((route) => route.path === `/${slug}`)).toHaveLength(1);
+    expect(toolSearchIndex.some((item) => item.slug === slug && item.href === `/${slug}`)).toBe(true);
+    expect(toolSitemapEntries.filter((item) => item.path === `/${slug}`)).toHaveLength(1);
+    expect(toolQaData.some((item) => item.slug === slug && item.privacy === "local")).toBe(true);
+    expect(TOOL_REGISTRY.filter((item) => item.config.slug === slug)).toHaveLength(1);
+  });
 });

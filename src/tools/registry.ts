@@ -129,6 +129,12 @@ import salesTaxCalculator from "./sales-tax-calculator/tool.config";
 import fuelCostCalculator from "./fuel-cost-calculator/tool.config";
 import compoundInterestCalculator from "./compound-interest-calculator/tool.config";
 import profitMarginCalculator from "./profit-margin-calculator/tool.config";
+import jsonFlatten from "./json-flatten/tool.config";
+import jsonKeyExtractor from "./json-key-extractor/tool.config";
+import jsonToQueryString from "./json-to-query-string/tool.config";
+import yamlToJson from "./yaml-to-json/tool.config";
+import yamlValidator from "./yaml-validator/tool.config";
+import xmlMinifier from "./xml-minifier/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -191,6 +197,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: fuelCostCalculator, load: () => import("./fuel-cost-calculator/Tool") },
   { config: compoundInterestCalculator, load: () => import("./compound-interest-calculator/Tool") },
   { config: profitMarginCalculator, load: () => import("./profit-margin-calculator/Tool") },
+  { config: jsonFlatten, load: () => import("./json-flatten/Tool") },
+  { config: jsonKeyExtractor, load: () => import("./json-key-extractor/Tool") },
+  { config: jsonToQueryString, load: () => import("./json-to-query-string/Tool") },
+  { config: yamlToJson, load: () => import("./yaml-to-json/Tool") },
+  { config: yamlValidator, load: () => import("./yaml-validator/Tool") },
+  { config: xmlMinifier, load: () => import("./xml-minifier/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

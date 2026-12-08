@@ -49,3 +49,4 @@
 - Spreadsheet tools keep the `xlsx` import path through a patched compatible SheetJS package alias | block known parser vulnerabilities without moving file processing off-device.
 - Shipped flat `/{tool-slug}` URLs remain canonical until nested routes can serve pages directly | keep internal links and sitemaps off client-only redirects.
 - Moderation, review, featured and limit columns on owner-writable tables are guarded by BEFORE triggers that trust only staff roles or the service role | owner row policies cannot restrict which columns change.
+- YAML tools parse through `src/tools/shared/yamlText` (lazy js-yaml, one document) and JSON shape tools through `shared/jsonShape`; validators report invalid input as a result, converters as `invalid_input` | one parser per format and consistent error handling.
