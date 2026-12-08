@@ -219,10 +219,8 @@ const TextColumnFormatter = lazy(() => import("./pages/text/TextColumnFormatter"
 const TextWrap = lazy(() => import("./pages/text/TextWrap"));
 const TextEncodingDetector = lazy(() => import("./pages/text/TextEncodingDetector"));
 // Security Tools
-const HmacGenerator = lazy(() => import("./pages/security/HmacGenerator"));
 const ChecksumValidator = lazy(() => import("./pages/security/ChecksumValidator"));
 const FileIntegrityChecker = lazy(() => import("./pages/security/FileIntegrityChecker"));
-const XorEncrypt = lazy(() => import("./pages/security/XorEncrypt"));
 // Design Tools
 const SvgPathEditor = lazy(() => import("./pages/design/SvgPathEditor"));
 const CssClipPathGenerator = lazy(() => import("./pages/design/CssClipPathGenerator"));
@@ -437,7 +435,6 @@ const HtmlSitemapGenerator = lazy(() => import("./pages/seo/HtmlSitemapGenerator
 const CssAnalyzer = lazy(() => import("./pages/seo/CssAnalyzer"));
 const JsDependencyAnalyzer = lazy(() => import("./pages/seo/JsDependencyAnalyzer"));
 const PageSpeedEstimator = lazy(() => import("./pages/seo/PageSpeedEstimator"));
-const JwtExpiryChecker = lazy(() => import("./pages/security/JwtExpiryChecker"));
 const SaltGenerator = lazy(() => import("./pages/security/SaltGenerator"));
 const SecureTokenGenerator = lazy(() => import("./pages/security/SecureTokenGenerator"));
 const PasswordStrengthAnalyzer = lazy(() => import("./pages/security/PasswordStrengthAnalyzer"));
@@ -715,10 +712,8 @@ const App = () => (
               <Route path="/text-wrap" element={<TextWrap />} />
               <Route path="/text-encoding-detector" element={<TextEncodingDetector />} />
               {/* Security */}
-              <Route path="/hmac-generator" element={<HmacGenerator />} />
               <Route path="/checksum-validator" element={<ChecksumValidator />} />
               <Route path="/file-integrity-checker" element={<FileIntegrityChecker />} />
-              <Route path="/xor-encrypt" element={<XorEncrypt />} />
               {/* Developer */}
               <Route path="/http-status-lookup" element={<HttpStatusLookup />} />
               <Route path="/mime-type-finder" element={<MimeTypeFinder />} />
@@ -752,7 +747,6 @@ const App = () => (
               <Route path="/css-analyzer" element={<CssAnalyzer />} />
               <Route path="/js-dependency-analyzer" element={<JsDependencyAnalyzer />} />
               <Route path="/page-speed-estimator" element={<PageSpeedEstimator />} />
-              <Route path="/jwt-expiry-checker" element={<JwtExpiryChecker />} />
               <Route path="/salt-generator" element={<SaltGenerator />} />
               <Route path="/secure-token-generator" element={<SecureTokenGenerator />} />
               <Route path="/password-strength-analyzer" element={<PasswordStrengthAnalyzer />} />
