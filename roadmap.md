@@ -13,7 +13,9 @@
 - [x] Reduced production dependency advisories to zero known vulnerable packages; PDF tests and a real Excel-to-CSV download passed.
 - [x] Code-side remediation tranche: strengthened device codes and guessing limits, moved regex work off the page thread, failed closed on billing webhook secrets, restricted AI message roles, and hardened security-event/log processing.
 - [x] Restricted category suggestions and scheduled worker handlers; MCP search no longer interpolates user text into a database filter; file downloads validate the stored bucket/path before signing.
-- [ ] Apply database-only scan fixes after Lovable Cloud is active: function execution grants, API-key limits, AI usage records, support metrics, activity actor identity, and self-approval policies.
+- [x] Applied the 8 database-only scan fixes (function access, API-key limits, AI usage time, support metrics, activity actor, comment and listing-version approval) plus sibling gaps (cache writes, connected-app usage, search health summary, listing publish/feature, rating moderation state). Visitor calls verified refused; signed-in rule paths not yet exercised with test accounts.
+- [x] Functional check of all 355 tools on desktop (2026-12-08): 353 ok, 2 ok-preset, 0 failures. Heuristic check of a visible result, not proof of correct output.
+- [ ] Database changes briefly make public data calls return 503 while the backend reloads; avoid running full-catalog browser checks during a database change.
 - [ ] Reconcile scheduled-job credentials, deploy the guarded functions, and verify their live behavior; Lovable Cloud is currently paused, so schedule inspection and deployment are unavailable.
 - [x] Harden administrator CSV exports against spreadsheet formula injection in audit records and AI cost reports.
 - [x] Remediate the eight critical findings from the Nov 22 deep scan: SCIM organization scoping and profile writes, execution artifact ownership, folder ownership, tracking session ownership, independent AI approval, and verified-purchase payout eligibility.

@@ -1,11 +1,10 @@
 {
-  "generatedAt": "2026-11-19T18:07:42.854Z",
-  "viewport": "tablet",
-  "theme": "dark",
+  "generatedAt": "2026-12-08T09:47:12.445Z",
+  "viewport": "desktop",
+  "theme": "light",
   "total": 355,
   "byStatus": {
-    "ok": 350,
-    "exception": 3,
+    "ok": 353,
     "ok-preset": 2
   },
   "results": [
@@ -314,8 +313,8 @@
       "title": "Caesar Cipher",
       "category": "Advanced Text & Content",
       "kind": "text",
-      "status": "exception",
-      "detail": "forTimeout: Target page, context or browser has been closed",
+      "status": "ok",
+      "detail": "download+copy+output",
       "errors": [],
       "fed": "textarea"
     },
@@ -2974,8 +2973,8 @@
       "title": "Syllable Counter",
       "category": "Advanced Text & Content",
       "kind": "text",
-      "status": "exception",
-      "detail": "forTimeout: Target page, context or browser has been closed",
+      "status": "ok",
+      "detail": "download",
       "errors": [],
       "fed": "textarea"
     },
@@ -3194,8 +3193,8 @@
       "title": "Title Case Converter",
       "category": "Advanced Text & Content",
       "kind": "text",
-      "status": "exception",
-      "detail": "forTimeout: Target page, context or browser has been closed",
+      "status": "ok",
+      "detail": "download+copy+output",
       "errors": [],
       "fed": "textarea"
     },

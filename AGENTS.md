@@ -48,3 +48,4 @@
 - Shared Edge Function security policies live in pure `_shared` helpers with Deno tests | keep access and input rules auditable and regression-tested.
 - Spreadsheet tools keep the `xlsx` import path through a patched compatible SheetJS package alias | block known parser vulnerabilities without moving file processing off-device.
 - Shipped flat `/{tool-slug}` URLs remain canonical until nested routes can serve pages directly | keep internal links and sitemaps off client-only redirects.
+- Moderation, review, featured and limit columns on owner-writable tables are guarded by BEFORE triggers that trust only staff roles or the service role | owner row policies cannot restrict which columns change.
