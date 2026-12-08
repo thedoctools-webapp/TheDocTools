@@ -212,8 +212,6 @@ const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkP
 // CSV & Data Tools
 const LogFileFormatter = lazy(() => import("./pages/data/LogFileFormatter"));
 // Text Conversion
-const TextToMorse = lazy(() => import("./pages/text/TextToMorse"));
-const MorseToText = lazy(() => import("./pages/text/MorseToText"));
 const TextPrefixSuffix = lazy(() => import("./pages/text/TextPrefixSuffix"));
 const RemovePunctuation = lazy(() => import("./pages/text/RemovePunctuation"));
 const TextToSlug = lazy(() => import("./pages/text/TextToSlug"));
@@ -439,10 +437,6 @@ const HtmlSitemapGenerator = lazy(() => import("./pages/seo/HtmlSitemapGenerator
 const CssAnalyzer = lazy(() => import("./pages/seo/CssAnalyzer"));
 const JsDependencyAnalyzer = lazy(() => import("./pages/seo/JsDependencyAnalyzer"));
 const PageSpeedEstimator = lazy(() => import("./pages/seo/PageSpeedEstimator"));
-const Base58Encoder = lazy(() => import("./pages/security/Base58Encoder"));
-const Base58Decoder = lazy(() => import("./pages/security/Base58Decoder"));
-const HexTextConverter = lazy(() => import("./pages/security/HexTextConverter"));
-const BinaryTextConverter = lazy(() => import("./pages/security/BinaryTextConverter"));
 const JwtExpiryChecker = lazy(() => import("./pages/security/JwtExpiryChecker"));
 const SaltGenerator = lazy(() => import("./pages/security/SaltGenerator"));
 const SecureTokenGenerator = lazy(() => import("./pages/security/SecureTokenGenerator"));
@@ -473,9 +467,7 @@ const SentenceComplexity = lazy(() => import("./pages/text/SentenceComplexity"))
 const TextStatistics = lazy(() => import("./pages/text/TextStatistics"));
 const MarkdownPreview = lazy(() => import("./pages/text/MarkdownPreview"));
 const FindAndReplace = lazy(() => import("./pages/text/FindAndReplace"));
-const ReverseWords = lazy(() => import("./pages/text/ReverseWords"));
 const TitleCaseConverter = lazy(() => import("./pages/text/TitleCaseConverter"));
-const CaesarCipher = lazy(() => import("./pages/text/CaesarCipher"));
 const SyllableCounter = lazy(() => import("./pages/text/SyllableCounter"));
 
 // Marketing pages
@@ -714,8 +706,6 @@ const App = () => (
               {/* CSV & Data */}
               <Route path="/log-file-formatter" element={<LogFileFormatter />} />
               {/* Text Conversion */}
-              <Route path="/text-to-morse" element={<TextToMorse />} />
-              <Route path="/morse-to-text" element={<MorseToText />} />
                             <Route path="/text-mirror" element={<Navigate to="/tools" replace />} />
                             <Route path="/random-case" element={<Navigate to="/tools" replace />} />
               <Route path="/text-prefix-suffix" element={<TextPrefixSuffix />} />
@@ -762,10 +752,6 @@ const App = () => (
               <Route path="/css-analyzer" element={<CssAnalyzer />} />
               <Route path="/js-dependency-analyzer" element={<JsDependencyAnalyzer />} />
               <Route path="/page-speed-estimator" element={<PageSpeedEstimator />} />
-              <Route path="/base58-encoder" element={<Base58Encoder />} />
-              <Route path="/base58-decoder" element={<Base58Decoder />} />
-              <Route path="/hex-text-converter" element={<HexTextConverter />} />
-              <Route path="/binary-text-converter" element={<BinaryTextConverter />} />
               <Route path="/jwt-expiry-checker" element={<JwtExpiryChecker />} />
               <Route path="/salt-generator" element={<SaltGenerator />} />
               <Route path="/secure-token-generator" element={<SecureTokenGenerator />} />
@@ -820,13 +806,11 @@ const App = () => (
               <Route path="/text-statistics" element={<TextStatistics />} />
               <Route path="/markdown-preview" element={<MarkdownPreview />} />
               <Route path="/find-and-replace" element={<FindAndReplace />} />
-              <Route path="/reverse-words" element={<ReverseWords />} />
               <Route path="/title-case-converter" element={<TitleCaseConverter />} />
                             <Route path="/random-text-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/lipogram-checker" element={<Navigate to="/tools" replace />} />
                             <Route path="/acronym-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/pig-latin-translator" element={<Navigate to="/tools" replace />} />
-              <Route path="/caesar-cipher" element={<CaesarCipher />} />
                             <Route path="/text-to-ascii-art" element={<Navigate to="/tools" replace />} />
                             <Route path="/tongue-twister-analyzer" element={<Navigate to="/tools" replace />} />
                             <Route path="/text-tone-analyzer" element={<Navigate to="/tools" replace />} />

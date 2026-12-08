@@ -158,6 +158,14 @@ import sqlFormatter from "./sql-formatter/tool.config";
 import graphqlFormatter from "./graphql-formatter/tool.config";
 import envFileFormatter from "./env-file-formatter/tool.config";
 import curlToFetch from "./curl-to-fetch/tool.config";
+import base58Encoder from "./base58-encoder/tool.config";
+import base58Decoder from "./base58-decoder/tool.config";
+import hexTextConverter from "./hex-text-converter/tool.config";
+import binaryTextConverter from "./binary-text-converter/tool.config";
+import textToMorse from "./text-to-morse/tool.config";
+import morseToText from "./morse-to-text/tool.config";
+import caesarCipher from "./caesar-cipher/tool.config";
+import reverseWords from "./reverse-words/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -249,6 +257,14 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: graphqlFormatter, load: () => import("./graphql-formatter/Tool") },
   { config: envFileFormatter, load: () => import("./env-file-formatter/Tool") },
   { config: curlToFetch, load: () => import("./curl-to-fetch/Tool") },
+  { config: base58Encoder, load: () => import("./base58-encoder/Tool") },
+  { config: base58Decoder, load: () => import("./base58-decoder/Tool") },
+  { config: hexTextConverter, load: () => import("./hex-text-converter/Tool") },
+  { config: binaryTextConverter, load: () => import("./binary-text-converter/Tool") },
+  { config: textToMorse, load: () => import("./text-to-morse/Tool") },
+  { config: morseToText, load: () => import("./morse-to-text/Tool") },
+  { config: caesarCipher, load: () => import("./caesar-cipher/Tool") },
+  { config: reverseWords, load: () => import("./reverse-words/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },
