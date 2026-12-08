@@ -1,7 +1,7 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
 import { toCsv } from "./csv";
-import { parseJsonText } from "./jsonText";
+import { JsonNumber, parseJsonLossless, stringifyJsonLossless } from "./jsonText";
 
 export type JsonOutputFormat = "csv" | "xml" | "yaml";
 
@@ -22,6 +22,7 @@ function serializeXml(value: unknown, tag: string, depth: number): string {
   const pad = "  ".repeat(depth);
   const safeTag = xmlName(tag);
   if (value === null) return `${pad}<${safeTag}/>`;
+  if (value instanceof JsonNumber) return `${pad}<${safeTag}>${value.raw}</${safeTag}>`;
   if (Array.isArray(value)) {
     if (value.length === 0) return `${pad}<${safeTag}/>`;
     const children = value.map((item) => serializeXml(item, "item", depth + 1)).join("\n");
@@ -43,6 +44,7 @@ function yamlString(value: string): string {
 function yamlScalar(value: unknown): string | null {
   if (typeof value === "string") return yamlString(value);
   if (value === null) return "null";
+  if (value instanceof JsonNumber) return value.raw;
   if (typeof value === "number" || typeof value === "boolean") return String(value);
   return null;
 }
@@ -80,7 +82,7 @@ function serializeYaml(value: unknown, depth: number): string {
 function jsonToCsv(value: unknown): string {
   const rows = Array.isArray(value) ? value : [value];
   if (rows.length === 0) return "";
-  if (rows.some((row) => typeof row !== "object" || row === null || Array.isArray(row))) {
+  if (rows.some((row) => typeof row !== "object" || row === null || Array.isArray(row) || row instanceof JsonNumber)) {
     throw new Error("CSV conversion requires a JSON object or an array of JSON objects.");
   }
 
@@ -91,8 +93,8 @@ function jsonToCsv(value: unknown): string {
     const valueAtKey = row[header];
     const cell = valueAtKey == null
       ? ""
-      : typeof valueAtKey === "object"
-        ? JSON.stringify(valueAtKey)
+      : typeof valueAtKey === "object" && !(valueAtKey instanceof JsonNumber)
+        ? stringifyJsonLossless(valueAtKey)
         : String(valueAtKey);
     return cell;
   }));
@@ -114,13 +116,13 @@ export async function runJsonConverter(
   try {
     throwIfAborted(ctx.signal);
     ctx.onProgress(20, "Parsing JSON");
-    const parsed = parseJsonText(input);
-    if (!parsed.ok) {
+    let value: unknown;
+    try { value = parseJsonLossless(input); } catch {
       return { ok: false, error: { code: "invalid_input", message: "Invalid JSON. Check the syntax and try again." } };
     }
 
     throwIfAborted(ctx.signal);
-    const output = convert(parsed.value, format);
+    const output = convert(value, format);
     throwIfAborted(ctx.signal);
     ctx.onProgress(100, `Converted to ${label}`);
     return {

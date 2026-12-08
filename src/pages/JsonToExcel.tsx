@@ -9,6 +9,7 @@ import FAQSection from "@/components/FAQSection";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { jsonForSpreadsheet, parseJsonLossless } from "@/tools/shared/jsonText";
 
 type Stage = "input" | "processing" | "done";
 
@@ -22,13 +23,13 @@ const JsonToExcel = () => {
   const processJson = async (text: string) => {
     setStage("processing"); setProgress(20);
     try {
-      const parsed = JSON.parse(text);
+      const parsed = jsonForSpreadsheet(parseJsonLossless(text));
       setProgress(50);
       const workbook = XLSX.utils.book_new();
       if (Array.isArray(parsed)) {
         const ws = XLSX.utils.json_to_sheet(parsed);
         XLSX.utils.book_append_sheet(workbook, ws, "Sheet1");
-      } else if (typeof parsed === "object") {
+      } else if (typeof parsed === "object" && parsed !== null) {
         Object.entries(parsed).forEach(([key, val]) => {
           const ws = XLSX.utils.json_to_sheet(Array.isArray(val) ? val as object[] : [val as object]);
           XLSX.utils.book_append_sheet(workbook, ws, key.slice(0, 31));

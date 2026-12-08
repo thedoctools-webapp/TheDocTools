@@ -1,15 +1,16 @@
+import { JsonNumber, parseJsonLossless } from "./jsonText";
 import { InvalidTextInput } from "./textTransform";
 
 type JsonObject = Record<string, unknown>;
 
-const isPlainObject = (value: unknown): value is JsonObject => typeof value === "object" && value !== null && !Array.isArray(value);
+const isPlainObject = (value: unknown): value is JsonObject => typeof value === "object" && value !== null && !Array.isArray(value) && !(value instanceof JsonNumber);
 
 /** Parses JSON and requires an object at the top level; reports problems as user-fixable input. */
 export function parseJsonObject(input: string): JsonObject {
   if (!input.trim()) throw new InvalidTextInput("Enter a JSON object first.");
   let parsed: unknown;
   try {
-    parsed = JSON.parse(input);
+    parsed = parseJsonLossless(input);
   } catch (error) {
     throw new InvalidTextInput(`Invalid JSON: ${error instanceof Error ? error.message : "could not be parsed"}`);
   }
@@ -50,7 +51,7 @@ export function jsonToQueryString(value: JsonObject): string {
   const params = new URLSearchParams();
   const walk = (node: unknown, key: string) => {
     if (node === null) params.append(key, "");
-    else if (typeof node === "object") {
+    else if (typeof node === "object" && !(node instanceof JsonNumber)) {
       for (const [childKey, child] of Object.entries(node as JsonObject)) walk(child, `${key}[${childKey}]`);
     } else params.append(key, String(node));
   };
