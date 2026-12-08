@@ -1,10 +1,14 @@
 import { Table } from "lucide-react";
+import { parseDelimited } from "@/tools/shared/csvText";
 import DevToolLayout from "@/components/DevToolLayout";
 
+// Quote-aware CSV reading (a comma inside quotes stays in its cell); "|" and line breaks are escaped so a cell cannot break the table.
+const cell = (value: string) => value.trim().replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\r?\n/g, "<br>");
+
 const generate = (csv: string): string => {
-  const lines = csv.trim().split("\n").filter(Boolean);
-  if (!lines.length) return "";
-  const rows = lines.map(l => l.split(",").map(c => c.trim()));
+  if (!csv.trim()) return "";
+  const rows = parseDelimited(csv).filter((row) => row.some((value) => value.trim() !== "")).map((row) => row.map(cell));
+  if (!rows.length) return "";
   const cols = Math.max(...rows.map(r => r.length));
   rows.forEach(r => { while (r.length < cols) r.push(""); });
   const widths = Array(cols).fill(0).map((_, i) => Math.max(3, ...rows.map(r => r[i].length)));

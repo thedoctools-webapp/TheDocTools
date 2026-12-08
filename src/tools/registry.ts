@@ -147,6 +147,17 @@ import xmlToJson from "./xml-to-json/tool.config";
 import envToJson from "./env-to-json/tool.config";
 import cssMinifier from "./css-minifier/tool.config";
 import sqlMinifier from "./sql-minifier/tool.config";
+import cssBeautifier from "./css-beautifier/tool.config";
+import htmlMinifier from "./html-minifier/tool.config";
+import htmlBeautifier from "./html-beautifier/tool.config";
+import jsMinifier from "./js-minifier/tool.config";
+import jsBeautifier from "./js-beautifier/tool.config";
+import jsObfuscator from "./js-obfuscator/tool.config";
+import jsDeobfuscator from "./js-deobfuscator/tool.config";
+import sqlFormatter from "./sql-formatter/tool.config";
+import graphqlFormatter from "./graphql-formatter/tool.config";
+import envFileFormatter from "./env-file-formatter/tool.config";
+import curlToFetch from "./curl-to-fetch/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -227,6 +238,17 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: envToJson, load: () => import("./env-to-json/Tool") },
   { config: cssMinifier, load: () => import("./css-minifier/Tool") },
   { config: sqlMinifier, load: () => import("./sql-minifier/Tool") },
+  { config: cssBeautifier, load: () => import("./css-beautifier/Tool") },
+  { config: htmlMinifier, load: () => import("./html-minifier/Tool") },
+  { config: htmlBeautifier, load: () => import("./html-beautifier/Tool") },
+  { config: jsMinifier, load: () => import("./js-minifier/Tool") },
+  { config: jsBeautifier, load: () => import("./js-beautifier/Tool") },
+  { config: jsObfuscator, load: () => import("./js-obfuscator/Tool") },
+  { config: jsDeobfuscator, load: () => import("./js-deobfuscator/Tool") },
+  { config: sqlFormatter, load: () => import("./sql-formatter/Tool") },
+  { config: graphqlFormatter, load: () => import("./graphql-formatter/Tool") },
+  { config: envFileFormatter, load: () => import("./env-file-formatter/Tool") },
+  { config: curlToFetch, load: () => import("./curl-to-fetch/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

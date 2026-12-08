@@ -1,6 +1,6 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
-import { parseJsonText } from "../shared/jsonText";
+import { parseJsonText, reprintJson } from "../shared/jsonText";
 
 export async function run(input: string, _options: Record<string, never>, ctx: EngineContext): Promise<EngineResult<string>> {
   try {
@@ -12,7 +12,8 @@ export async function run(input: string, _options: Record<string, never>, ctx: E
     }
 
     throwIfAborted(ctx.signal);
-    const output = JSON.stringify(parsed.value);
+    // Copy values exactly as written: re-serialising would round large numbers.
+    const output = reprintJson(input, 0);
     ctx.onProgress(100, "JSON minified");
     return {
       ok: true,

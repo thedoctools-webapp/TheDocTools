@@ -190,11 +190,6 @@ const ImageFormatDetector = lazy(() => import("./pages/ImageFormatDetector"));
 const ImageDpiChecker = lazy(() => import("./pages/ImageDpiChecker"));
 // Developer Tools
 const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
-const HtmlBeautifier = lazy(() => import("./pages/developer/HtmlBeautifier"));
-const CssBeautifier = lazy(() => import("./pages/developer/CssBeautifier"));
-const JsBeautifier = lazy(() => import("./pages/developer/JsBeautifier"));
-const HtmlMinifier = lazy(() => import("./pages/developer/HtmlMinifier"));
-const JsMinifier = lazy(() => import("./pages/developer/JsMinifier"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
 const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
 const TimestampConverter = lazy(() => import("./pages/developer/TimestampConverter"));
@@ -209,8 +204,6 @@ const RandomStringGenerator = lazy(() => import("./pages/developer/RandomStringG
 const HttpStatusLookup = lazy(() => import("./pages/developer/HttpStatusLookup"));
 const MimeTypeFinder = lazy(() => import("./pages/developer/MimeTypeFinder"));
 const CssUnitConverter = lazy(() => import("./pages/developer/CssUnitConverter"));
-const JsObfuscator = lazy(() => import("./pages/developer/JsObfuscator"));
-const JsDeobfuscator = lazy(() => import("./pages/developer/JsDeobfuscator"));
 // Image Effects
 const ImageColorInverter = lazy(() => import("./pages/image/ImageColorInverter"));
 const ImageEdgeDetector = lazy(() => import("./pages/image/ImageEdgeDetector"));
@@ -465,12 +458,8 @@ const CssCardGenerator = lazy(() => import("./pages/design/CssCardGenerator"));
 const ShadowLayerGenerator = lazy(() => import("./pages/design/ShadowLayerGenerator"));
 
 // Advanced Developer (Category 2)
-const SqlFormatter = lazy(() => import("./pages/developer/SqlFormatter"));
-const GraphqlFormatter = lazy(() => import("./pages/developer/GraphqlFormatter"));
 const CronExpressionParser = lazy(() => import("./pages/developer/CronExpressionParser"));
-const EnvFileFormatter = lazy(() => import("./pages/developer/EnvFileFormatter"));
 const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTableGenerator"));
-const CurlToFetch = lazy(() => import("./pages/developer/CurlToFetch"));
 const HttpRequestBuilder = lazy(() => import("./pages/developer/HttpRequestBuilder"));
 const UnicodeInspector = lazy(() => import("./pages/developer/UnicodeInspector"));
 const IpAddressLookup = lazy(() => import("./pages/developer/IpAddressLookup"));
@@ -674,11 +663,6 @@ const App = () => (
               <Route path="/image-dpi-checker" element={<ImageDpiChecker />} />
               {/* Developer Tools */}
               <Route path="/json-formatter" element={<JsonFormatter />} />
-              <Route path="/html-beautifier" element={<HtmlBeautifier />} />
-              <Route path="/css-beautifier" element={<CssBeautifier />} />
-              <Route path="/js-beautifier" element={<JsBeautifier />} />
-              <Route path="/html-minifier" element={<HtmlMinifier />} />
-              <Route path="/js-minifier" element={<JsMinifier />} />
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />
               <Route path="/regex-tester" element={<RegexTester />} />
               <Route path="/timestamp-converter" element={<TimestampConverter />} />
@@ -750,8 +734,6 @@ const App = () => (
               <Route path="/mime-type-finder" element={<MimeTypeFinder />} />
               <Route path="/css-unit-converter" element={<CssUnitConverter />} />
                             <Route path="/html-entity-lookup" element={<Navigate to="/tools" replace />} />
-              <Route path="/js-obfuscator" element={<JsObfuscator />} />
-              <Route path="/js-deobfuscator" element={<JsDeobfuscator />} />
               {/* Design */}
               <Route path="/svg-path-editor" element={<SvgPathEditor />} />
               <Route path="/css-clip-path-generator" element={<CssClipPathGenerator />} />
@@ -819,14 +801,10 @@ const App = () => (
               <Route path="/neumorphism-generator" element={<NeumorphismGenerator />} />
               <Route path="/color-accessibility-checker" element={<ColorAccessibilityChecker />} />
               {/* Advanced Developer (Category 2) */}
-              <Route path="/sql-formatter" element={<SqlFormatter />} />
-              <Route path="/graphql-formatter" element={<GraphqlFormatter />} />
               <Route path="/cron-expression-parser" element={<CronExpressionParser />} />
                             <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
-              <Route path="/env-file-formatter" element={<EnvFileFormatter />} />
               <Route path="/markdown-table-generator" element={<MarkdownTableGenerator />} />
                             <Route path="/ascii-table-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/curl-to-fetch" element={<CurlToFetch />} />
               <Route path="/http-request-builder" element={<HttpRequestBuilder />} />
               <Route path="/unicode-inspector" element={<UnicodeInspector />} />
               <Route path="/ip-address-inspector" element={<IpAddressLookup />} />

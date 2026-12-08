@@ -6,10 +6,10 @@ export class InvalidTextInput extends Error {}
 
 interface TransformLabels { working: string; done: string; failed: string }
 
-/** Runs a pure, synchronous text transform with the shared progress, cancel and error contract. */
+/** Runs a pure text transform (sync or async) with the shared progress, cancel and error contract. */
 export async function runTextTransform(
   input: string,
-  transform: (input: string) => string,
+  transform: (input: string) => string | Promise<string>,
   ctx: EngineContext,
   labels: TransformLabels,
 ): Promise<EngineResult<string>> {
@@ -18,7 +18,7 @@ export async function runTextTransform(
     ctx.onProgress(25, labels.working);
     let output: string;
     try {
-      output = transform(input);
+      output = await transform(input);
     } catch (error) {
       if (error instanceof InvalidTextInput) return { ok: false, error: { code: "invalid_input", message: error.message } };
       throw error;

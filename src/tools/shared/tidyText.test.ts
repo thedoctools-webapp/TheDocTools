@@ -136,3 +136,18 @@ describe("sql minifier", () => {
     expect(() => std("SELECT 1 /* open")).toThrow(/never closed/);
   });
 });
+
+describe("lossless json re-spacing", () => {
+  it("copies numbers, strings and repeated keys exactly", async () => {
+    const { reprintJson } = await import("./jsonText");
+    const source = '{ "id": 12345678901234567890, "price": 1.0, "e": 1E3, "s": "a  \\" , : { } [ ]\\u00e9", "s": [ ], "o": { }, "l": [true, null] }';
+    expect(reprintJson(source, 0)).toBe('{"id":12345678901234567890,"price":1.0,"e":1E3,"s":"a  \\" , : { } [ ]\\u00e9","s":[],"o":{},"l":[true,null]}');
+    expect(reprintJson('{"a":[1,{"b":"x y"}],"n":9007199254740993}', 2)).toBe('{\n  "a": [\n    1,\n    {\n      "b": "x y"\n    }\n  ],\n  "n": 9007199254740993\n}');
+  });
+  it("matches the usual layout for ordinary JSON", async () => {
+    const { reprintJson } = await import("./jsonText");
+    const value = { a: [1, 2, { b: "x", c: [] }], d: {}, e: "t", f: null };
+    expect(reprintJson(JSON.stringify(value), 2)).toBe(JSON.stringify(value, null, 2));
+    expect(reprintJson(JSON.stringify(value, null, 4), 0)).toBe(JSON.stringify(value));
+  });
+});

@@ -7,6 +7,7 @@ import HowToUseSection from "@/components/HowToUseSection";
 import CodeEditor from "@/components/CodeEditor";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { reprintJson } from "@/tools/shared/jsonText";
 import { toast } from "sonner";
 
 interface TreeNode {
@@ -89,8 +90,9 @@ const JsonFormatter = () => {
 
   const formatted = useMemo(() => {
     if (!parsed.data) return "";
-    return JSON.stringify(parsed.data, null, indent);
-  }, [parsed.data, indent]);
+    // Copy values exactly as written: re-serialising would round large numbers.
+    return reprintJson(input, indent);
+  }, [parsed.data, indent, input]);
 
   // Live mode auto-format
   const effectiveOutput = liveMode ? formatted : output;
@@ -115,9 +117,9 @@ const JsonFormatter = () => {
 
   const handleMinify = useCallback(() => {
     if (!parsed.data) { toast.error("Invalid JSON."); return; }
-    setOutput(JSON.stringify(parsed.data));
+    setOutput(reprintJson(input, 0));
     toast.success("JSON minified!");
-  }, [parsed]);
+  }, [parsed, input]);
 
   const stats = useMemo(() => {
     if (!parsed.data) return null;
