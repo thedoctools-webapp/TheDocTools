@@ -1,5 +1,8 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
+import { secureRandomIndices } from "../shared/secureRandom";
+
+export { secureRandomIndices };
 
 export type PasswordMode = "random" | "passphrase" | "bulk";
 export interface PasswordOptions {
@@ -32,30 +35,6 @@ const CHARACTER_GROUPS = {
   numbers: "0123456789",
   symbols: "!@#$%^&*()_+-=[]{}|;:,.<>?",
 } as const;
-
-/** Select random indexes without modulo bias, including injectable randomness for tests. */
-export function secureRandomIndices(
-  count: number,
-  upperBound: number,
-  source: Pick<Crypto, "getRandomValues"> = globalThis.crypto,
-): number[] {
-  if (!Number.isSafeInteger(count) || count < 0) throw new Error("Invalid random count.");
-  if (!Number.isSafeInteger(upperBound) || upperBound < 1 || upperBound > 0x1_0000_0000) throw new Error("Invalid random range.");
-
-  const results: number[] = [];
-  const range = 0x1_0000_0000;
-  const limit = Math.floor(range / upperBound) * upperBound;
-  while (results.length < count) {
-    const remaining = count - results.length;
-    const samples = new Uint32Array(Math.min(8192, Math.max(16, remaining * 2)));
-    source.getRandomValues(samples);
-    for (const sample of samples) {
-      if (sample < limit) results.push(sample % upperBound);
-      if (results.length === count) break;
-    }
-  }
-  return results;
-}
 
 function shuffleCharacters(chars: string[], source: Pick<Crypto, "getRandomValues">): string[] {
   const values = [...chars];

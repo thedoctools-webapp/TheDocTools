@@ -19,13 +19,12 @@
 - Text-only utilities use a shared `src/tools/text/TextToolShell` with lazy pure engines and support for option controls | keep developer/data/text tools consistent without involving file processing.
 - Live text-analysis utilities use a pure shared statistics helper and expose current counts beside their input | preserve immediate feedback while keeping counts easy to test.
 - Option-driven generators may provide custom controls, result rendering and in-memory recent outputs through `TextToolShell` | preserve shared privacy, download, accessibility and route behavior without forcing text-entry UI.
-- Secure random generation uses Web Crypto with rejection sampling, never biased modulo selection | unbiased randomness is required for password and token quality.
+- Random picks in tools go through `src/tools/shared/secureRandom` (Web Crypto with rejection sampling; never modulo of raw values or Math.random) | unbiased randomness is required for password, token and draw quality.
 - JSON-to-CSV/XML/YAML engines share a pure local converter module; CSV output uses the formula-safe shared CSV encoder | structured-data exports must preserve values and avoid spreadsheet formula injection.
 - JSON-to-Base64 encodes UTF-8 bytes locally and states that Base64 is not encryption | preserve Unicode text while preventing encoding from being mistaken for confidentiality.
 - URL encoder and decoder routes share a pure local URL-component codec while retaining separate registry entries | keep paired tools consistent without losing their individual search URLs.
 - String escape and unescape routes share a pure local codec with explicit malformed-escape errors | keep round trips consistent and avoid silently corrupting pasted text.
 - Unicode escape and unescape routes share a local code-point-aware codec and reject malformed or out-of-range escapes | preserve emoji and avoid invalid Unicode output.
-- Simple text normalization tools use pure local engines with fixed-input tests and the shared text shell | keep behavior deterministic and privacy-preserving.
 - Simple text normalization tools use pure local engines with fixed-input tests and the shared text shell | keep behavior deterministic and privacy-preserving.
 - Base64 and HTML entity encoder/decoder routes share pure local codecs (`shared/base64Codec`, `shared/htmlEntityCodec`); decoding never renders markup and rejects non-UTF-8 Base64 | avoids script execution from pasted HTML and garbled binary output.
 - Simple string-to-string engines use `src/tools/shared/textTransform.runTextTransform` and throw `InvalidTextInput` for user-fixable input | one progress, cancel and error contract without per-tool boilerplate.

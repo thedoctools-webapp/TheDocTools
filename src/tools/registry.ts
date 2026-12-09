@@ -169,6 +169,9 @@ import reverseWords from "./reverse-words/tool.config";
 import xorEncrypt from "./xor-encrypt/tool.config";
 import hmacGenerator from "./hmac-generator/tool.config";
 import jwtExpiryChecker from "./jwt-expiry-checker/tool.config";
+import checksumValidator from "./checksum-validator/tool.config";
+import randomStringGenerator from "./random-string-generator/tool.config";
+import randomNumberGenerator from "./random-number-generator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -271,6 +274,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: xorEncrypt, load: () => import("./xor-encrypt/Tool") },
   { config: hmacGenerator, load: () => import("./hmac-generator/Tool") },
   { config: jwtExpiryChecker, load: () => import("./jwt-expiry-checker/Tool") },
+  { config: checksumValidator, load: () => import("./checksum-validator/Tool") },
+  { config: randomStringGenerator, load: () => import("./random-string-generator/Tool") },
+  { config: randomNumberGenerator, load: () => import("./random-number-generator/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

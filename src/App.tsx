@@ -199,7 +199,6 @@ const UserAgentParser = lazy(() => import("./pages/developer/UserAgentParser"));
 const HttpHeaderParser = lazy(() => import("./pages/developer/HttpHeaderParser"));
 const ColorCodeConverter = lazy(() => import("./pages/developer/ColorCodeConverter"));
 const LoremIpsumGenerator = lazy(() => import("./pages/developer/LoremIpsumGenerator"));
-const RandomStringGenerator = lazy(() => import("./pages/developer/RandomStringGenerator"));
 // New Developer Tools
 const HttpStatusLookup = lazy(() => import("./pages/developer/HttpStatusLookup"));
 const MimeTypeFinder = lazy(() => import("./pages/developer/MimeTypeFinder"));
@@ -219,7 +218,6 @@ const TextColumnFormatter = lazy(() => import("./pages/text/TextColumnFormatter"
 const TextWrap = lazy(() => import("./pages/text/TextWrap"));
 const TextEncodingDetector = lazy(() => import("./pages/text/TextEncodingDetector"));
 // Security Tools
-const ChecksumValidator = lazy(() => import("./pages/security/ChecksumValidator"));
 const FileIntegrityChecker = lazy(() => import("./pages/security/FileIntegrityChecker"));
 // Design Tools
 const SvgPathEditor = lazy(() => import("./pages/design/SvgPathEditor"));
@@ -253,7 +251,6 @@ const ColorAccessibilityChecker = lazy(() => import("./pages/playground/ColorAcc
 // Productivity Tools
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
-const RandomNumberGenerator = lazy(() => import("./pages/productivity/RandomNumberGenerator"));
 const RandomColorGenerator = lazy(() => import("./pages/productivity/RandomColorGenerator"));
 const RandomPasswordList = lazy(() => import("./pages/productivity/RandomPasswordList"));
 const UnitConverter = lazy(() => import("./pages/productivity/UnitConverter"));
@@ -661,11 +658,9 @@ const App = () => (
               <Route path="/http-header-parser" element={<HttpHeaderParser />} />
               <Route path="/color-code-converter" element={<ColorCodeConverter />} />
               <Route path="/lorem-ipsum-generator" element={<LoremIpsumGenerator />} />
-              <Route path="/random-string-generator" element={<RandomStringGenerator />} />
               {/* Productivity Tools */}
               <Route path="/qr-code-generator" element={<QrCodeGenerator />} />
               <Route path="/barcode-generator" element={<BarcodeGenerator />} />
-              <Route path="/random-number-generator" element={<RandomNumberGenerator />} />
                             <Route path="/random-name-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/random-color-generator" element={<RandomColorGenerator />} />
               <Route path="/random-password-list" element={<RandomPasswordList />} />
@@ -712,7 +707,6 @@ const App = () => (
               <Route path="/text-wrap" element={<TextWrap />} />
               <Route path="/text-encoding-detector" element={<TextEncodingDetector />} />
               {/* Security */}
-              <Route path="/checksum-validator" element={<ChecksumValidator />} />
               <Route path="/file-integrity-checker" element={<FileIntegrityChecker />} />
               {/* Developer */}
               <Route path="/http-status-lookup" element={<HttpStatusLookup />} />

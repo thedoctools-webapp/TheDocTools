@@ -86,21 +86,6 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       },
     },
     {
-      name: "Random Number Generator", description: "Generate random numbers within a range", href: "/random-number-generator", category: "Generators",
-      inputs: [
-        { key: "min", label: "Min", type: "number", defaultValue: 1 },
-        { key: "max", label: "Max", type: "number", defaultValue: 100 },
-        { key: "count", label: "Count", type: "number", defaultValue: 5, min: 1, max: 100 },
-      ],
-      processLabel: "Generate", outputType: "text",
-      process: (inp) => {
-        const min = Number(inp.min) || 0;
-        const max = Number(inp.max) || 100;
-        const count = Math.min(Number(inp.count) || 1, 100);
-        return Array.from({ length: count }, () => Math.floor(Math.random() * (max - min + 1)) + min).join("\n");
-      },
-    },
-    {
       name: "Random Name Generator", description: "Generate random full names", href: "/random-name-generator", category: "Generators",
       inputs: [{ key: "count", label: "Count", type: "number", defaultValue: 5, min: 1, max: 50 }],
       processLabel: "Generate Names", outputType: "text",

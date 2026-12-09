@@ -3,7 +3,7 @@ import { throwIfAborted } from "../types";
 
 export type Md5Options = Record<string, never>;
 
-function md5(input: string): string {
+export function md5(input: string): string {
   const utf8 = new TextEncoder().encode(input);
   const words: number[] = [];
   for (let i = 0; i < utf8.length * 8; i += 8) words[i >> 5] = (words[i >> 5] ?? 0) | (utf8[i / 8] << (i % 32));
