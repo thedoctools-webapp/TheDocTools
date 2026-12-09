@@ -6,6 +6,7 @@ import FAQSection from "@/components/FAQSection";
 import HowToUseSection from "@/components/HowToUseSection";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { dayOfYear, isoWeek } from "@/tools/shared/zoneTime";
 
 const UnixTimeConverter = () => {
   const [now, setNow] = useState(Date.now());
@@ -22,8 +23,8 @@ const UnixTimeConverter = () => {
     { label: "ISO 8601", value: d.toISOString() },
     { label: "UTC", value: d.toUTCString() },
     { label: "Local", value: d.toLocaleString() },
-    { label: "Day of Year", value: Math.floor((now - new Date(d.getFullYear(), 0, 0).getTime()) / 86400000) },
-    { label: "Week of Year", value: Math.ceil(((now - new Date(d.getFullYear(), 0, 1).getTime()) / 86400000 + 1) / 7) },
+    { label: "Day of year (local date)", value: dayOfYear(d.getFullYear(), d.getMonth() + 1, d.getDate()) },
+    { label: "ISO week (local date)", value: isoWeek(d.getFullYear(), d.getMonth() + 1, d.getDate()) },
   ];
 
   return (

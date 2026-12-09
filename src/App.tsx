@@ -248,7 +248,6 @@ const AreaConverter = lazy(() => import("./pages/productivity/AreaConverter"));
 const SpeedConverter = lazy(() => import("./pages/productivity/SpeedConverter"));
 const TimeConverter = lazy(() => import("./pages/productivity/TimeConverter"));
 const DataStorageConverter = lazy(() => import("./pages/productivity/DataStorageConverter"));
-const CurrencyConverter = lazy(() => import("./pages/productivity/CurrencyConverter"));
 const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificCalculator"));
 const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
 const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
@@ -256,7 +255,6 @@ const BorderRadiusGenerator = lazy(() => import("./pages/productivity/BorderRadi
 const MarkdownToHtml = lazy(() => import("./pages/productivity/MarkdownToHtml"));
 const HtmlToMarkdown = lazy(() => import("./pages/productivity/HtmlToMarkdown"));
 const EmojiPicker = lazy(() => import("./pages/productivity/EmojiPicker"));
-const TimeZoneConverter = lazy(() => import("./pages/productivity/TimeZoneConverter"));
 const ColorPaletteGenerator = lazy(() => import("./pages/productivity/ColorPaletteGenerator"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -416,7 +414,6 @@ const RobotsTxtTester = lazy(() => import("./pages/seo/RobotsTxtTester"));
 const HtmlSitemapGenerator = lazy(() => import("./pages/seo/HtmlSitemapGenerator"));
 const CssAnalyzer = lazy(() => import("./pages/seo/CssAnalyzer"));
 const JsDependencyAnalyzer = lazy(() => import("./pages/seo/JsDependencyAnalyzer"));
-const PageSpeedEstimator = lazy(() => import("./pages/seo/PageSpeedEstimator"));
 const JsonToTable = lazy(() => import("./pages/data/JsonToTable"));
 const XmlToCsv = lazy(() => import("./pages/data/XmlToCsv"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
@@ -639,7 +636,6 @@ const App = () => (
               <Route path="/speed-converter" element={<SpeedConverter />} />
               <Route path="/time-converter" element={<TimeConverter />} />
               <Route path="/data-storage-converter" element={<DataStorageConverter />} />
-              <Route path="/currency-converter" element={<CurrencyConverter />} />
               <Route path="/scientific-calculator" element={<ScientificCalculator />} />
               <Route path="/gradient-generator" element={<GradientGenerator />} />
               <Route path="/css-shadow-generator" element={<CssShadowGenerator />} />
@@ -647,7 +643,6 @@ const App = () => (
               <Route path="/markdown-to-html" element={<MarkdownToHtml />} />
               <Route path="/html-to-markdown" element={<HtmlToMarkdown />} />
               <Route path="/emoji-picker" element={<EmojiPicker />} />
-              <Route path="/time-zone-converter" element={<TimeZoneConverter />} />
               <Route path="/color-palette-generator" element={<ColorPaletteGenerator />} />
               {/* New Image Effects */}
                             <Route path="/image-to-ascii" element={<Navigate to="/tools" replace />} />
@@ -696,7 +691,6 @@ const App = () => (
               <Route path="/html-sitemap-generator" element={<HtmlSitemapGenerator />} />
               <Route path="/css-analyzer" element={<CssAnalyzer />} />
               <Route path="/js-dependency-analyzer" element={<JsDependencyAnalyzer />} />
-              <Route path="/page-speed-estimator" element={<PageSpeedEstimator />} />
               <Route path="/json-to-table" element={<JsonToTable />} />
               <Route path="/xml-to-csv" element={<XmlToCsv />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />

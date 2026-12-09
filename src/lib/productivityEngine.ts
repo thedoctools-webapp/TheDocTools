@@ -31,13 +31,29 @@ export interface ToolConfig {
 
 // ── Conversion data ──
 const lengthUnits: Record<string, number> = { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144, mi: 1609.344 };
-const weightUnits: Record<string, number> = { mg: 0.001, g: 1, kg: 1000, oz: 28.3495, lb: 453.592, ton: 907185 };
-const areaUnits: Record<string, number> = { "mm²": 1e-6, "cm²": 1e-4, "m²": 1, "km²": 1e6, "in²": 6.4516e-4, "ft²": 0.092903, acre: 4046.86, ha: 10000 };
-const speedUnits: Record<string, number> = { "m/s": 1, "km/h": 0.277778, mph: 0.44704, knot: 0.514444, "ft/s": 0.3048 };
+// Exact definitions (international pound = 453.59237 g), so 1 lb no longer shows as 453.592 g.
+const weightUnits: Record<string, number> = { mg: 0.001, g: 1, kg: 1000, tonne: 1e6, oz: 28.349523125, lb: 453.59237, ton: 907184.74 };
+const areaUnits: Record<string, number> = { "mm²": 1e-6, "cm²": 1e-4, "m²": 1, "km²": 1e6, "in²": 6.4516e-4, "ft²": 0.09290304, acre: 4046.8564224, ha: 10000 };
+const speedUnits: Record<string, number> = { "m/s": 1, "km/h": 1 / 3.6, mph: 0.44704, knot: 1852 / 3600, "ft/s": 0.3048 };
 const timeUnits: Record<string, number> = { ms: 0.001, s: 1, min: 60, hr: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 };
-const dataUnits: Record<string, number> = { B: 1, KB: 1024, MB: 1048576, GB: 1073741824, TB: 1099511627776 };
+// KB, MB, GB, TB are the decimal units (thousands); KiB, MiB, GiB, TiB are the 1,024-based ones. The old table called 1,024 bytes a KB.
+const dataUnits: Record<string, number> = { B: 1, KB: 1e3, MB: 1e6, GB: 1e9, TB: 1e12, KiB: 1024, MiB: 1048576, GiB: 1073741824, TiB: 1099511627776 };
 
-function convertUnits(value: number, from: string, to: string, units: Record<string, number>): string {
+/** Assumptions a unit name hides; printed under any result that uses the unit. */
+const UNIT_NOTES: Record<string, string> = {
+  month: "A month is counted as 30 days.",
+  year: "A year is counted as 365 days.",
+  ton: "ton is the US short ton (2,000 lb). Use tonne for 1,000 kg.",
+  KB: "KB, MB, GB and TB count in thousands. Use KiB, MiB, GiB or TiB for steps of 1,024.",
+};
+UNIT_NOTES.MB = UNIT_NOTES.GB = UNIT_NOTES.TB = UNIT_NOTES.KB;
+
+export function unitNote(from: string, to: string): string {
+  const notes = [...new Set([UNIT_NOTES[from], UNIT_NOTES[to]].filter(Boolean))];
+  return notes.length ? `\n\n${notes.join(" ")}` : "";
+}
+
+export function convertUnits(value: number, from: string, to: string, units: Record<string, number>): string {
   if (!units[from] || !units[to]) return "Invalid unit";
   const base = value * units[from];
   return (base / units[to]).toLocaleString(undefined, { maximumFractionDigits: 10 });
@@ -135,20 +151,20 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       process: (inp) => {
         const maps: Record<string, Record<string, number>> = { length: lengthUnits, weight: weightUnits, area: areaUnits, speed: speedUnits, time: timeUnits, data: dataUnits };
         const units = maps[inp.category] || lengthUnits;
-        return `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, units)} ${inp.to}`;
+        return `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, units)} ${inp.to}${unitNote(inp.from, inp.to)}`;
       },
     },
     {
       name: "Length Converter", description: "Convert between length units", href: "/length-converter", category: "Converters",
       inputs: converterInputs(lengthUnits, "m", "ft"),
       processLabel: "Convert", outputType: "text",
-      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, lengthUnits)} ${inp.to}`,
+      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, lengthUnits)} ${inp.to}${unitNote(inp.from, inp.to)}`,
     },
     {
       name: "Weight Converter", description: "Convert between weight units", href: "/weight-converter", category: "Converters",
       inputs: converterInputs(weightUnits, "kg", "lb"),
       processLabel: "Convert", outputType: "text",
-      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, weightUnits)} ${inp.to}`,
+      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, weightUnits)} ${inp.to}${unitNote(inp.from, inp.to)}`,
     },
     {
       name: "Temperature Converter", description: "Convert between Celsius, Fahrenheit, and Kelvin", href: "/temperature-converter", category: "Converters",
@@ -175,40 +191,25 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       name: "Area Converter", description: "Convert between area units", href: "/area-converter", category: "Converters",
       inputs: converterInputs(areaUnits, "m²", "ft²"),
       processLabel: "Convert", outputType: "text",
-      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, areaUnits)} ${inp.to}`,
+      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, areaUnits)} ${inp.to}${unitNote(inp.from, inp.to)}`,
     },
     {
       name: "Speed Converter", description: "Convert between speed units", href: "/speed-converter", category: "Converters",
       inputs: converterInputs(speedUnits, "km/h", "mph"),
       processLabel: "Convert", outputType: "text",
-      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, speedUnits)} ${inp.to}`,
+      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, speedUnits)} ${inp.to}${unitNote(inp.from, inp.to)}`,
     },
     {
       name: "Time Converter", description: "Convert between time units", href: "/time-converter", category: "Converters",
       inputs: converterInputs(timeUnits, "hr", "min"),
       processLabel: "Convert", outputType: "text",
-      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, timeUnits)} ${inp.to}`,
+      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, timeUnits)} ${inp.to}${unitNote(inp.from, inp.to)}`,
     },
     {
       name: "Data Storage Converter", description: "Convert between data storage units", href: "/data-storage-converter", category: "Converters",
       inputs: converterInputs(dataUnits, "MB", "GB"),
       processLabel: "Convert", outputType: "text",
-      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, dataUnits)} ${inp.to}`,
-    },
-    {
-      name: "Currency Converter", description: "Convert between currencies (demo rates)", href: "/currency-converter", category: "Converters",
-      inputs: [
-        { key: "value", label: "Amount", type: "number", defaultValue: 100 },
-        { key: "from", label: "From", type: "select", options: [{ label: "USD", value: "USD" }, { label: "EUR", value: "EUR" }, { label: "GBP", value: "GBP" }, { label: "JPY", value: "JPY" }, { label: "INR", value: "INR" }, { label: "CAD", value: "CAD" }, { label: "AUD", value: "AUD" }], defaultValue: "USD" },
-        { key: "to", label: "To", type: "select", options: [{ label: "USD", value: "USD" }, { label: "EUR", value: "EUR" }, { label: "GBP", value: "GBP" }, { label: "JPY", value: "JPY" }, { label: "INR", value: "INR" }, { label: "CAD", value: "CAD" }, { label: "AUD", value: "AUD" }], defaultValue: "EUR" },
-      ],
-      processLabel: "Convert", outputType: "text",
-      process: (inp) => {
-        const rates: Record<string, number> = { USD: 1, EUR: 0.92, GBP: 0.79, JPY: 149.5, INR: 83.1, CAD: 1.36, AUD: 1.53 };
-        const usd = Number(inp.value) / (rates[inp.from] || 1);
-        const result = usd * (rates[inp.to] || 1);
-        return `${inp.value} ${inp.from} = ${result.toFixed(2)} ${inp.to}\n\n(Demo rates for illustration)`;
-      },
+      process: (inp) => `${inp.value} ${inp.from} = ${convertUnits(Number(inp.value), inp.from, inp.to, dataUnits)} ${inp.to}${unitNote(inp.from, inp.to)}`,
     },
     // ── CALCULATORS ──
     {
@@ -322,34 +323,6 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
         const filtered = search ? emojis.filter(e => e.n.includes(search)) : emojis;
         const items = filtered.map(e => `<button onclick="navigator.clipboard.writeText('${e.e}')" class="text-3xl p-2 hover:bg-accent rounded cursor-pointer" title="${e.n}">${e.e}</button>`).join("");
         return { html: `<div class="grid grid-cols-6 sm:grid-cols-8 gap-1">${items || "No emojis found"}</div><p class="text-xs text-muted-foreground mt-2">Click any emoji to copy</p>` };
-      },
-    },
-    {
-      name: "Time Zone Converter", description: "Convert time between time zones", href: "/time-zone-converter", category: "Misc Utilities",
-      inputs: [
-        { key: "time", label: "Time (HH:MM)", type: "text", placeholder: "14:30", defaultValue: "12:00" },
-        { key: "from", label: "From", type: "select", options: [
-          { label: "UTC", value: "UTC" }, { label: "EST (UTC-5)", value: "-5" }, { label: "CST (UTC-6)", value: "-6" },
-          { label: "MST (UTC-7)", value: "-7" }, { label: "PST (UTC-8)", value: "-8" }, { label: "IST (UTC+5:30)", value: "5.5" },
-          { label: "CET (UTC+1)", value: "1" }, { label: "JST (UTC+9)", value: "9" }, { label: "AEST (UTC+10)", value: "10" },
-        ], defaultValue: "UTC" },
-        { key: "to", label: "To", type: "select", options: [
-          { label: "UTC", value: "UTC" }, { label: "EST (UTC-5)", value: "-5" }, { label: "CST (UTC-6)", value: "-6" },
-          { label: "MST (UTC-7)", value: "-7" }, { label: "PST (UTC-8)", value: "-8" }, { label: "IST (UTC+5:30)", value: "5.5" },
-          { label: "CET (UTC+1)", value: "1" }, { label: "JST (UTC+9)", value: "9" }, { label: "AEST (UTC+10)", value: "10" },
-        ], defaultValue: "-5" },
-      ],
-      processLabel: "Convert", outputType: "text",
-      process: (inp) => {
-        const [h, m] = (inp.time || "12:00").split(":").map(Number);
-        const fromOffset = inp.from === "UTC" ? 0 : parseFloat(inp.from);
-        const toOffset = inp.to === "UTC" ? 0 : parseFloat(inp.to);
-        const utcMinutes = h * 60 + m - fromOffset * 60;
-        const targetMinutes = utcMinutes + toOffset * 60;
-        const normalizedMinutes = ((targetMinutes % 1440) + 1440) % 1440;
-        const rh = Math.floor(normalizedMinutes / 60);
-        const rm = Math.round(normalizedMinutes % 60);
-        return `${inp.time} (UTC${fromOffset >= 0 ? "+" : ""}${fromOffset}) = ${String(rh).padStart(2, "0")}:${String(rm).padStart(2, "0")} (UTC${toOffset >= 0 ? "+" : ""}${toOffset})`;
       },
     },
     {

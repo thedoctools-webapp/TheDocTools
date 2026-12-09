@@ -201,6 +201,9 @@ import logFileFormatter from "./log-file-formatter/tool.config";
 import cronExpressionParser from "./cron-expression-parser/tool.config";
 import cssUnitConverter from "./css-unit-converter/tool.config";
 import timestampConverter from "./timestamp-converter/tool.config";
+import currencyConverter from "./currency-converter/tool.config";
+import timeZoneConverter from "./time-zone-converter/tool.config";
+import pageSpeedEstimator from "./page-speed-estimator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -335,6 +338,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: cronExpressionParser, load: () => import("./cron-expression-parser/Tool") },
   { config: cssUnitConverter, load: () => import("./css-unit-converter/Tool") },
   { config: timestampConverter, load: () => import("./timestamp-converter/Tool") },
+  { config: currencyConverter, load: () => import("./currency-converter/Tool") },
+  { config: timeZoneConverter, load: () => import("./time-zone-converter/Tool") },
+  { config: pageSpeedEstimator, load: () => import("./page-speed-estimator/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

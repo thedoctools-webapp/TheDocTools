@@ -342,7 +342,7 @@ export const categories: ToolCategory[] = [
       { title: "Speed Converter", description: "Convert between speed units", icon: Repeat, colorClass: "bg-role-dev", href: "/speed-converter", tags: ["speed", "convert", "mph", "kmh"], isNew: true },
       { title: "Time Converter", description: "Convert between time units", icon: Clock, colorClass: "bg-role-dev", href: "/time-converter", tags: ["time", "convert", "hours", "minutes"], isNew: true },
       { title: "Data Storage Converter", description: "Convert B, KB, MB, GB, TB", icon: Repeat, colorClass: "bg-role-dev", href: "/data-storage-converter", tags: ["data", "storage", "bytes", "convert"], isNew: true },
-      { title: "Currency Converter", description: "Convert between currencies", icon: Repeat, colorClass: "bg-role-dev", href: "/currency-converter", tags: ["currency", "convert", "usd", "eur"], isNew: true },
+      { title: "Currency Converter", description: "Convert with the exchange rate you enter", icon: Repeat, colorClass: "bg-role-dev", href: "/currency-converter", tags: ["currency", "convert", "usd", "eur"], isNew: true },
     ],
   },
   {
@@ -383,7 +383,7 @@ export const categories: ToolCategory[] = [
       { title: "Markdown to HTML", description: "Convert Markdown to HTML", icon: Code, colorClass: "bg-role-productivity", href: "/markdown-to-html", tags: ["markdown", "html", "convert"], isNew: true },
       { title: "HTML to Markdown", description: "Convert HTML to Markdown", icon: Code, colorClass: "bg-role-productivity", href: "/html-to-markdown", tags: ["html", "markdown", "convert"], isNew: true },
       { title: "Emoji Picker", description: "Browse and copy emojis", icon: Zap, colorClass: "bg-role-productivity", href: "/emoji-picker", tags: ["emoji", "copy", "browse"], isNew: true },
-      { title: "Time Zone Converter", description: "Convert time between zones", icon: Clock, colorClass: "bg-role-productivity", href: "/time-zone-converter", tags: ["timezone", "convert", "time", "zone"], isNew: true },
+      { title: "Time Zone Converter", description: "Convert a date and time between zones, with daylight saving", icon: Clock, colorClass: "bg-role-productivity", href: "/time-zone-converter", tags: ["timezone", "convert", "time", "zone"], isNew: true },
       { title: "UUID Validator", description: "Validate UUID format and version", icon: Hash, colorClass: "bg-role-productivity", href: "/uuid-validator", tags: ["uuid", "validate", "format"], isNew: true },
     ],
   },
@@ -508,7 +508,7 @@ export const categories: ToolCategory[] = [
       { title: "HTML Sitemap Generator", description: "Generate HTML sitemap", icon: Globe, colorClass: "bg-role-productivity", href: "/html-sitemap-generator", tags: ["sitemap", "html", "seo"], isNew: true },
       { title: "CSS Analyzer", description: "Analyze CSS stats", icon: Code, colorClass: "bg-role-productivity", href: "/css-analyzer", tags: ["css", "analyze"], isNew: true },
       { title: "JS Dependency Analyzer", description: "Analyze JS imports", icon: Code, colorClass: "bg-role-productivity", href: "/js-dependency-analyzer", tags: ["javascript", "dependency"], isNew: true },
-      { title: "Page Speed Estimator", description: "Estimate page speed", icon: Zap, colorClass: "bg-role-productivity", href: "/page-speed-estimator", tags: ["speed", "performance"], isNew: true },
+      { title: "Page Weight Checker", description: "Count what a page of HTML loads", icon: Zap, colorClass: "bg-role-productivity", href: "/page-speed-estimator", tags: ["speed", "performance"], isNew: true },
     ],
   },
   {

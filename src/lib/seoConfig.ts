@@ -186,7 +186,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/speed-converter": { title: "Speed Converter – Convert Speed Units", description: "Convert between km/h, mph, m/s, knots. Free speed converter." },
   "/time-converter": { title: "Time Converter – Convert Time Units", description: "Convert between seconds, minutes, hours, days, weeks. Free time converter." },
   "/data-storage-converter": { title: "Data Storage Converter – B, KB, MB, GB, TB", description: "Convert between bytes, kilobytes, megabytes, gigabytes. Free data converter." },
-  "/currency-converter": { title: "Currency Converter – Convert Currencies", description: "Convert between major world currencies. Free currency converter with demo rates." },
+  "/currency-converter": { title: "Currency Converter | Convert With Your Own Rate", description: "Convert an amount between two currencies using the exchange rate you enter. Runs in your browser." },
   // Productivity Tools - Calculators
   "/percentage-calculator": { title: "Percentage Calculator – Calculate Percentages", description: "Calculate percentages, increases, decreases instantly. Free percentage calculator." },
   "/age-calculator": { title: "Age Calculator – Calculate Your Exact Age", description: "Calculate your exact age in years, months and days from date of birth." },

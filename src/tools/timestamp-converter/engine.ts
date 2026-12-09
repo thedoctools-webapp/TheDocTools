@@ -1,5 +1,6 @@
 import type { EngineContext, EngineResult } from "../types";
 import { InvalidTextInput, runTextTransform } from "../shared/textTransform";
+import { deviceTimeZone, formatOffset, formatWall, wallTimeIn, zoneOffsetMinutes } from "../shared/zoneTime";
 
 export type TimestampDirection = "toDate" | "toTimestamp";
 export type TimestampUnit = "seconds" | "milliseconds";
@@ -10,18 +11,11 @@ export const DEFAULT_TIMESTAMP_OPTIONS: TimestampOptions = { direction: "toDate"
 const MAX_MS = 8.64e15; // the largest time a browser date can hold
 const DATE = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?$/i;
 
-const deviceZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+const deviceZone = deviceTimeZone;
 
-/** "2023-11-15 03:13:20 UTC+05:00 (Asia/Karachi)". The offset is worked out here because browsers word it differently. */
+/** "2023-11-15 03:13:20 UTC+05:00 (Asia/Karachi)". */
 function inZone(date: Date, timeZone: string): string {
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(date);
-  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "00";
-  const wall = new Date(Date.UTC(Number(part("year")), Number(part("month")) - 1, Number(part("day")), Number(part("hour")), Number(part("minute")), Number(part("second"))));
-  wall.setUTCFullYear(Number(part("year")));
-  const offset = Math.round((wall.getTime() - Math.floor(date.getTime() / 1000) * 1000) / 60000);
-  const pad = (value: number) => String(value).padStart(2, "0");
-  const zone = `UTC${offset < 0 ? "-" : "+"}${pad(Math.floor(Math.abs(offset) / 60))}:${pad(Math.abs(offset) % 60)}`;
-  return `${part("year")}-${part("month")}-${part("day")} ${part("hour")}:${part("minute")}:${part("second")} ${zone} (${timeZone})`;
+  return `${formatWall(wallTimeIn(date, timeZone))} ${formatOffset(zoneOffsetMinutes(date, timeZone))} (${timeZone})`;
 }
 
 function describeDate(date: Date, timeZone: string): string[] {
