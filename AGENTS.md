@@ -19,7 +19,7 @@
 - Text-only utilities use a shared `src/tools/text/TextToolShell` with lazy pure engines and support for option controls | keep developer/data/text tools consistent without involving file processing.
 - Live text-analysis utilities use a pure shared statistics helper and expose current counts beside their input | preserve immediate feedback while keeping counts easy to test.
 - Option-driven generators may provide custom controls, result rendering and in-memory recent outputs through `TextToolShell` | preserve shared privacy, download, accessibility and route behavior without forcing text-entry UI.
-- Random picks in tools go through `src/tools/shared/secureRandom` (Web Crypto with rejection sampling; never modulo of raw values or Math.random) | unbiased randomness is required for password, token and draw quality.
+- Random picks in tools go through `src/tools/shared/secureRandom` (Web Crypto, rejection sampling; never modulo or Math.random) | unbiased passwords, tokens and draws.
 - JSON-to-CSV/XML/YAML engines share a pure local converter module; CSV output uses the formula-safe shared CSV encoder | structured-data exports must preserve values and avoid spreadsheet formula injection.
 - JSON-to-Base64 encodes UTF-8 bytes locally and states that Base64 is not encryption | preserve Unicode text while preventing encoding from being mistaken for confidentiality.
 - URL encoder and decoder routes share a pure local URL-component codec while retaining separate registry entries | keep paired tools consistent without losing their individual search URLs.
@@ -56,3 +56,4 @@
 - Two-way converters whose input can be read both ways (hex, binary) take an explicit direction option and never auto-detect; byte codecs live in `src/tools/shared/byteTextCodec` (UTF-8 in, fatal UTF-8 out) and Morse in `shared/morseCode`; unknown symbols raise `InvalidTextInput` rather than passing through; family tests in `shared/encodeText.test.ts` | guessing turns ordinary words like "cafe" into garbage and silent pass-through hides bad input.
 - Keyed tools (HMAC, XOR) take the key from the user in options and refuse an empty key; never ship a built-in key | a result made with a hidden fixed key is useless and misleading.
 - Any tool reading a JWT goes through `jwt-decoder/engine.readJwt` and never labels an unverified token valid | the browser cannot check the signature.
+- Password strength is rated only by `src/tools/shared/passwordStrength`; reports never echo the password | one honest estimate, no secrets in downloads.

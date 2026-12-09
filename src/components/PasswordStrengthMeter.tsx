@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { estimatePasswordStrength } from "@/tools/shared/passwordStrength";
 
 interface PasswordStrengthMeterProps {
   password: string;
@@ -6,15 +7,8 @@ interface PasswordStrengthMeterProps {
 
 const calcStrength = (pw: string) => {
   if (!pw) return { score: 0, label: "", entropy: 0 };
-  let poolSize = 0;
-  if (/[a-z]/.test(pw)) poolSize += 26;
-  if (/[A-Z]/.test(pw)) poolSize += 26;
-  if (/[0-9]/.test(pw)) poolSize += 10;
-  if (/[^a-zA-Z0-9]/.test(pw)) poolSize += 32;
-  const entropy = pw.length * Math.log2(poolSize || 1);
-  const score = entropy < 28 ? 1 : entropy < 36 ? 2 : entropy < 60 ? 3 : 4;
-  const labels = ["", "Weak", "Fair", "Strong", "Very Strong"];
-  return { score, label: labels[score], entropy: Math.round(entropy) };
+  const { score, level, bits } = estimatePasswordStrength(pw);
+  return { score, label: level, entropy: bits };
 };
 
 const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
@@ -33,7 +27,7 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
       </div>
       <div className="flex justify-between items-center">
         <span className={cn("text-xs font-medium", textColors[score])}>{label}</span>
-        <span className="text-[10px] font-mono text-muted-foreground">{entropy} bits entropy</span>
+        <span className="text-[10px] font-mono text-muted-foreground">about {entropy} bits</span>
       </div>
     </div>
   );

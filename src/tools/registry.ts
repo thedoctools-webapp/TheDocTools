@@ -172,6 +172,12 @@ import jwtExpiryChecker from "./jwt-expiry-checker/tool.config";
 import checksumValidator from "./checksum-validator/tool.config";
 import randomStringGenerator from "./random-string-generator/tool.config";
 import randomNumberGenerator from "./random-number-generator/tool.config";
+import saltGenerator from "./salt-generator/tool.config";
+import secureTokenGenerator from "./secure-token-generator/tool.config";
+import passwordStrengthAnalyzer from "./password-strength-analyzer/tool.config";
+import uuidValidator from "./uuid-validator/tool.config";
+import randomPasswordList from "./random-password-list/tool.config";
+import palindromeChecker from "./palindrome-checker/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -277,6 +283,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: checksumValidator, load: () => import("./checksum-validator/Tool") },
   { config: randomStringGenerator, load: () => import("./random-string-generator/Tool") },
   { config: randomNumberGenerator, load: () => import("./random-number-generator/Tool") },
+  { config: saltGenerator, load: () => import("./salt-generator/Tool") },
+  { config: secureTokenGenerator, load: () => import("./secure-token-generator/Tool") },
+  { config: passwordStrengthAnalyzer, load: () => import("./password-strength-analyzer/Tool") },
+  { config: uuidValidator, load: () => import("./uuid-validator/Tool") },
+  { config: randomPasswordList, load: () => import("./random-password-list/Tool") },
+  { config: palindromeChecker, load: () => import("./palindrome-checker/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

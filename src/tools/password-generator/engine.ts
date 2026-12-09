@@ -45,7 +45,7 @@ function shuffleCharacters(chars: string[], source: Pick<Crypto, "getRandomValue
   return values;
 }
 
-function generateRandomPassword(options: PasswordOptions, source: Pick<Crypto, "getRandomValues">): string {
+export function generateRandomPassword(options: PasswordOptions, source: Pick<Crypto, "getRandomValues">): string {
   const groups = [
     options.uppercase ? CHARACTER_GROUPS.uppercase : "",
     options.lowercase ? CHARACTER_GROUPS.lowercase : "",

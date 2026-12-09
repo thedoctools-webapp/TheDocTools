@@ -99,14 +99,13 @@ describe("Random Number Generator", () => {
 });
 
 describe("other places that make secrets", () => {
-  it("Random Password List and the PDF owner password use the secure, equal-chance picker", async () => {
-    const { getAllProductivityConfigs } = await import("@/lib/productivityEngine");
+  it("Random Password List and the PDF owner password never use Math.random", async () => {
+    const { generatePasswordList } = await import("../random-password-list/engine");
     const { randomOwnerPassword } = await import("../add-pdf-permissions/engine");
     const original = Math.random;
     Math.random = () => { throw new Error("Math.random must not be used for passwords"); };
     try {
-      const list = getAllProductivityConfigs().find((c) => c.href === "/random-password-list")!;
-      const out = String(list.process({ count: 3, length: 20 })).split("\n");
+      const out = generatePasswordList({ count: 3, length: 20 }).split("\n");
       expect(out).toHaveLength(3);
       for (const password of out) expect(password).toHaveLength(20);
       expect(randomOwnerPassword()).toMatch(/^[A-HJ-NP-Za-km-z2-9]{24}$/);

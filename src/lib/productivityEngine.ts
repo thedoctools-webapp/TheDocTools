@@ -108,20 +108,6 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       },
     },
     {
-      name: "Random Password List", description: "Generate a list of secure passwords", href: "/random-password-list", category: "Generators",
-      inputs: [
-        { key: "count", label: "Count", type: "number", defaultValue: 10, min: 1, max: 50 },
-        { key: "length", label: "Length", type: "number", defaultValue: 16, min: 4, max: 128 },
-      ],
-      processLabel: "Generate Passwords", outputType: "text",
-      process: (inp) => {
-        const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
-        const count = Math.min(Number(inp.count) || 10, 50);
-        const len = Math.min(Math.max(Number(inp.length) || 16, 4), 128);
-        return Array.from({ length: count }, () => secureRandomIndices(len, chars.length).map((pick) => chars[pick]).join("")).join("\n");
-      },
-    },
-    {
       name: "Random Date Generator", description: "Generate random dates within a range", href: "/random-date-generator", category: "Generators",
       inputs: [
         { key: "startYear", label: "Start Year", type: "number", defaultValue: 2000 },
@@ -594,19 +580,6 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
         const rh = Math.floor(normalizedMinutes / 60);
         const rm = Math.round(normalizedMinutes % 60);
         return `${inp.time} (UTC${fromOffset >= 0 ? "+" : ""}${fromOffset}) = ${String(rh).padStart(2, "0")}:${String(rm).padStart(2, "0")} (UTC${toOffset >= 0 ? "+" : ""}${toOffset})`;
-      },
-    },
-    {
-      name: "UUID Validator", description: "Validate UUID format and version", href: "/uuid-validator", category: "Misc Utilities",
-      inputs: [{ key: "uuid", label: "UUID", type: "text", placeholder: "550e8400-e29b-41d4-a716-446655440000" }],
-      processLabel: "Validate", outputType: "text",
-      process: (inp) => {
-        const uuid = (inp.uuid || "").trim();
-        const v4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-        const generic = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-        if (v4.test(uuid)) return `Valid UUID v4\n\nVersion: 4 (random)\nVariant: RFC 4122`;
-        if (generic.test(uuid)) return `Valid UUID\n\nVersion: ${uuid[14]}\nVariant: RFC 4122`;
-        return `Invalid UUID format\n\nExpected: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`;
       },
     },
     {

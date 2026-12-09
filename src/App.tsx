@@ -252,7 +252,6 @@ const ColorAccessibilityChecker = lazy(() => import("./pages/playground/ColorAcc
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
 const RandomColorGenerator = lazy(() => import("./pages/productivity/RandomColorGenerator"));
-const RandomPasswordList = lazy(() => import("./pages/productivity/RandomPasswordList"));
 const UnitConverter = lazy(() => import("./pages/productivity/UnitConverter"));
 const LengthConverter = lazy(() => import("./pages/productivity/LengthConverter"));
 const WeightConverter = lazy(() => import("./pages/productivity/WeightConverter"));
@@ -270,7 +269,6 @@ const MarkdownToHtml = lazy(() => import("./pages/productivity/MarkdownToHtml"))
 const HtmlToMarkdown = lazy(() => import("./pages/productivity/HtmlToMarkdown"));
 const EmojiPicker = lazy(() => import("./pages/productivity/EmojiPicker"));
 const TimeZoneConverter = lazy(() => import("./pages/productivity/TimeZoneConverter"));
-const UuidValidator = lazy(() => import("./pages/productivity/UuidValidator"));
 const ColorPaletteGenerator = lazy(() => import("./pages/productivity/ColorPaletteGenerator"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -432,9 +430,6 @@ const HtmlSitemapGenerator = lazy(() => import("./pages/seo/HtmlSitemapGenerator
 const CssAnalyzer = lazy(() => import("./pages/seo/CssAnalyzer"));
 const JsDependencyAnalyzer = lazy(() => import("./pages/seo/JsDependencyAnalyzer"));
 const PageSpeedEstimator = lazy(() => import("./pages/seo/PageSpeedEstimator"));
-const SaltGenerator = lazy(() => import("./pages/security/SaltGenerator"));
-const SecureTokenGenerator = lazy(() => import("./pages/security/SecureTokenGenerator"));
-const PasswordStrengthAnalyzer = lazy(() => import("./pages/security/PasswordStrengthAnalyzer"));
 const JsonToTable = lazy(() => import("./pages/data/JsonToTable"));
 const XmlToCsv = lazy(() => import("./pages/data/XmlToCsv"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
@@ -455,7 +450,6 @@ const IpAddressLookup = lazy(() => import("./pages/developer/IpAddressLookup"));
 const ReadingTimeCalculator = lazy(() => import("./pages/text/ReadingTimeCalculator"));
 const KeywordExtractor = lazy(() => import("./pages/text/KeywordExtractor"));
 const WordFrequencyAnalyzer = lazy(() => import("./pages/text/WordFrequencyAnalyzer"));
-const PalindromeChecker = lazy(() => import("./pages/text/PalindromeChecker"));
 const TextSimilarityChecker = lazy(() => import("./pages/text/TextSimilarityChecker"));
 const SentenceComplexity = lazy(() => import("./pages/text/SentenceComplexity"));
 const TextStatistics = lazy(() => import("./pages/text/TextStatistics"));
@@ -663,7 +657,6 @@ const App = () => (
               <Route path="/barcode-generator" element={<BarcodeGenerator />} />
                             <Route path="/random-name-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/random-color-generator" element={<RandomColorGenerator />} />
-              <Route path="/random-password-list" element={<RandomPasswordList />} />
                             <Route path="/random-date-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/unit-converter" element={<UnitConverter />} />
               <Route path="/length-converter" element={<LengthConverter />} />
@@ -682,7 +675,6 @@ const App = () => (
               <Route path="/html-to-markdown" element={<HtmlToMarkdown />} />
               <Route path="/emoji-picker" element={<EmojiPicker />} />
               <Route path="/time-zone-converter" element={<TimeZoneConverter />} />
-              <Route path="/uuid-validator" element={<UuidValidator />} />
               <Route path="/color-palette-generator" element={<ColorPaletteGenerator />} />
               {/* New Image Effects */}
                             <Route path="/image-to-ascii" element={<Navigate to="/tools" replace />} />
@@ -741,9 +733,6 @@ const App = () => (
               <Route path="/css-analyzer" element={<CssAnalyzer />} />
               <Route path="/js-dependency-analyzer" element={<JsDependencyAnalyzer />} />
               <Route path="/page-speed-estimator" element={<PageSpeedEstimator />} />
-              <Route path="/salt-generator" element={<SaltGenerator />} />
-              <Route path="/secure-token-generator" element={<SecureTokenGenerator />} />
-              <Route path="/password-strength-analyzer" element={<PasswordStrengthAnalyzer />} />
               <Route path="/json-to-table" element={<JsonToTable />} />
               <Route path="/xml-to-csv" element={<XmlToCsv />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
@@ -786,7 +775,6 @@ const App = () => (
               <Route path="/reading-time-calculator" element={<ReadingTimeCalculator />} />
               <Route path="/keyword-extractor" element={<KeywordExtractor />} />
               <Route path="/word-frequency-analyzer" element={<WordFrequencyAnalyzer />} />
-              <Route path="/palindrome-checker" element={<PalindromeChecker />} />
                             <Route path="/anagram-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/text-similarity-checker" element={<TextSimilarityChecker />} />
               <Route path="/sentence-complexity" element={<SentenceComplexity />} />
