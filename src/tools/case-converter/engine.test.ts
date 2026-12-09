@@ -10,6 +10,8 @@ describe("case-converter engine", () => {
     ["uppercase", "Hello 🌍" , "HELLO 🌍"],
     ["lowercase", "Hello WORLD", "hello world"],
     ["title", "hello world", "Hello World"],
+    ["title", "élan vital über", "Élan Vital Über"],
+    ["sentence", "élan. émile", "Élan. Émile"],
     ["sentence", "hello world. another line", "Hello world. Another line"],
     ["alternating", "a🌍bc", "a🌍bC"],
     ["inverse", "Hello 🌍", "hELLO 🌍"],

@@ -7,8 +7,8 @@ export function convertCase(input: string, mode: CaseMode): string {
   switch (mode) {
     case "uppercase": return input.toUpperCase();
     case "lowercase": return input.toLowerCase();
-    case "title": return input.replace(/\w\S*/gu, (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
-    case "sentence": return input.toLowerCase().replace(/(^\s*|[.!?]\s+)(\w)/gu, (_match, prefix: string, character: string) => prefix + character.toUpperCase());
+    case "title": return input.replace(/[\p{L}\p{N}_]\S*/gu, (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
+    case "sentence": return input.toLowerCase().replace(/(^\s*|[.!?]\s+)([\p{L}\p{N}_])/gu, (_match, prefix: string, character: string) => prefix + character.toUpperCase());
     case "alternating": return Array.from(input, (character, index) => index % 2 === 0 ? character.toLowerCase() : character.toUpperCase()).join("");
     case "inverse": return Array.from(input, (character) => character === character.toUpperCase() ? character.toLowerCase() : character.toUpperCase()).join("");
   }

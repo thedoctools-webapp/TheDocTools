@@ -178,6 +178,12 @@ import passwordStrengthAnalyzer from "./password-strength-analyzer/tool.config";
 import uuidValidator from "./uuid-validator/tool.config";
 import randomPasswordList from "./random-password-list/tool.config";
 import palindromeChecker from "./palindrome-checker/tool.config";
+import removePunctuation from "./remove-punctuation/tool.config";
+import textPrefixSuffix from "./text-prefix-suffix/tool.config";
+import textWrap from "./text-wrap/tool.config";
+import textToSlug from "./text-to-slug/tool.config";
+import textColumnFormatter from "./text-column-formatter/tool.config";
+import titleCaseConverter from "./title-case-converter/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -289,6 +295,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: uuidValidator, load: () => import("./uuid-validator/Tool") },
   { config: randomPasswordList, load: () => import("./random-password-list/Tool") },
   { config: palindromeChecker, load: () => import("./palindrome-checker/Tool") },
+  { config: removePunctuation, load: () => import("./remove-punctuation/Tool") },
+  { config: textPrefixSuffix, load: () => import("./text-prefix-suffix/Tool") },
+  { config: textWrap, load: () => import("./text-wrap/Tool") },
+  { config: textToSlug, load: () => import("./text-to-slug/Tool") },
+  { config: textColumnFormatter, load: () => import("./text-column-formatter/Tool") },
+  { config: titleCaseConverter, load: () => import("./title-case-converter/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

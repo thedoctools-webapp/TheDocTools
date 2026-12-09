@@ -211,11 +211,6 @@ const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkP
 // CSV & Data Tools
 const LogFileFormatter = lazy(() => import("./pages/data/LogFileFormatter"));
 // Text Conversion
-const TextPrefixSuffix = lazy(() => import("./pages/text/TextPrefixSuffix"));
-const RemovePunctuation = lazy(() => import("./pages/text/RemovePunctuation"));
-const TextToSlug = lazy(() => import("./pages/text/TextToSlug"));
-const TextColumnFormatter = lazy(() => import("./pages/text/TextColumnFormatter"));
-const TextWrap = lazy(() => import("./pages/text/TextWrap"));
 const TextEncodingDetector = lazy(() => import("./pages/text/TextEncodingDetector"));
 // Security Tools
 const FileIntegrityChecker = lazy(() => import("./pages/security/FileIntegrityChecker"));
@@ -455,7 +450,6 @@ const SentenceComplexity = lazy(() => import("./pages/text/SentenceComplexity"))
 const TextStatistics = lazy(() => import("./pages/text/TextStatistics"));
 const MarkdownPreview = lazy(() => import("./pages/text/MarkdownPreview"));
 const FindAndReplace = lazy(() => import("./pages/text/FindAndReplace"));
-const TitleCaseConverter = lazy(() => import("./pages/text/TitleCaseConverter"));
 const SyllableCounter = lazy(() => import("./pages/text/SyllableCounter"));
 
 // Marketing pages
@@ -692,11 +686,6 @@ const App = () => (
               {/* Text Conversion */}
                             <Route path="/text-mirror" element={<Navigate to="/tools" replace />} />
                             <Route path="/random-case" element={<Navigate to="/tools" replace />} />
-              <Route path="/text-prefix-suffix" element={<TextPrefixSuffix />} />
-              <Route path="/remove-punctuation" element={<RemovePunctuation />} />
-              <Route path="/text-to-slug" element={<TextToSlug />} />
-              <Route path="/text-column-formatter" element={<TextColumnFormatter />} />
-              <Route path="/text-wrap" element={<TextWrap />} />
               <Route path="/text-encoding-detector" element={<TextEncodingDetector />} />
               {/* Security */}
               <Route path="/file-integrity-checker" element={<FileIntegrityChecker />} />
@@ -782,7 +771,6 @@ const App = () => (
               <Route path="/text-statistics" element={<TextStatistics />} />
               <Route path="/markdown-preview" element={<MarkdownPreview />} />
               <Route path="/find-and-replace" element={<FindAndReplace />} />
-              <Route path="/title-case-converter" element={<TitleCaseConverter />} />
                             <Route path="/random-text-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/lipogram-checker" element={<Navigate to="/tools" replace />} />
                             <Route path="/acronym-generator" element={<Navigate to="/tools" replace />} />

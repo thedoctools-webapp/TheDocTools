@@ -19,7 +19,7 @@ const SyllableCounter = () => {
   const [text, setText] = useState("");
 
   const data = useMemo(() => {
-    const words: string[] = text.match(/\b[\w']+\b/g) || [];
+    const words: string[] = text.match(/[\p{L}\p{M}\p{N}_']+/gu) || [];
     const total = words.reduce((s: number, w: string) => s + syllables(w), 0);
     const breakdown = words.slice(0, 50).map((w: string) => ({ w, s: syllables(w) }));
     return { totalSyllables: total, words: words.length, avg: words.length ? (total / words.length).toFixed(2) : "0", breakdown };

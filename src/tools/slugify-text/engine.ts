@@ -1,8 +1,12 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
 
+/** Letters that have no accent to strip, written the way they are usually romanised. */
+const PLAIN_LETTERS: Record<string, string> = { ß: "ss", ẞ: "SS", æ: "ae", Æ: "AE", œ: "oe", Œ: "OE", ø: "o", Ø: "O", đ: "d", Đ: "D", ł: "l", Ł: "L", þ: "th", Þ: "Th", ð: "d", Ð: "D", ı: "i" };
+
 export function slugifyLine(text: string): string {
   return text
+    .replace(/[ßẞæÆœŒøØđĐłŁþÞðÐı]/g, (ch) => PLAIN_LETTERS[ch])
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()

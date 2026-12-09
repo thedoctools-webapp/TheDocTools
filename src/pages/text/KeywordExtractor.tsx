@@ -17,7 +17,7 @@ const KeywordExtractor = () => {
   const [minLen, setMinLen] = useState(4);
 
   const keywords = useMemo(() => {
-    const words = text.toLowerCase().match(/[a-z]+/g) || [];
+    const words = text.toLowerCase().match(/[\p{L}\p{M}]+/gu) || [];
     const freq: Record<string, number> = {};
     for (const w of words) {
       if (w.length < minLen || STOP.has(w)) continue;

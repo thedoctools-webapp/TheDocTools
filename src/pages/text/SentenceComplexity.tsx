@@ -22,9 +22,9 @@ const SentenceComplexity = () => {
   const data = useMemo(() => {
     if (!text.trim()) return null;
     const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
-    const words: string[] = text.match(/\b[\w']+\b/g) || [];
+    const words: string[] = text.match(/[\p{L}\p{M}\p{N}_']+/gu) || [];
     const syllables = words.reduce((s: number, w: string) => s + countSyllables(w), 0);
-    const wpsList: number[] = sentences.map((s: string) => (s.match(/\b[\w']+\b/g) || []).length);
+    const wpsList: number[] = sentences.map((s: string) => (s.match(/[\p{L}\p{M}\p{N}_']+/gu) || []).length);
     const avgWps = wpsList.reduce((a: number, b: number) => a + b, 0) / (wpsList.length || 1);
     const flesch = sentences.length && words.length ? 206.835 - 1.015 * (words.length / sentences.length) - 84.6 * (syllables / words.length) : 0;
     const grade = sentences.length && words.length ? 0.39 * (words.length / sentences.length) + 11.8 * (syllables / words.length) - 15.59 : 0;

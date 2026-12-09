@@ -15,7 +15,7 @@ const WordFrequencyAnalyzer = () => {
   const [includeNumbers, setIncludeNumbers] = useState(false);
 
   const data = useMemo(() => {
-    const re = includeNumbers ? /[\w']+/g : /[a-zA-Z']+/g;
+    const re = includeNumbers ? /[\p{L}\p{M}\p{N}_']+/gu : /[\p{L}\p{M}']+/gu;
     const src = caseSensitive ? text : text.toLowerCase();
     const words = src.match(re) || [];
     const freq: Record<string, number> = {};
