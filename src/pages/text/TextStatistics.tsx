@@ -18,8 +18,8 @@ const TextStatistics = () => {
     const lines = text.split("\n").length;
     const lettersOnly = text.replace(/[^\p{L}]/gu, "").length;
     const digits = (text.match(/\d/g) || []).length;
-    const uppercase = (text.match(/[A-Z]/g) || []).length;
-    const lowercase = (text.match(/[a-z]/g) || []).length;
+    const uppercase = (text.match(/\p{Lu}/gu) || []).length;
+    const lowercase = (text.match(/\p{Ll}/gu) || []).length;
     const punct = (text.match(/[.,!?;:'"()\-—]/g) || []).length;
     const spaces = (text.match(/ /g) || []).length;
     const avgWordLen = words ? lettersOnly / words : 0;

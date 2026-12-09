@@ -56,7 +56,7 @@ const WordSplitter = () => {
       const baseName = f.name.replace(/\.docx$/i, "");
       sections.forEach((section, i) => {
         const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${section.title}</title><style>body{font-family:Arial,sans-serif;line-height:1.6;padding:40px;max-width:800px;margin:0 auto}</style></head><body>${section.content}</body></html>`;
-        zip.file(`${baseName}_${i + 1}_${section.title.substring(0, 30).replace(/[^a-zA-Z0-9]/g, "_")}.html`, htmlDoc);
+        zip.file(`${baseName}_${i + 1}_${section.title.substring(0, 30).replace(/[^\p{L}\p{M}\p{N}]/gu, "_")}.html`, htmlDoc);
       });
 
       setProgress(80);
