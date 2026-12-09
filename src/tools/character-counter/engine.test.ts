@@ -14,12 +14,12 @@ describe("character-counter engine", () => {
       sentences: 2,
       lines: 3,
       paragraphs: 2,
-      readingTime: 1,
+      readingTime: "1 sec",
     });
   });
 
   it("returns zero content statistics for empty input", () => {
-    expect(countCharacters("")).toEqual({ characters: 0, charactersNoSpaces: 0, words: 0, sentences: 0, lines: 0, paragraphs: 0, readingTime: 0 });
+    expect(countCharacters("")).toEqual({ characters: 0, charactersNoSpaces: 0, words: 0, sentences: 0, lines: 0, paragraphs: 0, readingTime: "0 sec" });
   });
 
   it("reports cancellation", async () => {

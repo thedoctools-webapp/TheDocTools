@@ -12,8 +12,8 @@ export default function WordCounterTool() {
       { label: "Characters (no spaces)", value: counts.charactersNoSpaces },
       { label: "Sentences", value: counts.sentences },
       { label: "Paragraphs", value: counts.paragraphs },
-      { label: "Reading time", value: `${counts.readingTime} min` },
-      { label: "Speaking time", value: `${counts.speakingTime} min` },
+      { label: "Reading time", value: counts.readingTime },
+      { label: "Speaking time", value: counts.speakingTime },
     ];
     return (
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Live text counts" aria-live="polite">

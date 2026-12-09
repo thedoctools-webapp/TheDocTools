@@ -1,11 +1,15 @@
+/** One reading and one speaking speed for every tool that estimates time. */
+export const READING_WPM = 225;
+export const SPEAKING_WPM = 130;
+
 export interface TextStats {
   characters: number;
   charactersNoSpaces: number;
   words: number;
   sentences: number;
   paragraphs: number;
-  readingTime: number;
-  speakingTime: number;
+  readingTime: string;
+  speakingTime: string;
 }
 
 export interface SentenceStats {
@@ -18,6 +22,8 @@ export interface SentenceStats {
 /** Visible characters: an emoji or an accented letter counts once. */
 export function countGraphemes(text: string): number {
   const Segmenter = (Intl as unknown as { Segmenter?: new (locale?: string, options?: { granularity: "grapheme" }) => { segment(input: string): Iterable<unknown> } }).Segmenter;
+  // Plain ASCII needs no segmenting, which keeps live counts fast on long text.
+  if (!/[^\x00-\x7F]/.test(text)) return text.replace(/\r\n/g, "\n").length;
   if (!Segmenter) return Array.from(text).length;
   let total = 0;
   for (const _part of new Segmenter(undefined, { granularity: "grapheme" }).segment(text)) total += 1;
@@ -45,8 +51,8 @@ export function countText(input: string): TextStats {
     words,
     sentences: splitSentences(input).length,
     paragraphs: trimmed ? trimmed.split(/\n\s*\n/u).filter(Boolean).length : 0,
-    readingTime: Math.ceil(words / 200),
-    speakingTime: Math.ceil(words / 130),
+    readingTime: formatMinutes(words / READING_WPM),
+    speakingTime: formatMinutes(words / SPEAKING_WPM),
   };
 }
 /** A word in any language: letters, marks, digits, with apostrophes or hyphens allowed inside ("don't", "well-known"); a number such as 3.14 or 1,000 and a name such as example.com are one word. */

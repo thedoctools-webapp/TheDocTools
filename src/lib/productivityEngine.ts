@@ -371,30 +371,6 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
     },
     // ── TEXT UTILITIES ──
     {
-      name: "Character Counter", description: "Count characters, words, and lines", href: "/character-counter", category: "Text Utilities",
-      inputs: [{ key: "text", label: "Text", type: "textarea", placeholder: "Type or paste text here..." }],
-      processLabel: "Count", outputType: "text",
-      process: (inp) => {
-        const t = inp.text || "";
-        const words = t.trim() ? t.trim().split(/\s+/).length : 0;
-        const sentences = t.trim() ? t.split(/[.!?]+/).filter(Boolean).length : 0;
-        const lines = t ? t.split("\n").length : 0;
-        const paragraphs = t.trim() ? t.split(/\n\s*\n/).filter(Boolean).length : 0;
-        return `Characters: ${t.length}\nCharacters (no spaces): ${t.replace(/\s/g, "").length}\nWords: ${words}\nSentences: ${sentences}\nLines: ${lines}\nParagraphs: ${paragraphs}\nReading time: ~${Math.ceil(words / 200)} min`;
-      },
-    },
-    {
-      name: "Sentence Counter", description: "Count sentences in your text", href: "/sentence-counter", category: "Text Utilities",
-      inputs: [{ key: "text", label: "Text", type: "textarea", placeholder: "Paste text here..." }],
-      processLabel: "Count", outputType: "text",
-      process: (inp) => {
-        const t = inp.text || "";
-        const sentences = t.split(/[.!?]+/).filter(s => s.trim().length > 0);
-        const avgWords = sentences.length ? sentences.reduce((sum, s) => sum + s.trim().split(/\s+/).length, 0) / sentences.length : 0;
-        return `Sentences: ${sentences.length}\nAverage words per sentence: ${avgWords.toFixed(1)}\nLongest sentence: ${Math.max(...sentences.map(s => s.trim().split(/\s+/).length), 0)} words\nShortest sentence: ${Math.min(...sentences.map(s => s.trim().split(/\s+/).length), 0)} words`;
-      },
-    },
-    {
       name: "Text Sorter", description: "Sort lines alphabetically or numerically", href: "/text-sorter", category: "Text Utilities",
       inputs: [
         { key: "text", label: "Text (one item per line)", type: "textarea" },

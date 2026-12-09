@@ -10,8 +10,8 @@ describe("countText", () => {
       words: 4,
       sentences: 2,
       paragraphs: 2,
-      readingTime: 1,
-      speakingTime: 1,
+      readingTime: "1 sec",
+      speakingTime: "2 sec",
     });
   });
 
@@ -22,17 +22,16 @@ describe("countText", () => {
       words: 0,
       sentences: 0,
       paragraphs: 0,
-      readingTime: 0,
-      speakingTime: 0,
+      readingTime: "0 sec",
+      speakingTime: "0 sec",
     });
   });
 
-  it("keeps the reading and speaking estimates at 200 and 130 words per minute", () => {
+  it("keeps the reading and speaking estimates at 225 and 130 words per minute", () => {
     const words = (count: number) => Array.from({ length: count }, () => "word").join(" ");
-    expect(countText(words(200))).toMatchObject({ readingTime: 1, speakingTime: 2 });
-    expect(countText(words(201))).toMatchObject({ readingTime: 2, speakingTime: 2 });
-    expect(countText(words(130))).toMatchObject({ readingTime: 1, speakingTime: 1 });
-    expect(countText(words(131))).toMatchObject({ readingTime: 1, speakingTime: 2 });
+    expect(countText(words(225))).toMatchObject({ readingTime: "1 min", speakingTime: "1 min 44 sec" });
+    expect(countText(words(450))).toMatchObject({ readingTime: "2 min" });
+    expect(countText(words(130))).toMatchObject({ readingTime: "35 sec", speakingTime: "1 min" });
   });
 
   it("analyzes sentence lengths using punctuation-separated sentences", () => {

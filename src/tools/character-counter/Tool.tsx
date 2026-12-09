@@ -13,7 +13,7 @@ export default function CharacterCounterTool() {
       { label: "Sentences", value: counts.sentences },
       { label: "Lines", value: counts.lines },
       { label: "Paragraphs", value: counts.paragraphs },
-      { label: "Reading time", value: `~${counts.readingTime} min` },
+      { label: "Reading time", value: `~${counts.readingTime}` },
     ];
     return (
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Live text counts" aria-live="polite">

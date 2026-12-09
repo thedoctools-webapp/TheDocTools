@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import { countGraphemes } from "@/tools/shared/textStats";
 import { Copy, Trash2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -41,7 +42,7 @@ const CodeEditor = ({
 
   const lines = value.split("\n");
   const lineCount = lines.length;
-  const charCount = value.length;
+  const charCount = countGraphemes(value);
 
   const syncScroll = useCallback(() => {
     if (textareaRef.current && lineNumbersRef.current) {

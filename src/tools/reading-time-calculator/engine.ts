@@ -1,10 +1,9 @@
 import type { EngineContext, EngineResult } from "../types";
 import { InvalidTextInput, runTextTransform } from "../shared/textTransform";
-import { formatMinutes, listWords } from "../shared/textStats";
+import { READING_WPM, SPEAKING_WPM, formatMinutes, listWords } from "../shared/textStats";
 
 export interface ReadingTimeOptions { wpm: number }
-export const DEFAULT_READING_TIME_OPTIONS: ReadingTimeOptions = { wpm: 225 };
-export const SPEAKING_WPM = 130;
+export const DEFAULT_READING_TIME_OPTIONS: ReadingTimeOptions = { wpm: READING_WPM };
 export const MIN_WPM = 50;
 export const MAX_WPM = 1000;
 

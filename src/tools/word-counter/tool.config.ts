@@ -9,7 +9,7 @@ const config: ToolConfig = {
   keywords: ["word", "count", "character", "sentence", "paragraph", "reading time", "speaking time"],
   faq: [
     { q: "Is my text uploaded?", a: "No. Word counting runs in your browser and your text stays on this device." },
-    { q: "How are reading and speaking times estimated?", a: "They use 200 words per minute for reading and 130 words per minute for speaking." },
+    { q: "How are reading and speaking times estimated?", a: "They use 225 words per minute for reading and 130 words per minute for speaking." },
   ],
   howToSteps: ["Type or paste text", "Review word, character, sentence, and paragraph counts", "Check the estimated reading and speaking time"],
   related: ["character-counter", "text-reverser", "line-sorter"],

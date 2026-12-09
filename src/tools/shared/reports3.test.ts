@@ -35,7 +35,7 @@ describe("shared text helpers", () => {
   it("formats reading time and page ranges", () => {
     expect(readingTime(0)).toBe("0 min");
     expect(readingTime(100)).toBe("about 1 min");
-    expect(readingTime(2300)).toBe("about 10 min");
+    expect(readingTime(2250)).toBe("about 10 min");
     expect(pageRanges([1, 2, 3, 5, 7, 8])).toBe("1-3, 5, 7-8");
   });
 });
