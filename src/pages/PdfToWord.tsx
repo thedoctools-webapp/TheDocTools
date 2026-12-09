@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { Download, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { encodeHtmlEntities } from "@/tools/shared/htmlEntityCodec";
 import { useToolRun } from "@/hooks/useToolRun";
 type Stage = "upload" | "processing" | "done";
 
@@ -54,9 +55,9 @@ const PdfToWord = () => {
     // Create a basic HTML document that Word can open
     const htmlContent = `
       <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
-      <head><meta charset="utf-8"><title>${file?.name || "document"}</title></head>
+      <head><meta charset="utf-8"><title>${encodeHtmlEntities(file?.name || "document")}</title></head>
       <body style="font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6;">
-      ${extractedText.split("\n").map((line) => `<p>${line || "&nbsp;"}</p>`).join("")}
+      ${extractedText.split("\n").map((line) => `<p>${line ? encodeHtmlEntities(line) : "&nbsp;"}</p>`).join("")}
       </body></html>
     `;
     const blob = new Blob([htmlContent], { type: "application/msword" });

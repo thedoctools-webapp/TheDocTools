@@ -9,6 +9,7 @@ import DownloadResultFile from "@/components/DownloadResultFile";
 import HowToUseSection from "@/components/HowToUseSection";
 import FAQSection from "@/components/FAQSection";
 import { toast } from "sonner";
+import { decodeHtmlEntities, encodeHtmlEntities } from "@/tools/shared/htmlEntityCodec";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -35,7 +36,8 @@ const WordSplitter = () => {
       for (const part of parts) {
         if (!part.trim()) continue;
         const titleMatch = part.match(/<h[12][^>]*>(.*?)<\/h[12]>/i);
-        const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").trim() : `Section ${sections.length + 1}`;
+        // The heading comes from generated HTML, so its character names are decoded back to plain text here and escaped again where it is written out.
+        const title = titleMatch ? decodeHtmlEntities(titleMatch[1].replace(/<[^>]+>/g, "")).trim() : `Section ${sections.length + 1}`;
         sections.push({ title, content: part });
       }
 
@@ -55,7 +57,7 @@ const WordSplitter = () => {
       const zip = new JSZip();
       const baseName = f.name.replace(/\.docx$/i, "");
       sections.forEach((section, i) => {
-        const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${section.title}</title><style>body{font-family:Arial,sans-serif;line-height:1.6;padding:40px;max-width:800px;margin:0 auto}</style></head><body>${section.content}</body></html>`;
+        const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${encodeHtmlEntities(section.title)}</title><style>body{font-family:Arial,sans-serif;line-height:1.6;padding:40px;max-width:800px;margin:0 auto}</style></head><body>${section.content}</body></html>`;
         zip.file(`${baseName}_${i + 1}_${section.title.substring(0, 30).replace(/[^\p{L}\p{M}\p{N}]/gu, "_")}.html`, htmlDoc);
       });
 

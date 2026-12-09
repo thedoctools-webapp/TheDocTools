@@ -6,13 +6,22 @@ export interface HtmlEncodeOptions { scope: HtmlEncodeScope }
 
 const ESSENTIAL: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
-const NAMED: Record<string, string> = {
-  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", copy: "©", reg: "®", trade: "™",
-  hellip: "…", mdash: "\u2014", ndash: "–", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", bull: "•",
-  middot: "·", euro: "€", pound: "£", yen: "¥", cent: "¢", sect: "§", deg: "°", plusmn: "±", times: "×",
-  divide: "÷", laquo: "«", raquo: "»", para: "¶", iexcl: "¡", iquest: "¿", shy: "\u00ad", micro: "µ",
-  frac12: "½", frac14: "¼", frac34: "¾", larr: "←", rarr: "→", uarr: "↑", darr: "↓", hearts: "♥",
-};
+const NAMED: Record<string, string> = Object.create(null);
+// Latin-1 names in code point order from U+00A0, so accented letters such as &eacute; decode.
+"nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr deg plusmn sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml"
+  .split(" ").forEach((name, index) => { NAMED[name] = String.fromCodePoint(0xa0 + index); });
+// Greek capitals from U+0391 and small letters from U+03B1; "-" marks a code point with no name.
+"Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota Kappa Lambda Mu Nu Xi Omicron Pi Rho - Sigma Tau Upsilon Phi Chi Psi Omega"
+  .split(" ").forEach((name, index) => { if (name !== "-") NAMED[name] = String.fromCodePoint(0x391 + index); });
+"alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigmaf sigma tau upsilon phi chi psi omega"
+  .split(" ").forEach((name, index) => { NAMED[name] = String.fromCodePoint(0x3b1 + index); });
+Object.assign(NAMED, {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", trade: "™", hellip: "…", mdash: "\u2014", ndash: "–", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”",
+  sbquo: "‚", bdquo: "„", bull: "•", euro: "€", larr: "←", rarr: "→", uarr: "↑", darr: "↓", harr: "↔", hearts: "♥", spades: "♠", clubs: "♣", diams: "♦",
+  OElig: "Œ", oelig: "œ", Scaron: "Š", scaron: "š", Yuml: "Ÿ", fnof: "ƒ", circ: "ˆ", tilde: "˜", ensp: "\u2002", emsp: "\u2003", thinsp: "\u2009",
+  zwnj: "\u200c", zwj: "\u200d", lrm: "\u200e", rlm: "\u200f", dagger: "†", Dagger: "‡", permil: "‰", lsaquo: "‹", rsaquo: "›", prime: "′", Prime: "″",
+  minus: "−", ne: "≠", le: "≤", ge: "≥", asymp: "≈", infin: "∞", sum: "∑", prod: "∏", radic: "√",
+});
 
 /** Escapes HTML-special characters; optionally also turns every non-ASCII code point into a numeric entity. */
 export function encodeHtmlEntities(input: string, scope: HtmlEncodeScope = "essential"): string {

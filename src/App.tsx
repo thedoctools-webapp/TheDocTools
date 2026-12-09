@@ -408,14 +408,6 @@ const ImageThreshold = lazy(() => import("./pages/image/ImageThreshold"));
 const ImagePosterize = lazy(() => import("./pages/image/ImagePosterize"));
 const ImageColorQuantizer = lazy(() => import("./pages/image/ImageColorQuantizer"));
 const ImageOrientationFixer = lazy(() => import("./pages/image/ImageOrientationFixer"));
-const MetaTagAnalyzer = lazy(() => import("./pages/seo/MetaTagAnalyzer"));
-const SerpPreview = lazy(() => import("./pages/seo/SerpPreview"));
-const RobotsTxtTester = lazy(() => import("./pages/seo/RobotsTxtTester"));
-const HtmlSitemapGenerator = lazy(() => import("./pages/seo/HtmlSitemapGenerator"));
-const CssAnalyzer = lazy(() => import("./pages/seo/CssAnalyzer"));
-const JsDependencyAnalyzer = lazy(() => import("./pages/seo/JsDependencyAnalyzer"));
-const JsonToTable = lazy(() => import("./pages/data/JsonToTable"));
-const XmlToCsv = lazy(() => import("./pages/data/XmlToCsv"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
 const CssButtonGenerator = lazy(() => import("./pages/design/CssButtonGenerator"));
 const CssLoaderGenerator = lazy(() => import("./pages/design/CssLoaderGenerator"));
@@ -685,14 +677,6 @@ const App = () => (
               <Route path="/image-posterize" element={<ImagePosterize />} />
               <Route path="/image-color-quantizer" element={<ImageColorQuantizer />} />
               <Route path="/image-orientation-fixer" element={<ImageOrientationFixer />} />
-              <Route path="/meta-tag-analyzer" element={<MetaTagAnalyzer />} />
-              <Route path="/serp-preview" element={<SerpPreview />} />
-              <Route path="/robots-txt-tester" element={<RobotsTxtTester />} />
-              <Route path="/html-sitemap-generator" element={<HtmlSitemapGenerator />} />
-              <Route path="/css-analyzer" element={<CssAnalyzer />} />
-              <Route path="/js-dependency-analyzer" element={<JsDependencyAnalyzer />} />
-              <Route path="/json-to-table" element={<JsonToTable />} />
-              <Route path="/xml-to-csv" element={<XmlToCsv />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
               <Route path="/css-button-generator" element={<CssButtonGenerator />} />
               <Route path="/css-loader-generator" element={<CssLoaderGenerator />} />

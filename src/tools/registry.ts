@@ -196,6 +196,14 @@ import textEncodingDetector from "./text-encoding-detector/tool.config";
 import unicodeInspector from "./unicode-inspector/tool.config";
 import urlParser from "./url-parser/tool.config";
 import httpHeaderParser from "./http-header-parser/tool.config";
+import metaTagAnalyzer from "./meta-tag-analyzer/tool.config";
+import serpPreview from "./serp-preview/tool.config";
+import robotsTxtTester from "./robots-txt-tester/tool.config";
+import htmlSitemapGenerator from "./html-sitemap-generator/tool.config";
+import cssAnalyzer from "./css-analyzer/tool.config";
+import jsDependencyAnalyzer from "./js-dependency-analyzer/tool.config";
+import xmlToCsv from "./xml-to-csv/tool.config";
+import jsonToTable from "./json-to-table/tool.config";
 import loremIpsumGenerator from "./lorem-ipsum-generator/tool.config";
 import logFileFormatter from "./log-file-formatter/tool.config";
 import cronExpressionParser from "./cron-expression-parser/tool.config";
@@ -411,6 +419,14 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: removeWatermarkPdf, load: () => import("./remove-watermark-pdf/Tool") },
   { config: removeBackgroundPdf, load: () => import("./remove-background-pdf/Tool") },
   { config: replaceTextPdf, load: () => import("./replace-text-pdf/Tool") },
+  { config: metaTagAnalyzer, load: () => import("./meta-tag-analyzer/Tool") },
+  { config: serpPreview, load: () => import("./serp-preview/Tool") },
+  { config: robotsTxtTester, load: () => import("./robots-txt-tester/Tool") },
+  { config: htmlSitemapGenerator, load: () => import("./html-sitemap-generator/Tool") },
+  { config: cssAnalyzer, load: () => import("./css-analyzer/Tool") },
+  { config: jsDependencyAnalyzer, load: () => import("./js-dependency-analyzer/Tool") },
+  { config: xmlToCsv, load: () => import("./xml-to-csv/Tool") },
+  { config: jsonToTable, load: () => import("./json-to-table/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

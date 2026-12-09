@@ -1,29 +1,8 @@
 import type { EngineContext, EngineResult } from "../types";
 import { InvalidTextInput, runTextTransform } from "../shared/textTransform";
-import { scanHtml } from "../shared/htmlScan";
+import { openingTag, readAttributes, scanHtml } from "../shared/htmlScan";
 
-/** The opening tag of a token, stopping at the first ">" outside quotes. */
-function openingTag(raw: string): string {
-  let quote = "";
-  for (let i = 0; i < raw.length; i += 1) {
-    const ch = raw[i];
-    if (quote) { if (ch === quote) quote = ""; }
-    else if (ch === '"' || ch === "'") quote = ch;
-    else if (ch === ">") return raw.slice(0, i + 1);
-  }
-  return raw;
-}
-
-/** Attribute names (lower case) and values of an opening tag. */
-export function readAttributes(tag: string): Map<string, string> {
-  const attributes = new Map<string, string>();
-  const body = tag.replace(/^<[^\s>/]+/, "").replace(/\/?>$/, "");
-  for (const match of body.matchAll(/([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
-    const name = match[1].toLowerCase();
-    if (!attributes.has(name)) attributes.set(name, match[2] ?? match[3] ?? match[4] ?? "");
-  }
-  return attributes;
-}
+export { readAttributes };
 
 export interface PageWeight {
   htmlBytes: number; externalScripts: number; inlineScripts: number; blockingScripts: number;

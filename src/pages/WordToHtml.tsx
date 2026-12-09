@@ -8,6 +8,7 @@ import DownloadResultFile from "@/components/DownloadResultFile";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 import FAQSection from "@/components/FAQSection";
 import { toast } from "sonner";
+import { encodeHtmlEntities } from "@/tools/shared/htmlEntityCodec";
 
 type Stage = "upload" | "processing" | "done";
 
@@ -25,7 +26,7 @@ const WordToHtml = () => {
       const arrayBuffer = await f.arrayBuffer();
       setProgress(50);
       const result = await mammoth.convertToHtml({ arrayBuffer });
-      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${f.name}</title><style>body{font-family:system-ui,sans-serif;max-width:800px;margin:2rem auto;padding:0 1rem;line-height:1.6}</style></head><body>${result.value}</body></html>`;
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${encodeHtmlEntities(f.name)}</title><style>body{font-family:system-ui,sans-serif;max-width:800px;margin:2rem auto;padding:0 1rem;line-height:1.6}</style></head><body>${result.value}</body></html>`;
       setProgress(80);
       const blob = new Blob([html], { type: "text/html" });
       setResultBlob(blob);

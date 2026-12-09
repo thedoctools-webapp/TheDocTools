@@ -68,3 +68,23 @@ export async function escapeJsStrings(code: string): Promise<string> {
   for (const edit of edits) out = out.slice(0, edit.start) + edit.text + out.slice(edit.end);
   return out;
 }
+
+export interface JsNode { type: string; [key: string]: unknown }
+
+/** Parses JavaScript with acorn (as a module, then as a classic script) and returns the syntax tree. */
+export async function parseJsAst(code: string): Promise<JsNode> {
+  if (!code.trim()) throw new InvalidTextInput("Enter some JavaScript first.");
+  const acorn = await import("acorn");
+  try {
+    return acorn.parse(code, { ecmaVersion: "latest", sourceType: "module", allowHashBang: true }) as unknown as JsNode;
+  } catch (moduleError) {
+    try {
+      return acorn.parse(code, { ecmaVersion: "latest", sourceType: "script", allowHashBang: true }) as unknown as JsNode;
+    } catch {
+      const detail = moduleError as { message?: string; loc?: { line: number; column: number } };
+      const message = (detail.message ?? "it could not be read").replace(/\s*\(\d+:\d+\)$/, "");
+      const where = detail.loc ? ` (line ${detail.loc.line}, column ${detail.loc.column + 1})` : "";
+      throw new InvalidTextInput(`This is not valid JavaScript: ${message}${where}. TypeScript and JSX are not supported.`);
+    }
+  }
+}
