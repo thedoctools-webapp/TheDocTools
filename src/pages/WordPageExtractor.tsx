@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FileOutput } from "lucide-react";
 import mammoth from "mammoth";
+import { sanitizeDocumentHtml } from "@/lib/safeHtml";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
@@ -28,7 +29,9 @@ const WordPageExtractor = () => {
     setFile(f);
     try {
       const arrayBuf = await f.arrayBuffer();
-      const { value: html } = await mammoth.convertToHtml({ arrayBuffer: arrayBuf });
+      const { value: rawHtml } = await mammoth.convertToHtml({ arrayBuffer: arrayBuf });
+      // A Word file can carry script links; clean the HTML before it is shown or saved.
+      const html = sanitizeDocumentHtml(rawHtml);
       const parts = html.split(/(?=<h[123][^>]*>)/i);
       const secs: Section[] = parts.filter(p => p.trim()).map((part, i) => {
         const titleMatch = part.match(/<h[123][^>]*>(.*?)<\/h[123]>/i);

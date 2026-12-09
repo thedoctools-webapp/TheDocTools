@@ -1,4 +1,5 @@
 // Admin queue for enterprise_quotes: list, filter by status, set quoted price, and reply.
+import { encodeHtmlEntities } from "@/tools/shared/htmlEntityCodec";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -69,7 +70,7 @@ export default function QuotesAdmin() {
           body: {
             to: active.contact_email,
             subject: `Your DocTools enterprise quote`,
-            html: `<p>Hi ${active.contact_name ?? "there"},</p><p>${reply.replace(/\n/g, "<br/>")}</p>`,
+            html: `<p>Hi ${encodeHtmlEntities(active.contact_name ?? "there")},</p><p>${encodeHtmlEntities(reply).replace(/\n/g, "<br/>")}</p>`,
           },
         });
       }

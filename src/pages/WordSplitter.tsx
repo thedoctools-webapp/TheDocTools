@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Scissors } from "lucide-react";
 import mammoth from "mammoth";
+import { sanitizeDocumentHtml } from "@/lib/safeHtml";
 import JSZip from "jszip";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -26,7 +27,9 @@ const WordSplitter = () => {
     setProgress(10);
     try {
       const arrayBuf = await f.arrayBuffer();
-      const { value: html } = await mammoth.convertToHtml({ arrayBuffer: arrayBuf });
+      const { value: rawHtml } = await mammoth.convertToHtml({ arrayBuffer: arrayBuf });
+      // A Word file can carry script links; clean the HTML before it is shown or saved.
+      const html = sanitizeDocumentHtml(rawHtml);
       setProgress(40);
 
       // Split by h1/h2 headings

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Code } from "lucide-react";
 import mammoth from "mammoth";
+import { sanitizeDocumentHtml } from "@/lib/safeHtml";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
@@ -25,12 +26,14 @@ const WordToHtml = () => {
     try {
       const arrayBuffer = await f.arrayBuffer();
       setProgress(50);
-      const result = await mammoth.convertToHtml({ arrayBuffer });
+      const converted = await mammoth.convertToHtml({ arrayBuffer });
+      // A Word file can carry script links; clean the HTML before it is shown or saved.
+      const result = { value: sanitizeDocumentHtml(converted.value) };
       const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${encodeHtmlEntities(f.name)}</title><style>body{font-family:system-ui,sans-serif;max-width:800px;margin:2rem auto;padding:0 1rem;line-height:1.6}</style></head><body>${result.value}</body></html>`;
       setProgress(80);
       const blob = new Blob([html], { type: "text/html" });
       setResultBlob(blob);
-      setPreview(result.value.slice(0, 500));
+      setPreview(sanitizeDocumentHtml(result.value.slice(0, 500)));
       setProgress(100); setStage("done");
     } catch (err) { console.error(err); toast.error("Failed to convert Word to HTML."); setStage("upload"); }
   };

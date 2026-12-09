@@ -1,0 +1,2 @@
+# src
+- User or document text written into generated HTML or email goes through `tools/shared/htmlEntityCodec.encodeHtmlEntities`; HTML made from a user's file (mammoth output) passes `lib/safeHtml.sanitizeDocumentHtml` before it is shown or saved; pasted HTML is read with `lib/safeHtml.htmlToPlainText`, never `innerHTML` | unescaped text is lost and a received file must not run scripts in the app.

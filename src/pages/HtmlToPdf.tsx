@@ -1,3 +1,4 @@
+import { htmlToPlainText } from "@/lib/safeHtml";
 import { useState } from "react";
 import { Globe } from "lucide-react";
 import { jsPDF } from "jspdf";
@@ -26,9 +27,8 @@ const HtmlToPdf = () => {
     setStage("processing");
     setProgress(20);
     const out = await run(async () => {
-      const tempDiv = document.createElement("div");
-      tempDiv.innerHTML = htmlContent;
-      const text = tempDiv.textContent || tempDiv.innerText || "";
+      // Read in an inert document so pasted HTML cannot run scripts or request images.
+      const text = htmlToPlainText(htmlContent);
       setProgress(50);
       const doc = new jsPDF({ unit: "pt", format: "a4" });
       const pageWidth = doc.internal.pageSize.getWidth();
