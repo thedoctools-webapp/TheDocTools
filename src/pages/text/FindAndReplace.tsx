@@ -22,10 +22,12 @@ const FindAndReplace = () => {
   const [whole, setWhole] = useState(false);
 
   const escapedPattern = useRegex ? find : escape(find);
-  const pattern = whole && !useRegex ? `\\b${escapedPattern}\\b` : escapedPattern;
+  const wholeWord = whole && !useRegex;
+  // \\b only knows a to z, so a whole word in another alphabet was never found; look for letters of every language instead.
+  const pattern = wholeWord ? `(?<![\\p{L}\\p{M}\\p{N}_])${escapedPattern}(?![\\p{L}\\p{M}\\p{N}_])` : escapedPattern;
   const evaluation = useRegexEvaluation({
     pattern,
-    flags: caseSensitive ? "g" : "gi",
+    flags: `${caseSensitive ? "g" : "gi"}${wholeWord ? "u" : ""}`,
     text,
     replacement: replace,
   }, Boolean(find && text));

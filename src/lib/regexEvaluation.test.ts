@@ -21,6 +21,12 @@ describe("bounded regex evaluation", () => {
     });
   });
 
+  it("finds a whole word in any alphabet with the pattern Find and Replace builds", () => {
+    const whole = (word: string) => `(?<![\\p{L}\\p{M}\\p{N}_])${word}(?![\\p{L}\\p{M}\\p{N}_])`;
+    expect(evaluateRegex({ pattern: whole("мир"), flags: "giu", text: "Мир, мировой мир", replacement: "X" }).replaceResult).toBe("X, мировой X");
+    expect(evaluateRegex({ pattern: whole("cat"), flags: "giu", text: "cat concat café cat.", replacement: "X" }).replaceResult).toBe("X concat café X.");
+  });
+
   it("returns a useful error for malformed expressions", () => {
     expect(evaluateRegex({ pattern: "[", flags: "g", text: "abc" }).error).not.toBe("");
   });

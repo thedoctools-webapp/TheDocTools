@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { countWords } from "./pdfText";
 import { englishSyllables, formatMinutes, listWords, splitSentences } from "./textStats";
 import { statisticsReport, textStatistics } from "../text-statistics/engine";
 import { wordFrequencyCsv } from "../word-frequency-analyzer/engine";
@@ -11,6 +12,12 @@ import { analyzeSentences, complexityReport } from "../sentence-complexity/engin
 describe("shared word and sentence reading", () => {
   it("keeps apostrophes and hyphens inside a word and reads every alphabet", () => {
     expect(listWords("Don't stop, well-known café - Привет 日本")).toEqual(["Don't", "stop", "well-known", "café", "Привет", "日本"]);
+  });
+  it("splits text written without spaces into words, the same for typed and PDF text", () => {
+    const japanese = "今日は晴れです";
+    expect(listWords(japanese).length).toBeGreaterThan(1);
+    expect(listWords(japanese).join("")).toBe(japanese);
+    expect(countWords(`Hello ${japanese} 3.14`)).toBe(listWords(`Hello ${japanese} 3.14`).length);
   });
   it("does not split sentences at decimals or web addresses", () => {
     expect(splitSentences("Pi is 3.14 today. Visit example.com now! \"Really?\" Yes")).toEqual(["Pi is 3.14 today", "Visit example.com now", "\"Really", "Yes"]);

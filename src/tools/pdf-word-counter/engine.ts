@@ -2,16 +2,19 @@ import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 import { toCsv } from "../shared/csv";
 import { plural } from "../shared/pdfRead";
-import { READING_WPM } from "../shared/textStats";
+import { READING_WPM, formatMinutes } from "../shared/textStats";
 import { countWords, readPageTexts } from "../shared/pdfText";
 
 export type WordCountOptions = Record<string, never>;
 
-/** Pure: "about 3 min" reading time at the shared reading speed. */
+/** Pure: "about 3 min" reading time at the shared reading speed and in the shared wording. */
 export function readingTime(words: number): string {
   if (words === 0) return "0 min";
-  const min = Math.max(1, Math.round(words / READING_WPM));
-  return min < 60 ? `about ${min} min` : `about ${Math.floor(min / 60)} h ${min % 60} min`;
+  const minutes = words / READING_WPM;
+  // Under an hour, the same wording as the other counters ("27 sec", "3 min 20 sec").
+  if (minutes < 60) return `about ${formatMinutes(minutes)}`;
+  const min = Math.round(minutes);
+  return `about ${Math.floor(min / 60)} h ${min % 60} min`;
 }
 
 /** Pure: page ranges like "1-3, 7". */

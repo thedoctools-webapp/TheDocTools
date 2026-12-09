@@ -1,6 +1,8 @@
 // Page text reader shared by text tools. Uses pdf.js: the browser build with the self-hosted
 // worker in the app, the legacy build without a worker in Node (tests, scripts).
 
+import { listWords } from "./textStats";
+
 export interface TextItemLike { str: string; transform: number[]; width: number; height: number; hasEOL?: boolean }
 
 type PdfJs = typeof import("pdfjs-dist");
@@ -78,16 +80,7 @@ export async function readPageTexts(
   }
 }
 
-const segmenter = typeof Intl !== "undefined" && "Segmenter" in Intl
-  ? new (Intl as unknown as { Segmenter: new (l?: string, o?: { granularity: string }) => { segment(s: string): Iterable<{ isWordLike?: boolean }> } }).Segmenter(undefined, { granularity: "word" })
-  : null;
-
-/** Pure: counts words. Handles languages written without spaces (Chinese, Japanese, Thai) where supported. */
+/** Pure: counts words with the reader every counter shares, so a PDF's text and the same text typed in give one number. */
 export function countWords(text: string): number {
-  if (segmenter) {
-    let n = 0;
-    for (const s of segmenter.segment(text)) if (s.isWordLike) n++;
-    return n;
-  }
-  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  return listWords(text).length;
 }

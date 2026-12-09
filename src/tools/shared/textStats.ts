@@ -58,8 +58,26 @@ export function countText(input: string): TextStats {
 /** A word in any language: letters, marks, digits, with apostrophes or hyphens allowed inside ("don't", "well-known"); a number such as 3.14 or 1,000 and a name such as example.com are one word. */
 const WORD_PATTERN = /[\p{L}\p{M}\p{N}_]+(?:['\u2019\-.][\p{L}\p{M}\p{N}_]+|(?<=\p{N}),(?=\p{N})[\p{L}\p{M}\p{N}_]+)*/gu;
 
+/** Scripts written without spaces between words; a run of them is split by the browser's word segmenter where it has one. */
+const UNSPACED_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
+type WordSegmenter = { segment(input: string): Iterable<{ segment: string; isWordLike?: boolean }> };
+const wordSegmenter: WordSegmenter | null = (() => {
+  const Segmenter = (Intl as unknown as { Segmenter?: new (locale?: string, options?: { granularity: "word" }) => WordSegmenter }).Segmenter;
+  return Segmenter ? new Segmenter(undefined, { granularity: "word" }) : null;
+})();
+
+/** The one word list every counter uses, typed text and PDF text alike. */
 export function listWords(text: string): string[] {
-  return text.match(WORD_PATTERN) ?? [];
+  const tokens = text.match(WORD_PATTERN) ?? [];
+  if (!wordSegmenter || !UNSPACED_SCRIPT.test(text)) return tokens;
+  const words: string[] = [];
+  for (const token of tokens) {
+    if (!UNSPACED_SCRIPT.test(token)) { words.push(token); continue; }
+    let found = false;
+    for (const part of wordSegmenter.segment(token)) if (part.isWordLike) { words.push(part.segment); found = true; }
+    if (!found) words.push(token);
+  }
+  return words;
 }
 
 /** Sentences end at . ! ? or an ellipsis followed by a space or the end, at CJK full stops, or at a blank line. "3.14" and "example.com" are not breaks. */

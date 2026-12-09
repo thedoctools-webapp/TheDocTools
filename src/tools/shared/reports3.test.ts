@@ -6,6 +6,7 @@ import { run as words, readingTime, pageRanges } from "../pdf-word-counter/engin
 import { run as structure } from "../pdf-structure-viewer/engine";
 import { run as a11y } from "../pdf-accessibility-checker/engine";
 import { joinItems, countWords } from "./pdfText";
+import { countText } from "./textStats";
 import { pdfVersion, isLockedFile } from "./pdfStructure";
 import { run as protect } from "../protect-pdf/engine";
 
@@ -31,10 +32,15 @@ describe("shared text helpers", () => {
   it("counts words, ignoring punctuation", () => {
     expect(countWords("Hello, world - this is   fine.")).toBe(5);
     expect(countWords("")).toBe(0);
+    // Same number as the Word Counter for the same text.
+    expect(countWords("A well-known 3.14 don't example.com")).toBe(countText("A well-known 3.14 don't example.com").words);
+    expect(countWords("A well-known 3.14 don't example.com")).toBe(5);
   });
   it("formats reading time and page ranges", () => {
     expect(readingTime(0)).toBe("0 min");
-    expect(readingTime(100)).toBe("about 1 min");
+    expect(readingTime(100)).toBe("about 27 sec");
+    expect(readingTime(750)).toBe("about 3 min 20 sec");
+    expect(readingTime(27000)).toBe("about 2 h 0 min");
     expect(readingTime(2250)).toBe("about 10 min");
     expect(pageRanges([1, 2, 3, 5, 7, 8])).toBe("1-3, 5, 7-8");
   });

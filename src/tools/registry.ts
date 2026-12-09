@@ -190,6 +190,12 @@ import keywordExtractor from "./keyword-extractor/tool.config";
 import readingTimeCalculator from "./reading-time-calculator/tool.config";
 import syllableCounter from "./syllable-counter/tool.config";
 import sentenceComplexity from "./sentence-complexity/tool.config";
+import keywordDensityAnalyzer from "./keyword-density-analyzer/tool.config";
+import textSimilarityChecker from "./text-similarity-checker/tool.config";
+import textEncodingDetector from "./text-encoding-detector/tool.config";
+import unicodeInspector from "./unicode-inspector/tool.config";
+import urlParser from "./url-parser/tool.config";
+import httpHeaderParser from "./http-header-parser/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -313,6 +319,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: readingTimeCalculator, load: () => import("./reading-time-calculator/Tool") },
   { config: syllableCounter, load: () => import("./syllable-counter/Tool") },
   { config: sentenceComplexity, load: () => import("./sentence-complexity/Tool") },
+  { config: keywordDensityAnalyzer, load: () => import("./keyword-density-analyzer/Tool") },
+  { config: textSimilarityChecker, load: () => import("./text-similarity-checker/Tool") },
+  { config: textEncodingDetector, load: () => import("./text-encoding-detector/Tool") },
+  { config: unicodeInspector, load: () => import("./unicode-inspector/Tool") },
+  { config: urlParser, load: () => import("./url-parser/Tool") },
+  { config: httpHeaderParser, load: () => import("./http-header-parser/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

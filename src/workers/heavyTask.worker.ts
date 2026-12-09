@@ -4,6 +4,7 @@
 // Keep pure | no DOM/window access.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import * as XLSX from "xlsx";
+import { countGraphemes, listWords } from "@/tools/shared/textStats";
 
 export type ImagePage = {
   jpegBytes: Uint8Array;
@@ -75,8 +76,9 @@ async function sha256Hex(buf: ArrayBuffer): Promise<string> {
 }
 
 function textStats(text: string) {
-  const chars = text.length;
-  const words = (text.match(/\S+/g) || []).length;
+  // Same reader as every counter tool: an emoji is one character and "3.14" is one word.
+  const chars = countGraphemes(text);
+  const words = listWords(text).length;
   const lines = text.split(/\r\n|\r|\n/).length;
   return { chars, words, lines };
 }

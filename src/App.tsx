@@ -194,9 +194,7 @@ const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
 const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
 const TimestampConverter = lazy(() => import("./pages/developer/TimestampConverter"));
 const UnixTimeConverter = lazy(() => import("./pages/developer/UnixTimeConverter"));
-const UrlParser = lazy(() => import("./pages/developer/UrlParser"));
 const UserAgentParser = lazy(() => import("./pages/developer/UserAgentParser"));
-const HttpHeaderParser = lazy(() => import("./pages/developer/HttpHeaderParser"));
 const ColorCodeConverter = lazy(() => import("./pages/developer/ColorCodeConverter"));
 const LoremIpsumGenerator = lazy(() => import("./pages/developer/LoremIpsumGenerator"));
 // New Developer Tools
@@ -211,7 +209,6 @@ const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkP
 // CSV & Data Tools
 const LogFileFormatter = lazy(() => import("./pages/data/LogFileFormatter"));
 // Text Conversion
-const TextEncodingDetector = lazy(() => import("./pages/text/TextEncodingDetector"));
 // Security Tools
 const FileIntegrityChecker = lazy(() => import("./pages/security/FileIntegrityChecker"));
 // Design Tools
@@ -418,7 +415,6 @@ const ImagePosterize = lazy(() => import("./pages/image/ImagePosterize"));
 const ImageColorQuantizer = lazy(() => import("./pages/image/ImageColorQuantizer"));
 const ImageOrientationFixer = lazy(() => import("./pages/image/ImageOrientationFixer"));
 const MetaTagAnalyzer = lazy(() => import("./pages/seo/MetaTagAnalyzer"));
-const KeywordDensityAnalyzer = lazy(() => import("./pages/seo/KeywordDensityAnalyzer"));
 const SerpPreview = lazy(() => import("./pages/seo/SerpPreview"));
 const RobotsTxtTester = lazy(() => import("./pages/seo/RobotsTxtTester"));
 const HtmlSitemapGenerator = lazy(() => import("./pages/seo/HtmlSitemapGenerator"));
@@ -439,10 +435,8 @@ const ShadowLayerGenerator = lazy(() => import("./pages/design/ShadowLayerGenera
 const CronExpressionParser = lazy(() => import("./pages/developer/CronExpressionParser"));
 const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTableGenerator"));
 const HttpRequestBuilder = lazy(() => import("./pages/developer/HttpRequestBuilder"));
-const UnicodeInspector = lazy(() => import("./pages/developer/UnicodeInspector"));
 const IpAddressLookup = lazy(() => import("./pages/developer/IpAddressLookup"));
 // Advanced Text & Content (Category 3)
-const TextSimilarityChecker = lazy(() => import("./pages/text/TextSimilarityChecker"));
 const MarkdownPreview = lazy(() => import("./pages/text/MarkdownPreview"));
 const FindAndReplace = lazy(() => import("./pages/text/FindAndReplace"));
 
@@ -635,9 +629,7 @@ const App = () => (
               <Route path="/regex-tester" element={<RegexTester />} />
               <Route path="/timestamp-converter" element={<TimestampConverter />} />
               <Route path="/unix-time-converter" element={<UnixTimeConverter />} />
-              <Route path="/url-parser" element={<UrlParser />} />
               <Route path="/user-agent-parser" element={<UserAgentParser />} />
-              <Route path="/http-header-parser" element={<HttpHeaderParser />} />
               <Route path="/color-code-converter" element={<ColorCodeConverter />} />
               <Route path="/lorem-ipsum-generator" element={<LoremIpsumGenerator />} />
               {/* Productivity Tools */}
@@ -680,7 +672,6 @@ const App = () => (
               {/* Text Conversion */}
                             <Route path="/text-mirror" element={<Navigate to="/tools" replace />} />
                             <Route path="/random-case" element={<Navigate to="/tools" replace />} />
-              <Route path="/text-encoding-detector" element={<TextEncodingDetector />} />
               {/* Security */}
               <Route path="/file-integrity-checker" element={<FileIntegrityChecker />} />
               {/* Developer */}
@@ -709,7 +700,6 @@ const App = () => (
               <Route path="/image-color-quantizer" element={<ImageColorQuantizer />} />
               <Route path="/image-orientation-fixer" element={<ImageOrientationFixer />} />
               <Route path="/meta-tag-analyzer" element={<MetaTagAnalyzer />} />
-              <Route path="/keyword-density-analyzer" element={<KeywordDensityAnalyzer />} />
               <Route path="/serp-preview" element={<SerpPreview />} />
               <Route path="/robots-txt-tester" element={<RobotsTxtTester />} />
               <Route path="/html-sitemap-generator" element={<HtmlSitemapGenerator />} />
@@ -752,11 +742,9 @@ const App = () => (
               <Route path="/markdown-table-generator" element={<MarkdownTableGenerator />} />
                             <Route path="/ascii-table-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/http-request-builder" element={<HttpRequestBuilder />} />
-              <Route path="/unicode-inspector" element={<UnicodeInspector />} />
               <Route path="/ip-address-inspector" element={<IpAddressLookup />} />
               {/* Advanced Text & Content (Category 3) */}
                             <Route path="/anagram-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/text-similarity-checker" element={<TextSimilarityChecker />} />
                             <Route path="/stop-words-highlighter" element={<Navigate to="/tools" replace />} />
               <Route path="/markdown-preview" element={<MarkdownPreview />} />
               <Route path="/find-and-replace" element={<FindAndReplace />} />

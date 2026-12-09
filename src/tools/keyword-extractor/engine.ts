@@ -6,7 +6,7 @@ export interface KeywordOptions { top: number; minLength: number }
 export const DEFAULT_KEYWORD_OPTIONS: KeywordOptions = { top: 15, minLength: 4 };
 
 /** Common English filler words. Other languages are filtered by length only. */
-const STOP_WORDS = new Set("a an the and or but if then so because of in on at to from by with for as is are was were be been being have has had do does did will would can could should may might must shall this that these those it its i you he she we they them us our your his her their what which who whom whose not no yes very just about over under up down out into more most some any all each every few many much than there here when where why how also only other such".split(" "));
+export const STOP_WORDS = new Set("a an the and or but if then so because of in on at to from by with for as is are was were be been being have has had do does did will would can could should may might must shall this that these those it its i you he she we they them us our your his her their what which who whom whose not no yes very just about over under up down out into more most some any all each every few many much than there here when where why how also only other such".split(" "));
 
 export function extractKeywords(text: string, options: KeywordOptions): [string, number][] {
   const { top, minLength } = options;
