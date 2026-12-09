@@ -6,7 +6,7 @@ const KeywordDensityAnalyzer = () => (
     process={(input) => {
       const words = input.toLowerCase().replace(/[^\p{L}\p{M}\p{N}_\s]/gu, "").split(/\s+/).filter(w => w.length > 2);
       const stopWords = new Set(["the","and","for","are","but","not","you","all","can","had","her","was","one","our","out","has","its","let","say","she","too","use","way","who","how","get"]);
-      const freq: Record<string, number> = {};
+      const freq: Record<string, number> = Object.create(null);
       words.forEach(w => { if (!stopWords.has(w)) freq[w] = (freq[w] || 0) + 1; });
       const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 30);
       const total = words.length;

@@ -184,6 +184,12 @@ import textWrap from "./text-wrap/tool.config";
 import textToSlug from "./text-to-slug/tool.config";
 import textColumnFormatter from "./text-column-formatter/tool.config";
 import titleCaseConverter from "./title-case-converter/tool.config";
+import textStatistics from "./text-statistics/tool.config";
+import wordFrequencyAnalyzer from "./word-frequency-analyzer/tool.config";
+import keywordExtractor from "./keyword-extractor/tool.config";
+import readingTimeCalculator from "./reading-time-calculator/tool.config";
+import syllableCounter from "./syllable-counter/tool.config";
+import sentenceComplexity from "./sentence-complexity/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -301,6 +307,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: textToSlug, load: () => import("./text-to-slug/Tool") },
   { config: textColumnFormatter, load: () => import("./text-column-formatter/Tool") },
   { config: titleCaseConverter, load: () => import("./title-case-converter/Tool") },
+  { config: textStatistics, load: () => import("./text-statistics/Tool") },
+  { config: wordFrequencyAnalyzer, load: () => import("./word-frequency-analyzer/Tool") },
+  { config: keywordExtractor, load: () => import("./keyword-extractor/Tool") },
+  { config: readingTimeCalculator, load: () => import("./reading-time-calculator/Tool") },
+  { config: syllableCounter, load: () => import("./syllable-counter/Tool") },
+  { config: sentenceComplexity, load: () => import("./sentence-complexity/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },

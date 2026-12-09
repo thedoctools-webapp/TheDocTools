@@ -25,3 +25,17 @@ export function CheckOption({ label, checked, onChange }: { label: string; check
     </label>
   );
 }
+
+/** A grid of live numbers shown beside a text tool's input. */
+export function LiveStats({ label, entries }: { label: string; entries: ReadonlyArray<readonly [string, string | number]> }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label={label} aria-live="polite">
+      {entries.map(([name, value]) => (
+        <div key={name} className="rounded-md border border-border bg-card p-3 text-center">
+          <div className="text-2xl font-bold tabular-nums text-foreground">{value}</div>
+          <div className="text-xs text-muted-foreground">{name}</div>
+        </div>
+      ))}
+    </div>
+  );
+}

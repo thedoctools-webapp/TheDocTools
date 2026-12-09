@@ -39,4 +39,9 @@ describe("countText", () => {
     expect(countSentences("Hello world. This is a test!" )).toEqual({ sentences: 2, averageWords: "3.0", longestWords: 4, shortestWords: 2 });
     expect(countSentences("..." )).toEqual({ sentences: 0, averageWords: "0.0", longestWords: 0, shortestWords: 0 });
   });
+
+  it("counts an emoji as one character, ignores lone dashes as words and does not split decimals", () => {
+    expect(countText("Pi is 3.14 - ok 🎉. ")).toMatchObject({ characters: 19, words: 4, sentences: 1 });
+    expect(countSentences("It costs 3.50 at example.com. Done.")).toMatchObject({ sentences: 2, longestWords: 5 });
+  });
 });

@@ -442,15 +442,9 @@ const HttpRequestBuilder = lazy(() => import("./pages/developer/HttpRequestBuild
 const UnicodeInspector = lazy(() => import("./pages/developer/UnicodeInspector"));
 const IpAddressLookup = lazy(() => import("./pages/developer/IpAddressLookup"));
 // Advanced Text & Content (Category 3)
-const ReadingTimeCalculator = lazy(() => import("./pages/text/ReadingTimeCalculator"));
-const KeywordExtractor = lazy(() => import("./pages/text/KeywordExtractor"));
-const WordFrequencyAnalyzer = lazy(() => import("./pages/text/WordFrequencyAnalyzer"));
 const TextSimilarityChecker = lazy(() => import("./pages/text/TextSimilarityChecker"));
-const SentenceComplexity = lazy(() => import("./pages/text/SentenceComplexity"));
-const TextStatistics = lazy(() => import("./pages/text/TextStatistics"));
 const MarkdownPreview = lazy(() => import("./pages/text/MarkdownPreview"));
 const FindAndReplace = lazy(() => import("./pages/text/FindAndReplace"));
-const SyllableCounter = lazy(() => import("./pages/text/SyllableCounter"));
 
 // Marketing pages
 const About = lazy(() => import("./pages/marketing/About"));
@@ -761,14 +755,9 @@ const App = () => (
               <Route path="/unicode-inspector" element={<UnicodeInspector />} />
               <Route path="/ip-address-inspector" element={<IpAddressLookup />} />
               {/* Advanced Text & Content (Category 3) */}
-              <Route path="/reading-time-calculator" element={<ReadingTimeCalculator />} />
-              <Route path="/keyword-extractor" element={<KeywordExtractor />} />
-              <Route path="/word-frequency-analyzer" element={<WordFrequencyAnalyzer />} />
                             <Route path="/anagram-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/text-similarity-checker" element={<TextSimilarityChecker />} />
-              <Route path="/sentence-complexity" element={<SentenceComplexity />} />
                             <Route path="/stop-words-highlighter" element={<Navigate to="/tools" replace />} />
-              <Route path="/text-statistics" element={<TextStatistics />} />
               <Route path="/markdown-preview" element={<MarkdownPreview />} />
               <Route path="/find-and-replace" element={<FindAndReplace />} />
                             <Route path="/random-text-generator" element={<Navigate to="/tools" replace />} />
@@ -778,7 +767,6 @@ const App = () => (
                             <Route path="/text-to-ascii-art" element={<Navigate to="/tools" replace />} />
                             <Route path="/tongue-twister-analyzer" element={<Navigate to="/tools" replace />} />
                             <Route path="/text-tone-analyzer" element={<Navigate to="/tools" replace />} />
-              <Route path="/syllable-counter" element={<SyllableCounter />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />

@@ -1,5 +1,6 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
+import { countGraphemes, listWords, splitSentences } from "../shared/textStats";
 
 export interface CharacterStats {
   characters: number;
@@ -13,13 +14,13 @@ export interface CharacterStats {
 
 export function countCharacters(input: string): CharacterStats {
   const trimmed = input.trim();
-  const words = trimmed ? trimmed.split(/\s+/u).length : 0;
+  const words = listWords(input).length;
   return {
-    characters: input.length,
-    charactersNoSpaces: input.replace(/\s/gu, "").length,
+    characters: countGraphemes(input),
+    charactersNoSpaces: countGraphemes(input.replace(/\s/gu, "")),
     words,
-    sentences: trimmed ? input.split(/[.!?]+/u).filter(Boolean).length : 0,
-    lines: input ? input.split("\n").length : 0,
+    sentences: splitSentences(input).length,
+    lines: input ? input.split(/\r?\n/).length : 0,
     paragraphs: trimmed ? input.split(/\n\s*\n/u).filter(Boolean).length : 0,
     readingTime: Math.ceil(words / 200),
   };

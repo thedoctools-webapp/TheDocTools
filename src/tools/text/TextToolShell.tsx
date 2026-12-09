@@ -22,7 +22,7 @@ interface TextToolShellProps<O extends object> {
   safetyNotice?: string;
   safetyNoticeTone?: SafetyNoticeTone;
   renderCustomInput?: (options: O, setOptions: (options: O) => void) => ReactNode;
-  renderInputFeedback?: (input: string) => ReactNode;
+  renderInputFeedback?: (input: string, options: O) => ReactNode;
   renderOptions?: (options: O, setOptions: (options: O) => void) => ReactNode;
   renderResult?: (output: string, options: O) => ReactNode;
   onResult?: (output: string, options: O) => void;
@@ -147,7 +147,7 @@ export default function TextToolShell<O extends object>({ config, icon, colorCla
             </div>
           </div>
         )}
-        {renderInputFeedback?.(input)}
+        {renderInputFeedback?.(input, options)}
         <div className="flex flex-wrap gap-3">
           <Button size="lg" onClick={run} disabled={busy || (!renderCustomInput && !input.trim())}>
             {busy ? "Processing..." : typeof actionLabel === "function" ? actionLabel(options) : actionLabel ?? `Run ${config.name}`}

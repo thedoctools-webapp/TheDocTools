@@ -17,7 +17,7 @@ const jaccard = (a: Set<string>, b: Set<string>) => {
 const cosine = (a: string, b: string) => {
   const wa = (a.toLowerCase().match(WORDS) || []);
   const wb = (b.toLowerCase().match(WORDS) || []);
-  const fa: Record<string, number> = {}, fb: Record<string, number> = {};
+  const fa: Record<string, number> = Object.create(null), fb: Record<string, number> = Object.create(null);
   for (const w of wa) fa[w] = (fa[w] || 0) + 1;
   for (const w of wb) fb[w] = (fb[w] || 0) + 1;
   const keys = new Set([...Object.keys(fa), ...Object.keys(fb)]);

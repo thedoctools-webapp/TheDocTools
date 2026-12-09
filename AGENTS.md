@@ -17,7 +17,6 @@
 - PDF compression tools share `src/tools/shared/compressPdf.ts` with an injectable browser renderer and explicit rasterization-loss disclosures | keep output behavior consistent, testable, and client-side.
 - OCR tools use local static Tesseract assets, retain source PDF pages, overlay text-only OCR layers, and refuse signed inputs | preserve client-side privacy and source visuals.
 - Text-only utilities use a shared `src/tools/text/TextToolShell` with lazy pure engines and support for option controls | keep developer/data/text tools consistent without involving file processing.
-- Live text-analysis utilities use a pure shared statistics helper and expose current counts beside their input | preserve immediate feedback while keeping counts easy to test.
 - Option-driven generators may provide custom controls, result rendering and in-memory recent outputs through `TextToolShell` | preserve shared privacy, download, accessibility and route behavior without forcing text-entry UI.
 - Random picks in tools go through `src/tools/shared/secureRandom` (Web Crypto, rejection sampling; never modulo or Math.random) | unbiased passwords, tokens and draws.
 - JSON-to-CSV/XML/YAML engines share a pure local converter module; CSV output uses the formula-safe shared CSV encoder | structured-data exports must preserve values and avoid spreadsheet formula injection.
@@ -25,7 +24,6 @@
 - URL encoder and decoder routes share a pure local URL-component codec while retaining separate registry entries | keep paired tools consistent without losing their individual search URLs.
 - String escape and unescape routes share a pure local codec with explicit malformed-escape errors | keep round trips consistent and avoid silently corrupting pasted text.
 - Unicode escape and unescape routes share a local code-point-aware codec and reject malformed or out-of-range escapes | preserve emoji and avoid invalid Unicode output.
-- Simple text normalization tools use pure local engines with fixed-input tests and the shared text shell | keep behavior deterministic and privacy-preserving.
 - Base64 and HTML entity encoder/decoder routes share pure local codecs (`shared/base64Codec`, `shared/htmlEntityCodec`); decoding never renders markup and rejects non-UTF-8 Base64 | avoids script execution from pasted HTML and garbled binary output.
 - Simple string-to-string engines use `src/tools/shared/textTransform.runTextTransform` and throw `InvalidTextInput` for user-fixable input | one progress, cancel and error contract without per-tool boilerplate.
 - Long catalog grids render incrementally with shared pagination while filters and searches operate on the complete catalog | avoid oversized first renders without hiding matching tools.
@@ -58,3 +56,4 @@
 - Any tool reading a JWT goes through `jwt-decoder/engine.readJwt` and never labels an unverified token valid | the browser cannot check the signature.
 - Password strength is rated only by `src/tools/shared/passwordStrength`; reports never echo the password | one honest estimate, no secrets in downloads.
 - Text tools match letters with `\p{L}\p{M}\p{N}`, never `\w` or `[a-z]`, and take their settings from options, never constants | ASCII patterns mangle non-English text.
+- Live text-analysis tools show current counts beside their input; word, sentence, character and syllable counts come only from `shared/textStats`, tallies use a Map, and English-only measures return null for other text | one definition of a word, no invented scores.
