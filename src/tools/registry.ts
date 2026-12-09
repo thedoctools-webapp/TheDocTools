@@ -196,6 +196,11 @@ import textEncodingDetector from "./text-encoding-detector/tool.config";
 import unicodeInspector from "./unicode-inspector/tool.config";
 import urlParser from "./url-parser/tool.config";
 import httpHeaderParser from "./http-header-parser/tool.config";
+import loremIpsumGenerator from "./lorem-ipsum-generator/tool.config";
+import logFileFormatter from "./log-file-formatter/tool.config";
+import cronExpressionParser from "./cron-expression-parser/tool.config";
+import cssUnitConverter from "./css-unit-converter/tool.config";
+import timestampConverter from "./timestamp-converter/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -325,6 +330,11 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: unicodeInspector, load: () => import("./unicode-inspector/Tool") },
   { config: urlParser, load: () => import("./url-parser/Tool") },
   { config: httpHeaderParser, load: () => import("./http-header-parser/Tool") },
+  { config: loremIpsumGenerator, load: () => import("./lorem-ipsum-generator/Tool") },
+  { config: logFileFormatter, load: () => import("./log-file-formatter/Tool") },
+  { config: cronExpressionParser, load: () => import("./cron-expression-parser/Tool") },
+  { config: cssUnitConverter, load: () => import("./css-unit-converter/Tool") },
+  { config: timestampConverter, load: () => import("./timestamp-converter/Tool") },
   { config: compressPdf, load: () => import("./compress-pdf/Tool") },
   { config: optimizePdf, load: () => import("./optimize-pdf/Tool") },
   { config: compressImagesPdf, load: () => import("./compress-images-pdf/Tool") },
