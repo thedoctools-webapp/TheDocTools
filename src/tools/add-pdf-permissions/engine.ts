@@ -1,5 +1,6 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
+import { secureRandomIndices } from "../shared/secureRandom";
 
 export interface PermissionOptions {
   allowPrinting: boolean;
@@ -10,11 +11,10 @@ export interface PermissionOptions {
   ownerPassword: string;
 }
 
-/** 24 random characters from WebCrypto. */
+/** 24 random characters from WebCrypto, each equally likely. */
 export function randomOwnerPassword(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
-  const bytes = crypto.getRandomValues(new Uint8Array(24));
-  return Array.from(bytes, (b) => chars[b % chars.length]).join("");
+  return secureRandomIndices(24, chars.length).map((pick) => chars[pick]).join("");
 }
 
 /** Plain summary of what readers will block, e.g. "Blocks printing and copying". */

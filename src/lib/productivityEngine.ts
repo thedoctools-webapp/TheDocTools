@@ -1,4 +1,5 @@
 import { LucideIcon } from "lucide-react";
+import { secureRandomIndices } from "@/tools/shared/secureRandom";
 
 // ── Input field definitions ──
 export type InputType = "text" | "number" | "textarea" | "select" | "checkbox" | "slider" | "color";
@@ -100,7 +101,8 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       processLabel: "Generate Colors", outputType: "custom",
       process: (inp) => {
         const count = Math.min(Number(inp.count) || 6, 20);
-        const colors = Array.from({ length: count }, () => "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0"));
+        const picks = secureRandomIndices(count, 0x1000000);
+        const colors = Array.from({ length: count }, (_, index) => "#" + picks[index].toString(16).padStart(6, "0"));
         const swatches = colors.map(c => `<div class="flex items-center gap-2"><div style="background:${c}" class="w-10 h-10 rounded border"></div><code class="text-sm font-mono">${c}</code></div>`).join("");
         return { html: `<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${swatches}</div>` };
       },
@@ -116,7 +118,7 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
         const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
         const count = Math.min(Number(inp.count) || 10, 50);
         const len = Math.min(Math.max(Number(inp.length) || 16, 4), 128);
-        return Array.from({ length: count }, () => Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join("")).join("\n");
+        return Array.from({ length: count }, () => secureRandomIndices(len, chars.length).map((pick) => chars[pick]).join("")).join("\n");
       },
     },
     {
