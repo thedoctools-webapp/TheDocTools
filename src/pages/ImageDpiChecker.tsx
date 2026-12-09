@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToolRun } from "@/hooks/useToolRun";
+import { readImageDpi } from "@/lib/imageDpi";
 
 const formatBytes = (bytes: number) => {
   if (bytes === 0) return "0 B";
@@ -18,45 +19,7 @@ const formatBytes = (bytes: number) => {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
 };
 
-const extractDpi = async (file: File): Promise<{ dpiX: number; dpiY: number } | null> => {
-  const buffer = await file.arrayBuffer();
-  const view = new DataView(buffer);
-
-  // JPEG: look for JFIF APP0 marker
-  if (view.getUint8(0) === 0xff && view.getUint8(1) === 0xd8) {
-    let offset = 2;
-    while (offset < buffer.byteLength - 4) {
-      if (view.getUint8(offset) === 0xff && view.getUint8(offset + 1) === 0xe0) {
-        const units = view.getUint8(offset + 11);
-        const xDensity = view.getUint16(offset + 12);
-        const yDensity = view.getUint16(offset + 14);
-        if (units === 1) return { dpiX: xDensity, dpiY: yDensity };
-        if (units === 2) return { dpiX: Math.round(xDensity * 2.54), dpiY: Math.round(yDensity * 2.54) };
-        return { dpiX: xDensity, dpiY: yDensity };
-      }
-      offset++;
-    }
-  }
-
-  // PNG: look for pHYs chunk
-  if (view.getUint8(0) === 0x89 && view.getUint8(1) === 0x50) {
-    let offset = 8;
-    while (offset < buffer.byteLength - 12) {
-      const len = view.getUint32(offset);
-      const type = String.fromCharCode(view.getUint8(offset + 4), view.getUint8(offset + 5), view.getUint8(offset + 6), view.getUint8(offset + 7));
-      if (type === "pHYs") {
-        const ppuX = view.getUint32(offset + 8);
-        const ppuY = view.getUint32(offset + 12);
-        const unit = view.getUint8(offset + 16);
-        if (unit === 1) return { dpiX: Math.round(ppuX / 39.3701), dpiY: Math.round(ppuY / 39.3701) };
-        return { dpiX: ppuX, dpiY: ppuY };
-      }
-      offset += 12 + len;
-    }
-  }
-
-  return null;
-};
+const extractDpi = async (file: File) => readImageDpi(await file.arrayBuffer());
 
 const ImageDpiChecker = () => {
   const { run } = useToolRun("image-dpi-checker");
@@ -83,17 +46,17 @@ const ImageDpiChecker = () => {
     }, { bytesIn: f.size, errorToast: "Could not read DPI" });
   }, [run]);
 
-  const effectiveDpi = dpi || { dpiX: 72, dpiY: 72 };
-  const printW = dims ? (dims.w / effectiveDpi.dpiX).toFixed(2) : "—";
-  const printH = dims ? (dims.h / effectiveDpi.dpiY).toFixed(2) : "—";
+  // Without a DPI in the file there is no print size or quality to state; nothing is assumed.
+  const printSize = dims && dpi ? `${(dims.w / dpi.dpiX).toFixed(2)} × ${(dims.h / dpi.dpiY).toFixed(2)} in` : null;
+  const at300 = dims ? `${(dims.w / 300).toFixed(2)} × ${(dims.h / 300).toFixed(2)} in` : "-";
 
   const rows = file && checked
     ? [
-        ["Horizontal DPI", dpi ? `${dpi.dpiX}` : "Not embedded (default 72)"],
-        ["Vertical DPI", dpi ? `${dpi.dpiY}` : "Not embedded (default 72)"],
-        ["Pixel Dimensions", dims ? `${dims.w} × ${dims.h} px` : "—"],
-        ["Print Size (inches)", `${printW} × ${printH} in`],
-        ["Print Quality", effectiveDpi.dpiX >= 300 ? "High (Print ready)" : effectiveDpi.dpiX >= 150 ? "Medium (Good for web)" : "Low (Screen only)"],
+        ["Horizontal DPI", dpi ? `${dpi.dpiX}` : "Not stored in this file"],
+        ["Vertical DPI", dpi ? `${dpi.dpiY}` : "Not stored in this file"],
+        ["Pixel Dimensions", dims ? `${dims.w} × ${dims.h} px` : "-"],
+        ["Print Size at the stored DPI", printSize ?? "Unknown (no DPI stored)"],
+        ["Largest sharp print (300 DPI)", at300],
         ["File Size", formatBytes(file.size)],
       ]
     : [];
@@ -114,8 +77,8 @@ const ImageDpiChecker = () => {
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <h3 className="text-sm font-medium text-foreground">DPI Information</h3>
-                  <Badge variant={effectiveDpi.dpiX >= 300 ? "default" : "secondary"}>
-                    {effectiveDpi.dpiX} DPI
+                  <Badge variant={dpi && dpi.dpiX >= 300 ? "default" : "secondary"}>
+                    {dpi ? `${dpi.dpiX} DPI` : "No DPI stored"}
                   </Badge>
                 </div>
                 <table className="w-full text-sm">

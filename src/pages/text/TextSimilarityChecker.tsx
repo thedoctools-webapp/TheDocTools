@@ -5,7 +5,9 @@ import { Textarea } from "@/components/ui/textarea";
 import FAQSection from "@/components/FAQSection";
 import RelatedToolsGrid from "@/components/RelatedToolsGrid";
 
-const tokenize = (s: string) => new Set(s.toLowerCase().match(/[\w']+/g) || []);
+// Words of every language, so non-English texts are compared instead of both looking empty.
+const WORDS = /[\p{L}\p{M}\p{N}']+/gu;
+const tokenize = (s: string) => new Set(s.toLowerCase().match(WORDS) || []);
 const jaccard = (a: Set<string>, b: Set<string>) => {
   if (!a.size && !b.size) return 1;
   const inter = new Set([...a].filter(x => b.has(x)));
@@ -13,8 +15,8 @@ const jaccard = (a: Set<string>, b: Set<string>) => {
   return inter.size / uni.size;
 };
 const cosine = (a: string, b: string) => {
-  const wa = (a.toLowerCase().match(/[\w']+/g) || []);
-  const wb = (b.toLowerCase().match(/[\w']+/g) || []);
+  const wa = (a.toLowerCase().match(WORDS) || []);
+  const wb = (b.toLowerCase().match(WORDS) || []);
   const fa: Record<string, number> = {}, fb: Record<string, number> = {};
   for (const w of wa) fa[w] = (fa[w] || 0) + 1;
   for (const w of wb) fb[w] = (fb[w] || 0) + 1;
