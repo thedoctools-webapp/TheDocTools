@@ -1,3 +1,4 @@
+import { assertSavedAs } from "@/lib/pictureExport";
 import { useState, useCallback } from "react";
 import { Download, Trash2, Sparkles, Archive, LucideIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -101,7 +102,7 @@ const ImageConversionTool = ({
         }
         ctx.drawImage(img, 0, 0);
         canvas.toBlob(
-          (blob) => blob ? resolve(blob) : reject(new Error("Conversion failed")),
+          (blob) => { try { resolve(assertSavedAs(blob, outputMime)); } catch (e) { reject(e); } },
           outputMime,
           outputMime === "image/png" ? undefined : quality
         );

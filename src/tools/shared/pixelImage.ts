@@ -315,3 +315,161 @@ export async function runPixelTool(
     return { ok: false, error: { code: "processing_failed", message: "The picture could not be processed. Please try again." } };
   }
 }
+
+// ---------- adjustments (same formulas as the CSS filter functions of the same name) ----------
+
+/** 100 changes nothing; every colour value is multiplied by percent / 100. */
+export const brightness = (r: Raster, percent: number) => mapColour(r, tableOf((v) => (v * percent) / 100));
+/** 100 changes nothing; values move away from (or towards) mid grey by percent / 100. */
+export const contrast = (r: Raster, percent: number) => mapColour(r, tableOf((v) => ((v - 127.5) * percent) / 100 + 127.5));
+
+type Step = (c: [number, number, number]) => void;
+const clamp255 = (v: number) => (v < 0 ? 0 : v > 255 ? 255 : v);
+const matrixStep = (m: number[]): Step => (c) => {
+  const [r, g, b] = c;
+  c[0] = clamp255(m[0] * r + m[1] * g + m[2] * b); c[1] = clamp255(m[3] * r + m[4] * g + m[5] * b); c[2] = clamp255(m[6] * r + m[7] * g + m[8] * b);
+};
+const saturateStep = (s: number) => matrixStep([0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s, 0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s, 0.213 - 0.213 * s, 0.715 - 0.715 * s, 0.072 + 0.928 * s]);
+const greyStep = () => matrixStep([0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722]);
+const sepiaStep = (a: number) => { const k = 1 - a; return matrixStep([0.393 + 0.607 * k, 0.769 - 0.769 * k, 0.189 - 0.189 * k, 0.349 - 0.349 * k, 0.686 + 0.314 * k, 0.168 - 0.168 * k, 0.272 - 0.272 * k, 0.534 - 0.534 * k, 0.131 + 0.869 * k]); };
+const contrastStep = (f: number): Step => (c) => { for (let i = 0; i < 3; i++) c[i] = clamp255((c[i] - 127.5) * f + 127.5); };
+const brightnessStep = (f: number): Step => (c) => { for (let i = 0; i < 3; i++) c[i] = clamp255(c[i] * f); };
+function runSteps(r: Raster, steps: Step[]): Raster {
+  const out = copyOf(r), d = out.data, c: [number, number, number] = [0, 0, 0];
+  for (let i = 0; i < d.length; i += 4) {
+    c[0] = d[i]; c[1] = d[i + 1]; c[2] = d[i + 2];
+    for (const step of steps) step(c);
+    d[i] = Math.round(c[0]); d[i + 1] = Math.round(c[1]); d[i + 2] = Math.round(c[2]);
+  }
+  return out;
+}
+/** 0 is grey, 100 changes nothing, above 100 is more vivid. */
+export const saturate = (r: Raster, percent: number) => runSteps(r, [saturateStep(percent / 100)]);
+
+export type FilterName = "grayscale" | "sepia" | "vintage" | "bw";
+export const FILTER_RECIPES: Record<FilterName, string> = {
+  grayscale: "every colour becomes the grey of the same brightness",
+  sepia: "full sepia tone",
+  vintage: "half sepia, contrast 90%, brightness 90%, saturation 80%",
+  bw: "grey with contrast raised to 120%",
+};
+export function filter(r: Raster, name: FilterName): Raster {
+  if (name === "grayscale") return runSteps(r, [greyStep()]);
+  if (name === "sepia") return runSteps(r, [sepiaStep(1)]);
+  if (name === "vintage") return runSteps(r, [sepiaStep(0.5), contrastStep(0.9), brightnessStep(0.9), saturateStep(0.8)]);
+  if (name === "bw") return runSteps(r, [greyStep(), contrastStep(1.2)]);
+  throw new InvalidImageInput("Choose a filter.");
+}
+
+// ---------- blur, sharpen, pixelate ----------
+
+/** One blur pass along rows or columns; pixels beyond the border repeat the border. */
+function linePass(src: Float32Array, dst: Float32Array, w: number, h: number, horizontal: boolean, kernel: Float32Array | number) {
+  const len = horizontal ? w : h, lines = horizontal ? h : w, stride = horizontal ? 1 : w;
+  for (let line = 0; line < lines; line++) {
+    const base = horizontal ? line * w : line;
+    const at = (x: number) => src[base + (x < 0 ? 0 : x >= len ? len - 1 : x) * stride];
+    if (typeof kernel === "number") {
+      const radius = kernel, size = 2 * radius + 1;
+      let sum = 0;
+      for (let k = -radius; k <= radius; k++) sum += at(k);
+      dst[base] = sum / size;
+      for (let x = 1; x < len; x++) { sum += at(x + radius) - at(x - radius - 1); dst[base + x * stride] = sum / size; }
+    } else {
+      const radius = (kernel.length - 1) / 2;
+      for (let x = 0; x < len; x++) {
+        let sum = 0;
+        for (let k = -radius; k <= radius; k++) sum += at(x + k) * kernel[k + radius];
+        dst[base + x * stride] = sum;
+      }
+    }
+  }
+}
+/** Blurs one plane in place. Small strengths use a true Gaussian kernel; larger ones three box passes, a close and fast stand-in. */
+function blurPlane(plane: Float32Array, tmp: Float32Array, w: number, h: number, sigma: number) {
+  if (sigma < 2) {
+    const radius = Math.max(1, Math.ceil(sigma * 3)), kernel = new Float32Array(2 * radius + 1);
+    let total = 0;
+    for (let k = -radius; k <= radius; k++) { kernel[k + radius] = Math.exp(-(k * k) / (2 * sigma * sigma)); total += kernel[k + radius]; }
+    for (let k = 0; k < kernel.length; k++) kernel[k] /= total;
+    linePass(plane, tmp, w, h, true, kernel); linePass(tmp, plane, w, h, false, kernel);
+    return;
+  }
+  let low = Math.floor(Math.sqrt((12 * sigma * sigma) / 3 + 1));
+  if (low % 2 === 0) low--;
+  const lowCount = Math.round((12 * sigma * sigma - 3 * low * low - 12 * low - 9) / (-4 * low - 4));
+  for (let pass = 0; pass < 3; pass++) {
+    const radius = ((pass < lowCount ? low : low + 2) - 1) / 2;
+    linePass(plane, tmp, w, h, true, radius); linePass(tmp, plane, w, h, false, radius);
+  }
+}
+/** Gaussian-style blur; `sigma` is the strength in pixels. See-through pixels do not bleed their hidden colour. */
+export function blur(r: Raster, sigma: number): Raster {
+  const out = copyOf(r);
+  if (!(sigma > 0)) return out;
+  const { width: w, height: h, data: d } = r, o = out.data, n = w * h;
+  const plane = new Float32Array(n), tmp = new Float32Array(n);
+  const seeThrough = hasTransparency(r);
+  // The blurred transparency is kept unrounded: dividing by a rounded value would shift colours by one step.
+  const alpha = seeThrough ? new Float32Array(n) : null;
+  if (alpha) {
+    for (let p = 0; p < n; p++) alpha[p] = d[p * 4 + 3];
+    blurPlane(alpha, tmp, w, h, sigma);
+    for (let p = 0; p < n; p++) o[p * 4 + 3] = Math.round(alpha[p]);
+  }
+  for (let c = 0; c < 3; c++) {
+    for (let p = 0; p < n; p++) plane[p] = alpha ? (d[p * 4 + c] * d[p * 4 + 3]) / 255 : d[p * 4 + c];
+    blurPlane(plane, tmp, w, h, sigma);
+    for (let p = 0; p < n; p++) o[p * 4 + c] = !alpha ? Math.round(plane[p]) : alpha[p] < 0.5 ? 0 : Math.round((plane[p] * 255) / alpha[p]);
+  }
+  return out;
+}
+/** Unsharp mask: each colour value moves away from its blurred value by amount percent. Flat areas do not change. */
+export function sharpen(r: Raster, amountPercent: number, radius: number): Raster {
+  const soft = blur(r, radius), out = copyOf(r), o = out.data, s = soft.data, d = r.data, k = amountPercent / 100;
+  for (let i = 0; i < o.length; i += 4) for (let c = 0; c < 3; c++) o[i + c] = Math.round(d[i + c] + k * (d[i + c] - s[i + c]));
+  return out;
+}
+/** Every block of size x size pixels (counted from the top left) becomes its average colour. A fractional size is used by the reduced preview. */
+export function pixelate(r: Raster, size: number): Raster {
+  const out = copyOf(r), { width: w, height: h, data: d } = r, o = out.data;
+  if (!(size > 1)) return out;
+  const cols = Math.ceil(w / size), rows = Math.ceil(h / size);
+  const sums = new Float64Array(cols * rows * 5); // r, g, b (alpha-weighted), alpha, pixel count
+  const blockOf = (x: number, y: number) => (Math.min(rows - 1, Math.floor(y / size)) * cols + Math.min(cols - 1, Math.floor(x / size))) * 5;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, k = blockOf(x, y), a = d[i + 3];
+    sums[k] += d[i] * a; sums[k + 1] += d[i + 1] * a; sums[k + 2] += d[i + 2] * a; sums[k + 3] += a; sums[k + 4]++;
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, k = blockOf(x, y), sa = sums[k + 3];
+    o[i] = sa ? Math.round(sums[k] / sa) : 0; o[i + 1] = sa ? Math.round(sums[k + 1] / sa) : 0; o[i + 2] = sa ? Math.round(sums[k + 2] / sa) : 0; o[i + 3] = Math.round(sa / sums[k + 4]);
+  }
+  return out;
+}
+/**
+ * Blurs everything outside an oval in the middle of the picture. `sizePercent`
+ * is the oval's width and height as a share of the picture. With `soft`, the
+ * blur fades in over a quarter of the oval's radius instead of starting at a hard line.
+ */
+export function focusBlur(r: Raster, sigma: number, sizePercent: number, soft: boolean): Raster {
+  const blurred = blur(r, sigma), out = copyOf(r), { width: w, height: h, data: d } = r, o = out.data, b = blurred.data;
+  const cx = (w - 1) / 2, cy = (h - 1) / 2, rx = Math.max(0.5, (w * sizePercent) / 200), ry = Math.max(0.5, (h * sizePercent) / 200);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dist = Math.hypot((x - cx) / rx, (y - cy) / ry);
+    let f = dist > 1 ? 1 : 0;
+    if (soft) { const t = Math.min(1, Math.max(0, (dist - 1) / 0.25)); f = t * t * (3 - 2 * t); }
+    if (f === 0) continue;
+    const i = (y * w + x) * 4;
+    for (let c = 0; c < 4; c++) o[i + c] = Math.round(d[i + c] + (b[i + c] - d[i + c]) * f);
+  }
+  return out;
+}
+
+export type SaveAs = "auto" | "png" | "jpg";
+/** Names a single result. "auto" keeps a JPG as JPG and saves every other type as PNG. */
+export function saved(base: string, suffix: string, raster: Raster, sourceName: string, saveAs: SaveAs): PixelOutput {
+  if (saveAs !== "auto" && saveAs !== "png" && saveAs !== "jpg") throw new InvalidImageInput("Choose a file type to save as.");
+  const jpg = saveAs === "jpg" || (saveAs === "auto" && /\.jpe?g$/i.test(sourceName));
+  return { name: `${base}-${suffix}.${jpg ? "jpg" : "png"}`, raster, mime: jpg ? "image/jpeg" : "image/png" };
+}

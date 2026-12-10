@@ -85,13 +85,14 @@ const ImageResizer = () => {
     setProcessing(true);
     await run(async () => {
       const buf = await file.arrayBuffer();
-      const mime = file.type || "image/png";
+      // Browsers write JPG, PNG and WebP; every other type (GIF, BMP, SVG...) is saved as PNG and named so.
+      const mime = file.type === "image/jpeg" || file.type === "image/webp" ? file.type : "image/png";
       const blob = await runWorker<Blob>({
         op: "imageResize",
         payload: buf,
         options: { width, height, mime, quality: mime === "image/png" ? undefined : 0.92 },
       });
-      const ext = file.name.split(".").pop() || "png";
+      const ext = mime === "image/jpeg" ? "jpg" : mime === "image/webp" ? "webp" : "png";
       saveAs(blob, file.name.replace(/\.[^.]+$/, `-${width}x${height}.${ext}`));
       toast.success(`Resized to ${width}×${height}`);
     }, { bytesIn: file.size, errorToast: "Could not resize image" });

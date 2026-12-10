@@ -1,3 +1,4 @@
+import { canvasToPicture } from "@/lib/pictureExport";
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Download, Trash2, Image, FileImage, Settings2, Sparkles, Archive, Repeat } from "lucide-react";
@@ -129,20 +130,8 @@ const ImageConverter = () => {
 
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-        const mimeType = format === "ico" ? "image/png" : `image/${format}`;
         const qualityValue = isLossy ? quality : undefined;
-
-        canvas.toBlob(
-          (blob) => {
-            if (blob) {
-              resolve(blob);
-            } else {
-              reject(new Error("Conversion failed"));
-            }
-          },
-          mimeType,
-          qualityValue
-        );
+        canvasToPicture(canvas, format, qualityValue).then(resolve, reject);
       };
       img.onerror = () => reject(new Error("Failed to load image"));
       img.src = URL.createObjectURL(file);
@@ -310,7 +299,7 @@ const ImageConverter = () => {
             maxSizeMB={50}
             onFilesSelected={handleFilesSelected}
             label="Drop your images here"
-            sublabel="Supports JPG, PNG, WEBP, GIF, BMP, TIFF, AVIF • Up to 50 files"
+            sublabel="Supports JPG, PNG, WEBP, GIF, BMP, AVIF | Up to 50 files"
           />
         ) : (
           <div className="space-y-4">

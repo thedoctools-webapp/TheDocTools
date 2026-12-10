@@ -47,6 +47,7 @@ const SVG = FIX("sample.svg");
 const JSONF = FIX("sample.json");
 const HALF = FIX("half.png"); // 8x4, left half black, right half white
 const GRADIENT = FIX("gradient.png"); // 64x48, 3,072 different colours
+const STEP = FIX("step.png"); // 40x4, left half grey 100, right half grey 200
 const GREY64 = FIX("grey64.png"); // 4x4 of rgb(64,64,64)
 const SIDEWAYS = FIX("sideways.jpg"); // stored 40x20 (left red, right blue) with turn marker 6
 const PDF_BLANK = FIX("sample-blank.pdf"); // 1 text page + 1 blank page
@@ -239,8 +240,8 @@ const SPECS = [
     check: async (b) => { assert(isJpg(b) || isZip(b), "not a JPG"); return "jpg"; } })),
   ...[["webp-to-png", WEBP], ["bmp-to-png", BMP], ["svg-to-png", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/^convert/i],
     check: async (b) => { assert(isPng(b) || isZip(b), "not a PNG"); return "png"; } })),
-  ...[["image-flipper", [/^flip horizontal$/i, /^flip image$/i]], ["image-border", [/add border to image/i]], ["image-filters", [/grayscale/i, /apply/i]],
-      ["image-cropper", [/apply|crop|download/i]], ["image-pixelate", []], ["image-saturation", []], ["image-background-blur", []]].map(([slug, clicks]) => ({ slug, files: [PNG], clicks,
+  ...[["image-flipper", [/^flip horizontal$/i, /^flip image$/i]], ["image-border", [/add border to image/i]],
+      ["image-cropper", [/apply|crop|download/i]]].map(([slug, clicks]) => ({ slug, files: [PNG], clicks,
     check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b) || isZip(b), "not an image"); const sz = imgSize(b); if (sz) assert(sz.w === 64 || sz.w === 48 || sz.w > 64, `wrong size ${sz.w}x${sz.h}`); if (sz && ["image-pixelate","image-saturation","image-background-blur"].includes(slug)) assert(sz.w === 64 && sz.h === 48, `blank default canvas ${sz.w}x${sz.h}`); return sz ? `${sz.w}x${sz.h}` : "image"; } })),
   ...[["unlock-pdf", PDF, [/^unlock (?:\d+ )?pdfs?$/i]], ["pdf-blank-page-remover", PDF_BLANK, [/^remove blank pages$/i]], ["pdf-bookmark-editor", PDF, [/add bookmark/i, /save bookmarks/i]]].map(([slug, f, clicks]) => ({ slug, files: [f], clicks, fillTextInputs: slug === "pdf-bookmark-editor",
     check: async (b) => { assert(isPdf(b) || isZip(b), "not a PDF"); return isPdf(b) ? `${await pdfPages(b)} pages` : "zip"; } })),
@@ -632,6 +633,14 @@ const SPECS = [
     ["image-gamma", /^Adjust$/i, GREY64, "grey64-gamma.png", (p) => { const want = Math.round(255 * Math.pow(64 / 255, 1 / 1.5)); assert(p.at(1, 1)[0] === want, `expected ${want}, got ${p.at(1, 1)[0]}`); return `64 -> ${want}`; }],
     ["image-color-quantizer", /^Reduce colours$/i, GRADIENT, "gradient-quantized.png", (p) => { const seen = new Set(); for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) seen.add(p.at(x, y).join()); assert(p.width === 64 && p.height === 48, "size changed"); assert(seen.size === 8, `expected 8 colours, got ${seen.size}`); return `${seen.size} colours`; }],
     ["image-edge-detector", /^Find edges$/i, HALF, "half-edges.png", (p) => { const row = [0, 1, 2, 3, 4, 5, 6, 7].map((x) => p.at(x, 0)[0]).join(); assert(row === "0,0,0,255,255,0,0,0", `edge row was ${row}`); assert(p.at(0, 0)[3] === 255, "border pixel is see-through"); return "edge at the middle only"; }],
+    ["adjust-brightness", /^Adjust brightness$/i, GREY64, "grey64-brightness.png", (p) => { assert(p.at(0, 0)[0] === 77, `64 x 1.2 should be 77, got ${p.at(0, 0)[0]}`); return "64 -> 77"; }],
+    ["adjust-contrast", /^Adjust contrast$/i, GREY64, "grey64-contrast.png", (p) => { assert(p.at(0, 0)[0] === 51, `expected 51, got ${p.at(0, 0)[0]}`); return "64 -> 51"; }],
+    ["image-saturation", /^Adjust saturation$/i, GRADIENT, "gradient-saturation.png", (p) => { const [r, g, b] = p.at(60, 2); assert(r > 240 && g < 10, `vivid red expected at the right edge, got ${[r, g, b]}`); const grey = p.at(0, 0); assert(grey.slice(0, 3).join() === "0,0,0", "black changed"); return "more vivid"; }],
+    ["blur-image", /^Blur$/i, HALF, "half-blurred.png", (p) => { const l = p.at(3, 2)[0], r = p.at(4, 2)[0]; assert(l > 40 && l < 127 && l + r === 255, `edge should be soft and even, got ${l} and ${r}`); assert(p.at(0, 2)[0] < l && p.at(7, 2)[0] > r, "blur does not fade outwards"); return `edge ${l}/${r}`; }],
+    ["sharpen-image", /^Sharpen$/i, STEP, "step-sharpened.png", (p) => { const l = p.at(19, 2)[0], r = p.at(20, 2)[0]; assert(l < 100 && r > 200 && l + r === 300, `edge should overshoot, got ${l} and ${r}`); assert(p.at(0, 2)[0] === 100 && p.at(39, 2)[0] === 200, "flat areas changed"); return `edge ${l}/${r}`; }],
+    ["image-pixelate", /^Pixelate$/i, GRADIENT, "gradient-pixelated.png", (p) => { assert(p.at(0, 0).join() === p.at(9, 9).join(), "first block is not one colour"); assert(p.at(0, 0).join() !== p.at(10, 0).join(), "blocks do not differ"); assert(p.at(0, 0).slice(0, 3).join() === "18,23,18", `block average was ${p.at(0, 0)}`); return "10-pixel blocks"; }],
+    ["image-background-blur", /^Blur background$/i, GRADIENT, "gradient-focus.png", (p) => { assert(p.at(32, 24).slice(0, 3).join() === "128,120,112", `middle changed: ${p.at(32, 24)}`); assert(p.at(0, 0).slice(0, 3).join() !== "0,0,0", "corner not blurred"); return "middle exact, corner blurred"; }],
+    ["image-filters", /^Apply filter$/i, GRADIENT, "gradient-filtered.png", (p) => { const [r, g, b] = p.at(60, 2); assert(r === g && g === b && r === Math.round(0.2126 * 240 + 0.7152 * 10 + 0.0722 * 124), `grey value was ${[r, g, b]}`); return `grey ${r}`; }],
     ["image-histogram", /^Make histogram$/i, HALF, "half-histogram.png", (p) => { assert(p.width === 532 && p.height === 220, `chart size ${p.width}x${p.height}`); assert(p.at(10, 10)[0] === 235 && p.at(10 + 510, 10)[0] === 235 && p.at(10 + 200, 100)[0] === 20, "bars are not at 0 and 255 only"); return "bars at 0 and 255"; }],
   ].map(([slug, action, fixture, wantName, look]) => ({ slug, files: [fixture], waitAfterUpload: 800, clicks: [action], waitForResult: "Your file is ready",
     check: async (b, name) => { assert(name === wantName, `unexpected download name: ${name}`); assert(isPng(b), "not a PNG"); const png = PngReader.sync.read(b); const at = (x, y) => Array.from(png.data.subarray((y * png.width + x) * 4, (y * png.width + x) * 4 + 4)); return look({ width: png.width, height: png.height, at }); } })),

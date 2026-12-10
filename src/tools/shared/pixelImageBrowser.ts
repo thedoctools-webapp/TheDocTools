@@ -43,3 +43,16 @@ export const browserCodec: PixelCodec = {
     return new Uint8Array(await blob.arrayBuffer());
   },
 };
+
+/** A small copy of a picture for live previews. `scale` is preview size divided by full size. */
+export async function decodePreview(file: Blob, maxSide = 360): Promise<{ raster: Raster; scale: number }> {
+  const bitmap = await open(new Uint8Array(await file.arrayBuffer()));
+  try {
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale)), height = Math.max(1, Math.round(bitmap.height * scale));
+    const { ctx } = canvasFor(width, height);
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    return { raster: { width, height, data: ctx.getImageData(0, 0, width, height).data }, scale };
+  } finally { bitmap.close(); }
+}

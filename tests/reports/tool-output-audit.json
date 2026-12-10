@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T12:56:09.257Z",
+  "generatedAt": "2026-12-10T13:24:07.096Z",
   "viewport": "mixed",
-  "total": 256,
-  "passed": 256,
+  "total": 264,
+  "passed": 264,
   "results": [
     {
       "slug": "add-header-footer",
@@ -53,6 +53,38 @@
       "viewport": "mobile"
     },
     {
+      "slug": "adjust-brightness",
+      "status": "pass",
+      "detail": "64 -> 77",
+      "file": "grey64-brightness.png (107B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "adjust-brightness",
+      "status": "pass",
+      "detail": "64 -> 77",
+      "file": "grey64-brightness.png (107B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "adjust-contrast",
+      "status": "pass",
+      "detail": "64 -> 51",
+      "file": "grey64-contrast.png (107B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "adjust-contrast",
+      "status": "pass",
+      "detail": "64 -> 51",
+      "file": "grey64-contrast.png (107B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "area-converter",
       "status": "pass",
       "detail": "exact acre verified",
@@ -97,6 +129,22 @@
       "status": "pass",
       "detail": "UTF-8 Base64 encoding verified",
       "file": "base64-encoded.txt (24B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "blur-image",
+      "status": "pass",
+      "detail": "edge 111/144",
+      "file": "half-blurred.png (128B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "blur-image",
+      "status": "pass",
+      "detail": "edge 111/144",
+      "file": "half-blurred.png (128B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -503,16 +551,16 @@
     {
       "slug": "image-background-blur",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-edited.png (2983B)",
+      "detail": "middle exact, corner blurred",
+      "file": "gradient-focus.png (1288B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-background-blur",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-edited.png (2983B)",
+      "detail": "middle exact, corner blurred",
+      "file": "gradient-focus.png (1288B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -575,8 +623,8 @@
     {
       "slug": "image-color-quantizer",
       "status": "pass",
-      "detail": "1 colours",
-      "file": "sample-quantized.png (230B)",
+      "detail": "8 colours",
+      "file": "gradient-quantized.png (262B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -647,16 +695,16 @@
     {
       "slug": "image-filters",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-grayscale.png (228B)",
+      "detail": "grey 67",
+      "file": "gradient-filtered.png (628B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-filters",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-grayscale.png (228B)",
+      "detail": "grey 67",
+      "file": "gradient-filtered.png (628B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -727,16 +775,16 @@
     {
       "slug": "image-pixelate",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-edited.png (230B)",
+      "detail": "10-pixel blocks",
+      "file": "gradient-pixelated.png (284B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-pixelate",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-edited.png (230B)",
+      "detail": "10-pixel blocks",
+      "file": "gradient-pixelated.png (284B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -791,16 +839,16 @@
     {
       "slug": "image-saturation",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-edited.png (230B)",
+      "detail": "more vivid",
+      "file": "gradient-saturation.png (1255B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-saturation",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-edited.png (230B)",
+      "detail": "more vivid",
+      "file": "gradient-saturation.png (1255B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1569,6 +1617,22 @@
       "status": "pass",
       "detail": "layers verified",
       "file": "shadow.css (107B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "sharpen-image",
+      "status": "pass",
+      "detail": "edge 63/237",
+      "file": "step-sharpened.png (138B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "sharpen-image",
+      "status": "pass",
+      "detail": "edge 63/237",
+      "file": "step-sharpened.png (138B)",
       "errors": [],
       "viewport": "mobile"
     },

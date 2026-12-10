@@ -168,15 +168,7 @@ const BmpToPng = lazy(() => import("./pages/BmpToPng"));
 const ImageCropper = lazy(() => import("./pages/ImageCropper"));
 const ImageRotator = lazy(() => import("./pages/ImageRotator"));
 const ImageFlipper = lazy(() => import("./pages/ImageFlipper"));
-const BlurImage = lazy(() => import("./pages/BlurImage"));
-const SharpenImage = lazy(() => import("./pages/SharpenImage"));
-const AdjustBrightness = lazy(() => import("./pages/AdjustBrightness"));
-const AdjustContrast = lazy(() => import("./pages/AdjustContrast"));
-const ImageSaturation = lazy(() => import("./pages/ImageSaturation"));
 const ImageBorder = lazy(() => import("./pages/ImageBorder"));
-const ImageFilters = lazy(() => import("./pages/ImageFilters"));
-const ImageBackgroundBlur = lazy(() => import("./pages/ImageBackgroundBlur"));
-const ImagePixelate = lazy(() => import("./pages/ImagePixelate"));
 // Image Optimization Tools
 const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
 const JpgCompressor = lazy(() => import("./pages/JpgCompressor"));
@@ -553,15 +545,7 @@ const App = () => (
               <Route path="/image-cropper" element={<ImageCropper />} />
               <Route path="/image-rotator" element={<ImageRotator />} />
               <Route path="/image-flipper" element={<ImageFlipper />} />
-              <Route path="/blur-image" element={<BlurImage />} />
-              <Route path="/sharpen-image" element={<SharpenImage />} />
-              <Route path="/adjust-brightness" element={<AdjustBrightness />} />
-              <Route path="/adjust-contrast" element={<AdjustContrast />} />
-              <Route path="/image-saturation" element={<ImageSaturation />} />
               <Route path="/image-border" element={<ImageBorder />} />
-              <Route path="/image-filters" element={<ImageFilters />} />
-              <Route path="/image-background-blur" element={<ImageBackgroundBlur />} />
-              <Route path="/image-pixelate" element={<ImagePixelate />} />
               {/* Image Optimization */}
               <Route path="/image-compressor" element={<ImageCompressor />} />
               <Route path="/jpg-compressor" element={<JpgCompressor />} />

@@ -243,6 +243,14 @@ import imageThreshold from "./image-threshold/tool.config";
 import imagePosterize from "./image-posterize/tool.config";
 import imageColorQuantizer from "./image-color-quantizer/tool.config";
 import imageOrientationFixer from "./image-orientation-fixer/tool.config";
+import adjustBrightness from "./adjust-brightness/tool.config";
+import adjustContrast from "./adjust-contrast/tool.config";
+import imageSaturation from "./image-saturation/tool.config";
+import blurImage from "./blur-image/tool.config";
+import sharpenImage from "./sharpen-image/tool.config";
+import imagePixelate from "./image-pixelate/tool.config";
+import imageBackgroundBlur from "./image-background-blur/tool.config";
+import imageFilters from "./image-filters/tool.config";
 import svgPatternGenerator from "./svg-pattern-generator/tool.config";
 import colorPaletteGenerator from "./color-palette-generator/tool.config";
 
@@ -491,6 +499,14 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: imagePosterize, load: () => import("./image-posterize/Tool") },
   { config: imageColorQuantizer, load: () => import("./image-color-quantizer/Tool") },
   { config: imageOrientationFixer, load: () => import("./image-orientation-fixer/Tool") },
+  { config: adjustBrightness, load: () => import("./adjust-brightness/Tool") },
+  { config: adjustContrast, load: () => import("./adjust-contrast/Tool") },
+  { config: imageSaturation, load: () => import("./image-saturation/Tool") },
+  { config: blurImage, load: () => import("./blur-image/Tool") },
+  { config: sharpenImage, load: () => import("./sharpen-image/Tool") },
+  { config: imagePixelate, load: () => import("./image-pixelate/Tool") },
+  { config: imageBackgroundBlur, load: () => import("./image-background-blur/Tool") },
+  { config: imageFilters, load: () => import("./image-filters/Tool") },
   { config: svgPatternGenerator, load: () => import("./svg-pattern-generator/Tool") },
   { config: colorPaletteGenerator, load: () => import("./color-palette-generator/Tool") },
 ];

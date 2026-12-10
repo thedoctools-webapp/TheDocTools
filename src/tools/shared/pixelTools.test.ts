@@ -158,18 +158,18 @@ describe("picture tool engines", () => {
     const codec = codecFor(picture([[[0, 0, 0]]]));
     for (const res of [await runInvert(file(), { strength: Number.NaN }, ctx(), codec), await runThreshold(file(), { level: 0 }, ctx(), codec), await runGamma(file(), { gamma: 0 }, ctx(), codec), await runQuantize(file(), { colours: 2.5 }, ctx(), codec)]) {
       expect(res.ok).toBe(false);
-      if (!res.ok) expect(res.error.code).toBe("invalid_input");
+      if ("error" in res) expect(res.error.code).toBe("invalid_input");
     }
   });
 
   it("reports a file the browser cannot read and a cancelled run", async () => {
     const broken: PixelCodec = { decode: async () => { throw new Error("bad"); }, encode: async () => new Uint8Array() };
     const res = await runInvert(file("x.png"), { strength: 100 }, ctx(), broken);
-    expect(!res.ok && res.error.code).toBe("processing_failed");
-    expect(!res.ok && res.error.message).toContain("x.png");
+    expect("error" in res && res.error.code).toBe("processing_failed");
+    expect("error" in res && res.error.message).toContain("x.png");
     const stop = new AbortController(); stop.abort();
     const cancelled = await runInvert(file(), { strength: 100 }, { ...ctx(), signal: stop.signal }, codecFor(picture([[[0, 0, 0]]])));
-    expect(!cancelled.ok && cancelled.error.code).toBe("cancelled");
+    expect("error" in cancelled && cancelled.error.code).toBe("cancelled");
   });
 
   it("splits every channel, adding alpha only when the picture has see-through areas", async () => {
@@ -194,7 +194,7 @@ describe("picture tool engines", () => {
     const A = [1, 0, 0], B = [2, 0, 0];
     const wide = picture([[A, B]]);
     const none = await runOrientation(file("p.jpg", jpegHeader(2, 1)), { turn: 0 }, ctx(), codecFor(wide));
-    expect(!none.ok && none.error.code).toBe("invalid_input");
+    expect("error" in none && none.error.code).toBe("invalid_input");
     // Browser already applied marker 6: stored 2 x 1, decoded 1 x 2. Nothing more to do.
     const applied = await runOrientation(file("p.jpg", jpegHeader(2, 1, 6)), { turn: 0 }, ctx(), codecFor(picture([[A], [B]])));
     expect(applied.ok && applied.files?.[0].name).toBe("p-upright.jpg");

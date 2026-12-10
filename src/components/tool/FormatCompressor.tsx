@@ -1,3 +1,4 @@
+import { assertSavedAs } from "@/lib/pictureExport";
 import { useState, useCallback } from "react";
 import { Download, RotateCw, Minimize2, Archive, Trash2 } from "lucide-react";
 import { saveAs } from "file-saver";
@@ -49,7 +50,7 @@ const encode = async (file: File, format: CompressFormat, amount: number): Promi
   if (format === "jpg") { ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
   return await new Promise((resolve, reject) =>
-    canvas.toBlob((b) => b ? resolve(b) : reject(new Error("Export failed")), f.mime, f.control === "quality" ? amount / 100 : undefined)
+    canvas.toBlob((b) => { try { resolve(assertSavedAs(b, f.mime)); } catch (e) { reject(e); } }, f.mime, f.control === "quality" ? amount / 100 : undefined)
   );
 };
 
