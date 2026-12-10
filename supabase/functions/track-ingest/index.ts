@@ -5,6 +5,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { isSameTrackingUser } from '../_shared/security-boundaries.ts'
+import { deviceFromUa } from './ua-class.ts'
 
 type Json = Record<string, unknown>
 
@@ -85,18 +86,6 @@ function validateSchema(schema: Json, data: Json, path = ''): string[] {
 async function sha256(input: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input))
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('')
-}
-
-function deviceFromUa(ua: string): { device: string; browser: string; os: string } {
-  const l = ua.toLowerCase()
-  const device = /mobile|iphone|android(?!.*tablet)/.test(l) ? 'mobile'
-    : /ipad|tablet/.test(l) ? 'tablet' : 'desktop'
-  const browser = l.includes('edg/') ? 'edge' : l.includes('chrome') ? 'chrome'
-    : l.includes('safari') ? 'safari' : l.includes('firefox') ? 'firefox' : 'other'
-  const os = l.includes('windows') ? 'windows' : l.includes('mac os') ? 'macos'
-    : l.includes('android') ? 'android' : /iphone|ipad|ios/.test(l) ? 'ios'
-    : l.includes('linux') ? 'linux' : 'other'
-  return { device, browser, os }
 }
 
 Deno.serve(async (req) => {

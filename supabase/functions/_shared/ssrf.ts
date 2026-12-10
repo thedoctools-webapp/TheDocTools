@@ -44,17 +44,47 @@ function isBlockedIPv4(ip: string): boolean {
   return BLOCKED_CIDRS_V4.some((c) => inRange(n, c));
 }
 
-function isBlockedIPv6(ip: string): boolean {
-  const lower = ip.toLowerCase();
-  return (
-    lower === "::" ||
-    lower === "::1" ||
-    lower.startsWith("fc") ||
-    lower.startsWith("fd") ||
-    lower.startsWith("fe80") ||
-    lower.startsWith("ff") ||
-    lower.startsWith("::ffff:")
-  );
+/** Expands an IPv6 host into its eight 16-bit groups; null when it cannot be read. */
+export function ipv6Groups(ip: string): number[] | null {
+  let text = ip.toLowerCase();
+  const zone = text.indexOf("%");
+  if (zone >= 0) text = text.slice(0, zone);
+  if (text.includes(".")) {
+    // A dotted IPv4 ending (::ffff:127.0.0.1) is the last 32 bits.
+    const lastColon = text.lastIndexOf(":");
+    const tail = lastColon < 0 ? null : ipToLong(text.slice(lastColon + 1));
+    if (tail === null) return null;
+    text = `${text.slice(0, lastColon + 1)}${(tail >>> 16).toString(16)}:${(tail & 0xffff).toString(16)}`;
+  }
+  const halves = text.split("::");
+  if (halves.length > 2) return null;
+  const read = (part: string) => (part === "" ? [] : part.split(":").map((g) => (/^[0-9a-f]{1,4}$/.test(g) ? parseInt(g, 16) : NaN)));
+  const head = read(halves[0]);
+  const tail = halves.length === 2 ? read(halves[1]) : [];
+  if ([...head, ...tail].some(Number.isNaN)) return null;
+  const missing = 8 - head.length - tail.length;
+  if (halves.length === 2 ? missing < 1 : missing !== 0) return null;
+  return [...head, ...new Array<number>(Math.max(missing, 0)).fill(0), ...tail];
+}
+
+const embeddedV4 = (hi: number, lo: number) => `${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`;
+
+/** Ranges are matched on the address bits, not on how the text starts, so no spelling of a private address slips through. */
+export function isBlockedIPv6(ip: string): boolean {
+  const g = ipv6Groups(ip);
+  if (!g) return true; // unreadable: refuse rather than guess
+  // ::, ::1, IPv4-compatible (::a.b.c.d) and IPv4-mapped (::ffff:a.b.c.d)
+  if (g.slice(0, 5).every((x) => x === 0) && (g[5] === 0 || g[5] === 0xffff)) return true;
+  // NAT64 (64:ff9b::/96) and 6to4 (2002::/16) carry an IPv4 address: judge that address.
+  if (g[0] === 0x64 && g[1] === 0xff9b && g.slice(2, 6).every((x) => x === 0)) return isBlockedIPv4(embeddedV4(g[6], g[7]));
+  if (g[0] === 0x64 && g[1] === 0xff9b && g[2] === 1) return true; // local-use NAT64 (64:ff9b:1::/48)
+  if (g[0] === 0x2002) return isBlockedIPv4(embeddedV4(g[1], g[2]));
+  if (g[0] === 0x2001 && g[1] === 0) return true; // Teredo tunnelling (2001::/32)
+  if ((g[0] & 0xfe00) === 0xfc00) return true; // unique local (fc00::/7)
+  if ((g[0] & 0xffc0) === 0xfe80) return true; // link-local (fe80::/10, which runs to febf)
+  if ((g[0] & 0xffc0) === 0xfec0) return true; // old site-local (fec0::/10)
+  if ((g[0] & 0xff00) === 0xff00) return true; // multicast (ff00::/8)
+  return false;
 }
 
 export function assertPublicUrl(raw: string): URL {
