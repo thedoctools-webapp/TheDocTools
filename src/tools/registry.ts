@@ -224,6 +224,12 @@ import httpStatusLookup from "./http-status-lookup/tool.config";
 import mimeTypeFinder from "./mime-type-finder/tool.config";
 import userAgentParser from "./user-agent-parser/tool.config";
 import ipAddressInspector from "./ip-address-inspector/tool.config";
+import colorCodeConverter from "./color-code-converter/tool.config";
+import wcagColorPair from "./wcag-color-pair/tool.config";
+import colorAccessibilityChecker from "./color-accessibility-checker/tool.config";
+import tintShadeGenerator from "./tint-shade-generator/tool.config";
+import colorHarmonyGenerator from "./color-harmony-generator/tool.config";
+import randomColorGenerator from "./random-color-generator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -451,6 +457,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: mimeTypeFinder, load: () => import("./mime-type-finder/Tool") },
   { config: userAgentParser, load: () => import("./user-agent-parser/Tool") },
   { config: ipAddressInspector, load: () => import("./ip-address-inspector/Tool") },
+  { config: colorCodeConverter, load: () => import("./color-code-converter/Tool") },
+  { config: wcagColorPair, load: () => import("./wcag-color-pair/Tool") },
+  { config: colorAccessibilityChecker, load: () => import("./color-accessibility-checker/Tool") },
+  { config: tintShadeGenerator, load: () => import("./tint-shade-generator/Tool") },
+  { config: colorHarmonyGenerator, load: () => import("./color-harmony-generator/Tool") },
+  { config: randomColorGenerator, load: () => import("./random-color-generator/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

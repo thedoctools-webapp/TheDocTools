@@ -193,7 +193,6 @@ const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
 const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
 const UnixTimeConverter = lazy(() => import("./pages/developer/UnixTimeConverter"));
-const ColorCodeConverter = lazy(() => import("./pages/developer/ColorCodeConverter"));
 // New Developer Tools
 // Image Effects
 const ImageColorInverter = lazy(() => import("./pages/image/ImageColorInverter"));
@@ -222,21 +221,16 @@ const ColorBlindnessSimulator = lazy(() => import("./pages/playground/ColorBlind
 const ScrollbarStyler = lazy(() => import("./pages/playground/ScrollbarStyler"));
 const FontPairingVisualizer = lazy(() => import("./pages/playground/FontPairingVisualizer"));
 const CssFilterGenerator = lazy(() => import("./pages/playground/CssFilterGenerator"));
-const TintShadeGenerator = lazy(() => import("./pages/playground/TintShadeGenerator"));
-const ColorHarmonyGenerator = lazy(() => import("./pages/playground/ColorHarmonyGenerator"));
 const NthChildVisualizer = lazy(() => import("./pages/playground/NthChildVisualizer"));
 const KeyframeTimeline = lazy(() => import("./pages/playground/KeyframeTimeline"));
 const CssResetGenerator = lazy(() => import("./pages/playground/CssResetGenerator"));
-const WcagColorPair = lazy(() => import("./pages/playground/WcagColorPair"));
 const SvgPolygonGenerator = lazy(() => import("./pages/playground/SvgPolygonGenerator"));
 const CssAnimationGenerator = lazy(() => import("./pages/playground/CssAnimationGenerator"));
 const GlassmorphismGenerator = lazy(() => import("./pages/playground/GlassmorphismGenerator"));
 const NeumorphismGenerator = lazy(() => import("./pages/playground/NeumorphismGenerator"));
-const ColorAccessibilityChecker = lazy(() => import("./pages/playground/ColorAccessibilityChecker"));
 // Productivity Tools
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
-const RandomColorGenerator = lazy(() => import("./pages/productivity/RandomColorGenerator"));
 const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificCalculator"));
 const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
 const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
@@ -600,12 +594,10 @@ const App = () => (
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />
               <Route path="/regex-tester" element={<RegexTester />} />
               <Route path="/unix-time-converter" element={<UnixTimeConverter />} />
-              <Route path="/color-code-converter" element={<ColorCodeConverter />} />
               {/* Productivity Tools */}
               <Route path="/qr-code-generator" element={<QrCodeGenerator />} />
               <Route path="/barcode-generator" element={<BarcodeGenerator />} />
                             <Route path="/random-name-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/random-color-generator" element={<RandomColorGenerator />} />
                             <Route path="/random-date-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/scientific-calculator" element={<ScientificCalculator />} />
               <Route path="/gradient-generator" element={<GradientGenerator />} />
@@ -671,17 +663,13 @@ const App = () => (
               <Route path="/css-scrollbar-styler" element={<ScrollbarStyler />} />
               <Route path="/font-pairing-visualizer" element={<FontPairingVisualizer />} />
               <Route path="/css-filter-generator" element={<CssFilterGenerator />} />
-              <Route path="/tint-shade-generator" element={<TintShadeGenerator />} />
-              <Route path="/color-harmony-generator" element={<ColorHarmonyGenerator />} />
               <Route path="/nth-child-visualizer" element={<NthChildVisualizer />} />
               <Route path="/css-keyframe-timeline" element={<KeyframeTimeline />} />
               <Route path="/css-reset-generator" element={<CssResetGenerator />} />
-              <Route path="/wcag-color-pair" element={<WcagColorPair />} />
               <Route path="/svg-polygon-generator" element={<SvgPolygonGenerator />} />
               <Route path="/css-animation-generator" element={<CssAnimationGenerator />} />
               <Route path="/glassmorphism-generator" element={<GlassmorphismGenerator />} />
               <Route path="/neumorphism-generator" element={<NeumorphismGenerator />} />
-              <Route path="/color-accessibility-checker" element={<ColorAccessibilityChecker />} />
               {/* Advanced Developer (Category 2) */}
                             <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
               <Route path="/markdown-table-generator" element={<MarkdownTableGenerator />} />

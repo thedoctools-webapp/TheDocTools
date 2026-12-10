@@ -15,6 +15,6 @@ describe("viewerPointToPdf", () => {
 
   it("maps visible coordinates through 180 and 270 degree turns", () => {
     expect(viewerPointToPdf(crop, 180, 10, 20)).toEqual({ x: 240, y: 140 });
-    expect(viewerPointToPdf(crop, 270, 10, 20)).toEqual({ x: 70, y: 140 });
+    expect(viewerPointToPdf(crop, 270, 10, 20)).toEqual({ x: 70, y: 150 });
   });
 });

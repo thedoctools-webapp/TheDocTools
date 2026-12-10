@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T12:17:08.444Z",
+  "generatedAt": "2026-12-10T12:36:50.239Z",
   "viewport": "mixed",
-  "total": 214,
-  "passed": 214,
+  "total": 226,
+  "passed": 226,
   "results": [
     {
       "slug": "add-header-footer",
@@ -145,6 +145,54 @@
       "status": "pass",
       "detail": "character, word, line, paragraph, sentence, and reading counts verified",
       "file": "character-count.txt (107B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "color-accessibility-checker",
+      "status": "pass",
+      "detail": "pairs counted once",
+      "file": "palette-contrast.txt (553B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "color-accessibility-checker",
+      "status": "pass",
+      "detail": "pairs counted once",
+      "file": "palette-contrast.txt (553B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "color-code-converter",
+      "status": "pass",
+      "detail": "all forms verified",
+      "file": "colors.txt (309B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "color-code-converter",
+      "status": "pass",
+      "detail": "all forms verified",
+      "file": "colors.txt (309B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "color-harmony-generator",
+      "status": "pass",
+      "detail": "triad verified",
+      "file": "color-scheme.txt (135B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "color-harmony-generator",
+      "status": "pass",
+      "detail": "triad verified",
+      "file": "color-scheme.txt (135B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1061,6 +1109,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "random-color-generator",
+      "status": "pass",
+      "detail": "six hex colours",
+      "file": "random-colors.txt (47B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "random-color-generator",
+      "status": "pass",
+      "detail": "six hex colours",
+      "file": "random-colors.txt (47B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "reduce-pdf-resolution",
       "status": "pass",
       "detail": "3 pages; reduced 6782849 bytes; page text flattened",
@@ -1525,6 +1589,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "tint-shade-generator",
+      "status": "pass",
+      "detail": "typed colour is step 500",
+      "file": "color-scale.txt (272B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "tint-shade-generator",
+      "status": "pass",
+      "detail": "typed colour is step 500",
+      "file": "color-scale.txt (272B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "unicode-escape",
       "status": "pass",
       "detail": "accented, CJK, and emoji escapes verified",
@@ -1633,6 +1713,22 @@
       "status": "pass",
       "detail": "Edge not mistaken for Chrome",
       "file": "user-agent.txt (370B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "wcag-color-pair",
+      "status": "pass",
+      "detail": "ratio not rounded up, nearest passing colour given",
+      "file": "contrast.txt (774B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "wcag-color-pair",
+      "status": "pass",
+      "detail": "ratio not rounded up, nearest passing colour given",
+      "file": "contrast.txt (774B)",
       "errors": [],
       "viewport": "mobile"
     },

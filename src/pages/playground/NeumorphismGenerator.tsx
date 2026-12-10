@@ -6,7 +6,7 @@ import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { hexToHsl, hslToHex } from "@/lib/colorUtils";
+import { parseColor, rgbToHsl, toHex, withLightness } from "@/tools/shared/colorMath";
 import { toast } from "sonner";
 
 type Shape = "flat" | "concave" | "convex" | "pressed" | "inset";
@@ -21,14 +21,16 @@ const NeumorphismGenerator = () => {
   const [shape, setShape] = useState<Shape>("flat");
 
   const { lightShadow, darkShadow, gradient } = useMemo(() => {
-    const { h, s, l } = hexToHsl(bg);
-    const light = hslToHex(h, s, Math.min(100, l + 12));
-    const dark = hslToHex(h, s, Math.max(0, l - 12));
+    const base = parseColor(bg);
+    const { l } = rgbToHsl(base);
+    const shift = intensity * 60;
+    const light = toHex(withLightness(base, Math.min(100, l + shift)));
+    const dark = toHex(withLightness(base, Math.max(0, l - shift)));
     let g = "none";
     if (shape === "concave") g = `linear-gradient(145deg, ${dark}, ${light})`;
     if (shape === "convex") g = `linear-gradient(145deg, ${light}, ${dark})`;
     return { lightShadow: light, darkShadow: dark, gradient: g };
-  }, [bg, shape]);
+  }, [bg, shape, intensity]);
 
   const inset = shape === "pressed" || shape === "inset" ? "inset " : "";
   const boxShadow = `${inset}${distance}px ${distance}px ${blur}px ${darkShadow}, ${inset}-${distance}px -${distance}px ${blur}px ${lightShadow}`;
@@ -43,7 +45,7 @@ const NeumorphismGenerator = () => {
           <div><Label className="text-xs">Radius: {radius}px</Label><Slider value={[radius]} onValueChange={(v) => setRadius(v[0])} max={size / 2} /></div>
           <div><Label className="text-xs">Blur: {blur}px</Label><Slider value={[blur]} onValueChange={(v) => setBlur(v[0])} min={5} max={50} /></div>
           <div><Label className="text-xs">Distance: {distance}px</Label><Slider value={[distance]} onValueChange={(v) => setDistance(v[0])} min={1} max={30} /></div>
-          <div><Label className="text-xs">Intensity: {intensity.toFixed(2)}</Label><Slider value={[intensity * 100]} onValueChange={(v) => setIntensity(v[0] / 100)} min={5} max={50} /></div>
+          <div><Label className="text-xs">Shadow strength: {intensity.toFixed(2)}</Label><Slider value={[intensity * 100]} onValueChange={(v) => setIntensity(v[0] / 100)} min={5} max={50} /></div>
           <div><Label className="text-xs">Shape</Label><Select value={shape} onValueChange={(v) => setShape(v as Shape)}><SelectTrigger className="h-8"><SelectValue /></SelectTrigger><SelectContent>{(["flat", "concave", "convex", "pressed", "inset"] as Shape[]).map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select></div>
         </div>
         <div className="space-y-4">

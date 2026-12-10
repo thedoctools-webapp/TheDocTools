@@ -71,18 +71,6 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       },
     },
     {
-      name: "Random Color Generator", description: "Generate random hex colors", href: "/random-color-generator", category: "Generators",
-      inputs: [{ key: "count", label: "Count", type: "number", defaultValue: 6, min: 1, max: 20 }],
-      processLabel: "Generate Colors", outputType: "custom",
-      process: (inp) => {
-        const count = Math.min(Number(inp.count) || 6, 20);
-        const picks = secureRandomIndices(count, 0x1000000);
-        const colors = Array.from({ length: count }, (_, index) => "#" + picks[index].toString(16).padStart(6, "0"));
-        const swatches = colors.map(c => `<div class="flex items-center gap-2"><div style="background:${c}" class="w-10 h-10 rounded border"></div><code class="text-sm font-mono">${c}</code></div>`).join("");
-        return { html: `<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${swatches}</div>` };
-      },
-    },
-    {
       name: "Random Date Generator", description: "Generate random dates within a range", href: "/random-date-generator", category: "Generators",
       inputs: [
         { key: "startYear", label: "Start Year", type: "number", defaultValue: 2000 },

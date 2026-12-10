@@ -174,7 +174,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/barcode-generator": { title: "Barcode Generator – Create Barcodes Online", description: "Generate barcodes in CODE128, EAN13, UPC and more. Free online barcode maker." },
   "/random-number-generator": { title: "Random Number Generator – Generate Random Numbers", description: "Generate random numbers within any range. Free online random number tool." },
   "/random-name-generator": { title: "Random Name Generator – Generate Names", description: "Generate random full names for testing or fun. Free online name generator." },
-  "/random-color-generator": { title: "Random Color Generator – Generate Hex Colors", description: "Generate random hex color codes with visual swatches. Free online tool." },
+  "/random-color-generator": { title: "Random Color Generator – Generate Hex Colors", description: "Generate random colours as HEX, RGB or HSL with swatches. Runs in your browser." },
   "/random-password-list": { title: "Password List Generator – Bulk Passwords", description: "Generate a list of secure random passwords. Free bulk password generator." },
   "/random-date-generator": { title: "Random Date Generator – Generate Dates", description: "Generate random dates within a year range. Free online date generator." },
   // Productivity Tools - Converters
