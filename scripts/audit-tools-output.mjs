@@ -17,6 +17,7 @@ import { chromium } from "playwright";
 import { PDFDocument } from "pdf-lib";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
+import { PNG as PngReader } from "pngjs";
 
 const args = process.argv.slice(2);
 const flag = (n, d) => {
@@ -44,6 +45,10 @@ const GIF = FIX("sample.gif");
 const BMP = FIX("sample.bmp");
 const SVG = FIX("sample.svg");
 const JSONF = FIX("sample.json");
+const HALF = FIX("half.png"); // 8x4, left half black, right half white
+const GRADIENT = FIX("gradient.png"); // 64x48, 3,072 different colours
+const GREY64 = FIX("grey64.png"); // 4x4 of rgb(64,64,64)
+const SIDEWAYS = FIX("sideways.jpg"); // stored 40x20 (left red, right blue) with turn marker 6
 const PDF_BLANK = FIX("sample-blank.pdf"); // 1 text page + 1 blank page
 
 // ---------- assertion helpers ----------
@@ -619,6 +624,21 @@ const SPECS = [
       await page.getByLabel("Fuel Price ($/gallon)", { exact: true }).fill("3.5");
     },
     check: async (b, name) => { const text = b.toString("utf8"); assert(name === "fuel-cost-results.txt", `unexpected download name: ${name}`); assert(text === "Distance: 300 miles\nEfficiency: 25 MPG\nFuel Price: $3.5/gal\n\nFuel Needed: 12.0 gallons\nTotal Cost: $42.00\nCost per Mile: $0.140", `fuel report mismatch: ${JSON.stringify(text)}`); return "fuel quantity, trip cost, and cost per mile verified"; } },
+  // -------- picture pixel tools: the downloaded PNG is decoded and its pixels compared --------
+  ...[
+    ["image-color-inverter", /^Invert$/i, HALF, "half-inverted.png", (p) => { assert(p.at(0, 0)[0] === 255 && p.at(7, 3)[0] === 0, "left should be white and right black"); return "negative"; }],
+    ["image-threshold", /^Apply threshold$/i, HALF, "half-threshold.png", (p) => { assert(p.at(0, 0)[0] === 0 && p.at(7, 3)[0] === 255, "halves changed"); return "black and white kept"; }],
+    ["image-posterize", /^Posterize$/i, GREY64, "grey64-posterized.png", (p) => { assert(p.at(0, 0).slice(0, 3).join() === "85,85,85", `64 should snap to 85 with 4 levels, got ${p.at(0, 0)}`); return "64 -> 85"; }],
+    ["image-gamma", /^Adjust$/i, GREY64, "grey64-gamma.png", (p) => { const want = Math.round(255 * Math.pow(64 / 255, 1 / 1.5)); assert(p.at(1, 1)[0] === want, `expected ${want}, got ${p.at(1, 1)[0]}`); return `64 -> ${want}`; }],
+    ["image-color-quantizer", /^Reduce colours$/i, GRADIENT, "gradient-quantized.png", (p) => { const seen = new Set(); for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) seen.add(p.at(x, y).join()); assert(p.width === 64 && p.height === 48, "size changed"); assert(seen.size === 8, `expected 8 colours, got ${seen.size}`); return `${seen.size} colours`; }],
+    ["image-edge-detector", /^Find edges$/i, HALF, "half-edges.png", (p) => { const row = [0, 1, 2, 3, 4, 5, 6, 7].map((x) => p.at(x, 0)[0]).join(); assert(row === "0,0,0,255,255,0,0,0", `edge row was ${row}`); assert(p.at(0, 0)[3] === 255, "border pixel is see-through"); return "edge at the middle only"; }],
+    ["image-histogram", /^Make histogram$/i, HALF, "half-histogram.png", (p) => { assert(p.width === 532 && p.height === 220, `chart size ${p.width}x${p.height}`); assert(p.at(10, 10)[0] === 235 && p.at(10 + 510, 10)[0] === 235 && p.at(10 + 200, 100)[0] === 20, "bars are not at 0 and 255 only"); return "bars at 0 and 255"; }],
+  ].map(([slug, action, fixture, wantName, look]) => ({ slug, files: [fixture], waitAfterUpload: 800, clicks: [action], waitForResult: "Your file is ready",
+    check: async (b, name) => { assert(name === wantName, `unexpected download name: ${name}`); assert(isPng(b), "not a PNG"); const png = PngReader.sync.read(b); const at = (x, y) => Array.from(png.data.subarray((y * png.width + x) * 4, (y * png.width + x) * 4 + 4)); return look({ width: png.width, height: png.height, at }); } })),
+  { slug: "image-channel-splitter", files: [HALF], waitAfterUpload: 800, clicks: [/^Split channels$/i], waitForResult: "Your file is ready",
+    check: async (b, name) => { assert(name === "image-channel-splitter.zip" && isZip(b), `expected a ZIP, got ${name}`); const z = await JSZip.loadAsync(b); const names = Object.keys(z.files).sort().join(); assert(names === "half-blue.png,half-green.png,half-red.png", `files: ${names}`); return names; } },
+  { slug: "image-orientation-fixer", files: [SIDEWAYS], waitAfterUpload: 800, clicks: [/^Fix orientation$/i], waitForResult: "Your file is ready",
+    check: async (b, name) => { assert(name === "sideways-upright.jpg", `unexpected download name: ${name}`); assert(isJpg(b), "not a JPG"); const size = jpgSize(b); assert(size.w === 20 && size.h === 40, `expected 20x40, got ${size.w}x${size.h}`); assert(!b.includes(Buffer.from("Exif")), "turn note still stored"); return "20x40 upright, no stored note"; } },
 ];
 
 // ---------- runner ----------

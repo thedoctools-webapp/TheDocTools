@@ -159,7 +159,8 @@ export default function ToolShell<O>({
         }
       } else {
         // Batch: the engine runs once per file; several outputs are packed into one ZIP.
-        const outs: { name: string; data: Uint8Array }[] = [];
+        const outs: { name: string; data: Uint8Array; mime?: string }[] = [];
+        let finished = 0;
         let bytesOut = 0;
         let lastStats: EngineSuccess["stats"] | undefined;
         res = { ok: false, error: { code: "processing_failed", message: "Nothing was processed." } };
@@ -181,18 +182,20 @@ export default function ToolShell<O>({
             break;
           }
           lastStats = r.stats;
-          outs.push({ name: `${config.output.prefix ?? ""}${input[i].name}`, data: r.data });
-          bytesOut += r.data.byteLength;
+          // An engine that names its own outputs (a different type, or several per file) keeps those names.
+          if (r.files?.length) { for (const f of r.files) { outs.push(f); bytesOut += f.data.byteLength; } }
+          else { outs.push({ name: `${config.output.prefix ?? ""}${input[i].name}`, data: r.data }); bytesOut += r.data.byteLength; }
+          finished++;
         }
-        if (outs.length === input.length) {
+        if (finished === input.length) {
           const bytesIn = input.reduce((s, f) => s + f.bytes.byteLength, 0);
           if (outs.length === 1) {
             res = { ok: true, data: outs[0].data, stats: { bytesIn, bytesOut, itemsIn: 1, itemsOut: lastStats?.itemsOut, note: lastStats?.note } };
-            setOutput({ name: config.output.prefix ? outs[0].name : config.output.fileName, mime: config.output.mime });
+            setOutput({ name: config.output.prefix || outs[0].mime ? outs[0].name : config.output.fileName, mime: outs[0].mime ?? config.output.mime });
           } else {
             setMessage("Packing ZIP");
             const data = await zipFiles(outs);
-            res = { ok: true, data, stats: { bytesIn, bytesOut: data.byteLength, itemsIn: outs.length, note: `ZIP with ${outs.length} files` } };
+            res = { ok: true, data, stats: { bytesIn, bytesOut: data.byteLength, itemsIn: input.length, note: input.length === 1 && lastStats?.note ? `${lastStats.note}, ZIP with ${outs.length} files` : `ZIP with ${outs.length} files` } };
             setOutput({ name: `${config.slug}.zip`, mime: "application/zip" });
           }
         }
@@ -303,6 +306,9 @@ export default function ToolShell<O>({
                 <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">Before</dt><dd className="break-words font-medium text-foreground">{result.stats.itemsIn} file(s), {fmt(result.stats.bytesIn)}</dd></div>
                 <div className="rounded-xl bg-muted p-3"><dt className="text-muted-foreground">After</dt><dd className="break-words font-medium text-foreground">1 file{result.stats.note ? `, ${result.stats.note}` : ""}, {fmt(result.stats.bytesOut)}</dd></div>
               </dl>
+            )}
+            {!result.report && output.mime.startsWith("image/") && downloadUrl && (
+              <img src={downloadUrl} alt={`Result: ${output.name}`} className="mx-auto max-h-[28rem] max-w-full rounded-md border border-border bg-muted object-contain" />
             )}
             <div className="flex flex-wrap gap-3">
               {(!result.report || result.report.rows.length > 0) && (

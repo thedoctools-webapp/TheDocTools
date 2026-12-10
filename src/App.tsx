@@ -195,8 +195,6 @@ const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
 const UnixTimeConverter = lazy(() => import("./pages/developer/UnixTimeConverter"));
 // New Developer Tools
 // Image Effects
-const ImageColorInverter = lazy(() => import("./pages/image/ImageColorInverter"));
-const ImageEdgeDetector = lazy(() => import("./pages/image/ImageEdgeDetector"));
 const ImageTransparencyChecker = lazy(() => import("./pages/image/ImageTransparencyChecker"));
 const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkPreviewer"));
 // CSV & Data Tools
@@ -383,13 +381,6 @@ const PublicStatusPage = lazy(() => import("./pages/StatusPage"));
 
 
 // Expansion tools - lazy imports
-const ImageHistogram = lazy(() => import("./pages/image/ImageHistogram"));
-const ImageChannelSplitter = lazy(() => import("./pages/image/ImageChannelSplitter"));
-const ImageGamma = lazy(() => import("./pages/image/ImageGamma"));
-const ImageThreshold = lazy(() => import("./pages/image/ImageThreshold"));
-const ImagePosterize = lazy(() => import("./pages/image/ImagePosterize"));
-const ImageColorQuantizer = lazy(() => import("./pages/image/ImageColorQuantizer"));
-const ImageOrientationFixer = lazy(() => import("./pages/image/ImageOrientationFixer"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
 const CssCardGenerator = lazy(() => import("./pages/design/CssCardGenerator"));
 
@@ -602,8 +593,6 @@ const App = () => (
               <Route path="/emoji-picker" element={<EmojiPicker />} />
               {/* New Image Effects */}
                             <Route path="/image-to-ascii" element={<Navigate to="/tools" replace />} />
-              <Route path="/image-color-inverter" element={<ImageColorInverter />} />
-              <Route path="/image-edge-detector" element={<ImageEdgeDetector />} />
                             <Route path="/image-mosaic" element={<Navigate to="/tools" replace />} />
                             <Route path="/image-tiler" element={<Navigate to="/tools" replace />} />
                             <Route path="/image-reflection" element={<Navigate to="/tools" replace />} />
@@ -632,13 +621,6 @@ const App = () => (
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
-              <Route path="/image-histogram" element={<ImageHistogram />} />
-              <Route path="/image-channel-splitter" element={<ImageChannelSplitter />} />
-              <Route path="/image-gamma" element={<ImageGamma />} />
-              <Route path="/image-threshold" element={<ImageThreshold />} />
-              <Route path="/image-posterize" element={<ImagePosterize />} />
-              <Route path="/image-color-quantizer" element={<ImageColorQuantizer />} />
-              <Route path="/image-orientation-fixer" element={<ImageOrientationFixer />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
                             <Route path="/css-tooltip-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/css-card-generator" element={<CssCardGenerator />} />

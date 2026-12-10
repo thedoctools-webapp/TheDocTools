@@ -234,6 +234,15 @@ import cssButtonGenerator from "./css-button-generator/tool.config";
 import cssLoaderGenerator from "./css-loader-generator/tool.config";
 import shadowLayerGenerator from "./shadow-layer-generator/tool.config";
 import svgBlobGenerator from "./svg-blob-generator/tool.config";
+import imageColorInverter from "./image-color-inverter/tool.config";
+import imageEdgeDetector from "./image-edge-detector/tool.config";
+import imageHistogram from "./image-histogram/tool.config";
+import imageChannelSplitter from "./image-channel-splitter/tool.config";
+import imageGamma from "./image-gamma/tool.config";
+import imageThreshold from "./image-threshold/tool.config";
+import imagePosterize from "./image-posterize/tool.config";
+import imageColorQuantizer from "./image-color-quantizer/tool.config";
+import imageOrientationFixer from "./image-orientation-fixer/tool.config";
 import svgPatternGenerator from "./svg-pattern-generator/tool.config";
 import colorPaletteGenerator from "./color-palette-generator/tool.config";
 
@@ -473,6 +482,15 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: cssLoaderGenerator, load: () => import("./css-loader-generator/Tool") },
   { config: shadowLayerGenerator, load: () => import("./shadow-layer-generator/Tool") },
   { config: svgBlobGenerator, load: () => import("./svg-blob-generator/Tool") },
+  { config: imageColorInverter, load: () => import("./image-color-inverter/Tool") },
+  { config: imageEdgeDetector, load: () => import("./image-edge-detector/Tool") },
+  { config: imageHistogram, load: () => import("./image-histogram/Tool") },
+  { config: imageChannelSplitter, load: () => import("./image-channel-splitter/Tool") },
+  { config: imageGamma, load: () => import("./image-gamma/Tool") },
+  { config: imageThreshold, load: () => import("./image-threshold/Tool") },
+  { config: imagePosterize, load: () => import("./image-posterize/Tool") },
+  { config: imageColorQuantizer, load: () => import("./image-color-quantizer/Tool") },
+  { config: imageOrientationFixer, load: () => import("./image-orientation-fixer/Tool") },
   { config: svgPatternGenerator, load: () => import("./svg-pattern-generator/Tool") },
   { config: colorPaletteGenerator, load: () => import("./color-palette-generator/Tool") },
 ];

@@ -390,8 +390,8 @@ export const categories: ToolCategory[] = [
   {
     label: "Image Effects",
     tools: [
-      { title: "Image Color Inverter", description: "Invert colors for a negative effect", icon: Contrast, colorClass: "bg-role-image", href: "/image-color-inverter", tags: ["invert", "negative", "color", "image"], isNew: true },
-      { title: "Image Edge Detector", description: "Detect edges using Sobel operator", icon: ScanLine, colorClass: "bg-role-image", href: "/image-edge-detector", tags: ["edge", "detect", "sobel", "image"], isNew: true },
+      { title: "Image Color Inverter", description: "Turn a picture into its negative, fully or partly", icon: Contrast, colorClass: "bg-role-image", href: "/image-color-inverter", tags: ["invert", "negative", "color", "image"], isNew: true },
+      { title: "Image Edge Detector", description: "Find the outlines in a picture with the Sobel method", icon: ScanLine, colorClass: "bg-role-image", href: "/image-edge-detector", tags: ["edge", "detect", "sobel", "image"], isNew: true },
       { title: "Image Transparency Checker", description: "Check for transparent pixels", icon: Eye, colorClass: "bg-role-image", href: "/image-transparency-checker", tags: ["transparency", "alpha", "check", "image"], isNew: true },
       { title: "Image Watermark Previewer", description: "Position watermark text on images", icon: Droplets, colorClass: "bg-role-image", href: "/image-watermark-previewer", tags: ["watermark", "position", "preview", "image"], isNew: true },
     ],
@@ -489,13 +489,13 @@ export const categories: ToolCategory[] = [
   {
     label: "Advanced Image",
     tools: [
-      { title: "Image Histogram", description: "View RGB histogram", icon: Contrast, colorClass: "bg-role-image", href: "/image-histogram", tags: ["histogram", "rgb", "image"], isNew: true },
-      { title: "RGB Channel Splitter", description: "View individual color channels", icon: Layers, colorClass: "bg-role-image", href: "/image-channel-splitter", tags: ["channel", "rgb", "image"], isNew: true },
-      { title: "Gamma Adjuster", description: "Adjust gamma correction", icon: Sun, colorClass: "bg-role-image", href: "/image-gamma", tags: ["gamma", "correction", "image"], isNew: true },
-      { title: "Image Threshold", description: "Black/white threshold", icon: Contrast, colorClass: "bg-role-image", href: "/image-threshold", tags: ["threshold", "binary", "image"], isNew: true },
-      { title: "Posterize Image", description: "Reduce color levels", icon: Palette, colorClass: "bg-role-image", href: "/image-posterize", tags: ["posterize", "color", "image"], isNew: true },
-      { title: "Color Quantizer", description: "Reduce to limited palette", icon: Grid3X3, colorClass: "bg-role-image", href: "/image-color-quantizer", tags: ["quantize", "color", "image"], isNew: true },
-      { title: "Orientation Fixer", description: "Fix photo orientation", icon: RotateCw, colorClass: "bg-role-image", href: "/image-orientation-fixer", tags: ["orientation", "fix", "image"], isNew: true },
+      { title: "Image Histogram", description: "Chart pixel counts by brightness or colour strength", icon: Contrast, colorClass: "bg-role-image", href: "/image-histogram", tags: ["histogram", "rgb", "image"], isNew: true },
+      { title: "RGB Channel Splitter", description: "Save the red, green, blue or alpha channel on its own", icon: Layers, colorClass: "bg-role-image", href: "/image-channel-splitter", tags: ["channel", "rgb", "image"], isNew: true },
+      { title: "Gamma Adjuster", description: "Brighten or darken the middle tones", icon: Sun, colorClass: "bg-role-image", href: "/image-gamma", tags: ["gamma", "correction", "image"], isNew: true },
+      { title: "Image Threshold", description: "Pure black and white at a brightness level you choose", icon: Contrast, colorClass: "bg-role-image", href: "/image-threshold", tags: ["threshold", "binary", "image"], isNew: true },
+      { title: "Posterize Image", description: "Limit each colour channel to a few levels", icon: Palette, colorClass: "bg-role-image", href: "/image-posterize", tags: ["posterize", "color", "image"], isNew: true },
+      { title: "Color Quantizer", description: "Reduce a picture to an exact number of colours", icon: Grid3X3, colorClass: "bg-role-image", href: "/image-color-quantizer", tags: ["quantize", "color", "image"], isNew: true },
+      { title: "Image Orientation Fixer", description: "Save a sideways photo upright", icon: RotateCw, colorClass: "bg-role-image", href: "/image-orientation-fixer", tags: ["orientation", "fix", "image"], isNew: true },
     ],
   },
   {

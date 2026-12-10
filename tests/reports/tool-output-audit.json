@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T12:46:50.842Z",
+  "generatedAt": "2026-12-10T12:56:09.257Z",
   "viewport": "mixed",
-  "total": 238,
-  "passed": 238,
+  "total": 256,
+  "passed": 256,
   "results": [
     {
       "slug": "add-header-footer",
@@ -533,6 +533,54 @@
       "viewport": "mobile"
     },
     {
+      "slug": "image-channel-splitter",
+      "status": "pass",
+      "detail": "half-blue.png,half-green.png,half-red.png",
+      "file": "image-channel-splitter.zip (658B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-channel-splitter",
+      "status": "pass",
+      "detail": "half-blue.png,half-green.png,half-red.png",
+      "file": "image-channel-splitter.zip (658B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "image-color-inverter",
+      "status": "pass",
+      "detail": "negative",
+      "file": "half-inverted.png (109B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-color-inverter",
+      "status": "pass",
+      "detail": "negative",
+      "file": "half-inverted.png (109B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "image-color-quantizer",
+      "status": "pass",
+      "detail": "8 colours",
+      "file": "gradient-quantized.png (262B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-color-quantizer",
+      "status": "pass",
+      "detail": "1 colours",
+      "file": "sample-quantized.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-compressor",
       "status": "pass",
       "detail": "779B",
@@ -581,6 +629,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "image-edge-detector",
+      "status": "pass",
+      "detail": "edge at the middle only",
+      "file": "half-edges.png (111B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-edge-detector",
+      "status": "pass",
+      "detail": "edge at the middle only",
+      "file": "half-edges.png (111B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-filters",
       "status": "pass",
       "detail": "64x48",
@@ -613,6 +677,54 @@
       "viewport": "mobile"
     },
     {
+      "slug": "image-gamma",
+      "status": "pass",
+      "detail": "64 -> 101",
+      "file": "grey64-gamma.png (107B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-gamma",
+      "status": "pass",
+      "detail": "64 -> 101",
+      "file": "grey64-gamma.png (107B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "image-histogram",
+      "status": "pass",
+      "detail": "bars at 0 and 255",
+      "file": "half-histogram.png (3315B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-histogram",
+      "status": "pass",
+      "detail": "bars at 0 and 255",
+      "file": "half-histogram.png (3315B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "image-orientation-fixer",
+      "status": "pass",
+      "detail": "20x40 upright, no stored note",
+      "file": "sideways-upright.jpg (850B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-orientation-fixer",
+      "status": "pass",
+      "detail": "20x40 upright, no stored note",
+      "file": "sideways-upright.jpg (850B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-pixelate",
       "status": "pass",
       "detail": "64x48",
@@ -625,6 +737,22 @@
       "status": "pass",
       "detail": "64x48",
       "file": "sample-edited.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "image-posterize",
+      "status": "pass",
+      "detail": "64 -> 85",
+      "file": "grey64-posterized.png (107B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-posterize",
+      "status": "pass",
+      "detail": "64 -> 85",
+      "file": "grey64-posterized.png (107B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -673,6 +801,22 @@
       "status": "pass",
       "detail": "64x48",
       "file": "sample-edited.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "image-threshold",
+      "status": "pass",
+      "detail": "black and white kept",
+      "file": "half-threshold.png (110B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-threshold",
+      "status": "pass",
+      "detail": "black and white kept",
+      "file": "half-threshold.png (110B)",
       "errors": [],
       "viewport": "mobile"
     },

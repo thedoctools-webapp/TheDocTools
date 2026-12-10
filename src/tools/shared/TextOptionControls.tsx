@@ -42,12 +42,12 @@ export function LiveStats({ label, entries }: { label: string; entries: Readonly
   );
 }
 
-/** A labelled whole-number setting; an empty box is passed on as NaN so the engine can explain it. */
-export function NumberField({ id, label, value, min, max, onChange }: { id: string; label: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
+/** A labelled number setting (whole numbers unless a step is given); an empty box is passed on as NaN so the engine can explain it. */
+export function NumberField({ id, label, value, min, max, step, onChange }: { id: string; label: string; value: number; min: number; max: number; step?: number; onChange: (value: number) => void }) {
   return (
     <div className="space-y-1">
       <Label htmlFor={id}>{label}</Label>
-      <Input id={id} type="number" inputMode="numeric" min={min} max={max} className="h-11 w-28" value={Number.isFinite(value) ? value : ""} onChange={(event) => onChange(event.target.value === "" ? Number.NaN : Number(event.target.value))} />
+      <Input id={id} type="number" inputMode={step ? "decimal" : "numeric"} min={min} max={max} step={step} className="h-11 w-28" value={Number.isFinite(value) ? value : ""} onChange={(event) => onChange(event.target.value === "" ? Number.NaN : Number(event.target.value))} />
     </div>
   );
 }
