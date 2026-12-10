@@ -356,7 +356,7 @@ export const categories: ToolCategory[] = [
       { title: "BMI Calculator", description: "Calculate Body Mass Index", icon: Repeat, colorClass: "bg-role-productivity", href: "/bmi-calculator", tags: ["bmi", "body", "mass", "health"], isNew: true },
       { title: "Discount Calculator", description: "Calculate discounted price", icon: Repeat, colorClass: "bg-role-productivity", href: "/discount-calculator", tags: ["discount", "sale", "price", "calculate"], isNew: true },
       { title: "Tip Calculator", description: "Calculate tip and split bill", icon: Repeat, colorClass: "bg-role-productivity", href: "/tip-calculator", tags: ["tip", "bill", "split", "calculate"], isNew: true },
-      { title: "Scientific Calculator", description: "Evaluate math expressions", icon: Repeat, colorClass: "bg-role-productivity", href: "/scientific-calculator", tags: ["scientific", "math", "expression", "calculator"], isNew: true },
+      { title: "Scientific Calculator", description: "Work out a typed expression with brackets, powers, roots, logarithms, trigonometry and factorials.", icon: Repeat, colorClass: "bg-role-productivity", href: "/scientific-calculator", tags: ["scientific", "math", "expression", "calculator"], isNew: true },
       { title: "Average Calculator", description: "Calculate mean, median, mode", icon: Repeat, colorClass: "bg-role-productivity", href: "/average-calculator", tags: ["average", "mean", "median", "mode"], isNew: true },
     ],
   },

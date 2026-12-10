@@ -27,10 +27,9 @@ export function buildNames(originals: string[], o: RenameOptions, today = new Da
   const used = new Map<string, number>();
   return originals.map((orig, i) => {
     const base = orig.replace(/\.pdf$/i, "");
-    const raw = pattern
-      .replace(/\{n\}/gi, String(start + i).padStart(digits, "0"))
-      .replace(/\{name\}/gi, base)
-      .replace(/\{date\}/gi, date);
+    // One pass with a function: a file name holding "$&" or "{date}" is inserted as it is, never read as a pattern.
+    const values: Record<string, string> = { n: String(start + i).padStart(digits, "0"), name: base, date };
+    const raw = pattern.replace(/\{(n|name|date)\}/gi, (_whole, key: string) => values[key.toLowerCase()]);
     let name = safeName(raw);
     const key = name.toLowerCase();
     const seen = used.get(key) ?? 0;

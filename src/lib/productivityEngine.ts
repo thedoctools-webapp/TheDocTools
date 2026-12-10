@@ -1,5 +1,9 @@
 import { LucideIcon } from "lucide-react";
 import { secureRandomIndices } from "@/tools/shared/secureRandom";
+import { cssColor, parseColor } from "@/tools/shared/colorMath";
+
+/** Shown instead of a result when a typed colour cannot be read; typed text is never written into the page as markup. */
+const UNREADABLE_COLOR = '<p role="alert" class="text-sm text-destructive">This colour could not be read. Use a value such as #667eea, rgb(102, 126, 234) or a colour name.</p>';
 
 // ── Input field definitions ──
 export type InputType = "text" | "number" | "textarea" | "select" | "checkbox" | "slider" | "color";
@@ -85,20 +89,6 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
         return Array.from({ length: count }, () => new Date(start + Math.random() * (end - start)).toISOString().split("T")[0]).join("\n");
       },
     },
-    // ── CALCULATORS ──
-    {
-      name: "Scientific Calculator", description: "Evaluate mathematical expressions", href: "/scientific-calculator", category: "Calculators",
-      inputs: [{ key: "expr", label: "Expression", type: "text", placeholder: "Math.sqrt(144) + Math.pow(2, 10)", defaultValue: "" }],
-      processLabel: "Calculate", outputType: "text",
-      process: (inp) => {
-        try {
-          const safe = inp.expr.replace(/[^0-9+\-*/().,%\s]|Math\.\w+/g, (m: string) => m.startsWith("Math.") ? m : "");
-          const sanitized = inp.expr.replace(/\b(sin|cos|tan|sqrt|pow|log|abs|ceil|floor|round|PI|E|exp|min|max)\b/g, "Math.$1").replace(/Math\.Math\./g, "Math.");
-          const result = new Function(`"use strict"; return (${sanitized})`)();
-          return `Expression: ${inp.expr}\nResult: ${result}`;
-        } catch { return "Invalid expression. Use JavaScript math syntax."; }
-      },
-    },
     // ── TEXT UTILITIES ──
     // ── MISC UTILITIES ──
     {
@@ -110,9 +100,13 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       ],
       processLabel: "Generate", outputType: "custom",
       process: (inp) => {
+        let c1: string, c2: string;
+        try { c1 = cssColor(parseColor(String(inp.color1 ?? ""))); c2 = cssColor(parseColor(String(inp.color2 ?? ""))); }
+        catch { return { html: UNREADABLE_COLOR }; }
+        const direction = ["to right", "to left", "to bottom", "to top right"].includes(inp.direction) ? inp.direction : "to right";
         const css = inp.direction === "radial"
-          ? `radial-gradient(circle, ${inp.color1}, ${inp.color2})`
-          : `linear-gradient(${inp.direction}, ${inp.color1}, ${inp.color2})`;
+          ? `radial-gradient(circle, ${c1}, ${c2})`
+          : `linear-gradient(${direction}, ${c1}, ${c2})`;
         return { html: `<div style="background:${css};height:120px;border-radius:12px;margin-bottom:12px"></div><code class="text-sm font-mono block p-3 bg-muted rounded">background: ${css};</code>` };
       },
     },
@@ -127,7 +121,10 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       ],
       processLabel: "Generate", outputType: "custom",
       process: (inp) => {
-        const shadow = `${inp.x}px ${inp.y}px ${inp.blur}px ${inp.spread}px ${inp.color}`;
+        let color: string;
+        try { color = cssColor(parseColor(String(inp.color ?? ""))); } catch { return { html: UNREADABLE_COLOR }; }
+        const px = (value: unknown) => (Number.isFinite(Number(value)) ? Number(value) : 0);
+        const shadow = `${px(inp.x)}px ${px(inp.y)}px ${Math.max(0, px(inp.blur))}px ${px(inp.spread)}px ${color}`;
         return { html: `<div style="box-shadow:${shadow};width:200px;height:200px;border-radius:12px;margin:40px auto;background:white;border:1px solid #eee"></div><code class="text-sm font-mono block p-3 bg-muted rounded mt-4">box-shadow: ${shadow};</code>` };
       },
     },
@@ -141,7 +138,8 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       ],
       processLabel: "Generate", outputType: "custom",
       process: (inp) => {
-        const br = `${inp.tl}px ${inp.tr}px ${inp.br}px ${inp.bl}px`;
+        const px = (value: unknown) => (Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0);
+        const br = `${px(inp.tl)}px ${px(inp.tr)}px ${px(inp.br)}px ${px(inp.bl)}px`;
         return { html: `<div style="border-radius:${br};width:200px;height:200px;margin:20px auto;background:hsl(var(--primary));opacity:0.7"></div><code class="text-sm font-mono block p-3 bg-muted rounded mt-4">border-radius: ${br};</code>` };
       },
     },

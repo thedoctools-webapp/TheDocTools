@@ -4,6 +4,7 @@
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { requirePlatformAdminRequest } from "../_shared/authz.ts";
+import { BranchExpressionError, evaluateBranchExpression } from "../_shared/branch-expression.ts";
 import { createOpenAICompatible } from "npm:@ai-sdk/openai-compatible";
 import { generateText } from "npm:ai";
 
@@ -201,8 +202,13 @@ async function executeNode(admin: SupabaseClient, node: GraphNode, ctx: { input:
     }
     case "branch": {
       const expr = String(cfg.expression ?? "false");
-      const branch = safeEval(expr, ctx);
-      return { branch: !!branch };
+      // The condition is read by a small comparison reader and never run as code; one it cannot read fails the step.
+      try {
+        return { branch: evaluateBranchExpression(expr, ctx as { input?: unknown; runInput?: unknown }) };
+      } catch (error) {
+        if (error instanceof BranchExpressionError) throw new Error(`invalid_branch_expression: ${error.message}`);
+        throw error;
+      }
     }
     case "delay": {
       // Non-blocking: schedule successor by re-enqueue in future
@@ -307,13 +313,6 @@ function interpolate(tmpl: string, ctx: unknown): string {
   });
 }
 
-function safeEval(expr: string, ctx: unknown): unknown {
-  try {
-    // Very restricted: only allow reference to ctx via `input`, `runInput`.
-    const fn = new Function("input", "runInput", `"use strict"; return (${expr});`);
-    return fn((ctx as any).input, (ctx as any).runInput);
-  } catch { return false; }
-}
 
 async function handleFailure(admin: SupabaseClient, job: any, message: string) {
   const attempts = (job.attempts as number) ?? 1;

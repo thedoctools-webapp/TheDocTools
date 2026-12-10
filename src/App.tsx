@@ -188,7 +188,6 @@ const NeumorphismGenerator = lazy(() => import("./pages/playground/NeumorphismGe
 // Productivity Tools
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
-const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificCalculator"));
 const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
 const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
 const BorderRadiusGenerator = lazy(() => import("./pages/productivity/BorderRadiusGenerator"));
@@ -499,7 +498,6 @@ const App = () => (
               <Route path="/barcode-generator" element={<BarcodeGenerator />} />
                             <Route path="/random-name-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/random-date-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/scientific-calculator" element={<ScientificCalculator />} />
               <Route path="/gradient-generator" element={<GradientGenerator />} />
               <Route path="/css-shadow-generator" element={<CssShadowGenerator />} />
               <Route path="/border-radius-generator" element={<BorderRadiusGenerator />} />

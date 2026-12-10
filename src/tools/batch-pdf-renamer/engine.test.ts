@@ -39,4 +39,9 @@ describe("batch-pdf-renamer", () => {
     if (!("error" in res)) throw new Error("expected failure");
     expect(res.error.message).toContain("not a PDF");
   });
+  it("inserts a file name exactly as it is, even when it looks like a pattern", () => {
+    const day = new Date("2026-11-09T12:00:00Z");
+    expect(buildNames(["Cost $& more $1.pdf"], { pattern: "{n}-{name}", start: 1, digits: 2 }, day)).toEqual(["01-Cost $& more $1.pdf"]);
+    expect(buildNames(["{date} {n}.pdf"], { pattern: "{name}_{date}", start: 1, digits: 1 }, day)).toEqual(["{date} {n}_2026-11-09.pdf"]);
+  });
 });

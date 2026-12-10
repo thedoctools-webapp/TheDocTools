@@ -196,7 +196,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/bmi-calculator": { title: "BMI Calculator – Body Mass Index", description: "Calculate your Body Mass Index from weight and height. Free BMI calculator." },
   "/discount-calculator": { title: "Discount Calculator – Calculate Sale Price", description: "Calculate discounted price and savings. Free discount calculator." },
   "/tip-calculator": { title: "Tip Calculator – Calculate Tips & Split Bills", description: "Calculate tip amount and split bills between people. Free tip calculator." },
-  "/scientific-calculator": { title: "Scientific Calculator – Math Expression Evaluator", description: "Evaluate mathematical expressions with functions. Free scientific calculator." },
+  "/scientific-calculator": { title: "Scientific Calculator | Work Out Maths Expressions", description: "Type an expression with brackets, powers, roots, logarithms and trigonometry and get the answer. Runs in your browser." },
   "/average-calculator": { title: "Average Calculator – Mean, Median, Mode", description: "Calculate mean, median, mode and more from a set of numbers. Free calculator." },
   // Productivity Tools - Text Utilities
   "/character-counter": { title: "Character Counter – Count Characters Online", description: "Count characters, words, sentences and paragraphs. Free character counter." },

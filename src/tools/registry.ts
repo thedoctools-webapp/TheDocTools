@@ -291,6 +291,7 @@ import textDiffChecker from "./text-diff-checker/tool.config";
 import unixTimeConverter from "./unix-time-converter/tool.config";
 import httpRequestBuilder from "./http-request-builder/tool.config";
 import fileIntegrityChecker from "./file-integrity-checker/tool.config";
+import scientificCalculator from "./scientific-calculator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -585,6 +586,7 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: unixTimeConverter, load: () => import("./unix-time-converter/Tool") },
   { config: httpRequestBuilder, load: () => import("./http-request-builder/Tool") },
   { config: fileIntegrityChecker, load: () => import("./file-integrity-checker/Tool") },
+  { config: scientificCalculator, load: () => import("./scientific-calculator/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

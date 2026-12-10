@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T15:09:40.800Z",
+  "generatedAt": "2026-12-10T15:18:32.699Z",
   "viewport": "mixed",
-  "total": 310,
-  "passed": 310,
+  "total": 312,
+  "passed": 312,
   "results": [
     {
       "slug": "add-header-footer",
@@ -1841,6 +1841,22 @@
       "status": "pass",
       "detail": "1 pages",
       "file": "scanned_document.pdf (961B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "scientific-calculator",
+      "status": "pass",
+      "detail": "order of operations, power, root and degrees verified",
+      "file": "calculation.txt (57B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "scientific-calculator",
+      "status": "pass",
+      "detail": "order of operations, power, root and degrees verified",
+      "file": "calculation.txt (57B)",
       "errors": [],
       "viewport": "mobile"
     },
