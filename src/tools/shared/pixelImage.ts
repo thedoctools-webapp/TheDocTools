@@ -527,3 +527,38 @@ export function saved(base: string, suffix: string, raster: Raster, source: File
   const jpg = saveAs === "jpg" || (saveAs === "auto" && sourceIsJpg);
   return { name: `${base}-${suffix}.${jpg ? "jpg" : "png"}`, raster, mime: jpg ? "image/jpeg" : "image/png" };
 }
+
+/**
+ * A smaller copy by averaging the pixels each new pixel covers (see-through pixels weigh nothing),
+ * so fine detail blends instead of flickering. Only makes pictures smaller.
+ */
+export function shrink(r: Raster, width: number, height: number): Raster {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || width > r.width || height > r.height) throw new InvalidImageInput("The new size must be at least 1 pixel and no larger than the picture.");
+  if (width === r.width && height === r.height) return { width, height, data: new Uint8ClampedArray(r.data) };
+  const out = makeRaster(width, height), sx = r.width / width, sy = r.height / height;
+  for (let y = 0; y < height; y++) {
+    const y0 = y * sy, y1 = (y + 1) * sy;
+    for (let x = 0; x < width; x++) {
+      const x0 = x * sx, x1 = (x + 1) * sx;
+      let red = 0, green = 0, blue = 0, alpha = 0, area = 0;
+      for (let yy = Math.floor(y0); yy < Math.ceil(y1) && yy < r.height; yy++) {
+        const hy = Math.min(yy + 1, y1) - Math.max(yy, y0);
+        for (let xx = Math.floor(x0); xx < Math.ceil(x1) && xx < r.width; xx++) {
+          const w = hy * (Math.min(xx + 1, x1) - Math.max(xx, x0)), i = (yy * r.width + xx) * 4, a = r.data[i + 3] * w;
+          red += r.data[i] * a; green += r.data[i + 1] * a; blue += r.data[i + 2] * a; alpha += a; area += w;
+        }
+      }
+      const o = (y * width + x) * 4;
+      if (alpha > 0) { out.data[o] = Math.round(red / alpha); out.data[o + 1] = Math.round(green / alpha); out.data[o + 2] = Math.round(blue / alpha); }
+      out.data[o + 3] = Math.round(alpha / area);
+    }
+  }
+  return out;
+}
+
+/** The size that fits the longest side into `maxSide` pixels, keeping the shape. 0 keeps the size. */
+export function fitWithin(width: number, height: number, maxSide: number): { width: number; height: number } {
+  if (!maxSide || Math.max(width, height) <= maxSide) return { width, height };
+  const k = maxSide / Math.max(width, height);
+  return { width: Math.max(1, Math.round(width * k)), height: Math.max(1, Math.round(height * k)) };
+}

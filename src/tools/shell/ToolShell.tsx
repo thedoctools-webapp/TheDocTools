@@ -61,7 +61,7 @@ function ReportTable({ report, note }: { report: ToolReport; note?: string }) {
           <tbody>
             {shown.map((r, i) => (
               <tr key={i} className="border-t border-border">
-                {r.map((c, k) => <td key={k} className="min-w-[7rem] px-3 py-2 align-top text-foreground [overflow-wrap:anywhere]">{c || <span className="text-muted-foreground">-</span>}</td>)}
+                {r.map((c, k) => <td key={k} className="min-w-[7rem] px-3 py-2 align-top text-foreground [overflow-wrap:anywhere]">{/^#[0-9A-Fa-f]{6}$/.test(c) && <span aria-hidden="true" className="mr-2 inline-block h-4 w-4 rounded border border-border align-[-3px]" style={{ backgroundColor: c }} />}{c || <span className="text-muted-foreground">-</span>}</td>)}
               </tr>
             ))}
           </tbody>
@@ -214,7 +214,7 @@ export default function ToolShell<O>({
 
   return (
     <ToolPageShell title={config.name} description={config.description} icon={icon} colorClass={colorClass}
-      specs={{ input: accept === "*" ? "Any file" : accept.split(",")[0].replace(".", "").toUpperCase(), output: config.output.fileName.split(".").pop()?.toUpperCase(), maxSize: `${maxSizeMb} MB`, batch: maxFiles > 1 && minFiles < maxFiles ? `${maxFiles} files` : undefined }}>
+      specs={{ input: accept === "*" ? "Any file" : accept === "image/*" ? "Any picture" : accept.split(",")[0].replace(".", "").toUpperCase(), output: config.output.fileName.split(".").pop()?.toUpperCase(), maxSize: `${maxSizeMb} MB`, batch: maxFiles > 1 && minFiles < maxFiles ? `${maxFiles} files` : undefined }}>
       <div className="space-y-6">
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground">
           <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" /> {PRIVACY_TEXT[config.privacy]}

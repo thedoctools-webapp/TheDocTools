@@ -117,7 +117,6 @@ const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 // New PDF tools
 const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
-const BulkPdfCompression = lazy(() => import("./pages/BulkPdfCompression"));
 // Image Tools
 const ImageConverter = lazy(() => import("./pages/ImageConverter"));
 const ImageResizer = lazy(() => import("./pages/ImageResizer"));
@@ -133,7 +132,6 @@ const WordToJpg = lazy(() => import("./pages/WordToJpg"));
 const WordToPng = lazy(() => import("./pages/WordToPng"));
 const WordSplitter = lazy(() => import("./pages/WordSplitter"));
 const WordPageExtractor = lazy(() => import("./pages/WordPageExtractor"));
-const WordCompressor = lazy(() => import("./pages/WordCompressor"));
 // Excel Tools
 const JsonToExcel = lazy(() => import("./pages/JsonToExcel"));
 // Text Tools
@@ -142,7 +140,6 @@ const SpeechToText = lazy(() => import("./pages/SpeechToText"));
 // PowerPoint Tools
 const PptToImages = lazy(() => import("./pages/PptToImages"));
 const PptSplitter = lazy(() => import("./pages/PptSplitter"));
-const PptCompressor = lazy(() => import("./pages/PptCompressor"));
 
 // Image Conversion Tools
 const HeicToJpg = lazy(() => import("./pages/HeicToJpg"));
@@ -153,14 +150,7 @@ const SvgToJpg = lazy(() => import("./pages/SvgToJpg"));
 // Image Editing Tools
 const ImageCropper = lazy(() => import("./pages/ImageCropper"));
 // Image Optimization Tools
-const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
-const JpgCompressor = lazy(() => import("./pages/JpgCompressor"));
-const PngCompressor = lazy(() => import("./pages/PngCompressor"));
-const WebpCompressor = lazy(() => import("./pages/WebpCompressor"));
-const ImageMetadataViewer = lazy(() => import("./pages/ImageMetadataViewer"));
-const RemoveImageMetadata = lazy(() => import("./pages/RemoveImageMetadata"));
 // Image Utility Tools
-const ImageColorPalette = lazy(() => import("./pages/ImageColorPalette"));
 // Developer Tools
 const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
@@ -476,7 +466,6 @@ const App = () => (
               {/* New PDF Tools */}
               <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
-              <Route path="/bulk-pdf-compression" element={<BulkPdfCompression />} />
               {/* Image Tools */}
               <Route path="/image-converter" element={<ImageConverter />} />
               <Route path="/image-resizer" element={<ImageResizer />} />
@@ -492,7 +481,6 @@ const App = () => (
               <Route path="/word-to-png" element={<WordToPng />} />
               <Route path="/word-splitter" element={<WordSplitter />} />
               <Route path="/word-page-extractor" element={<WordPageExtractor />} />
-              <Route path="/word-compressor" element={<WordCompressor />} />
               {/* Excel Tools */}
               <Route path="/json-to-excel" element={<JsonToExcel />} />
               {/* Text Tools */}
@@ -501,7 +489,6 @@ const App = () => (
               {/* PowerPoint Tools */}
               <Route path="/ppt-to-images" element={<PptToImages />} />
               <Route path="/ppt-splitter" element={<PptSplitter />} />
-              <Route path="/ppt-compressor" element={<PptCompressor />} />
               {/* Image Conversion */}
               <Route path="/heic-to-jpg" element={<HeicToJpg />} />
               <Route path="/heic-to-png" element={<HeicToPng />} />
@@ -510,15 +497,8 @@ const App = () => (
               {/* Image Editing */}
               <Route path="/image-cropper" element={<ImageCropper />} />
               {/* Image Optimization */}
-              <Route path="/image-compressor" element={<ImageCompressor />} />
-              <Route path="/jpg-compressor" element={<JpgCompressor />} />
-              <Route path="/png-compressor" element={<PngCompressor />} />
-              <Route path="/webp-compressor" element={<WebpCompressor />} />
-              <Route path="/image-metadata-viewer" element={<ImageMetadataViewer />} />
-              <Route path="/remove-image-metadata" element={<RemoveImageMetadata />} />
               {/* Image Utilities */}
                             <Route path="/screenshot-to-image" element={<Navigate to="/tools" replace />} />
-              <Route path="/image-color-palette" element={<ImageColorPalette />} />
               {/* Developer Tools */}
               <Route path="/json-formatter" element={<JsonFormatter />} />
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />

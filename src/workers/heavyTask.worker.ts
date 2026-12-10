@@ -48,16 +48,6 @@ export type WorkerRequest =
         quality?: number;
       };
     }
-  | {
-      id: string;
-      op: "imageCompress";
-      payload: ArrayBuffer;
-      options: {
-        mime: string; // "image/jpeg" | "image/webp" | "image/png"
-        quality?: number;
-        flatten?: boolean; // paint white bg (for jpeg)
-      };
-    }
   | { id: string; op: "xlsxParseSheets"; payload: ArrayBuffer }
   | { id: string; op: "xlsxWriteAoa"; payload: unknown[][]; options?: { sheetName?: string } }
   | {
@@ -150,23 +140,6 @@ async function imageResize(
   return savedAs(await canvas.convertToBlob({ type: options.mime ?? "image/png", quality: options.quality }), options.mime ?? "image/png");
 }
 
-async function imageCompress(
-  buf: ArrayBuffer,
-  options: { mime: string; quality?: number; flatten?: boolean }
-): Promise<Blob> {
-  const blob = new Blob([buf]);
-  const bitmap = await createImageBitmap(blob);
-  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
-  const ctx = canvas.getContext("2d")!;
-  if (options.flatten) {
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-  }
-  ctx.drawImage(bitmap, 0, 0);
-  bitmap.close();
-  return savedAs(await canvas.convertToBlob({ type: options.mime, quality: options.quality }), options.mime);
-}
-
 async function xlsxParseSheets(
   buf: ArrayBuffer
 ): Promise<{ name: string; rows: unknown[][] }[]> {
@@ -257,10 +230,6 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       }
       case "imageResize": {
         result = await imageResize(msg.payload, msg.options);
-        break;
-      }
-      case "imageCompress": {
-        result = await imageCompress(msg.payload, msg.options);
         break;
       }
       case "xlsxParseSheets": {

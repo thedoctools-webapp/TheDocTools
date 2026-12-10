@@ -75,7 +75,9 @@
 - [x] CSV to Excel keeps codes, long IDs and dates as written; JSON to Excel keeps nested data (dot-named columns).
 - [ ] HEIC to JPG and HEIC to PNG only work in Safari; rebuild with a HEIC reader so they work in every browser.
 - [ ] PDF to Word and Word to PDF carry over text only; rebuild to keep layout, or keep the honest wording.
-- [ ] Continue migrating the 85 catalog tools not yet on the shared registry (270 of 355 registered), validating each engine and downloaded output.
+- [ ] Continue migrating the 75 catalog tools not yet on the shared registry (280 of 355 registered), validating each engine and downloaded output.
+- [ ] Rebuild PPT Splitter so it gives real one-slide .pptx files: today it gives a ZIP of text-only web pages, which is not what its name says.
+- [ ] Image Metadata Viewer and Remove Image Metadata read JPG, PNG and WebP only; add HEIC, TIFF and GIF, and decode XMP and IPTC fields.
 - [ ] Rebuild Excel to PDF, PPT to PDF, Word to PDF, HTML to PDF, Email to PDF and PDF Markup with an embedded font: the built-in PDF font cannot draw non-Latin letters or emoji (Email to PDF and PDF Markup say so; the jsPDF ones print wrong characters). Excel to PDF also prints hidden sheets.
 - [ ] Build direct WebP to PDF and HEIC to PDF (the landing pages now show an honest two-step route), and rebuild HEIC to JPG so it works outside Safari.
 - [ ] PDF to Excel still groups text by line only; rebuild it with column detection.

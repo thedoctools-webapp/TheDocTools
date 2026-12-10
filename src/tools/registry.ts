@@ -273,6 +273,16 @@ import excelSheetSplitter from "./excel-sheet-splitter/tool.config";
 import excelSheetMerger from "./excel-sheet-merger/tool.config";
 import excelFormulaExtractor from "./excel-formula-extractor/tool.config";
 import csvToExcel from "./csv-to-excel/tool.config";
+import imageCompressor from "./image-compressor/tool.config";
+import jpgCompressor from "./jpg-compressor/tool.config";
+import pngCompressor from "./png-compressor/tool.config";
+import webpCompressor from "./webp-compressor/tool.config";
+import imageMetadataViewer from "./image-metadata-viewer/tool.config";
+import removeImageMetadata from "./remove-image-metadata/tool.config";
+import imageColorPalette from "./image-color-palette/tool.config";
+import wordCompressor from "./word-compressor/tool.config";
+import pptCompressor from "./ppt-compressor/tool.config";
+import bulkPdfCompression from "./bulk-pdf-compression/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -549,6 +559,16 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: excelSheetMerger, load: () => import("./excel-sheet-merger/Tool") },
   { config: excelFormulaExtractor, load: () => import("./excel-formula-extractor/Tool") },
   { config: csvToExcel, load: () => import("./csv-to-excel/Tool") },
+  { config: imageCompressor, load: () => import("./image-compressor/Tool") },
+  { config: jpgCompressor, load: () => import("./jpg-compressor/Tool") },
+  { config: pngCompressor, load: () => import("./png-compressor/Tool") },
+  { config: webpCompressor, load: () => import("./webp-compressor/Tool") },
+  { config: imageMetadataViewer, load: () => import("./image-metadata-viewer/Tool") },
+  { config: removeImageMetadata, load: () => import("./remove-image-metadata/Tool") },
+  { config: imageColorPalette, load: () => import("./image-color-palette/Tool") },
+  { config: wordCompressor, load: () => import("./word-compressor/Tool") },
+  { config: pptCompressor, load: () => import("./ppt-compressor/Tool") },
+  { config: bulkPdfCompression, load: () => import("./bulk-pdf-compression/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

@@ -148,7 +148,7 @@ export const categories: ToolCategory[] = [
     label: "PDF Batch",
     tools: [
       { title: "Batch PDF Converter", description: "Convert multiple PDFs to images at once", icon: Files, colorClass: "bg-role-document", href: "/batch-pdf-converter", tags: ["batch", "convert", "multiple", "images", "pdf"], isNew: true },
-      { title: "Bulk PDF Compression", description: "Compress multiple PDFs at once", icon: Minimize2, colorClass: "bg-role-document", href: "/bulk-pdf-compression", tags: ["bulk", "compress", "multiple", "batch", "pdf"], isNew: true },
+      { title: "Bulk PDF Compression", description: "Shrink up to 20 PDFs at once by rebuilding their pages as compressed images", icon: Minimize2, colorClass: "bg-role-document", href: "/bulk-pdf-compression", tags: ["bulk", "compress", "multiple", "batch", "pdf"], isNew: true },
       { title: "Batch PDF Renamer", description: "Rename multiple PDFs with a pattern", icon: Edit, colorClass: "bg-role-document", href: "/batch-pdf-renamer", tags: ["batch", "rename", "multiple", "pdf"], isNew: true },
     ],
   },
@@ -202,7 +202,7 @@ export const categories: ToolCategory[] = [
       { title: "Word to PNG", description: "Convert DOCX pages to PNG images", icon: Image, colorClass: "bg-role-data", href: "/word-to-png", tags: ["word", "docx", "png", "image", "convert"], isNew: true },
       { title: "Word Splitter", description: "Split Word documents by headings", icon: Scissors, colorClass: "bg-role-data", href: "/word-splitter", tags: ["word", "split", "sections", "headings"], isNew: true },
       { title: "Word Page Extractor", description: "Extract specific sections from DOCX", icon: FileOutput, colorClass: "bg-role-data", href: "/word-page-extractor", tags: ["word", "extract", "sections", "pages"], isNew: true },
-      { title: "Word Compressor", description: "Reduce DOCX file size", icon: Minimize2, colorClass: "bg-role-data", href: "/word-compressor", tags: ["word", "compress", "reduce", "size"], isNew: true },
+      { title: "Word Compressor", description: "Make a Word file smaller by repacking the pictures inside it, leaving text and layout alone", icon: Minimize2, colorClass: "bg-role-data", href: "/word-compressor", tags: ["word", "compress", "reduce", "size"], isNew: true },
     ],
   },
   {
@@ -232,24 +232,24 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "PPT to Images", description: "Extract images from PowerPoint presentations", icon: Image, colorClass: "bg-role-data", href: "/ppt-to-images", tags: ["ppt", "pptx", "images", "extract", "convert"], isNew: true },
       { title: "PPT Splitter", description: "Split presentations into individual slides", icon: Scissors, colorClass: "bg-role-data", href: "/ppt-splitter", tags: ["ppt", "split", "slides", "separate"], isNew: true },
-      { title: "PPT Compressor", description: "Reduce PPTX file size", icon: Minimize2, colorClass: "bg-role-data", href: "/ppt-compressor", tags: ["ppt", "compress", "reduce", "size"], isNew: true },
+      { title: "PPT Compressor", description: "Make a PowerPoint file smaller by repacking the pictures inside it, leaving text and layout alone", icon: Minimize2, colorClass: "bg-role-data", href: "/ppt-compressor", tags: ["ppt", "compress", "reduce", "size"], isNew: true },
     ],
   },
   {
     label: "Image Optimization",
     tools: [
-      { title: "Image Compressor", description: "Save pictures again at the quality you choose", icon: Minimize2, colorClass: "bg-role-image", href: "/image-compressor", tags: ["compress", "reduce", "size", "image"], isNew: true },
-      { title: "JPG Compressor", description: "Compress JPG images with quality control", icon: Minimize2, colorClass: "bg-role-image", href: "/jpg-compressor", tags: ["jpg", "compress", "quality", "image"], isNew: true },
-      { title: "PNG Compressor", description: "Compress PNG images by reducing dimensions", icon: Minimize2, colorClass: "bg-role-image", href: "/png-compressor", tags: ["png", "compress", "scale", "image"], isNew: true },
-      { title: "WebP Compressor", description: "Compress images to WebP with adjustable quality", icon: Minimize2, colorClass: "bg-role-image", href: "/webp-compressor", tags: ["webp", "compress", "quality", "image"], isNew: true },
-      { title: "Image Metadata Viewer", description: "View detailed metadata and properties of images", icon: Info, colorClass: "bg-role-image", href: "/image-metadata-viewer", tags: ["metadata", "exif", "properties", "image"], isNew: true },
-      { title: "Remove Image Metadata", description: "Strip EXIF and metadata for privacy", icon: Eraser, colorClass: "bg-role-image", href: "/remove-image-metadata", tags: ["metadata", "remove", "exif", "privacy", "image"], isNew: true },
+      { title: "Image Compressor", description: "Make JPG, PNG and WebP pictures smaller, keeping their type or changing it", icon: Minimize2, colorClass: "bg-role-image", href: "/image-compressor", tags: ["compress", "reduce", "size", "image"], isNew: true },
+      { title: "JPG Compressor", description: "Make JPG pictures smaller at the quality you type, and never larger", icon: Minimize2, colorClass: "bg-role-image", href: "/jpg-compressor", tags: ["jpg", "compress", "quality", "image"], isNew: true },
+      { title: "PNG Compressor", description: "Repack PNG pictures smaller without losing a pixel, or reduce their colours for more", icon: Minimize2, colorClass: "bg-role-image", href: "/png-compressor", tags: ["png", "compress", "scale", "image"], isNew: true },
+      { title: "WebP Compressor", description: "Save JPG, PNG and WebP pictures as smaller WebP files at the quality you type", icon: Minimize2, colorClass: "bg-role-image", href: "/webp-compressor", tags: ["webp", "compress", "quality", "image"], isNew: true },
+      { title: "Image Metadata Viewer", description: "See the hidden information in a picture: where and when it was taken, the camera, the author and more", icon: Info, colorClass: "bg-role-image", href: "/image-metadata-viewer", tags: ["metadata", "exif", "properties", "image"], isNew: true },
+      { title: "Remove Image Metadata", description: "Take location, camera details and other hidden information out of JPG, PNG and WebP files without touching the picture", icon: Eraser, colorClass: "bg-role-image", href: "/remove-image-metadata", tags: ["metadata", "remove", "exif", "privacy", "image"], isNew: true },
     ],
   },
   {
     label: "Image Utilities",
     tools: [
-      { title: "Image Color Palette", description: "Extract dominant colors from any image", icon: Palette, colorClass: "bg-role-image", href: "/image-color-palette", tags: ["color", "palette", "extract", "image"], isNew: true },
+      { title: "Image Color Palette", description: "List the main colours of a picture with their hex codes and how much of the picture each covers", icon: Palette, colorClass: "bg-role-image", href: "/image-color-palette", tags: ["color", "palette", "extract", "image"], isNew: true },
       { title: "Image Format Detector", description: "Read the real type of a picture file from its content and see whether its name matches", icon: Search, colorClass: "bg-role-image", href: "/image-format-detector", tags: ["format", "detect", "identify", "image"], isNew: true },
       { title: "Image DPI Checker", description: "Read the DPI stored in a JPG or PNG and work out its print size at any DPI you type", icon: Ruler, colorClass: "bg-role-image", href: "/image-dpi-checker", tags: ["dpi", "resolution", "print", "quality", "image"], isNew: true },
     ],
