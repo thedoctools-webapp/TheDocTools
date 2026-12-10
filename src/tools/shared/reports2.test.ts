@@ -34,6 +34,13 @@ describe("pdf-page-counter", () => {
 });
 
 describe("pdf-file-size-checker", () => {
+  it("keeps file sizes on the user-selected 1,024 basis", () => {
+    expect(formatBytes(1023)).toBe("1023 bytes");
+    expect(formatBytes(1024)).toBe("1 KB");
+    expect(formatBytes(1024 * 1024)).toBe("1.0 MB");
+    expect(formatBytes(1000 * 1000)).toBe("977 KB");
+  });
+
   it("formats sizes", () => {
     expect(formatBytes(512)).toBe("512 bytes");
     expect(formatBytes(2048)).toBe("2 KB");
