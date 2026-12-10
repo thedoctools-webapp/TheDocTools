@@ -3,12 +3,24 @@ import { throwIfAborted } from "../types";
 
 export type Md5Options = Record<string, never>;
 
+/** MD5 of text, hashed as UTF-8. */
 export function md5(input: string): string {
-  const utf8 = new TextEncoder().encode(input);
-  const words: number[] = [];
-  for (let i = 0; i < utf8.length * 8; i += 8) words[i >> 5] = (words[i >> 5] ?? 0) | (utf8[i / 8] << (i % 32));
-  words[utf8.length >> 2] = (words[utf8.length >> 2] ?? 0) | (0x80 << ((utf8.length % 4) * 8));
-    words[((((utf8.length + 8) >>> 6) + 1) << 4) - 2] = utf8.length * 8;
+  return md5Bytes(new TextEncoder().encode(input));
+}
+
+/** MD5 of raw bytes, read one 64-byte block at a time so a large file needs no second copy in memory. */
+export function md5Bytes(bytes: Uint8Array): string {
+  const length = bytes.length;
+  // The tail holds the last partial block plus the 0x80 mark and the bit length, as MD5 requires.
+  const tailStart = length - (length % 64);
+  const tail = new Uint8Array(length % 64 < 56 ? 64 : 128);
+  tail.set(bytes.subarray(tailStart));
+  tail[length - tailStart] = 0x80;
+  const tailView = new DataView(tail.buffer);
+  tailView.setUint32(tail.length - 8, (length * 8) >>> 0, true);
+  tailView.setUint32(tail.length - 4, Math.floor(length / 0x20000000), true);
+  const bodyView = new DataView(bytes.buffer, bytes.byteOffset, tailStart);
+  const blocks = tailStart / 64 + tail.length / 64;
 
   const common = (q: number, a: number, b: number, x: number, s: number, t: number) => {
     const n = (a + q + (x >>> 0) + t) | 0;
@@ -20,9 +32,12 @@ export function md5(input: string): string {
   const ii = (a: number, b: number, c: number, d: number, x: number, s: number, t: number) => common(c ^ (b | ~d), a, b, x, s, t);
   let a = 1732584193, b = -271733879, c = -1732584194, d = 271733878;
 
-  for (let i = 0; i < words.length; i += 16) {
+  for (let block = 0; block < blocks; block += 1) {
     const oa = a, ob = b, oc = c, od = d;
-    const w = (index: number) => words[i + index] ?? 0;
+    const inBody = block * 64 < tailStart;
+    const view = inBody ? bodyView : tailView;
+    const base = inBody ? block * 64 : block * 64 - tailStart;
+    const w = (index: number) => view.getInt32(base + index * 4, true);
     a=ff(a,b,c,d,w(0),7,-680876936);d=ff(d,a,b,c,w(1),12,-389564586);c=ff(c,d,a,b,w(2),17,606105819);b=ff(b,c,d,a,w(3),22,-1044525330);
     a=ff(a,b,c,d,w(4),7,-176418897);d=ff(d,a,b,c,w(5),12,1200080426);c=ff(c,d,a,b,w(6),17,-1473231341);b=ff(b,c,d,a,w(7),22,-45705983);
     a=ff(a,b,c,d,w(8),7,1770035416);d=ff(d,a,b,c,w(9),12,-1958414417);c=ff(c,d,a,b,w(10),17,-42063);b=ff(b,c,d,a,w(11),22,-1990404162);

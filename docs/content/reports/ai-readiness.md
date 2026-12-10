@@ -17,7 +17,7 @@ Signals feeding llms.txt, JSON-LD, and Perplexity/AI Overview citations.
 | webp-to-png | . | . | Y | Y |
 | heic-to-jpg | Y | . | Y | Y |
 | image-resizer | . | . | Y | Y |
-| image-compressor | . | . | Y | Y |
+| image-compressor | Y | . | Y | Y |
 | csv-to-excel | Y | . | Y | Y |
 | excel-to-csv | Y | . | Y | Y |
 | json-to-excel | Y | . | Y | Y |

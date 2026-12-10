@@ -17,8 +17,8 @@ Total: **18** tools.
 | webp-to-png | image | image-convert | convert | Y | gold | 2026-07-09 |
 | heic-to-jpg | image | image-convert | convert | Y | gold | 2026-07-09 |
 | image-resizer | image | image-edit | transform | Y | gold | 2026-07-09 |
-| image-compressor | image | image-compress | compress | Y | gold | 2026-07-09 |
-| csv-to-excel | data | data-convert | convert | Y | gold | 2026-07-09 |
-| excel-to-csv | data | data-convert | convert | Y | gold | 2026-07-09 |
+| image-compressor | image | image-compress | compress | Y | gold | 2026-12-10 |
+| csv-to-excel | data | data-convert | convert | Y | gold | 2026-12-10 |
+| excel-to-csv | data | data-convert | convert | Y | gold | 2026-12-10 |
 | json-to-excel | data | data-convert | convert | Y | gold | 2026-07-09 |
 | ocr-pdf | pdf | pdf-edit | extract | Y | gold | 2026-11-15 |

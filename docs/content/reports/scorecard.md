@@ -29,7 +29,7 @@ Generated 2026-12-10 across **18** registry tools.
 | webp-to-png | gold | Y | 100 | 80 | 100 | 100 | 100 | 61 |
 | heic-to-jpg | gold | Y | 100 | 80 | 100 | 100 | 100 | 61 |
 | image-resizer | gold | Y | 100 | 80 | 100 | 100 | 100 | 69 |
-| image-compressor | gold | Y | 100 | 80 | 100 | 100 | 100 | 64 |
+| image-compressor | gold | Y | 100 | 80 | 100 | 100 | 100 | 70 |
 | csv-to-excel | gold | Y | 100 | 80 | 100 | 100 | 100 | 73 |
 | excel-to-csv | gold | Y | 100 | 80 | 100 | 100 | 100 | 66 |
 | json-to-excel | gold | Y | 100 | 80 | 100 | 100 | 100 | 63 |

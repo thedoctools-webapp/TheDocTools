@@ -283,6 +283,14 @@ import imageColorPalette from "./image-color-palette/tool.config";
 import wordCompressor from "./word-compressor/tool.config";
 import pptCompressor from "./ppt-compressor/tool.config";
 import bulkPdfCompression from "./bulk-pdf-compression/tool.config";
+import markdownToHtml from "./markdown-to-html/tool.config";
+import htmlToMarkdown from "./html-to-markdown/tool.config";
+import markdownPreview from "./markdown-preview/tool.config";
+import markdownTableGenerator from "./markdown-table-generator/tool.config";
+import textDiffChecker from "./text-diff-checker/tool.config";
+import unixTimeConverter from "./unix-time-converter/tool.config";
+import httpRequestBuilder from "./http-request-builder/tool.config";
+import fileIntegrityChecker from "./file-integrity-checker/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -569,6 +577,14 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: wordCompressor, load: () => import("./word-compressor/Tool") },
   { config: pptCompressor, load: () => import("./ppt-compressor/Tool") },
   { config: bulkPdfCompression, load: () => import("./bulk-pdf-compression/Tool") },
+  { config: markdownToHtml, load: () => import("./markdown-to-html/Tool") },
+  { config: htmlToMarkdown, load: () => import("./html-to-markdown/Tool") },
+  { config: markdownPreview, load: () => import("./markdown-preview/Tool") },
+  { config: markdownTableGenerator, load: () => import("./markdown-table-generator/Tool") },
+  { config: textDiffChecker, load: () => import("./text-diff-checker/Tool") },
+  { config: unixTimeConverter, load: () => import("./unix-time-converter/Tool") },
+  { config: httpRequestBuilder, load: () => import("./http-request-builder/Tool") },
+  { config: fileIntegrityChecker, load: () => import("./file-integrity-checker/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

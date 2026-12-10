@@ -146,41 +146,6 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
       },
     },
     {
-      name: "Markdown to HTML", description: "Convert Markdown to HTML", href: "/markdown-to-html", category: "Misc Utilities",
-      inputs: [{ key: "text", label: "Markdown", type: "textarea", placeholder: "# Hello\n\n**Bold** and *italic*" }],
-      processLabel: "Convert", outputType: "text",
-      process: (inp) => {
-        const html = (inp.text || "")
-          .replace(/^### (.+)$/gm, "<h3>$1</h3>")
-          .replace(/^## (.+)$/gm, "<h2>$1</h2>")
-          .replace(/^# (.+)$/gm, "<h1>$1</h1>")
-          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/\*(.+?)\*/g, "<em>$1</em>")
-          .replace(/`(.+?)`/g, "<code>$1</code>")
-          .replace(/^- (.+)$/gm, "<li>$1</li>")
-          .replace(/\n/g, "<br>");
-        return html;
-      },
-    },
-    {
-      name: "HTML to Markdown", description: "Convert HTML to Markdown", href: "/html-to-markdown", category: "Misc Utilities",
-      inputs: [{ key: "text", label: "HTML", type: "textarea", placeholder: "<h1>Hello</h1><p><strong>Bold</strong></p>" }],
-      processLabel: "Convert", outputType: "text",
-      process: (inp) => (inp.text || "")
-        .replace(/<h1>(.*?)<\/h1>/gi, "# $1\n")
-        .replace(/<h2>(.*?)<\/h2>/gi, "## $1\n")
-        .replace(/<h3>(.*?)<\/h3>/gi, "### $1\n")
-        .replace(/<strong>(.*?)<\/strong>/gi, "**$1**")
-        .replace(/<b>(.*?)<\/b>/gi, "**$1**")
-        .replace(/<em>(.*?)<\/em>/gi, "*$1*")
-        .replace(/<i>(.*?)<\/i>/gi, "*$1*")
-        .replace(/<code>(.*?)<\/code>/gi, "`$1`")
-        .replace(/<li>(.*?)<\/li>/gi, "- $1\n")
-        .replace(/<br\s*\/?>/gi, "\n")
-        .replace(/<p>(.*?)<\/p>/gi, "$1\n\n")
-        .replace(/<[^>]+>/g, ""),
-    },
-    {
       name: "Emoji Picker", description: "Browse and copy emojis", href: "/emoji-picker", category: "Misc Utilities",
       inputs: [{ key: "search", label: "Search Emoji", type: "text", placeholder: "smile, heart, star..." }],
       processLabel: "Search", outputType: "custom",

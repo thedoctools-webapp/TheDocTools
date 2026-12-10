@@ -153,16 +153,13 @@ const ImageCropper = lazy(() => import("./pages/ImageCropper"));
 // Image Utility Tools
 // Developer Tools
 const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
-const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
 const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
-const UnixTimeConverter = lazy(() => import("./pages/developer/UnixTimeConverter"));
 // New Developer Tools
 // Image Effects
 const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkPreviewer"));
 // CSV & Data Tools
 // Text Conversion
 // Security Tools
-const FileIntegrityChecker = lazy(() => import("./pages/security/FileIntegrityChecker"));
 // Design Tools
 const SvgPathEditor = lazy(() => import("./pages/design/SvgPathEditor"));
 const CssClipPathGenerator = lazy(() => import("./pages/design/CssClipPathGenerator"));
@@ -195,8 +192,6 @@ const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificC
 const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
 const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
 const BorderRadiusGenerator = lazy(() => import("./pages/productivity/BorderRadiusGenerator"));
-const MarkdownToHtml = lazy(() => import("./pages/productivity/MarkdownToHtml"));
-const HtmlToMarkdown = lazy(() => import("./pages/productivity/HtmlToMarkdown"));
 const EmojiPicker = lazy(() => import("./pages/productivity/EmojiPicker"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -347,10 +342,7 @@ const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimato
 const CssCardGenerator = lazy(() => import("./pages/design/CssCardGenerator"));
 
 // Advanced Developer (Category 2)
-const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTableGenerator"));
-const HttpRequestBuilder = lazy(() => import("./pages/developer/HttpRequestBuilder"));
 // Advanced Text & Content (Category 3)
-const MarkdownPreview = lazy(() => import("./pages/text/MarkdownPreview"));
 const FindAndReplace = lazy(() => import("./pages/text/FindAndReplace"));
 
 // Marketing pages
@@ -501,9 +493,7 @@ const App = () => (
                             <Route path="/screenshot-to-image" element={<Navigate to="/tools" replace />} />
               {/* Developer Tools */}
               <Route path="/json-formatter" element={<JsonFormatter />} />
-              <Route path="/text-diff-checker" element={<TextDiffChecker />} />
               <Route path="/regex-tester" element={<RegexTester />} />
-              <Route path="/unix-time-converter" element={<UnixTimeConverter />} />
               {/* Productivity Tools */}
               <Route path="/qr-code-generator" element={<QrCodeGenerator />} />
               <Route path="/barcode-generator" element={<BarcodeGenerator />} />
@@ -513,8 +503,6 @@ const App = () => (
               <Route path="/gradient-generator" element={<GradientGenerator />} />
               <Route path="/css-shadow-generator" element={<CssShadowGenerator />} />
               <Route path="/border-radius-generator" element={<BorderRadiusGenerator />} />
-              <Route path="/markdown-to-html" element={<MarkdownToHtml />} />
-              <Route path="/html-to-markdown" element={<HtmlToMarkdown />} />
               <Route path="/emoji-picker" element={<EmojiPicker />} />
               {/* New Image Effects */}
                             <Route path="/image-to-ascii" element={<Navigate to="/tools" replace />} />
@@ -529,7 +517,6 @@ const App = () => (
                             <Route path="/text-mirror" element={<Navigate to="/tools" replace />} />
                             <Route path="/random-case" element={<Navigate to="/tools" replace />} />
               {/* Security */}
-              <Route path="/file-integrity-checker" element={<FileIntegrityChecker />} />
               {/* Developer */}
                             <Route path="/html-entity-lookup" element={<Navigate to="/tools" replace />} />
               {/* Design */}
@@ -566,13 +553,10 @@ const App = () => (
               <Route path="/neumorphism-generator" element={<NeumorphismGenerator />} />
               {/* Advanced Developer (Category 2) */}
                             <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
-              <Route path="/markdown-table-generator" element={<MarkdownTableGenerator />} />
                             <Route path="/ascii-table-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/http-request-builder" element={<HttpRequestBuilder />} />
               {/* Advanced Text & Content (Category 3) */}
                             <Route path="/anagram-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/stop-words-highlighter" element={<Navigate to="/tools" replace />} />
-              <Route path="/markdown-preview" element={<MarkdownPreview />} />
               <Route path="/find-and-replace" element={<FindAndReplace />} />
                             <Route path="/random-text-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/lipogram-checker" element={<Navigate to="/tools" replace />} />

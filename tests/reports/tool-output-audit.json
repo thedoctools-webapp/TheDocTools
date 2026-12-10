@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T14:51:05.139Z",
+  "generatedAt": "2026-12-10T15:09:40.800Z",
   "viewport": "mixed",
-  "total": 290,
-  "passed": 290,
+  "total": 310,
+  "passed": 310,
   "results": [
     {
       "slug": "add-header-footer",
@@ -213,6 +213,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "checksum-validator",
+      "status": "pass",
+      "detail": "MD5, SHA-1, SHA-256 known answers and match verdict verified",
+      "file": "checksums.txt (350B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "checksum-validator",
+      "status": "pass",
+      "detail": "MD5, SHA-1, SHA-256 known answers and match verdict verified",
+      "file": "checksums.txt (350B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "color-accessibility-checker",
       "status": "pass",
       "detail": "pairs counted once",
@@ -517,6 +533,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "file-integrity-checker",
+      "status": "pass",
+      "detail": "four checksums equal Node's, match verdict given",
+      "file": "checksums.csv (382B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "file-integrity-checker",
+      "status": "pass",
+      "detail": "four checksums equal Node's, match verdict given",
+      "file": "checksums.csv (382B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "flatten-pdf",
       "status": "pass",
       "detail": "3 pages",
@@ -581,6 +613,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "html-to-markdown",
+      "status": "pass",
+      "detail": "nested list, escaped star, script and style left out",
+      "file": "converted.md (56B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "html-to-markdown",
+      "status": "pass",
+      "detail": "nested list, escaped star, script and style left out",
+      "file": "converted.md (56B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "html-to-pdf",
       "status": "pass",
       "detail": "1 pages",
@@ -593,6 +641,22 @@
       "status": "pass",
       "detail": "1 pages",
       "file": "document.pdf (3154B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "http-request-builder",
+      "status": "pass",
+      "detail": "shell quoting and byte length verified",
+      "file": "http-request.txt (579B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "http-request-builder",
+      "status": "pass",
+      "detail": "shell quoting and byte length verified",
+      "file": "http-request.txt (579B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1185,6 +1249,54 @@
       "status": "pass",
       "detail": "bullets and numbering removed",
       "file": "plain-text.txt (16B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "markdown-preview",
+      "status": "pass",
+      "detail": "complete page, title from first heading, script removed",
+      "file": "markdown-page.html (779B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "markdown-preview",
+      "status": "pass",
+      "detail": "complete page, title from first heading, script removed",
+      "file": "markdown-page.html (779B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "markdown-table-generator",
+      "status": "pass",
+      "detail": "quoted comma kept in its cell, pipe escaped",
+      "file": "table.md (79B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "markdown-table-generator",
+      "status": "pass",
+      "detail": "quoted comma kept in its cell, pipe escaped",
+      "file": "table.md (79B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "markdown-to-html",
+      "status": "pass",
+      "detail": "heading, bold and table converted; written script shown as text",
+      "file": "markdown.html (202B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "markdown-to-html",
+      "status": "pass",
+      "detail": "heading, bold and table converted; written script shown as text",
+      "file": "markdown.html (202B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2005,6 +2117,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "text-diff-checker",
+      "status": "pass",
+      "detail": "unified diff verified line by line",
+      "file": "comparison.diff (71B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "text-diff-checker",
+      "status": "pass",
+      "detail": "unified diff verified line by line",
+      "file": "comparison.diff (71B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "text-repeater",
       "status": "pass",
       "detail": "repeat count and comma separator verified",
@@ -2085,6 +2213,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "timestamp-converter",
+      "status": "pass",
+      "detail": "known timestamp verified",
+      "file": "timestamp.txt (172B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "timestamp-converter",
+      "status": "pass",
+      "detail": "known timestamp verified",
+      "file": "timestamp.txt (172B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "tint-shade-generator",
       "status": "pass",
       "detail": "typed colour is step 500",
@@ -2145,6 +2289,22 @@
       "status": "pass",
       "detail": "category switch and temperature formula verified",
       "file": "unit-conversion.txt (113B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "unix-time-converter",
+      "status": "pass",
+      "detail": "known timestamp verified",
+      "file": "unix-time.txt (172B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "unix-time-converter",
+      "status": "pass",
+      "detail": "known timestamp verified",
+      "file": "unix-time.txt (172B)",
       "errors": [],
       "viewport": "mobile"
     },

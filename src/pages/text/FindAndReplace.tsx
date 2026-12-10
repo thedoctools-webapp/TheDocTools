@@ -29,7 +29,8 @@ const FindAndReplace = () => {
     pattern,
     flags: `${caseSensitive ? "g" : "gi"}${wholeWord ? "u" : ""}`,
     text,
-    replacement: replace,
+    // Outside regex mode "$&" or "$1" in the replacement is plain text, not a reference to the match.
+    replacement: useRegex ? replace : replace.replace(/\$/g, "$$$$"),
   }, Boolean(find && text));
   const result = evaluation.result;
   const count = result?.count ?? 0;

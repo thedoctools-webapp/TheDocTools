@@ -1,0 +1,1 @@
+{ "name": "canvas", "version": "2.11.2", "main": "index.js", "description": "Empty stand-in: jsdom optionally loads the native canvas package, whose binary cannot be built here." }
