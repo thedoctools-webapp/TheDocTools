@@ -49,6 +49,13 @@ const HALF = FIX("half.png"); // 8x4, left half black, right half white
 const GRADIENT = FIX("gradient.png"); // 64x48, 3,072 different colours
 const STEP = FIX("step.png"); // 40x4, left half grey 100, right half grey 200
 const GREY64 = FIX("grey64.png"); // 4x4 of rgb(64,64,64)
+const ALPHA = FIX("alpha.png"); // 4x2: two solid red columns, one half see-through green, one fully see-through
+const QUAD_JPG = FIX("quad.jpg"); // 80x60 quadrants red, green, blue, yellow; 300 DPI
+const QUAD_WEBP = FIX("quad.webp"); // 8x6 quadrants, stored exactly
+const QUAD_BMP = FIX("quad.bmp"); // 8x6 quadrants
+const QUAD_GIF = FIX("quad-3frames.gif"); // 8x6 quadrants, 3 frames
+const PNG_NAMED_JPG = FIX("quad-named-png.jpg"); // a PNG with a .jpg name
+const readPng = (b) => { assert(isPng(b), "not a PNG"); const png = PngReader.sync.read(b); return { width: png.width, height: png.height, at: (x, y) => Array.from(png.data.subarray((y * png.width + x) * 4, (y * png.width + x) * 4 + 4)) }; };
 const SIDEWAYS = FIX("sideways.jpg"); // stored 40x20 (left red, right blue) with turn marker 6
 const PDF_BLANK = FIX("sample-blank.pdf"); // 1 text page + 1 blank page
 
@@ -215,12 +222,6 @@ const SPECS = [
     check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); return `${b.length}B`; } },
   { slug: "image-resizer", files: [PNG], clicks: [/^instagram post/i, /^resize/i],
     check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const s = imgSize(b); if (s) assert(s.w !== 64 || s.h !== 48, "dimensions unchanged"); return s ? `${s.w}x${s.h}` : "resized"; } },
-  { slug: "image-rotator", files: [PNG], clicks: [/^rotate 90°$/i, /^rotate image$/i],
-    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const s = imgSize(b); return s ? `${s.w}x${s.h}` : "rotated"; } },
-  { slug: "jpg-to-png", files: [JPG], clicks: [/^convert to png$/i],
-    check: async (b) => { assert(isPng(b), "output is not PNG"); const s = pngSize(b); return `png ${s.w}x${s.h}`; } },
-  { slug: "png-to-jpg", files: [PNG], clicks: [/^convert to jpg$/i],
-    check: async (b) => { assert(isJpg(b), "output is not JPEG"); const s = jpgSize(b); assert(s.w === 64 && s.h === 48, `size changed: ${s.w}x${s.h}`); return `jpg ${s.w}x${s.h}`; } },
 
   // -------- data --------
   { slug: "csv-to-excel", files: [CSV], clicks: [/convert|download/i],
@@ -234,14 +235,11 @@ const SPECS = [
     check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b) || isZip(b), "not an image"); return `${b.length}B`; } })),
   { slug: "image-upscaler", files: [PNG], clicks: [],
     check: async (b) => { assert(isPng(b), "not a PNG"); const { w } = pngSize(b); assert(w === 128, `expected 128px wide, got ${w}`); return `${w}px wide`; } },
-  ...["jpg-to-webp", "png-to-webp"].map((slug) => ({ slug, files: [slug.startsWith("png") ? PNG : JPG], clicks: [/convert/i],
-    check: async (b) => { assert(isWebp(b) || isZip(b), "not WebP"); return "webp"; } })),
-  ...[["webp-to-jpg", WEBP], ["gif-to-jpg", GIF], ["svg-to-jpg", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/convert/i],
+  ...[["svg-to-jpg", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/convert/i],
     check: async (b) => { assert(isJpg(b) || isZip(b), "not a JPG"); return "jpg"; } })),
-  ...[["webp-to-png", WEBP], ["bmp-to-png", BMP], ["svg-to-png", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/^convert/i],
+  ...[["svg-to-png", SVG]].map(([slug, f]) => ({ slug, files: [f], clicks: [/^convert/i],
     check: async (b) => { assert(isPng(b) || isZip(b), "not a PNG"); return "png"; } })),
-  ...[["image-flipper", [/^flip horizontal$/i, /^flip image$/i]], ["image-border", [/add border to image/i]],
-      ["image-cropper", [/apply|crop|download/i]]].map(([slug, clicks]) => ({ slug, files: [PNG], clicks,
+  ...[["image-cropper", [/apply|crop|download/i]]].map(([slug, clicks]) => ({ slug, files: [PNG], clicks,
     check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b) || isZip(b), "not an image"); const sz = imgSize(b); if (sz) assert(sz.w === 64 || sz.w === 48 || sz.w > 64, `wrong size ${sz.w}x${sz.h}`); if (sz && ["image-pixelate","image-saturation","image-background-blur"].includes(slug)) assert(sz.w === 64 && sz.h === 48, `blank default canvas ${sz.w}x${sz.h}`); return sz ? `${sz.w}x${sz.h}` : "image"; } })),
   ...[["unlock-pdf", PDF, [/^unlock (?:\d+ )?pdfs?$/i]], ["pdf-blank-page-remover", PDF_BLANK, [/^remove blank pages$/i]], ["pdf-bookmark-editor", PDF, [/add bookmark/i, /save bookmarks/i]]].map(([slug, f, clicks]) => ({ slug, files: [f], clicks, fillTextInputs: slug === "pdf-bookmark-editor",
     check: async (b) => { assert(isPdf(b) || isZip(b), "not a PDF"); return isPdf(b) ? `${await pdfPages(b)} pages` : "zip"; } })),
@@ -648,6 +646,30 @@ const SPECS = [
     check: async (b, name) => { assert(name === "image-channel-splitter.zip" && isZip(b), `expected a ZIP, got ${name}`); const z = await JSZip.loadAsync(b); const names = Object.keys(z.files).sort().join(); assert(names === "half-blue.png,half-green.png,half-red.png", `files: ${names}`); return names; } },
   { slug: "image-orientation-fixer", files: [SIDEWAYS], waitAfterUpload: 800, clicks: [/^Fix orientation$/i], waitForResult: "Your file is ready",
     check: async (b, name) => { assert(name === "sideways-upright.jpg", `unexpected download name: ${name}`); assert(isJpg(b), "not a JPG"); const size = jpgSize(b); assert(size.w === 20 && size.h === 40, `expected 20x40, got ${size.w}x${size.h}`); assert(!b.includes(Buffer.from("Exif")), "turn note still stored"); return "20x40 upright, no stored note"; } },
+  // -------- picture converters, turns and checkers on the shared engines --------
+  ...[
+    ["png-to-jpg", ALPHA, "alpha.jpg", (b) => { assert(isJpg(b), "not a JPG"); const z = jpgSize(b); assert(z.w === 4 && z.h === 2, `size ${z.w}x${z.h}`); return "jpg 4x2"; }],
+    ["jpg-to-png", QUAD_JPG, "quad.png", (b) => { const p = readPng(b); assert(p.width === 80 && p.height === 60, "size changed"); const [r, g, bl] = p.at(10, 10); assert(r > 235 && g < 25 && bl < 25, `top left should be red, got ${[r, g, bl]}`); return "png 80x60, red corner"; }],
+    ["webp-to-png", QUAD_WEBP, "quad.png", (b) => { const p = readPng(b); assert(p.at(0, 0).join() === "255,0,0,255" && p.at(7, 0).join() === "0,255,0,255" && p.at(0, 5).join() === "0,0,255,255" && p.at(7, 5).join() === "255,255,0,255", "corner colours changed"); return "all four corners exact"; }],
+    ["bmp-to-png", QUAD_BMP, "quad.png", (b) => { const p = readPng(b); assert(p.width === 8 && p.height === 6 && p.at(0, 0).join() === "255,0,0,255" && p.at(7, 5).join() === "255,255,0,255", "pixels changed"); return "exact, not upside down"; }],
+    ["webp-to-jpg", QUAD_WEBP, "quad.jpg", (b) => { assert(isJpg(b), "not a JPG"); const z = jpgSize(b); assert(z.w === 8 && z.h === 6, `size ${z.w}x${z.h}`); return "jpg 8x6"; }],
+    ["gif-to-jpg", QUAD_GIF, "quad-3frames.jpg", (b) => { assert(isJpg(b), "not a JPG"); const z = jpgSize(b); assert(z.w === 8 && z.h === 6, `size ${z.w}x${z.h}`); return "jpg 8x6"; }],
+    ["jpg-to-webp", QUAD_JPG, "quad.webp", (b) => { assert(isWebp(b), "not a WebP"); return "webp"; }],
+    ["png-to-webp", ALPHA, "alpha.webp", (b) => { assert(isWebp(b), "not a WebP"); return "webp"; }],
+  ].map(([slug, fixture, wantName, look]) => ({ slug, files: [fixture], waitAfterUpload: 800, clicks: [/^Convert to (JPG|PNG|WebP)$/], waitForResult: "Your file is ready",
+    check: async (b, name) => { assert(name === wantName, `unexpected download name: ${name}`); return look(b); } })),
+  ...[
+    ["image-rotator", /^Rotate$/, "half-rotated.png", (p) => { assert(p.width === 4 && p.height === 8, `size ${p.width}x${p.height}`); assert(p.at(0, 0)[0] === 0 && p.at(3, 3)[0] === 0 && p.at(0, 4)[0] === 255 && p.at(3, 7)[0] === 255, "left half should now be the top half"); return "4x8, black on top"; }],
+    ["image-flipper", /^Flip$/, "half-flipped.png", (p) => { assert(p.width === 8 && p.height === 4 && p.at(0, 0)[0] === 255 && p.at(7, 3)[0] === 0, "halves did not swap"); return "white now on the left"; }],
+    ["image-border", /^Add border$/, "half-bordered.png", (p) => { assert(p.width === 48 && p.height === 44, `size ${p.width}x${p.height}`); assert(p.at(0, 0).join() === "0,0,0,255" && p.at(27, 20).join() === "255,255,255,255" && p.at(28, 20).join() === "0,0,0,255", "picture is not centred in a 20-pixel black border"); return "48x44, picture untouched"; }],
+  ].map(([slug, action, wantName, look]) => ({ slug, files: [HALF], waitAfterUpload: 800, clicks: [action], waitForResult: "Your file is ready",
+    check: async (b, name) => { assert(name === wantName, `unexpected download name: ${name}`); return look(readPng(b)); } })),
+  { slug: "image-transparency-checker", files: [ALPHA], waitAfterUpload: 800, clicks: [/^Check transparency$/], waitForResult: "This picture has see-through areas: 4 of 8 pixels.",
+    check: async (b, name) => { const t = b.toString("utf8"); assert(name === "transparency.csv", `unexpected download name: ${name}`); for (const line of ["See-through areas,Yes", "File type (read from the content),PNG", "Fully see-through pixels,2 (25.00%)", "Partly see-through pixels,2 (25.00%)", "Solid pixels,4 (50.00%)", '"3 x 2 pixels, starting 0 from the left and 0 from the top"']) assert(t.includes(line), `missing: ${line} in ${JSON.stringify(t)}`); return "2 clear, 2 partly, 4 solid"; } },
+  { slug: "image-format-detector", files: [PNG_NAMED_JPG], waitAfterUpload: 800, clicks: [/^Detect format$/], waitForResult: "quad-named-png.jpg is really a PNG file. Its name does not match.",
+    check: async (b, name) => { const t = b.toString("utf8"); assert(name === "file-type.csv", `unexpected download name: ${name}`); for (const line of ["Real file type,PNG", "Does the name match the content,No: the name ends in .jpg but the content is PNG", "Pixel size stored in the file,80 x 60", "MIME type,image/png"]) assert(t.includes(line), `missing: ${line} in ${JSON.stringify(t)}`); return "PNG found behind a .jpg name"; } },
+  { slug: "image-dpi-checker", files: [QUAD_JPG], waitAfterUpload: 800, clicks: [/^Check DPI$/], waitForResult: "quad.jpg stores 300 DPI.",
+    check: async (b, name) => { const t = b.toString("utf8"); assert(name === "dpi.csv", `unexpected download name: ${name}`); for (const line of ["Horizontal DPI,300", "Pixel size,80 x 60", "Print size at the stored DPI,0.27 x 0.20 in (0.68 x 0.51 cm)", "Print size at 300 DPI,0.27 x 0.20 in (0.68 x 0.51 cm)"]) assert(t.includes(line), `missing: ${line} in ${JSON.stringify(t)}`); return "300 DPI read, print size worked out"; } },
 ];
 
 // ---------- runner ----------

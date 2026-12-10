@@ -151,24 +151,13 @@ const PptSplitter = lazy(() => import("./pages/PptSplitter"));
 const PptCompressor = lazy(() => import("./pages/PptCompressor"));
 
 // Image Conversion Tools
-const PngToJpg = lazy(() => import("./pages/PngToJpg"));
-const JpgToPng = lazy(() => import("./pages/JpgToPng"));
-const WebpToJpg = lazy(() => import("./pages/WebpToJpg"));
-const WebpToPng = lazy(() => import("./pages/WebpToPng"));
-const JpgToWebp = lazy(() => import("./pages/JpgToWebp"));
-const PngToWebp = lazy(() => import("./pages/PngToWebp"));
 const HeicToJpg = lazy(() => import("./pages/HeicToJpg"));
 const HeicToPng = lazy(() => import("./pages/HeicToPng"));
-const GifToJpg = lazy(() => import("./pages/GifToJpg"));
 const SvgToPng = lazy(() => import("./pages/SvgToPng"));
 const SvgToJpg = lazy(() => import("./pages/SvgToJpg"));
-const BmpToPng = lazy(() => import("./pages/BmpToPng"));
 
 // Image Editing Tools
 const ImageCropper = lazy(() => import("./pages/ImageCropper"));
-const ImageRotator = lazy(() => import("./pages/ImageRotator"));
-const ImageFlipper = lazy(() => import("./pages/ImageFlipper"));
-const ImageBorder = lazy(() => import("./pages/ImageBorder"));
 // Image Optimization Tools
 const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
 const JpgCompressor = lazy(() => import("./pages/JpgCompressor"));
@@ -178,8 +167,6 @@ const ImageMetadataViewer = lazy(() => import("./pages/ImageMetadataViewer"));
 const RemoveImageMetadata = lazy(() => import("./pages/RemoveImageMetadata"));
 // Image Utility Tools
 const ImageColorPalette = lazy(() => import("./pages/ImageColorPalette"));
-const ImageFormatDetector = lazy(() => import("./pages/ImageFormatDetector"));
-const ImageDpiChecker = lazy(() => import("./pages/ImageDpiChecker"));
 // Developer Tools
 const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
@@ -187,7 +174,6 @@ const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
 const UnixTimeConverter = lazy(() => import("./pages/developer/UnixTimeConverter"));
 // New Developer Tools
 // Image Effects
-const ImageTransparencyChecker = lazy(() => import("./pages/image/ImageTransparencyChecker"));
 const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkPreviewer"));
 // CSV & Data Tools
 // Text Conversion
@@ -529,23 +515,12 @@ const App = () => (
               <Route path="/ppt-splitter" element={<PptSplitter />} />
               <Route path="/ppt-compressor" element={<PptCompressor />} />
               {/* Image Conversion */}
-              <Route path="/png-to-jpg" element={<PngToJpg />} />
-              <Route path="/jpg-to-png" element={<JpgToPng />} />
-              <Route path="/webp-to-jpg" element={<WebpToJpg />} />
-              <Route path="/webp-to-png" element={<WebpToPng />} />
-              <Route path="/jpg-to-webp" element={<JpgToWebp />} />
-              <Route path="/png-to-webp" element={<PngToWebp />} />
               <Route path="/heic-to-jpg" element={<HeicToJpg />} />
               <Route path="/heic-to-png" element={<HeicToPng />} />
-              <Route path="/gif-to-jpg" element={<GifToJpg />} />
               <Route path="/svg-to-png" element={<SvgToPng />} />
               <Route path="/svg-to-jpg" element={<SvgToJpg />} />
-              <Route path="/bmp-to-png" element={<BmpToPng />} />
               {/* Image Editing */}
               <Route path="/image-cropper" element={<ImageCropper />} />
-              <Route path="/image-rotator" element={<ImageRotator />} />
-              <Route path="/image-flipper" element={<ImageFlipper />} />
-              <Route path="/image-border" element={<ImageBorder />} />
               {/* Image Optimization */}
               <Route path="/image-compressor" element={<ImageCompressor />} />
               <Route path="/jpg-compressor" element={<JpgCompressor />} />
@@ -556,8 +531,6 @@ const App = () => (
               {/* Image Utilities */}
                             <Route path="/screenshot-to-image" element={<Navigate to="/tools" replace />} />
               <Route path="/image-color-palette" element={<ImageColorPalette />} />
-              <Route path="/image-format-detector" element={<ImageFormatDetector />} />
-              <Route path="/image-dpi-checker" element={<ImageDpiChecker />} />
               {/* Developer Tools */}
               <Route path="/json-formatter" element={<JsonFormatter />} />
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />
@@ -581,7 +554,6 @@ const App = () => (
                             <Route path="/image-tiler" element={<Navigate to="/tools" replace />} />
                             <Route path="/image-reflection" element={<Navigate to="/tools" replace />} />
                             <Route path="/image-noise" element={<Navigate to="/tools" replace />} />
-              <Route path="/image-transparency-checker" element={<ImageTransparencyChecker />} />
               <Route path="/image-watermark-previewer" element={<ImageWatermarkPreviewer />} />
                             <Route path="/image-perspective" element={<Navigate to="/tools" replace />} />
               {/* CSV & Data */}

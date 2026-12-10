@@ -103,7 +103,8 @@ export default function ToolShell<O>({
   const addFiles = useCallback((list: FileList | File[]) => {
     const exts = accept.split(",").map((s) => s.trim().toLowerCase());
     const incoming = Array.from(list);
-    const ok = incoming.filter((f) => exts.some((e) => (e.startsWith(".") ? f.name.toLowerCase().endsWith(e) : f.type === e)));
+    // "*" takes any file; "image/*" takes a whole family; ".png" matches the name ending; anything else the exact type.
+    const ok = incoming.filter((f) => exts.some((e) => e === "*" || (e.startsWith(".") ? f.name.toLowerCase().endsWith(e) : e.endsWith("/*") ? f.type.startsWith(e.slice(0, -1)) : f.type === e)));
     const sized = ok.filter((f) => f.size <= maxSizeMb * 1048576);
     const notes: string[] = [];
     if (ok.length < incoming.length) notes.push(`${incoming.length - ok.length} file(s) skipped: wrong type.`);
@@ -213,7 +214,7 @@ export default function ToolShell<O>({
 
   return (
     <ToolPageShell title={config.name} description={config.description} icon={icon} colorClass={colorClass}
-      specs={{ input: accept.split(",")[0].replace(".", "").toUpperCase(), output: config.output.fileName.split(".").pop()?.toUpperCase(), maxSize: `${maxSizeMb} MB`, batch: maxFiles > 1 && minFiles < maxFiles ? `${maxFiles} files` : undefined }}>
+      specs={{ input: accept === "*" ? "Any file" : accept.split(",")[0].replace(".", "").toUpperCase(), output: config.output.fileName.split(".").pop()?.toUpperCase(), maxSize: `${maxSizeMb} MB`, batch: maxFiles > 1 && minFiles < maxFiles ? `${maxFiles} files` : undefined }}>
       <div className="space-y-6">
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground">
           <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" /> {PRIVACY_TEXT[config.privacy]}
@@ -242,7 +243,7 @@ export default function ToolShell<O>({
               <span id={hintId} className="text-sm text-muted-foreground">
                 {!multiple ? "One file" : minFiles === maxFiles ? `${maxFiles} files` : `${minFiles} to ${maxFiles} files`}, up to {maxSizeMb} MB each
               </span>
-              <input ref={inputRef} type="file" className="sr-only" tabIndex={-1} accept={accept} multiple={multiple}
+              <input ref={inputRef} type="file" className="sr-only" tabIndex={-1} accept={accept === "*" ? undefined : accept} multiple={multiple}
                 aria-label={`Choose files for ${config.name}`}
                 onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
             </div>

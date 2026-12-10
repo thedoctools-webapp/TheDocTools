@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T13:24:07.096Z",
+  "generatedAt": "2026-12-10T13:51:10.525Z",
   "viewport": "mixed",
-  "total": 264,
-  "passed": 264,
+  "total": 270,
+  "passed": 270,
   "results": [
     {
       "slug": "add-header-footer",
@@ -151,16 +151,16 @@
     {
       "slug": "bmp-to-png",
       "status": "pass",
-      "detail": "png",
-      "file": "sample.png (230B)",
+      "detail": "exact, not upside down",
+      "file": "quad.png (123B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "bmp-to-png",
       "status": "pass",
-      "detail": "png",
-      "file": "sample.png (230B)",
+      "detail": "exact, not upside down",
+      "file": "quad.png (123B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -471,16 +471,16 @@
     {
       "slug": "gif-to-jpg",
       "status": "pass",
-      "detail": "jpg",
-      "file": "sample.jpg (780B)",
+      "detail": "jpg 8x6",
+      "file": "quad-3frames.jpg (878B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "gif-to-jpg",
       "status": "pass",
-      "detail": "jpg",
-      "file": "sample.jpg (780B)",
+      "detail": "jpg 8x6",
+      "file": "quad-3frames.jpg (878B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -567,16 +567,16 @@
     {
       "slug": "image-border",
       "status": "pass",
-      "detail": "104x88",
-      "file": "sample-bordered.png (535B)",
+      "detail": "48x44, picture untouched",
+      "file": "half-bordered.png (250B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-border",
       "status": "pass",
-      "detail": "104x88",
-      "file": "sample-bordered.png (535B)",
+      "detail": "48x44, picture untouched",
+      "file": "half-bordered.png (250B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -677,6 +677,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "image-dpi-checker",
+      "status": "pass",
+      "detail": "300 DPI read, print size worked out",
+      "file": "dpi.csv (278B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-dpi-checker",
+      "status": "pass",
+      "detail": "300 DPI read, print size worked out",
+      "file": "dpi.csv (278B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "image-edge-detector",
       "status": "pass",
       "detail": "edge at the middle only",
@@ -711,16 +727,32 @@
     {
       "slug": "image-flipper",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-flipped.png (230B)",
+      "detail": "white now on the left",
+      "file": "half-flipped.png (109B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-flipper",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-flipped.png (230B)",
+      "detail": "white now on the left",
+      "file": "half-flipped.png (109B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "image-format-detector",
+      "status": "pass",
+      "detail": "PNG found behind a .jpg name",
+      "file": "file-type.csv (371B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-format-detector",
+      "status": "pass",
+      "detail": "PNG found behind a .jpg name",
+      "file": "file-type.csv (371B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -823,16 +855,16 @@
     {
       "slug": "image-rotator",
       "status": "pass",
-      "detail": "48x64",
-      "file": "sample-rotated.png (286B)",
+      "detail": "4x8, black on top",
+      "file": "half-rotated.png (115B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-rotator",
       "status": "pass",
-      "detail": "48x64",
-      "file": "sample-rotated.png (286B)",
+      "detail": "4x8, black on top",
+      "file": "half-rotated.png (115B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -865,6 +897,22 @@
       "status": "pass",
       "detail": "black and white kept",
       "file": "half-threshold.png (110B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "image-transparency-checker",
+      "status": "pass",
+      "detail": "2 clear, 2 partly, 4 solid",
+      "file": "transparency.csv (388B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-transparency-checker",
+      "status": "pass",
+      "detail": "2 clear, 2 partly, 4 solid",
+      "file": "transparency.csv (388B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -935,16 +983,16 @@
     {
       "slug": "jpg-to-png",
       "status": "pass",
-      "detail": "png 64x48",
-      "file": "sample.png (230B)",
+      "detail": "png 80x60, red corner",
+      "file": "quad.png (987B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "jpg-to-png",
       "status": "pass",
-      "detail": "png 64x48",
-      "file": "sample.png (230B)",
+      "detail": "png 80x60, red corner",
+      "file": "quad.png (987B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -952,7 +1000,7 @@
       "slug": "jpg-to-webp",
       "status": "pass",
       "detail": "webp",
-      "file": "sample.webp (570B)",
+      "file": "quad.webp (762B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -960,7 +1008,7 @@
       "slug": "jpg-to-webp",
       "status": "pass",
       "detail": "webp",
-      "file": "sample.webp (570B)",
+      "file": "quad.webp (762B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1303,16 +1351,16 @@
     {
       "slug": "png-to-jpg",
       "status": "pass",
-      "detail": "jpg 64x48",
-      "file": "sample.jpg (780B)",
+      "detail": "jpg 4x2",
+      "file": "alpha.jpg (795B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "png-to-jpg",
       "status": "pass",
-      "detail": "jpg 64x48",
-      "file": "sample.jpg (780B)",
+      "detail": "jpg 4x2",
+      "file": "alpha.jpg (795B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1320,7 +1368,7 @@
       "slug": "png-to-webp",
       "status": "pass",
       "detail": "webp",
-      "file": "sample.webp (568B)",
+      "file": "alpha.webp (610B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -1328,7 +1376,7 @@
       "slug": "png-to-webp",
       "status": "pass",
       "detail": "webp",
-      "file": "sample.webp (568B)",
+      "file": "alpha.webp (610B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2055,32 +2103,32 @@
     {
       "slug": "webp-to-jpg",
       "status": "pass",
-      "detail": "jpg",
-      "file": "sample.jpg (780B)",
+      "detail": "jpg 8x6",
+      "file": "quad.jpg (878B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "webp-to-jpg",
       "status": "pass",
-      "detail": "jpg",
-      "file": "sample.jpg (780B)",
+      "detail": "jpg 8x6",
+      "file": "quad.jpg (878B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
       "slug": "webp-to-png",
       "status": "pass",
-      "detail": "png",
-      "file": "sample.png (230B)",
+      "detail": "all four corners exact",
+      "file": "quad.png (123B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "webp-to-png",
       "status": "pass",
-      "detail": "png",
-      "file": "sample.png (230B)",
+      "detail": "all four corners exact",
+      "file": "quad.png (123B)",
       "errors": [],
       "viewport": "mobile"
     },

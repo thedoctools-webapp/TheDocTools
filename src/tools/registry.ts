@@ -253,6 +253,20 @@ import imageBackgroundBlur from "./image-background-blur/tool.config";
 import imageFilters from "./image-filters/tool.config";
 import svgPatternGenerator from "./svg-pattern-generator/tool.config";
 import colorPaletteGenerator from "./color-palette-generator/tool.config";
+import pngToJpg from "./png-to-jpg/tool.config";
+import jpgToPng from "./jpg-to-png/tool.config";
+import webpToJpg from "./webp-to-jpg/tool.config";
+import webpToPng from "./webp-to-png/tool.config";
+import jpgToWebp from "./jpg-to-webp/tool.config";
+import pngToWebp from "./png-to-webp/tool.config";
+import gifToJpg from "./gif-to-jpg/tool.config";
+import bmpToPng from "./bmp-to-png/tool.config";
+import imageRotator from "./image-rotator/tool.config";
+import imageFlipper from "./image-flipper/tool.config";
+import imageBorder from "./image-border/tool.config";
+import imageTransparencyChecker from "./image-transparency-checker/tool.config";
+import imageFormatDetector from "./image-format-detector/tool.config";
+import imageDpiChecker from "./image-dpi-checker/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -509,6 +523,20 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: imageFilters, load: () => import("./image-filters/Tool") },
   { config: svgPatternGenerator, load: () => import("./svg-pattern-generator/Tool") },
   { config: colorPaletteGenerator, load: () => import("./color-palette-generator/Tool") },
+  { config: pngToJpg, load: () => import("./png-to-jpg/Tool") },
+  { config: jpgToPng, load: () => import("./jpg-to-png/Tool") },
+  { config: webpToJpg, load: () => import("./webp-to-jpg/Tool") },
+  { config: webpToPng, load: () => import("./webp-to-png/Tool") },
+  { config: jpgToWebp, load: () => import("./jpg-to-webp/Tool") },
+  { config: pngToWebp, load: () => import("./png-to-webp/Tool") },
+  { config: gifToJpg, load: () => import("./gif-to-jpg/Tool") },
+  { config: bmpToPng, load: () => import("./bmp-to-png/Tool") },
+  { config: imageRotator, load: () => import("./image-rotator/Tool") },
+  { config: imageFlipper, load: () => import("./image-flipper/Tool") },
+  { config: imageBorder, load: () => import("./image-border/Tool") },
+  { config: imageTransparencyChecker, load: () => import("./image-transparency-checker/Tool") },
+  { config: imageFormatDetector, load: () => import("./image-format-detector/Tool") },
+  { config: imageDpiChecker, load: () => import("./image-dpi-checker/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

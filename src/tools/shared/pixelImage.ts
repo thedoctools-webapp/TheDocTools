@@ -8,9 +8,11 @@ export interface Raster { width: number; height: number; data: Uint8ClampedArray
 export interface PixelCodec {
   /** Reads a picture file as the viewer sees it (a stored turn marker already applied). */
   decode(bytes: Uint8Array, name: string): Promise<Raster>;
-  encode(raster: Raster, mime: "image/png" | "image/jpeg", quality?: number): Promise<Uint8Array>;
+  encode(raster: Raster, mime: PixelMime, quality?: number): Promise<Uint8Array>;
 }
-export type PixelOutput = { name: string; raster: Raster; mime?: "image/png" | "image/jpeg" } | { name: string; text: string; mime: string };
+export type PixelMime = "image/png" | "image/jpeg" | "image/webp";
+/** quality is 0 to 1 for JPG and WebP (0.92 when left out); PNG ignores it. */
+export type PixelOutput = { name: string; raster: Raster; mime?: PixelMime; quality?: number } | { name: string; text: string; mime: string };
 
 /** A setting or file the user has to change before the tool can run. */
 export class InvalidImageInput extends Error {
@@ -227,6 +229,51 @@ export function applyOrientation(r: Raster, marker: number): Raster {
   }
   return out;
 }
+/** Mirrors a picture left to right, top to bottom, or both (the same as a half turn). */
+export type FlipWay = "horizontal" | "vertical" | "both";
+export function flip(r: Raster, way: FlipWay): Raster {
+  if (way !== "horizontal" && way !== "vertical" && way !== "both") throw new InvalidImageInput("Choose which way to flip.");
+  return applyOrientation(r, way === "horizontal" ? 2 : way === "vertical" ? 4 : 3);
+}
+/** Adds a frame of one colour around a picture. `color` channels are 0 to 255, `a` 0 to 1. */
+export function addBorder(r: Raster, width: number, color: { r: number; g: number; b: number; a: number }): Raster {
+  const W = r.width + 2 * width, H = r.height + 2 * width;
+  if (W * H > MAX_PIXELS) throw new InvalidImageInput(`With this border the picture would be ${W} x ${H} pixels. The limit is ${MAX_PIXELS / 1_000_000} million pixels; use a thinner border or a smaller picture.`);
+  const out = makeRaster(W, H), o = out.data;
+  const paint = [Math.round(color.r), Math.round(color.g), Math.round(color.b), Math.round(color.a * 255)];
+  for (let i = 0; i < o.length; i += 4) { o[i] = paint[0]; o[i + 1] = paint[1]; o[i + 2] = paint[2]; o[i + 3] = paint[3]; }
+  for (let y = 0; y < r.height; y++) o.set(r.data.subarray(y * r.width * 4, (y + 1) * r.width * 4), ((y + width) * W + width) * 4);
+  return out;
+}
+/** Lays a picture over one solid colour, so no see-through pixel is left. Returns how many pixels were see-through. */
+export function flatten(r: Raster, color: { r: number; g: number; b: number }): { raster: Raster; filled: number } {
+  const out = copyOf(r), o = out.data;
+  let filled = 0;
+  for (let i = 0; i < o.length; i += 4) {
+    const a = o[i + 3];
+    if (a === 255) continue;
+    filled++;
+    o[i] = Math.round((o[i] * a + color.r * (255 - a)) / 255);
+    o[i + 1] = Math.round((o[i + 1] * a + color.g * (255 - a)) / 255);
+    o[i + 2] = Math.round((o[i + 2] * a + color.b * (255 - a)) / 255);
+    o[i + 3] = 255;
+  }
+  return { raster: out, filled };
+}
+/** Counts solid, partly see-through and fully see-through pixels, and the box that holds everything visible. */
+export function alphaReport(r: Raster) {
+  const d = r.data;
+  let clear = 0, partly = 0, lowest = 255, left = r.width, top = r.height, right = -1, bottom = -1;
+  for (let y = 0, i = 3; y < r.height; y++) for (let x = 0; x < r.width; x++, i += 4) {
+    const a = d[i];
+    if (a < lowest) lowest = a;
+    if (a === 0) { clear++; continue; }
+    if (a < 255) partly++;
+    if (x < left) left = x; if (x > right) right = x; if (y < top) top = y; if (y > bottom) bottom = y;
+  }
+  const total = r.width * r.height;
+  return { total, clear, partly, solid: total - clear - partly, lowest, box: right < 0 ? null : { left, top, width: right - left + 1, height: bottom - top + 1 } };
+}
 /** Turns a picture clockwise by 0, 90, 180 or 270 degrees. */
 export const turnClockwise = (r: Raster, degrees: number) => applyOrientation(r, degrees === 90 ? 6 : degrees === 180 ? 3 : degrees === 270 ? 8 : 1);
 
@@ -303,7 +350,7 @@ export async function runPixelTool(
       const o = outputs[i];
       ctx.onProgress(60 + Math.round((35 * i) / outputs.length), "Saving");
       if ("text" in o) files.push({ name: o.name, data: new TextEncoder().encode(o.text), mime: o.mime });
-      else { const mime = o.mime ?? "image/png"; files.push({ name: o.name, data: await io.encode(o.raster, mime, 0.92), mime }); }
+      else { const mime = o.mime ?? "image/png"; files.push({ name: o.name, data: await io.encode(o.raster, mime, o.quality ?? 0.92), mime }); }
       throwIfAborted(ctx.signal);
     }
     ctx.onProgress(100, "Done");

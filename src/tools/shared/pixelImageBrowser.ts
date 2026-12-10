@@ -40,6 +40,8 @@ export const browserCodec: PixelCodec = {
     } else ctx.putImageData(image, 0, 0);
     const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, mime, quality));
     if (!blob) throw new Error("picture could not be saved");
+    // A browser that cannot write the asked type silently writes PNG instead; refuse rather than mislabel the file.
+    if (blob.type !== mime) throw new InvalidImageInput(`This browser cannot save ${mime === "image/webp" ? "WebP" : mime === "image/jpeg" ? "JPG" : "PNG"} pictures. Use a current version of Chrome, Edge or Firefox, or choose another type.`);
     return new Uint8Array(await blob.arrayBuffer());
   },
 };
