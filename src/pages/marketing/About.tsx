@@ -4,7 +4,7 @@ import { Shield, Zap, Heart, Globe } from "lucide-react";
 
 const values = [
   { icon: Shield, title: "Privacy by default", desc: "Every tool runs in your browser. Your files never leave your device." },
-  { icon: Zap, title: "Built for speed", desc: "No queues, no servers. Process documents instantly, even offline." },
+  { icon: Zap, title: "Built for speed", desc: "No queues, no servers. Process documents on your own device." },
   { icon: Heart, title: "Free for everyone", desc: "No signup walls or hidden quotas on the core tools. Forever." },
   { icon: Globe, title: "Open and accessible", desc: "Works on any device, any OS, any browser. No installs required." },
 ];

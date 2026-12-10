@@ -177,7 +177,7 @@ const inputNoun = (tool: ToolDef, shape: Shape) => {
   if (/pdf/i.test(tool.title)) return "your PDF";
   if (/image|photo|jpg|png|webp/i.test(tool.title)) return "your image";
   if (/text|word|json|csv|code|regex/i.test(tool.title)) return "your text";
-  return "your file";
+  return shape.fileBased ? "your file" : "your input";
 };
 
 const hashAlgorithmFor = (href: string) =>
@@ -217,7 +217,7 @@ const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
         `Drop ${noun} into ${tool.title}, choose your settings, and save the finished file.`,
       ]
     : [
-        `Enter ${noun}, review the live ${tool.title} output, then copy or download it.`,
+        `Enter ${noun}, run ${tool.title}, then copy or download the result.`,
         `Paste ${noun} into ${tool.title}, tweak the options, and take the result with one click.`,
       ];
   const closers = [
@@ -306,9 +306,9 @@ const buildBenefits = (tool: ToolDef, shape: Shape, seed: number): ToolBenefit[]
     { title: "Instant results", body: speed },
     { title: "No signup, no limits", body: `Use ${tool.title} as many times as you want. ${tool.title} asks for no account, adds no watermark and keeps no paid tier gating the output.` },
     {
-      title: shape.fileBased ? "Works offline" : "Works on any device",
+      title: shape.fileBased ? "No upload wait" : "Works on any device",
       body: shape.fileBased
-        ? `Once the page has loaded, ${tool.title} keeps working without a connection, which helps on flights and locked-down networks.`
+        ? `${tool.title} does its work on your device, so a slow connection does not hold it up. Opening the page itself needs a connection.`
         : `${tool.title} runs in any modern browser on desktop, tablet and phone, with a keyboard-accessible interface throughout.`,
     },
   ];
@@ -474,7 +474,7 @@ const buildFaqs = (tool: ToolDef, shape: Shape, seed: number): ToolFaq[] => {
 const buildTrustPills = (tool: ToolDef, shape: Shape): string[] => {
   const pills = ["Free to use", "No signup"];
   pills.push(shape.fileBased ? "No uploads" : "Private and local");
-  pills.push(shape.fileBased ? "Works offline" : "Unlimited use");
+  pills.push(shape.fileBased ? "Runs on your device" : "Unlimited use");
   return pills;
 };
 
@@ -489,7 +489,7 @@ const buildChecklist = (tool: ToolDef, shape: Shape, seed: number): string[] => 
       ? `${name} is batch-friendly: reuse it immediately on the next file`
       : tool.href === "/password-generator"
         ? `${name} generates only when you press the button, so passwords are not created until you ask for them`
-        : `${name} shows live output that updates as you type`,
+        : `${name} shows the result on screen before you copy or download it`,
     `${name} is keyboard accessible and screen-reader friendly`,
     `${name} is free forever, with no watermark on the result`,
   ];

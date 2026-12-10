@@ -5,7 +5,7 @@ const items = [
   { icon: Shield, title: "Privacy first", desc: "Files are processed in your browser. We never see them." },
   { icon: Zap, title: "Lightning fast", desc: "Instant results without waiting on cloud queues." },
   { icon: Layers, title: "Batch ready", desc: "Process multiple files at once with consistent settings." },
-  { icon: Globe, title: "Works offline", desc: "Most tools keep working without an internet connection." },
+  { icon: Globe, title: "No upload wait", desc: "Work starts at once because your files never travel to a server." },
   { icon: Smartphone, title: "Mobile-ready", desc: "Every tool works on phones, tablets and desktops." },
   { icon: Sparkles, title: "No signup", desc: "Open the tool, get the result. No account required." },
 ];

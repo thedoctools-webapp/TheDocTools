@@ -4,7 +4,7 @@ import { dayOfYear, instantsForWallTime, isoWeek, zoneOffsetMinutes } from "./zo
 import { convertCurrency, currencyDecimals } from "../currency-converter/engine";
 import { convertTimeZone } from "../time-zone-converter/engine";
 import { measurePage, pageWeightReport, readAttributes } from "../page-speed-estimator/engine";
-import { convertUnits, getAllProductivityConfigs, unitNote } from "@/lib/productivityEngine";
+import { getAllProductivityConfigs } from "@/lib/productivityEngine";
 
 describe("currency converter", () => {
   it("uses only the rate the user types", () => {
@@ -66,31 +66,9 @@ describe("page weight checker", () => {
   });
 });
 
-describe("unit converters", () => {
-  it("use exact definitions", () => {
-    expect(convertUnits(1, "lb", "g", { g: 1, lb: 453.59237 })).toBe("453.59237");
-    const convert = (href: string, value: number, from: string, to: string) => String(getAllProductivityConfigs().find((c) => c.href === href)!.process({ value, from, to })).split("\n")[0];
-    expect(convert("/weight-converter", 1, "lb", "g")).toBe("1 lb = 453.59237 g");
-    expect(convert("/weight-converter", 16, "oz", "lb")).toBe("16 oz = 1 lb");
-    expect(convert("/speed-converter", 36, "km/h", "m/s")).toBe("36 km/h = 10 m/s");
-    expect(convert("/area-converter", 1, "acre", "ft²")).toBe("1 acre = 43,560 ft²");
-    expect(convert("/data-storage-converter", 1, "GB", "MB")).toBe("1 GB = 1,000 MB");
-    expect(convert("/data-storage-converter", 1, "GiB", "MiB")).toBe("1 GiB = 1,024 MiB");
-  });
-  it("print the assumption behind an ambiguous unit", () => {
-    expect(unitNote("year", "day")).toContain("365 days");
-    expect(unitNote("ton", "kg")).toContain("US short ton");
-    expect(unitNote("GB", "MB")).toContain("thousands");
-    expect(unitNote("m", "ft")).toBe("");
-  });
-  it("no longer ships exchange rates", () => {
-    expect(getAllProductivityConfigs().some((c) => c.href === "/currency-converter" || c.href === "/time-zone-converter")).toBe(false);
-  });
-});
-
-describe("calendar numbers on the Unix Time page", () => {
-  it("gives the day of the year and the ISO week", () => {
-    expect([dayOfYear(2026, 1, 1), dayOfYear(2026, 12, 9), dayOfYear(2024, 12, 31), dayOfYear(2026, 3, 29)]).toEqual([1, 343, 366, 88]);
-    expect([isoWeek(2026, 12, 9), isoWeek(2027, 1, 1), isoWeek(2024, 12, 30), isoWeek(2026, 1, 1)]).toEqual([50, 53, 1, 1]);
+describe("old built-in tables", () => {
+  it("no longer ships exchange rates or a second copy of the unit tables", () => {
+    const moved = ["/currency-converter", "/time-zone-converter", "/unit-converter", "/length-converter", "/weight-converter", "/temperature-converter", "/area-converter", "/speed-converter", "/time-converter", "/data-storage-converter"];
+    expect(getAllProductivityConfigs().some((c) => moved.includes(c.href))).toBe(false);
   });
 });

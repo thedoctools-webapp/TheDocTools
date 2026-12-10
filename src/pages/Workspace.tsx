@@ -299,7 +299,7 @@ function EmptyState({ onPick, dragging }: { onPick: () => void; dragging: boolea
         <span aria-hidden="true" className="h-0.5 w-0.5 rounded-full bg-muted-foreground/60" />
         <span>No upload</span>
         <span aria-hidden="true" className="h-0.5 w-0.5 rounded-full bg-muted-foreground/60" />
-        <span>Works offline</span>
+        <span>Runs in your browser</span>
       </div>
     </div>
   );

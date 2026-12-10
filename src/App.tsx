@@ -193,11 +193,8 @@ const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
 const TextDiffChecker = lazy(() => import("./pages/developer/TextDiffChecker"));
 const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
 const UnixTimeConverter = lazy(() => import("./pages/developer/UnixTimeConverter"));
-const UserAgentParser = lazy(() => import("./pages/developer/UserAgentParser"));
 const ColorCodeConverter = lazy(() => import("./pages/developer/ColorCodeConverter"));
 // New Developer Tools
-const HttpStatusLookup = lazy(() => import("./pages/developer/HttpStatusLookup"));
-const MimeTypeFinder = lazy(() => import("./pages/developer/MimeTypeFinder"));
 // Image Effects
 const ImageColorInverter = lazy(() => import("./pages/image/ImageColorInverter"));
 const ImageEdgeDetector = lazy(() => import("./pages/image/ImageEdgeDetector"));
@@ -240,14 +237,6 @@ const ColorAccessibilityChecker = lazy(() => import("./pages/playground/ColorAcc
 const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
 const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
 const RandomColorGenerator = lazy(() => import("./pages/productivity/RandomColorGenerator"));
-const UnitConverter = lazy(() => import("./pages/productivity/UnitConverter"));
-const LengthConverter = lazy(() => import("./pages/productivity/LengthConverter"));
-const WeightConverter = lazy(() => import("./pages/productivity/WeightConverter"));
-const TemperatureConverter = lazy(() => import("./pages/productivity/TemperatureConverter"));
-const AreaConverter = lazy(() => import("./pages/productivity/AreaConverter"));
-const SpeedConverter = lazy(() => import("./pages/productivity/SpeedConverter"));
-const TimeConverter = lazy(() => import("./pages/productivity/TimeConverter"));
-const DataStorageConverter = lazy(() => import("./pages/productivity/DataStorageConverter"));
 const ScientificCalculator = lazy(() => import("./pages/productivity/ScientificCalculator"));
 const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
 const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
@@ -419,7 +408,6 @@ const ShadowLayerGenerator = lazy(() => import("./pages/design/ShadowLayerGenera
 // Advanced Developer (Category 2)
 const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTableGenerator"));
 const HttpRequestBuilder = lazy(() => import("./pages/developer/HttpRequestBuilder"));
-const IpAddressLookup = lazy(() => import("./pages/developer/IpAddressLookup"));
 // Advanced Text & Content (Category 3)
 const MarkdownPreview = lazy(() => import("./pages/text/MarkdownPreview"));
 const FindAndReplace = lazy(() => import("./pages/text/FindAndReplace"));
@@ -612,7 +600,6 @@ const App = () => (
               <Route path="/text-diff-checker" element={<TextDiffChecker />} />
               <Route path="/regex-tester" element={<RegexTester />} />
               <Route path="/unix-time-converter" element={<UnixTimeConverter />} />
-              <Route path="/user-agent-parser" element={<UserAgentParser />} />
               <Route path="/color-code-converter" element={<ColorCodeConverter />} />
               {/* Productivity Tools */}
               <Route path="/qr-code-generator" element={<QrCodeGenerator />} />
@@ -620,14 +607,6 @@ const App = () => (
                             <Route path="/random-name-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/random-color-generator" element={<RandomColorGenerator />} />
                             <Route path="/random-date-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/unit-converter" element={<UnitConverter />} />
-              <Route path="/length-converter" element={<LengthConverter />} />
-              <Route path="/weight-converter" element={<WeightConverter />} />
-              <Route path="/temperature-converter" element={<TemperatureConverter />} />
-              <Route path="/area-converter" element={<AreaConverter />} />
-              <Route path="/speed-converter" element={<SpeedConverter />} />
-              <Route path="/time-converter" element={<TimeConverter />} />
-              <Route path="/data-storage-converter" element={<DataStorageConverter />} />
               <Route path="/scientific-calculator" element={<ScientificCalculator />} />
               <Route path="/gradient-generator" element={<GradientGenerator />} />
               <Route path="/css-shadow-generator" element={<CssShadowGenerator />} />
@@ -654,8 +633,6 @@ const App = () => (
               {/* Security */}
               <Route path="/file-integrity-checker" element={<FileIntegrityChecker />} />
               {/* Developer */}
-              <Route path="/http-status-lookup" element={<HttpStatusLookup />} />
-              <Route path="/mime-type-finder" element={<MimeTypeFinder />} />
                             <Route path="/html-entity-lookup" element={<Navigate to="/tools" replace />} />
               {/* Design */}
               <Route path="/svg-path-editor" element={<SvgPathEditor />} />
@@ -710,7 +687,6 @@ const App = () => (
               <Route path="/markdown-table-generator" element={<MarkdownTableGenerator />} />
                             <Route path="/ascii-table-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/http-request-builder" element={<HttpRequestBuilder />} />
-              <Route path="/ip-address-inspector" element={<IpAddressLookup />} />
               {/* Advanced Text & Content (Category 3) */}
                             <Route path="/anagram-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/stop-words-highlighter" element={<Navigate to="/tools" replace />} />

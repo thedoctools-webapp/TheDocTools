@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-18T16:58:18.474Z",
+  "generatedAt": "2026-12-10T12:17:08.444Z",
   "viewport": "mixed",
-  "total": 190,
-  "passed": 190,
+  "total": 214,
+  "passed": 214,
   "results": [
     {
       "slug": "add-header-footer",
@@ -53,6 +53,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "area-converter",
+      "status": "pass",
+      "detail": "exact acre verified",
+      "file": "area-conversion.txt (385B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "area-converter",
+      "status": "pass",
+      "detail": "exact acre verified",
+      "file": "area-conversion.txt (385B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "base64-decoder",
       "status": "pass",
       "detail": "UTF-8 Base64 round-trip verified",
@@ -193,6 +209,22 @@
       "status": "pass",
       "detail": "4 rows",
       "file": "sample.xlsx (16199B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "data-storage-converter",
+      "status": "pass",
+      "detail": "decimal gigabyte verified",
+      "file": "data-storage-conversion.txt (478B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "data-storage-converter",
+      "status": "pass",
+      "detail": "decimal gigabyte verified",
+      "file": "data-storage-conversion.txt (478B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -353,6 +385,22 @@
       "status": "pass",
       "detail": "1 pages",
       "file": "document.pdf (3154B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "http-status-lookup",
+      "status": "pass",
+      "detail": "registry name verified",
+      "file": "http-status.txt (141B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "http-status-lookup",
+      "status": "pass",
+      "detail": "registry name verified",
+      "file": "http-status.txt (141B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -549,6 +597,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "ip-address-inspector",
+      "status": "pass",
+      "detail": "network range verified",
+      "file": "ip-address.txt (485B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "ip-address-inspector",
+      "status": "pass",
+      "detail": "network range verified",
+      "file": "ip-address.txt (485B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "jpg-compressor",
       "status": "pass",
       "detail": "779B",
@@ -629,6 +693,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "length-converter",
+      "status": "pass",
+      "detail": "exact mile verified",
+      "file": "length-conversion.txt (347B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "length-converter",
+      "status": "pass",
+      "detail": "exact mile verified",
+      "file": "length-conversion.txt (347B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "line-sorter",
       "status": "pass",
       "detail": "alphabetical sort preserves all lines",
@@ -689,6 +769,22 @@
       "status": "pass",
       "detail": "6 pages",
       "file": "merged.pdf (2371B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "mime-type-finder",
+      "status": "pass",
+      "detail": "extension read from a file name",
+      "file": "mime-type.txt (18B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "mime-type-finder",
+      "status": "pass",
+      "detail": "extension read from a file name",
+      "file": "mime-type.txt (18B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1237,6 +1333,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "speed-converter",
+      "status": "pass",
+      "detail": "exact speed verified",
+      "file": "speed-conversion.txt (197B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "speed-converter",
+      "status": "pass",
+      "detail": "exact speed verified",
+      "file": "speed-conversion.txt (197B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "split-pdf",
       "status": "pass",
       "detail": "zip of 3 PDFs",
@@ -1317,6 +1429,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "temperature-converter",
+      "status": "pass",
+      "detail": "temperature formula verified",
+      "file": "temperature-conversion.txt (113B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "temperature-converter",
+      "status": "pass",
+      "detail": "temperature formula verified",
+      "file": "temperature-conversion.txt (113B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "text-repeater",
       "status": "pass",
       "detail": "repeat count and comma separator verified",
@@ -1381,6 +1509,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "time-converter",
+      "status": "pass",
+      "detail": "year assumption applied",
+      "file": "time-conversion.txt (297B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "time-converter",
+      "status": "pass",
+      "detail": "year assumption applied",
+      "file": "time-conversion.txt (297B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "unicode-escape",
       "status": "pass",
       "detail": "accented, CJK, and emoji escapes verified",
@@ -1409,6 +1553,22 @@
       "status": "pass",
       "detail": "accented, CJK, and emoji round-trip verified",
       "file": "unicode-decoded.txt (20B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "unit-converter",
+      "status": "pass",
+      "detail": "category switch and temperature formula verified",
+      "file": "unit-conversion.txt (113B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "unit-converter",
+      "status": "pass",
+      "detail": "category switch and temperature formula verified",
+      "file": "unit-conversion.txt (113B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1461,6 +1621,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "user-agent-parser",
+      "status": "pass",
+      "detail": "Edge not mistaken for Chrome",
+      "file": "user-agent.txt (370B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "user-agent-parser",
+      "status": "pass",
+      "detail": "Edge not mistaken for Chrome",
+      "file": "user-agent.txt (370B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "webp-compressor",
       "status": "pass",
       "detail": "568B",
@@ -1505,6 +1681,22 @@
       "status": "pass",
       "detail": "png",
       "file": "sample.png (230B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "weight-converter",
+      "status": "pass",
+      "detail": "exact pound verified",
+      "file": "weight-conversion.txt (315B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "weight-converter",
+      "status": "pass",
+      "detail": "exact pound verified",
+      "file": "weight-conversion.txt (315B)",
       "errors": [],
       "viewport": "mobile"
     },

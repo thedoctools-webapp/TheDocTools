@@ -212,6 +212,18 @@ import timestampConverter from "./timestamp-converter/tool.config";
 import currencyConverter from "./currency-converter/tool.config";
 import timeZoneConverter from "./time-zone-converter/tool.config";
 import pageSpeedEstimator from "./page-speed-estimator/tool.config";
+import unitConverter from "./unit-converter/tool.config";
+import lengthConverter from "./length-converter/tool.config";
+import weightConverter from "./weight-converter/tool.config";
+import temperatureConverter from "./temperature-converter/tool.config";
+import areaConverter from "./area-converter/tool.config";
+import speedConverter from "./speed-converter/tool.config";
+import timeConverter from "./time-converter/tool.config";
+import dataStorageConverter from "./data-storage-converter/tool.config";
+import httpStatusLookup from "./http-status-lookup/tool.config";
+import mimeTypeFinder from "./mime-type-finder/tool.config";
+import userAgentParser from "./user-agent-parser/tool.config";
+import ipAddressInspector from "./ip-address-inspector/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -427,6 +439,18 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: jsDependencyAnalyzer, load: () => import("./js-dependency-analyzer/Tool") },
   { config: xmlToCsv, load: () => import("./xml-to-csv/Tool") },
   { config: jsonToTable, load: () => import("./json-to-table/Tool") },
+  { config: unitConverter, load: () => import("./unit-converter/Tool") },
+  { config: lengthConverter, load: () => import("./length-converter/Tool") },
+  { config: weightConverter, load: () => import("./weight-converter/Tool") },
+  { config: temperatureConverter, load: () => import("./temperature-converter/Tool") },
+  { config: areaConverter, load: () => import("./area-converter/Tool") },
+  { config: speedConverter, load: () => import("./speed-converter/Tool") },
+  { config: timeConverter, load: () => import("./time-converter/Tool") },
+  { config: dataStorageConverter, load: () => import("./data-storage-converter/Tool") },
+  { config: httpStatusLookup, load: () => import("./http-status-lookup/Tool") },
+  { config: mimeTypeFinder, load: () => import("./mime-type-finder/Tool") },
+  { config: userAgentParser, load: () => import("./user-agent-parser/Tool") },
+  { config: ipAddressInspector, load: () => import("./ip-address-inspector/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

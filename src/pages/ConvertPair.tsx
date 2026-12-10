@@ -94,7 +94,7 @@ export default function ConvertPair() {
             {[
               { icon: ShieldCheck, title: "Private by design", body: "Your files stay on your device. No uploads, no accounts." },
               { icon: Zap, title: "Fast, in-browser", body: `The ${entry.from} to ${entry.to} conversion runs locally, so it starts the moment you drop a file.` },
-              { icon: Cloud, title: "Works offline", body: "Install DocTools as a PWA and use it without a connection." },
+              { icon: Cloud, title: "No upload wait", body: "The work happens on your device, so a slow connection does not hold it up." },
             ].map((f) => (
               <Card key={f.title} className="border-border/60">
                 <CardContent className="p-5">

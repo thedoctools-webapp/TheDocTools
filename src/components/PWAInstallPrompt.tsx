@@ -85,7 +85,7 @@ export default function PWAInstallPrompt() {
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-foreground">Install DocTools</p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Launch instantly from your home screen. Works offline for common tools.
+            Open DocTools from your home screen like an app. A connection is still needed to open it.
           </p>
           <div className="mt-3 flex gap-2">
             <Button size="sm" onClick={install}>Install app</Button>
