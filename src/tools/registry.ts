@@ -230,6 +230,12 @@ import colorAccessibilityChecker from "./color-accessibility-checker/tool.config
 import tintShadeGenerator from "./tint-shade-generator/tool.config";
 import colorHarmonyGenerator from "./color-harmony-generator/tool.config";
 import randomColorGenerator from "./random-color-generator/tool.config";
+import cssButtonGenerator from "./css-button-generator/tool.config";
+import cssLoaderGenerator from "./css-loader-generator/tool.config";
+import shadowLayerGenerator from "./shadow-layer-generator/tool.config";
+import svgBlobGenerator from "./svg-blob-generator/tool.config";
+import svgPatternGenerator from "./svg-pattern-generator/tool.config";
+import colorPaletteGenerator from "./color-palette-generator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -463,6 +469,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: tintShadeGenerator, load: () => import("./tint-shade-generator/Tool") },
   { config: colorHarmonyGenerator, load: () => import("./color-harmony-generator/Tool") },
   { config: randomColorGenerator, load: () => import("./random-color-generator/Tool") },
+  { config: cssButtonGenerator, load: () => import("./css-button-generator/Tool") },
+  { config: cssLoaderGenerator, load: () => import("./css-loader-generator/Tool") },
+  { config: shadowLayerGenerator, load: () => import("./shadow-layer-generator/Tool") },
+  { config: svgBlobGenerator, load: () => import("./svg-blob-generator/Tool") },
+  { config: svgPatternGenerator, load: () => import("./svg-pattern-generator/Tool") },
+  { config: colorPaletteGenerator, load: () => import("./color-palette-generator/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

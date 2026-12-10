@@ -238,7 +238,6 @@ const BorderRadiusGenerator = lazy(() => import("./pages/productivity/BorderRadi
 const MarkdownToHtml = lazy(() => import("./pages/productivity/MarkdownToHtml"));
 const HtmlToMarkdown = lazy(() => import("./pages/productivity/HtmlToMarkdown"));
 const EmojiPicker = lazy(() => import("./pages/productivity/EmojiPicker"));
-const ColorPaletteGenerator = lazy(() => import("./pages/productivity/ColorPaletteGenerator"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 
@@ -392,12 +391,7 @@ const ImagePosterize = lazy(() => import("./pages/image/ImagePosterize"));
 const ImageColorQuantizer = lazy(() => import("./pages/image/ImageColorQuantizer"));
 const ImageOrientationFixer = lazy(() => import("./pages/image/ImageOrientationFixer"));
 const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
-const CssButtonGenerator = lazy(() => import("./pages/design/CssButtonGenerator"));
-const CssLoaderGenerator = lazy(() => import("./pages/design/CssLoaderGenerator"));
-const SvgBlobGenerator = lazy(() => import("./pages/design/SvgBlobGenerator"));
-const SvgPatternGenerator = lazy(() => import("./pages/design/SvgPatternGenerator"));
 const CssCardGenerator = lazy(() => import("./pages/design/CssCardGenerator"));
-const ShadowLayerGenerator = lazy(() => import("./pages/design/ShadowLayerGenerator"));
 
 // Advanced Developer (Category 2)
 const MarkdownTableGenerator = lazy(() => import("./pages/developer/MarkdownTableGenerator"));
@@ -606,7 +600,6 @@ const App = () => (
               <Route path="/markdown-to-html" element={<MarkdownToHtml />} />
               <Route path="/html-to-markdown" element={<HtmlToMarkdown />} />
               <Route path="/emoji-picker" element={<EmojiPicker />} />
-              <Route path="/color-palette-generator" element={<ColorPaletteGenerator />} />
               {/* New Image Effects */}
                             <Route path="/image-to-ascii" element={<Navigate to="/tools" replace />} />
               <Route path="/image-color-inverter" element={<ImageColorInverter />} />
@@ -647,13 +640,8 @@ const App = () => (
               <Route path="/image-color-quantizer" element={<ImageColorQuantizer />} />
               <Route path="/image-orientation-fixer" element={<ImageOrientationFixer />} />
               <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
-              <Route path="/css-button-generator" element={<CssButtonGenerator />} />
-              <Route path="/css-loader-generator" element={<CssLoaderGenerator />} />
-              <Route path="/svg-blob-generator" element={<SvgBlobGenerator />} />
-              <Route path="/svg-pattern-generator" element={<SvgPatternGenerator />} />
                             <Route path="/css-tooltip-generator" element={<Navigate to="/tools" replace />} />
               <Route path="/css-card-generator" element={<CssCardGenerator />} />
-              <Route path="/shadow-layer-generator" element={<ShadowLayerGenerator />} />
               {/* Playground - CSS & Design */}
               <Route path="/flexbox-playground" element={<FlexboxPlayground />} />
               <Route path="/css-grid-generator" element={<CssGridGenerator />} />

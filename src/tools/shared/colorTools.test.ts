@@ -119,3 +119,52 @@ describe("colour tools", () => {
     expect(() => randomColors({ count: 101, format: "hex" })).toThrow(InvalidTextInput);
   });
 });
+
+import { cssButton } from "../css-button-generator/engine";
+import { cssLoader } from "../css-loader-generator/engine";
+import { shadowLayers } from "../shadow-layer-generator/engine";
+import { svgBlob } from "../svg-blob-generator/engine";
+import { svgPattern } from "../svg-pattern-generator/engine";
+
+describe("design generators read the colour instead of gluing digits to it", () => {
+  it("writes a button for a colour name and picks the readable label colour", () => {
+    const dark = cssButton({ color: "navy", label: "Save <now>", radius: 8 });
+    expect(dark).toContain("background: #000080;");
+    expect(dark).toContain("color: #ffffff;");
+    expect(dark).toContain("box-shadow: 0 4px 12px rgba(0, 0, 128, 0.25);");
+    expect(dark).toContain('<button class="btn" type="button">Save &lt;now&gt;</button>');
+    const light = cssButton({ color: "#ff0", label: "Go", radius: 0 });
+    expect(light).toContain("background: #ffff00;");
+    expect(light).toContain("color: #000000;");
+    expect(light).toContain("contrast 19.55:1");
+    expect(() => cssButton({ color: "#4ecdc", label: "Go", radius: 8 })).toThrow(InvalidTextInput);
+    expect(() => cssButton({ color: "red", label: " ", radius: 8 })).toThrow(/text for the button/);
+    expect(() => cssButton({ color: "red", label: "Go", radius: 8.5 })).toThrow(/Corner radius/);
+  });
+  it("writes the loader that was chosen", () => {
+    const spinner = cssLoader({ color: "rgb(255, 0, 0)", size: 40, kind: "spinner" });
+    expect(spinner).toContain("border: 4px solid rgba(255, 0, 0, 0.2);");
+    expect(spinner).toContain("border-top-color: #ff0000;");
+    expect(spinner).not.toContain("loader-dots");
+    const dots = cssLoader({ color: "#f00", size: 40, kind: "dots" });
+    expect(dots).toContain("width: 10px;");
+    expect(dots).not.toContain("loader-spin");
+    expect(() => cssLoader({ color: "#f00", size: 0, kind: "dots" })).toThrow(/Size/);
+  });
+  it("fades each shadow layer by opacity", () => {
+    expect(shadowLayers({ color: "#000", layers: 2 })).toBe(".shadow-layered {\n  box-shadow:\n    2px 2px 4px rgba(0, 0, 0, 0.27),\n    4px 4px 8px rgba(0, 0, 0, 0.24);\n}");
+    expect(() => shadowLayers({ color: "#000", layers: 11 })).toThrow(/Layers/);
+  });
+  it("draws a closed blob in the typed colour", () => {
+    const middle = svgBlob({ color: "hsl(0, 100%, 50%)", points: 4 }, (count) => Array(count).fill(500_000));
+    expect(middle).toBe('<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">\n  <path d="M 200.0 100.0 Q 250.0 150.0 200.0 200.0 Q 150.0 250.0 100.0 200.0 Q 50.0 150.0 100.0 100.0 Q 150.0 50.0 200.0 100.0 Z" fill="#ff0000" />\n</svg>');
+    expect(() => svgBlob({ color: '" onload="x', points: 4 })).toThrow(InvalidTextInput);
+    expect(() => svgBlob({ color: "red", points: 2 })).toThrow(/Points/);
+  });
+  it("draws each pattern type", () => {
+    expect(svgPattern({ color: "red", size: 20, kind: "dots" })).toContain('<circle cx="10" cy="10" r="3.33" fill="#ff0000"/>');
+    expect(svgPattern({ color: "red", size: 20, kind: "grid" })).toContain('<rect width="20" height="20" fill="none" stroke="#ff0000" stroke-width="0.5"/>');
+    expect(svgPattern({ color: "#ff000080", size: 8, kind: "lines" })).toContain('stroke="rgba(255, 0, 0, 0.502)"');
+    expect(() => svgPattern({ color: "red", size: 3, kind: "dots" })).toThrow(/Tile size/);
+  });
+});

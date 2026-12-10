@@ -17,6 +17,8 @@ import { runBatch } from "@/lib/batchProcess";
 import { useDuplicateDetector } from "@/hooks/useDuplicateDetector";
 import DuplicateFilesBanner from "@/components/DuplicateFilesBanner";
 import { toast } from "sonner";
+import { paintable } from "@/tools/shared/ColorControls";
+import { parseColor, toHex } from "@/tools/shared/colorMath";
 
 interface OutItem { name: string; data: Uint8Array }
 
@@ -53,6 +55,8 @@ const ImageBorder = () => {
   const [progress, setProgress] = useState(0);
   const [outputs, setOutputs] = useState<OutItem[]>([]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // The canvas silently keeps its previous colour when handed text it cannot read, so the typed colour is read first.
+  const borderPaint = paintable(borderColor);
 
   const { duplicates, check } = useDuplicateDetector();
 
@@ -65,24 +69,24 @@ const ImageBorder = () => {
   }, [check]);
 
   useEffect(() => {
-    if (!previewImg || !canvasRef.current) return;
+    if (!previewImg || !canvasRef.current || !borderPaint) return;
     const canvas = canvasRef.current;
     canvas.width = previewImg.width + borderWidth * 2;
     canvas.height = previewImg.height + borderWidth * 2;
     const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = borderColor;
+    ctx.fillStyle = borderPaint;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(previewImg, borderWidth, borderWidth);
-  }, [previewImg, borderWidth, borderColor]);
+  }, [previewImg, borderWidth, borderPaint]);
 
   const handleProcess = async () => {
-    if (!files.length) return;
+    if (!files.length || !borderPaint) return;
     setProcessing(true); setProgress(0); setOutputs([]);
     const bytesIn = files.reduce((s, f) => s + f.size, 0);
     await run(async () => {
       const res = await runBatch({
         files,
-        process: (f) => borderOne(f, borderWidth, borderColor),
+        process: (f) => borderOne(f, borderWidth, borderPaint),
         onProgress: (p) => setProgress(p),
       });
       setOutputs(res.outputs);
@@ -124,9 +128,10 @@ const ImageBorder = () => {
                 </div>
                 <div className="flex items-center gap-3">
                   <label className="text-sm font-medium">Color</label>
-                  <Input type="color" value={borderColor} onChange={(e) => setBorderColor(e.target.value)} className="w-16 h-10 p-1 cursor-pointer" />
-                  <Input value={borderColor} onChange={(e) => setBorderColor(e.target.value)} className="w-28" />
+                  <Input type="color" aria-label="Border colour picker" value={borderPaint ? toHex({ ...parseColor(borderColor), a: 1 }) : "#000000"} onChange={(e) => setBorderColor(e.target.value)} className="w-16 h-10 p-1 cursor-pointer" />
+                  <Input value={borderColor} onChange={(e) => setBorderColor(e.target.value)} className="w-40" aria-label="Border colour as text" aria-invalid={!borderPaint} autoCapitalize="none" spellCheck={false} />
                 </div>
+                {!borderPaint && <p role="alert" className="text-sm text-destructive">"{borderColor}" is not a colour this tool reads. Write it as #000000, #000, rgb(0, 0, 0), hsl(0, 0%, 0%) or a colour name such as navy.</p>}
               </CardContent>
             </Card>
             {processing && (
@@ -143,7 +148,7 @@ const ImageBorder = () => {
             )}
             <div className="flex gap-3 justify-center">
               <Button variant="outline" onClick={reset}>Choose Others</Button>
-              <Button onClick={handleProcess} disabled={processing}>{processing ? "Processing..." : <><Download className="mr-2 h-4 w-4" />Add Border to {files.length > 1 ? `${files.length} Images` : "Image"}</>}</Button>
+              <Button onClick={handleProcess} disabled={processing || !borderPaint}>{processing ? "Processing..." : <><Download className="mr-2 h-4 w-4" />Add Border to {files.length > 1 ? `${files.length} Images` : "Image"}</>}</Button>
             </div>
           </div>
         )}

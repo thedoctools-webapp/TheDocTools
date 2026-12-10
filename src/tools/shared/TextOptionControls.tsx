@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface ChoiceButtonsProps<T extends string> { label: string; value: T; choices: ReadonlyArray<readonly [T, string]>; onChange: (value: T) => void }
 
@@ -36,6 +38,16 @@ export function LiveStats({ label, entries }: { label: string; entries: Readonly
           <div className="text-xs text-muted-foreground">{name}</div>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** A labelled whole-number setting; an empty box is passed on as NaN so the engine can explain it. */
+export function NumberField({ id, label, value, min, max, onChange }: { id: string; label: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={id}>{label}</Label>
+      <Input id={id} type="number" inputMode="numeric" min={min} max={max} className="h-11 w-28" value={Number.isFinite(value) ? value : ""} onChange={(event) => onChange(event.target.value === "" ? Number.NaN : Number(event.target.value))} />
     </div>
   );
 }

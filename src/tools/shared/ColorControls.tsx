@@ -54,3 +54,13 @@ export function ColorResult({ output }: { output: string }) {
     </div>
   );
 }
+
+/** Shows generated SVG as a picture (an image never runs scripts) above its code. */
+export function SvgResult({ output }: { output: string }) {
+  return (
+    <div className="space-y-3">
+      <img alt="Preview of the generated SVG" className="h-48 w-full rounded-md border border-border bg-card object-contain" src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(output)}`} />
+      <CodeEditor value={output} readOnly label="Result" language="text" minHeight={100} maxHeight={320} showCopyButton={false} />
+    </div>
+  );
+}

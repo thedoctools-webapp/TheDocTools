@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T12:36:50.239Z",
+  "generatedAt": "2026-12-10T12:46:50.842Z",
   "viewport": "mixed",
-  "total": 226,
-  "passed": 226,
+  "total": 238,
+  "passed": 238,
   "results": [
     {
       "slug": "add-header-footer",
@@ -197,6 +197,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "color-palette-generator",
+      "status": "pass",
+      "detail": "base colour kept in the palette",
+      "file": "color-palette.txt (141B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "color-palette-generator",
+      "status": "pass",
+      "detail": "base colour kept in the palette",
+      "file": "color-palette.txt (141B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "compress-images-pdf",
       "status": "pass",
       "detail": "3 pages; reduced 6782849 bytes; page text flattened",
@@ -241,6 +257,38 @@
       "status": "pass",
       "detail": "crop box 538x785pt",
       "file": "cropped_sample.pdf (1586B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "css-button-generator",
+      "status": "pass",
+      "detail": "colour name read, label escaped",
+      "file": "button.css.txt (668B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-button-generator",
+      "status": "pass",
+      "detail": "colour name read, label escaped",
+      "file": "button.css.txt (668B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "css-loader-generator",
+      "status": "pass",
+      "detail": "chosen loader type written",
+      "file": "loader.css.txt (685B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-loader-generator",
+      "status": "pass",
+      "detail": "chosen loader type written",
+      "file": "loader.css.txt (685B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1365,6 +1413,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "shadow-layer-generator",
+      "status": "pass",
+      "detail": "layers verified",
+      "file": "shadow.css (107B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "shadow-layer-generator",
+      "status": "pass",
+      "detail": "layers verified",
+      "file": "shadow.css (107B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "sign-pdf",
       "status": "pass",
       "detail": "4 pages | visible marks, not cryptographically signed",
@@ -1457,6 +1521,38 @@
       "status": "pass",
       "detail": "quotes, backslashes, newline, and tab round-trip verified",
       "file": "unescaped-string.txt (22B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "svg-blob-generator",
+      "status": "pass",
+      "detail": "five-point closed shape",
+      "file": "blob.svg (238B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "svg-blob-generator",
+      "status": "pass",
+      "detail": "five-point closed shape",
+      "file": "blob.svg (237B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "svg-pattern-generator",
+      "status": "pass",
+      "detail": "grid pattern verified",
+      "file": "pattern.svg (319B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "svg-pattern-generator",
+      "status": "pass",
+      "detail": "grid pattern verified",
+      "file": "pattern.svg (319B)",
       "errors": [],
       "viewport": "mobile"
     },

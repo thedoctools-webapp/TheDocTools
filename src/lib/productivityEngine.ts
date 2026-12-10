@@ -199,38 +199,5 @@ export function getAllProductivityConfigs(): Omit<ToolConfig, "icon" | "colorCla
         return { html: `<div class="grid grid-cols-6 sm:grid-cols-8 gap-1">${items || "No emojis found"}</div><p class="text-xs text-muted-foreground mt-2">Click any emoji to copy</p>` };
       },
     },
-    {
-      name: "Color Palette Generator", description: "Generate harmonious color palettes", href: "/color-palette-generator", category: "Misc Utilities",
-      inputs: [
-        { key: "base", label: "Base Color", type: "color", defaultValue: "#3b82f6" },
-        { key: "scheme", label: "Scheme", type: "select", options: [
-          { label: "Analogous", value: "analogous" }, { label: "Complementary", value: "complementary" },
-          { label: "Triadic", value: "triadic" }, { label: "Monochromatic", value: "mono" },
-        ], defaultValue: "analogous" },
-      ],
-      processLabel: "Generate Palette", outputType: "custom",
-      process: (inp) => {
-        const hex = inp.base || "#3b82f6";
-        const r = parseInt(hex.slice(1, 3), 16);
-        const g = parseInt(hex.slice(3, 5), 16);
-        const b = parseInt(hex.slice(5, 7), 16);
-        const hue = Math.round(Math.atan2(Math.sqrt(3) * (g - b), 2 * r - g - b) * 180 / Math.PI + 360) % 360;
-
-        let hues: number[];
-        if (inp.scheme === "complementary") hues = [hue, (hue + 180) % 360];
-        else if (inp.scheme === "triadic") hues = [hue, (hue + 120) % 360, (hue + 240) % 360];
-        else if (inp.scheme === "mono") hues = [hue, hue, hue, hue, hue];
-        else hues = [(hue - 30 + 360) % 360, hue, (hue + 30) % 360, (hue + 60) % 360];
-
-        const colors = hues.map((h, i) => {
-          const s = inp.scheme === "mono" ? 70 - i * 10 : 70;
-          const l = inp.scheme === "mono" ? 30 + i * 12 : 50;
-          return `hsl(${h}, ${s}%, ${l}%)`;
-        });
-
-        const swatches = colors.map(c => `<div class="flex flex-col items-center gap-1"><div style="background:${c}" class="w-16 h-16 rounded-lg border"></div><code class="text-xs">${c}</code></div>`).join("");
-        return { html: `<div class="flex flex-wrap gap-4 justify-center">${swatches}</div>` };
-      },
-    },
   ];
 }

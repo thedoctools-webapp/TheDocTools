@@ -376,7 +376,7 @@ export const categories: ToolCategory[] = [
   {
     label: "Misc Utilities",
     tools: [
-      { title: "Color Palette Generator", description: "Generate harmonious color palettes", icon: Palette, colorClass: "bg-role-productivity", href: "/color-palette-generator", tags: ["color", "palette", "generate", "design"], isNew: true },
+      { title: "Color Palette Generator", description: "Build a palette around your colour", icon: Palette, colorClass: "bg-role-productivity", href: "/color-palette-generator", tags: ["color", "palette", "generate", "design"], isNew: true },
       { title: "Gradient Generator", description: "Generate CSS gradient code", icon: Palette, colorClass: "bg-role-productivity", href: "/gradient-generator", tags: ["gradient", "css", "generate", "design"], isNew: true },
       { title: "CSS Shadow Generator", description: "Generate box-shadow CSS code", icon: Palette, colorClass: "bg-role-productivity", href: "/css-shadow-generator", tags: ["shadow", "css", "box-shadow", "generate"], isNew: true },
       { title: "Border Radius Generator", description: "Generate border-radius CSS", icon: Palette, colorClass: "bg-role-productivity", href: "/border-radius-generator", tags: ["border", "radius", "css", "generate"], isNew: true },
@@ -554,8 +554,8 @@ export const categories: ToolCategory[] = [
     label: "CSS Generators",
     tools: [
       { title: "CSS Gradient Animator", description: "Generate animated gradients", icon: Palette, colorClass: "bg-role-dev", href: "/css-gradient-animator", tags: ["css", "gradient", "animation"], isNew: true },
-      { title: "CSS Button Generator", description: "Generate button CSS", icon: Zap, colorClass: "bg-role-dev", href: "/css-button-generator", tags: ["css", "button"], isNew: true },
-      { title: "CSS Loader Generator", description: "Generate loading spinners", icon: Zap, colorClass: "bg-role-dev", href: "/css-loader-generator", tags: ["css", "loader"], isNew: true },
+      { title: "CSS Button Generator", description: "Button CSS with a readable label colour", icon: Zap, colorClass: "bg-role-dev", href: "/css-button-generator", tags: ["css", "button"], isNew: true },
+      { title: "CSS Loader Generator", description: "Spinner or bouncing dots in your colour", icon: Zap, colorClass: "bg-role-dev", href: "/css-loader-generator", tags: ["css", "loader"], isNew: true },
       { title: "SVG Blob Generator", description: "Generate organic blobs", icon: Sparkles, colorClass: "bg-role-dev", href: "/svg-blob-generator", tags: ["svg", "blob"], isNew: true },
       { title: "SVG Pattern Generator", description: "Generate SVG patterns", icon: Grid3X3, colorClass: "bg-role-dev", href: "/svg-pattern-generator", tags: ["svg", "pattern"], isNew: true },
       { title: "CSS Card Generator", description: "Generate card CSS", icon: Layers, colorClass: "bg-role-dev", href: "/css-card-generator", tags: ["css", "card"], isNew: true },

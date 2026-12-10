@@ -201,3 +201,19 @@ export function checkCssName(name: string): string {
   if (!/^[a-z][a-z0-9-]{0,39}$/i.test(trimmed)) throw new InvalidTextInput("The name must start with a letter and use only letters, digits and hyphens (up to 40 characters), for example brand.");
   return trimmed;
 }
+
+/** The colour as CSS: #rrggbb when opaque, rgba() when see-through. Safe to write into CSS and SVG attributes. */
+export function cssColor(color: Rgba): string {
+  return color.a < 1 ? toRgbText(color) : toHex(color);
+}
+
+/** The colour at a share (0 to 1) of its own opacity, as rgba(). Appending hex digits to typed text only works for six-digit codes. */
+export function fadedColor(color: Rgba, share: number): string {
+  return toRgbText({ ...color, a: Math.min(0.999, color.a * share) });
+}
+
+/** A whole number within limits, or a message naming the setting. */
+export function wholeBetween(value: number, label: string, min: number, max: number): number {
+  if (!Number.isInteger(value) || value < min || value > max) throw new InvalidTextInput(`${label} must be a whole number from ${min} to ${max}.`);
+  return value;
+}
