@@ -51,3 +51,13 @@ export function NumberField({ id, label, value, min, max, step, onChange }: { id
     </div>
   );
 }
+
+/** A named pick-one setting: the name is shown above the buttons. */
+export function ChoiceRow<T extends string>({ label, value, choices, onChange }: ChoiceButtonsProps<T>) {
+  return (
+    <div className="space-y-2">
+      <p className="text-sm font-medium text-foreground">{label}</p>
+      <ChoiceButtons label={label} value={value} choices={choices} onChange={onChange} />
+    </div>
+  );
+}

@@ -135,13 +135,7 @@ const WordSplitter = lazy(() => import("./pages/WordSplitter"));
 const WordPageExtractor = lazy(() => import("./pages/WordPageExtractor"));
 const WordCompressor = lazy(() => import("./pages/WordCompressor"));
 // Excel Tools
-const ExcelToCsv = lazy(() => import("./pages/ExcelToCsv"));
-const CsvToExcel = lazy(() => import("./pages/CsvToExcel"));
-const ExcelToJson = lazy(() => import("./pages/ExcelToJson"));
 const JsonToExcel = lazy(() => import("./pages/JsonToExcel"));
-const ExcelSheetSplitter = lazy(() => import("./pages/ExcelSheetSplitter"));
-const ExcelSheetMerger = lazy(() => import("./pages/ExcelSheetMerger"));
-const ExcelFormulaExtractor = lazy(() => import("./pages/ExcelFormulaExtractor"));
 // Text Tools
 const TextToSpeech = lazy(() => import("./pages/TextToSpeech"));
 const SpeechToText = lazy(() => import("./pages/SpeechToText"));
@@ -500,13 +494,7 @@ const App = () => (
               <Route path="/word-page-extractor" element={<WordPageExtractor />} />
               <Route path="/word-compressor" element={<WordCompressor />} />
               {/* Excel Tools */}
-              <Route path="/excel-to-csv" element={<ExcelToCsv />} />
-              <Route path="/csv-to-excel" element={<CsvToExcel />} />
-              <Route path="/excel-to-json" element={<ExcelToJson />} />
               <Route path="/json-to-excel" element={<JsonToExcel />} />
-              <Route path="/excel-sheet-splitter" element={<ExcelSheetSplitter />} />
-              <Route path="/excel-sheet-merger" element={<ExcelSheetMerger />} />
-              <Route path="/excel-formula-extractor" element={<ExcelFormulaExtractor />} />
               {/* Text Tools */}
               <Route path="/text-to-speech" element={<TextToSpeech />} />
               <Route path="/speech-to-text" element={<SpeechToText />} />

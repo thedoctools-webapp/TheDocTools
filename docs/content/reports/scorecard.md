@@ -1,36 +1,36 @@
 # Content scorecard
 
-Generated 2026-11-15 across **18** registry tools.
+Generated 2026-12-10 across **18** registry tools.
 
 ## Platform averages
 
 | Metric | Score |
 |---|---:|
-| Quality | 97 |
-| SEO | 82 |
+| Quality | 98 |
+| SEO | 83 |
 | Conversion | 100 |
 | Trust | 100 |
-| Consistency | 100 |
+| Consistency | 99 |
 
 ## Per tool
 
 | Tool | Status | Idx | Quality | SEO | Conv | Trust | Consist | Flesch |
 |---|---|:-:|---:|---:|---:|---:|---:|---:|
-| compress-pdf | gold | Y | 100 | 100 | 100 | 100 | 100 | 59 |
-| merge-pdf | gold | Y | 100 | 100 | 100 | 100 | 100 | 60 |
-| split-pdf | gold | Y | 100 | 80 | 100 | 100 | 100 | 57 |
-| pdf-to-word | gold | Y | 100 | 80 | 100 | 100 | 100 | 64 |
-| word-to-pdf | gold | Y | 100 | 80 | 100 | 100 | 100 | 58 |
+| compress-pdf | gold | Y | 90 | 100 | 100 | 100 | 100 | 51 |
+| merge-pdf | gold | Y | 100 | 100 | 100 | 100 | 100 | 73 |
+| split-pdf | gold | Y | 92 | 80 | 100 | 100 | 90 | 67 |
+| pdf-to-word | gold | Y | 100 | 80 | 100 | 100 | 100 | 72 |
+| word-to-pdf | gold | Y | 100 | 80 | 100 | 100 | 100 | 73 |
 | pdf-to-jpg | gold | Y | 100 | 80 | 100 | 100 | 100 | 68 |
-| jpg-to-pdf | gold | Y | 100 | 80 | 100 | 100 | 100 | 64 |
-| png-to-jpg | gold | Y | 100 | 80 | 100 | 100 | 100 | 59 |
-| jpg-to-png | gold | Y | 90 | 80 | 100 | 100 | 100 | 53 |
-| png-to-webp | gold | Y | 100 | 80 | 100 | 100 | 100 | 63 |
+| jpg-to-pdf | gold | Y | 100 | 80 | 100 | 100 | 100 | 68 |
+| png-to-jpg | gold | Y | 100 | 80 | 100 | 100 | 100 | 71 |
+| jpg-to-png | gold | Y | 100 | 80 | 100 | 100 | 100 | 71 |
+| png-to-webp | gold | Y | 100 | 80 | 100 | 100 | 100 | 61 |
 | webp-to-png | gold | Y | 100 | 80 | 100 | 100 | 100 | 61 |
-| heic-to-jpg | gold | Y | 90 | 80 | 100 | 100 | 100 | 48 |
-| image-resizer | gold | Y | 90 | 80 | 100 | 100 | 100 | 46 |
-| image-compressor | gold | Y | 90 | 80 | 100 | 100 | 100 | 55 |
-| csv-to-excel | gold | Y | 90 | 80 | 100 | 100 | 100 | 52 |
-| excel-to-csv | gold | Y | 100 | 80 | 100 | 100 | 100 | 55 |
-| json-to-excel | gold | Y | 90 | 80 | 100 | 100 | 100 | 44 |
-| ocr-pdf | gold | Y | 100 | 80 | 100 | 100 | 100 | 62 |
+| heic-to-jpg | gold | Y | 100 | 80 | 100 | 100 | 100 | 61 |
+| image-resizer | gold | Y | 100 | 80 | 100 | 100 | 100 | 69 |
+| image-compressor | gold | Y | 100 | 80 | 100 | 100 | 100 | 64 |
+| csv-to-excel | gold | Y | 100 | 80 | 100 | 100 | 100 | 73 |
+| excel-to-csv | gold | Y | 100 | 80 | 100 | 100 | 100 | 66 |
+| json-to-excel | gold | Y | 100 | 80 | 100 | 100 | 100 | 63 |
+| ocr-pdf | gold | Y | 90 | 100 | 100 | 100 | 100 | 50 |

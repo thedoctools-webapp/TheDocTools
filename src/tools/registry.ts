@@ -267,6 +267,12 @@ import imageBorder from "./image-border/tool.config";
 import imageTransparencyChecker from "./image-transparency-checker/tool.config";
 import imageFormatDetector from "./image-format-detector/tool.config";
 import imageDpiChecker from "./image-dpi-checker/tool.config";
+import excelToCsv from "./excel-to-csv/tool.config";
+import excelToJson from "./excel-to-json/tool.config";
+import excelSheetSplitter from "./excel-sheet-splitter/tool.config";
+import excelSheetMerger from "./excel-sheet-merger/tool.config";
+import excelFormulaExtractor from "./excel-formula-extractor/tool.config";
+import csvToExcel from "./csv-to-excel/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -537,6 +543,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: imageTransparencyChecker, load: () => import("./image-transparency-checker/Tool") },
   { config: imageFormatDetector, load: () => import("./image-format-detector/Tool") },
   { config: imageDpiChecker, load: () => import("./image-dpi-checker/Tool") },
+  { config: excelToCsv, load: () => import("./excel-to-csv/Tool") },
+  { config: excelToJson, load: () => import("./excel-to-json/Tool") },
+  { config: excelSheetSplitter, load: () => import("./excel-sheet-splitter/Tool") },
+  { config: excelSheetMerger, load: () => import("./excel-sheet-merger/Tool") },
+  { config: excelFormulaExtractor, load: () => import("./excel-formula-extractor/Tool") },
+  { config: csvToExcel, load: () => import("./csv-to-excel/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

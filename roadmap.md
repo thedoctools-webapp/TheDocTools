@@ -75,7 +75,10 @@
 - [x] CSV to Excel keeps codes, long IDs and dates as written; JSON to Excel keeps nested data (dot-named columns).
 - [ ] HEIC to JPG and HEIC to PNG only work in Safari; rebuild with a HEIC reader so they work in every browser.
 - [ ] PDF to Word and Word to PDF carry over text only; rebuild to keep layout, or keep the honest wording.
-- [ ] Continue migrating the 91 catalog tools not yet on the shared registry (264 of 355 registered), validating each engine and downloaded output.
+- [ ] Continue migrating the 85 catalog tools not yet on the shared registry (270 of 355 registered), validating each engine and downloaded output.
+- [ ] Rebuild Excel to PDF: it cuts every cell at 30 characters, uses a font without non-Latin letters and prints hidden sheets (dates and CSV codes such as 007 are already fixed).
+- [ ] Move JSON to Excel onto the shared tool screen once that screen can take pasted text and save a workbook.
+- [ ] Replace the general "Who it is for" paragraphs in `src/seo/toolContent.ts` with tool-specific uses or remove them.
 
 - [x] Build a reusable text-tool shell; migrate MD5, SHA-1, SHA-256, and SHA-512 generators with known-answer tests and prominent legacy-security warnings.
 - [x] Verify all four hash tools in desktop/mobile output audits, including known digest downloads and visible warnings for MD5 and SHA-1.

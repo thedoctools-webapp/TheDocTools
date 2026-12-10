@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T14:01:27.912Z",
+  "generatedAt": "2026-12-10T14:13:49.700Z",
   "viewport": "mixed",
-  "total": 270,
-  "passed": 270,
+  "total": 276,
+  "passed": 276,
   "results": [
     {
       "slug": "add-header-footer",
@@ -343,16 +343,16 @@
     {
       "slug": "csv-to-excel",
       "status": "pass",
-      "detail": "4 rows",
-      "file": "sample.xlsx (16208B)",
+      "detail": "codes kept, numbers typed",
+      "file": "codes.xlsx (8673B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "csv-to-excel",
       "status": "pass",
-      "detail": "4 rows",
-      "file": "sample.xlsx (16208B)",
+      "detail": "codes kept, numbers typed",
+      "file": "codes.xlsx (8673B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -389,34 +389,82 @@
       "viewport": "mobile"
     },
     {
+      "slug": "excel-formula-extractor",
+      "status": "pass",
+      "detail": "3 formulas listed",
+      "file": "formulas.csv (156B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "excel-formula-extractor",
+      "status": "pass",
+      "detail": "3 formulas listed",
+      "file": "formulas.csv (156B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "excel-sheet-merger",
+      "status": "pass",
+      "detail": "6 sheets, hidden kept hidden",
+      "file": "merged-workbook.xlsx (12109B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "excel-sheet-merger",
+      "status": "pass",
+      "detail": "6 sheets, hidden kept hidden",
+      "file": "merged-workbook.xlsx (12109B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "excel-sheet-splitter",
+      "status": "pass",
+      "detail": "each sheet alone, dates and formulas kept",
+      "file": "excel-sheet-splitter.zip (26419B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "excel-sheet-splitter",
+      "status": "pass",
+      "detail": "each sheet alone, dates and formulas kept",
+      "file": "excel-sheet-splitter.zip (26419B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "excel-to-csv",
       "status": "pass",
-      "detail": "3 rows",
-      "file": "sample.csv (26B)",
+      "detail": "3 sheets, dates and digits kept",
+      "file": "excel-to-csv.zip (524B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "excel-to-csv",
       "status": "pass",
-      "detail": "3 rows",
-      "file": "sample.csv (26B)",
+      "detail": "3 sheets, dates and digits kept",
+      "file": "excel-to-csv.zip (524B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
       "slug": "excel-to-json",
       "status": "pass",
-      "detail": "1 records",
-      "file": "sample.json (124B)",
+      "detail": "dates as text, numbers exact",
+      "file": "orders.json (336B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "excel-to-json",
       "status": "pass",
-      "detail": "1 records",
-      "file": "sample.json (124B)",
+      "detail": "dates as text, numbers exact",
+      "file": "orders.json (336B)",
       "errors": [],
       "viewport": "mobile"
     },

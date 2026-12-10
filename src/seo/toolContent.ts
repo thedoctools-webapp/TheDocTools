@@ -18,6 +18,7 @@
 
 import { allTools, categories, type ToolDef } from "@/lib/toolCategories";
 import { TOOL_MAP } from "@/seo/registry";
+import { getToolConfig, toolConfigs } from "@/tools/registry";
 import type { Tool } from "@/seo/registry/tools";
 
 export interface ToolStep {
@@ -209,16 +210,16 @@ const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
   const openers = [
     `${tool.title} is a free browser tool that lets you ${purpose}.`,
     `${tool.title} on DocTools helps you ${purpose}, with no account needed.`,
-    `Use ${tool.title} to ${purpose} in seconds, straight from your browser.`,
+    `Use ${tool.title} to ${purpose}, straight from your browser, with no account.`,
   ];
   const middles = shape.fileBased
     ? [
-        `Add ${noun}, adjust the ${tool.title} options if you need to, then download the result immediately.`,
+        `Add ${noun}, adjust the ${tool.title} options if you need to, then download the result to your device.`,
         `Drop ${noun} into ${tool.title}, choose your settings, and save the finished file.`,
       ]
     : [
         `Enter ${noun}, run ${tool.title}, then copy or download the result.`,
-        `Paste ${noun} into ${tool.title}, tweak the options, and take the result with one click.`,
+        `Paste ${noun} into ${tool.title}, set the options, and copy or download the result when it is ready.`,
       ];
   const closers = [
     `${tool.title} runs locally on your device, so nothing is uploaded to a server.`,
@@ -226,11 +227,23 @@ const buildAnswer = (tool: ToolDef, shape: Shape, seed: number): string => {
     `${tool.title} works on your device only, so no file or text is ever uploaded.`,
   ];
 
-  return [
-    pick(openers, seed),
-    pick(middles, seed, 1),
-    pick(closers, seed, 2),
-  ].join(" ");
+  // Start from the seeded wording and move to the next combination until the block is 40 to 60 words.
+  const count = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+  let best = "", bestGap = Infinity;
+  for (let i = 0; i < openers.length * middles.length * closers.length; i++) {
+    const text = [pick(openers, seed + i), pick(middles, seed + Math.floor(i / openers.length), 1), pick(closers, seed + Math.floor(i / (openers.length * middles.length)), 2)].join(" ");
+    const words = count(text), gap = words < 40 ? 40 - words : words > 60 ? words - 60 : 0;
+    if (gap < bestGap) { best = text; bestGap = gap; }
+    if (gap === 0) break;
+  }
+  // A long description can overshoot with three sentences; the middle one is the one to drop.
+  if (count(best) > 60) {
+    for (let i = 0; i < openers.length * closers.length; i++) {
+      const text = [pick(openers, seed + i), pick(closers, seed + Math.floor(i / openers.length), 2)].join(" ");
+      if (count(text) >= 40 && count(text) <= 60) return text;
+    }
+  }
+  return best;
 };
 
 const buildSteps = (tool: ToolDef, shape: Shape, seed: number): ToolStep[] => {
@@ -268,11 +281,11 @@ const buildSteps = (tool: ToolDef, shape: Shape, seed: number): ToolStep[] => {
       : { title: "Adjust the options", text: `Set the options that control how ${tool.title} handles your input.` };
   const third = {
     title: pick(["Run the tool", "Process it", "Apply the change"], seed),
-    text: `${tool.title} works instantly on your device, with no queue and no upload wait.`,
+    text: `${tool.title} does the work on your device, with no upload.`,
   };
   const fourth = shape.fileBased
-    ? { title: "Download the result", text: "Save the finished file straight to your device, then reuse the tool as often as you like." }
-    : { title: "Copy or download", text: "Copy the output to your clipboard or download it as a file, free and unlimited." };
+    ? { title: "Download the result", text: "Save the finished file straight to your device." }
+    : { title: "Copy or download", text: "Copy the output to your clipboard or download it as a file." };
   return [first, second, third, fourth];
 };
 
@@ -294,22 +307,16 @@ const buildBenefits = (tool: ToolDef, shape: Shape, seed: number): ToolBenefit[]
     ];
   }
   const noun = inputNoun(tool, shape);
-  const speed = pick(
-    [
-      `${tool.title} finishes most jobs in under a second because the work happens on your own hardware.`,
-      `There is no upload step, so ${tool.title} starts the moment you add ${noun}.`,
-    ],
-    seed,
-  );
+  const speed = `There is no upload step, so ${tool.title} starts on ${noun} as soon as you run it. How long ${tool.title} takes depends on your device and the size of the input.`;
   return [
     { title: "Private by design", body: `${noun.replace(/^your/, "Your")} stays on your device while ${tool.title} works. ${tool.title} never sends it to a server, so confidential work stays confidential.` },
-    { title: "Instant results", body: speed },
-    { title: "No signup, no limits", body: `Use ${tool.title} as many times as you want. ${tool.title} asks for no account, adds no watermark and keeps no paid tier gating the output.` },
+    { title: "No upload step", body: speed },
+    { title: "No signup", body: `${tool.title} asks for no account, email address or payment details before you can use it.` },
     {
       title: shape.fileBased ? "No upload wait" : "Works on any device",
       body: shape.fileBased
-        ? `${tool.title} does its work on your device, so a slow connection does not hold it up. Opening the page itself needs a connection.`
-        : `${tool.title} runs in any modern browser on desktop, tablet and phone, with a keyboard-accessible interface throughout.`,
+        ? `${tool.title} does its work on your device, so a slow connection does not hold it up. Opening the ${tool.title} page itself needs a connection.`
+        : `${tool.title} runs in the browser on desktop, tablet and phone, with nothing to install.`,
     },
   ];
 
@@ -365,7 +372,7 @@ const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
     return `${tool.title} reads the ${shape.input} structure in your browser, decodes its content into an in-memory representation, then re-encodes that data as ${shape.output}. Both the decode and encode steps of ${tool.title} run on your device, so nothing is transmitted and accuracy never depends on network conditions.`;
   }
   if (shape.isCalculator) {
-    return `${tool.title} applies the standard formula for this calculation to the values you enter and recomputes the result on every keystroke. The maths behind ${tool.title} runs in your browser, so no figure you type is logged, stored or transmitted anywhere.`;
+    return `${tool.title} works out the result from the values you enter. The maths behind ${tool.title} runs in your browser, so no figure you type is logged, stored or transmitted anywhere.`;
   }
   if (shape.isGenerator) {
     return `${tool.title} builds its output from the parameters you choose using the browser's own APIs, including the cryptographic random source where randomness is required. Because ${tool.title} generates locally, the values exist only on your device until you copy or download them.`;
@@ -376,7 +383,7 @@ const buildMechanism = (tool: ToolDef, shape: Shape, seed: number): string => {
   if (["/compress-pdf", "/optimize-pdf", "/compress-images-pdf", "/reduce-pdf-resolution"].includes(tool.href)) {
     return `${tool.title} renders each PDF page as a compressed JPEG in your browser and builds a new PDF, retaining its page count and visible layout but flattening selectable text and interactive content.`;
   }
-  return `${tool.title} loads ${inputNoun(tool, shape)} into memory, applies the change you requested to the underlying data rather than to a screenshot of it, and writes a fresh copy for download. Your original stays untouched on disk, and every step of ${tool.title} happens inside your browser sandbox.`;
+  return `${tool.title} reads ${inputNoun(tool, shape)} in your browser, does the work there and gives you the result as a new download. ${tool.title} does not change your original, and nothing is sent to a DocTools server.`;
 };
 
 
@@ -425,21 +432,21 @@ const buildFaqs = (tool: ToolDef, shape: Shape, seed: number): ToolFaq[] => {
   const faqs: ToolFaq[] = [
     {
       q: `Is ${name} free to use?`,
-      a: `Yes. ${name} is completely free with no account, no trial and no usage cap. Every feature on this page is available on the first visit.`,
+      a: `Yes. ${name} is free to use and needs no account.`,
     },
     {
       q: `Does ${name} upload ${noun} to a server?`,
-      a: `No. ${name} processes ${noun} inside your browser, so it never reaches a DocTools server. That also means the tool keeps working if your connection drops mid-task.`,
+      a: `No. ${name} processes ${noun} inside your browser, so it never reaches a DocTools server. Opening the ${name} page itself needs a connection.`,
     },
     {
       q: shape.fileBased ? `Is there a file size limit?` : `Is there a limit on how much input I can use?`,
       a: shape.fileBased
-        ? `The practical ceiling is your device's available memory rather than a server quota. Files up to roughly 100 MB work comfortably on a typical laptop in ${name}.`
-        : `${name} handles inputs into the megabytes without trouble; the only real limit is how much your browser tab can hold in memory.`,
+        ? `${name} works in your browser, so the limit depends on your device's memory. Very large files can be slow or fail in ${name}, especially on phones.`
+        : `${name} works in your browser, so the limit depends on your device's memory. Very long input can be slow in ${name}, especially on phones.`,
     },
     {
       q: `Do I need to install anything to use ${name}?`,
-      a: `No installation is needed. ${name} runs in Chrome, Edge, Firefox and Safari, on desktop and on mobile, with no extension or plugin.`,
+      a: `No installation is needed. ${name} runs in your browser, with no extension or plugin.`,
     },
   ];
   if (tool.href === "/scan-to-pdf") {
@@ -453,20 +460,13 @@ const buildFaqs = (tool: ToolDef, shape: Shape, seed: number): ToolFaq[] => {
     );
     return faqs;
   }
-  if (shape.isConverter && shape.input && shape.output) {
-    faqs.push({
-      q: `Will ${name} keep the original quality?`,
-      a: `${name} preserves the source content faithfully where ${shape.output} supports it. Where the two formats differ, the tool favours visual fidelity over the smallest possible output.`,
-    });
-  } else {
-    faqs.push({
-      q: `Can I use ${name} on a phone or tablet?`,
-      a: `Yes. The ${name} interface adapts to small screens and supports touch input, though very large jobs are faster on a desktop browser.`,
-    });
-  }
+  faqs.push({
+    q: `Can I use ${name} on a phone or tablet?`,
+    a: `Yes. The ${name} page fits small screens and works by touch, though large jobs are faster on a computer.`,
+  });
   faqs.push({
     q: `What happens to ${noun} when I close the tab?`,
-    a: `It is discarded. ${name} keeps everything in temporary browser memory, so closing the tab removes every trace of the session.`,
+    a: `It is discarded. ${name} keeps its work in temporary browser memory, which is cleared when you close the tab.`,
   });
   return faqs;
 };
@@ -474,7 +474,7 @@ const buildFaqs = (tool: ToolDef, shape: Shape, seed: number): ToolFaq[] => {
 const buildTrustPills = (tool: ToolDef, shape: Shape): string[] => {
   const pills = ["Free to use", "No signup"];
   pills.push(shape.fileBased ? "No uploads" : "Private and local");
-  pills.push(shape.fileBased ? "Runs on your device" : "Unlimited use");
+  pills.push(shape.fileBased ? "Runs on your device" : "Runs in your browser");
   return pills;
 };
 
@@ -485,13 +485,11 @@ const buildChecklist = (tool: ToolDef, shape: Shape, seed: number): string[] => 
     `${lower(tool.description.replace(/\.$/, ""))} without installing software`,
     `${noun.replace(/^your/, "Your")} is processed on your device by ${name}, never uploaded`,
     `${name} needs no account, email address or payment details`,
-    shape.fileBased
-      ? `${name} is batch-friendly: reuse it immediately on the next file`
-      : tool.href === "/password-generator"
-        ? `${name} generates only when you press the button, so passwords are not created until you ask for them`
+    tool.href === "/password-generator"
+      ? `${name} generates only when you press the button, so passwords are not created until you ask for them`
+      : shape.fileBased
+        ? `${name} gives you the result as a download on your own device`
         : `${name} shows the result on screen before you copy or download it`,
-    `${name} is keyboard accessible and screen-reader friendly`,
-    `${name} is free forever, with no watermark on the result`,
   ];
 };
 
@@ -514,6 +512,7 @@ const padAnswer = (curated: string, generated: string) => {
   for (const sentence of generated.split(/(?<=[.!?])\s+/)) {
     if (wordCount(out) >= 40) break;
     if (out.toLowerCase().includes(sentence.trim().toLowerCase())) continue;
+    if (wordCount(`${out} ${sentence.trim()}`) > 60) continue;
     out = `${out} ${sentence.trim()}`;
   }
   return out;
@@ -564,6 +563,12 @@ const registryBySlug: Record<string, Tool> = (() => {
   return map;
 })();
 
+const sharedAnswers: Record<string, number> = (() => {
+  const map: Record<string, number> = {};
+  for (const c of toolConfigs) for (const f of c.faq) map[f.a] = (map[f.a] ?? 0) + 1;
+  return map;
+})();
+
 export const BUILD_DATE = "2026-09-07";
 
 /**
@@ -611,11 +616,20 @@ export function getToolContent(pathname: string, fallbackTitle?: string, fallbac
     metaTitle: truncate(`${def.title} Online Free | No Signup | DocTools`, 60),
     metaDescription: truncate(
       shape.input && shape.output
-        ? `Convert ${shape.input} to ${shape.output} instantly in your browser. Free, private, no uploads and no signup required.`
-        : `${def.description.replace(/\.$/, "")} instantly in your browser. Free, private, no uploads and no signup required.`,
+        ? `Convert ${shape.input} to ${shape.output} in your browser. Free, private, no uploads and no signup required.`
+        : `${def.description.replace(/\.$/, "")}, in your browser. Free, private, no uploads and no signup required.`,
       155,
     ),
   };
+
+  // A rebuilt tool describes itself: its own steps and questions replace the general ones.
+  const config = getToolConfig(slug);
+  if (config) {
+    if (config.howToSteps.length) base.steps = config.howToSteps.map((text, i) => ({ title: `Step ${i + 1}`, text }));
+    // Answers that several tools share word for word (the upload question) are left to the tool-named general one.
+    const own = config.faq.filter((f) => sharedAnswers[f.a] === 1).map((f) => ({ q: f.q, a: f.a }));
+    if (own.length) base.faqs = uniqueFaqs([base.faqs[1], ...own, ...(own.length < 3 ? base.faqs : [])].filter(Boolean));
+  }
 
   return mergeRegistry(base, registryBySlug[slug]);
 }

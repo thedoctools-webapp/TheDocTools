@@ -21,4 +21,4 @@ Total: **18** tools.
 | csv-to-excel | data | data-convert | convert | Y | gold | 2026-07-09 |
 | excel-to-csv | data | data-convert | convert | Y | gold | 2026-07-09 |
 | json-to-excel | data | data-convert | convert | Y | gold | 2026-07-09 |
-| ocr-pdf | pdf | pdf-edit | extract | Y | gold | 2026-07-09 |
+| ocr-pdf | pdf | pdf-edit | extract | Y | gold | 2026-11-15 |

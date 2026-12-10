@@ -208,13 +208,13 @@ export const categories: ToolCategory[] = [
   {
     label: "Excel Tools",
     tools: [
-      { title: "Excel to CSV", description: "Convert Excel spreadsheets to CSV format", icon: FileSpreadsheet, colorClass: "bg-role-data", href: "/excel-to-csv", tags: ["excel", "csv", "convert", "spreadsheet"], isPopular: true },
-      { title: "CSV to Excel", description: "Convert CSV files to Excel format", icon: FileSpreadsheet, colorClass: "bg-role-data", href: "/csv-to-excel", tags: ["csv", "excel", "convert", "spreadsheet"] },
-      { title: "Excel to JSON", description: "Convert spreadsheet data to JSON format", icon: FileText, colorClass: "bg-role-data", href: "/excel-to-json", tags: ["excel", "json", "convert", "data"] },
+      { title: "Excel to CSV", description: "Save every sheet of a workbook as CSV with dates written out and no digits lost", icon: FileSpreadsheet, colorClass: "bg-role-data", href: "/excel-to-csv", tags: ["excel", "csv", "convert", "spreadsheet"], isPopular: true },
+      { title: "CSV to Excel", description: "Turn a CSV file into an .xlsx workbook without losing leading zeros, long IDs or dates", icon: FileSpreadsheet, colorClass: "bg-role-data", href: "/csv-to-excel", tags: ["csv", "excel", "convert", "spreadsheet"] },
+      { title: "Excel to JSON", description: "Turn workbook sheets into JSON with numbers, dates and every column kept", icon: FileText, colorClass: "bg-role-data", href: "/excel-to-json", tags: ["excel", "json", "convert", "data"] },
       { title: "JSON to Excel", description: "Convert JSON data into Excel spreadsheets", icon: FileSpreadsheet, colorClass: "bg-role-data", href: "/json-to-excel", tags: ["json", "excel", "convert", "data"] },
-      { title: "Excel Sheet Splitter", description: "Split multi-sheet workbooks into separate files", icon: Split, colorClass: "bg-role-data", href: "/excel-sheet-splitter", tags: ["excel", "split", "sheets", "separate"] },
-      { title: "Excel Sheet Merger", description: "Merge multiple Excel files into one workbook", icon: Merge, colorClass: "bg-role-data", href: "/excel-sheet-merger", tags: ["excel", "merge", "combine", "sheets"] },
-      { title: "Excel Formula Extractor", description: "Find and list all formulas in a spreadsheet", icon: ListFilter, colorClass: "bg-role-data", href: "/excel-formula-extractor", tags: ["excel", "formula", "extract", "functions"] },
+      { title: "Excel Sheet Splitter", description: "Save each sheet of a workbook as its own .xlsx file, keeping formulas and date formats", icon: Split, colorClass: "bg-role-data", href: "/excel-sheet-splitter", tags: ["excel", "split", "sheets", "separate"] },
+      { title: "Excel Sheet Merger", description: "Put the sheets of 2 to 20 workbooks into one .xlsx file, keeping formulas and date formats", icon: Merge, colorClass: "bg-role-data", href: "/excel-sheet-merger", tags: ["excel", "merge", "combine", "sheets"] },
+      { title: "Excel Formula Extractor", description: "List every formula in a workbook with its sheet, cell and saved result", icon: ListFilter, colorClass: "bg-role-data", href: "/excel-formula-extractor", tags: ["excel", "formula", "extract", "functions"] },
     ],
   },
   {

@@ -6,7 +6,7 @@ One row per tool. `Y` = section present, `.` = missing.
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | compress-pdf | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
 | merge-pdf | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
-| split-pdf | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| split-pdf | Y | Y | Y | Y | Y | . | Y | Y | Y | Y | Y |
 | pdf-to-word | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
 | word-to-pdf | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
 | pdf-to-jpg | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |

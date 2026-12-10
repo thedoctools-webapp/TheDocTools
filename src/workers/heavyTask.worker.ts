@@ -4,6 +4,9 @@
 // Keep pure | no DOM/window access.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import * as XLSX from "xlsx";
+import { sniffWorkbook } from "@/tools/shared/workbook";
+import { csvToCells } from "@/tools/shared/sheetCells";
+import { decodeCsv } from "@/tools/csv-to-excel/engine";
 import { countGraphemes, listWords } from "@/tools/shared/textStats";
 
 export type ImagePage = {
@@ -168,10 +171,19 @@ async function xlsxParseSheets(
   buf: ArrayBuffer
 ): Promise<{ name: string; rows: unknown[][] }[]> {
   
-  const wb = XLSX.read(new Uint8Array(buf), { type: "array" });
+  const bytes = new Uint8Array(buf);
+  // Judged by content: text (a CSV, whatever its name) is read cell by cell as written, never handed to the
+  // workbook reader, which would turn 007 into 7 and rewrite long numbers and dates.
+  if (sniffWorkbook(bytes) === "other") {
+    if (bytes.includes(0)) throw new Error("This file is neither an Excel workbook nor a CSV text file.");
+    const { rows } = csvToCells(decodeCsv(bytes).text);
+    return [{ name: "Sheet1", rows: rows.map((row) => row.map(String)) }];
+  }
+  const wb = XLSX.read(bytes, { type: "array" });
+  // raw: false gives each cell as Excel shows it, so a date prints as a date and not as its day count.
   return wb.SheetNames.map((name) => ({
     name,
-    rows: XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[name], { header: 1 }),
+    rows: XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[name], { header: 1, raw: false, defval: "" }),
   }));
 }
 
