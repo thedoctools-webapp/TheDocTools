@@ -118,6 +118,16 @@ export async function runClean(input: FileInput[], o: CleanOptions, ctx: EngineC
       if (fields instanceof PDFArray) fields.asArray().forEach((f) => walk(f));
     }
 
+    if (o.details) {
+      // Pictures and other parts can carry their own hidden details, and a page can carry a small
+      // preview picture that may still show it as it looked before editing.
+      for (const [, obj] of cx.enumerateIndirectObjects()) {
+        const d = obj instanceof PDFStream ? obj.dict : obj instanceof PDFDict ? obj : null;
+        if (!d) continue;
+        for (const k of ["Metadata", "PieceInfo", "Thumb"]) if (d.has(N(k))) { d.delete(N(k)); counts.details = true; }
+      }
+    }
+
     // Drop every object nothing points to any more.
     throwIfAborted(ctx.signal);
     ctx.onProgress(65, "Removing unused parts");
@@ -146,6 +156,11 @@ export async function runClean(input: FileInput[], o: CleanOptions, ctx: EngineC
     ctx.onProgress(80, "Saving PDF");
     const data = await doc.save({ useObjectStreams: true, updateFieldAppearances: false });
     ctx.onProgress(100, "Done");
+    // Asked only to drop unused parts and found none: a re-saved copy that is not smaller helps nobody.
+    const nothingAsked = !o.details && !o.scripts && !o.attachments && !o.comments;
+    if (nothingAsked && counts.unused === 0 && data.byteLength >= file.bytes.byteLength) {
+      return { ok: true, data: file.bytes, stats: { bytesIn: file.bytes.byteLength, bytesOut: file.bytes.byteLength, itemsIn: 1, itemsOut: 1, note: "No unused parts were found, so the original is returned unchanged" } };
+    }
     const saved = file.bytes.byteLength - data.byteLength;
     const sizeNote = saved > 1024 ? ` | ${Math.round((saved / file.bytes.byteLength) * 100)}% smaller` : "";
     return {

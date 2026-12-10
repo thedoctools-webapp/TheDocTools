@@ -1,5 +1,6 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
+import { syncHiddenDetails } from "../shared/pdfDetails";
 
 export interface PdfMeta { title: string; author: string; subject: string; keywords: string; creator: string }
 export type MetadataOptions = PdfMeta;
@@ -51,6 +52,8 @@ export async function run(input: FileInput[], o: MetadataOptions, ctx: EngineCon
     doc.setKeywords([splitKeywords(o.keywords).join(", ")]);
     doc.setCreator(o.creator.trim());
     doc.setModificationDate(new Date());
+    // The file may hold a second, hidden copy of these details; it is rewritten so a cleared field is gone from both.
+    const hiddenCopy = await syncHiddenDetails(doc);
     ctx.onProgress(85, "Saving PDF");
     const data = await doc.save();
     ctx.onProgress(100, "Done");
@@ -58,7 +61,7 @@ export async function run(input: FileInput[], o: MetadataOptions, ctx: EngineCon
     return {
       ok: true,
       data,
-      stats: { bytesIn: file.bytes.byteLength, bytesOut: data.byteLength, itemsIn: 1, itemsOut: doc.getPageCount(), note: `${filled} of 5 details filled in` },
+      stats: { bytesIn: file.bytes.byteLength, bytesOut: data.byteLength, itemsIn: 1, itemsOut: doc.getPageCount(), note: `${filled} of 5 details filled in${hiddenCopy ? ", and the hidden copy of the details inside the file was rewritten to match" : ""}` },
     };
   } catch (e) {
     if ((e as Error)?.name === "AbortError") return { ok: false, error: { code: "cancelled", message: "Cancelled. Nothing was saved." } };

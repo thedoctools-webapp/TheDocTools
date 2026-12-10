@@ -71,7 +71,7 @@ async function pdfPages(b) {
   return doc.getPageCount();
 }
 async function pdfText(b) {
-  const imported = await import("pdfjs-dist/legacy/build/pdf.js");
+  const imported = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const pdfjs = imported.getDocument ? imported : imported.default;
   const task = pdfjs.getDocument({ data: Uint8Array.from(b), isEvalSupported: false, useSystemFonts: false, verbosity: 0 });
   const doc = await task.promise;

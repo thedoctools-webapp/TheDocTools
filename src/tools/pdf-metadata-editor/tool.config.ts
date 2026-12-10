@@ -10,7 +10,7 @@ const config: ToolConfig = {
   faq: [
     { q: "Is my PDF uploaded?", a: "No. The details are read and saved in your browser." },
     { q: "Where do these details show up?", a: "In the file's properties window, in search results inside PDF apps, and often as the tab title when the PDF opens in a browser." },
-    { q: "What happens if I leave a field empty?", a: "That detail is removed from the file." },
+    { q: "What happens if I leave a field empty?", a: "That detail is removed from the file. A PDF can also hold a second, hidden copy of its details; when the file has one, it is rewritten to match, so a cleared name is not left behind there. Any PDF/A marking in that copy is not kept." },
     { q: "How do I add several keywords?", a: "Separate them with commas, for example: invoice, 2026, tax." },
   ],
   howToSteps: ["Add a PDF", "Change the details you want", "Press Save details and download"],

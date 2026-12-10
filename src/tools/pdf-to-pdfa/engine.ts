@@ -1,4 +1,5 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
+import { syncHiddenDetails } from "../shared/pdfDetails";
 import { throwIfAborted } from "../types";
 import { hasExistingSignatureOrCertification } from "../shared/pdfSignatureSafety";
 
@@ -36,6 +37,8 @@ export async function run(input: FileInput[], _options: Record<string, never>, c
     doc.setProducer("pdf-lib");
     doc.setCreationDate(doc.getCreationDate() || new Date());
     doc.setModificationDate(new Date());
+    // Keep the hidden copy of the details in step with the values just set.
+    await syncHiddenDetails(doc);
     ctx.onProgress(80, "Saving prepared copy");
     const data = await doc.save({ useObjectStreams: false });
     throwIfAborted(ctx.signal);
