@@ -204,6 +204,13 @@
       "when": 1796820196499,
       "tag": "0028_restrict_seo_redirects_and_sitemap_overrides_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796916472547,
+      "tag": "0029_hide_author_account_id_from_visitors",
+      "breakpoints": true
     }
   ]
 }
