@@ -9,6 +9,6 @@ export function apply(raster: Raster, o: Options, scale = 1): Raster {
 }
 
 export const run = (input: FileInput[], options: Options, ctx: EngineContext, codec?: PixelCodec): Promise<EngineResult> => runPixelTool(input, ctx, codec, (raster, base, file) => ({
-  outputs: [saved(base, "blurred", apply(raster, options), file.name, options.saveAs)],
+  outputs: [saved(base, "blurred", apply(raster, options), file, options.saveAs)],
   note: `${sizeText(raster)}, ${`blur strength ${options.strength}`}`,
 }));

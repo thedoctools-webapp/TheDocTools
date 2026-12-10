@@ -282,3 +282,13 @@ describe("DPI checker", () => {
     expect(failure(bad)?.code).toBe("invalid_input");
   });
 });
+
+describe("choosing the saved type from the content", () => {
+  it("saves a PNG named .jpg as PNG, so its see-through areas are not lost", async () => {
+    const src = picture([[[1, 2, 3, 0]]]);
+    const png = await runRotate(file("logo.jpg", pngHead(1, 1)), { turn: "180", saveAs: "auto" }, ctx(), codecFor(src));
+    expect(png.ok && png.files?.[0]).toMatchObject({ name: "logo-rotated.png", mime: "image/png" });
+    const jpg = await runRotate(file("photo.png", jpgHead(1, 1)), { turn: "180", saveAs: "auto" }, ctx(), codecFor(src));
+    expect(jpg.ok && jpg.files?.[0]).toMatchObject({ name: "photo-rotated.jpg", mime: "image/jpeg" });
+  });
+});

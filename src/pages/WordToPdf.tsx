@@ -72,9 +72,9 @@ const WordToPdf = () => {
   };
 
   return (
-    <ToolPageShell title="Word to PDF" description="Convert Word documents to PDF format" icon={FileInput} colorClass="bg-role-document">
+    <ToolPageShell title="Word to PDF" description="Put the text of a .docx document on A4 PDF pages. Text only: fonts, pictures and tables are not carried over." icon={FileInput} colorClass="bg-role-document">
       {stage === "upload" && (
-        <FileUploadZone accept=".docx,.doc" onFilesSelected={handleFileSelected} label="Drop your Word document here" sublabel="Upload a .DOCX file to convert to PDF" />
+        <FileUploadZone accept=".docx" onFilesSelected={handleFileSelected} label="Drop your Word document here" sublabel="Upload a .DOCX file to convert to PDF" />
       )}
       {stage === "processing" && <ProcessingView progress={progress} message="Converting Word to PDF..." />}
       {stage === "done" && result && (

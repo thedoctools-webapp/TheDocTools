@@ -68,7 +68,7 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "JPG to PDF", description: "Transform images into PDF documents", icon: Image, colorClass: "bg-role-document", href: "/jpg-to-pdf", tags: ["jpg", "image", "convert", "pdf"], isPopular: true },
       { title: "PNG to PDF", description: "Convert PNG images into a PDF document", icon: Image, colorClass: "bg-role-document", href: "/png-to-pdf", tags: ["png", "image", "convert", "pdf"], isNew: true },
-      { title: "Word to PDF", description: "Convert Word documents to PDF format", icon: FileInput, colorClass: "bg-role-document", href: "/word-to-pdf", tags: ["word", "docx", "convert", "pdf"], isPopular: true },
+      { title: "Word to PDF", description: "Put the text of a Word document on PDF pages", icon: FileInput, colorClass: "bg-role-document", href: "/word-to-pdf", tags: ["word", "docx", "convert", "pdf"], isPopular: true },
       { title: "PowerPoint to PDF", description: "Convert PPTX presentations to PDF", icon: Presentation, colorClass: "bg-role-document", href: "/ppt-to-pdf", tags: ["powerpoint", "pptx", "presentation", "convert", "pdf"] },
       { title: "Excel to PDF", description: "Convert spreadsheets to PDF format", icon: Table, colorClass: "bg-role-document", href: "/excel-to-pdf", tags: ["excel", "xlsx", "spreadsheet", "convert", "pdf"] },
       { title: "HTML to PDF", description: "Convert web pages to PDF documents", icon: Globe, colorClass: "bg-role-document", href: "/html-to-pdf", tags: ["html", "web", "webpage", "convert", "pdf"] },
@@ -79,7 +79,7 @@ export const categories: ToolCategory[] = [
     label: "Convert from PDF",
     tools: [
       { title: "PDF to JPG", description: "Extract images from your PDF files", icon: ImageOff, colorClass: "bg-role-document", href: "/pdf-to-jpg", tags: ["pdf", "jpg", "image", "extract", "convert"] },
-      { title: "PDF to Word", description: "Convert PDF files to editable DOCX", icon: FileOutput, colorClass: "bg-role-document", href: "/pdf-to-word", tags: ["pdf", "word", "docx", "convert"], isPopular: true },
+      { title: "PDF to Word", description: "Pull the text of a PDF into an editable Word document", icon: FileOutput, colorClass: "bg-role-document", href: "/pdf-to-word", tags: ["pdf", "word", "docx", "convert"], isPopular: true },
       { title: "PDF to PowerPoint", description: "Convert PDF to PPTX presentations", icon: Presentation, colorClass: "bg-role-document", href: "/pdf-to-ppt", tags: ["pdf", "powerpoint", "pptx", "convert"] },
       { title: "PDF to Excel", description: "Convert PDF tables to Excel spreadsheets", icon: Table, colorClass: "bg-role-document", href: "/pdf-to-excel", tags: ["pdf", "excel", "xlsx", "table", "convert"] },
       { title: "PDF Archival Metadata Preparation", description: "Prepare basic metadata for archiving; does not create certified PDF/A", icon: FileCheck, colorClass: "bg-role-document", href: "/pdf-to-pdfa", tags: ["pdf", "pdfa", "archive", "metadata", "preparation"] },
@@ -162,8 +162,8 @@ export const categories: ToolCategory[] = [
       { title: "WebP to PNG", description: "Save WebP pictures as PNG files, keeping see-through areas", icon: Image, colorClass: "bg-role-image", href: "/webp-to-png", tags: ["webp", "png", "convert", "image"], isNew: true },
       { title: "JPG to WebP", description: "Save JPG pictures as WebP files with the quality you choose", icon: Image, colorClass: "bg-role-image", href: "/jpg-to-webp", tags: ["jpg", "webp", "convert", "image"], isNew: true },
       { title: "PNG to WebP", description: "Save PNG pictures as WebP files, keeping see-through areas", icon: Image, colorClass: "bg-role-image", href: "/png-to-webp", tags: ["png", "webp", "convert", "image"], isNew: true },
-      { title: "HEIC to JPG", description: "Convert Apple HEIC photos to JPG", icon: Image, colorClass: "bg-role-image", href: "/heic-to-jpg", tags: ["heic", "jpg", "apple", "convert", "image"], isNew: true },
-      { title: "HEIC to PNG", description: "Convert Apple HEIC photos to PNG", icon: Image, colorClass: "bg-role-image", href: "/heic-to-png", tags: ["heic", "png", "apple", "convert", "image"], isNew: true },
+      { title: "HEIC to JPG", description: "Convert Apple HEIC photos to JPG (in Safari)", icon: Image, colorClass: "bg-role-image", href: "/heic-to-jpg", tags: ["heic", "jpg", "apple", "convert", "image"], isNew: true },
+      { title: "HEIC to PNG", description: "Convert Apple HEIC photos to PNG (in Safari)", icon: Image, colorClass: "bg-role-image", href: "/heic-to-png", tags: ["heic", "png", "apple", "convert", "image"], isNew: true },
       { title: "GIF to JPG", description: "Save the first frame of a GIF as a JPG file", icon: Image, colorClass: "bg-role-image", href: "/gif-to-jpg", tags: ["gif", "jpg", "convert", "image"], isNew: true },
       { title: "SVG to PNG", description: "Convert SVG graphics to raster PNG", icon: Image, colorClass: "bg-role-image", href: "/svg-to-png", tags: ["svg", "png", "convert", "vector", "image"], isNew: true },
       { title: "SVG to JPG", description: "Convert SVG graphics to JPG images", icon: Image, colorClass: "bg-role-image", href: "/svg-to-jpg", tags: ["svg", "jpg", "convert", "vector", "image"], isNew: true },
@@ -238,7 +238,7 @@ export const categories: ToolCategory[] = [
   {
     label: "Image Optimization",
     tools: [
-      { title: "Image Compressor", description: "Compress images to reduce file size", icon: Minimize2, colorClass: "bg-role-image", href: "/image-compressor", tags: ["compress", "reduce", "size", "image"], isNew: true },
+      { title: "Image Compressor", description: "Save pictures again at the quality you choose", icon: Minimize2, colorClass: "bg-role-image", href: "/image-compressor", tags: ["compress", "reduce", "size", "image"], isNew: true },
       { title: "JPG Compressor", description: "Compress JPG images with quality control", icon: Minimize2, colorClass: "bg-role-image", href: "/jpg-compressor", tags: ["jpg", "compress", "quality", "image"], isNew: true },
       { title: "PNG Compressor", description: "Compress PNG images by reducing dimensions", icon: Minimize2, colorClass: "bg-role-image", href: "/png-compressor", tags: ["png", "compress", "scale", "image"], isNew: true },
       { title: "WebP Compressor", description: "Compress images to WebP with adjustable quality", icon: Minimize2, colorClass: "bg-role-image", href: "/webp-compressor", tags: ["webp", "compress", "quality", "image"], isNew: true },

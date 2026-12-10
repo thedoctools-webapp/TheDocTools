@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T13:51:10.525Z",
+  "generatedAt": "2026-12-10T14:01:27.912Z",
   "viewport": "mixed",
   "total": 270,
   "passed": 270,
@@ -344,7 +344,7 @@
       "slug": "csv-to-excel",
       "status": "pass",
       "detail": "4 rows",
-      "file": "sample.xlsx (16199B)",
+      "file": "sample.xlsx (16208B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -352,7 +352,7 @@
       "slug": "csv-to-excel",
       "status": "pass",
       "detail": "4 rows",
-      "file": "sample.xlsx (16199B)",
+      "file": "sample.xlsx (16208B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1015,16 +1015,16 @@
     {
       "slug": "json-to-excel",
       "status": "pass",
-      "detail": "xlsx",
-      "file": "converted.xlsx (18488B)",
+      "detail": "20-digit id kept as text, ordinary numbers numeric",
+      "file": "converted.xlsx (16078B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "json-to-excel",
       "status": "pass",
-      "detail": "xlsx",
-      "file": "converted.xlsx (18488B)",
+      "detail": "20-digit id kept as text, ordinary numbers numeric",
+      "file": "converted.xlsx (16078B)",
       "errors": [],
       "viewport": "mobile"
     },

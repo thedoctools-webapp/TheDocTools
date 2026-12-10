@@ -12,5 +12,5 @@ export function apply(raster: Raster, o: Options): Raster {
 
 export const run = (input: FileInput[], options: Options, ctx: EngineContext, codec?: PixelCodec): Promise<EngineResult> => runPixelTool(input, ctx, codec, (raster, base, file) => {
   const out = apply(raster, options);
-  return { outputs: [saved(base, "rotated", out, file.name, options.saveAs)], note: `turned ${WORDS[options.turn]}, ${sizeText(raster)} to ${sizeText(out)}` };
+  return { outputs: [saved(base, "rotated", out, file, options.saveAs)], note: `turned ${WORDS[options.turn]}, ${sizeText(raster)} to ${sizeText(out)}` };
 });

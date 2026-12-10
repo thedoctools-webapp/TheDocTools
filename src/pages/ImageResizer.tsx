@@ -1,3 +1,4 @@
+import { sniffPicture } from "@/tools/shared/pictureSniff";
 import { useState, useCallback, useRef } from "react";
 import { Move, Download, Lock, Unlock, RotateCw } from "lucide-react";
 import { saveAs } from "file-saver";
@@ -86,7 +87,9 @@ const ImageResizer = () => {
     await run(async () => {
       const buf = await file.arrayBuffer();
       // Browsers write JPG, PNG and WebP; every other type (GIF, BMP, SVG...) is saved as PNG and named so.
-      const mime = file.type === "image/jpeg" || file.type === "image/webp" ? file.type : "image/png";
+      // The type is read from the file's content, not its name, so a PNG named .jpg keeps its see-through areas.
+      const real = sniffPicture(new Uint8Array(buf.slice(0, 64))).type;
+      const mime = real === "jpeg" ? "image/jpeg" : real === "webp" ? "image/webp" : "image/png";
       const blob = await runWorker<Blob>({
         op: "imageResize",
         payload: buf,

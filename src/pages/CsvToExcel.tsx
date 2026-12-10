@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FileSpreadsheet } from "lucide-react";
 import * as XLSX from "xlsx";
+import { csvToCells } from "@/tools/shared/sheetCells";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
 import ProcessingView from "@/components/ProcessingView";
@@ -23,7 +24,10 @@ const CsvToExcel = () => {
     try {
       const text = await f.text();
       setProgress(50);
-      const workbook = XLSX.read(text, { type: "string" });
+      // Cells are read as written: codes, long IDs and dates stay text; only plain numbers become number cells.
+      const { rows } = csvToCells(text);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(rows), "Sheet1");
       const wbout = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
       setProgress(80);
       const blob = new Blob([wbout], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });

@@ -8,6 +8,6 @@ const WORDS: Record<FlipWay, string> = { horizontal: "left to right", vertical: 
 export const apply = (raster: Raster, o: Options): Raster => flip(raster, o.way);
 
 export const run = (input: FileInput[], options: Options, ctx: EngineContext, codec?: PixelCodec): Promise<EngineResult> => runPixelTool(input, ctx, codec, (raster, base, file) => ({
-  outputs: [saved(base, "flipped", apply(raster, options), file.name, options.saveAs)],
+  outputs: [saved(base, "flipped", apply(raster, options), file, options.saveAs)],
   note: `${sizeText(raster)}, flipped ${WORDS[options.way]}`,
 }));

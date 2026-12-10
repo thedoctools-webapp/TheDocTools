@@ -1,7 +1,8 @@
 import { InvalidTextInput } from "./textTransform";
 
+export type Delimiter = "," | "\t" | ";" | "|";
 /** Parses delimited text per RFC 4180: quoted cells may hold the delimiter, quotes ("") and line breaks. */
-export function parseDelimited(text: string, delimiter: "," | "\t" = ","): string[][] {
+export function parseDelimited(text: string, delimiter: Delimiter = ","): string[][] {
   const input = text.replace(/^\uFEFF/, "");
   if (!input.trim()) throw new InvalidTextInput("Enter some data first.");
   const rows: string[][] = [];

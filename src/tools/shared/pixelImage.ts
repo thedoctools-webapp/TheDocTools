@@ -3,6 +3,7 @@
 // codec's job (the browser codec lives in pixelImageBrowser.ts).
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
+import { sniffPicture } from "./pictureSniff";
 
 export interface Raster { width: number; height: number; data: Uint8ClampedArray }
 export interface PixelCodec {
@@ -514,9 +515,15 @@ export function focusBlur(r: Raster, sigma: number, sizePercent: number, soft: b
 }
 
 export type SaveAs = "auto" | "png" | "jpg";
-/** Names a single result. "auto" keeps a JPG as JPG and saves every other type as PNG. */
-export function saved(base: string, suffix: string, raster: Raster, sourceName: string, saveAs: SaveAs): PixelOutput {
+/**
+ * Names a single result. "auto" keeps a JPG as JPG and saves every other type as PNG.
+ * Whether the source is a JPG is read from its content; the name decides only when the content cannot be told.
+ */
+export function saved(base: string, suffix: string, raster: Raster, source: FileInput | string, saveAs: SaveAs): PixelOutput {
   if (saveAs !== "auto" && saveAs !== "png" && saveAs !== "jpg") throw new InvalidImageInput("Choose a file type to save as.");
-  const jpg = saveAs === "jpg" || (saveAs === "auto" && /\.jpe?g$/i.test(sourceName));
+  const name = typeof source === "string" ? source : source.name;
+  const found = typeof source === "string" ? "unknown" : sniffPicture(source.bytes).type;
+  const sourceIsJpg = found === "jpeg" || (found === "unknown" && /\.jpe?g$/i.test(name));
+  const jpg = saveAs === "jpg" || (saveAs === "auto" && sourceIsJpg);
   return { name: `${base}-${suffix}.${jpg ? "jpg" : "png"}`, raster, mime: jpg ? "image/jpeg" : "image/png" };
 }

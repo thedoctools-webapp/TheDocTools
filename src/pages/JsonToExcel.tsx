@@ -9,7 +9,9 @@ import FAQSection from "@/components/FAQSection";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { jsonForSpreadsheet, parseJsonLossless } from "@/tools/shared/jsonText";
+import { parseJsonLossless } from "@/tools/shared/jsonText";
+import { jsonToSheets } from "@/tools/shared/sheetCells";
+import { InvalidTextInput } from "@/tools/shared/textTransform";
 
 type Stage = "input" | "processing" | "done";
 
@@ -23,24 +25,17 @@ const JsonToExcel = () => {
   const processJson = async (text: string) => {
     setStage("processing"); setProgress(20);
     try {
-      const parsed = jsonForSpreadsheet(parseJsonLossless(text));
+      // Nested objects become dot-named columns and lists become JSON text, so nothing is dropped.
+      const sheets = jsonToSheets(parseJsonLossless(text));
       setProgress(50);
       const workbook = XLSX.utils.book_new();
-      if (Array.isArray(parsed)) {
-        const ws = XLSX.utils.json_to_sheet(parsed);
-        XLSX.utils.book_append_sheet(workbook, ws, "Sheet1");
-      } else if (typeof parsed === "object" && parsed !== null) {
-        Object.entries(parsed).forEach(([key, val]) => {
-          const ws = XLSX.utils.json_to_sheet(Array.isArray(val) ? val as object[] : [val as object]);
-          XLSX.utils.book_append_sheet(workbook, ws, key.slice(0, 31));
-        });
-      }
+      sheets.forEach((sheet) => XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(sheet.rows), sheet.name));
       setProgress(80);
       const wbout = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
       const blob = new Blob([wbout], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       setResultBlob(blob);
       setProgress(100); setStage("done");
-    } catch (err) { console.error(err); toast.error("Invalid JSON. Please check your input."); setStage("input"); }
+    } catch (err) { console.error(err); toast.error(err instanceof InvalidTextInput ? err.message : "Invalid JSON. Please check your input."); setStage("input"); }
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
