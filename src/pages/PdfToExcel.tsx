@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
 import { useToolRun } from "@/hooks/useToolRun";
+import { csvCell } from "@/tools/shared/csv";
 import { useHeavyTaskWorker } from "@/hooks/useHeavyTaskWorker";
 type Stage = "upload" | "processing" | "done";
 
@@ -66,9 +67,8 @@ const PdfToExcel = () => {
   };
 
   const downloadCsv = () => {
-    const csv = extractedData
-      .map((row) => row.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(","))
-      .join("\n");
+    // Text from a received PDF goes through the formula-safe writer, so a cell such as =cmd is never run by a spreadsheet.
+    const csv = "\uFEFF" + extractedData.map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     saveAs(blob, `${file?.name?.replace(".pdf", "") || "data"}.csv`);
   };
@@ -94,7 +94,7 @@ const PdfToExcel = () => {
       {stage === "done" && (
         <div className="space-y-6">
           <div className="rounded-xl border bg-card p-4">
-            <p className="text-sm text-muted-foreground mb-3">{extractedData.length} rows extracted</p>
+            <p className="text-sm text-muted-foreground mb-3">{extractedData.length} rows extracted{extractedData.length > 20 ? ". The first 20 are shown here; the download holds all of them." : ""}</p>
             <div className="max-h-64 overflow-auto rounded border bg-muted/50">
               <table className="w-full text-xs">
                 <tbody>

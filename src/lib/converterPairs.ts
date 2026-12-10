@@ -11,20 +11,24 @@ export interface ConverterPair {
   aliases?: string[];       // extra spellings the intro copy mentions
   useCases: string[];
   faqs: { q: string; a: string }[];
+  /** A conversion with no single tool: this tool is run first, then `toolHref`. */
+  via?: { href: string; title: string; note?: string };
 }
+
+const limitFaq = (q: string, a: string) => ({ q, a });
 
 const commonFaq = (from: string, to: string) => [
   {
     q: `Is converting ${from} to ${to} free?`,
-    a: `Yes. DocTools processes files entirely in your browser, so ${from} to ${to} conversion is free with no signup, no watermarks, and no file-size gimmicks.`,
+    a: `Yes. The ${from} to ${to} conversion is free to use and needs no account.`,
   },
   {
     q: `Are my files uploaded to a server?`,
-    a: `No. Files never leave your device. The ${from} to ${to} converter runs client-side, which means your documents stay private even on public networks.`,
+    a: `No. Files never leave your device. The ${from} to ${to} conversion runs in your browser.`,
   },
   {
     q: `Does the converter work on mobile?`,
-    a: `Yes. The ${from} to ${to} tool is a progressive web app and works on iOS, Android, and desktop browsers alike.`,
+    a: `Yes. The ${from} to ${to} conversion runs in the browser on phones, tablets and computers. Large files are faster on a computer.`,
   },
 ];
 
@@ -52,8 +56,8 @@ export const converterPairs: ConverterPair[] = [
     aliases: ["jpg to pdf"],
     useCases: [
       "Bundle .jpeg scans into a single PDF for email",
-      "Archive photo evidence in a single searchable file",
-      "Create a print-ready booklet from JPEG images",
+      "Keep photo evidence together in one file",
+      "Put JPEG pictures in order in one PDF for printing",
     ],
     faqs: commonFaq("JPEG", "PDF"),
   },
@@ -64,7 +68,7 @@ export const converterPairs: ConverterPair[] = [
     toolHref: "/png-to-pdf",
     toolTitle: "PNG to PDF Converter",
     useCases: [
-      "Preserve transparency-free screenshots inside a PDF report",
+      "Put screenshots into one PDF report",
       "Combine UI mockups into a single review-ready PDF",
       "Turn design comps into portable proofs for clients",
     ],
@@ -75,27 +79,29 @@ export const converterPairs: ConverterPair[] = [
     from: "WebP",
     to: "PDF",
     toolHref: "/jpg-to-pdf",
-    toolTitle: "WebP to PDF Converter",
+    toolTitle: "JPG to PDF Converter",
+    via: { href: "/webp-to-jpg", title: "WebP to JPG Converter" },
     useCases: [
-      "Convert modern WebP screenshots into shareable PDFs",
-      "Bundle WebP product photos for print-ready catalogs",
-      "Archive WebP assets in a universally readable format",
+      "Put WebP screenshots into one PDF to share",
+      "Gather WebP product photos into one PDF for printing",
+      "Keep WebP pictures in a format every device opens",
     ],
-    faqs: commonFaq("WebP", "PDF"),
+    faqs: [limitFaq("Is there a direct WebP to PDF converter?", "Not yet. Convert the WebP pictures to JPG first, then add the JPG files to JPG to PDF. Both steps run in your browser."), ...commonFaq("WebP", "PDF")],
   },
   {
     slug: "heic-to-pdf",
     from: "HEIC",
     to: "PDF",
     toolHref: "/jpg-to-pdf",
-    toolTitle: "HEIC to PDF Converter",
+    toolTitle: "JPG to PDF Converter",
+    via: { href: "/heic-to-jpg", title: "HEIC to JPG Converter", note: "HEIC to JPG needs a browser that can open HEIC photos itself, such as Safari." },
     aliases: ["iphone photo to pdf"],
     useCases: [
-      "Convert iPhone HEIC photos into universally shareable PDFs",
-      "Batch-convert vacation snapshots into a photo book",
+      "Put iPhone HEIC photos into a PDF every device opens",
+      "Gather several iPhone photos into one PDF",
       "Prepare HEIC receipts for reimbursement submissions",
     ],
-    faqs: commonFaq("HEIC", "PDF"),
+    faqs: [limitFaq("Is there a direct HEIC to PDF converter?", "Not yet. Convert the HEIC photos to JPG first, then add the JPG files to JPG to PDF. HEIC to JPG needs a browser that can open HEIC photos itself, such as Safari."), ...commonFaq("HEIC", "PDF")],
   },
   {
     slug: "word-to-pdf",
@@ -103,13 +109,13 @@ export const converterPairs: ConverterPair[] = [
     to: "PDF",
     toolHref: "/word-to-pdf",
     toolTitle: "Word to PDF Converter",
-    aliases: ["docx to pdf", "doc to pdf"],
+    aliases: ["docx to pdf"],
     useCases: [
-      "Send tamper-proof contracts and offer letters",
-      "Preserve fonts and layout when sharing manuscripts",
-      "Prepare final proposals with predictable pagination",
+      "Send the text of a letter or contract as a PDF",
+      "Share the text of a manuscript in a format every device opens",
+      "Turn a text draft into A4 pages for printing",
     ],
-    faqs: commonFaq("Word", "PDF"),
+    faqs: [limitFaq("Is the layout of the document kept?", "No. Only the text is carried over, as plain lines on A4 pages. Fonts, pictures, tables and the page layout are not, and only .docx files are read."), ...commonFaq("Word", "PDF")],
   },
   {
     slug: "docx-to-pdf",
@@ -118,11 +124,11 @@ export const converterPairs: ConverterPair[] = [
     toolHref: "/word-to-pdf",
     toolTitle: "DOCX to PDF Converter",
     useCases: [
-      "Freeze DOCX layout before circulating for signatures",
-      "Publish a Word draft as a stable, printable release",
-      "Combine multiple DOCX drafts into one packaged PDF",
+      "Save the text of a DOCX file as a PDF before sending it",
+      "Make a printable text copy of a Word draft",
+      "Give readers without Word a copy they can open",
     ],
-    faqs: commonFaq("DOCX", "PDF"),
+    faqs: [limitFaq("Is the layout of the document kept?", "No. Only the text is carried over, as plain lines on A4 pages. Fonts, pictures, tables and the page layout are not, and only .docx files are read."), ...commonFaq("DOCX", "PDF")],
   },
   {
     slug: "excel-to-pdf",
@@ -132,11 +138,11 @@ export const converterPairs: ConverterPair[] = [
     toolTitle: "Excel to PDF Converter",
     aliases: ["xlsx to pdf", "spreadsheet to pdf"],
     useCases: [
-      "Distribute a read-only invoice from an Excel template",
-      "Attach quarterly reports to email without breaking formatting",
-      "Archive spreadsheets in a fixed-layout format",
+      "Share the figures of a sheet with someone who has no spreadsheet program",
+      "Attach a plain table of a report to an email",
+      "Keep a dated copy of the values in a sheet",
     ],
-    faqs: commonFaq("Excel", "PDF"),
+    faqs: [limitFaq("Is the look of the sheet kept?", "No. Each sheet becomes a plain table of its cell values as Excel shows them. Colours, fonts, column widths and charts are not carried over."), ...commonFaq("Excel", "PDF")],
   },
   {
     slug: "xlsx-to-pdf",
@@ -146,10 +152,10 @@ export const converterPairs: ConverterPair[] = [
     toolTitle: "XLSX to PDF Converter",
     useCases: [
       "Convert budget XLSX files into email-friendly PDFs",
-      "Freeze data snapshots for compliance archives",
-      "Share XLSX dashboards with stakeholders who lack Excel",
+      "Keep a snapshot of the values in a sheet",
+      "Share the values of an XLSX sheet with people who lack Excel",
     ],
-    faqs: commonFaq("XLSX", "PDF"),
+    faqs: [limitFaq("Is the look of the sheet kept?", "No. Each sheet becomes a plain table of its cell values as Excel shows them. Colours, fonts, column widths and charts are not carried over."), ...commonFaq("XLSX", "PDF")],
   },
   {
     slug: "ppt-to-pdf",
@@ -159,11 +165,11 @@ export const converterPairs: ConverterPair[] = [
     toolTitle: "PowerPoint to PDF Converter",
     aliases: ["pptx to pdf", "slides to pdf"],
     useCases: [
-      "Distribute pitch decks with locked fonts and animations flattened",
-      "Post PDF handouts of a keynote for attendees",
-      "Send investor decks that render identically everywhere",
+      "Share the text of a deck with someone who has no slide program",
+      "Post a text handout of a talk for attendees",
+      "Keep a searchable text copy of a presentation",
     ],
-    faqs: commonFaq("PowerPoint", "PDF"),
+    faqs: [limitFaq("Are the slide designs kept?", "No. The PDF lists the text of each slide under a slide number. Pictures, layouts, fonts and animations are not carried over, and only .pptx files are read."), ...commonFaq("PowerPoint", "PDF")],
   },
   {
     slug: "pptx-to-pdf",
@@ -172,11 +178,11 @@ export const converterPairs: ConverterPair[] = [
     toolHref: "/ppt-to-pdf",
     toolTitle: "PPTX to PDF Converter",
     useCases: [
-      "Ship PPTX training decks to LMS platforms as PDFs",
-      "Archive board presentations for records retention",
-      "Bundle multiple PPTX files into a single review PDF",
+      "Make a text outline of a PPTX training deck",
+      "Keep the wording of a board presentation on file",
+      "Give reviewers the slide text without the slide program",
     ],
-    faqs: commonFaq("PPTX", "PDF"),
+    faqs: [limitFaq("Are the slide designs kept?", "No. The PDF lists the text of each slide under a slide number. Pictures, layouts, fonts and animations are not carried over."), ...commonFaq("PPTX", "PDF")],
   },
   {
     slug: "html-to-pdf",
@@ -184,13 +190,13 @@ export const converterPairs: ConverterPair[] = [
     to: "PDF",
     toolHref: "/html-to-pdf",
     toolTitle: "HTML to PDF Converter",
-    aliases: ["webpage to pdf", "url to pdf"],
+    aliases: ["webpage to pdf"],
     useCases: [
       "Save clean articles for offline reading",
-      "Turn design system pages into shareable style guides",
-      "Snapshot legal terms of service for archives",
+      "Save the text of a page you have the HTML for",
+      "Keep the wording of terms of service on file",
     ],
-    faqs: commonFaq("HTML", "PDF"),
+    faqs: [limitFaq("Is the page design kept?", "No. You paste the HTML and its text is written out as plain lines. Styles, pictures and layout are not carried over, and a web address cannot be fetched."), ...commonFaq("HTML", "PDF")],
   },
   {
     slug: "pdf-to-word",
@@ -202,9 +208,9 @@ export const converterPairs: ConverterPair[] = [
     useCases: [
       "Recover editable text from a legacy contract PDF",
       "Reuse content from published reports in a new brief",
-      "Translate PDF handouts into localized DOCX files",
+      "Take the text of a PDF handout into Word for translating",
     ],
-    faqs: commonFaq("PDF", "Word"),
+    faqs: [limitFaq("Is the layout kept?", "No. The text of the PDF is carried over; fonts, pictures, tables and layout are not. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "Word")],
   },
   {
     slug: "pdf-to-docx",
@@ -214,10 +220,10 @@ export const converterPairs: ConverterPair[] = [
     toolTitle: "PDF to DOCX Converter",
     useCases: [
       "Extract PDF paragraphs for editing in Microsoft Word",
-      "Convert scanned meeting notes into workable DOCX drafts",
+      "Pull the text of typed meeting notes into a DOCX draft",
       "Rework PDF proposals into new pitches",
     ],
-    faqs: commonFaq("PDF", "DOCX"),
+    faqs: [limitFaq("Is the layout kept?", "No. The text of the PDF is carried over; fonts, pictures, tables and layout are not. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "DOCX")],
   },
   {
     slug: "pdf-to-jpg",
@@ -228,7 +234,7 @@ export const converterPairs: ConverterPair[] = [
     aliases: ["pdf to image", "pdf to jpeg"],
     useCases: [
       "Post PDF pages to social media as images",
-      "Extract PDF figures for a presentation",
+      "Use a PDF page as a picture in a presentation",
       "Preview PDF thumbnails inside a chat message",
     ],
     faqs: commonFaq("PDF", "JPG"),
@@ -241,8 +247,8 @@ export const converterPairs: ConverterPair[] = [
     toolTitle: "PDF to PNG Converter",
     useCases: [
       "Export crisp PDF diagrams for web use",
-      "Turn contract signatures into PNG snippets",
-      "Extract PDF logos with transparent-friendly output",
+      "Save a signed page as a picture",
+      "Save a PDF page that holds a logo as a PNG picture",
     ],
     faqs: commonFaq("PDF", "PNG"),
   },
@@ -258,7 +264,7 @@ export const converterPairs: ConverterPair[] = [
       "Pull invoice line items into a working spreadsheet",
       "Turn PDF price lists into filterable Excel tables",
     ],
-    faqs: commonFaq("PDF", "Excel"),
+    faqs: [limitFaq("How are tables found?", "Text that sits on the same line of a page becomes one row, and each piece of text one cell. Columns often need tidying afterwards, and a scanned PDF holds no text to take."), ...commonFaq("PDF", "Excel")],
   },
   {
     slug: "pdf-to-ppt",
@@ -267,11 +273,11 @@ export const converterPairs: ConverterPair[] = [
     toolHref: "/pdf-to-ppt",
     toolTitle: "PDF to PowerPoint Converter",
     useCases: [
-      "Convert a PDF report back into editable slides",
-      "Rework a client deck sent as PDF",
-      "Localize keynote content by editing extracted slides",
+      "Show a PDF report as slides, one page per slide",
+      "Present a deck that was sent to you as a PDF",
+      "Add your own slides before or after the PDF pages",
     ],
-    faqs: commonFaq("PDF", "PowerPoint"),
+    faqs: [limitFaq("Can I edit the text on the slides?", "No. Each PDF page is placed on its own slide as a picture, so the text cannot be edited in PowerPoint."), ...commonFaq("PDF", "PowerPoint")],
   },
   {
     slug: "pdf-to-pdfa",
@@ -293,11 +299,11 @@ export const converterPairs: ConverterPair[] = [
     toolHref: "/email-to-pdf",
     toolTitle: "Email to PDF Converter",
     useCases: [
-      "Preserve important email threads for legal discovery",
+      "Keep the wording of an important email as a PDF",
       "Attach purchase confirmations to expense reports",
-      "Archive newsletters in a searchable PDF binder",
+      "File the text of a newsletter as a PDF",
     ],
-    faqs: commonFaq("Email", "PDF"),
+    faqs: [limitFaq("Can I add an email file?", "No. You type or paste the sender, recipient, date, subject and message, and they are laid out as a PDF. Attachments and email files such as .eml are not read."), ...commonFaq("Email", "PDF")],
   },
 ];
 

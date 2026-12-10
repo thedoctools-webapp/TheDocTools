@@ -53,25 +53,23 @@ const ExcelToPdf = () => {
 
         jsonData.forEach((row, rowIndex) => {
           const cells = row as unknown[];
-          if (y > pageHeight - margin) {
+          doc.setFont("helvetica", rowIndex === 0 ? "bold" : "normal");
+          // Every cell is wrapped inside its column, never cut short; the row is as tall as its longest cell.
+          const wrapped = cells.map((cell) => doc.splitTextToSize(String(cell ?? ""), colWidth - 8) as string[]);
+          const lineCount = Math.max(1, ...wrapped.map((lines) => lines.length));
+          const rowHeight = lineCount * 10 + 4;
+          if (y + rowHeight > pageHeight - margin && y > margin + 14) {
             doc.addPage();
             y = margin + 14;
           }
-
           if (rowIndex === 0) {
             doc.setFillColor(240, 240, 240);
-            doc.rect(margin, y - 10, colCount * colWidth, 14, "F");
-            doc.setFont("helvetica", "bold");
-          } else {
-            doc.setFont("helvetica", "normal");
+            doc.rect(margin, y - 10, colCount * colWidth, rowHeight, "F");
           }
-
-          cells.forEach((cell, colIndex) => {
-            const cellText = String(cell ?? "").substring(0, 30);
-            doc.text(cellText, margin + colIndex * colWidth + 4, y);
+          wrapped.forEach((lines, colIndex) => {
+            lines.forEach((line, k) => doc.text(line, margin + colIndex * colWidth + 4, y + k * 10));
           });
-
-          y += 14;
+          y += rowHeight;
         });
       });
 

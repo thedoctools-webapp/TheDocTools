@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import DownloadResult from "@/components/DownloadResult";
+import { toast } from "sonner";
+import { wrapText } from "@/lib/wrapText";
 
 const EmailToPdf = () => {
   const [from, setFrom] = useState("");
@@ -17,30 +19,41 @@ const EmailToPdf = () => {
   const [result, setResult] = useState<Uint8Array | null>(null);
 
   const handleGenerate = async () => {
-    const doc = await PDFDocument.create();
-    const font = await doc.embedFont(StandardFonts.Helvetica);
-    const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-    const page = doc.addPage([595, 842]);
-    let y = 800;
-    const draw = (label: string, value: string) => {
-      page.drawText(`${label}: `, { x: 50, y, size: 10, font: bold, color: rgb(0.3, 0.3, 0.3) });
-      page.drawText(value, { x: 50 + bold.widthOfTextAtSize(`${label}: `, 10), y, size: 10, font, color: rgb(0.1, 0.1, 0.1) });
-      y -= 18;
-    };
-    draw("From", from);
-    draw("To", to);
-    draw("Date", date);
-    draw("Subject", subject);
-    y -= 10;
-    page.drawLine({ start: { x: 50, y }, end: { x: 545, y }, thickness: 0.5, color: rgb(0.8, 0.8, 0.8) });
-    y -= 20;
-    const lines = body.split("\n");
-    for (const line of lines) {
-      if (y < 50) { const np = doc.addPage([595, 842]); y = 800; }
-      page.drawText(line.substring(0, 80), { x: 50, y, size: 10, font, color: rgb(0.1, 0.1, 0.1) });
-      y -= 14;
+    try {
+      const doc = await PDFDocument.create();
+      const font = await doc.embedFont(StandardFonts.Helvetica);
+      const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+      const left = 50, right = 545, top = 800, bottom = 50;
+      let page = doc.addPage([595, 842]);
+      let y = top;
+      // Every line continues on a new page when the current one is full; nothing is drawn over or cut short.
+      const line = (text: string, x: number, f: typeof font, gap: number, color = rgb(0.1, 0.1, 0.1)) => {
+        if (y < bottom) { page = doc.addPage([595, 842]); y = top; }
+        if (text) page.drawText(text, { x, y, size: 10, font: f, color });
+        y -= gap;
+      };
+      const field = (label: string, value: string) => {
+        const head = `${label}: `, indent = left + bold.widthOfTextAtSize(head, 10);
+        const lines = wrapText(value, right - indent, (t) => font.widthOfTextAtSize(t, 10));
+        lines.forEach((text, i) => {
+          if (y < bottom) { page = doc.addPage([595, 842]); y = top; }
+          if (i === 0) page.drawText(head, { x: left, y, size: 10, font: bold, color: rgb(0.3, 0.3, 0.3) });
+          line(text, indent, font, i === lines.length - 1 ? 18 : 13);
+        });
+      };
+      field("From", from);
+      field("To", to);
+      field("Date", date);
+      field("Subject", subject);
+      y -= 10;
+      page.drawLine({ start: { x: left, y }, end: { x: right, y }, thickness: 0.5, color: rgb(0.8, 0.8, 0.8) });
+      y -= 20;
+      for (const text of wrapText(body, right - left, (t) => font.widthOfTextAtSize(t, 10))) line(text, left, font, 14);
+      setResult(await doc.save());
+    } catch {
+      // The built-in PDF font holds Western European letters only.
+      toast.error("This email contains letters or symbols the PDF font cannot draw, such as non-Latin scripts or emoji. Remove them and try again.");
     }
-    setResult(await doc.save());
   };
 
   return (

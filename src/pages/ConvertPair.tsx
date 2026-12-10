@@ -20,7 +20,7 @@ export default function ConvertPair() {
 
   const url = `${SITE_ORIGIN}/convert/${entry.slug}`;
   const title = `${entry.from} to ${entry.to} Converter | Free, Private, In-Browser | DocTools`;
-  const description = `Convert ${entry.from} to ${entry.to} online, free, and without uploads. Files never leave your device. Works on desktop, iOS, and Android.`;
+  const description = `Convert ${entry.from} to ${entry.to} online, free, and without uploads. Files never leave your device.`;
 
   const related = converterPairs
     .filter((p) => p.slug !== entry.slug && (p.from === entry.from || p.to === entry.to))
@@ -72,13 +72,23 @@ export default function ConvertPair() {
               Convert {entry.from} to {entry.to}, free and private
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Drop your {entry.from} files into the {entry.toolTitle} and get a clean {entry.to} in seconds.
+              {entry.via
+                ? `There is no single ${entry.from} to ${entry.to} tool yet. Use the ${entry.via.title} first, then add the result to the ${entry.toolTitle}. ${entry.via.note ?? ""}`
+                : `Add your ${entry.from} file to the ${entry.toolTitle} and download the ${entry.to} file.`}{" "}
               Every step runs inside your browser, so nothing is uploaded.{aliasBlurb}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild size="lg">
+              {entry.via && (
+                <Button asChild size="lg">
+                  <Link to={entry.via.href}>
+                    Step 1: {entry.via.title}
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              )}
+              <Button asChild size="lg" variant={entry.via ? "outline" : "default"}>
                 <Link to={entry.toolHref}>
-                  Open the {entry.toolTitle}
+                  {entry.via ? "Step 2: " : "Open the "}{entry.toolTitle}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -93,7 +103,7 @@ export default function ConvertPair() {
           <div className="grid gap-4 md:grid-cols-3">
             {[
               { icon: ShieldCheck, title: "Private by design", body: "Your files stay on your device. No uploads, no accounts." },
-              { icon: Zap, title: "Fast, in-browser", body: `The ${entry.from} to ${entry.to} conversion runs locally, so it starts the moment you drop a file.` },
+              { icon: Zap, title: "Runs in your browser", body: `The ${entry.from} to ${entry.to} conversion is done on your device, with nothing to install.` },
               { icon: Cloud, title: "No upload wait", body: "The work happens on your device, so a slow connection does not hold it up." },
             ].map((f) => (
               <Card key={f.title} className="border-border/60">

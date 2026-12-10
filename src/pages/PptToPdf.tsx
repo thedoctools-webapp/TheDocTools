@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { decodeHtmlEntities } from "@/tools/shared/htmlEntityCodec";
 import { Presentation } from "lucide-react";
 import { jsPDF } from "jspdf";
 import ToolPageShell from "@/components/ToolPageShell";
@@ -30,15 +31,18 @@ const PptToPdf = () => {
       setProgress(30);
 
       const slideTexts: string[] = [];
+      // Slides in their real order: slide2 before slide10.
+      const slideNumber = (name: string) => Number(name.match(/slide(\d+)\.xml$/)?.[1] ?? 0);
       const slideFiles = Object.keys(zip.files)
-        .filter((name) => name.match(/ppt\/slides\/slide\d+\.xml/))
-        .sort();
+        .filter((name) => /^ppt\/slides\/slide\d+\.xml$/.test(name))
+        .sort((x, z) => slideNumber(x) - slideNumber(z));
 
       for (const slideFile of slideFiles) {
         const xml = await zip.files[slideFile].async("string");
-        const textMatches = xml.match(/<a:t>([^<]*)<\/a:t>/g) || [];
-        const texts = textMatches.map((t) => t.replace(/<\/?a:t>/g, ""));
-        slideTexts.push(texts.join("\n"));
+        // One line per paragraph: the pieces of a sentence that differ only in formatting stay together.
+        const paragraphs = (xml.match(/<a:p[ >][\s\S]*?<\/a:p>/g) || []).map((p) =>
+          decodeHtmlEntities((p.match(/<a:t(?: [^>]*)?>[^<]*<\/a:t>/g) || []).map((t) => t.replace(/<\/?a:t[^>]*>/g, "")).join("")));
+        slideTexts.push(paragraphs.filter((t) => t.trim() !== "").join("\n"));
       }
 
       setProgress(60);
@@ -59,7 +63,14 @@ const PptToPdf = () => {
         const lines = doc.splitTextToSize(text || "(empty slide)", pageWidth - 80);
         let y = 60;
         for (const line of lines) {
-          if (y > pageHeight - 40) break;
+          // A slide with more text than one page holds continues on the next page.
+          if (y > pageHeight - 40) {
+            doc.addPage();
+            doc.setFontSize(8); doc.setTextColor(150);
+            doc.text(`Slide ${i + 1} (continued)`, 40, 30);
+            doc.setFontSize(14); doc.setTextColor(0);
+            y = 60;
+          }
           doc.text(line, 40, y);
           y += 20;
         }

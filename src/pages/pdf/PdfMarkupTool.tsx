@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { wrapText } from "@/lib/wrapText";
 import { Highlighter } from "lucide-react";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import ToolPageLayout from "@/components/ToolPageLayout";
@@ -33,12 +34,13 @@ const PdfMarkupTool = () => {
       const pi = Math.min(Math.max(0, parseInt(pageNum) - 1), doc.getPageCount() - 1);
       const page = doc.getPages()[pi];
       const { width } = page.getSize();
-      const lines = notes.split("\n");
+      // Notes are wrapped inside the box, never cut short.
+      const lines = wrapText(notes, 180, (t) => font.widthOfTextAtSize(t, 9));
       const boxH = lines.length * 14 + 30;
       // Yellow highlight box
       page.drawRectangle({ x: width - 220, y: 20, width: 200, height: boxH, color: rgb(1, 1, 0.7), borderColor: rgb(0.9, 0.8, 0), borderWidth: 1, opacity: 0.9 });
       lines.forEach((line, i) => {
-        page.drawText(line.substring(0, 30), { x: width - 210, y: 20 + boxH - 20 - i * 14, size: 9, font, color: rgb(0.2, 0.2, 0.2) });
+        if (line) page.drawText(line, { x: width - 210, y: 20 + boxH - 20 - i * 14, size: 9, font, color: rgb(0.2, 0.2, 0.2) });
       });
       setProgress(80);
       setResult(await doc.save());

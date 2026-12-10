@@ -1257,7 +1257,7 @@ export const TOOLS: Tool[] = [
     ],
     howTo: [
       { name: "Paste or upload JSON", text: "Provide the JSON payload." },
-      { name: "Preview the sheet", text: "Confirm rows and columns look right." },
+      { name: "Convert", text: "Press Convert to Excel." },
       { name: "Download the XLSX", text: "Save the Excel workbook." },
     ],
     updatedAt: "2026-07-09",

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Image } from "lucide-react";
 import mammoth from "mammoth";
+import { DocumentTooLong, renderDocumentToCanvas } from "@/lib/documentPicture";
 import { sanitizeDocumentHtml } from "@/lib/safeHtml";
 import ToolPageLayout from "@/components/ToolPageLayout";
 import FileUploadZone from "@/components/FileUploadZone";
@@ -30,42 +31,16 @@ const WordToPng = () => {
       const html = sanitizeDocumentHtml(rawHtml);
       setProgress(40);
 
-      const width = 800;
-      const canvas = document.createElement("canvas");
-      canvas.width = width * 2;
-      canvas.height = 1200 * 2;
-      const ctx = canvas.getContext("2d")!;
-      ctx.scale(2, 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, width, 1200);
-
-      // Render via SVG foreignObject
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="1200"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Arial,sans-serif;line-height:1.6;padding:40px;color:#000">${html.replace(/&/g, '&amp;')}</div></foreignObject></svg>`;
-      setProgress(60);
-
-      const img = new window.Image();
-      await new Promise<void>((resolve, reject) => {
-        img.onload = () => { ctx.drawImage(img, 0, 0); resolve(); };
-        img.onerror = () => {
-          // Fallback text render
-          ctx.font = "16px Arial";
-          ctx.fillStyle = "#000";
-          const div = document.createElement("div");
-          div.innerHTML = html;
-          const text = div.innerText || div.textContent || "";
-          text.split("\n").forEach((line, i) => ctx.fillText(line.substring(0, 80), 40, 60 + i * 24));
-          resolve();
-        };
-        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-      });
+      // One picture as tall as the document needs.
+      const canvas = await renderDocumentToCanvas(html);
       setProgress(80);
 
       const blob: Blob = await new Promise(r => canvas.toBlob(b => r(b!), "image/png"));
       setResultBlob(blob);
       setProgress(100);
       setStage("done");
-    } catch {
-      toast.error("Conversion failed");
+    } catch (e) {
+      toast.error(e instanceof DocumentTooLong ? e.message : "Conversion failed");
       setStage("upload");
     }
   };

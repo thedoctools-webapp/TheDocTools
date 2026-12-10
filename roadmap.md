@@ -76,7 +76,9 @@
 - [ ] HEIC to JPG and HEIC to PNG only work in Safari; rebuild with a HEIC reader so they work in every browser.
 - [ ] PDF to Word and Word to PDF carry over text only; rebuild to keep layout, or keep the honest wording.
 - [ ] Continue migrating the 85 catalog tools not yet on the shared registry (270 of 355 registered), validating each engine and downloaded output.
-- [ ] Rebuild Excel to PDF: it cuts every cell at 30 characters, uses a font without non-Latin letters and prints hidden sheets (dates and CSV codes such as 007 are already fixed).
+- [ ] Rebuild Excel to PDF, PPT to PDF, Word to PDF, HTML to PDF, Email to PDF and PDF Markup with an embedded font: the built-in PDF font cannot draw non-Latin letters or emoji (Email to PDF and PDF Markup say so; the jsPDF ones print wrong characters). Excel to PDF also prints hidden sheets.
+- [ ] Build direct WebP to PDF and HEIC to PDF (the landing pages now show an honest two-step route), and rebuild HEIC to JPG so it works outside Safari.
+- [ ] PDF to Excel still groups text by line only; rebuild it with column detection.
 - [ ] Move JSON to Excel onto the shared tool screen once that screen can take pasted text and save a workbook.
 - [ ] Replace the general "Who it is for" paragraphs in `src/seo/toolContent.ts` with tool-specific uses or remove them.
 
