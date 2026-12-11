@@ -39,6 +39,8 @@ export async function runPageSubset(input: FileInput[], job: PageSubsetJob, ctx:
     ctx.onProgress(40, "Copying pages");
     const out = await PDFDocument.create();
     (await out.copyPages(src, keep)).forEach((p) => out.addPage(p));
+    // A link on a kept page must not carry the page it points at into the result.
+    (await import("./pruneUnused")).dropStrayPages(await import("pdf-lib"), out);
     throwIfAborted(ctx.signal);
     ctx.onProgress(80, "Saving PDF");
     const data = await out.save();

@@ -29,6 +29,7 @@ export async function run(input: FileInput[], o: OrganizeOptions, ctx: EngineCon
     ctx.onProgress(40, "Arranging pages");
     const out = await PDFDocument.create();
     (await out.copyPages(src, order)).forEach((p) => out.addPage(p));
+    (await import("../shared/pruneUnused")).dropStrayPages(await import("pdf-lib"), out);
     throwIfAborted(ctx.signal);
     ctx.onProgress(80, "Saving PDF");
     const data = await out.save();

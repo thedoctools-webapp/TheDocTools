@@ -109,7 +109,9 @@ export async function run(input: FileInput[], options: BlankPageOptions, ctx: En
       ctx.logger.warn("pdf-blank-page-remover pdf-lib load failed", e);
       return { ok: false, error: { code: "invalid_input", message: `"${file.name}" has editing limits. Remove them with Remove PDF Restrictions first, then try again.` } };
     }
-    for (const p of [...blank].reverse()) out.removePage(p - 1);
+    // A page judged blank can still hold a page number or white shapes: it leaves the file, not only the page list.
+    const { removePagesFully } = await import("../shared/pruneUnused");
+    removePagesFully(await import("pdf-lib"), out, blank.map((p) => p - 1));
     throwIfAborted(ctx.signal);
     const data = await out.save();
     ctx.onProgress(100, "Done");

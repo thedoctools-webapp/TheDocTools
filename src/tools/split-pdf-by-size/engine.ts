@@ -77,6 +77,7 @@ export async function run(input: FileInput[], o: SplitBySizeOptions, ctx: Engine
       const out = await PDFDocument.create();
       const idx = Array.from({ length: e - s + 1 }, (_, i) => s + i);
       (await out.copyPages(src, idx)).forEach((p) => out.addPage(p));
+      (await import("../shared/pruneUnused")).dropStrayPages(await import("pdf-lib"), out);
       const data = await out.save({ useObjectStreams: true });
       cache.clear(); // keep only the latest, memory stays flat on phones
       cache.set(key, data);

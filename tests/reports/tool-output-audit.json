@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T19:18:28.282Z",
+  "generatedAt": "2026-12-11T19:24:38.556Z",
   "viewport": "mixed",
   "total": 388,
   "passed": 388,
@@ -1816,7 +1816,7 @@
       "slug": "pdf-blank-page-remover",
       "status": "pass",
       "detail": "1 pages",
-      "file": "no-blanks_sample-blank.pdf (976B)",
+      "file": "no-blanks_sample-blank.pdf (961B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -1824,7 +1824,7 @@
       "slug": "pdf-blank-page-remover",
       "status": "pass",
       "detail": "1 pages",
-      "file": "no-blanks_sample-blank.pdf (976B)",
+      "file": "no-blanks_sample-blank.pdf (961B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2216,7 +2216,7 @@
       "slug": "remove-pages",
       "status": "pass",
       "detail": "2 pages left",
-      "file": "trimmed_sample.pdf (1247B)",
+      "file": "trimmed_sample.pdf (1246B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -2224,7 +2224,7 @@
       "slug": "remove-pages",
       "status": "pass",
       "detail": "2 pages left",
-      "file": "trimmed_sample.pdf (1246B)",
+      "file": "trimmed_sample.pdf (1247B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2472,7 +2472,7 @@
       "slug": "split-pdf",
       "status": "pass",
       "detail": "zip of 3 PDFs",
-      "file": "split-pdf.zip (3161B)",
+      "file": "split-pdf.zip (3162B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -2480,7 +2480,7 @@
       "slug": "split-pdf",
       "status": "pass",
       "detail": "zip of 3 PDFs",
-      "file": "split-pdf.zip (3161B)",
+      "file": "split-pdf.zip (3162B)",
       "errors": [],
       "viewport": "mobile"
     },

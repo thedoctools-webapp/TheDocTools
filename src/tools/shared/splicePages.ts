@@ -35,7 +35,11 @@ export async function runSplice(
     }
     throwIfAborted(ctx.signal);
     ctx.onProgress(45, "Placing pages");
-    for (let i = 0; i < p.remove; i++) doc.removePage(p.at);
+    if (p.remove > 0) {
+      // The replaced pages must leave the file, not only its page list.
+      const { removePagesFully } = await import("./pruneUnused");
+      removePagesFully(await import("pdf-lib"), doc, Array.from({ length: Math.min(p.remove, total - p.at) }, (_, i) => p.at + i));
+    }
     const pages = await doc.copyPages(src, src.getPageIndices());
     pages.forEach((pg, i) => doc.insertPage(p.at + i, pg));
     throwIfAborted(ctx.signal);

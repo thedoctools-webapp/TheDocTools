@@ -84,6 +84,7 @@ export async function run(input: FileInput[], options: SplitOptions, ctx: Engine
       const doc = await PDFDocument.create();
       const pages = await doc.copyPages(src, p.groups[g]);
       pages.forEach((pg) => doc.addPage(pg));
+      (await import("../shared/pruneUnused")).dropStrayPages(await import("pdf-lib"), doc);
       files.push({ name: p.names[g], data: await doc.save() });
       ctx.onProgress(5 + Math.round(((g + 1) / p.groups.length) * 90), `Making file ${g + 1} of ${p.groups.length}`);
     }
