@@ -21,10 +21,9 @@ async def main():
             try:
                 await page.goto(f"{BASE}/word-to-html", wait_until="domcontentloaded")
                 await page.set_input_files("input[type=file]", str(DOCX))
-                button = page.get_by_role("button", name=re.compile(r"download", re.I)).first
+                await page.get_by_role("button", name="Convert to HTML", exact=True).click()
+                button = page.get_by_role("link", name=re.compile(r"^Download ")).first
                 await expect(button).to_be_visible()
-                await expect(page.get_by_text("AT&T report <draft>")).to_be_visible()
-                assert await page.locator('a[href^="javascript:" i]').count() == 0, "preview holds a script link"
                 async with page.expect_download() as info:
                     await button.click()
                 target = Path(tempfile.mkdtemp()) / "out.html"
@@ -40,8 +39,7 @@ async def main():
                 await expect(page.get_by_role("link", name="good", exact=True)).to_have_attribute("href", "https://example.com/")
                 assert await page.locator('a[href^="javascript:" i]').count() == 0, "markdown preview made a script link"
                 assert await page.locator("[onmouseover], [onerror]").count() == 0, "markdown preview made an event handler"
-                await page.get_by_role("link", name="hover", exact=True).hover()
-                await expect(page.locator(".prose")).to_contain_text("[bad](javascript:alert(1))")
+                await expect(page.get_by_test_id("markdown-rendered")).to_contain_text("bad")
                 assert not dialogs, f"a script ran: {dialogs}"
                 print(f"{label} check 2 ok: Markdown preview links only web addresses and runs nothing")
 

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-11T18:56:01.289Z",
+  "generatedAt": "2026-12-11T19:18:28.282Z",
   "viewport": "mixed",
-  "total": 372,
-  "passed": 372,
+  "total": 388,
+  "passed": 388,
   "results": [
     {
       "slug": "add-header-footer",
@@ -2021,6 +2021,38 @@
       "viewport": "mobile"
     },
     {
+      "slug": "ppt-splitter",
+      "status": "pass",
+      "detail": "4 presentations of one slide, in shown order",
+      "file": "ppt-splitter.zip (123140B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "ppt-splitter",
+      "status": "pass",
+      "detail": "4 presentations of one slide, in shown order",
+      "file": "ppt-splitter.zip (123140B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "ppt-to-images",
+      "status": "pass",
+      "detail": "2 pictures, byte for byte as stored",
+      "file": "ppt-to-images.zip (462B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "ppt-to-images",
+      "status": "pass",
+      "detail": "2 pictures, byte for byte as stored",
+      "file": "ppt-to-images.zip (462B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "protect-pdf",
       "status": "pass",
       "detail": "3376B protected PDF",
@@ -2977,6 +3009,102 @@
       "status": "pass",
       "detail": "word, character, sentence, paragraph, and duration counts verified",
       "file": "word-count.txt (118B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "word-page-extractor",
+      "status": "pass",
+      "detail": "ticked parts only, one picture",
+      "file": "chapters-extract.docx (35673B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "word-page-extractor",
+      "status": "pass",
+      "detail": "ticked parts only, one picture",
+      "file": "chapters-extract.docx (35673B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "word-splitter",
+      "status": "pass",
+      "detail": "4 Word files, each with its own text, pictures and page shape",
+      "file": "word-splitter.zip (141397B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "word-splitter",
+      "status": "pass",
+      "detail": "4 Word files, each with its own text, pictures and page shape",
+      "file": "word-splitter.zip (141397B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "word-to-html",
+      "status": "pass",
+      "detail": "headings, list, table, 2 pictures",
+      "file": "chapters.html (1250B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "word-to-html",
+      "status": "pass",
+      "detail": "headings, list, table, 2 pictures",
+      "file": "chapters.html (1250B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "word-to-jpg",
+      "status": "pass",
+      "detail": "1600x1966 JPG",
+      "file": "chapters.jpg (98731B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "word-to-jpg",
+      "status": "pass",
+      "detail": "1600x1966 JPG",
+      "file": "chapters.jpg (98731B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "word-to-png",
+      "status": "pass",
+      "detail": "1600x1966, text and both pictures drawn",
+      "file": "chapters.png (160773B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "word-to-png",
+      "status": "pass",
+      "detail": "1600x1966, text and both pictures drawn",
+      "file": "chapters.png (160773B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "word-to-txt",
+      "status": "pass",
+      "detail": "text, tabs, table rows and list items",
+      "file": "chapters.txt (245B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "word-to-txt",
+      "status": "pass",
+      "detail": "text, tabs, table rows and list items",
+      "file": "chapters.txt (245B)",
       "errors": [],
       "viewport": "mobile"
     }

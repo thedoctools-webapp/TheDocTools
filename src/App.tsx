@@ -126,19 +126,11 @@ const AddTextToPhoto = lazy(() => import("./pages/AddTextToPhoto"));
 const PhotoCollage = lazy(() => import("./pages/PhotoCollage"));
 const InstagramStoryMaker = lazy(() => import("./pages/InstagramStoryMaker"));
 // Word Tools
-const WordToHtml = lazy(() => import("./pages/WordToHtml"));
-const WordToTxt = lazy(() => import("./pages/WordToTxt"));
-const WordToJpg = lazy(() => import("./pages/WordToJpg"));
-const WordToPng = lazy(() => import("./pages/WordToPng"));
-const WordSplitter = lazy(() => import("./pages/WordSplitter"));
-const WordPageExtractor = lazy(() => import("./pages/WordPageExtractor"));
 // Excel Tools
 // Text Tools
 const TextToSpeech = lazy(() => import("./pages/TextToSpeech"));
 const SpeechToText = lazy(() => import("./pages/SpeechToText"));
 // PowerPoint Tools
-const PptToImages = lazy(() => import("./pages/PptToImages"));
-const PptSplitter = lazy(() => import("./pages/PptSplitter"));
 
 // Image Conversion Tools
 const HeicToJpg = lazy(() => import("./pages/HeicToJpg"));
@@ -433,19 +425,11 @@ const App = () => (
               <Route path="/photo-collage" element={<PhotoCollage />} />
               <Route path="/instagram-story-maker" element={<InstagramStoryMaker />} />
               {/* Word Tools */}
-              <Route path="/word-to-html" element={<WordToHtml />} />
-              <Route path="/word-to-txt" element={<WordToTxt />} />
-              <Route path="/word-to-jpg" element={<WordToJpg />} />
-              <Route path="/word-to-png" element={<WordToPng />} />
-              <Route path="/word-splitter" element={<WordSplitter />} />
-              <Route path="/word-page-extractor" element={<WordPageExtractor />} />
               {/* Excel Tools */}
               {/* Text Tools */}
               <Route path="/text-to-speech" element={<TextToSpeech />} />
               <Route path="/speech-to-text" element={<SpeechToText />} />
               {/* PowerPoint Tools */}
-              <Route path="/ppt-to-images" element={<PptToImages />} />
-              <Route path="/ppt-splitter" element={<PptSplitter />} />
               {/* Image Conversion */}
               <Route path="/heic-to-jpg" element={<HeicToJpg />} />
               <Route path="/heic-to-png" element={<HeicToPng />} />

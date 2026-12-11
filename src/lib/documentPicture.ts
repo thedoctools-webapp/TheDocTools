@@ -14,16 +14,33 @@ function toXhtml(html: string): string {
   return Array.from(doc.body.childNodes, (n) => s.serializeToString(n)).join("");
 }
 
+const CONTENT_STYLE = "img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}";
+
+/**
+ * Lays the HTML out in an empty frame of its own and returns its height and text. The app's own style sheet
+ * removes heading and paragraph spacing, so measuring inside the app page gave a height far smaller than the
+ * drawn document needs and the picture was cut off. The frame runs no scripts.
+ */
+async function measure(html: string, width: number): Promise<{ height: number; plain: string }> {
+  const frame = document.createElement("iframe");
+  frame.setAttribute("aria-hidden", "true");
+  frame.setAttribute("sandbox", "allow-same-origin");
+  frame.tabIndex = -1;
+  frame.style.cssText = `position:fixed;left:-99999px;top:0;width:${width}px;height:10px;border:0;visibility:hidden;`;
+  const loaded = new Promise<void>((resolve) => { frame.onload = () => resolve(); });
+  frame.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CONTENT_STYLE}</style></head><body style="margin:0"><div id="doc" style="${STYLE}width:${width}px">${html}</div></body></html>`;
+  document.body.appendChild(frame);
+  try {
+    await loaded;
+    const box = frame.contentDocument?.getElementById("doc");
+    if (!box) throw new Error("The document could not be measured in this browser.");
+    await Promise.all(Array.from(box.querySelectorAll("img"), (img) => img.decode().catch(() => undefined)));
+    return { height: Math.max(Math.ceil(box.getBoundingClientRect().height), 200), plain: box.innerText || box.textContent || "" };
+  } finally { frame.remove(); }
+}
+
 export async function renderDocumentToCanvas(html: string, width = 800): Promise<HTMLCanvasElement> {
-  const probe = document.createElement("div");
-  probe.setAttribute("aria-hidden", "true");
-  probe.style.cssText = `${STYLE}position:fixed;left:-99999px;top:0;width:${width}px;`;
-  probe.innerHTML = `<style>img{max-width:100%}</style>${html}`;
-  document.body.appendChild(probe);
-  await Promise.all(Array.from(probe.querySelectorAll("img"), (img) => img.decode().catch(() => undefined)));
-  const height = Math.max(Math.ceil(probe.scrollHeight), 200);
-  const plain = probe.innerText || probe.textContent || "";
-  probe.remove();
+  const { height, plain } = await measure(html, width);
   if (height > MAX_CANVAS) throw new DocumentTooLong("This document is too long to fit in one picture. Split it into parts with Word Splitter first.");
   const scale = height * 2 <= MAX_CANVAS ? 2 : 1;
   const canvas = document.createElement("canvas");
@@ -32,7 +49,7 @@ export async function renderDocumentToCanvas(html: string, width = 800): Promise
   if (!ctx) throw new Error("This browser could not make a picture this large.");
   ctx.scale(scale, scale);
   ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, width, height);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="${STYLE}width:${width}px"><style>img{max-width:100%}</style>${toXhtml(html)}</div></foreignObject></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="${STYLE}width:${width}px"><style>${CONTENT_STYLE}</style>${toXhtml(html)}</div></foreignObject></svg>`;
   const drawn = await new Promise<boolean>((resolve) => {
     const img = new window.Image();
     img.onload = () => { ctx.drawImage(img, 0, 0, width, height); resolve(true); };

@@ -10,10 +10,9 @@ import { savingText, sizeText } from "./compressPicture";
 import { sniffWorkbook } from "./workbook";
 
 export interface OfficeCompressOptions { quality: number; maxSide: number }
-export interface OfficeKind { label: string; main: string; media: string; ending: string; mime: string; old: string }
+import { POWERPOINT, WORD, type OfficeKind } from "./officeParts";
+export { POWERPOINT, WORD, type OfficeKind };
 
-export const WORD: OfficeKind = { label: "Word document", main: "word/document.xml", media: "word/media/", ending: "docx", mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", old: ".doc" };
-export const POWERPOINT: OfficeKind = { label: "PowerPoint presentation", main: "ppt/presentation.xml", media: "ppt/media/", ending: "pptx", mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation", old: ".ppt" };
 const OTHERS: [string, string][] = [["word/document.xml", "a Word document"], ["ppt/presentation.xml", "a PowerPoint presentation"], ["xl/workbook.xml", "an Excel workbook"]];
 
 export async function runOfficeCompress(input: FileInput[], options: OfficeCompressOptions, ctx: EngineContext, kind: OfficeKind, codec?: PixelCodec): Promise<EngineResult> {

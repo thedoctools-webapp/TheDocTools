@@ -26,19 +26,15 @@ const PptToPdf = () => {
     setProgress(10);
 
     const out = await run(async () => {
-      const JSZip = (await import("jszip")).default;
-      const zip = await JSZip.loadAsync(await f.arrayBuffer());
+      const { POWERPOINT, openOffice, partText } = await import("@/tools/shared/officeParts");
+      const { readSlides } = await import("@/tools/shared/slideDeck");
+      const pkg = await openOffice({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) }, POWERPOINT);
       setProgress(30);
 
       const slideTexts: string[] = [];
-      // Slides in their real order: slide2 before slide10.
-      const slideNumber = (name: string) => Number(name.match(/slide(\d+)\.xml$/)?.[1] ?? 0);
-      const slideFiles = Object.keys(zip.files)
-        .filter((name) => /^ppt\/slides\/slide\d+\.xml$/.test(name))
-        .sort((x, z) => slideNumber(x) - slideNumber(z));
-
-      for (const slideFile of slideFiles) {
-        const xml = await zip.files[slideFile].async("string");
+      // Slides in the order the presentation shows them, which is not the order of their file numbers once slides were moved.
+      for (const slide of readSlides(pkg)) {
+        const xml = partText(pkg, slide.part) ?? "";
         // One line per paragraph: the pieces of a sentence that differ only in formatting stay together.
         const paragraphs = (xml.match(/<a:p[ >][\s\S]*?<\/a:p>/g) || []).map((p) =>
           decodeHtmlEntities((p.match(/<a:t(?: [^>]*)?>[^<]*<\/a:t>/g) || []).map((t) => t.replace(/<\/?a:t[^>]*>/g, "")).join("")));

@@ -196,12 +196,12 @@ export const categories: ToolCategory[] = [
   {
     label: "Word Tools",
     tools: [
-      { title: "Word to HTML", description: "Convert DOCX documents to clean HTML", icon: Code, colorClass: "bg-role-data", href: "/word-to-html", tags: ["word", "docx", "html", "convert"] },
-      { title: "Word to TXT", description: "Extract plain text from Word documents", icon: FileText, colorClass: "bg-role-data", href: "/word-to-txt", tags: ["word", "docx", "text", "extract", "convert"] },
-      { title: "Word to JPG", description: "Convert DOCX pages to JPG images", icon: Image, colorClass: "bg-role-data", href: "/word-to-jpg", tags: ["word", "docx", "jpg", "image", "convert"], isNew: true },
-      { title: "Word to PNG", description: "Convert DOCX pages to PNG images", icon: Image, colorClass: "bg-role-data", href: "/word-to-png", tags: ["word", "docx", "png", "image", "convert"], isNew: true },
-      { title: "Word Splitter", description: "Split Word documents by headings", icon: Scissors, colorClass: "bg-role-data", href: "/word-splitter", tags: ["word", "split", "sections", "headings"], isNew: true },
-      { title: "Word Page Extractor", description: "Extract specific sections from DOCX", icon: FileOutput, colorClass: "bg-role-data", href: "/word-page-extractor", tags: ["word", "extract", "sections", "pages"], isNew: true },
+      { title: "Word to HTML", description: "Turn a Word document into HTML with its headings, lists, tables, links and pictures", icon: Code, colorClass: "bg-role-data", href: "/word-to-html", tags: ["word", "docx", "html", "convert", "web page"] },
+      { title: "Word to TXT", description: "Save the text of a Word document as a plain .txt file, with table rows and list items kept readable", icon: FileText, colorClass: "bg-role-data", href: "/word-to-txt", tags: ["word", "docx", "text", "txt", "extract", "convert"] },
+      { title: "Word to JPG", description: "Draw the content of a Word document as one tall JPG picture", icon: Image, colorClass: "bg-role-data", href: "/word-to-jpg", tags: ["word", "docx", "jpg", "jpeg", "image", "picture"], isNew: true },
+      { title: "Word to PNG", description: "Draw the content of a Word document as one tall PNG picture", icon: Image, colorClass: "bg-role-data", href: "/word-to-png", tags: ["word", "docx", "png", "image", "picture", "convert"], isNew: true },
+      { title: "Word Splitter", description: "Split a Word document into separate Word files at its headings or manual page breaks", icon: Scissors, colorClass: "bg-role-data", href: "/word-splitter", tags: ["word", "docx", "split", "sections", "headings", "chapters"], isNew: true },
+      { title: "Word Page Extractor", description: "Keep chosen parts of a Word document, divided at headings or manual page breaks, as a new Word file", icon: FileOutput, colorClass: "bg-role-data", href: "/word-page-extractor", tags: ["word", "docx", "extract", "sections", "pages", "chapters"], isNew: true },
       { title: "Word Compressor", description: "Make a Word file smaller by repacking the pictures inside it, leaving text and layout alone", icon: Minimize2, colorClass: "bg-role-data", href: "/word-compressor", tags: ["word", "compress", "reduce", "size"], isNew: true },
     ],
   },
@@ -230,8 +230,8 @@ export const categories: ToolCategory[] = [
   {
     label: "PowerPoint Tools",
     tools: [
-      { title: "PPT to Images", description: "Extract images from PowerPoint presentations", icon: Image, colorClass: "bg-role-data", href: "/ppt-to-images", tags: ["ppt", "pptx", "images", "extract", "convert"], isNew: true },
-      { title: "PPT Splitter", description: "Split presentations into individual slides", icon: Scissors, colorClass: "bg-role-data", href: "/ppt-splitter", tags: ["ppt", "split", "slides", "separate"], isNew: true },
+      { title: "PPT to Images", description: "Save the pictures stored inside a PowerPoint presentation, named by the slide that shows them", icon: Image, colorClass: "bg-role-data", href: "/ppt-to-images", tags: ["powerpoint", "ppt", "pptx", "images", "pictures", "extract"], isNew: true },
+      { title: "PPT Splitter", description: "Split a PowerPoint presentation into separate presentations, one per slide or per slide range", icon: Scissors, colorClass: "bg-role-data", href: "/ppt-splitter", tags: ["powerpoint", "ppt", "pptx", "split", "slides", "separate"], isNew: true },
       { title: "PPT Compressor", description: "Make a PowerPoint file smaller by repacking the pictures inside it, leaving text and layout alone", icon: Minimize2, colorClass: "bg-role-data", href: "/ppt-compressor", tags: ["ppt", "compress", "reduce", "size"], isNew: true },
     ],
   },

@@ -281,6 +281,14 @@ import imageMetadataViewer from "./image-metadata-viewer/tool.config";
 import removeImageMetadata from "./remove-image-metadata/tool.config";
 import imageColorPalette from "./image-color-palette/tool.config";
 import wordCompressor from "./word-compressor/tool.config";
+import wordToHtml from "./word-to-html/tool.config";
+import wordToTxt from "./word-to-txt/tool.config";
+import wordToJpg from "./word-to-jpg/tool.config";
+import wordToPng from "./word-to-png/tool.config";
+import wordSplitter from "./word-splitter/tool.config";
+import wordPageExtractor from "./word-page-extractor/tool.config";
+import pptSplitter from "./ppt-splitter/tool.config";
+import pptToImages from "./ppt-to-images/tool.config";
 import pptCompressor from "./ppt-compressor/tool.config";
 import bulkPdfCompression from "./bulk-pdf-compression/tool.config";
 import markdownToHtml from "./markdown-to-html/tool.config";
@@ -608,6 +616,14 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: removeImageMetadata, load: () => import("./remove-image-metadata/Tool") },
   { config: imageColorPalette, load: () => import("./image-color-palette/Tool") },
   { config: wordCompressor, load: () => import("./word-compressor/Tool") },
+  { config: wordToHtml, load: () => import("./word-to-html/Tool") },
+  { config: wordToTxt, load: () => import("./word-to-txt/Tool") },
+  { config: wordToJpg, load: () => import("./word-to-jpg/Tool") },
+  { config: wordToPng, load: () => import("./word-to-png/Tool") },
+  { config: wordSplitter, load: () => import("./word-splitter/Tool") },
+  { config: wordPageExtractor, load: () => import("./word-page-extractor/Tool") },
+  { config: pptSplitter, load: () => import("./ppt-splitter/Tool") },
+  { config: pptToImages, load: () => import("./ppt-to-images/Tool") },
   { config: pptCompressor, load: () => import("./ppt-compressor/Tool") },
   { config: bulkPdfCompression, load: () => import("./bulk-pdf-compression/Tool") },
   { config: markdownToHtml, load: () => import("./markdown-to-html/Tool") },
