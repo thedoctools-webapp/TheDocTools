@@ -28,13 +28,15 @@ interface TextToolShellProps<O extends object> {
   onResult?: (output: string, options: O) => void;
   copyLabel?: (options: O) => string;
   downloadLabel?: string;
+  /** The saved file's name when it depends on the settings; otherwise the config's name is used. */
+  fileName?: (options: O) => string;
   history?: string[];
   onCopy?: (output: string, options: O) => void;
   specs?: ToolSpecs;
   showHistory?: (options: O) => boolean;
 }
 
-export default function TextToolShell<O extends object>({ config, icon, colorClass, loadEngine, defaultOptions, actionLabel, safetyNotice, safetyNoticeTone = "caution", renderCustomInput, renderInputFeedback, renderOptions, renderResult, onResult, copyLabel, downloadLabel, history = [], onCopy, specs, showHistory }: TextToolShellProps<O>) {
+export default function TextToolShell<O extends object>({ config, icon, colorClass, loadEngine, defaultOptions, actionLabel, safetyNotice, safetyNoticeTone = "caution", renderCustomInput, renderInputFeedback, renderOptions, renderResult, onResult, copyLabel, downloadLabel, fileName, history = [], onCopy, specs, showHistory }: TextToolShellProps<O>) {
   const [input, setInput] = useState("");
   const [options, setOptions] = useState<O>((defaultOptions ?? {}) as O);
   const [output, setOutput] = useState("");
@@ -96,7 +98,7 @@ export default function TextToolShell<O extends object>({ config, icon, colorCla
     const url = URL.createObjectURL(new Blob([output], { type: config.output.mime }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = config.output.fileName;
+    anchor.download = fileName?.(options) ?? config.output.fileName;
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };

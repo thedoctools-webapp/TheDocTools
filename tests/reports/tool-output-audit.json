@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-11T18:18:45.399Z",
+  "generatedAt": "2026-12-11T18:44:14.891Z",
   "viewport": "mixed",
-  "total": 350,
-  "passed": 350,
+  "total": 371,
+  "passed": 371,
   "results": [
     {
       "slug": "add-header-footer",
@@ -293,6 +293,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "color-blindness-simulator",
+      "status": "pass",
+      "detail": "four colours match the published model",
+      "file": "quad-deuteranopia.png (133B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "color-blindness-simulator",
+      "status": "pass",
+      "detail": "four colours match the published model",
+      "file": "quad-deuteranopia.png (133B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "color-code-converter",
       "status": "pass",
       "detail": "all forms verified",
@@ -741,6 +757,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "favicon-preview",
+      "status": "pass",
+      "detail": "type, size and shape reported",
+      "file": "favicon-check.csv (353B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "favicon-preview",
+      "status": "pass",
+      "detail": "type, size and shape reported",
+      "file": "favicon-check.csv (353B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "file-integrity-checker",
       "status": "pass",
       "detail": "four checksums equal Node's, match verdict given",
@@ -753,6 +785,22 @@
       "status": "pass",
       "detail": "four checksums equal Node's, match verdict given",
       "file": "checksums.csv (382B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "find-and-replace",
+      "status": "pass",
+      "detail": "search and replacement taken literally",
+      "file": "replaced.txt (10B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "find-and-replace",
+      "status": "pass",
+      "detail": "search and replacement taken literally",
+      "file": "replaced.txt (10B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -785,6 +833,22 @@
       "status": "pass",
       "detail": "container plus the one changed item",
       "file": "flexbox.css (194B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "font-pairing-visualizer",
+      "status": "pass",
+      "detail": "font link answers with both fonts",
+      "file": "fonts.css (369B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "font-pairing-visualizer",
+      "status": "pass",
+      "detail": "font link answers with both fonts",
+      "file": "fonts.css (369B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1349,6 +1413,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "image-watermark-previewer",
+      "status": "pass",
+      "detail": "419 text pixels, 2269 untouched",
+      "file": "sample-watermarked.png (1519B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "image-watermark-previewer",
+      "status": "pass",
+      "detail": "419 text pixels, 2269 untouched",
+      "file": "sample-watermarked.png (1519B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "ip-address-inspector",
       "status": "pass",
       "detail": "network range verified",
@@ -1445,18 +1525,42 @@
       "viewport": "mobile"
     },
     {
+      "slug": "json-formatter",
+      "status": "pass",
+      "detail": "long ID and 1.50 kept exactly",
+      "file": "formatted.json (94B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "json-formatter",
+      "status": "pass",
+      "detail": "long ID and 1.50 kept exactly",
+      "file": "formatted.json (94B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "json-to-excel",
       "status": "pass",
       "detail": "20-digit id kept as text, ordinary numbers numeric",
-      "file": "converted.xlsx (16078B)",
+      "file": "big-numbers.xlsx (8650B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "json-to-excel",
       "status": "pass",
-      "detail": "20-digit id kept as text, ordinary numbers numeric",
-      "file": "converted.xlsx (16078B)",
+      "detail": "long ID kept as text, numbers typed",
+      "file": "big-numbers.xlsx (8650B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "json-to-excel",
+      "status": "pass",
+      "detail": "long ID kept as text, numbers typed",
+      "file": "big-numbers.xlsx (8650B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1973,6 +2077,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "regex-tester",
+      "status": "pass",
+      "detail": "matches, positions and groups listed",
+      "file": "regex-result.txt (167B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "regex-tester",
+      "status": "pass",
+      "detail": "matches, positions and groups listed",
+      "file": "regex-result.txt (167B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "remove-background-pdf",
       "status": "pass",
       "detail": "3 pages flattened; no source text is searchable",
@@ -2373,6 +2493,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "svg-path-editor",
+      "status": "pass",
+      "detail": "path and parsed colour written",
+      "file": "path.svg (169B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "svg-path-editor",
+      "status": "pass",
+      "detail": "path and parsed colour written",
+      "file": "path.svg (169B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "svg-pattern-generator",
       "status": "pass",
       "detail": "grid pattern verified",
@@ -2389,6 +2525,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "svg-polygon-generator",
+      "status": "pass",
+      "detail": "triangle clip-path",
+      "file": "polygon-clip-path.css (47B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "svg-polygon-generator",
+      "status": "pass",
+      "detail": "triangle clip-path",
+      "file": "polygon-clip-path.css (47B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "svg-to-jpg",
       "status": "pass",
       "detail": "jpg",
@@ -2399,7 +2551,15 @@
     {
       "slug": "svg-to-jpg",
       "status": "pass",
-      "detail": "jpg",
+      "detail": "jpg 64x48",
+      "file": "sample.jpg (1126B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "svg-to-jpg",
+      "status": "pass",
+      "detail": "jpg 64x48",
       "file": "sample.jpg (1126B)",
       "errors": [],
       "viewport": "mobile"
@@ -2415,8 +2575,16 @@
     {
       "slug": "svg-to-png",
       "status": "pass",
-      "detail": "png",
-      "file": "sample.png (797B)",
+      "detail": "128x96, drawn sharp at twice the size",
+      "file": "sample.png (1707B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "svg-to-png",
+      "status": "pass",
+      "detail": "128x96, drawn sharp at twice the size",
+      "file": "sample.png (1707B)",
       "errors": [],
       "viewport": "mobile"
     },

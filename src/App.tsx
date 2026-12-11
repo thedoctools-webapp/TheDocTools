@@ -133,7 +133,6 @@ const WordToPng = lazy(() => import("./pages/WordToPng"));
 const WordSplitter = lazy(() => import("./pages/WordSplitter"));
 const WordPageExtractor = lazy(() => import("./pages/WordPageExtractor"));
 // Excel Tools
-const JsonToExcel = lazy(() => import("./pages/JsonToExcel"));
 // Text Tools
 const TextToSpeech = lazy(() => import("./pages/TextToSpeech"));
 const SpeechToText = lazy(() => import("./pages/SpeechToText"));
@@ -144,25 +143,18 @@ const PptSplitter = lazy(() => import("./pages/PptSplitter"));
 // Image Conversion Tools
 const HeicToJpg = lazy(() => import("./pages/HeicToJpg"));
 const HeicToPng = lazy(() => import("./pages/HeicToPng"));
-const SvgToPng = lazy(() => import("./pages/SvgToPng"));
-const SvgToJpg = lazy(() => import("./pages/SvgToJpg"));
 
 // Image Editing Tools
 const ImageCropper = lazy(() => import("./pages/ImageCropper"));
 // Image Optimization Tools
 // Image Utility Tools
 // Developer Tools
-const JsonFormatter = lazy(() => import("./pages/developer/JsonFormatter"));
-const RegexTester = lazy(() => import("./pages/developer/RegexTester"));
 // New Developer Tools
 // Image Effects
-const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkPreviewer"));
 // CSV & Data Tools
 // Text Conversion
 // Security Tools
 // Design Tools
-const SvgPathEditor = lazy(() => import("./pages/design/SvgPathEditor"));
-const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // PDF Viewer Tools
 // New PDF Tools (47-tool expansion)
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
@@ -170,9 +162,6 @@ const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
 const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Playground (Category 1: CSS & Design)
-const ColorBlindnessSimulator = lazy(() => import("./pages/playground/ColorBlindnessSimulator"));
-const FontPairingVisualizer = lazy(() => import("./pages/playground/FontPairingVisualizer"));
-const SvgPolygonGenerator = lazy(() => import("./pages/playground/SvgPolygonGenerator"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 
@@ -321,7 +310,6 @@ const PublicStatusPage = lazy(() => import("./pages/StatusPage"));
 
 // Advanced Developer (Category 2)
 // Advanced Text & Content (Category 3)
-const FindAndReplace = lazy(() => import("./pages/text/FindAndReplace"));
 
 // Marketing pages
 const About = lazy(() => import("./pages/marketing/About"));
@@ -452,7 +440,6 @@ const App = () => (
               <Route path="/word-splitter" element={<WordSplitter />} />
               <Route path="/word-page-extractor" element={<WordPageExtractor />} />
               {/* Excel Tools */}
-              <Route path="/json-to-excel" element={<JsonToExcel />} />
               {/* Text Tools */}
               <Route path="/text-to-speech" element={<TextToSpeech />} />
               <Route path="/speech-to-text" element={<SpeechToText />} />
@@ -462,16 +449,12 @@ const App = () => (
               {/* Image Conversion */}
               <Route path="/heic-to-jpg" element={<HeicToJpg />} />
               <Route path="/heic-to-png" element={<HeicToPng />} />
-              <Route path="/svg-to-png" element={<SvgToPng />} />
-              <Route path="/svg-to-jpg" element={<SvgToJpg />} />
               {/* Image Editing */}
               <Route path="/image-cropper" element={<ImageCropper />} />
               {/* Image Optimization */}
               {/* Image Utilities */}
                             <Route path="/screenshot-to-image" element={<Navigate to="/tools" replace />} />
               {/* Developer Tools */}
-              <Route path="/json-formatter" element={<JsonFormatter />} />
-              <Route path="/regex-tester" element={<RegexTester />} />
               {/* Productivity Tools */}
                             <Route path="/random-name-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/random-date-generator" element={<Navigate to="/tools" replace />} />
@@ -481,7 +464,6 @@ const App = () => (
                             <Route path="/image-tiler" element={<Navigate to="/tools" replace />} />
                             <Route path="/image-reflection" element={<Navigate to="/tools" replace />} />
                             <Route path="/image-noise" element={<Navigate to="/tools" replace />} />
-              <Route path="/image-watermark-previewer" element={<ImageWatermarkPreviewer />} />
                             <Route path="/image-perspective" element={<Navigate to="/tools" replace />} />
               {/* CSV & Data */}
               {/* Text Conversion */}
@@ -491,8 +473,6 @@ const App = () => (
               {/* Developer */}
                             <Route path="/html-entity-lookup" element={<Navigate to="/tools" replace />} />
               {/* Design */}
-              <Route path="/svg-path-editor" element={<SvgPathEditor />} />
-              <Route path="/favicon-preview" element={<FaviconPreview />} />
               {/* PDF Viewer */}
                             <Route path="/pdf-page-zoom" element={<Navigate to="/tools" replace />} />
                             <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
@@ -504,17 +484,13 @@ const App = () => (
               {/* New expansion tools */}
                             <Route path="/css-tooltip-generator" element={<Navigate to="/tools" replace />} />
               {/* Playground - CSS & Design */}
-              <Route path="/color-blindness-simulator" element={<ColorBlindnessSimulator />} />
                             <Route path="/css-triangle-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/font-pairing-visualizer" element={<FontPairingVisualizer />} />
-              <Route path="/svg-polygon-generator" element={<SvgPolygonGenerator />} />
               {/* Advanced Developer (Category 2) */}
                             <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
                             <Route path="/ascii-table-generator" element={<Navigate to="/tools" replace />} />
               {/* Advanced Text & Content (Category 3) */}
                             <Route path="/anagram-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/stop-words-highlighter" element={<Navigate to="/tools" replace />} />
-              <Route path="/find-and-replace" element={<FindAndReplace />} />
                             <Route path="/random-text-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/lipogram-checker" element={<Navigate to="/tools" replace />} />
                             <Route path="/acronym-generator" element={<Navigate to="/tools" replace />} />

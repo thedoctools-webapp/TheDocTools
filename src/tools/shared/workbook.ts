@@ -3,6 +3,7 @@
 // as a "workbook" and change its cells (007 becomes 7) without saying so.
 import type * as XLSXNS from "xlsx";
 import type { EngineContext, EngineResult, FileInput } from "../types";
+import { InvalidTextInput } from "./textTransform";
 
 export type Xlsx = typeof XLSXNS;
 export type Book = XLSXNS.WorkBook;
@@ -200,7 +201,7 @@ export async function runWorkbookTool(ctx: EngineContext, label: string, work: (
     return await work();
   } catch (e) {
     if ((e as Error)?.name === "AbortError") return { ok: false, error: { code: "cancelled", message: "Cancelled. Nothing was saved." } };
-    if (e instanceof InvalidWorkbookInput || (e as Error)?.name === "InvalidTextInput") return { ok: false, error: { code: "invalid_input", message: (e as Error).message } };
+    if (e instanceof InvalidWorkbookInput || e instanceof InvalidTextInput) return { ok: false, error: { code: "invalid_input", message: (e as Error).message } };
     ctx.logger.error(`${label} failed`, e);
     return { ok: false, error: { code: "processing_failed", message: "The workbook could not be processed. It may be damaged." } };
   }

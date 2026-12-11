@@ -63,7 +63,8 @@ export function jsonCell(value: unknown): SheetCell {
 /** One JSON object as one row: nested objects become dot-named columns (address.city). */
 export function jsonRow(value: unknown): Record<string, SheetCell> {
   if (!isObject(value)) return { value: jsonCell(value) };
-  const row: Record<string, SheetCell> = {};
+  // No prototype, so a key named __proto__ is kept as an ordinary column.
+  const row: Record<string, SheetCell> = Object.create(null);
   const walk = (node: Record<string, unknown>, prefix: string) => {
     for (const [key, child] of Object.entries(node)) {
       const path = prefix ? `${prefix}.${key}` : key;

@@ -165,8 +165,8 @@ export const categories: ToolCategory[] = [
       { title: "HEIC to JPG", description: "Convert Apple HEIC photos to JPG (in Safari)", icon: Image, colorClass: "bg-role-image", href: "/heic-to-jpg", tags: ["heic", "jpg", "apple", "convert", "image"], isNew: true },
       { title: "HEIC to PNG", description: "Convert Apple HEIC photos to PNG (in Safari)", icon: Image, colorClass: "bg-role-image", href: "/heic-to-png", tags: ["heic", "png", "apple", "convert", "image"], isNew: true },
       { title: "GIF to JPG", description: "Save the first frame of a GIF as a JPG file", icon: Image, colorClass: "bg-role-image", href: "/gif-to-jpg", tags: ["gif", "jpg", "convert", "image"], isNew: true },
-      { title: "SVG to PNG", description: "Convert SVG graphics to raster PNG", icon: Image, colorClass: "bg-role-image", href: "/svg-to-png", tags: ["svg", "png", "convert", "vector", "image"], isNew: true },
-      { title: "SVG to JPG", description: "Convert SVG graphics to JPG images", icon: Image, colorClass: "bg-role-image", href: "/svg-to-jpg", tags: ["svg", "jpg", "convert", "vector", "image"], isNew: true },
+      { title: "SVG to PNG", description: "Draw SVG graphics as PNG at any width, see-through areas kept", icon: Image, colorClass: "bg-role-image", href: "/svg-to-png", tags: ["svg", "png", "convert", "vector", "image"], isNew: true },
+      { title: "SVG to JPG", description: "Draw SVG graphics as JPG at any width over a background colour", icon: Image, colorClass: "bg-role-image", href: "/svg-to-jpg", tags: ["svg", "jpg", "convert", "vector", "image"], isNew: true },
       { title: "BMP to PNG", description: "Save BMP bitmaps as PNG files with every pixel kept exactly", icon: Image, colorClass: "bg-role-image", href: "/bmp-to-png", tags: ["bmp", "png", "convert", "bitmap", "image"], isNew: true },
     ],
   },
@@ -211,7 +211,7 @@ export const categories: ToolCategory[] = [
       { title: "Excel to CSV", description: "Save every sheet of a workbook as CSV with dates written out and no digits lost", icon: FileSpreadsheet, colorClass: "bg-role-data", href: "/excel-to-csv", tags: ["excel", "csv", "convert", "spreadsheet"], isPopular: true },
       { title: "CSV to Excel", description: "Turn a CSV file into an .xlsx workbook without losing leading zeros, long IDs or dates", icon: FileSpreadsheet, colorClass: "bg-role-data", href: "/csv-to-excel", tags: ["csv", "excel", "convert", "spreadsheet"] },
       { title: "Excel to JSON", description: "Turn workbook sheets into JSON with numbers, dates and every column kept", icon: FileText, colorClass: "bg-role-data", href: "/excel-to-json", tags: ["excel", "json", "convert", "data"] },
-      { title: "JSON to Excel", description: "Convert JSON data into Excel spreadsheets", icon: FileSpreadsheet, colorClass: "bg-role-data", href: "/json-to-excel", tags: ["json", "excel", "convert", "data"] },
+      { title: "JSON to Excel", description: "Turn JSON into an Excel workbook, keeping codes, long IDs and nested values", icon: FileSpreadsheet, colorClass: "bg-role-data", href: "/json-to-excel", tags: ["json", "excel", "convert", "data"] },
       { title: "Excel Sheet Splitter", description: "Save each sheet of a workbook as its own .xlsx file, keeping formulas and date formats", icon: Split, colorClass: "bg-role-data", href: "/excel-sheet-splitter", tags: ["excel", "split", "sheets", "separate"] },
       { title: "Excel Sheet Merger", description: "Put the sheets of 2 to 20 workbooks into one .xlsx file, keeping formulas and date formats", icon: Merge, colorClass: "bg-role-data", href: "/excel-sheet-merger", tags: ["excel", "merge", "combine", "sheets"] },
       { title: "Excel Formula Extractor", description: "List every formula in a workbook with its sheet, cell and saved result", icon: ListFilter, colorClass: "bg-role-data", href: "/excel-formula-extractor", tags: ["excel", "formula", "extract", "functions"] },
@@ -257,7 +257,7 @@ export const categories: ToolCategory[] = [
   {
     label: "JSON Tools",
     tools: [
-      { title: "JSON Formatter", description: "Format and beautify JSON data", icon: Code, colorClass: "bg-role-dev", href: "/json-formatter", tags: ["json", "format", "beautify", "developer"], isNew: true },
+      { title: "JSON Formatter", description: "Lay JSON out, find mistakes by line and column, browse as a tree", icon: Code, colorClass: "bg-role-dev", href: "/json-formatter", tags: ["json", "format", "beautify", "developer"], isNew: true },
       { title: "JSON Validator", description: "Validate JSON syntax instantly", icon: Code, colorClass: "bg-role-dev", href: "/json-validator", tags: ["json", "validate", "syntax", "developer"], isNew: true },
       { title: "JSON Minifier", description: "Minify JSON by removing whitespace", icon: Minimize2, colorClass: "bg-role-dev", href: "/json-minifier", tags: ["json", "minify", "compact", "developer"], isNew: true },
       { title: "JSON to CSV", description: "Convert JSON arrays to CSV format", icon: FileSpreadsheet, colorClass: "bg-role-dev", href: "/json-to-csv", tags: ["json", "csv", "convert", "developer"], isNew: true },
@@ -310,7 +310,7 @@ export const categories: ToolCategory[] = [
   {
     label: "Web Utilities",
     tools: [
-      { title: "Regex Tester", description: "Test regular expressions with live matching", icon: Code, colorClass: "bg-role-dev", href: "/regex-tester", tags: ["regex", "test", "pattern", "developer"], isNew: true },
+      { title: "Regex Tester", description: "Test a regular expression: matches, groups and replacing", icon: Code, colorClass: "bg-role-dev", href: "/regex-tester", tags: ["regex", "test", "pattern", "developer"], isNew: true },
       { title: "Timestamp Converter", description: "Convert between Unix timestamps and dates", icon: Clock, colorClass: "bg-role-dev", href: "/timestamp-converter", tags: ["timestamp", "unix", "date", "convert", "developer"], isNew: true },
       { title: "Unix Time Converter", description: "See the current Unix time and convert any Unix timestamp to a date or a date to a timestamp.", icon: Clock, colorClass: "bg-role-dev", href: "/unix-time-converter", tags: ["unix", "time", "live", "clock", "developer"], isNew: true },
       { title: "URL Parser", description: "Parse and analyze URL components", icon: Globe, colorClass: "bg-role-dev", href: "/url-parser", tags: ["url", "parse", "query", "developer"], isNew: true },
@@ -390,7 +390,7 @@ export const categories: ToolCategory[] = [
       { title: "Image Color Inverter", description: "Turn a picture into its negative, fully or partly", icon: Contrast, colorClass: "bg-role-image", href: "/image-color-inverter", tags: ["invert", "negative", "color", "image"], isNew: true },
       { title: "Image Edge Detector", description: "Find the outlines in a picture with the Sobel method", icon: ScanLine, colorClass: "bg-role-image", href: "/image-edge-detector", tags: ["edge", "detect", "sobel", "image"], isNew: true },
       { title: "Image Transparency Checker", description: "Count the fully and partly see-through pixels in a picture and find the area that holds everything visible", icon: Eye, colorClass: "bg-role-image", href: "/image-transparency-checker", tags: ["transparency", "alpha", "check", "image"], isNew: true },
-      { title: "Image Watermark Previewer", description: "Position watermark text on images", icon: Droplets, colorClass: "bg-role-image", href: "/image-watermark-previewer", tags: ["watermark", "position", "preview", "image"], isNew: true },
+      { title: "Image Watermark Previewer", description: "Add a text watermark to a picture, once or repeated", icon: Droplets, colorClass: "bg-role-image", href: "/image-watermark-previewer", tags: ["watermark", "position", "preview", "image"], isNew: true },
     ],
   },
   {
@@ -462,9 +462,9 @@ export const categories: ToolCategory[] = [
   {
     label: "UI / Design Tools",
     tools: [
-      { title: "SVG Path Editor", description: "Edit and preview SVG path data", icon: PenTool, colorClass: "bg-role-image", href: "/svg-path-editor", tags: ["svg", "path", "editor", "design"], isNew: true },
+      { title: "SVG Path Editor", description: "Preview SVG path data and copy a complete SVG file", icon: PenTool, colorClass: "bg-role-image", href: "/svg-path-editor", tags: ["svg", "path", "editor", "design"], isNew: true },
       { title: "CSS Clip Path Generator", description: "Clip to a polygon, circle, ellipse or inset box", icon: Pentagon, colorClass: "bg-role-image", href: "/css-clip-path-generator", tags: ["clip", "path", "css", "shape", "design"], isNew: true },
-      { title: "Favicon Preview", description: "Preview favicon at different sizes", icon: Image, colorClass: "bg-role-image", href: "/favicon-preview", tags: ["favicon", "preview", "icon", "design"], isNew: true },
+      { title: "Favicon Preview", description: "See your icon at tab and home screen sizes and check it", icon: Image, colorClass: "bg-role-image", href: "/favicon-preview", tags: ["favicon", "preview", "icon", "design"], isNew: true },
     ],
   },
   {
@@ -568,9 +568,9 @@ export const categories: ToolCategory[] = [
       { title: "Flexbox Playground", description: "Flex direction, wrapping, alignment and per-item settings with CSS", icon: LayoutGrid, colorClass: "bg-role-dev", href: "/flexbox-playground", tags: ["flexbox", "css", "playground", "layout"], isNew: true },
       { title: "CSS Grid Generator", description: "Grid columns, rows, gaps and named areas with CSS", icon: Grid3X3, colorClass: "bg-role-dev", href: "/css-grid-generator", tags: ["grid", "css", "layout"], isNew: true },
       { title: "Bezier Easing Visualizer", description: "Shape a cubic-bezier curve and play it", icon: Zap, colorClass: "bg-role-dev", href: "/bezier-easing-visualizer", tags: ["bezier", "easing", "animation"], isNew: true },
-      { title: "Color Blindness Simulator", description: "Simulate 8 color vision deficiencies", icon: Eye, colorClass: "bg-role-dev", href: "/color-blindness-simulator", tags: ["color", "blindness", "accessibility"], isNew: true },
+      { title: "Color Blindness Simulator", description: "See a picture through 7 modelled kinds of colour vision", icon: Eye, colorClass: "bg-role-dev", href: "/color-blindness-simulator", tags: ["color", "blindness", "accessibility"], isNew: true },
       { title: "CSS Scrollbar Styler", description: "Scrollbar width, colours and corners for all browsers", icon: Move, colorClass: "bg-role-dev", href: "/css-scrollbar-styler", tags: ["scrollbar", "css", "style"], isNew: true },
-      { title: "Font Pairing Visualizer", description: "Pair Google Fonts with live preview", icon: Type, colorClass: "bg-role-dev", href: "/font-pairing-visualizer", tags: ["font", "typography", "pairing"], isNew: true },
+      { title: "Font Pairing Visualizer", description: "Pair a heading and body font from Google Fonts and copy the CSS", icon: Type, colorClass: "bg-role-dev", href: "/font-pairing-visualizer", tags: ["font", "typography", "pairing"], isNew: true },
       { title: "CSS Filter Generator", description: "Combine CSS filters on a sample or your own picture", icon: Sparkles, colorClass: "bg-role-dev", href: "/css-filter-generator", tags: ["filter", "css", "image"], isNew: true },
       { title: "Tint and Shade Generator", description: "Build an 11-step colour scale from one colour", icon: Palette, colorClass: "bg-role-dev", href: "/tint-shade-generator", tags: ["tint", "shade", "color", "palette"], isNew: true },
       { title: "Color Harmony Generator", description: "Generate harmonious color schemes", icon: Palette, colorClass: "bg-role-dev", href: "/color-harmony-generator", tags: ["harmony", "color", "scheme"], isNew: true },
@@ -578,7 +578,7 @@ export const categories: ToolCategory[] = [
       { title: "CSS Keyframe Timeline", description: "Build @keyframes from 2 to 10 points", icon: Clock, colorClass: "bg-role-dev", href: "/css-keyframe-timeline", tags: ["keyframes", "animation", "timeline"], isNew: true },
       { title: "CSS Reset Generator", description: "Pick sections for a readable or short CSS reset", icon: Code, colorClass: "bg-role-dev", href: "/css-reset-generator", tags: ["reset", "css", "normalize"], isNew: true },
       { title: "WCAG Color Pair Checker", description: "Check text and background contrast against WCAG levels", icon: ShieldCheck, colorClass: "bg-role-dev", href: "/wcag-color-pair", tags: ["wcag", "contrast", "accessibility"], isNew: true },
-      { title: "SVG Polygon Generator", description: "Create polygons and stars with SVG output", icon: Pentagon, colorClass: "bg-role-dev", href: "/svg-polygon-generator", tags: ["svg", "polygon", "star"], isNew: true },
+      { title: "SVG Polygon Generator", description: "Polygons and stars as an SVG file or a CSS clip-path", icon: Pentagon, colorClass: "bg-role-dev", href: "/svg-polygon-generator", tags: ["svg", "polygon", "star"], isNew: true },
       { title: "CSS Animation Generator", description: "20 ready animations with timing and repeats", icon: Sparkles, colorClass: "bg-role-dev", href: "/css-animation-generator", tags: ["animation", "css", "keyframes"], isNew: true },
       { title: "Glassmorphism Generator", description: "Frosted glass panel with tint, blur and border", icon: Sparkles, colorClass: "bg-role-dev", href: "/glassmorphism-generator", tags: ["glass", "blur", "css"], isNew: true },
       { title: "Neumorphism Generator", description: "Soft raised or pressed shape from one colour", icon: Box, colorClass: "bg-role-dev", href: "/neumorphism-generator", tags: ["neumorphism", "soft-ui", "shadow"], isNew: true },
@@ -596,7 +596,7 @@ export const categories: ToolCategory[] = [
       { title: "Sentence Complexity", description: "Flesch readability and grade level", icon: Ruler, colorClass: "bg-role-text", href: "/sentence-complexity", tags: ["complexity", "readability", "flesch"], isNew: true },
       { title: "Text Statistics", description: "Comprehensive character and word stats", icon: Hash, colorClass: "bg-role-text", href: "/text-statistics", tags: ["stats", "count", "characters"], isNew: true },
       { title: "Markdown Live Preview", description: "Write Markdown and see it rendered below your text, then save it as a complete web page.", icon: FileText, colorClass: "bg-role-text", href: "/markdown-preview", tags: ["markdown", "preview"], isNew: true },
-      { title: "Find and Replace", description: "Advanced find and replace with regex", icon: Replace, colorClass: "bg-role-text", href: "/find-and-replace", tags: ["find", "replace", "regex"], isNew: true },
+      { title: "Find and Replace", description: "Replace a word or phrase everywhere, with case, whole-word and regex options", icon: Replace, colorClass: "bg-role-text", href: "/find-and-replace", tags: ["find", "replace", "regex"], isNew: true },
       { title: "Reverse Words", description: "Reverse the order of words", icon: Repeat, colorClass: "bg-role-text", href: "/reverse-words", tags: ["reverse", "words"], isNew: true },
       { title: "Title Case Converter", description: "Convert text using AP/Chicago title case", icon: Type, colorClass: "bg-role-text", href: "/title-case-converter", tags: ["title", "case", "capitalize"], isNew: true },
       { title: "Caesar Cipher", description: "Shift cipher with ROT13 preset", icon: KeyRound, colorClass: "bg-role-text", href: "/caesar-cipher", tags: ["caesar", "cipher", "rot13"], isNew: true },

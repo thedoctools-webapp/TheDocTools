@@ -136,9 +136,12 @@ const PhotoCollage = () => {
               {images.map((img, i) => (
                 <div key={i} className="relative group">
                   <img src={img.url} alt="" className="h-20 w-20 rounded-lg object-cover border border-border" />
+                  {/* Always shown: a button that appears only on hover cannot be reached on a touch screen. */}
                   <button
+                    type="button"
+                    aria-label={`Remove picture ${i + 1}`}
                     onClick={() => removeImage(i)}
-                    className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute -top-2 -right-2 grid h-7 w-7 place-items-center rounded-full bg-destructive text-destructive-foreground"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>

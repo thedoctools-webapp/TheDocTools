@@ -312,6 +312,18 @@ import cssAnimationGenerator from "./css-animation-generator/tool.config";
 import cssKeyframeTimeline from "./css-keyframe-timeline/tool.config";
 import cssGradientAnimator from "./css-gradient-animator/tool.config";
 import cssCardGenerator from "./css-card-generator/tool.config";
+import jsonFormatter from "./json-formatter/tool.config";
+import regexTester from "./regex-tester/tool.config";
+import findAndReplace from "./find-and-replace/tool.config";
+import svgPathEditor from "./svg-path-editor/tool.config";
+import svgPolygonGenerator from "./svg-polygon-generator/tool.config";
+import fontPairingVisualizer from "./font-pairing-visualizer/tool.config";
+import jsonToExcel from "./json-to-excel/tool.config";
+import colorBlindnessSimulator from "./color-blindness-simulator/tool.config";
+import imageWatermarkPreviewer from "./image-watermark-previewer/tool.config";
+import faviconPreview from "./favicon-preview/tool.config";
+import svgToPng from "./svg-to-png/tool.config";
+import svgToJpg from "./svg-to-jpg/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -627,6 +639,18 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: cssKeyframeTimeline, load: () => import("./css-keyframe-timeline/Tool") },
   { config: cssGradientAnimator, load: () => import("./css-gradient-animator/Tool") },
   { config: cssCardGenerator, load: () => import("./css-card-generator/Tool") },
+  { config: jsonFormatter, load: () => import("./json-formatter/Tool") },
+  { config: regexTester, load: () => import("./regex-tester/Tool") },
+  { config: findAndReplace, load: () => import("./find-and-replace/Tool") },
+  { config: svgPathEditor, load: () => import("./svg-path-editor/Tool") },
+  { config: svgPolygonGenerator, load: () => import("./svg-polygon-generator/Tool") },
+  { config: fontPairingVisualizer, load: () => import("./font-pairing-visualizer/Tool") },
+  { config: jsonToExcel, load: () => import("./json-to-excel/Tool") },
+  { config: colorBlindnessSimulator, load: () => import("./color-blindness-simulator/Tool") },
+  { config: imageWatermarkPreviewer, load: () => import("./image-watermark-previewer/Tool") },
+  { config: faviconPreview, load: () => import("./favicon-preview/Tool") },
+  { config: svgToPng, load: () => import("./svg-to-png/Tool") },
+  { config: svgToJpg, load: () => import("./svg-to-jpg/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

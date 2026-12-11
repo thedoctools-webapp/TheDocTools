@@ -1,8 +1,8 @@
-import { evaluateRegex, type RegexEvaluationInput, type RegexEvaluationResult } from "../lib/regexEvaluation";
+import { evaluateRegex, type RegexInput, type RegexOutcome } from "../tools/shared/regexRun";
 
 const workerScope = self as unknown as {
-  onmessage: ((event: MessageEvent<RegexEvaluationInput>) => void) | null;
-  postMessage: (message: RegexEvaluationResult) => void;
+  onmessage: ((event: MessageEvent<RegexInput>) => void) | null;
+  postMessage: (message: RegexOutcome) => void;
 };
 
 workerScope.onmessage = (event) => {

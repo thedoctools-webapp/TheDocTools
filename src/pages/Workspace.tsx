@@ -120,7 +120,7 @@ export default function Workspace() {
                         },
                       });
                     }}
-                    className="ml-0.5 grid h-5 w-5 place-items-center rounded-md opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-opacity"
+                    className="ml-0.5 grid h-5 w-5 place-items-center rounded-md opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-opacity"
                   >
                     <X className="h-3 w-3" />
                   </button>
