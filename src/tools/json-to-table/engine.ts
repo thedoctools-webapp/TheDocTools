@@ -1,6 +1,6 @@
 import type { EngineContext, EngineResult } from "../types";
 import { InvalidTextInput, runTextTransform } from "../shared/textTransform";
-import { JsonNumber, parseJsonLossless, stringifyJsonLossless } from "../shared/jsonText";
+import { JsonNumber, parseJsonLossless, stringifyJsonLossless, jsonMistakeText } from "../shared/jsonText";
 
 export type TableFormat = "text" | "markdown" | "html";
 export interface JsonTableOptions { format: TableFormat }
@@ -18,7 +18,7 @@ function cellText(value: unknown): string {
 export function jsonToRows(input: string): { headers: string[]; rows: string[][] } {
   if (input.trim() === "") throw new InvalidTextInput("Paste some JSON first.");
   let data: unknown;
-  try { data = parseJsonLossless(input); } catch (error) { throw new InvalidTextInput(`This is not valid JSON: ${error instanceof Error ? error.message : "it could not be read"}`); }
+  try { data = parseJsonLossless(input); } catch (error) { throw new InvalidTextInput(`This is not valid JSON. ${jsonMistakeText(input) ?? (error instanceof Error ? error.message : "It could not be read.")}`); }
   const items = Array.isArray(data) ? data : isRecord(data) ? [data] : null;
   if (!items) throw new InvalidTextInput("The JSON must be a list such as [{...}, {...}] or a single object.");
   if (items.length === 0) throw new InvalidTextInput("The list is empty, so there is nothing to show.");

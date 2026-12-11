@@ -1,4 +1,4 @@
-import { JsonNumber, parseJsonLossless } from "./jsonText";
+import { JsonNumber, parseJsonLossless, jsonMistakeText } from "./jsonText";
 import { InvalidTextInput } from "./textTransform";
 
 type JsonObject = Record<string, unknown>;
@@ -12,7 +12,7 @@ export function parseJsonObject(input: string): JsonObject {
   try {
     parsed = parseJsonLossless(input);
   } catch (error) {
-    throw new InvalidTextInput(`Invalid JSON: ${error instanceof Error ? error.message : "could not be parsed"}`);
+    throw new InvalidTextInput(`Invalid JSON. ${jsonMistakeText(input) ?? (error instanceof Error ? error.message : "It could not be read.")}`);
   }
   if (!isPlainObject(parsed)) throw new InvalidTextInput("The top level must be a JSON object, for example {\"name\": \"value\"}.");
   return parsed;

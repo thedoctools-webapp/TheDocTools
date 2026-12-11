@@ -24,7 +24,7 @@ describe("json-validator engine", () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.data).toContain("❌ Invalid JSON");
-      expect(result.data).toContain("Error:");
+      expect(result.data).toContain('Line 1, column 10: Expected a value but found "}".');
       expect(result.stats.note).toBe("Invalid JSON");
     }
   });

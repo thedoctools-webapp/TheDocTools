@@ -1,8 +1,7 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
-import { JsonNumber, parseJsonLossless } from "../shared/jsonText";
+import { JsonNumber, findJsonMistake, parseJsonLossless } from "../shared/jsonText";
 import { jsonToSheets } from "../shared/sheetCells";
-import { findJsonMistake } from "../json-formatter/engine";
 import { MAX_COLS, MAX_ROWS, XLSX_MIME, baseName, plural, runWorkbookTool, sniffWorkbook, writeXlsx } from "../shared/workbook";
 
 const has = (object: object, key: string) => Object.prototype.hasOwnProperty.call(object, key);

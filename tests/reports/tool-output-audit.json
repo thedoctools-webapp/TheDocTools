@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-11T18:44:14.891Z",
+  "generatedAt": "2026-12-11T18:56:01.289Z",
   "viewport": "mixed",
-  "total": 371,
-  "passed": 371,
+  "total": 372,
+  "passed": 372,
   "results": [
     {
       "slug": "add-header-footer",
@@ -1525,6 +1525,14 @@
       "viewport": "mobile"
     },
     {
+      "slug": "json-flatten",
+      "status": "pass",
+      "detail": "nested keys flattened, array kept as a value",
+      "file": "flattened.json (98B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
       "slug": "json-formatter",
       "status": "pass",
       "detail": "long ID and 1.50 kept exactly",
@@ -1543,14 +1551,6 @@
     {
       "slug": "json-to-excel",
       "status": "pass",
-      "detail": "20-digit id kept as text, ordinary numbers numeric",
-      "file": "big-numbers.xlsx (8650B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "json-to-excel",
-      "status": "pass",
       "detail": "long ID kept as text, numbers typed",
       "file": "big-numbers.xlsx (8650B)",
       "errors": [],
@@ -1563,6 +1563,14 @@
       "file": "big-numbers.xlsx (8650B)",
       "errors": [],
       "viewport": "mobile"
+    },
+    {
+      "slug": "json-to-table",
+      "status": "pass",
+      "detail": "all keys and every digit kept",
+      "file": "table.txt (133B)",
+      "errors": [],
+      "viewport": "desktop"
     },
     {
       "slug": "length-converter",

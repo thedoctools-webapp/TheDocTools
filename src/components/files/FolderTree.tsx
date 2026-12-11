@@ -151,7 +151,8 @@ export function FolderTree({ selectedId, onSelect, onChanged }: Props) {
             {isOpen ? <FolderOpen className="h-4 w-4 text-primary" /> : <Folder className="h-4 w-4 text-primary" />}
             <span className="truncate">{node.name}</span>
           </button>
-          <div className="hidden gap-1 group-hover:flex">
+          {/* Also shown on keyboard focus and on touch screens, which have no hover. */}
+          <div className="hidden gap-1 group-hover:flex group-focus-within:flex [@media(hover:none)]:flex">
             <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => handleCreate(node.id)} aria-label="New subfolder">
               <Plus className="h-3 w-3" />
             </Button>

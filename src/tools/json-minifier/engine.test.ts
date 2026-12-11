@@ -22,7 +22,7 @@ describe("json-minifier engine", () => {
 
   it("rejects malformed JSON with a clear input error", async () => {
     const result = await run('{"items":[}', {}, context());
-    expect(result).toEqual({ ok: false, error: { code: "invalid_input", message: "Invalid JSON. Check the syntax and try again." } });
+    expect(result).toEqual({ ok: false, error: { code: "invalid_input", message: 'Invalid JSON. Line 1, column 11: Expected a value but found "}".' } });
   });
 
   it("returns a cancelled result when cancellation is already requested", async () => {

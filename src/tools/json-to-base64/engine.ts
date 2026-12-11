@@ -1,6 +1,6 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
-import { parseJsonText } from "../shared/jsonText";
+import { jsonMistakeText, parseJsonText } from "../shared/jsonText";
 import { encodeUtf8Base64 } from "../shared/base64Codec";
 
 export async function run(input: string, _options: Record<string, never>, ctx: EngineContext): Promise<EngineResult<string>> {
@@ -9,7 +9,7 @@ export async function run(input: string, _options: Record<string, never>, ctx: E
     ctx.onProgress(20, "Validating JSON");
     const parsed = parseJsonText(input);
     if (!parsed.ok) {
-      return { ok: false, error: { code: "invalid_input", message: "Invalid JSON. Check the syntax and try again." } };
+      return { ok: false, error: { code: "invalid_input", message: `Invalid JSON. ${jsonMistakeText(input) ?? "Check the syntax and try again."}` } };
     }
 
     throwIfAborted(ctx.signal);

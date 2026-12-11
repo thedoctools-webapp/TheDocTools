@@ -1,7 +1,7 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
 import { toCsv } from "./csv";
-import { JsonNumber, parseJsonLossless, stringifyJsonLossless } from "./jsonText";
+import { JsonNumber, parseJsonLossless, stringifyJsonLossless, jsonMistakeText } from "./jsonText";
 
 export type JsonOutputFormat = "csv" | "xml" | "yaml";
 
@@ -118,7 +118,7 @@ export async function runJsonConverter(
     ctx.onProgress(20, "Parsing JSON");
     let value: unknown;
     try { value = parseJsonLossless(input); } catch {
-      return { ok: false, error: { code: "invalid_input", message: "Invalid JSON. Check the syntax and try again." } };
+      return { ok: false, error: { code: "invalid_input", message: `Invalid JSON. ${jsonMistakeText(input) ?? "Check the syntax and try again."}` } };
     }
 
     throwIfAborted(ctx.signal);

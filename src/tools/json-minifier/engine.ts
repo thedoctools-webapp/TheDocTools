@@ -1,6 +1,6 @@
 import type { EngineContext, EngineResult } from "../types";
 import { throwIfAborted } from "../types";
-import { parseJsonText, reprintJson } from "../shared/jsonText";
+import { jsonMistakeText, parseJsonText, reprintJson } from "../shared/jsonText";
 
 export async function run(input: string, _options: Record<string, never>, ctx: EngineContext): Promise<EngineResult<string>> {
   try {
@@ -8,7 +8,7 @@ export async function run(input: string, _options: Record<string, never>, ctx: E
     ctx.onProgress(20, "Parsing JSON");
     const parsed = parseJsonText(input);
     if (!parsed.ok) {
-      return { ok: false, error: { code: "invalid_input", message: "Invalid JSON. Check the syntax and try again." } };
+      return { ok: false, error: { code: "invalid_input", message: `Invalid JSON. ${jsonMistakeText(input) ?? "Check the syntax and try again."}` } };
     }
 
     throwIfAborted(ctx.signal);

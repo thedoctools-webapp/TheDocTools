@@ -118,6 +118,17 @@ describe("json formatter", () => {
     expect(jsonStats(parseJsonLossless('{"a":[1,{"b":2}],"c":"x"}'))).toEqual({ values: 6, keys: 3, depth: 3 });
     expect(jsonStats(parseJsonLossless("5"))).toEqual({ values: 1, keys: 0, depth: 0 });
   });
+  it("gives the same place in every tool that reads JSON", async () => {
+    const bad = '{\n  "a": 1,\n}';
+    const place = "Line 3, column 1: There is a comma before this closing brace with no entry after it.";
+    const none = {} as never;
+    expect(refusal(await (await import("../json-minifier/engine")).run(bad, none, ctx))).toBe(`Invalid JSON. ${place}`);
+    expect(refusal(await (await import("../json-to-base64/engine")).run(bad, none, ctx))).toBe(`Invalid JSON. ${place}`);
+    expect(refusal(await (await import("../json-flatten/engine")).run(bad, none, ctx))).toBe(`Invalid JSON. ${place}`);
+    expect(refusal(await (await import("../json-to-yaml/engine")).run(bad, none, ctx))).toBe(`Invalid JSON. ${place}`);
+    expect(text(await (await import("../json-validator/engine")).run(bad, none, ctx))).toBe(`❌ Invalid JSON\n\n${place}`);
+    expect(refusal(await (await import("../json-to-table/engine")).run(bad, { format: "text" } as never, ctx))).toBe(`This is not valid JSON. ${place}`);
+  });
 });
 
 describe("svg path and polygon", () => {
