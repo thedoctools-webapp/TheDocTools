@@ -70,7 +70,7 @@ export default function Referral() {
               <CardContent className="p-8 text-center">
                 <p className="text-muted-foreground">Sign in to get your referral code.</p>
                 <Button asChild className="mt-4">
-                  <Link to="/auth">Sign in</Link>
+                  <Link to="/login">Sign in</Link>
                 </Button>
               </CardContent>
             </Card>

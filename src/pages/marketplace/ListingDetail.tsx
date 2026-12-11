@@ -167,7 +167,7 @@ export default function ListingDetail() {
                 </Button>
                 {!user ? (
                   <p className="text-xs text-muted-foreground text-center">
-                    <Link to="/auth" className="underline">Sign in</Link> to install
+                    <Link to="/login" className="underline">Sign in</Link> to install
                   </p>
                 ) : null}
               </div>
@@ -244,7 +244,7 @@ export default function ListingDetail() {
               ) : (
                 <Alert className="mb-4">
                   <AlertDescription>
-                    <Link to="/auth" className="underline">Sign in</Link> to leave a review.
+                    <Link to="/login" className="underline">Sign in</Link> to leave a review.
                   </AlertDescription>
                 </Alert>
               )}

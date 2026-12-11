@@ -77,7 +77,7 @@ const NotFound = () => {
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <Link to="/all-tools">
+            <Link to="/tools">
               <Compass className="mr-2 h-4 w-4" />
               Browse all tools
             </Link>

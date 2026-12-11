@@ -50,7 +50,7 @@ const UtilityBar = () => {
         </div>
         <div className="flex items-center gap-3">
           <Link to="/trust" className="hover:text-foreground transition-colors">Trust</Link>
-          <Link to="/enterprise-quote" className="hidden lg:inline hover:text-foreground transition-colors">
+          <Link to="/pricing/enterprise" className="hidden lg:inline hover:text-foreground transition-colors">
             Enterprise
           </Link>
           <button

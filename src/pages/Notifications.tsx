@@ -86,7 +86,7 @@ export default function Notifications() {
   });
 
   if (authLoading) return null;
-  if (!user) return <Navigate to="/auth" replace />;
+  if (!user) return <Navigate to="/login" replace />;
 
   const unreadCount = items.filter((n) => !n.read_at).length;
 

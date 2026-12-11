@@ -5,7 +5,7 @@ const badges = [
   { icon: ShieldCheck, label: "SOC 2", sub: "Ready", href: "/trust" },
   { icon: Lock, label: "GDPR", sub: "Compliant", href: "/gdpr" },
   { icon: Globe, label: "ISO 27001", sub: "In progress", href: "/trust" },
-  { icon: Accessibility, label: "WCAG 2.2", sub: "AA target", href: "/accessibility" },
+  { icon: Accessibility, label: "WCAG 2.2", sub: "AA target", href: "/trust" },
 ];
 
 const TrustStrip = () => (

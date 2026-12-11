@@ -27,9 +27,9 @@ const AdminPanel = () => {
   ];
 
   const adminLinks = [
-    { label: "Analytics", href: "/analytics", icon: BarChart3, description: "View usage charts and metrics" },
+    { label: "Analytics", href: "/admin/analytics", icon: BarChart3, description: "View usage charts and metrics" },
     { label: "Team Management", href: "/team", icon: Users, description: "Manage workspace members" },
-    { label: "Workspace Settings", href: "/workspace-settings", icon: Settings, description: "Configure workspace" },
+    { label: "Workspace Settings", href: "/settings/workspace", icon: Settings, description: "Configure workspace" },
   ];
 
   return (

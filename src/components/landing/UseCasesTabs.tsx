@@ -9,7 +9,7 @@ const groups = {
       { title: "Convert PDF to Word", href: "/pdf-to-word" },
       { title: "Compress PDF", href: "/compress-pdf" },
       { title: "Word counter", href: "/word-counter" },
-      { title: "Reading time calculator", href: "/text/reading-time-calculator" },
+      { title: "Reading time calculator", href: "/reading-time-calculator" },
     ],
   },
   developers: {
@@ -27,16 +27,16 @@ const groups = {
       { title: "Remove background", href: "/remove-background" },
       { title: "Image converter", href: "/image-converter" },
       { title: "CSS gradient generator", href: "/gradient-generator" },
-      { title: "Color picker", href: "/color-picker" },
+      { title: "Color code converter", href: "/color-code-converter" },
     ],
   },
   marketers: {
     label: "Marketers",
     items: [
       { title: "QR code generator", href: "/qr-code-generator" },
-      { title: "UTM builder", href: "/utm-builder" },
-      { title: "Meta tag analyzer", href: "/seo/meta-tag-analyzer" },
-      { title: "SERP preview", href: "/seo/serp-preview" },
+      { title: "URL encoder", href: "/url-encoder" },
+      { title: "Meta tag analyzer", href: "/meta-tag-analyzer" },
+      { title: "SERP preview", href: "/serp-preview" },
     ],
   },
 };

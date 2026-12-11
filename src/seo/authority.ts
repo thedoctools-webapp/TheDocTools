@@ -106,7 +106,7 @@ export const TRUST_SIGNALS: TrustSignal[] = [
   {
     label: "Accessibility target",
     value: "WCAG 2.2 AA across landing, hub, and tool routes; audited each release.",
-    href: "/accessibility",
+    href: "/trust",
     schemaWorthy: true,
   },
 ];

@@ -62,7 +62,7 @@ const WorkspaceBilling = () => {
                   <Link to="/pricing"><Sparkles className="h-4 w-4 mr-1" /> Upgrade plan</Link>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link to="/enterprise-quote">Talk to sales</Link>
+                  <Link to="/pricing/enterprise">Talk to sales</Link>
                 </Button>
               </div>
             </CardContent>

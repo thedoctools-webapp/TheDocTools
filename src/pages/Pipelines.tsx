@@ -37,7 +37,7 @@ export default function Pipelines() {
               <CardDescription>Chain 2 to 5 tools into a reusable workflow.</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button asChild><Link to="/auth">Sign in</Link></Button>
+              <Button asChild><Link to="/login">Sign in</Link></Button>
             </CardContent>
           </Card>
         </main>
