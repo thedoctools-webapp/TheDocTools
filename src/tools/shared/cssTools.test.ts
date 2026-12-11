@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { cssIdent, cssLength, iterationCount, numberBetween, trackSize } from "./cssValues";
+import { checkPathData } from "./svgPathData";
 import { DEFAULT_FLEX_OPTIONS, DEFAULT_FLEX_ITEM, flexCss } from "../flexbox-playground/engine";
 import { DEFAULT_GRID_OPTIONS, GRID_PRESETS, gridAreaNames, gridContainer, gridCss } from "../css-grid-generator/engine";
 import { BEZIER_PRESETS, bezierCss, bezierKeyword, bezierProgress, bezierValue } from "../bezier-easing-visualizer/engine";
@@ -38,6 +39,17 @@ describe("shared CSS value readers", () => {
   it("reads grid track sizes and refuses anything else", () => {
     expect(["1fr", "240px", "auto", "min-content", "20%", "MinMax( 100px ,1fr )", "fit-content(300px)", "0"].map((t) => trackSize(t, "Column 1"))).toEqual(["1fr", "240px", "auto", "min-content", "20%", "minmax(100px, 1fr)", "fit-content(300px)", "0"]);
     for (const bad of ["", "1", "1 fr", "minmax(1fr, 100px)", "repeat(3, 1fr)", "100px; color: red", INJECTION]) expect(() => trackSize(bad, "Column 1")).toThrow(/Column 1/);
+  });
+});
+
+describe("SVG path data", () => {
+  it("accepts path commands and numbers and refuses anything that could leave the attribute", () => {
+    expect(checkPathData(" M 10 80 C 40 10, 65 10, 95 80\n S 150 150, 180 80 z ")).toBe("M 10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80 z");
+    expect(checkPathData("m1e-3-.5a5,5 0 1,0 10,0")).toBe("m1e-3-.5a5,5 0 1,0 10,0");
+    expect(() => checkPathData('M 0 0" onload="alert(1)')).toThrow(/cannot contain "\""/);
+    expect(() => checkPathData("M 0 0 <script>")).toThrow(/cannot contain "<"/);
+    expect(() => checkPathData("L 10 10")).toThrow(/must start with a move command/);
+    expect(() => checkPathData("  ")).toThrow(/Enter path data/);
   });
 });
 

@@ -34,6 +34,7 @@ const FontPairingVisualizer = () => {
 
   return (
     <ToolPageLayout title="Font Pairing Visualizer" description="Pair Google Fonts and preview them in realistic layouts" icon={Type} colorClass="bg-role-productivity">
+      <p role="note" className="mt-4 rounded-md border border-border bg-muted p-3 text-sm text-foreground">This tool loads the fonts you pick from Google Fonts, so your browser contacts Google while you use it. Nothing you type is sent.</p>
       <div className="grid lg:grid-cols-[320px_1fr] gap-6 py-6">
         <div className="space-y-4">
           <div>
