@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-11T17:57:08.074Z",
+  "generatedAt": "2026-12-11T18:18:45.399Z",
   "viewport": "mixed",
-  "total": 322,
-  "passed": 322,
+  "total": 350,
+  "passed": 350,
   "results": [
     {
       "slug": "add-header-footer",
@@ -149,6 +149,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "bezier-easing-visualizer",
+      "status": "pass",
+      "detail": "curve with overshoot note and progress list",
+      "file": "easing.css (393B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "bezier-easing-visualizer",
+      "status": "pass",
+      "detail": "curve with overshoot note and progress list",
+      "file": "easing.css (393B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "blur-image",
       "status": "pass",
       "detail": "edge 111/144",
@@ -373,6 +389,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "css-animation-generator",
+      "status": "pass",
+      "detail": "keyframes, shortest animation line, reduced-motion rule",
+      "file": "animation.css (254B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-animation-generator",
+      "status": "pass",
+      "detail": "keyframes, shortest animation line, reduced-motion rule",
+      "file": "animation.css (254B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "css-button-generator",
       "status": "pass",
       "detail": "colour name read, label escaped",
@@ -389,6 +421,102 @@
       "viewport": "mobile"
     },
     {
+      "slug": "css-card-generator",
+      "status": "pass",
+      "detail": "measured contrast and read colours",
+      "file": "card.css (593B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-card-generator",
+      "status": "pass",
+      "detail": "measured contrast and read colours",
+      "file": "card.css (593B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "css-clip-path-generator",
+      "status": "pass",
+      "detail": "hexagon points",
+      "file": "clip-path.css (88B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-clip-path-generator",
+      "status": "pass",
+      "detail": "hexagon points",
+      "file": "clip-path.css (88B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "css-filter-generator",
+      "status": "pass",
+      "detail": "only changed filters, fixed order",
+      "file": "filter.css (75B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-filter-generator",
+      "status": "pass",
+      "detail": "only changed filters, fixed order",
+      "file": "filter.css (75B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "css-gradient-animator",
+      "status": "pass",
+      "detail": "rgb() colour with commas read",
+      "file": "animated-gradient.css (435B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-gradient-animator",
+      "status": "pass",
+      "detail": "rgb() colour with commas read",
+      "file": "animated-gradient.css (435B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "css-grid-generator",
+      "status": "pass",
+      "detail": "area map and one rule per area",
+      "file": "grid.css (425B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-grid-generator",
+      "status": "pass",
+      "detail": "area map and one rule per area",
+      "file": "grid.css (425B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "css-keyframe-timeline",
+      "status": "pass",
+      "detail": "typed name and colour read",
+      "file": "keyframes.css (403B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-keyframe-timeline",
+      "status": "pass",
+      "detail": "typed name and colour read",
+      "file": "keyframes.css (403B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "css-loader-generator",
       "status": "pass",
       "detail": "chosen loader type written",
@@ -401,6 +529,38 @@
       "status": "pass",
       "detail": "chosen loader type written",
       "file": "loader.css.txt (685B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "css-reset-generator",
+      "status": "pass",
+      "detail": "short form without the unticked section",
+      "file": "reset.css (747B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-reset-generator",
+      "status": "pass",
+      "detail": "short form without the unticked section",
+      "file": "reset.css (747B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "css-scrollbar-styler",
+      "status": "pass",
+      "detail": "standard properties kept inside @supports",
+      "file": "scrollbar.css (473B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-scrollbar-styler",
+      "status": "pass",
+      "detail": "standard properties kept inside @supports",
+      "file": "scrollbar.css (473B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -613,6 +773,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "flexbox-playground",
+      "status": "pass",
+      "detail": "container plus the one changed item",
+      "file": "flexbox.css (194B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "flexbox-playground",
+      "status": "pass",
+      "detail": "container plus the one changed item",
+      "file": "flexbox.css (194B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "gif-to-jpg",
       "status": "pass",
       "detail": "jpg 8x6",
@@ -625,6 +801,22 @@
       "status": "pass",
       "detail": "jpg 8x6",
       "file": "quad-3frames.jpg (878B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "glassmorphism-generator",
+      "status": "pass",
+      "detail": "named tint read, prefixed line first",
+      "file": "glass.css (216B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "glassmorphism-generator",
+      "status": "pass",
+      "detail": "named tint read, prefixed line first",
+      "file": "glass.css (216B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1409,6 +1601,38 @@
       "status": "pass",
       "detail": "extension read from a file name",
       "file": "mime-type.txt (18B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "neumorphism-generator",
+      "status": "pass",
+      "detail": "pressed shape with two inner shadows",
+      "file": "neumorphism.css (253B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "neumorphism-generator",
+      "status": "pass",
+      "detail": "pressed shape with two inner shadows",
+      "file": "neumorphism.css (253B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "nth-child-visualizer",
+      "status": "pass",
+      "detail": "formula described and matched",
+      "file": "nth-child.css (115B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "nth-child-visualizer",
+      "status": "pass",
+      "detail": "formula described and matched",
+      "file": "nth-child.css (115B)",
       "errors": [],
       "viewport": "mobile"
     },

@@ -298,6 +298,20 @@ import borderRadiusGenerator from "./border-radius-generator/tool.config";
 import gradientGenerator from "./gradient-generator/tool.config";
 import cssShadowGenerator from "./css-shadow-generator/tool.config";
 import emojiPicker from "./emoji-picker/tool.config";
+import flexboxPlayground from "./flexbox-playground/tool.config";
+import cssGridGenerator from "./css-grid-generator/tool.config";
+import bezierEasingVisualizer from "./bezier-easing-visualizer/tool.config";
+import cssFilterGenerator from "./css-filter-generator/tool.config";
+import glassmorphismGenerator from "./glassmorphism-generator/tool.config";
+import neumorphismGenerator from "./neumorphism-generator/tool.config";
+import cssScrollbarStyler from "./css-scrollbar-styler/tool.config";
+import cssClipPathGenerator from "./css-clip-path-generator/tool.config";
+import cssResetGenerator from "./css-reset-generator/tool.config";
+import nthChildVisualizer from "./nth-child-visualizer/tool.config";
+import cssAnimationGenerator from "./css-animation-generator/tool.config";
+import cssKeyframeTimeline from "./css-keyframe-timeline/tool.config";
+import cssGradientAnimator from "./css-gradient-animator/tool.config";
+import cssCardGenerator from "./css-card-generator/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -599,6 +613,20 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: gradientGenerator, load: () => import("./gradient-generator/Tool") },
   { config: cssShadowGenerator, load: () => import("./css-shadow-generator/Tool") },
   { config: emojiPicker, load: () => import("./emoji-picker/Tool") },
+  { config: flexboxPlayground, load: () => import("./flexbox-playground/Tool") },
+  { config: cssGridGenerator, load: () => import("./css-grid-generator/Tool") },
+  { config: bezierEasingVisualizer, load: () => import("./bezier-easing-visualizer/Tool") },
+  { config: cssFilterGenerator, load: () => import("./css-filter-generator/Tool") },
+  { config: glassmorphismGenerator, load: () => import("./glassmorphism-generator/Tool") },
+  { config: neumorphismGenerator, load: () => import("./neumorphism-generator/Tool") },
+  { config: cssScrollbarStyler, load: () => import("./css-scrollbar-styler/Tool") },
+  { config: cssClipPathGenerator, load: () => import("./css-clip-path-generator/Tool") },
+  { config: cssResetGenerator, load: () => import("./css-reset-generator/Tool") },
+  { config: nthChildVisualizer, load: () => import("./nth-child-visualizer/Tool") },
+  { config: cssAnimationGenerator, load: () => import("./css-animation-generator/Tool") },
+  { config: cssKeyframeTimeline, load: () => import("./css-keyframe-timeline/Tool") },
+  { config: cssGradientAnimator, load: () => import("./css-gradient-animator/Tool") },
+  { config: cssCardGenerator, load: () => import("./css-card-generator/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

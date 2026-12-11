@@ -162,7 +162,6 @@ const ImageWatermarkPreviewer = lazy(() => import("./pages/image/ImageWatermarkP
 // Security Tools
 // Design Tools
 const SvgPathEditor = lazy(() => import("./pages/design/SvgPathEditor"));
-const CssClipPathGenerator = lazy(() => import("./pages/design/CssClipPathGenerator"));
 const FaviconPreview = lazy(() => import("./pages/design/FaviconPreview"));
 // PDF Viewer Tools
 // New PDF Tools (47-tool expansion)
@@ -171,20 +170,9 @@ const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
 const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Playground (Category 1: CSS & Design)
-const FlexboxPlayground = lazy(() => import("./pages/playground/FlexboxPlayground"));
-const CssGridGenerator = lazy(() => import("./pages/playground/CssGridGenerator"));
-const BezierEasingVisualizer = lazy(() => import("./pages/playground/BezierEasingVisualizer"));
 const ColorBlindnessSimulator = lazy(() => import("./pages/playground/ColorBlindnessSimulator"));
-const ScrollbarStyler = lazy(() => import("./pages/playground/ScrollbarStyler"));
 const FontPairingVisualizer = lazy(() => import("./pages/playground/FontPairingVisualizer"));
-const CssFilterGenerator = lazy(() => import("./pages/playground/CssFilterGenerator"));
-const NthChildVisualizer = lazy(() => import("./pages/playground/NthChildVisualizer"));
-const KeyframeTimeline = lazy(() => import("./pages/playground/KeyframeTimeline"));
-const CssResetGenerator = lazy(() => import("./pages/playground/CssResetGenerator"));
 const SvgPolygonGenerator = lazy(() => import("./pages/playground/SvgPolygonGenerator"));
-const CssAnimationGenerator = lazy(() => import("./pages/playground/CssAnimationGenerator"));
-const GlassmorphismGenerator = lazy(() => import("./pages/playground/GlassmorphismGenerator"));
-const NeumorphismGenerator = lazy(() => import("./pages/playground/NeumorphismGenerator"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 
@@ -330,8 +318,6 @@ const PublicStatusPage = lazy(() => import("./pages/StatusPage"));
 
 
 // Expansion tools - lazy imports
-const CssGradientAnimator = lazy(() => import("./pages/design/CssGradientAnimator"));
-const CssCardGenerator = lazy(() => import("./pages/design/CssCardGenerator"));
 
 // Advanced Developer (Category 2)
 // Advanced Text & Content (Category 3)
@@ -506,7 +492,6 @@ const App = () => (
                             <Route path="/html-entity-lookup" element={<Navigate to="/tools" replace />} />
               {/* Design */}
               <Route path="/svg-path-editor" element={<SvgPathEditor />} />
-              <Route path="/css-clip-path-generator" element={<CssClipPathGenerator />} />
               <Route path="/favicon-preview" element={<FaviconPreview />} />
               {/* PDF Viewer */}
                             <Route path="/pdf-page-zoom" element={<Navigate to="/tools" replace />} />
@@ -517,25 +502,12 @@ const App = () => (
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
               <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
-              <Route path="/css-gradient-animator" element={<CssGradientAnimator />} />
                             <Route path="/css-tooltip-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/css-card-generator" element={<CssCardGenerator />} />
               {/* Playground - CSS & Design */}
-              <Route path="/flexbox-playground" element={<FlexboxPlayground />} />
-              <Route path="/css-grid-generator" element={<CssGridGenerator />} />
-              <Route path="/bezier-easing-visualizer" element={<BezierEasingVisualizer />} />
               <Route path="/color-blindness-simulator" element={<ColorBlindnessSimulator />} />
                             <Route path="/css-triangle-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/css-scrollbar-styler" element={<ScrollbarStyler />} />
               <Route path="/font-pairing-visualizer" element={<FontPairingVisualizer />} />
-              <Route path="/css-filter-generator" element={<CssFilterGenerator />} />
-              <Route path="/nth-child-visualizer" element={<NthChildVisualizer />} />
-              <Route path="/css-keyframe-timeline" element={<KeyframeTimeline />} />
-              <Route path="/css-reset-generator" element={<CssResetGenerator />} />
               <Route path="/svg-polygon-generator" element={<SvgPolygonGenerator />} />
-              <Route path="/css-animation-generator" element={<CssAnimationGenerator />} />
-              <Route path="/glassmorphism-generator" element={<GlassmorphismGenerator />} />
-              <Route path="/neumorphism-generator" element={<NeumorphismGenerator />} />
               {/* Advanced Developer (Category 2) */}
                             <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
                             <Route path="/ascii-table-generator" element={<Navigate to="/tools" replace />} />

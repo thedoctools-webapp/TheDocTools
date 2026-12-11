@@ -15,7 +15,9 @@ const sims = [
   { id: "achromatomaly", name: "Achromatomaly", pop: "<1%", desc: "Partial color blindness", matrix: "0.618 0.32 0.062 0 0  0.163 0.775 0.062 0 0  0.163 0.32 0.516 0 0  0 0 0 1 0" },
 ];
 
-const sample = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800";
+// The sample is drawn here, so opening the tool contacts no other site.
+const SAMPLE_COLORS = ["#e11d48", "#f97316", "#facc15", "#16a34a", "#0ea5e9", "#2563eb", "#7c3aed", "#db2777", "#78350f", "#65a30d", "#0f766e", "#6b7280"];
+const sample = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">${SAMPLE_COLORS.map((color, index) => `<rect x="${(index % 4) * 80}" y="${Math.floor(index / 4) * 60}" width="80" height="60" fill="${color}"/>`).join("")}</svg>`)}`;
 
 const ColorBlindnessSimulator = () => {
   const [src, setSrc] = useState(sample);
@@ -43,7 +45,7 @@ const ColorBlindnessSimulator = () => {
           {sims.map((s) => (
             <div key={s.id} className="border rounded-lg overflow-hidden bg-card">
               <div className="aspect-video overflow-hidden bg-muted">
-                <img src={src} alt={s.name} className="w-full h-full object-cover" style={s.matrix ? { filter: `url(#cb-${s.id})` } : undefined} crossOrigin="anonymous" />
+                <img src={src} alt={s.name} className="w-full h-full object-cover" style={s.matrix ? { filter: `url(#cb-${s.id})` } : undefined} />
               </div>
               <div className="p-3">
                 <div className="font-semibold text-sm">{s.name}</div>

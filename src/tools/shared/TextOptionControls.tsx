@@ -61,3 +61,25 @@ export function ChoiceRow<T extends string>({ label, value, choices, onChange }:
     </div>
   );
 }
+
+/** A labelled one-line text setting; what is typed is handed on unchanged for the engine to read or refuse. */
+export function TextField({ id, label, value, onChange, className = "w-44", placeholder }: { id: string; label: string; value: string; onChange: (value: string) => void; className?: string; placeholder?: string }) {
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={id}>{label}</Label>
+      <Input id={id} className={`h-11 font-mono ${className}`} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder={placeholder} value={value} onChange={(event) => onChange(event.target.value)} />
+    </div>
+  );
+}
+
+/** A labelled pick-one list for settings with too many choices for buttons. */
+export function SelectField<T extends string>({ id, label, value, choices, onChange }: { id: string; label: string; value: T; choices: ReadonlyArray<readonly [T, string]>; onChange: (value: T) => void }) {
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={id}>{label}</Label>
+      <select id={id} className="block h-11 w-full max-w-xs rounded-md border border-input bg-background px-3 text-sm text-foreground" value={value} onChange={(event) => onChange(event.target.value as T)}>
+        {choices.map(([choice, text]) => <option key={choice} value={choice}>{text}</option>)}
+      </select>
+    </div>
+  );
+}
