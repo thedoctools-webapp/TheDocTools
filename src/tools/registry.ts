@@ -292,6 +292,12 @@ import unixTimeConverter from "./unix-time-converter/tool.config";
 import httpRequestBuilder from "./http-request-builder/tool.config";
 import fileIntegrityChecker from "./file-integrity-checker/tool.config";
 import scientificCalculator from "./scientific-calculator/tool.config";
+import qrCodeGenerator from "./qr-code-generator/tool.config";
+import barcodeGenerator from "./barcode-generator/tool.config";
+import borderRadiusGenerator from "./border-radius-generator/tool.config";
+import gradientGenerator from "./gradient-generator/tool.config";
+import cssShadowGenerator from "./css-shadow-generator/tool.config";
+import emojiPicker from "./emoji-picker/tool.config";
 
 type Loader = () => Promise<{ default: ComponentType }>;
 
@@ -587,6 +593,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: httpRequestBuilder, load: () => import("./http-request-builder/Tool") },
   { config: fileIntegrityChecker, load: () => import("./file-integrity-checker/Tool") },
   { config: scientificCalculator, load: () => import("./scientific-calculator/Tool") },
+  { config: qrCodeGenerator, load: () => import("./qr-code-generator/Tool") },
+  { config: barcodeGenerator, load: () => import("./barcode-generator/Tool") },
+  { config: borderRadiusGenerator, load: () => import("./border-radius-generator/Tool") },
+  { config: gradientGenerator, load: () => import("./gradient-generator/Tool") },
+  { config: cssShadowGenerator, load: () => import("./css-shadow-generator/Tool") },
+  { config: emojiPicker, load: () => import("./emoji-picker/Tool") },
 ];
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);

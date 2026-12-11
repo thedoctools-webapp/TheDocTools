@@ -26,7 +26,7 @@ const groups = {
     items: [
       { title: "Remove background", href: "/remove-background" },
       { title: "Image converter", href: "/image-converter" },
-      { title: "CSS gradient generator", href: "/css-gradient-generator" },
+      { title: "CSS gradient generator", href: "/gradient-generator" },
       { title: "Color picker", href: "/color-picker" },
     ],
   },

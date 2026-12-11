@@ -13,7 +13,7 @@ import {
   Terminal, Eye, Box, FlipVertical, Radio, Shuffle, WrapText, Link,
   Key, FileType, Pentagon, ScanLine, ZoomIn, FileX,
   ImagePlus, FilePlus, Underline, Strikethrough, Pencil, ArrowRight,
-  Mail, Printer, Shield,
+  Mail, Printer, Shield, QrCode, Barcode, Smile,
 } from "lucide-react";
 
 export interface ToolDef {
@@ -324,8 +324,8 @@ export const categories: ToolCategory[] = [
   {
     label: "Generators",
     tools: [
-      { title: "QR Code Generator", description: "Generate QR codes from text or URLs", icon: Zap, colorClass: "bg-role-dev", href: "/qr-code-generator", tags: ["qr", "code", "generate", "url"], isNew: true },
-      { title: "Barcode Generator", description: "Generate barcodes from text or numbers", icon: Zap, colorClass: "bg-role-dev", href: "/barcode-generator", tags: ["barcode", "generate", "code128"], isNew: true },
+      { title: "QR Code Generator", description: "Turn text or a web address into a QR code, saved as SVG or PNG", icon: QrCode, colorClass: "bg-role-dev", href: "/qr-code-generator", tags: ["qr", "code", "generate", "url", "link"], isNew: true },
+      { title: "Barcode Generator", description: "Code 128, Code 39, EAN, UPC-A and ITF-14 barcodes with check digits handled", icon: Barcode, colorClass: "bg-role-dev", href: "/barcode-generator", tags: ["barcode", "generate", "code128", "ean", "upc"], isNew: true },
       { title: "Random Number Generator", description: "Generate random numbers within a range", icon: Hash, colorClass: "bg-role-dev", href: "/random-number-generator", tags: ["random", "number", "generate"], isNew: true },
       { title: "Random Color Generator", description: "Generate random colours as HEX, RGB or HSL", icon: Palette, colorClass: "bg-role-dev", href: "/random-color-generator", tags: ["random", "color", "hex", "generate"], isNew: true },
       { title: "Random Password List", description: "Generate a list of secure passwords", icon: KeyRound, colorClass: "bg-role-dev", href: "/random-password-list", tags: ["password", "list", "generate", "secure"], isNew: true },
@@ -377,12 +377,9 @@ export const categories: ToolCategory[] = [
     label: "Misc Utilities",
     tools: [
       { title: "Color Palette Generator", description: "Build a palette around your colour", icon: Palette, colorClass: "bg-role-productivity", href: "/color-palette-generator", tags: ["color", "palette", "generate", "design"], isNew: true },
-      { title: "Gradient Generator", description: "Generate CSS gradient code", icon: Palette, colorClass: "bg-role-productivity", href: "/gradient-generator", tags: ["gradient", "css", "generate", "design"], isNew: true },
-      { title: "CSS Shadow Generator", description: "Generate box-shadow CSS code", icon: Palette, colorClass: "bg-role-productivity", href: "/css-shadow-generator", tags: ["shadow", "css", "box-shadow", "generate"], isNew: true },
-      { title: "Border Radius Generator", description: "Generate border-radius CSS", icon: Palette, colorClass: "bg-role-productivity", href: "/border-radius-generator", tags: ["border", "radius", "css", "generate"], isNew: true },
       { title: "Markdown to HTML", description: "Convert Markdown to HTML code, including tables, code blocks, task lists and strike-through.", icon: Code, colorClass: "bg-role-productivity", href: "/markdown-to-html", tags: ["markdown", "html", "convert"], isNew: true },
       { title: "HTML to Markdown", description: "Convert HTML to Markdown: headings, lists, links, pictures, tables and code blocks, with scripts and styles left out.", icon: Code, colorClass: "bg-role-productivity", href: "/html-to-markdown", tags: ["html", "markdown", "convert"], isNew: true },
-      { title: "Emoji Picker", description: "Browse and copy emojis", icon: Zap, colorClass: "bg-role-productivity", href: "/emoji-picker", tags: ["emoji", "copy", "browse"], isNew: true },
+      { title: "Emoji Picker", description: "Search the full emoji list, pick a skin tone and copy", icon: Smile, colorClass: "bg-role-productivity", href: "/emoji-picker", tags: ["emoji", "copy", "search", "smiley"], isNew: true },
       { title: "Time Zone Converter", description: "Convert a date and time between zones, with daylight saving", icon: Clock, colorClass: "bg-role-productivity", href: "/time-zone-converter", tags: ["timezone", "convert", "time", "zone"], isNew: true },
       { title: "UUID Validator", description: "Validate UUID format and version", icon: Hash, colorClass: "bg-role-productivity", href: "/uuid-validator", tags: ["uuid", "validate", "format"], isNew: true },
     ],
@@ -554,6 +551,9 @@ export const categories: ToolCategory[] = [
     label: "CSS Generators",
     tools: [
       { title: "CSS Gradient Animator", description: "Generate animated gradients", icon: Palette, colorClass: "bg-role-dev", href: "/css-gradient-animator", tags: ["css", "gradient", "animation"], isNew: true },
+      { title: "Gradient Generator", description: "Linear, radial or conic CSS gradients from 2 to 6 colours", icon: Palette, colorClass: "bg-role-dev", href: "/gradient-generator", tags: ["gradient", "css", "generate", "background"], isNew: true },
+      { title: "CSS Shadow Generator", description: "One box shadow with blur, spread, opacity and inner option", icon: Palette, colorClass: "bg-role-dev", href: "/css-shadow-generator", tags: ["shadow", "css", "box-shadow", "inset"], isNew: true },
+      { title: "Border Radius Generator", description: "Round each corner in px, % or rem and copy the shortest CSS", icon: Palette, colorClass: "bg-role-dev", href: "/border-radius-generator", tags: ["border", "radius", "css", "rounded"], isNew: true },
       { title: "CSS Button Generator", description: "Button CSS with a readable label colour", icon: Zap, colorClass: "bg-role-dev", href: "/css-button-generator", tags: ["css", "button"], isNew: true },
       { title: "CSS Loader Generator", description: "Spinner or bouncing dots in your colour", icon: Zap, colorClass: "bg-role-dev", href: "/css-loader-generator", tags: ["css", "loader"], isNew: true },
       { title: "SVG Blob Generator", description: "Generate organic blobs", icon: Sparkles, colorClass: "bg-role-dev", href: "/svg-blob-generator", tags: ["svg", "blob"], isNew: true },

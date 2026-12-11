@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T15:18:32.699Z",
+  "generatedAt": "2026-12-11T17:57:08.074Z",
   "viewport": "mixed",
-  "total": 312,
-  "passed": 312,
+  "total": 322,
+  "passed": 322,
   "results": [
     {
       "slug": "add-header-footer",
@@ -101,6 +101,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "barcode-generator",
+      "status": "pass",
+      "detail": "EAN-13 scans back with its check digit added",
+      "file": "barcode.png (1846B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "barcode-generator",
+      "status": "pass",
+      "detail": "EAN-13 scans back with its check digit added",
+      "file": "barcode.png (1846B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "base64-decoder",
       "status": "pass",
       "detail": "UTF-8 Base64 round-trip verified",
@@ -161,6 +177,22 @@
       "status": "pass",
       "detail": "exact, not upside down",
       "file": "quad.png (123B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "border-radius-generator",
+      "status": "pass",
+      "detail": "shortest two-value form",
+      "file": "border-radius.css (44B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "border-radius-generator",
+      "status": "pass",
+      "detail": "shortest two-value form",
+      "file": "border-radius.css (44B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -373,6 +405,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "css-shadow-generator",
+      "status": "pass",
+      "detail": "inner shadow with opacity applied",
+      "file": "box-shadow.css (72B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "css-shadow-generator",
+      "status": "pass",
+      "detail": "inner shadow with opacity applied",
+      "file": "box-shadow.css (72B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "csv-to-excel",
       "status": "pass",
       "detail": "codes kept, numbers typed",
@@ -577,6 +625,22 @@
       "status": "pass",
       "detail": "jpg 8x6",
       "file": "quad-3frames.jpg (878B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "gradient-generator",
+      "status": "pass",
+      "detail": "conic gradient with three read colours",
+      "file": "gradient.css (99B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "gradient-generator",
+      "status": "pass",
+      "detail": "conic gradient with three read colours",
+      "file": "gradient.css (99B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1633,6 +1697,22 @@
       "status": "pass",
       "detail": "3377B protected PDF",
       "file": "protected_sample.pdf (3377B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "qr-code-generator",
+      "status": "pass",
+      "detail": "scans back exactly, 481px square",
+      "file": "qr-code.png (622B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "qr-code-generator",
+      "status": "pass",
+      "detail": "scans back exactly, 481px square",
+      "file": "qr-code.png (622B)",
       "errors": [],
       "viewport": "mobile"
     },

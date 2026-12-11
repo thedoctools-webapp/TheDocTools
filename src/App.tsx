@@ -185,13 +185,6 @@ const SvgPolygonGenerator = lazy(() => import("./pages/playground/SvgPolygonGene
 const CssAnimationGenerator = lazy(() => import("./pages/playground/CssAnimationGenerator"));
 const GlassmorphismGenerator = lazy(() => import("./pages/playground/GlassmorphismGenerator"));
 const NeumorphismGenerator = lazy(() => import("./pages/playground/NeumorphismGenerator"));
-// Productivity Tools
-const QrCodeGenerator = lazy(() => import("./pages/productivity/QrCodeGenerator"));
-const BarcodeGenerator = lazy(() => import("./pages/productivity/BarcodeGenerator"));
-const GradientGenerator = lazy(() => import("./pages/productivity/GradientGenerator"));
-const CssShadowGenerator = lazy(() => import("./pages/productivity/CssShadowGenerator"));
-const BorderRadiusGenerator = lazy(() => import("./pages/productivity/BorderRadiusGenerator"));
-const EmojiPicker = lazy(() => import("./pages/productivity/EmojiPicker"));
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
 
@@ -494,14 +487,8 @@ const App = () => (
               <Route path="/json-formatter" element={<JsonFormatter />} />
               <Route path="/regex-tester" element={<RegexTester />} />
               {/* Productivity Tools */}
-              <Route path="/qr-code-generator" element={<QrCodeGenerator />} />
-              <Route path="/barcode-generator" element={<BarcodeGenerator />} />
                             <Route path="/random-name-generator" element={<Navigate to="/tools" replace />} />
                             <Route path="/random-date-generator" element={<Navigate to="/tools" replace />} />
-              <Route path="/gradient-generator" element={<GradientGenerator />} />
-              <Route path="/css-shadow-generator" element={<CssShadowGenerator />} />
-              <Route path="/border-radius-generator" element={<BorderRadiusGenerator />} />
-              <Route path="/emoji-picker" element={<EmojiPicker />} />
               {/* New Image Effects */}
                             <Route path="/image-to-ascii" element={<Navigate to="/tools" replace />} />
                             <Route path="/image-mosaic" element={<Navigate to="/tools" replace />} />

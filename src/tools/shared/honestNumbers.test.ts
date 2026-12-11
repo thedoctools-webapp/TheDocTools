@@ -4,7 +4,6 @@ import { dayOfYear, instantsForWallTime, isoWeek, zoneOffsetMinutes } from "./zo
 import { convertCurrency, currencyDecimals } from "../currency-converter/engine";
 import { convertTimeZone } from "../time-zone-converter/engine";
 import { measurePage, pageWeightReport, readAttributes } from "../page-speed-estimator/engine";
-import { getAllProductivityConfigs } from "@/lib/productivityEngine";
 
 describe("currency converter", () => {
   it("uses only the rate the user types", () => {
@@ -63,12 +62,5 @@ describe("page weight checker", () => {
     expect(report).not.toMatch(/TTFB|FCP|LCP|~\d/);
     expect(report).toContain("does not measure loading time");
     expect(() => pageWeightReport("just words")).toThrow("does not look like HTML");
-  });
-});
-
-describe("old built-in tables", () => {
-  it("no longer ships exchange rates or a second copy of the unit tables", () => {
-    const moved = ["/currency-converter", "/time-zone-converter", "/unit-converter", "/length-converter", "/weight-converter", "/temperature-converter", "/area-converter", "/speed-converter", "/time-converter", "/data-storage-converter"];
-    expect(getAllProductivityConfigs().some((c) => moved.includes(c.href))).toBe(false);
   });
 });

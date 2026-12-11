@@ -27,13 +27,14 @@ interface TextToolShellProps<O extends object> {
   renderResult?: (output: string, options: O) => ReactNode;
   onResult?: (output: string, options: O) => void;
   copyLabel?: (options: O) => string;
+  downloadLabel?: string;
   history?: string[];
   onCopy?: (output: string, options: O) => void;
   specs?: ToolSpecs;
   showHistory?: (options: O) => boolean;
 }
 
-export default function TextToolShell<O extends object>({ config, icon, colorClass, loadEngine, defaultOptions, actionLabel, safetyNotice, safetyNoticeTone = "caution", renderCustomInput, renderInputFeedback, renderOptions, renderResult, onResult, copyLabel, history = [], onCopy, specs, showHistory }: TextToolShellProps<O>) {
+export default function TextToolShell<O extends object>({ config, icon, colorClass, loadEngine, defaultOptions, actionLabel, safetyNotice, safetyNoticeTone = "caution", renderCustomInput, renderInputFeedback, renderOptions, renderResult, onResult, copyLabel, downloadLabel, history = [], onCopy, specs, showHistory }: TextToolShellProps<O>) {
   const [input, setInput] = useState("");
   const [options, setOptions] = useState<O>((defaultOptions ?? {}) as O);
   const [output, setOutput] = useState("");
@@ -160,7 +161,7 @@ export default function TextToolShell<O extends object>({ config, icon, colorCla
             {renderResult ? renderResult(output, options) : <CodeEditor value={output} readOnly label="Result" language="text" minHeight={100} maxHeight={220} showCopyButton={false} />}
             <div className="flex flex-wrap gap-3">
               <Button variant="outline" onClick={() => onCopy ? onCopy(output, options) : void copyResult()}><Copy className="h-4 w-4" aria-hidden="true" /> {copyLabel?.(options) ?? "Copy result"}</Button>
-              <Button variant="outline" onClick={downloadResult}><Download className="h-4 w-4" aria-hidden="true" /> Download result</Button>
+              <Button variant="outline" onClick={downloadResult}><Download className="h-4 w-4" aria-hidden="true" /> {downloadLabel ?? "Download result"}</Button>
             </div>
           </section>
         )}
