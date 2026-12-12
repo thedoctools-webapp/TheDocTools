@@ -294,6 +294,10 @@ import photoCollage from "./photo-collage/tool.config";
 import instagramStoryMaker from "./instagram-story-maker/tool.config";
 import textToSpeech from "./text-to-speech/tool.config";
 import speechToText from "./speech-to-text/tool.config";
+import annotatePdf from "./annotate-pdf/tool.config";
+import pdfMarkupTool from "./pdf-markup-tool/tool.config";
+import fillPdfForms from "./fill-pdf-forms/tool.config";
+import createFillablePdf from "./create-fillable-pdf/tool.config";
 import wordToTxt from "./word-to-txt/tool.config";
 import wordToJpg from "./word-to-jpg/tool.config";
 import wordToPng from "./word-to-png/tool.config";
@@ -641,6 +645,10 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: instagramStoryMaker, load: () => import("./instagram-story-maker/Tool") },
   { config: textToSpeech, load: () => import("./text-to-speech/Tool") },
   { config: speechToText, load: () => import("./speech-to-text/Tool") },
+  { config: annotatePdf, load: () => import("./annotate-pdf/Tool") },
+  { config: pdfMarkupTool, load: () => import("./pdf-markup-tool/Tool") },
+  { config: fillPdfForms, load: () => import("./fill-pdf-forms/Tool") },
+  { config: createFillablePdf, load: () => import("./create-fillable-pdf/Tool") },
   { config: wordToTxt, load: () => import("./word-to-txt/Tool") },
   { config: wordToJpg, load: () => import("./word-to-jpg/Tool") },
   { config: wordToPng, load: () => import("./word-to-png/Tool") },

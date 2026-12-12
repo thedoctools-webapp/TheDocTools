@@ -113,9 +113,7 @@ const HtmlToPdf = lazy(() => import("./pages/HtmlToPdf"));
 const PdfToPpt = lazy(() => import("./pages/PdfToPpt"));
 const PdfToExcel = lazy(() => import("./pages/PdfToExcel"));
 // Advanced PDF
-const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 // New PDF tools
-const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 // Image Tools
 // Word Tools
@@ -138,9 +136,7 @@ const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 // PDF Viewer Tools
 // New PDF Tools (47-tool expansion)
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
-const PdfMarkupTool = lazy(() => import("./pages/pdf/PdfMarkupTool"));
 const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
-const CreateFillablePdf = lazy(() => import("./pages/pdf/CreateFillablePdf"));
 // Playground (Category 1: CSS & Design)
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -400,9 +396,7 @@ const App = () => (
               <Route path="/pdf-to-ppt" element={<PdfToPpt />} />
               <Route path="/pdf-to-excel" element={<PdfToExcel />} />
               {/* Advanced PDF */}
-              <Route path="/annotate-pdf" element={<AnnotatePdf />} />
               {/* New PDF Tools */}
-              <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
               {/* Image Tools */}
               {/* Word Tools */}
@@ -438,9 +432,7 @@ const App = () => (
                             <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
-              <Route path="/pdf-markup-tool" element={<PdfMarkupTool />} />
               <Route path="/email-to-pdf" element={<EmailToPdf />} />
-              <Route path="/create-fillable-pdf" element={<CreateFillablePdf />} />
               {/* New expansion tools */}
                             <Route path="/css-tooltip-generator" element={<Navigate to="/tools" replace />} />
               {/* Playground - CSS & Design */}
