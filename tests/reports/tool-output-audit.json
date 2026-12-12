@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-12T02:09:06.739Z",
+  "generatedAt": "2026-12-12T02:35:01.962Z",
   "viewport": "mixed",
-  "total": 392,
-  "passed": 392,
+  "total": 400,
+  "passed": 400,
   "results": [
     {
       "slug": "add-header-footer",
@@ -37,6 +37,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "add-text-to-photo",
+      "status": "pass",
+      "detail": "64x48 with text",
+      "file": "sample-text.png (689B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "add-text-to-photo",
+      "status": "pass",
+      "detail": "64x48 with text",
+      "file": "sample-text.png (689B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "add-watermark",
       "status": "pass",
       "detail": "3 pages watermarked",
@@ -1457,6 +1473,22 @@
       "status": "pass",
       "detail": "419 text pixels, 2269 untouched",
       "file": "sample-watermarked.png (1519B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "instagram-story-maker",
+      "status": "pass",
+      "detail": "1080x1920",
+      "file": "sample-story.png (87987B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "instagram-story-maker",
+      "status": "pass",
+      "detail": "1080x1920",
+      "file": "sample-story.png (87987B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1989,6 +2021,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "photo-collage",
+      "status": "pass",
+      "detail": "two cells, 1224x616",
+      "file": "collage.png (39662B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "photo-collage",
+      "status": "pass",
+      "detail": "two cells, 1224x616",
+      "file": "collage.png (39662B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "png-compressor",
       "status": "pass",
       "detail": "29562B to 13760B, pixels equal",
@@ -2161,6 +2209,22 @@
       "status": "pass",
       "detail": "matches, positions and groups listed",
       "file": "regex-result.txt (167B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "remove-background",
+      "status": "pass",
+      "detail": "background see-through, subject and enclosed white kept",
+      "file": "subject-no-background.png (798B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "remove-background",
+      "status": "pass",
+      "detail": "background see-through, subject and enclosed white kept",
+      "file": "subject-no-background.png (798B)",
       "errors": [],
       "viewport": "mobile"
     },

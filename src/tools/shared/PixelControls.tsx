@@ -28,7 +28,15 @@ export function SaveAsChoice({ value, onChange }: { value: SaveAs; onChange: (va
  * small copy of the first picture, so what is shown is what the full run does.
  * `scale` lets size-based settings (blur, block size) shrink with the copy.
  */
-export function PixelPreview<O>({ files, options, apply }: { files: File[]; options: O; apply: (raster: Raster, options: O, scale: number) => Raster }) {
+/** Grey squares behind a picture, so see-through areas can be told from white ones. */
+export const CHECKER_STYLE = { backgroundImage: "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--card)) 0% 50%)", backgroundSize: "16px 16px" } as const;
+
+export interface PreviewPick { x: number; y: number; color: { r: number; g: number; b: number; a: number } }
+/**
+ * `onPick` reports a click or tap on the preview: where it was, in percent of the picture, and the colour
+ * the original picture has there. Whatever it sets must also have a field of its own for keyboard use.
+ */
+export function PixelPreview<O>({ files, options, apply, checker, onPick, pickHint }: { files: File[]; options: O; apply: (raster: Raster, options: O, scale: number) => Raster; checker?: boolean; onPick?: (pick: PreviewPick) => void; pickHint?: string }) {
   const file = files[0];
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [small, setSmall] = useState<{ raster: Raster; scale: number } | null>(null);
@@ -65,10 +73,20 @@ export function PixelPreview<O>({ files, options, apply }: { files: File[]; opti
   if (!file) return null;
   return (
     <figure className="space-y-2">
-      <canvas ref={canvasRef} role="img" aria-label="Preview of the result" className={`mx-auto max-h-72 max-w-full rounded-md border border-border bg-muted ${small && !note ? "" : "hidden"}`} />
+      <canvas
+        ref={canvasRef} role="img" aria-label="Preview of the result" style={checker ? CHECKER_STYLE : undefined}
+        className={`mx-auto max-h-72 max-w-full rounded-md border border-border ${checker ? "" : "bg-muted"} ${onPick ? "cursor-crosshair touch-manipulation" : ""} ${small && !note ? "" : "hidden"}`}
+        onClick={onPick && small ? (event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          if (rect.width < 1 || rect.height < 1) return;
+          const fx = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)), fy = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+          const src = small.raster, i = (Math.min(src.height - 1, Math.floor(fy * src.height)) * src.width + Math.min(src.width - 1, Math.floor(fx * src.width))) * 4;
+          onPick({ x: Math.round(fx * 100), y: Math.round(fy * 100), color: { r: src.data[i], g: src.data[i + 1], b: src.data[i + 2], a: src.data[i + 3] / 255 } });
+        } : undefined}
+      />
       {note && <p role="status" className="text-sm text-destructive">{note}</p>}
       <figcaption className="text-center text-xs text-muted-foreground">
-        {small && small.scale < 1 ? "Preview at reduced size." : "Preview."}{files.length > 1 ? ` First of ${files.length} pictures; the same settings apply to all.` : ""}
+        {small && small.scale < 1 ? "Preview at reduced size." : "Preview."}{pickHint ? ` ${pickHint}` : ""}{files.length > 1 ? ` First of ${files.length} pictures; the same settings apply to all.` : ""}
       </figcaption>
     </figure>
   );

@@ -229,6 +229,14 @@ const SPECS = [
     ["image-cropper", PNG, [/^1:1$/, /^Crop$/], "sample-cropped.png", (b) => { const z = pngSize(b); assert(z.w === 48 && z.h === 48, `size ${z.w}x${z.h}`); return "centred square 48x48"; }],
   ].map(([slug, fixture, clicks, wantName, look]) => ({ slug, files: [fixture], waitAfterUpload: 1200, clicks, waitForResult: "Your file is ready",
     check: async (b, name) => { assert(name === wantName, `unexpected download name: ${name}`); return look(b); } })),
+  // -------- background removal, text, collage and story on the shared picture engine --------
+  ...[
+    ["remove-background", [FIX("subject.png")], [/^Remove background$/], "subject-no-background.png", (b) => { const p = readPng(b); assert(p.width === 400 && p.height === 300, "size changed"); assert(p.at(350, 20)[3] === 0, "background still there"); const s = p.at(120, 150), hole = p.at(200, 150); assert(s[0] === 230 && s[1] === 60 && s[3] === 255, `subject changed: ${s}`); assert(hole[3] === 255, "enclosed white should stay"); return "background see-through, subject and enclosed white kept"; }],
+    ["add-text-to-photo", [PNG], [/^Add text$/], "sample-text.png", (b) => { const z = pngSize(b); assert(z.w === 64 && z.h === 48, `size ${z.w}x${z.h}`); return "64x48 with text"; }],
+    ["photo-collage", [PNG, FIX("quad.png")], [/^Make collage of 2 pictures$/], "collage.png", (b) => { const z = pngSize(b); assert(z.w === 1224 && z.h === 616, `size ${z.w}x${z.h}`); return "two cells, 1224x616"; }],
+    ["instagram-story-maker", [PNG], [/^Make story$/], "sample-story.png", (b) => { const z = pngSize(b); assert(z.w === 1080 && z.h === 1920, `size ${z.w}x${z.h}`); return "1080x1920"; }],
+  ].map(([slug, files, clicks, wantName, look]) => ({ slug, files, waitAfterUpload: 1200, clicks, waitForResult: "Your file is ready",
+    check: async (b, name) => { assert(name === wantName, `unexpected download name: ${name}`); return look(b); } })),
 
   // -------- data --------
   // Workbook tools: the downloaded file is opened and its cells compared with tests/fixtures/orders.xlsx.

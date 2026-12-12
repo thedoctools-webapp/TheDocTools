@@ -288,6 +288,10 @@ import heicToPng from "./heic-to-png/tool.config";
 import imageResizer from "./image-resizer/tool.config";
 import imageUpscaler from "./image-upscaler/tool.config";
 import imageCropper from "./image-cropper/tool.config";
+import removeBackground from "./remove-background/tool.config";
+import addTextToPhoto from "./add-text-to-photo/tool.config";
+import photoCollage from "./photo-collage/tool.config";
+import instagramStoryMaker from "./instagram-story-maker/tool.config";
 import wordToTxt from "./word-to-txt/tool.config";
 import wordToJpg from "./word-to-jpg/tool.config";
 import wordToPng from "./word-to-png/tool.config";
@@ -629,6 +633,10 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: imageResizer, load: () => import("./image-resizer/Tool") },
   { config: imageUpscaler, load: () => import("./image-upscaler/Tool") },
   { config: imageCropper, load: () => import("./image-cropper/Tool") },
+  { config: removeBackground, load: () => import("./remove-background/Tool") },
+  { config: addTextToPhoto, load: () => import("./add-text-to-photo/Tool") },
+  { config: photoCollage, load: () => import("./photo-collage/Tool") },
+  { config: instagramStoryMaker, load: () => import("./instagram-story-maker/Tool") },
   { config: wordToTxt, load: () => import("./word-to-txt/Tool") },
   { config: wordToJpg, load: () => import("./word-to-jpg/Tool") },
   { config: wordToPng, load: () => import("./word-to-png/Tool") },

@@ -118,10 +118,6 @@ const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 // Image Tools
-const RemoveBackground = lazy(() => import("./pages/RemoveBackground"));
-const AddTextToPhoto = lazy(() => import("./pages/AddTextToPhoto"));
-const PhotoCollage = lazy(() => import("./pages/PhotoCollage"));
-const InstagramStoryMaker = lazy(() => import("./pages/InstagramStoryMaker"));
 // Word Tools
 // Excel Tools
 // Text Tools
@@ -411,10 +407,6 @@ const App = () => (
               <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
               {/* Image Tools */}
-              <Route path="/remove-background" element={<RemoveBackground />} />
-              <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
-              <Route path="/photo-collage" element={<PhotoCollage />} />
-              <Route path="/instagram-story-maker" element={<InstagramStoryMaker />} />
               {/* Word Tools */}
               {/* Excel Tools */}
               {/* Text Tools */}

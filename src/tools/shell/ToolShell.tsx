@@ -55,6 +55,9 @@ function inputTypes(accept: string): string {
   return types.length ? types.join(", ") : parts[0].toUpperCase();
 }
 
+/** Grey squares behind a result picture, so see-through areas can be told from white ones. */
+const RESULT_BACKDROP = { backgroundImage: "repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--card)) 0% 50%)", backgroundSize: "16px 16px" } as const;
+
 const REPORT_ROWS_SHOWN = 500;
 
 /** On-screen findings for read-only tools. Cells are plain text on purpose: values come from the user's file. */
@@ -320,7 +323,7 @@ export default function ToolShell<O>({
               </dl>
             )}
             {!result.report && output.mime.startsWith("image/") && downloadUrl && (
-              <img src={downloadUrl} alt={`Result: ${output.name}`} className="mx-auto max-h-[28rem] max-w-full rounded-md border border-border bg-muted object-contain" />
+              <img src={downloadUrl} alt={`Result: ${output.name}`} style={RESULT_BACKDROP} className="mx-auto max-h-[28rem] max-w-full rounded-md border border-border object-contain" />
             )}
             <div className="flex flex-wrap gap-3">
               {(!result.report || result.report.rows.length > 0) && (
