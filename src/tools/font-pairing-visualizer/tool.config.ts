@@ -16,6 +16,7 @@ const config: ToolConfig = {
   howToSteps: ["Choose a heading font and a body font, or pick a suggested pair","Set the weights and sizes and look at the sample","Press Generate CSS and copy the code"],
   related: ["css-card-generator","css-unit-converter","color-palette-generator"],
   privacy: "hybrid",
+  outside: "The fonts you pick are loaded from Google Fonts, so your browser contacts Google while you use this tool. The tool has no text box, so nothing you write is sent.",
   input: {"accept":"text/plain","multiple":false,"minFiles":1,"maxFiles":1,"maxSizeMb":1},
   output: {"mime":"text/css;charset=utf-8","fileName":"fonts.css"},
 };

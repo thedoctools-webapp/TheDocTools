@@ -198,7 +198,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
           <div>
             <h2 className="font-display text-xl font-bold text-foreground">Client-side only</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              We never see your data. Every tool runs locally in your browser | no upload, no signup, no watermark.
+              We never see your data. Tools run in your browser | no upload of your files, no signup, no watermark. The few that use a browser or web service say so on their page.
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">

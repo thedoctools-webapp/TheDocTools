@@ -292,6 +292,8 @@ import removeBackground from "./remove-background/tool.config";
 import addTextToPhoto from "./add-text-to-photo/tool.config";
 import photoCollage from "./photo-collage/tool.config";
 import instagramStoryMaker from "./instagram-story-maker/tool.config";
+import textToSpeech from "./text-to-speech/tool.config";
+import speechToText from "./speech-to-text/tool.config";
 import wordToTxt from "./word-to-txt/tool.config";
 import wordToJpg from "./word-to-jpg/tool.config";
 import wordToPng from "./word-to-png/tool.config";
@@ -637,6 +639,8 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: addTextToPhoto, load: () => import("./add-text-to-photo/Tool") },
   { config: photoCollage, load: () => import("./photo-collage/Tool") },
   { config: instagramStoryMaker, load: () => import("./instagram-story-maker/Tool") },
+  { config: textToSpeech, load: () => import("./text-to-speech/Tool") },
+  { config: speechToText, load: () => import("./speech-to-text/Tool") },
   { config: wordToTxt, load: () => import("./word-to-txt/Tool") },
   { config: wordToJpg, load: () => import("./word-to-jpg/Tool") },
   { config: wordToPng, load: () => import("./word-to-png/Tool") },
@@ -691,6 +695,15 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
 
 export const toolConfigs = TOOL_REGISTRY.map((t) => t.config);
 export const getToolConfig = (slug: string) => toolConfigs.find((c) => c.slug === slug);
+/** Tools that are not fully local, each with its own sentence on what leaves the device. */
+export const toolsUsingOutsideServices = toolConfigs.filter((c) => c.outside);
+/** One sentence naming them, for site-wide privacy statements. */
+export const outsideServicesSentence = () => {
+  const names = toolsUsingOutsideServices.map((c) => c.name);
+  if (names.length === 0) return "";
+  const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  return `${list} ${names.length === 1 ? "uses a service" : "use services"} of your browser or the web, and ${names.length === 1 ? "its page says" : "their pages say"} what is sent and to whom.`;
+};
 
 /** Routes for App.tsx (path + lazy loader). */
 export const toolRoutes = TOOL_REGISTRY.map((t) => ({ path: `/${t.config.slug}`, load: t.load }));

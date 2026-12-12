@@ -22,7 +22,7 @@ export default function SubcategoryHub() {
   );
   const canonical = url.absolute(url.subcategory(category, subcategory));
   const title = `${subcategory.name} tools | ${category.name} | DocTools`;
-  const description = `${subcategory.summary} Every tool runs in your browser with no upload or signup.`;
+  const description = `${subcategory.summary} The tools run in your browser with no signup; a tool that uses an outside service says so on its page.`;
 
   const jsonLd = {
     "@context": "https://schema.org",

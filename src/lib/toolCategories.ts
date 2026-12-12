@@ -220,8 +220,8 @@ export const categories: ToolCategory[] = [
   {
     label: "Text Tools",
     tools: [
-      { title: "Text to Speech", description: "Convert text into natural spoken audio", icon: Volume2, colorClass: "bg-role-text", href: "/text-to-speech", tags: ["text", "speech", "audio", "voice", "tts"] },
-      { title: "Speech to Text", description: "Transcribe spoken words into text", icon: Mic, colorClass: "bg-role-text", href: "/speech-to-text", tags: ["speech", "text", "transcribe", "voice", "stt"] },
+      { title: "Text to Speech", description: "Have text read aloud by a voice in your browser", icon: Volume2, colorClass: "bg-role-text", href: "/text-to-speech", tags: ["text", "speech", "audio", "voice", "tts"] },
+      { title: "Speech to Text", description: "Dictate into your microphone and get editable text", icon: Mic, colorClass: "bg-role-text", href: "/speech-to-text", tags: ["speech", "text", "transcribe", "voice", "stt"] },
       { title: "Word Counter", description: "Count words, characters, sentences and paragraphs", icon: AlignLeft, colorClass: "bg-role-text", href: "/word-counter", tags: ["word", "count", "character", "sentence"] },
       { title: "Case Converter", description: "Convert text between uppercase, lowercase and more", icon: ArrowUpDown, colorClass: "bg-role-text", href: "/case-converter", tags: ["case", "uppercase", "lowercase", "title", "convert"] },
       { title: "Remove Duplicate Lines", description: "Remove repeated lines from your text", icon: Copy, colorClass: "bg-role-text", href: "/remove-duplicate-lines", tags: ["duplicate", "remove", "lines", "unique", "deduplicate"] },

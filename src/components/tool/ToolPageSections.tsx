@@ -149,12 +149,16 @@ export const ToolPageSections = ({ content }: { content: GeneratedToolContent })
 
     {/* 11 | Trust badges */}
     <div className="mt-10 flex flex-wrap gap-4 border-t border-border/40 pt-6 text-xs">
-      <span className="flex items-center gap-1.5">
-        <ShieldCheck aria-hidden className="h-4 w-4 text-primary" /> No uploads, no tracking of file content
-      </span>
-      <span className="flex items-center gap-1.5">
-        <Zap aria-hidden className="h-4 w-4 text-primary" /> Runs on your device, no upload wait
-      </span>
+      {!content.outside && (
+        <>
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck aria-hidden className="h-4 w-4 text-primary" /> No uploads, no tracking of file content
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Zap aria-hidden className="h-4 w-4 text-primary" /> Runs on your device, no upload wait
+          </span>
+        </>
+      )}
       <span className="flex items-center gap-1.5">
         <Lock aria-hidden className="h-4 w-4 text-primary" /> Free, with no account required
       </span>

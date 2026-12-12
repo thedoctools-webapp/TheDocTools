@@ -121,8 +121,6 @@ const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 // Word Tools
 // Excel Tools
 // Text Tools
-const TextToSpeech = lazy(() => import("./pages/TextToSpeech"));
-const SpeechToText = lazy(() => import("./pages/SpeechToText"));
 // PowerPoint Tools
 
 // Image Conversion Tools
@@ -410,8 +408,6 @@ const App = () => (
               {/* Word Tools */}
               {/* Excel Tools */}
               {/* Text Tools */}
-              <Route path="/text-to-speech" element={<TextToSpeech />} />
-              <Route path="/speech-to-text" element={<SpeechToText />} />
               {/* PowerPoint Tools */}
               {/* Image Conversion */}
               {/* Image Editing */}

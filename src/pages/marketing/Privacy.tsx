@@ -1,4 +1,5 @@
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { outsideServicesSentence } from "@/tools/registry";
 
 export default function Privacy() {
   return (
@@ -14,6 +15,7 @@ export default function Privacy() {
         <p>
           DocTools is designed so that your files never leave your device. Every tool runs locally in your browser. We do not upload, store, or process the contents of your documents on our servers.
         </p>
+        <p>{outsideServicesSentence()} DocTools itself receives none of that content.</p>
 
         <h2>What we collect</h2>
         <ul>

@@ -18,6 +18,8 @@ export interface ToolConfig {
   howToSteps: string[];
   related: string[];         // slugs of related tools
   privacy: PrivacyMode;
+  /** For a tool that is not fully local: one plain sentence saying what leaves the device and where it goes. Pages show it instead of the "no upload" wording. */
+  outside?: string;
   /** batch: the engine runs once per file; several outputs are delivered as one ZIP. */
   input: { accept: string; multiple: boolean; minFiles?: number; maxFiles?: number; maxSizeMb?: number; batch?: boolean };
   /** prefix: batch tools name each output `${prefix}${originalName}`. label: the saved type as shown on the page, when it is not always the type of fileName. */

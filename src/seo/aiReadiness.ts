@@ -18,6 +18,7 @@ import { SITE_ORIGIN } from "@/lib/seoConfig";
 import { CATEGORIES, TOOLS, WORKFLOWS, ENTITIES, type Tool, type Category } from "./registry";
 import { entity } from "./registry/entities";
 import { url } from "./urls";
+import { outsideServicesSentence } from "@/tools/registry";
 
 const abs = (p: string) => `${SITE_ORIGIN}${p}`;
 
@@ -67,7 +68,7 @@ export function buildLlmsFullTxt(): string {
   out.push("# DocTools | Long-form AI corpus");
   out.push("");
   out.push(`Site: ${SITE_ORIGIN}`);
-  out.push("Privacy: All tools run in the browser. No file upload, no signup.");
+  out.push(`Privacy: All tools run in the browser. No file upload, no signup. ${outsideServicesSentence()}`);
   out.push("");
 
   out.push("## Glossary");

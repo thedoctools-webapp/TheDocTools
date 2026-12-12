@@ -59,6 +59,8 @@ export interface GeneratedToolContent {
   trustPills: string[];
   checklist: string[];
   privacyNote: string;
+  /** Set when the tool is not fully local: what leaves the device. The page then drops its "no upload" wording. */
+  outside?: string;
   steps: ToolStep[];
   benefits: ToolBenefit[];
   personas: ToolPersona[];
@@ -629,6 +631,32 @@ export function getToolContent(pathname: string, fallbackTitle?: string, fallbac
     // Answers that several tools share word for word (the upload question) are left to the tool-named general one.
     const own = config.faq.filter((f) => sharedAnswers[f.a] === 1).map((f) => ({ q: f.q, a: f.a }));
     if (own.length) base.faqs = uniqueFaqs([base.faqs[1], ...own, ...(own.length < 3 ? base.faqs : [])].filter(Boolean));
+  }
+
+  // A tool that sends something off the device says so itself; none of the general "stays on your device" text applies to it.
+  if (config?.outside) {
+    const plain = def.description.replace(/\.$/, "");
+    base.outside = config.outside;
+    base.privacyNote = config.outside;
+    base.answer = `${def.title}: ${lower(plain)}. ${config.outside}`;
+    base.trustPills = ["Free to use", "No signup"];
+    base.checklist = [
+      `${def.title} needs no account, email address or payment details`,
+      `${def.title} states on its page what is sent and to whom`,
+      `${def.title} opens in the browser, with no software to install`,
+    ];
+    base.benefits = [
+      { title: "No account", body: `${def.title} is free to use and asks for no signup.` },
+      { title: "Plain about privacy", body: `${def.title} tells you before you start which part of its work is done by your browser or a web service.` },
+    ];
+    base.personas = [
+      { name: "A good fit", body: `${def.title} suits anyone who wants this done in the browser, without installing an app or creating an account.` },
+      { name: "Not a fit", body: `${def.title} is the wrong choice for content that must not reach any outside service.` },
+    ];
+    base.mechanism = `${def.title} uses a feature built into your browser. ${config.outside}`;
+    base.faqs = config.faq.map((f) => ({ q: f.q, a: f.a }));
+    base.metaDescription = truncate(`${plain}. Free, with no signup.`, 155);
+    return base;
   }
 
   return mergeRegistry(base, registryBySlug[slug]);
