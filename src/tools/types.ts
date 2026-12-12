@@ -20,8 +20,8 @@ export interface ToolConfig {
   privacy: PrivacyMode;
   /** batch: the engine runs once per file; several outputs are delivered as one ZIP. */
   input: { accept: string; multiple: boolean; minFiles?: number; maxFiles?: number; maxSizeMb?: number; batch?: boolean };
-  /** prefix: batch tools name each output `${prefix}${originalName}`. */
-  output: { mime: string; fileName: string; prefix?: string };
+  /** prefix: batch tools name each output `${prefix}${originalName}`. label: the saved type as shown on the page, when it is not always the type of fileName. */
+  output: { mime: string; fileName: string; prefix?: string; label?: string };
 }
 
 export interface EngineLogger {

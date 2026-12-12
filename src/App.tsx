@@ -118,9 +118,6 @@ const AnnotatePdf = lazy(() => import("./pages/AnnotatePdf"));
 const FillPdfForms = lazy(() => import("./pages/FillPdfForms"));
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 // Image Tools
-const ImageConverter = lazy(() => import("./pages/ImageConverter"));
-const ImageResizer = lazy(() => import("./pages/ImageResizer"));
-const ImageUpscaler = lazy(() => import("./pages/ImageUpscaler"));
 const RemoveBackground = lazy(() => import("./pages/RemoveBackground"));
 const AddTextToPhoto = lazy(() => import("./pages/AddTextToPhoto"));
 const PhotoCollage = lazy(() => import("./pages/PhotoCollage"));
@@ -133,11 +130,8 @@ const SpeechToText = lazy(() => import("./pages/SpeechToText"));
 // PowerPoint Tools
 
 // Image Conversion Tools
-const HeicToJpg = lazy(() => import("./pages/HeicToJpg"));
-const HeicToPng = lazy(() => import("./pages/HeicToPng"));
 
 // Image Editing Tools
-const ImageCropper = lazy(() => import("./pages/ImageCropper"));
 // Image Optimization Tools
 // Image Utility Tools
 // Developer Tools
@@ -417,9 +411,6 @@ const App = () => (
               <Route path="/fill-pdf-forms" element={<FillPdfForms />} />
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
               {/* Image Tools */}
-              <Route path="/image-converter" element={<ImageConverter />} />
-              <Route path="/image-resizer" element={<ImageResizer />} />
-              <Route path="/image-upscaler" element={<ImageUpscaler />} />
               <Route path="/remove-background" element={<RemoveBackground />} />
               <Route path="/add-text-to-photo" element={<AddTextToPhoto />} />
               <Route path="/photo-collage" element={<PhotoCollage />} />
@@ -431,10 +422,7 @@ const App = () => (
               <Route path="/speech-to-text" element={<SpeechToText />} />
               {/* PowerPoint Tools */}
               {/* Image Conversion */}
-              <Route path="/heic-to-jpg" element={<HeicToJpg />} />
-              <Route path="/heic-to-png" element={<HeicToPng />} />
               {/* Image Editing */}
-              <Route path="/image-cropper" element={<ImageCropper />} />
               {/* Image Optimization */}
               {/* Image Utilities */}
                             <Route path="/screenshot-to-image" element={<Navigate to="/tools" replace />} />

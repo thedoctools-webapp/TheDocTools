@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChoiceButtons } from "./TextOptionControls";
 import { InvalidImageInput, type Raster, type SaveAs } from "./pixelImage";
-import { decodePreview } from "./pixelImageBrowser";
+import { decodeDetail, decodePreview, pictureSize } from "./pixelImageBrowser";
 
 /** A visible label above a group of pick-one buttons. */
 export function Group({ label, children }: { label: string; children: ReactNode }) {
@@ -69,6 +69,69 @@ export function PixelPreview<O>({ files, options, apply }: { files: File[]; opti
       {note && <p role="status" className="text-sm text-destructive">{note}</p>}
       <figcaption className="text-center text-xs text-muted-foreground">
         {small && small.scale < 1 ? "Preview at reduced size." : "Preview."}{files.length > 1 ? ` First of ${files.length} pictures; the same settings apply to all.` : ""}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** The first picture's size in pixels as it is seen, or null while it is read or when it cannot be opened. */
+export function usePictureSize(file: File | undefined): { width: number; height: number } | null {
+  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+  useEffect(() => {
+    let live = true;
+    setSize(null);
+    if (!file) return;
+    pictureSize(file).then((s) => { if (live) setSize(s); }).catch(() => {});
+    return () => { live = false; };
+  }, [file]);
+  return size;
+}
+
+/**
+ * Preview for tools whose effect shows only at real size (enlarging): the tool's
+ * own pixel function runs on a small piece cut from the middle of the first picture.
+ */
+export function DetailPreview<O>({ files, options, apply }: { files: File[]; options: O; apply: (raster: Raster, options: O, scale: number) => Raster }) {
+  const file = files[0];
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [piece, setPiece] = useState<Raster | null>(null);
+  const [note, setNote] = useState("");
+  const key = JSON.stringify(options);
+
+  useEffect(() => {
+    let live = true;
+    setPiece(null); setNote("");
+    if (!file) return;
+    decodeDetail(file).then((r) => { if (live) setPiece(r); }).catch(() => { if (live) setNote("This picture cannot be previewed."); });
+    return () => { live = false; };
+  }, [file]);
+
+  useEffect(() => {
+    if (!piece) return;
+    const timer = window.setTimeout(() => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      try {
+        const out = apply(piece, options, 1);
+        canvas.width = out.width; canvas.height = out.height;
+        canvas.getContext("2d")?.putImageData(new ImageData(new Uint8ClampedArray(out.data), out.width, out.height), 0, 0);
+        setNote("");
+      } catch (e) {
+        setNote(e instanceof InvalidImageInput ? e.message : "The preview could not be drawn.");
+      }
+    }, 80);
+    return () => window.clearTimeout(timer);
+    // `key` stands for the options object, which is new on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [piece, key, apply]);
+
+  if (!file) return null;
+  return (
+    <figure className="space-y-2">
+      <canvas ref={canvasRef} role="img" aria-label="Preview of the result" className={`mx-auto max-w-full rounded-md border border-border bg-muted ${piece && !note ? "" : "hidden"}`} />
+      {note && <p role="status" className="text-sm text-destructive">{note}</p>}
+      <figcaption className="text-center text-xs text-muted-foreground">
+        A piece from the middle of the picture, shown at the size the result will have.{files.length > 1 ? ` First of ${files.length} pictures; the same settings apply to all.` : ""}
       </figcaption>
     </figure>
   );

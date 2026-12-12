@@ -13,7 +13,7 @@ export interface PixelCodec {
 }
 export type PixelMime = "image/png" | "image/jpeg" | "image/webp";
 /** quality is 0 to 1 for JPG and WebP (0.92 when left out); PNG ignores it. */
-export type PixelOutput = { name: string; raster: Raster; mime?: PixelMime; quality?: number } | { name: string; text: string; mime: string };
+export type PixelOutput = { name: string; raster: Raster; mime?: PixelMime; quality?: number } | { name: string; text: string; mime: string } | { name: string; bytes: Uint8Array; mime: string };
 
 /** A setting or file the user has to change before the tool can run. */
 export class InvalidImageInput extends Error {
@@ -326,7 +326,7 @@ export const sizeText = (r: Raster) => `${r.width} x ${r.height}`;
 /** Shared run for picture tools: read one file, let the tool work on its pixels, write the outputs. */
 export async function runPixelTool(
   input: FileInput[], ctx: EngineContext, codec: PixelCodec | undefined,
-  work: (raster: Raster, base: string, file: FileInput) => { outputs: PixelOutput[]; note: string },
+  work: (raster: Raster, base: string, file: FileInput) => { outputs: PixelOutput[]; note: string } | Promise<{ outputs: PixelOutput[]; note: string }>,
 ): Promise<EngineResult> {
   try {
     if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one picture." } };
@@ -344,13 +344,14 @@ export async function runPixelTool(
     if (raster.width < 1 || raster.height < 1) return { ok: false, error: { code: "processing_failed", message: `${file.name} has no pixels.` } };
     throwIfAborted(ctx.signal);
     ctx.onProgress(35, "Working on pixels");
-    const { outputs, note } = work(raster, baseName(file.name), file);
+    const { outputs, note } = await work(raster, baseName(file.name), file);
     throwIfAborted(ctx.signal);
     const files: { name: string; data: Uint8Array; mime: string }[] = [];
     for (let i = 0; i < outputs.length; i++) {
       const o = outputs[i];
       ctx.onProgress(60 + Math.round((35 * i) / outputs.length), "Saving");
       if ("text" in o) files.push({ name: o.name, data: new TextEncoder().encode(o.text), mime: o.mime });
+      else if ("bytes" in o) files.push({ name: o.name, data: o.bytes, mime: o.mime });
       else { const mime = o.mime ?? "image/png"; files.push({ name: o.name, data: await io.encode(o.raster, mime, o.quality ?? 0.92), mime }); }
       throwIfAborted(ctx.signal);
     }
@@ -561,4 +562,74 @@ export function fitWithin(width: number, height: number, maxSide: number): { wid
   if (!maxSide || Math.max(width, height) <= maxSide) return { width, height };
   const k = maxSide / Math.max(width, height);
   return { width: Math.max(1, Math.round(width * k)), height: Math.max(1, Math.round(height * k)) };
+}
+
+// ---------- cutting and resizing ----------
+
+export interface CropBox { x: number; y: number; width: number; height: number }
+/** The part of a picture inside the box. The box is in whole pixels of the picture as it is seen, counted from the top left. */
+export function crop(r: Raster, box: CropBox): Raster {
+  for (const [label, v] of [["Left", box.x], ["Top", box.y], ["Width", box.width], ["Height", box.height]] as const) {
+    if (typeof v !== "number" || !Number.isFinite(v)) throw new InvalidImageInput(`${label}: type a whole number of pixels.`);
+    if (!Number.isInteger(v)) throw new InvalidImageInput(`${label}: use a whole number of pixels.`);
+  }
+  if (box.x < 0 || box.y < 0) throw new InvalidImageInput("Left and Top cannot be below 0.");
+  if (box.width < 1 || box.height < 1) throw new InvalidImageInput("The crop box must be at least 1 pixel wide and high.");
+  if (box.x + box.width > r.width) throw new InvalidImageInput(`The crop box reaches past the right edge: the picture is ${r.width} pixels wide, and Left plus Width is ${box.x + box.width}.`);
+  if (box.y + box.height > r.height) throw new InvalidImageInput(`The crop box reaches past the bottom edge: the picture is ${r.height} pixels high, and Top plus Height is ${box.y + box.height}.`);
+  const out = makeRaster(box.width, box.height);
+  for (let y = 0; y < box.height; y++) {
+    const from = ((box.y + y) * r.width + box.x) * 4;
+    out.data.set(r.data.subarray(from, from + box.width * 4), y * box.width * 4);
+  }
+  return out;
+}
+
+/** smooth: neighbouring pixels are blended (photos). blocks: every pixel becomes a larger square (pixel art, screenshots of small text). */
+export type ScaleLook = "smooth" | "blocks";
+
+/** Catmull-Rom weights for the four pixels around a point `t` (0 to 1) between the middle two. */
+const cubicWeights = (t: number) => [((-t + 2) * t - 1) * t / 2, ((3 * t - 5) * t * t + 2) / 2, ((-3 * t + 4) * t + 1) * t / 2, ((t - 1) * t * t) / 2];
+
+/** Enlarges along one direction. See-through pixels add no colour to their neighbours. */
+function enlargeAxis(r: Raster, size: number, across: boolean, look: ScaleLook): Raster {
+  const from = across ? r.width : r.height;
+  if (size === from) return r;
+  const out = across ? makeRaster(size, r.height) : makeRaster(r.width, size), d = r.data, o = out.data;
+  const lines = across ? r.height : r.width, step = across ? 4 : r.width * 4, outStep = across ? 4 : out.width * 4;
+  const taps = new Int32Array(size * 4), weights = new Float32Array(size * 4);
+  for (let i = 0; i < size; i++) {
+    const at = ((i + 0.5) * from) / size - 0.5, base = Math.floor(at);
+    const w = look === "blocks" ? [0, 1, 0, 0] : cubicWeights(at - base);
+    const near = look === "blocks" ? Math.min(from - 1, Math.floor(((i + 0.5) * from) / size)) : base;
+    for (let k = 0; k < 4; k++) { taps[i * 4 + k] = Math.min(from - 1, Math.max(0, near - 1 + k)); weights[i * 4 + k] = w[k]; }
+  }
+  for (let line = 0; line < lines; line++) {
+    const start = across ? line * r.width * 4 : line * 4, outStart = across ? line * out.width * 4 : line * 4;
+    for (let i = 0; i < size; i++) {
+      let red = 0, green = 0, blue = 0, alpha = 0;
+      for (let k = 0; k < 4; k++) {
+        const w = weights[i * 4 + k];
+        if (w === 0) continue;
+        const s = start + taps[i * 4 + k] * step, a = d[s + 3] * w;
+        red += d[s] * a; green += d[s + 1] * a; blue += d[s + 2] * a; alpha += a;
+      }
+      const t = outStart + i * outStep;
+      if (alpha > 0.5) { o[t] = Math.round(red / alpha); o[t + 1] = Math.round(green / alpha); o[t + 2] = Math.round(blue / alpha); o[t + 3] = Math.round(alpha); }
+    }
+  }
+  return out;
+}
+
+/**
+ * A copy of the picture at exactly width x height. Directions that get smaller are averaged (see `shrink`);
+ * directions that get larger are blended or repeated as blocks. Enlarging never adds detail.
+ */
+export function scaleTo(r: Raster, width: number, height: number, look: ScaleLook = "smooth"): Raster {
+  if (look !== "smooth" && look !== "blocks") throw new InvalidImageInput("Choose how to enlarge: smooth or blocks.");
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) throw new InvalidImageInput("The new size must be whole numbers of at least 1 pixel.");
+  if (width * height > MAX_PIXELS) throw new InvalidImageInput(`${width} x ${height} is ${(width * height / 1_000_000).toFixed(1)} million pixels. The largest result this tool makes is ${MAX_PIXELS / 1_000_000} million pixels.`);
+  let out = width < r.width || height < r.height ? shrink(r, Math.min(width, r.width), Math.min(height, r.height)) : r;
+  out = enlargeAxis(enlargeAxis(out, width, true, look), height, false, look);
+  return out === r ? copyOf(r) : out;
 }

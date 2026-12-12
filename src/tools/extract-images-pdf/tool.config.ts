@@ -22,7 +22,7 @@ const config: ToolConfig = {
   related: ["pdf-to-jpg", "pdf-to-png", "compress-pdf", "pdf-file-size-checker"],
   privacy: "local",
   input: { accept: ".pdf,application/pdf", multiple: false, minFiles: 1, maxFiles: 1, maxSizeMb: 200 },
-  output: { mime: "image/png", fileName: "image.png" },
+  output: { mime: "image/png", fileName: "image.png", label: "PNG, JPG or JP2, as stored" },
 };
 
 export default config;

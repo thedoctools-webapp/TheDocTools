@@ -58,3 +58,20 @@ export async function decodePreview(file: Blob, maxSide = 360): Promise<{ raster
     return { raster: { width, height, data: ctx.getImageData(0, 0, width, height).data }, scale };
   } finally { bitmap.close(); }
 }
+
+/** The size of a picture as it is seen (a camera's turn note applied). */
+export async function pictureSize(file: Blob): Promise<{ width: number; height: number }> {
+  const bitmap = await open(new Uint8Array(await file.arrayBuffer()));
+  try { return { width: bitmap.width, height: bitmap.height }; } finally { bitmap.close(); }
+}
+
+/** The middle of a picture at its real size, at most maxWidth x maxHeight pixels, for previews of effects that depend on real pixels. */
+export async function decodeDetail(file: Blob, maxWidth = 80, maxHeight = 60): Promise<Raster> {
+  const bitmap = await open(new Uint8Array(await file.arrayBuffer()));
+  try {
+    const width = Math.min(bitmap.width, maxWidth), height = Math.min(bitmap.height, maxHeight);
+    const { ctx } = canvasFor(width, height);
+    ctx.drawImage(bitmap, Math.floor((bitmap.width - width) / 2), Math.floor((bitmap.height - height) / 2), width, height, 0, 0, width, height);
+    return { width, height, data: ctx.getImageData(0, 0, width, height).data };
+  } finally { bitmap.close(); }
+}

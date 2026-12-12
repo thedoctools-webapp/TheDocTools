@@ -37,17 +37,6 @@ export type WorkerRequest =
       payload: ImagePage[];
       options?: { useObjectStreams?: boolean };
     }
-  | {
-      id: string;
-      op: "imageResize";
-      payload: ArrayBuffer;
-      options: {
-        width: number;
-        height: number;
-        mime?: string;
-        quality?: number;
-      };
-    }
   | { id: string; op: "xlsxParseSheets"; payload: ArrayBuffer }
   | { id: string; op: "xlsxWriteAoa"; payload: unknown[][]; options?: { sheetName?: string } }
   | {
@@ -119,25 +108,6 @@ async function pdfAssembleFromJpegs(
     page.drawImage(img, { x: 0, y: 0, width: p.width, height: p.height });
   }
   return out.save({ useObjectStreams: options.useObjectStreams ?? true });
-}
-
-/** A browser that cannot write the asked type writes a PNG instead; refuse that so the file matches its name. */
-function savedAs(blob: Blob, mime: string): Blob {
-  if (blob.type !== mime) throw new Error(`This browser cannot save ${mime.replace("image/", "").toUpperCase()} pictures. Choose another type.`);
-  return blob;
-}
-
-async function imageResize(
-  buf: ArrayBuffer,
-  options: { width: number; height: number; mime?: string; quality?: number }
-): Promise<Blob> {
-  const blob = new Blob([buf]);
-  const bitmap = await createImageBitmap(blob);
-  const canvas = new OffscreenCanvas(options.width, options.height);
-  const ctx = canvas.getContext("2d")!;
-  ctx.drawImage(bitmap, 0, 0, options.width, options.height);
-  bitmap.close();
-  return savedAs(await canvas.convertToBlob({ type: options.mime ?? "image/png", quality: options.quality }), options.mime ?? "image/png");
 }
 
 async function xlsxParseSheets(
@@ -226,10 +196,6 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
         const bytes = await pdfAssembleFromJpegs(msg.payload, msg.options);
         result = bytes;
         transfer = [bytes.buffer];
-        break;
-      }
-      case "imageResize": {
-        result = await imageResize(msg.payload, msg.options);
         break;
       }
       case "xlsxParseSheets": {

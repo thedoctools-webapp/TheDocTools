@@ -112,6 +112,7 @@
     "jsbarcode": "^3.12.3",
     "jspdf": "^4.2.1",
     "jszip": "^3.10.1",
+    "libheif-js": "^1.23.7",
     "lodash": "^4.17.23",
     "lucide-react": "^0.462.0",
     "mammoth": "^1.13.0",

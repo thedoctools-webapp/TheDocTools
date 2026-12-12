@@ -94,14 +94,14 @@ export const converterPairs: ConverterPair[] = [
     to: "PDF",
     toolHref: "/jpg-to-pdf",
     toolTitle: "JPG to PDF Converter",
-    via: { href: "/heic-to-jpg", title: "HEIC to JPG Converter", note: "HEIC to JPG needs a browser that can open HEIC photos itself, such as Safari." },
+    via: { href: "/heic-to-jpg", title: "HEIC to JPG Converter", note: "HEIC to JPG works in any current browser." },
     aliases: ["iphone photo to pdf"],
     useCases: [
       "Put iPhone HEIC photos into a PDF every device opens",
       "Gather several iPhone photos into one PDF",
       "Prepare HEIC receipts for reimbursement submissions",
     ],
-    faqs: [limitFaq("Is there a direct HEIC to PDF converter?", "Not yet. Convert the HEIC photos to JPG first, then add the JPG files to JPG to PDF. HEIC to JPG needs a browser that can open HEIC photos itself, such as Safari."), ...commonFaq("HEIC", "PDF")],
+    faqs: [limitFaq("Is there a direct HEIC to PDF converter?", "Not yet. Convert the HEIC photos to JPG first, then add the JPG files to JPG to PDF. Both steps run in your browser."), ...commonFaq("HEIC", "PDF")],
   },
   {
     slug: "word-to-pdf",

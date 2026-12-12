@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-11T19:24:38.556Z",
+  "generatedAt": "2026-12-12T02:09:06.739Z",
   "viewport": "mixed",
-  "total": 388,
-  "passed": 388,
+  "total": 392,
+  "passed": 392,
   "results": [
     {
       "slug": "add-header-footer",
@@ -901,6 +901,38 @@
       "viewport": "mobile"
     },
     {
+      "slug": "heic-to-jpg",
+      "status": "pass",
+      "detail": "jpg 64x48 from a real HEIC",
+      "file": "quad.jpg (857B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "heic-to-jpg",
+      "status": "pass",
+      "detail": "jpg 64x48 from a real HEIC",
+      "file": "quad.jpg (857B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "heic-to-png",
+      "status": "pass",
+      "detail": "png 64x48, red and white corners",
+      "file": "quad.png (134B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "heic-to-png",
+      "status": "pass",
+      "detail": "png 64x48, red and white corners",
+      "file": "quad.png (134B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "html-decoder",
       "status": "pass",
       "detail": "named and hex entities decoded without rendering",
@@ -1111,32 +1143,32 @@
     {
       "slug": "image-converter",
       "status": "pass",
-      "detail": "webp output",
-      "file": "sample.webp (568B)",
+      "detail": "jpg 64x48",
+      "file": "sample.jpg (780B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-converter",
       "status": "pass",
-      "detail": "webp output",
-      "file": "sample.webp (568B)",
+      "detail": "jpg 64x48",
+      "file": "sample.jpg (780B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
       "slug": "image-cropper",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-cropped.png (230B)",
+      "detail": "centred square 48x48",
+      "file": "sample-cropped.png (239B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-cropper",
       "status": "pass",
-      "detail": "64x48",
-      "file": "sample-cropped.png (230B)",
+      "detail": "centred square 48x48",
+      "file": "sample-cropped.png (239B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1319,7 +1351,7 @@
     {
       "slug": "image-resizer",
       "status": "pass",
-      "detail": "1080x1080",
+      "detail": "filled 1080x1080",
       "file": "sample-1080x1080.png (27136B)",
       "errors": [],
       "viewport": "desktop"
@@ -1327,7 +1359,7 @@
     {
       "slug": "image-resizer",
       "status": "pass",
-      "detail": "1080x1080",
+      "detail": "filled 1080x1080",
       "file": "sample-1080x1080.png (27136B)",
       "errors": [],
       "viewport": "mobile"
@@ -1399,16 +1431,16 @@
     {
       "slug": "image-upscaler",
       "status": "pass",
-      "detail": "128px wide",
-      "file": "sample_2x.png (666B)",
+      "detail": "128x96",
+      "file": "sample-2x.png (666B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "image-upscaler",
       "status": "pass",
-      "detail": "128px wide",
-      "file": "sample_2x.png (666B)",
+      "detail": "128x96",
+      "file": "sample-2x.png (666B)",
       "errors": [],
       "viewport": "mobile"
     },

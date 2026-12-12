@@ -38,7 +38,7 @@ export default defineConfig(({ mode }) => ({
     dedupe: ["react", "react-dom", "react/jsx-runtime", "scheduler", "use-sync-external-store", "@tanstack/react-query", "@radix-ui/react-navigation-menu", "@radix-ui/react-collapsible"],
   },
   optimizeDeps: {
-    include: ["react", "react-dom", "react/jsx-runtime", "@tanstack/react-query", "tesseract.js"],
+    include: ["react", "react-dom", "react/jsx-runtime", "@tanstack/react-query", "tesseract.js", "libheif-js/libheif-wasm/libheif-bundle.mjs"],
     force: true,
   },
   build: {

@@ -20,7 +20,7 @@ const config: ToolConfig = {
   related: ["image-cropper","image-rotator","photo-collage"],
   privacy: "local",
   input: { accept: ".png,.jpg,.jpeg,.webp,.gif,.bmp,image/png,image/jpeg,image/webp,image/gif,image/bmp", multiple: true, minFiles: 1, maxFiles: 20, maxSizeMb: 50, batch: true },
-  output: { mime: "image/png", fileName: "bordered.png" },
+  output: { mime: "image/png", fileName: "bordered.png", label: "JPG or PNG" },
 };
 
 export default config;

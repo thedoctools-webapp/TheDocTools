@@ -20,7 +20,7 @@ const config: ToolConfig = {
   related: ["blur-image","image-posterize","image-color-quantizer"],
   privacy: "local",
   input: { accept: ".png,.jpg,.jpeg,.webp,.gif,.bmp,image/png,image/jpeg,image/webp,image/gif,image/bmp", multiple: true, minFiles: 1, maxFiles: 20, maxSizeMb: 50, batch: true },
-  output: { mime: "image/png", fileName: "pixelated.png" },
+  output: { mime: "image/png", fileName: "pixelated.png", label: "JPG or PNG" },
 };
 
 export default config;

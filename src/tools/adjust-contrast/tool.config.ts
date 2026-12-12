@@ -18,7 +18,7 @@ const config: ToolConfig = {
   related: ["adjust-brightness","image-gamma","image-histogram"],
   privacy: "local",
   input: { accept: ".png,.jpg,.jpeg,.webp,.gif,.bmp,image/png,image/jpeg,image/webp,image/gif,image/bmp", multiple: true, minFiles: 1, maxFiles: 20, maxSizeMb: 50, batch: true },
-  output: { mime: "image/png", fileName: "contrast.png" },
+  output: { mime: "image/png", fileName: "contrast.png", label: "JPG or PNG" },
 };
 
 export default config;

@@ -21,7 +21,7 @@ const config: ToolConfig = {
   related: ["image-metadata-viewer", "image-compressor", "image-format-detector"],
   privacy: "local",
   input: { accept: ".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp", multiple: true, minFiles: 1, maxFiles: 20, maxSizeMb: 50, batch: true },
-  output: { mime: "image/jpeg", fileName: "clean.jpg" },
+  output: { mime: "image/jpeg", fileName: "clean.jpg", label: "Same type as the original" },
 };
 
 export default config;

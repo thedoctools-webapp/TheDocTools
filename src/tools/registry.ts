@@ -282,6 +282,12 @@ import removeImageMetadata from "./remove-image-metadata/tool.config";
 import imageColorPalette from "./image-color-palette/tool.config";
 import wordCompressor from "./word-compressor/tool.config";
 import wordToHtml from "./word-to-html/tool.config";
+import imageConverter from "./image-converter/tool.config";
+import heicToJpg from "./heic-to-jpg/tool.config";
+import heicToPng from "./heic-to-png/tool.config";
+import imageResizer from "./image-resizer/tool.config";
+import imageUpscaler from "./image-upscaler/tool.config";
+import imageCropper from "./image-cropper/tool.config";
 import wordToTxt from "./word-to-txt/tool.config";
 import wordToJpg from "./word-to-jpg/tool.config";
 import wordToPng from "./word-to-png/tool.config";
@@ -617,6 +623,12 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: imageColorPalette, load: () => import("./image-color-palette/Tool") },
   { config: wordCompressor, load: () => import("./word-compressor/Tool") },
   { config: wordToHtml, load: () => import("./word-to-html/Tool") },
+  { config: imageConverter, load: () => import("./image-converter/Tool") },
+  { config: heicToJpg, load: () => import("./heic-to-jpg/Tool") },
+  { config: heicToPng, load: () => import("./heic-to-png/Tool") },
+  { config: imageResizer, load: () => import("./image-resizer/Tool") },
+  { config: imageUpscaler, load: () => import("./image-upscaler/Tool") },
+  { config: imageCropper, load: () => import("./image-cropper/Tool") },
   { config: wordToTxt, load: () => import("./word-to-txt/Tool") },
   { config: wordToJpg, load: () => import("./word-to-jpg/Tool") },
   { config: wordToPng, load: () => import("./word-to-png/Tool") },

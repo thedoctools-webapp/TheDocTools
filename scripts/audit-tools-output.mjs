@@ -219,10 +219,16 @@ const SPECS = [
     check: async (b) => { assert(isPdf(b), "not a PDF"); assert((await pdfPages(b)) === 3, "page count changed"); const text = await pdfText(b); assert(!text.includes("DocTools sample page 1"), "source page text remains searchable"); return "3 pages flattened; no source text is searchable"; } })),
 
   // -------- images --------
-  { slug: "image-converter", files: [PNG], clicks: [/convert/i],
-    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const s = imgSize(b); return s ? `${s.w}x${s.h}` : "webp output"; } },
-  { slug: "image-resizer", files: [PNG], clicks: [/^instagram post/i, /^resize/i],
-    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b), "not an image"); const s = imgSize(b); if (s) assert(s.w !== 64 || s.h !== 48, "dimensions unchanged"); return s ? `${s.w}x${s.h}` : "resized"; } },
+  // -------- converter, HEIC, resize, enlarge and crop on the shared picture engine --------
+  ...[
+    ["image-converter", PNG, [/^Convert to JPG$/], "sample.jpg", (b) => { assert(isJpg(b), "not a JPG"); const z = jpgSize(b); assert(z.w === 64 && z.h === 48, `size ${z.w}x${z.h}`); return "jpg 64x48"; }],
+    ["heic-to-jpg", FIX("quad.heic"), [/^Convert to JPG$/], "quad.jpg", (b) => { assert(isJpg(b), "not a JPG"); const z = jpgSize(b); assert(z.w === 64 && z.h === 48, `size ${z.w}x${z.h}`); return "jpg 64x48 from a real HEIC"; }],
+    ["heic-to-png", FIX("quad.heic"), [/^Convert to PNG$/], "quad.png", (b) => { const p = readPng(b); assert(p.width === 64 && p.height === 48, "size changed"); const [r, g, bl] = p.at(4, 4), w = p.at(60, 44); assert(r > 235 && g < 25 && bl < 25 && Math.min(...w) > 235, `corners should be red and white, got ${[r, g, bl]} and ${w}`); return "png 64x48, red and white corners"; }],
+    ["image-resizer", PNG, [/^Square 1080/, /^Resize$/], "sample-1080x1080.png", (b) => { const z = pngSize(b); assert(z.w === 1080 && z.h === 1080, `size ${z.w}x${z.h}`); return "filled 1080x1080"; }],
+    ["image-upscaler", PNG, [/^Enlarge$/], "sample-2x.png", (b) => { const z = pngSize(b); assert(z.w === 128 && z.h === 96, `size ${z.w}x${z.h}`); return "128x96"; }],
+    ["image-cropper", PNG, [/^1:1$/, /^Crop$/], "sample-cropped.png", (b) => { const z = pngSize(b); assert(z.w === 48 && z.h === 48, `size ${z.w}x${z.h}`); return "centred square 48x48"; }],
+  ].map(([slug, fixture, clicks, wantName, look]) => ({ slug, files: [fixture], waitAfterUpload: 1200, clicks, waitForResult: "Your file is ready",
+    check: async (b, name) => { assert(name === wantName, `unexpected download name: ${name}`); return look(b); } })),
 
   // -------- data --------
   // Workbook tools: the downloaded file is opened and its cells compared with tests/fixtures/orders.xlsx.
@@ -278,10 +284,6 @@ const SPECS = [
     check: async (b, name) => { const t = b.toString("utf8"); assert(name === "picture-information.csv", `unexpected download name: ${name}`); for (const line of ['Location: Where it was taken,"48.858200, -2.294500 (latitude, longitude)"', "Camera: Camera model,Model X", "Date: Taken,2024:03:05 13:45:00", "Camera: Aperture,f/2.8"]) assert(t.includes(line), `missing: ${line}`); return "location, camera and date listed"; } },
   { slug: "image-color-palette", files: [HALF], waitAfterUpload: 800, clicks: [/^Find colours$/], waitForResult: "half.png has 2 colours in all; each is listed exactly.",
     check: async (b, name) => { const t = b.toString("utf8"); assert(name === "palette.csv", `unexpected download name: ${name}`); for (const line of ['#000000,"rgb(0, 0, 0)",50.00%,16', '#FFFFFF,"rgb(255, 255, 255)",50.00%,16']) assert(t.includes(line), `missing: ${line}`); return "two colours at 50% each"; } },
-  { slug: "image-upscaler", files: [PNG], clicks: [],
-    check: async (b) => { assert(isPng(b), "not a PNG"); const { w } = pngSize(b); assert(w === 128, `expected 128px wide, got ${w}`); return `${w}px wide`; } },
-  ...[["image-cropper", [/apply|crop|download/i]]].map(([slug, clicks]) => ({ slug, files: [PNG], clicks,
-    check: async (b) => { assert(isPng(b) || isJpg(b) || isWebp(b) || isZip(b), "not an image"); const sz = imgSize(b); if (sz) assert(sz.w === 64 || sz.w === 48 || sz.w > 64, `wrong size ${sz.w}x${sz.h}`); if (sz && ["image-pixelate","image-saturation","image-background-blur"].includes(slug)) assert(sz.w === 64 && sz.h === 48, `blank default canvas ${sz.w}x${sz.h}`); return sz ? `${sz.w}x${sz.h}` : "image"; } })),
   ...[["unlock-pdf", PDF, [/^unlock (?:\d+ )?pdfs?$/i]], ["pdf-blank-page-remover", PDF_BLANK, [/^remove blank pages$/i]], ["pdf-bookmark-editor", PDF, [/add bookmark/i, /save bookmarks/i]]].map(([slug, f, clicks]) => ({ slug, files: [f], clicks, fillTextInputs: slug === "pdf-bookmark-editor",
     check: async (b) => { assert(isPdf(b) || isZip(b), "not a PDF"); return isPdf(b) ? `${await pdfPages(b)} pages` : "zip"; } })),
   ...[

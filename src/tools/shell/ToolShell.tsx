@@ -24,7 +24,7 @@ export interface ToolShellProps<O> {
   /** Optional tool-specific capture or import controls above the shared file picker. */
   renderInputHeader?: (files: File[], addFiles: (list: FileList | File[]) => void) => ReactNode;
   renderOptions?: (options: O, setOptions: (o: O) => void, files: File[]) => ReactNode;
-  actionLabel?: (count: number) => string;
+  actionLabel?: (count: number, options: O) => string;
   reorderable?: boolean;
 }
 
@@ -43,6 +43,17 @@ async function zipFiles(outs: { name: string; data: Uint8Array }[]) {
 
 const fmt = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 const PRIVACY_TEXT = { local: "Runs on your device. Files are never uploaded.", hybrid: "Processed on your device where possible.", server: "Processed securely on our servers." };
+
+/** Every file type a tool takes, from the name endings in its accept list (JPEG and JPG count once). */
+const SAME_TYPE: Record<string, string> = { JPEG: "JPG", HEIF: "HEIC", TIF: "TIFF", HTM: "HTML", YML: "YAML" };
+function inputTypes(accept: string): string {
+  if (accept === "*") return "Any file";
+  if (accept === "image/*") return "Any picture";
+  const parts = accept.split(",").map((part) => part.trim());
+  const endings = parts.filter((part) => part.startsWith(".")).map((part) => part.slice(1).toUpperCase()).map((ending) => SAME_TYPE[ending] ?? ending);
+  const types = [...new Set(endings)];
+  return types.length ? types.join(", ") : parts[0].toUpperCase();
+}
 
 const REPORT_ROWS_SHOWN = 500;
 
@@ -214,7 +225,7 @@ export default function ToolShell<O>({
 
   return (
     <ToolPageShell title={config.name} description={config.description} icon={icon} colorClass={colorClass}
-      specs={{ input: accept === "*" ? "Any file" : accept === "image/*" ? "Any picture" : accept.split(",")[0].replace(".", "").toUpperCase(), output: config.output.fileName.split(".").pop()?.toUpperCase(), maxSize: `${maxSizeMb} MB`, batch: maxFiles > 1 && minFiles < maxFiles ? `${maxFiles} files` : undefined }}>
+      specs={{ input: inputTypes(accept), output: config.output.label ?? config.output.fileName.split(".").pop()?.toUpperCase(), maxSize: `${maxSizeMb} MB`, batch: maxFiles > 1 && minFiles < maxFiles ? `${maxFiles} files` : undefined }}>
       <div className="space-y-6">
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground">
           <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" /> {PRIVACY_TEXT[config.privacy]}
@@ -276,7 +287,7 @@ export default function ToolShell<O>({
             {files.length > 0 && (
               <div className="flex justify-center">
                 <Button size="lg" onClick={start} disabled={files.length < minFiles}>
-                  {actionLabel ? actionLabel(files.length) : `Run ${config.name}`}
+                  {actionLabel ? actionLabel(files.length, options) : `Run ${config.name}`}
                 </Button>
               </div>
             )}

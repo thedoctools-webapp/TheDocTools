@@ -21,7 +21,7 @@ const config: ToolConfig = {
   related: ["jpg-compressor", "png-compressor", "webp-compressor"],
   privacy: "local",
   input: { accept: ".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp", multiple: true, minFiles: 1, maxFiles: 20, maxSizeMb: 50, batch: true },
-  output: { mime: "image/jpeg", fileName: "compressed.jpg" },
+  output: { mime: "image/jpeg", fileName: "compressed.jpg", label: "JPG, PNG or WebP" },
 };
 
 export default config;
