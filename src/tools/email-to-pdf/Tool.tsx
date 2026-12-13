@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ToolShell from "../shell/ToolShell";
 import { SheetControls } from "../shared/SheetControls";
+import { ConversionNotice } from "../shared/ConversionNotice";
+import { workerEngine } from "../shared/engineWorker";
 import { CheckOption, ChoiceRow } from "../shared/TextOptionControls";
 import { DEFAULT_SHEET } from "../shared/textPdf";
 import config from "./tool.config";
@@ -42,7 +44,11 @@ const EmailToPdfTool = () => (
     config={config}
     icon={Mail}
     colorClass="bg-role-document"
-    loadEngine={() => import("./engine")}
+    loadEngine={workerEngine<Options>("email-to-pdf", () => import("./engine"))}
+    notice={<ConversionNotice
+      keeps="subject, sender, recipients and date as written, attachment names, and the message with its headings, lists, bold, italic, colours, tables with borders as grids, and PNG or JPG pictures the email carries inside itself."
+      differs="attached files are named but not included, pictures that live on the web are never fetched, and the message is set in one column with the PDF fonts, so it does not look as it does in a mail program."
+    />}
     defaultOptions={{ ...DEFAULT_SHEET, body: "formatted", links: true }}
     reorderable={false}
     actionLabel={() => "Convert to PDF"}
@@ -52,7 +58,6 @@ const EmailToPdfTool = () => (
         <ChoiceRow label="Message text" value={o.body} choices={[["formatted", "Formatted, when the email has it"], ["plain", "Plain text, when the email has it"]]} onChange={(body) => set({ ...o, body })} />
         <CheckOption label="Print link addresses after the linked words" checked={o.links} onChange={(links) => set({ ...o, links })} />
         <SheetControls o={o} set={set} id="etp" />
-        <p className="text-sm text-muted-foreground">Attachments are listed by name but not included, and pictures in the message are left out.</p>
       </div>
     )}
   />

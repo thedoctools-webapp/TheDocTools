@@ -9,8 +9,8 @@ const config: ToolConfig = {
   keywords: ["email", "eml", "pdf", "convert", "message", "mail", "archive"],
   faq: [
     { q: "Which emails can I add?", a: "Email to PDF reads .eml files, which Apple Mail, Thunderbird, Gmail (Download message) and the new Outlook can save. An Outlook .msg file is not read; save the email as .eml, or type it in." },
-    { q: "What does the PDF contain?", a: "The subject, sender, recipients, date as written in the email, the names of any attachments, and the message text." },
-    { q: "Are attachments and pictures included?", a: "No. Email to PDF lists attachments by name but does not include them, and pictures in the message are left out." },
+    { q: "What does the PDF contain?", a: "The subject, sender, recipients, date as written in the email, the names of any attachments, and the message with its headings, lists, bold, italic, colours and tables with borders as grids." },
+    { q: "Are attachments and pictures included?", a: "Email to PDF lists attachments by name but does not include them. PNG and JPG pictures the email carries inside itself and shows in its text are placed. Pictures that live on the web are never fetched, so tracking pictures are not contacted; the result says how many pictures were left out." },
     { q: "Formatted or plain text?", a: "Many emails carry the message twice, formatted and as plain text. Formatted keeps headings, lists, bold and italic. Plain text keeps the line breaks as the sender typed them. If the email has only one of them, that one is used." },
     { q: "Can I type an email instead?", a: "Yes. Fill in the sender, recipient, date, subject and message, and press Use this email." },
     { q: "Why was my email refused?", a: "The PDF fonts hold Latin, Greek and Cyrillic letters. Email to PDF names any other character it finds, such as emoji or Chinese writing. Remove them, or choose to print a ? in their place." },

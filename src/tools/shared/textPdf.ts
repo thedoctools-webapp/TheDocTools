@@ -1,7 +1,7 @@
 // Writes blocks (headings, paragraphs, list items, fixed-width lines, rules, tables, pictures) onto PDF pages.
 // Places are planned as plain numbers first (layoutBlocks), so wrapping and page turns are testable. The built-in
 // fonts are used while they can draw every character; otherwise the bundled fonts in shared/pdfFonts take over.
-import type { PDFFont, PDFImage } from "pdf-lib";
+import type { PDFDocument, PDFFont, PDFImage } from "pdf-lib";
 import type { EngineFailure } from "../types";
 import { nameCharacters, unprintable } from "./pdfNotes";
 import { FONT_COVERAGE_HINT, FontUnavailable, WIDE_FONT_FILES, browserFontLoader, type FontLoader } from "./pdfFonts";
@@ -9,10 +9,10 @@ import { FONT_COVERAGE_HINT, FontUnavailable, WIDE_FONT_FILES, browserFontLoader
 export type Style = "regular" | "bold" | "italic" | "boldItalic" | "mono";
 export type Align = "left" | "center" | "right";
 /** `color` is six hex digits, for example "C00000". */
-export interface Run { text: string; style: Style; color?: string }
+export interface Run { text: string; style: Style; color?: string; /** Text height as a multiple of the size the block is set in. */ scale?: number }
 export interface Cell { runs: Run[]; /** Grid columns the cell covers. */ span?: number; /** Background, six hex digits. */ shade?: string }
 export type Block =
-  | { kind: "text"; runs: Run[]; /** Text height as a multiple of the body size. */ scale?: number; indent?: number; marker?: string; /** Keep spaces and line breaks exactly. */ pre?: boolean; /** Space above, in lines of body text. */ gap?: number; align?: Align }
+  | { kind: "text"; runs: Run[]; /** Text height as a multiple of the body size. */ scale?: number; indent?: number; marker?: string; /** Keep spaces and line breaks exactly. */ pre?: boolean; /** Space above, in lines of body text. */ gap?: number; align?: Align; /** Background behind the lines, six hex digits. */ shade?: string }
   | { kind: "rule" }
   | { kind: "pageBreak" }
   | { kind: "table"; rows: Cell[][]; /** Relative column widths; equal columns when left out. */ widths?: number[] }
@@ -44,7 +44,7 @@ export interface PlacedLine {
   parts: Part[];
   rule?: { x0: number; x1: number };
   /** A table cell's outline. */
-  box?: { x: number; w: number; h: number; shade?: string };
+  box?: { x: number; w: number; h: number; shade?: string; /** A background band without an outline. */ plain?: boolean };
   /** `block` is the index of the picture block. */
   picture?: { block: number; x: number; w: number; h: number };
 }
@@ -64,17 +64,18 @@ export function wrapRuns(runs: Run[], size: number, width: number, measure: Meas
   const lines: Part[][] = [];
   let line: Part[] = [], used = 0, space: Run | undefined;
   const flush = () => { lines.push(line); line = []; used = 0; space = undefined; };
-  const put = (text: string, run: Run) => { addPart(line, text, run, size, used); used += measure(text, run.style, size); };
+  const at = (run: Run) => size * (run.scale ?? 1);
+  const put = (text: string, run: Run) => { addPart(line, text, run, at(run), used); used += measure(text, run.style, at(run)); };
   const word = (text: string, run: Run) => {
-    const gap = space && line.length ? measure(" ", space.style, size) : 0;
-    if (line.length && used + gap + measure(text, run.style, size) > width + 1e-6) flush();
+    const gap = space && line.length ? measure(" ", space.style, at(space)) : 0;
+    if (line.length && used + gap + measure(text, run.style, at(run)) > width + 1e-6) flush();
     else if (gap) put(" ", space!);
     space = undefined;
     let rest = text;
-    while (measure(rest, run.style, size) > width - used + 1e-6) {
+    while (measure(rest, run.style, at(run)) > width - used + 1e-6) {
       const chars = Array.from(rest);
       let n = 0;
-      while (n < chars.length && measure(chars.slice(0, n + 1).join(""), run.style, size) <= width - used) n++;
+      while (n < chars.length && measure(chars.slice(0, n + 1).join(""), run.style, at(run)) <= width - used) n++;
       if (n === 0 && line.length) { flush(); continue; }
       n = Math.max(1, n);
       put(chars.slice(0, n).join(""), run);
@@ -179,6 +180,7 @@ export function layoutBlocks(blocks: Block[], page: PageBox, measure: Measure): 
       if (y + step > bottom) turn();
       const shift = block.align === "center" || block.align === "right" ? (width - lineWidth(parts, measure)) * (block.align === "center" ? 0.5 : 1) : 0;
       const placed = parts.map((p) => ({ ...p, x: left + shift + p.x }));
+      if (block.shade) current().push({ y, parts: [], box: { x: m.left, w: full, h: step + (i === lines.length - 1 ? 0.3 * size : 0), shade: block.shade, plain: true } });
       if (i === 0 && block.marker) placed.unshift({ text: block.marker, style: "regular", size, x: left - measure(block.marker, "regular", size) - 5 });
       current().push({ y: y + size, parts: placed });
       y += step;
@@ -214,6 +216,29 @@ function* textsOf(blocks: Block[]): Generator<[string, Style]> {
   }
 }
 
+/** The built-in fonts while they can draw every character of `all`; otherwise the bundled fonts, for the styles the text uses. */
+export async function chooseFonts(doc: PDFDocument, lib: typeof import("pdf-lib"), all: Array<[string, Style]>, loadFont?: FontLoader): Promise<{ fonts: Record<Style, PDFFont>; wide: boolean } | EngineFailure> {
+  let fonts = {} as Record<Style, PDFFont>;
+  for (const style of STYLES) fonts[style] = await doc.embedFont(lib.StandardFonts[FONT_NAMES[style]]);
+  const wide = all.some(([text, style]) => unprintable(fonts[style], tidyText(text)).length > 0);
+  if (wide) {
+    // Only the styles this text uses are fetched and stored in the file.
+    const used = new Set<Style>(["regular", ...all.map(([, style]) => style)]);
+    try {
+      const fontkit = (await import("@pdf-lib/fontkit")).default;
+      doc.registerFontkit(fontkit);
+      const load = loadFont ?? browserFontLoader;
+      const loaded = {} as Record<Style, PDFFont>;
+      for (const style of STYLES) if (used.has(style)) loaded[style] = await doc.embedFont(await load(WIDE_FONT_FILES[style])); // whole font: pdf-lib's subsetting drops glyphs of these fonts, so letters vanish on the page while still being selectable
+      for (const style of STYLES) loaded[style] ??= loaded.regular;
+      fonts = loaded;
+    } catch (e) {
+      return { ok: false, error: { code: "processing_failed", message: e instanceof FontUnavailable ? e.message : new FontUnavailable().message } };
+    }
+  }
+  return { fonts, wide };
+}
+
 /** Checks the settings, then writes the PDF. A character no font holds is refused by name, or printed as "?" when the user chose that. */
 export async function writeTextPdf(blocks: Block[], sheet: SheetOptions, meta: PdfMeta): Promise<TextPdf | EngineFailure> {
   const invalid = (message: string): EngineFailure => ({ ok: false, error: { code: "invalid_input", message } });
@@ -223,26 +248,11 @@ export async function writeTextPdf(blocks: Block[], sheet: SheetOptions, meta: P
   if (!(sheet.size >= 8 && sheet.size <= 16)) return invalid("Choose a text size between 8 and 16 points.");
   const lib = await import("pdf-lib");
   const doc = await lib.PDFDocument.create();
-  let fonts = {} as Record<Style, PDFFont>;
-  for (const style of STYLES) fonts[style] = await doc.embedFont(lib.StandardFonts[FONT_NAMES[style]]);
   const edge = [meta.header, meta.footer].filter((t): t is string => !!t);
   const all: Array<[string, Style]> = [...textsOf(blocks), ...edge.map((t): [string, Style] => [t.replace(/\{pages?\}/g, "0"), "regular"])];
-  const wide = all.some(([text, style]) => unprintable(fonts[style], tidyText(text)).length > 0);
-  if (wide) {
-    // Only the styles this text uses are fetched and stored in the file.
-    const used = new Set<Style>(["regular", ...all.map(([, style]) => style)]);
-    try {
-      const fontkit = (await import("@pdf-lib/fontkit")).default;
-      doc.registerFontkit(fontkit);
-      const load = meta.loadFont ?? browserFontLoader;
-      const loaded = {} as Record<Style, PDFFont>;
-      for (const style of STYLES) if (used.has(style)) loaded[style] = await doc.embedFont(await load(WIDE_FONT_FILES[style])); // whole font: pdf-lib's subsetting drops glyphs of these fonts, so letters vanish on the page while still being selectable
-      for (const style of STYLES) loaded[style] ??= loaded.regular;
-      fonts = loaded;
-    } catch (e) {
-      return { ok: false, error: { code: "processing_failed", message: e instanceof FontUnavailable ? e.message : new FontUnavailable().message } };
-    }
-  }
+  const chosen = await chooseFonts(doc, lib, all, meta.loadFont);
+  if ("ok" in chosen) return chosen;
+  const { fonts, wide } = chosen;
   const missing = new Set<string>();
   let replaced = 0;
   const clean = (text: string, style: Style) => {
@@ -282,7 +292,7 @@ export async function writeTextPdf(blocks: Block[], sheet: SheetOptions, meta: P
     const page = doc.addPage([width, height]);
     for (const line of lines) {
       if (line.rule) page.drawLine({ start: { x: line.rule.x0, y: height - line.y }, end: { x: line.rule.x1, y: height - line.y }, thickness: 0.5, color: lib.rgb(0.7, 0.7, 0.7) });
-      if (line.box) page.drawRectangle({ x: line.box.x, y: height - line.y - line.box.h, width: line.box.w, height: line.box.h, color: tint(line.box.shade), borderColor: lib.rgb(0.25, 0.25, 0.25), borderWidth: 0.5 });
+      if (line.box) page.drawRectangle({ x: line.box.x, y: height - line.y - line.box.h, width: line.box.w, height: line.box.h, color: tint(line.box.shade), borderColor: line.box.plain ? undefined : lib.rgb(0.25, 0.25, 0.25), borderWidth: line.box.plain ? 0 : 0.5 });
       if (line.picture) page.drawImage(images.get(line.picture.block)!, { x: line.picture.x, y: height - line.y - line.picture.h, width: line.picture.w, height: line.picture.h });
       for (const part of line.parts) if (part.text.trim()) page.drawText(part.text, { x: part.x, y: height - line.y, size: part.size, font: fonts[part.style], color: tint(part.color) ?? ink });
     }

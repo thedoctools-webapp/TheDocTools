@@ -2,10 +2,12 @@
 // Positions are as the viewer shows the page: x from the left edge, y of the baseline from the top, in points.
 
 export interface Piece { str: string; x: number; y: number; width: number; size: number; /** Text that does not run left to right on the shown page. */ turned?: boolean }
-export interface PagePieces { number: number; width: number; height: number; pieces: Piece[] }
+/** A picture drawn on the page, with its place as the viewer shows it (y is its top edge). */
+export interface PagePicture { x: number; y: number; width: number; height: number; data: Uint8Array; type: "png" | "jpg" }
+export interface PagePieces { number: number; width: number; height: number; pieces: Piece[]; pictures?: PagePicture[]; /** Pictures on the page that could not be read. */ unreadPictures?: number }
 export interface Cell { text: string; x0: number; x1: number }
 export interface Line { text: string; cells: Cell[]; x0: number; x1: number; y: number; size: number; turned: boolean }
-export interface Paragraph { text: string; size: number }
+export interface Paragraph { text: string; size: number; /** Baseline of its first line. */ y?: number }
 
 /** A gap wider than this many text heights separates two table cells; narrower gaps are spaces between words. */
 export const CELL_GAP = 1.2;
@@ -76,14 +78,19 @@ export function paragraphs(lines: Line[], join: boolean): Paragraph[] {
     if (join && prev && cur && continues(prev, line, edgeOf(prev))) {
       const glued = /\p{L}-$/u.test(cur.text) && /^\p{Ll}/u.test(line.text);
       cur.text += (glued ? "" : " ") + line.text;
-    } else out.push({ text: line.text, size: line.size });
+    } else out.push({ text: line.text, size: line.size, y: line.y });
     prev = line;
   }
   return out;
 }
 
+/** A bullet or a list number standing alone, as a list item's first cell is read. Symbol-font bullets arrive as private-use codes. */
+const MARKER = /^(?:[\u2022\u25E6\u25AA\u25A0\u25CF\u25CB\u2023\u00B7\u2013\u2014*\uE000-\uF8FF-]|\(?\d{1,3}[.)])$/;
+const STARTS_ITEM = /^(?:[\u2022\u25E6\u25AA\u25A0\u25CF\u25CB\u2023\uE000-\uF8FF]|\(?\d{1,3}[.)])\s/;
+
 function continues(prev: Line, next: Line, edge: number): boolean {
   if (prev.turned || next.turned || prev.cells.length > 1 || next.cells.length > 1) return false;
+  if (STARTS_ITEM.test(next.text)) return false; // a list item starts its own paragraph
   if (Math.abs(prev.size - next.size) > 0.5) return false;
   const down = next.y - prev.y;
   if (down <= 0 || down > 1.7 * next.size) return false;
@@ -123,6 +130,73 @@ export function pageTable(lines: Line[]): string[][] {
     for (const c of l.cells) { const k = columnOf(c.x0); row[k] = row[k] ? `${row[k]} ${c.text}` : c.text; }
     return row;
   });
+}
+
+export type Segment = ({ kind: "para" } & Paragraph) | { kind: "table"; rows: string[][]; y: number; size: number };
+
+/**
+ * Lines into paragraphs and tables. Two or more lines in a row that each hold several cells, lined up in at
+ * least two columns, are taken for a table. That is a guess from where the text sits: a PDF stores no tables.
+ */
+export function segments(lines: Line[], join: boolean, tables: boolean): Segment[] {
+  const out: Segment[] = [];
+  let plain: Line[] = [];
+  const flush = () => { for (const p of paragraphs(plain, join)) out.push({ kind: "para", ...p }); plain = []; };
+  for (let i = 0; i < lines.length;) {
+    let j = i;
+    // A marker followed by its text is a list item, not a table row: the two are joined again.
+    const item = (l: Line): Line => (l.cells.length > 1 && MARKER.test(l.cells[0].text) ? { ...l, text: `${l.cells[0].text.replace(/[\uE000-\uF8FF]/, "\u2022")} ${l.cells.slice(1).map((c) => c.text).join(" ")}`, cells: [{ text: "", x0: l.x0, x1: l.x1 }] } : l);
+    if (tables) while (j < lines.length && lines[j].cells.length > 1 && !lines[j].turned && !MARKER.test(lines[j].cells[0].text)) j++;
+    const rows = j - i >= 2 ? pageTable(lines.slice(i, j)) : [];
+    if (rows.length && rows[0].length >= 2) { flush(); out.push({ kind: "table", rows, y: lines[i].y, size: lines[i].size }); i = j; }
+    else { plain.push(item(lines[i])); i++; }
+  }
+  flush();
+  return out;
+}
+
+export interface Edges { header: string[]; footer: string[]; /** For each page, the lines that are its page header or footer. */ drop: Set<Line>[] }
+
+/**
+ * Finds page headers and footers: lines in the top or bottom strip of the page whose wording repeats on most
+ * pages. A number that counts up with the pages becomes "{page}". Needs at least two pages.
+ */
+export function repeatedEdges(pages: Array<{ number: number; height: number; lines: Line[] }>): Edges {
+  const edges: Edges = { header: [], footer: [], drop: pages.map(() => new Set<Line>()) };
+  if (pages.length < 2) return edges;
+  const need = Math.max(2, Math.ceil(pages.length * 0.6));
+  const words = (l: Line) => l.cells.map((c) => c.text).join("  ");
+  for (const zone of ["header", "footer"] as const) {
+    const seen = new Map<string, Array<{ page: number; line: Line }>>();
+    pages.forEach((p, i) => {
+      const taken = new Set<string>();
+      for (const line of p.lines) {
+        if (line.turned || !(zone === "header" ? line.y < p.height * 0.12 : line.y > p.height * 0.9)) continue;
+        const key = words(line).replace(/\d+/g, "#");
+        if (taken.has(key)) continue;
+        taken.add(key);
+        seen.set(key, [...(seen.get(key) ?? []), { page: i, line }]);
+      }
+    });
+    const found: Array<{ y: number; text: string }> = [];
+    for (const hits of seen.values()) {
+      if (hits.length < need) continue;
+      const numbers = hits.map((h) => words(h.line).match(/\d+/g) ?? []);
+      // Each number is either the same everywhere or the page's own number; anything else is content, not an edge.
+      let group = -1;
+      const ok = numbers[0].every((_, g) => {
+        if (numbers.every((n) => n[g] === numbers[0][g])) return true;
+        if (group < 0 && numbers.every((n, k) => Number(n[g]) === pages[hits[k].page].number)) { group = g; return true; }
+        return false;
+      });
+      if (!ok) continue;
+      let g = -1;
+      found.push({ y: hits[0].line.y, text: words(hits[0].line).replace(/\d+/g, (m) => (++g === group ? "{page}" : m)) });
+      for (const h of hits) edges.drop[h.page].add(h.line);
+    }
+    edges[zone] = found.sort((a, b) => a.y - b.y).map((f) => f.text);
+  }
+  return edges;
 }
 
 /** Text made safe for an XML part: characters XML 1.0 forbids are left out, and & < > are escaped. */

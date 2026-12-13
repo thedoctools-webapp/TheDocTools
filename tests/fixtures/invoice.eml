@@ -1,0 +1,46 @@
+From: Anna =?utf-8?q?M=C3=BCller?= <anna@example.com>
+To: bob@example.com
+Cc: carol@example.com
+Subject: Invoice 1042 for October
+Date: Fri, 06 Nov 2026 09:15:00 +0100
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5007712449228196359=="
+
+--===============5007712449228196359==
+Content-Type: multipart/alternative;
+ boundary="===============2843028750072075249=="
+
+--===============2843028750072075249==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello Bob,
+
+Plain version PLAIN MARK.
+
+Anna
+
+--===============2843028750072075249==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><div style=3D"background:#1f4e78;color:#fff;padding:12px">Invoice=
+ banner HTMLBODY MARK</div>
+<p>Hello <b>Bob</b>, please find the invoice below.</p><table border=3D"1"><t=
+r><th>Item</th><th>Price</th></tr><tr><td>Hosting</td><td>40.00</td></tr></ta=
+ble>
+<img src=3D"http://localhost:9/pixel.gif" width=3D"1" height=3D"1"></body></h=
+tml>
+
+--===============2843028750072075249==--
+
+--===============5007712449228196359==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice-1042.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQgZmFrZQ==
+
+--===============5007712449228196359==--

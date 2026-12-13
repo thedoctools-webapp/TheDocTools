@@ -1,5 +1,6 @@
-// HTML to PDF: the text and structure of HTML source (headings, paragraphs, lists, bold, italic, code) on PDF pages.
-// The page is not rendered: styles, layout and pictures are not carried over, and the screen says so.
+// HTML to PDF: the content of HTML source on PDF pages: headings, paragraphs, lists, tables as grids, text and
+// background colours, alignment, and PNG or JPG pictures stored inside the HTML. The page is not rendered by a
+// browser: layout rules (columns, positions, floats), web fonts and pictures on the web are not carried over.
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import type { FontLoader } from "../shared/pdfFonts";
 import { baseName } from "../shared/officeParts";
@@ -33,9 +34,11 @@ export async function run(input: FileInput[], options: Options, ctx: EngineConte
     ctx.onProgress(50, "Writing the pages");
     const pdf = await writeTextPdf(read.blocks, options, { title: read.title || baseName(file.name), loadFont });
     if ("ok" in pdf) return pdf;
-    const notes = [plural(pdf.pages, "page"), "text and structure only, without styles or layout"];
-    if (read.pictures) notes.push(`${plural(read.pictures, "picture")} left out`);
-    if (read.tables) notes.push(`${plural(read.tables, "table")} written as lines with | between cells`);
+    const notes = [plural(pdf.pages, "page"), "content set in one column: the page's layout rules, fonts and spacing are not applied"];
+    if (read.tables) notes.push(`${plural(read.tables, "table")} drawn as ${read.tables === 1 ? "a grid" : "grids"}`);
+    if (read.placed) notes.push(`${plural(read.placed, "picture")} placed`);
+    if (read.pictures) notes.push(`${plural(read.pictures, "picture")} left out (pictures on the web are never fetched; only PNG and JPG pictures stored in the HTML are placed)`);
+    if (read.hiddenParts) notes.push(`${plural(read.hiddenParts, "part")} the page hides left out`);
     if (pdf.replaced) notes.push(replacedNote(pdf.replaced));
     ctx.onProgress(100, "Done");
     return { ok: true, data: pdf.data, files: [{ name: `${baseName(file.name)}.pdf`, data: pdf.data, mime: "application/pdf" }], stats: { bytesIn: file.bytes.byteLength, bytesOut: pdf.data.byteLength, itemsIn: 1, itemsOut: pdf.pages, note: notes.join(", ") } };

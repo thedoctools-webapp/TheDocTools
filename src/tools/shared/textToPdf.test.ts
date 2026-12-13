@@ -67,7 +67,7 @@ describe("reading HTML", () => {
   it("reads headings, paragraphs, breaks, lists, fixed-width text, links, tables and rules in order", () => {
     expect(texts).toEqual([
       "Main title", "First\u00a0line\nsecond line with bold and code.", "one", "inner", "two", "three", "four", "  keep\n    <this>",
-      "See the site (https://example.com/a?b=1&c=2) or this.", "[Picture: A chart]", "rule", "Name | Qty", "Pen | 2", "Unclosed italic",
+      "See the site (https://example.com/a?b=1&c=2) or this.", "[Picture: A chart]", "rule", "table", "Unclosed italic",
     ]);
     expect(read.title).toBe("My & page");
     expect([read.pictures, read.tables]).toEqual([2, 1]);
@@ -80,7 +80,9 @@ describe("reading HTML", () => {
     expect([b[2].marker, b[2].indent, b[3].marker, b[3].indent]).toEqual(["\u2022", 22, "\u2022", 44]);
     expect([b[5].marker, b[6].marker]).toEqual(["3.", "4."]);
     expect(b[7].pre).toBe(true);
-    expect(b[13].runs.map((r) => r.style)).toEqual(["regular", "italic"]);
+    expect(b[12].runs.map((r) => r.style)).toEqual(["regular", "italic"]);
+    const table = read.blocks[11] as Block & { kind: "table" };
+    expect(table.rows.map((row) => row.map((cell) => cell.runs.map((r) => `${r.style}:${r.text}`).join("")))).toEqual([["bold:Name", "bold:Qty"], ["regular:Pen", "regular:2"]]);
   });
   it("leaves link addresses out when asked", () => {
     expect(htmlToBlocks('<p><a href="https://a.test">here</a></p>', { links: false }).blocks.map((b) => b.kind === "text" && text(b))).toEqual(["here"]);
@@ -137,7 +139,7 @@ describe("Email to PDF", () => {
     const email = readEmail(enc(eml));
     expect(email).toEqual({
       subject: "Caf\u00e9 menu for May", from: "Anna M\u00fcller <anna@example.com>", to: "Bob <bob@example.com>, Carol <carol@example.com>", cc: "", date: "Mon, 4 May 2026 09:30:00 +0200",
-      plain: "Hello Bob, \r\nthe caf\u00e9 opens soon and this line is so long that it was folded here.\r\n\r\nAnna\r", html: "<p>Hello <b>Bob</b>,</p><p>the caf\u00e9 opens soon.</p>", attachments: ["Men\u00fc May.pdf"],
+      plain: "Hello Bob, \r\nthe caf\u00e9 opens soon and this line is so long that it was folded here.\r\n\r\nAnna\r", html: "<p>Hello <b>Bob</b>,</p><p>the caf\u00e9 opens soon.</p>", attachments: ["Men\u00fc May.pdf"], inline: new Map(),
     });
   });
   it("reads header values and parameters", () => {

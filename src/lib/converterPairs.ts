@@ -138,11 +138,11 @@ export const converterPairs: ConverterPair[] = [
     toolTitle: "Excel to PDF Converter",
     aliases: ["xlsx to pdf", "spreadsheet to pdf"],
     useCases: [
-      "Share the figures of a sheet with someone who has no spreadsheet program",
-      "Attach a plain table of a report to an email",
+      "Share a sheet with someone who has no spreadsheet program",
+      "Attach a report table to an email",
       "Keep a dated copy of the values in a sheet",
     ],
-    faqs: [limitFaq("Is the look of the sheet kept?", "No. Each sheet becomes a plain table of its cell values as Excel shows them. Colours, fonts, column widths and charts are not carried over."), ...commonFaq("Excel", "PDF")],
+    faqs: [limitFaq("Is the look of the sheet kept?", "Partly. Each visible sheet is printed as a grid with its shown values, column widths, merged cells, bold, italic, colours, fills and borders. Fonts differ, charts and pictures are not drawn, and formulas are not recalculated."), ...commonFaq("Excel", "PDF")],
   },
   {
     slug: "xlsx-to-pdf",
@@ -155,7 +155,7 @@ export const converterPairs: ConverterPair[] = [
       "Keep a snapshot of the values in a sheet",
       "Share the values of an XLSX sheet with people who lack Excel",
     ],
-    faqs: [limitFaq("Is the look of the sheet kept?", "No. Each sheet becomes a plain table of its cell values as Excel shows them. Colours, fonts, column widths and charts are not carried over."), ...commonFaq("XLSX", "PDF")],
+    faqs: [limitFaq("Is the look of the sheet kept?", "Partly. Each visible sheet is printed as a grid with its shown values, column widths, merged cells, bold, italic, colours, fills and borders. Fonts differ, charts and pictures are not drawn, and formulas are not recalculated."), ...commonFaq("XLSX", "PDF")],
   },
   {
     slug: "ppt-to-pdf",
@@ -165,11 +165,11 @@ export const converterPairs: ConverterPair[] = [
     toolTitle: "PowerPoint to PDF Converter",
     aliases: ["pptx to pdf", "slides to pdf"],
     useCases: [
-      "Share the text of a deck with someone who has no slide program",
-      "Post a text handout of a talk for attendees",
-      "Keep a searchable text copy of a presentation",
+      "Share a deck with someone who has no slide program",
+      "Post a handout of a talk for attendees",
+      "Keep a searchable copy of a presentation",
     ],
-    faqs: [limitFaq("Are the slide designs kept?", "No. The PDF lists the text of each slide under a slide number. Pictures, layouts, fonts and animations are not carried over, and only .pptx files are read."), ...commonFaq("PowerPoint", "PDF")],
+    faqs: [limitFaq("Are the slide designs kept?", "Partly. Each slide becomes a page of its own size with its text boxes, PNG and JPG pictures, tables, simple shapes and background colour in place. Fonts differ, and charts, SmartArt, effects and animations are not drawn. Only .pptx files are read."), ...commonFaq("PowerPoint", "PDF")],
   },
   {
     slug: "pptx-to-pdf",
@@ -178,11 +178,11 @@ export const converterPairs: ConverterPair[] = [
     toolHref: "/ppt-to-pdf",
     toolTitle: "PPTX to PDF Converter",
     useCases: [
-      "Make a text outline of a PPTX training deck",
+      "Make a PDF copy of a PPTX training deck",
       "Keep the wording of a board presentation on file",
-      "Give reviewers the slide text without the slide program",
+      "Give reviewers the slides without the slide program",
     ],
-    faqs: [limitFaq("Are the slide designs kept?", "No. The PDF lists the text of each slide under a slide number. Pictures, layouts, fonts and animations are not carried over."), ...commonFaq("PPTX", "PDF")],
+    faqs: [limitFaq("Are the slide designs kept?", "Partly. Each slide becomes a page of its own size with its text boxes, PNG and JPG pictures, tables, simple shapes and background colour in place. Fonts differ, and charts, SmartArt, effects and animations are not drawn."), ...commonFaq("PPTX", "PDF")],
   },
   {
     slug: "html-to-pdf",

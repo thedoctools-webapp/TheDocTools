@@ -171,8 +171,10 @@ const SPECS = [
   // -------- into PDF --------
   { slug: "jpg-to-pdf", files: [PNG, JPG], clicks: [/^convert \d+ (?:images?|pictures?) to pdf$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 2, `expected 2 pages, got ${p}`); return `${p} pages`; } },
-  { slug: "excel-to-pdf", files: [XLS], clicks: [/convert/i],
-    check: async (b) => { assert(isPdf(b), "not a PDF"); return `${await pdfPages(b)} pages`; } },
+  { slug: "excel-to-pdf", files: [FIX("orders.xlsx")], clicks: [/^convert to pdf$/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const t = await pdfText(b); assert(t.trim().length > 20, "no cell text in the PDF"); return `${await pdfPages(b)} pages, cell text read back`; } },
+  { slug: "ppt-to-pdf", files: [FIX("deck.pptx")], clicks: [/^convert to pdf$/i],
+    check: async (b) => { assert(isPdf(b), "not a PDF"); const p = await pdfPages(b); assert(p === 4, `expected 4 slides as pages, got ${p}`); const t = await pdfText(b); assert(/Alpha/.test(t) && /Gamma/.test(t), `slide text missing: ${t.slice(0, 80)}`); return `${p} pages, slide text read back`; } },
   { slug: "html-to-pdf", typeText: "<h1>DocTools</h1><p>The quick brown fox.</p><ul><li>One</li><li>Two</li></ul>", clicks: [/^use this html$/i, /^convert to pdf$/i],
     check: async (b) => { assert(isPdf(b), "not a PDF"); const t = await pdfText(b); assert(/DocTools/.test(t) && /quick brown fox/.test(t) && /Two/.test(t), `text missing: ${t.slice(0, 80)}`); return `${await pdfPages(b)} page, text read back`; } },
   { slug: "word-to-pdf", files: [FIX("pictures.docx")], clicks: [/^convert to pdf$/i],

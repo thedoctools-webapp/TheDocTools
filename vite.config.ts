@@ -41,6 +41,8 @@ export default defineConfig(({ mode }) => ({
     include: ["react", "react-dom", "react/jsx-runtime", "@tanstack/react-query", "tesseract.js", "libheif-js/libheif-wasm/libheif-bundle.mjs"],
     force: true,
   },
+  // Converter workers load their engines on demand, which needs module-format worker bundles.
+  worker: { format: "es" },
   build: {
     cssCodeSplit: true,
     sourcemap: false,

@@ -23,6 +23,8 @@ export interface ToolShellProps<O> {
   defaultOptions: O;
   /** Optional tool-specific capture or import controls above the shared file picker. */
   renderInputHeader?: (files: File[], addFiles: (list: FileList | File[]) => void) => ReactNode;
+  /** A tool-owned notice shown under the privacy line at every stage, such as what a converter keeps and what it cannot. */
+  notice?: ReactNode;
   renderOptions?: (options: O, setOptions: (o: O) => void, files: File[]) => ReactNode;
   actionLabel?: (count: number, options: O) => string;
   reorderable?: boolean;
@@ -89,7 +91,7 @@ function ReportTable({ report, note }: { report: ToolReport; note?: string }) {
 }
 
 export default function ToolShell<O>({
-  config, icon, colorClass = "bg-role-document", loadEngine, defaultOptions, renderInputHeader, renderOptions, actionLabel, reorderable = true,
+  config, icon, colorClass = "bg-role-document", loadEngine, defaultOptions, renderInputHeader, notice, renderOptions, actionLabel, reorderable = true,
 }: ToolShellProps<O>) {
   const [files, setFiles] = useState<File[]>([]);
   const [options, setOptions] = useState<O>(defaultOptions);
@@ -233,6 +235,7 @@ export default function ToolShell<O>({
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground">
           <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" /> {PRIVACY_TEXT[config.privacy]}
         </p>
+        {notice}
 
         {/* Live region: progress, notes and errors are announced to screen readers. */}
         <div aria-live="polite" className="sr-only">

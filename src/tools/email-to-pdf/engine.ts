@@ -1,5 +1,6 @@
 // Email to PDF: a saved email (.eml) on PDF pages: subject, sender, recipients, date, the names of attachments
-// and the message text. Attachments and pictures themselves are not carried over, and the screen says so.
+// and the message with its tables, colours and the pictures the email carries inside itself. Attached files and
+// pictures that live on the web are not included, and the screen says so.
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import type { FontLoader } from "../shared/pdfFonts";
 import { baseName } from "../shared/officeParts";
@@ -15,7 +16,7 @@ export interface Options extends SheetOptions {
 
 export class InvalidEmail extends Error { constructor(message: string) { super(message); this.name = "InvalidEmail"; } }
 
-export interface Email { subject: string; from: string; to: string; cc: string; date: string; html?: string; plain?: string; attachments: string[] }
+export interface Email { subject: string; from: string; to: string; cc: string; date: string; html?: string; plain?: string; attachments: string[]; /** Pictures the message shows in its text, by their content ID. */ inline: Map<string, Uint8Array> }
 
 const latin1 = (bytes: Uint8Array) => { let s = ""; for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192)); return s; };
 const toBytes = (s: string) => { const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff; return b; };
@@ -79,7 +80,7 @@ export function readEmail(bytes: Uint8Array, name = "This file"): Email {
   if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) start = 3;
   const top = splitPart(latin1(bytes.subarray(start)).replace(/^(\r?\n)+/, "").replace(/^From [^\n]*\n/, ""));
   if (!["from", "to", "subject", "date", "received", "mime-version", "message-id"].some((h) => top.headers.has(h))) throw new InvalidEmail(`${name} does not look like a saved email (.eml): it has no From, To, Subject or Date line.`);
-  const email: Email = { subject: "", from: "", to: "", cc: "", date: "", attachments: [] };
+  const email: Email = { subject: "", from: "", to: "", cc: "", date: "", attachments: [], inline: new Map() };
   for (const key of ["subject", "from", "to", "cc", "date"] as const) email[key] = headerText(top.headers.get(key) ?? "");
   const visit = (part: Part, depth: number) => {
     const type = headerParams(part.headers.get("content-type") ?? "text/plain");
@@ -97,6 +98,12 @@ export function readEmail(bytes: Uint8Array, name = "This file"): Email {
     }
     const isText = type.value === "text/plain" || type.value === "text/html";
     if (disposition.value === "attachment" || !isText) {
+      const contentId = (part.headers.get("content-id") ?? "").trim().replace(/^<|>$/g, "");
+      if (contentId && type.value.startsWith("image/") && disposition.value !== "attachment") {
+        const how = (part.headers.get("content-transfer-encoding") ?? "").trim().toLowerCase();
+        try { email.inline.set(contentId, how === "base64" ? fromBase64(part.body) : how === "quoted-printable" ? fromQuotedPrintable(part.body) : toBytes(part.body)); } catch { /* a damaged picture is left out */ }
+        return;
+      }
       if (fileName) email.attachments.push(headerText(fileName));
       else if (type.value === "message/rfc822") email.attachments.push("Forwarded email");
       else if (disposition.value === "attachment") email.attachments.push(`Unnamed attachment (${type.value})`);
@@ -111,8 +118,10 @@ export function readEmail(bytes: Uint8Array, name = "This file"): Email {
   return email;
 }
 
+const decodeURIComponentSafe = (text: string) => { try { return decodeURIComponent(text); } catch { return text; } };
+
 /** Pure: the email as blocks for the PDF writer. */
-export function emailBlocks(email: Email, options: Pick<Options, "body" | "links">): { blocks: Block[]; pictures: number; used: "formatted" | "plain" | "none" } {
+export function emailBlocks(email: Email, options: Pick<Options, "body" | "links">): { blocks: Block[]; pictures: number; placed: number; tables: number; used: "formatted" | "plain" | "none" } {
   const blocks: Block[] = [];
   if (email.subject) blocks.push({ kind: "text", runs: [{ text: email.subject, style: "bold" }], scale: 1.45 });
   const field = (label: string, value: string) => { if (value) blocks.push({ kind: "text", runs: [{ text: `${label}: `, style: "bold" }, { text: value, style: "regular" }], gap: 0.25 }); };
@@ -123,10 +132,10 @@ export function emailBlocks(email: Email, options: Pick<Options, "body" | "links
   if (email.attachments.length) field("Attachments (not included)", email.attachments.join(", "));
   blocks.push({ kind: "rule" });
   const useHtml = email.html !== undefined && (options.body === "formatted" || email.plain === undefined);
-  let pictures = 0;
+  let pictures = 0, placed = 0, tables = 0;
   if (useHtml) {
-    const read = htmlToBlocks(email.html!, options);
-    pictures = read.pictures;
+    const read = htmlToBlocks(email.html!, { links: options.links, picture: (src) => (/^cid:/i.test(src) ? email.inline?.get(decodeURIComponentSafe(src.slice(4))) : undefined) });
+    pictures = read.pictures; placed = read.placed; tables = read.tables;
     blocks.push(...read.blocks);
   } else if (email.plain !== undefined) {
     for (const paragraph of email.plain.replace(/\r\n?/g, "\n").split(/\n{2,}/)) {
@@ -134,7 +143,7 @@ export function emailBlocks(email: Email, options: Pick<Options, "body" | "links
       if (text) blocks.push({ kind: "text", runs: [{ text, style: "regular" }] });
     }
   }
-  return { blocks, pictures, used: useHtml ? "formatted" : email.plain !== undefined ? "plain" : "none" };
+  return { blocks, pictures, placed, tables, used: useHtml ? "formatted" : email.plain !== undefined ? "plain" : "none" };
 }
 
 /** A typed email as .eml text, so it follows the same path as a saved one. Line breaks cannot add header lines. */
@@ -150,13 +159,15 @@ export async function run(input: FileInput[], options: Options, ctx: EngineConte
     const [file] = input;
     ctx.onProgress(20, `Reading ${file.name}`);
     const email = readEmail(file.bytes, file.name);
-    const { blocks, pictures, used } = emailBlocks(email, options);
+    const { blocks, pictures, placed, tables, used } = emailBlocks(email, options);
     ctx.onProgress(50, "Writing the pages");
     const pdf = await writeTextPdf(blocks, options, { title: email.subject || baseName(file.name), loadFont });
     if ("ok" in pdf) return pdf;
     const notes = [plural(pdf.pages, "page"), used === "none" ? "this email has no message text" : `${used} message text`];
     if (email.attachments.length) notes.push(`${plural(email.attachments.length, "attachment")} named but not included`);
-    if (pictures) notes.push(`${plural(pictures, "picture")} left out`);
+    if (tables) notes.push(`${plural(tables, "table")} drawn as ${tables === 1 ? "a grid" : "grids"}`);
+    if (placed) notes.push(`${plural(placed, "picture")} placed`);
+    if (pictures) notes.push(`${plural(pictures, "picture")} left out (pictures on the web are never fetched; only PNG and JPG pictures inside the email are placed)`);
     if (pdf.replaced) notes.push(replacedNote(pdf.replaced));
     ctx.onProgress(100, "Done");
     return { ok: true, data: pdf.data, files: [{ name: `${baseName(file.name)}.pdf`, data: pdf.data, mime: "application/pdf" }], stats: { bytesIn: file.bytes.byteLength, bytesOut: pdf.data.byteLength, itemsIn: 1, itemsOut: pdf.pages, note: notes.join(", ") } };
