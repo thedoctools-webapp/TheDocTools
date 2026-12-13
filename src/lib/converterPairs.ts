@@ -111,11 +111,11 @@ export const converterPairs: ConverterPair[] = [
     toolTitle: "Word to PDF Converter",
     aliases: ["docx to pdf"],
     useCases: [
-      "Send the text of a letter or contract as a PDF",
-      "Share the text of a manuscript in a format every device opens",
-      "Turn a text draft into pages for printing",
+      "Send a letter or contract as a PDF",
+      "Share a report with its tables and pictures in a format every device opens",
+      "Turn a draft into pages for printing",
     ],
-    faqs: [limitFaq("Is the layout of the document kept?", "No. The text is carried over with its headings, lists, bold and italic. Fonts, pictures, table grids and the page layout are not, and only .docx files are read."), ...commonFaq("Word", "PDF")],
+    faqs: [limitFaq("Is the layout of the document kept?", "Partly. Text, headings, lists, tables, PNG and JPG pictures, header and footer are carried over and set again on new pages. Fonts, spacing and the places where pages end differ from Word, and only .docx files are read."), ...commonFaq("Word", "PDF")],
   },
   {
     slug: "docx-to-pdf",
@@ -124,11 +124,11 @@ export const converterPairs: ConverterPair[] = [
     toolHref: "/word-to-pdf",
     toolTitle: "DOCX to PDF Converter",
     useCases: [
-      "Save the text of a DOCX file as a PDF before sending it",
-      "Make a printable text copy of a Word draft",
+      "Save a DOCX file as a PDF before sending it",
+      "Make a printable copy of a Word draft",
       "Give readers without Word a copy they can open",
     ],
-    faqs: [limitFaq("Is the layout of the document kept?", "No. The text is carried over with its headings, lists, bold and italic. Fonts, pictures, table grids and the page layout are not, and only .docx files are read."), ...commonFaq("DOCX", "PDF")],
+    faqs: [limitFaq("Is the layout of the document kept?", "Partly. Text, headings, lists, tables, PNG and JPG pictures, header and footer are carried over and set again on new pages. Fonts, spacing and the places where pages end differ from Word, and only .docx files are read."), ...commonFaq("DOCX", "PDF")],
   },
   {
     slug: "excel-to-pdf",

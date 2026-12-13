@@ -16,7 +16,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   "/compress-pdf": { title: "Compress PDF – Reduce PDF File Size Online", description: "Compress PDF pages as JPEG images in your browser. Text and forms are flattened; larger outputs keep the original file." },
   "/rotate-pdf": { title: "Rotate PDF – Rotate PDF Pages Online Free", description: "Rotate PDF pages individually or all at once. Free, fast, and easy." },
   "/pdf-to-word": { title: "PDF to Word - Convert PDF to DOCX Online", description: "Turn the text of a PDF into an editable Word document, in paragraphs with its sizes. Text only. Runs in your browser." },
-  "/word-to-pdf": { title: "Word to PDF - Convert DOCX Text to PDF Online", description: "Put the text of a Word document on PDF pages with its headings, lists, bold and italic. Runs in your browser." },
+  "/word-to-pdf": { title: "Word to PDF - Convert DOCX to PDF Online", description: "Turn a Word document into a PDF with its headings, lists, tables, pictures, header and footer. Runs in your browser." },
   "/jpg-to-pdf": { title: "JPG to PDF – Convert Images to PDF Online", description: "Convert JPG, PNG, and other images to PDF. Combine multiple images into one PDF." },
   "/pdf-to-jpg": { title: "PDF to JPG – Convert PDF to Images Online", description: "Extract images from PDF or convert each page to a JPG file. Free online tool." },
   "/add-watermark": { title: "Add Watermark to PDF – Stamp PDF Online", description: "Add a text watermark to every page of your PDF files, in your browser. Free online watermark tool." },

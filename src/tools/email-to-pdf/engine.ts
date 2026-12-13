@@ -1,6 +1,7 @@
 // Email to PDF: a saved email (.eml) on PDF pages: subject, sender, recipients, date, the names of attachments
 // and the message text. Attachments and pictures themselves are not carried over, and the screen says so.
 import type { EngineContext, EngineResult, FileInput } from "../types";
+import type { FontLoader } from "../shared/pdfFonts";
 import { baseName } from "../shared/officeParts";
 import { htmlToBlocks } from "../shared/htmlBlocks";
 import { plural } from "../shared/pdfRead";
@@ -143,7 +144,7 @@ export function composeEml(fields: { from: string; to: string; cc: string; date:
   return [...lines, "MIME-Version: 1.0", "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: 8bit", "", fields.body.replace(/\r\n?/g, "\n").replace(/\n/g, "\r\n")].join("\r\n");
 }
 
-export async function run(input: FileInput[], options: Options, ctx: EngineContext): Promise<EngineResult> {
+export async function run(input: FileInput[], options: Options, ctx: EngineContext, loadFont?: FontLoader): Promise<EngineResult> {
   try {
     if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one saved email (.eml) or type one in." } };
     const [file] = input;
@@ -151,7 +152,7 @@ export async function run(input: FileInput[], options: Options, ctx: EngineConte
     const email = readEmail(file.bytes, file.name);
     const { blocks, pictures, used } = emailBlocks(email, options);
     ctx.onProgress(50, "Writing the pages");
-    const pdf = await writeTextPdf(blocks, options, { title: email.subject || baseName(file.name) });
+    const pdf = await writeTextPdf(blocks, options, { title: email.subject || baseName(file.name), loadFont });
     if ("ok" in pdf) return pdf;
     const notes = [plural(pdf.pages, "page"), used === "none" ? "this email has no message text" : `${used} message text`];
     if (email.attachments.length) notes.push(`${plural(email.attachments.length, "attachment")} named but not included`);

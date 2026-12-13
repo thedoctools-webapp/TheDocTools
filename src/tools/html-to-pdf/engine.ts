@@ -1,6 +1,7 @@
 // HTML to PDF: the text and structure of HTML source (headings, paragraphs, lists, bold, italic, code) on PDF pages.
 // The page is not rendered: styles, layout and pictures are not carried over, and the screen says so.
 import type { EngineContext, EngineResult, FileInput } from "../types";
+import type { FontLoader } from "../shared/pdfFonts";
 import { baseName } from "../shared/officeParts";
 import { htmlToBlocks } from "../shared/htmlBlocks";
 import { plural } from "../shared/pdfRead";
@@ -20,7 +21,7 @@ export function decodeHtml(bytes: Uint8Array): string {
   }
 }
 
-export async function run(input: FileInput[], options: Options, ctx: EngineContext): Promise<EngineResult> {
+export async function run(input: FileInput[], options: Options, ctx: EngineContext, loadFont?: FontLoader): Promise<EngineResult> {
   try {
     if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one HTML file or paste HTML." } };
     const [file] = input;
@@ -30,7 +31,7 @@ export async function run(input: FileInput[], options: Options, ctx: EngineConte
     const read = htmlToBlocks(decodeHtml(file.bytes), options);
     if (read.blocks.length === 0) return { ok: false, error: { code: "invalid_input", message: "This HTML holds no text to put on a page." } };
     ctx.onProgress(50, "Writing the pages");
-    const pdf = await writeTextPdf(read.blocks, options, { title: read.title || baseName(file.name) });
+    const pdf = await writeTextPdf(read.blocks, options, { title: read.title || baseName(file.name), loadFont });
     if ("ok" in pdf) return pdf;
     const notes = [plural(pdf.pages, "page"), "text and structure only, without styles or layout"];
     if (read.pictures) notes.push(`${plural(read.pictures, "picture")} left out`);

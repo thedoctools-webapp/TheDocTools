@@ -68,7 +68,7 @@ export const categories: ToolCategory[] = [
     tools: [
       { title: "JPG to PDF", description: "Transform images into PDF documents", icon: Image, colorClass: "bg-role-document", href: "/jpg-to-pdf", tags: ["jpg", "image", "convert", "pdf"], isPopular: true },
       { title: "PNG to PDF", description: "Convert PNG images into a PDF document", icon: Image, colorClass: "bg-role-document", href: "/png-to-pdf", tags: ["png", "image", "convert", "pdf"], isNew: true },
-      { title: "Word to PDF", description: "Put the text of a Word document on PDF pages", icon: FileInput, colorClass: "bg-role-document", href: "/word-to-pdf", tags: ["word", "docx", "convert", "pdf"], isPopular: true },
+      { title: "Word to PDF", description: "Turn a Word document into a PDF with its text, tables and pictures", icon: FileInput, colorClass: "bg-role-document", href: "/word-to-pdf", tags: ["word", "docx", "convert", "pdf"], isPopular: true },
       { title: "PowerPoint to PDF", description: "Convert PPTX presentations to PDF", icon: Presentation, colorClass: "bg-role-document", href: "/ppt-to-pdf", tags: ["powerpoint", "pptx", "presentation", "convert", "pdf"] },
       { title: "Excel to PDF", description: "Convert spreadsheets to PDF format", icon: Table, colorClass: "bg-role-document", href: "/excel-to-pdf", tags: ["excel", "xlsx", "spreadsheet", "convert", "pdf"] },
       { title: "HTML to PDF", description: "Put the text and structure of HTML on PDF pages", icon: Globe, colorClass: "bg-role-document", href: "/html-to-pdf", tags: ["html", "web", "webpage", "convert", "pdf"] },

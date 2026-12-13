@@ -8,11 +8,11 @@ import {
 import { decodeXmlEntities, type XmlElement, type XmlNode } from "./xmlText";
 
 export interface Span { start: number; end: number }
-export interface StyleFacts { level: number; list: boolean }
+export interface StyleFacts { level: number; list: boolean; /** The list a style puts its paragraphs in, and the depth. */ numId?: string; ilvl?: number; /** The built-in Title style. */ title: boolean }
 
 const DOCUMENT = "word/document.xml";
-const val = (el: XmlElement | undefined) => (el ? attr(el, "w:val") : undefined);
-const isOn = (el: XmlElement | undefined) => !!el && !["0", "false", "off"].includes(val(el) ?? "1");
+export const val = (el: XmlElement | undefined) => (el ? attr(el, "w:val") : undefined);
+export const isOn = (el: XmlElement | undefined) => !!el && !["0", "false", "off"].includes(val(el) ?? "1");
 
 /** Heading level (1 to 9, 0 for none) and list membership of every paragraph style, following "based on" chains. */
 export function readStyles(xml: string | undefined): Map<string, StyleFacts> {
@@ -20,7 +20,7 @@ export function readStyles(xml: string | undefined): Map<string, StyleFacts> {
   if (!xml) return out;
   const root = rootElement(readXml(xml, "style list"));
   if (!root) return out;
-  const raw = new Map<string, { level: number | null; list: boolean; basedOn?: string }>();
+  const raw = new Map<string, { level: number | null; list: boolean; numId?: string; ilvl?: number; title: boolean; basedOn?: string }>();
   for (const style of childrenNamed(root, "w:style")) {
     const id = attr(style, "w:styleId");
     if (!id) continue;
@@ -31,30 +31,33 @@ export function readStyles(xml: string | undefined): Map<string, StyleFacts> {
     let level: number | null = null;
     if (outline !== undefined && /^[0-9]$/.test(outline)) level = Number(outline) < 9 ? Number(outline) + 1 : 0;
     else if (named) level = Number(named[1]);
-    raw.set(id, { level, list: numId !== undefined && numId !== "0", basedOn: val(child(style, "w:basedOn")) });
+    const ilvl = pPr && child(pPr, "w:numPr") ? Number(val(child(child(pPr, "w:numPr")!, "w:ilvl")) ?? 0) : undefined;
+    raw.set(id, { level, list: numId !== undefined && numId !== "0", numId, ilvl, title: /^title$/i.test(val(child(style, "w:name")) ?? ""), basedOn: val(child(style, "w:basedOn")) });
   }
   for (const id of raw.keys()) {
-    let level = 0, list = false, at: string | undefined = id, gotLevel = false;
+    let level = 0, list = false, at: string | undefined = id, gotLevel = false, numId: string | undefined, ilvl: number | undefined, title = false;
     const seen = new Set<string>();
     while (at && raw.has(at) && !seen.has(at)) {
       seen.add(at);
       const s = raw.get(at)!;
       if (!gotLevel && s.level !== null) { level = s.level; gotLevel = true; }
       list ||= s.list;
+      title ||= s.title;
+      if (numId === undefined && s.numId !== undefined) { numId = s.numId; ilvl = s.ilvl; }
       at = s.basedOn;
     }
-    out.set(id, { level, list });
+    out.set(id, { level, list, numId, ilvl, title });
   }
   return out;
 }
 
 export interface TextHooks { note?: (kind: "footnote" | "endnote", id: string) => string }
-interface Collected { text: string; nested: string[]; breaks: Array<Span & { before: number }>; picture: boolean }
+export interface Collected { text: string; nested: string[]; breaks: Array<Span & { before: number }>; picture: boolean }
 
-const SKIP = new Set(["w:pPr", "w:rPr", "w:delText", "w:instrText", "w:delInstrText", "w:del", "w:moveFrom", "mc:Fallback", "w:tblPr", "w:tblGrid", "w:trPr", "w:tcPr", "w:sectPr"]);
+export const SKIP = new Set(["w:pPr", "w:rPr", "w:delText", "w:instrText", "w:delInstrText", "w:del", "w:moveFrom", "mc:Fallback", "w:tblPr", "w:tblGrid", "w:trPr", "w:tcPr", "w:sectPr"]);
 const PICTURES = new Set(["w:drawing", "w:pict", "w:object"]);
 
-function collectInto(nodes: XmlNode[], out: Collected, hooks: TextHooks): void {
+export function collectInto(nodes: XmlNode[], out: Collected, hooks: TextHooks): void {
   for (const n of nodes) {
     if (!isElement(n)) continue;
     if (SKIP.has(n.name)) continue;
@@ -81,20 +84,20 @@ function collect(p: XmlElement, hooks: TextHooks = {}): Collected {
   return out;
 }
 
-function paragraphLines(p: XmlElement, hooks: TextHooks): string[] {
+export function paragraphLines(p: XmlElement, hooks: TextHooks): string[] {
   const c = collect(p, hooks);
   return [c.text, ...c.nested];
 }
 
 /** One line per row, cells separated by tabs; paragraphs inside one cell are joined with a space. */
-function tableLines(tbl: XmlElement, hooks: TextHooks): string[] {
+export function tableLines(tbl: XmlElement, hooks: TextHooks): string[] {
   const lines: string[] = [];
   for (const row of walkRows(tbl)) {
     lines.push(childrenNamed(row, "w:tc").map((cell) => blockLines(cell.children, hooks, undefined).map((l) => l.replace(/[\t\n]+/g, " ").trim()).filter(Boolean).join(" ")).join("\t"));
   }
   return lines;
 }
-function* walkRows(el: XmlElement): Generator<XmlElement> {
+export function* walkRows(el: XmlElement): Generator<XmlElement> {
   for (const c of el.children) {
     if (!isElement(c)) continue;
     if (c.name === "w:tr") yield c;
@@ -334,71 +337,3 @@ export function wordPlainText(pkg: OfficePackage, options: PlainTextOptions): { 
   }
   return { text: text ? `${text}\n` : "", paragraphs: lines.filter((l) => l.trim() !== "").length, notes: order.length };
 }
-
-export interface PrintRun { text: string; bold: boolean; italic: boolean }
-export type PrintBlock =
-  | { kind: "p"; level: number; /** List depth from 0, or -1 outside a list. */ list: number; runs: PrintRun[]; startsPage: boolean; endsPage: boolean }
-  | { kind: "row"; cells: string[] };
-export interface PrintText { blocks: PrintBlock[]; notes: string[]; pictures: number }
-
-/**
- * The main text in reading order for printing: paragraphs with their heading level, list depth and bold or italic
- * runs, table rows as cells, and footnotes and endnotes numbered in the order they are met.
- */
-export function wordPrintText(pkg: OfficePackage): PrintText {
-  const root = rootElement(readXml(partText(pkg, DOCUMENT), "main text"));
-  const body = root && child(root, "w:body");
-  if (!body) throw new DamagedOfficeFile("The main text of this Word file cannot be found. The file may be damaged.");
-  const styles = readStyles(partText(pkg, "word/styles.xml"));
-  const order: Array<{ kind: "footnote" | "endnote"; id: string }> = [];
-  const hooks: TextHooks = { note: (kind, id) => { order.push({ kind, id }); return `[${order.length}]`; } };
-  const blocks: PrintBlock[] = [];
-  let pictures = 0;
-  const runsOf = (nodes: XmlNode[], out: PrintRun[], nested: string[]) => {
-    for (const n of nodes) {
-      if (!isElement(n) || SKIP.has(n.name)) continue;
-      if (n.name === "w:r") {
-        const c: Collected = { text: "", nested: [], breaks: [], picture: false };
-        collectInto(n.children, c, hooks);
-        if (c.picture) pictures++;
-        const rPr = child(n, "w:rPr");
-        if (c.text) out.push({ text: c.text, bold: isOn(rPr && child(rPr, "w:b")), italic: isOn(rPr && child(rPr, "w:i")) });
-        nested.push(...c.nested);
-      } else if (n.name === "w:p") nested.push(...paragraphLines(n, hooks));
-      else if (n.name === "w:tbl") nested.push(...tableLines(n, hooks));
-      else runsOf(n.children, out, nested);
-    }
-  };
-  const visit = (nodes: XmlNode[]) => {
-    for (const n of nodes) {
-      if (!isElement(n) || SKIP.has(n.name)) continue;
-      if (n.name === "w:p") {
-        const pPr = child(n, "w:pPr");
-        const style = styles.get((pPr && val(child(pPr, "w:pStyle"))) ?? "");
-        const outline = pPr ? val(child(pPr, "w:outlineLvl")) : undefined;
-        const level = outline !== undefined && /^[0-8]$/.test(outline) ? Number(outline) + 1 : outline === "9" ? 0 : style?.level ?? 0;
-        const prefix = listPrefix(n, styles);
-        const runs: PrintRun[] = [], nested: string[] = [];
-        runsOf(n.children, runs, nested);
-        const whole = runs.map((r) => r.text).join("");
-        const pageBreak = [...walk(n.children)].some((b) => b.name === "w:br" && attr(b, "w:type") === "page");
-        blocks.push({ kind: "p", level, list: prefix ? (prefix.length - 2) / 2 : -1, runs, startsPage: isOn(pPr && child(pPr, "w:pageBreakBefore")) || (pageBreak && whole.startsWith("\n") && whole.trim() !== ""), endsPage: pageBreak && (whole.endsWith("\n") || whole.trim() === "") });
-        for (const line of nested) if (line.trim()) blocks.push({ kind: "p", level: 0, list: -1, runs: [{ text: line, bold: false, italic: false }], startsPage: false, endsPage: false });
-      } else if (n.name === "w:tbl") {
-        for (const line of tableLines(n, hooks)) blocks.push({ kind: "row", cells: line.split("\t") });
-      } else visit(n.children);
-    }
-  };
-  visit(body.children);
-  const read = (part: string, item: string) => {
-    const map = new Map<string, string>();
-    const noteXml = partText(pkg, part);
-    const noteRoot = noteXml ? rootElement(readXml(noteXml, "notes")) : undefined;
-    for (const n of noteRoot ? childrenNamed(noteRoot, item) : []) map.set(attr(n, "w:id") ?? "", blockLines(n.children, {}, undefined).join(" ").replace(/\s+/g, " ").trim());
-    return map;
-  };
-  const foot = order.length ? read("word/footnotes.xml", "w:footnote") : new Map<string, string>();
-  const end = order.length ? read("word/endnotes.xml", "w:endnote") : new Map<string, string>();
-  return { blocks, notes: order.map((o) => (o.kind === "footnote" ? foot : end).get(o.id) ?? ""), pictures };
-}
-

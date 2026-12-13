@@ -12,7 +12,7 @@ const config: ToolConfig = {
     { q: "Can I enter a web address?", a: "No. HTML to PDF reads HTML you paste or an .html file you add. It does not fetch pages from the web." },
     { q: "Does the HTML run?", a: "No. HTML to PDF only reads the source as text. Scripts do not run and no picture, font or other file is requested." },
     { q: "What happens to links and pictures?", a: "A link keeps its words, and its address is printed after them in brackets unless you switch that off. A picture is left out; if it has a description, that is printed in its place." },
-    { q: "Why was my text refused?", a: "The PDF font holds Latin letters, numbers and common punctuation only. HTML to PDF names any other character it finds. Remove those characters, or choose to print a ? in their place." },
+    { q: "Why was my text refused?", a: "The PDF fonts hold Latin, Greek and Cyrillic letters. HTML to PDF names any other character it finds, such as emoji or Chinese writing. Remove those characters, or choose to print a ? in their place." },
     { q: "Is my HTML uploaded?", a: "No. HTML to PDF works in your browser and your HTML never leaves your device." },
   ],
   howToSteps: ["Paste HTML or add an .html file", "Choose the paper, margins, text size and whether link addresses are printed", "Press Convert to PDF and download the file"],

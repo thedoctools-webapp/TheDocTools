@@ -13,7 +13,7 @@ const config: ToolConfig = {
     { q: "Are attachments and pictures included?", a: "No. Email to PDF lists attachments by name but does not include them, and pictures in the message are left out." },
     { q: "Formatted or plain text?", a: "Many emails carry the message twice, formatted and as plain text. Formatted keeps headings, lists, bold and italic. Plain text keeps the line breaks as the sender typed them. If the email has only one of them, that one is used." },
     { q: "Can I type an email instead?", a: "Yes. Fill in the sender, recipient, date, subject and message, and press Use this email." },
-    { q: "Why was my email refused?", a: "The PDF font holds Latin letters, numbers and common punctuation only. Email to PDF names any other character it finds, such as emoji. Remove them, or choose to print a ? in their place." },
+    { q: "Why was my email refused?", a: "The PDF fonts hold Latin, Greek and Cyrillic letters. Email to PDF names any other character it finds, such as emoji or Chinese writing. Remove them, or choose to print a ? in their place." },
     { q: "Is my email uploaded?", a: "No. Email to PDF works in your browser and the email never leaves your device." },
   ],
   howToSteps: ["Add an .eml file or type the email in", "Choose formatted or plain message text, the paper and the text size", "Press Convert to PDF and download the file"],

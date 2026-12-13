@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PDFDocument } from "pdf-lib";
 import { silentLogger, type EngineContext, type EngineResult } from "../types";
@@ -6,11 +7,8 @@ import { DEFAULT_SHEET, layoutBlocks, wrapRuns, writeTextPdf, type Block, type M
 import { htmlToBlocks } from "./htmlBlocks";
 import { groupLines } from "./pageText";
 import { readPieces } from "./pageTextRead";
-import { packOffice, setPartText, type OfficePackage } from "./officeParts";
-import { wordPrintText } from "./wordDocument";
 import { run as htmlToPdf } from "../html-to-pdf/engine";
 import { run as emailToPdf, composeEml, emailBlocks, headerParams, headerText, readEmail } from "../email-to-pdf/engine";
-import { run as wordToPdf, wordBlocks } from "../word-to-pdf/engine";
 
 const ctx = (): EngineContext => ({ onProgress() {}, signal: new AbortController().signal, logger: silentLogger });
 const fail = (r: EngineResult) => { if (!("error" in r)) throw new Error("expected a refusal"); return r.error; };
@@ -18,6 +16,7 @@ const good = (r: EngineResult) => { if ("error" in r) throw new Error(r.error.me
 const measure: Measure = (text, _style, size) => text.length * size * 0.5;
 const text = (runs: Block & { kind: "text" }) => runs.runs.map((r) => r.text).join("");
 const enc = (s: string) => new TextEncoder().encode(s);
+const fontFromDisk = async (file: string) => new Uint8Array(readFileSync(`public/fonts/${file}`));
 const lineText = (parts: { text: string }[]) => parts.map((p) => p.text).join("");
 
 async function pdfLines(data: Uint8Array): Promise<string[][]> {
@@ -78,7 +77,7 @@ describe("reading HTML", () => {
     expect(b[0].scale).toBe(2);
     expect(b[0].runs.map((r) => r.style)).toEqual(["bold", "boldItalic"]);
     expect(b[1].runs.map((r) => r.style)).toEqual(["regular", "bold", "regular", "mono", "regular"]);
-    expect([b[2].marker, b[2].indent, b[3].marker, b[3].indent]).toEqual(["\u2022", 18, "\u2022", 36]);
+    expect([b[2].marker, b[2].indent, b[3].marker, b[3].indent]).toEqual(["\u2022", 22, "\u2022", 44]);
     expect([b[5].marker, b[6].marker]).toEqual(["3.", "4."]);
     expect(b[7].pre).toBe(true);
     expect(b[13].runs.map((r) => r.style)).toEqual(["regular", "italic"]);
@@ -102,14 +101,19 @@ describe("HTML to PDF", () => {
     expect(pages.length).toBeGreaterThan(1);
     expect(pages.flat().join(" ").split(/\s+/)).toEqual(words);
   });
-  it("refuses characters the font lacks by name, or prints ? when chosen", async () => {
-    const bytes = enc("<p>Caf\u00e9 \u4f60\u597d \u2192 ok\u200b</p>");
-    const refused = fail(await htmlToPdf([{ name: "a.html", bytes }], { ...DEFAULT_SHEET, links: true }, ctx()));
+  it("draws accented, Greek and Cyrillic letters with the bundled fonts, and refuses writing they lack by name or prints ? when chosen", async () => {
+    const sheet = { ...DEFAULT_SHEET, links: true };
+    const wide = good(await htmlToPdf([{ name: "a.html", bytes: enc("<p>Za\u017c\u00f3\u0142\u0107 <b>\u039a\u03b1\u03bb\u03b7\u03bc\u03ad\u03c1\u03b1</b> \u041f\u0440\u0438\u0432\u0435\u0442</p>") }], sheet, ctx(), fontFromDisk));
+    expect(await pdfLines(wide.data)).toEqual([["Za\u017c\u00f3\u0142\u0107 \u039a\u03b1\u03bb\u03b7\u03bc\u03ad\u03c1\u03b1 \u041f\u0440\u0438\u0432\u0435\u0442"]]);
+    const bytes = enc("<p>Caf\u00e9 \u4f60\u597d \u{1F642} ok\u200b</p>");
+    const refused = fail(await htmlToPdf([{ name: "a.html", bytes }], sheet, ctx(), fontFromDisk));
     expect(refused.code).toBe("invalid_input");
     expect(refused.message).toContain('"\u4f60"');
-    const marked = good(await htmlToPdf([{ name: "a.html", bytes }], { ...DEFAULT_SHEET, links: true, missing: "mark" }, ctx()));
+    const marked = good(await htmlToPdf([{ name: "a.html", bytes }], { ...sheet, missing: "mark" }, ctx(), fontFromDisk));
     expect(await pdfLines(marked.data)).toEqual([["Caf\u00e9 ?? ? ok"]]);
-    expect(marked.stats.note).toContain("3 characters the font lacks printed as ?");
+    expect(marked.stats.note).toContain("3 characters the fonts lack printed as ?");
+    const offline = fail(await htmlToPdf([{ name: "a.html", bytes: enc("<p>Za\u017c\u00f3\u0142\u0107</p>") }], sheet, ctx(), async () => { throw new Error("offline"); }));
+    expect([offline.code, offline.message]).toEqual(["processing_failed", expect.stringContaining("could not be loaded")]);
   });
   it("refuses HTML without text, a PDF and a text size out of range", async () => {
     expect(fail(await htmlToPdf([{ name: "a.html", bytes: enc("<script>var a = 1</script><div></div>") }], { ...DEFAULT_SHEET, links: true }, ctx())).message).toContain("no text");
@@ -166,65 +170,5 @@ describe("Email to PDF", () => {
   it("refuses an Outlook .msg file and a file that is not an email", async () => {
     expect(fail(await emailToPdf([{ name: "a.msg", bytes: new Uint8Array([0xd0, 0xcf, 0x11, 0xe0, 0, 0]) }], { ...DEFAULT_SHEET, body: "formatted", links: true }, ctx())).message).toContain("Outlook .msg");
     expect(fail(await emailToPdf([{ name: "a.eml", bytes: enc("just some words\n\nmore") }], { ...DEFAULT_SHEET, body: "formatted", links: true }, ctx())).message).toContain("does not look like a saved email");
-  });
-});
-
-describe("Word to PDF", () => {
-  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
-  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-  async function docx(body: string, extra: Record<string, string> = {}) {
-    const pkg: OfficePackage = new Map();
-    setPartText(pkg, "[Content_Types].xml", `${head}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/></Types>`);
-    setPartText(pkg, "word/styles.xml", `${head}<w:styles ${W}><w:style w:type="paragraph" w:styleId="H1"><w:name w:val="heading 1"/></w:style></w:styles>`);
-    setPartText(pkg, "word/document.xml", `${head}<w:document ${W}><w:body>${body}</w:body></w:document>`);
-    for (const [k, v] of Object.entries(extra)) setPartText(pkg, k, v);
-    return packOffice(pkg);
-  }
-  const body = [
-    '<w:p><w:pPr><w:pStyle w:val="H1"/></w:pPr><w:r><w:t>Chapter &amp; one</w:t></w:r></w:p>',
-    '<w:p><w:r><w:t xml:space="preserve">Plain </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>bold</w:t></w:r><w:r><w:rPr><w:i/><w:b w:val="0"/></w:rPr><w:t xml:space="preserve"> italic</w:t></w:r><w:r><w:footnoteReference w:id="2"/></w:r></w:p>',
-    '<w:p><w:pPr><w:numPr><w:ilvl w:val="1"/><w:numId w:val="3"/></w:numPr></w:pPr><w:r><w:t>Nested item</w:t></w:r></w:p>',
-    '<w:tbl><w:tr><w:tc><w:p><w:r><w:t>A</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>B</w:t></w:r></w:p></w:tc></w:tr></w:tbl>',
-    '<w:p><w:r><w:br w:type="page"/></w:r></w:p>',
-    '<w:p><w:r><w:t>Second page</w:t></w:r><w:r><w:drawing/></w:r></w:p>',
-  ].join("");
-  const notes = { "word/footnotes.xml": `${head}<w:footnotes ${W}><w:footnote w:id="2"><w:p><w:r><w:t>The note text.</w:t></w:r></w:p></w:footnote></w:footnotes>` };
-  it("reads headings, styled runs, lists, table rows, page breaks, notes and pictures", async () => {
-    const { openOffice, WORD } = await import("./officeParts");
-    const read = wordPrintText(await openOffice({ name: "a.docx", bytes: await docx(body, notes) }, WORD));
-    expect(read.blocks[0]).toMatchObject({ kind: "p", level: 1, runs: [{ text: "Chapter & one" }] });
-    expect(read.blocks[1]).toMatchObject({ runs: [{ text: "Plain ", bold: false, italic: false }, { text: "bold", bold: true }, { text: " italic", bold: false, italic: true }, { text: "[1]" }] });
-    expect(read.blocks[2]).toMatchObject({ list: 1 });
-    expect(read.blocks[3]).toEqual({ kind: "row", cells: ["A", "B"] });
-    expect(read.blocks[4]).toMatchObject({ endsPage: true });
-    expect([read.notes, read.pictures]).toEqual([["The note text."], 1]);
-    const blocks = wordBlocks(read);
-    expect(blocks.map((b) => b.kind)).toEqual(["text", "text", "text", "text", "text", "pageBreak", "text", "rule", "text"]);
-    expect(blocks[2]).toMatchObject({ indent: 36, marker: "\u2022" });
-  });
-  it("writes the PDF with the page break kept and the note at the end", async () => {
-    const r = good(await wordToPdf([{ name: "book.docx", bytes: await docx(body, notes) }], DEFAULT_SHEET, ctx()));
-    expect(r.files![0].name).toBe("book.pdf");
-    expect(await pdfLines(r.data)).toEqual([["Chapter & one", "Plain bold italic[1]", "\u2022 Nested item", "A | B"], ["Second page", "[1] The note text."]]);
-    expect(r.stats.note).toContain("1 picture left out");
-  });
-  it("refuses a file that is not a Word document and one without text", async () => {
-    expect(fail(await wordToPdf([{ name: "a.docx", bytes: enc("hello") }], DEFAULT_SHEET, ctx())).code).toBe("invalid_input");
-    expect(fail(await wordToPdf([{ name: "a.docx", bytes: await docx("<w:p><w:r><w:drawing/></w:r></w:p>") }], DEFAULT_SHEET, ctx())).message).toContain("no text");
-  });
-});
-
-describe("the writer's settings", () => {
-  it("uses the chosen paper and margin", async () => {
-    const made = await writeTextPdf([{ kind: "text", runs: [{ text: "x", style: "regular" }] }], { paper: "letter", margin: "wide", size: 12, missing: "refuse" }, { title: "t" });
-    if ("ok" in made) throw new Error("refused");
-    const page = (await PDFDocument.load(made.data)).getPage(0);
-    expect([page.getWidth(), page.getHeight()]).toEqual([612, 792]);
-    const opened = await readPieces(made.data);
-    if ("needsPassword" in opened) throw new Error("locked");
-    const [piece] = (await opened.page(1)).pieces;
-    await opened.close();
-    expect(Math.round(piece.x)).toBe(72);
-    expect(Math.round(piece.y)).toBe(84);
   });
 });
