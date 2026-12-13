@@ -3,7 +3,7 @@
 // formatting, pictures, fields and tables inside them stay exactly as Word saved them.
 import {
   DamagedOfficeFile, InvalidOfficeInput, attr, child, childrenNamed, cut, dropRelationships, dropStaleSummaries, isElement,
-  partRelationships, partText, pruneUnreachable, readXml, relKind, rootElement, setPartText, type OfficePackage,
+  partRelationships, partText, pruneUnreachable, readXml, relKind, rootElement, setPartText, walk, type OfficePackage,
 } from "./officeParts";
 import { decodeXmlEntities, type XmlElement, type XmlNode } from "./xmlText";
 
@@ -333,5 +333,72 @@ export function wordPlainText(pkg: OfficePackage, options: PlainTextOptions): { 
     text += `\n\n${order.map((o, i) => `[${i + 1}] ${(o.kind === "footnote" ? foot : end).get(o.id) ?? ""}`).join("\n")}`;
   }
   return { text: text ? `${text}\n` : "", paragraphs: lines.filter((l) => l.trim() !== "").length, notes: order.length };
+}
+
+export interface PrintRun { text: string; bold: boolean; italic: boolean }
+export type PrintBlock =
+  | { kind: "p"; level: number; /** List depth from 0, or -1 outside a list. */ list: number; runs: PrintRun[]; startsPage: boolean; endsPage: boolean }
+  | { kind: "row"; cells: string[] };
+export interface PrintText { blocks: PrintBlock[]; notes: string[]; pictures: number }
+
+/**
+ * The main text in reading order for printing: paragraphs with their heading level, list depth and bold or italic
+ * runs, table rows as cells, and footnotes and endnotes numbered in the order they are met.
+ */
+export function wordPrintText(pkg: OfficePackage): PrintText {
+  const root = rootElement(readXml(partText(pkg, DOCUMENT), "main text"));
+  const body = root && child(root, "w:body");
+  if (!body) throw new DamagedOfficeFile("The main text of this Word file cannot be found. The file may be damaged.");
+  const styles = readStyles(partText(pkg, "word/styles.xml"));
+  const order: Array<{ kind: "footnote" | "endnote"; id: string }> = [];
+  const hooks: TextHooks = { note: (kind, id) => { order.push({ kind, id }); return `[${order.length}]`; } };
+  const blocks: PrintBlock[] = [];
+  let pictures = 0;
+  const runsOf = (nodes: XmlNode[], out: PrintRun[], nested: string[]) => {
+    for (const n of nodes) {
+      if (!isElement(n) || SKIP.has(n.name)) continue;
+      if (n.name === "w:r") {
+        const c: Collected = { text: "", nested: [], breaks: [], picture: false };
+        collectInto(n.children, c, hooks);
+        if (c.picture) pictures++;
+        const rPr = child(n, "w:rPr");
+        if (c.text) out.push({ text: c.text, bold: isOn(rPr && child(rPr, "w:b")), italic: isOn(rPr && child(rPr, "w:i")) });
+        nested.push(...c.nested);
+      } else if (n.name === "w:p") nested.push(...paragraphLines(n, hooks));
+      else if (n.name === "w:tbl") nested.push(...tableLines(n, hooks));
+      else runsOf(n.children, out, nested);
+    }
+  };
+  const visit = (nodes: XmlNode[]) => {
+    for (const n of nodes) {
+      if (!isElement(n) || SKIP.has(n.name)) continue;
+      if (n.name === "w:p") {
+        const pPr = child(n, "w:pPr");
+        const style = styles.get((pPr && val(child(pPr, "w:pStyle"))) ?? "");
+        const outline = pPr ? val(child(pPr, "w:outlineLvl")) : undefined;
+        const level = outline !== undefined && /^[0-8]$/.test(outline) ? Number(outline) + 1 : outline === "9" ? 0 : style?.level ?? 0;
+        const prefix = listPrefix(n, styles);
+        const runs: PrintRun[] = [], nested: string[] = [];
+        runsOf(n.children, runs, nested);
+        const whole = runs.map((r) => r.text).join("");
+        const pageBreak = [...walk(n.children)].some((b) => b.name === "w:br" && attr(b, "w:type") === "page");
+        blocks.push({ kind: "p", level, list: prefix ? (prefix.length - 2) / 2 : -1, runs, startsPage: isOn(pPr && child(pPr, "w:pageBreakBefore")) || (pageBreak && whole.startsWith("\n") && whole.trim() !== ""), endsPage: pageBreak && (whole.endsWith("\n") || whole.trim() === "") });
+        for (const line of nested) if (line.trim()) blocks.push({ kind: "p", level: 0, list: -1, runs: [{ text: line, bold: false, italic: false }], startsPage: false, endsPage: false });
+      } else if (n.name === "w:tbl") {
+        for (const line of tableLines(n, hooks)) blocks.push({ kind: "row", cells: line.split("\t") });
+      } else visit(n.children);
+    }
+  };
+  visit(body.children);
+  const read = (part: string, item: string) => {
+    const map = new Map<string, string>();
+    const noteXml = partText(pkg, part);
+    const noteRoot = noteXml ? rootElement(readXml(noteXml, "notes")) : undefined;
+    for (const n of noteRoot ? childrenNamed(noteRoot, item) : []) map.set(attr(n, "w:id") ?? "", blockLines(n.children, {}, undefined).join(" ").replace(/\s+/g, " ").trim());
+    return map;
+  };
+  const foot = order.length ? read("word/footnotes.xml", "w:footnote") : new Map<string, string>();
+  const end = order.length ? read("word/endnotes.xml", "w:endnote") : new Map<string, string>();
+  return { blocks, notes: order.map((o) => (o.kind === "footnote" ? foot : end).get(o.id) ?? ""), pictures };
 }
 

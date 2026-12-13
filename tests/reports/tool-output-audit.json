@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T13:38:26.959Z",
+  "generatedAt": "2026-12-13T13:58:26.030Z",
   "viewport": "mixed",
-  "total": 400,
-  "passed": 400,
+  "total": 404,
+  "passed": 404,
   "results": [
     {
       "slug": "add-header-footer",
@@ -661,6 +661,22 @@
       "viewport": "mobile"
     },
     {
+      "slug": "email-to-pdf",
+      "status": "pass",
+      "detail": "1 page, headers and text read back",
+      "file": "sample.pdf (1499B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "email-to-pdf",
+      "status": "pass",
+      "detail": "1 page, headers and text read back",
+      "file": "sample.pdf (1499B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
       "slug": "excel-formula-extractor",
       "status": "pass",
       "detail": "3 formulas listed",
@@ -999,16 +1015,16 @@
     {
       "slug": "html-to-pdf",
       "status": "pass",
-      "detail": "1 pages",
-      "file": "document.pdf (3154B)",
+      "detail": "1 page, text read back",
+      "file": "pasted.pdf (1057B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "html-to-pdf",
       "status": "pass",
-      "detail": "1 pages",
-      "file": "document.pdf (3154B)",
+      "detail": "1 page, text read back",
+      "file": "pasted.pdf (1057B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -3169,6 +3185,22 @@
       "status": "pass",
       "detail": "1600x1966 JPG",
       "file": "chapters.jpg (98731B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "word-to-pdf",
+      "status": "pass",
+      "detail": "1 page, text read back",
+      "file": "pictures.pdf (901B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "word-to-pdf",
+      "status": "pass",
+      "detail": "1 page, text read back",
+      "file": "pictures.pdf (901B)",
       "errors": [],
       "viewport": "mobile"
     },

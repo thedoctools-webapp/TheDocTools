@@ -105,10 +105,8 @@ const StatusPage = lazy(() => import("./pages/Status"));
 // Merge PDF now comes from the src/tools registry (see registryToolRoutes below).
 import { toolRoutes } from "@/tools/registry";
 const registryToolRoutes = toolRoutes.map((r) => ({ path: r.path, Component: lazy(r.load) }));
-const WordToPdf = lazy(() => import("./pages/WordToPdf"));
 const PptToPdf = lazy(() => import("./pages/PptToPdf"));
 const ExcelToPdf = lazy(() => import("./pages/ExcelToPdf"));
-const HtmlToPdf = lazy(() => import("./pages/HtmlToPdf"));
 // Advanced PDF
 // New PDF tools
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
@@ -133,7 +131,6 @@ const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 // PDF Viewer Tools
 // New PDF Tools (47-tool expansion)
 const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
-const EmailToPdf = lazy(() => import("./pages/pdf/EmailToPdf"));
 // Playground (Category 1: CSS & Design)
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -385,10 +382,8 @@ const App = () => (
               <Route path="/internal/design" element={<InternalDesign />} />
               {/* PDF Tools */}
               {registryToolRoutes.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
-              <Route path="/word-to-pdf" element={<WordToPdf />} />
               <Route path="/ppt-to-pdf" element={<PptToPdf />} />
               <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
-              <Route path="/html-to-pdf" element={<HtmlToPdf />} />
               {/* Advanced PDF */}
               {/* New PDF Tools */}
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
@@ -426,7 +421,6 @@ const App = () => (
                             <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
               {/* New PDF Tools (47-tool expansion) */}
               <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
-              <Route path="/email-to-pdf" element={<EmailToPdf />} />
               {/* New expansion tools */}
                             <Route path="/css-tooltip-generator" element={<Navigate to="/tools" replace />} />
               {/* Playground - CSS & Design */}

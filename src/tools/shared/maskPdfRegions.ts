@@ -3,6 +3,7 @@ import { throwIfAborted } from "../types";
 import { hasExistingSignatureOrCertification } from "./pdfSignatureSafety";
 import { planScale, MAX_PIXELS } from "./renderPages";
 import { normRotation, viewerPointToPdf } from "./pageGeometry";
+import { PRINTABLE_HINT, nameCharacters, unprintable } from "./pdfNotes";
 import type { RedactDocument, RedactPage, RedactRenderer } from "../redact-pdf/engine";
 
 export interface MaskRegion { page: number; x: number; y: number; width: number; height: number }
@@ -158,6 +159,10 @@ export async function runReplaceTextPdf(
     for (let index = 0; index < options.regions.length; index++) {
       throwIfAborted(ctx.signal);
       const region = options.regions[index];
+      const missing = unprintable(font, region.replacementText);
+      if (missing.length) {
+        return { ok: false, error: { code: "invalid_input", message: `Replacement text ${index + 1} holds characters the PDF font cannot draw: ${nameCharacters(missing)}. ${PRINTABLE_HINT}` } };
+      }
       const width = font.widthOfTextAtSize(region.replacementText, region.fontSize);
       if (width > region.width || region.fontSize > region.height) {
         return { ok: false, error: { code: "invalid_input", message: `Replacement text ${index + 1} does not fit inside its white region. Widen the region or reduce the text or font size.` } };

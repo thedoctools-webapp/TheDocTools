@@ -71,8 +71,8 @@ export const categories: ToolCategory[] = [
       { title: "Word to PDF", description: "Put the text of a Word document on PDF pages", icon: FileInput, colorClass: "bg-role-document", href: "/word-to-pdf", tags: ["word", "docx", "convert", "pdf"], isPopular: true },
       { title: "PowerPoint to PDF", description: "Convert PPTX presentations to PDF", icon: Presentation, colorClass: "bg-role-document", href: "/ppt-to-pdf", tags: ["powerpoint", "pptx", "presentation", "convert", "pdf"] },
       { title: "Excel to PDF", description: "Convert spreadsheets to PDF format", icon: Table, colorClass: "bg-role-document", href: "/excel-to-pdf", tags: ["excel", "xlsx", "spreadsheet", "convert", "pdf"] },
-      { title: "HTML to PDF", description: "Convert web pages to PDF documents", icon: Globe, colorClass: "bg-role-document", href: "/html-to-pdf", tags: ["html", "web", "webpage", "convert", "pdf"] },
-      { title: "Email to PDF", description: "Convert email content to formatted PDF", icon: Mail, colorClass: "bg-role-document", href: "/email-to-pdf", tags: ["email", "convert", "pdf"], isNew: true },
+      { title: "HTML to PDF", description: "Put the text and structure of HTML on PDF pages", icon: Globe, colorClass: "bg-role-document", href: "/html-to-pdf", tags: ["html", "web", "webpage", "convert", "pdf"] },
+      { title: "Email to PDF", description: "Put a saved or typed email on PDF pages", icon: Mail, colorClass: "bg-role-document", href: "/email-to-pdf", tags: ["email", "eml", "convert", "pdf"], isNew: true },
     ],
   },
   {

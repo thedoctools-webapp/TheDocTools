@@ -1,0 +1,35 @@
+From: =?UTF-8?B?QW5uYSBNw7xsbGVy?= <anna@example.com>
+To: Bob <bob@example.com>,
+ Carol <carol@example.com>
+Subject: =?iso-8859-1?Q?Caf=E9_menu?=
+ =?utf-8?Q?_for_May?=
+Date: Mon, 4 May 2026 09:30:00 +0200
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="outer"
+
+preamble
+--outer
+Content-Type: multipart/alternative; boundary="inner"
+
+--inner
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello Bob,=20
+the caf=C3=A9 opens soon and this line is so long that it was folded =
+here.
+
+Anna
+--inner
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PHA+SGVsbG8gPGI+Qm9iPC9iPiw8L3A+PHA+dGhlIGNhZsOpIG9wZW5zIHNvb24uPC9wPjx1bD48bGk+TW9uZGF5IHRvIEZyaWRheTwvbGk+PC91bD4=
+--inner--
+--outer
+Content-Type: application/pdf; name="menu.pdf"
+Content-Disposition: attachment; filename*=UTF-8''Men%C3%BC%20May.pdf
+Content-Transfer-Encoding: base64
+
+JVBERi0=
+--outer--

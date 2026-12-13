@@ -42,6 +42,17 @@ describe("sign-pdf engine", () => {
     expect(result.stats.note).toContain("not cryptographically signed");
   });
 
+  it("refuses a name the PDF font cannot draw instead of printing question marks, and keeps letters it can draw", async () => {
+    const source = await makePdf();
+    const refused = await run([{ name: "agreement.pdf", bytes: source }], { signers: [{ ...typedSigner, name: "\u674e\u96f7" }] }, ctx());
+    if (!("error" in refused)) throw new Error("expected a refusal");
+    expect(refused.error.code).toBe("invalid_input");
+    expect(refused.error.message).toContain('"\u674e"');
+    const kept = await run([{ name: "agreement.pdf", bytes: source }], { signers: [{ ...typedSigner, name: "\u0160imon \u017di\u017eek" }] }, ctx());
+    if ("error" in kept) throw new Error(kept.error.message);
+    expect((await readPageTexts(kept.data)).join(" ")).toContain("\u0160imon \u017di\u017eek");
+  });
+
   it.each([0, 90, 180, 270] as const)("keeps typed marks within a cropped page viewed at rotation %i", async (rotation) => {
     const source = await makePdf({ rotation, crop: true });
     const result = await applyVisualSignatures(source, [typedSigner], "2026-01-02T12:00:00.000Z", ctx());

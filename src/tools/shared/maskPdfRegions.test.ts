@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { PDFDocument, PDFName, PDFString, degrees } from "pdf-lib";
 import { encodePng } from "../extract-images-pdf/png";
 import { readPageTexts } from "./pdfText";
-import { runMaskPdfRegions } from "./maskPdfRegions";
+import { runMaskPdfRegions, runReplaceTextPdf } from "./maskPdfRegions";
 import type { RedactPage, RedactRenderer } from "../redact-pdf/engine";
 import { silentLogger } from "../types";
 
@@ -60,6 +60,19 @@ describe("shared PDF region masking", () => {
     expect((await readPageTexts(result.data)).join(" ")).toBe("");
     expect(result.files?.[0].name).toBe("masked_source.pdf");
     expect(result.stats.note).toContain("non-searchable images");
+  });
+
+  it("refuses replacement text the PDF font cannot draw, naming the characters, and writes text it can draw", async () => {
+    const page: RedactPage = { widthPt: 300, heightPt: 400, textItems: [], annotations: [], render: async () => png };
+    const file = [{ name: "source.pdf", bytes: await makePdf() }];
+    const region = { page: 1, x: 10, y: 10, width: 200, height: 30, fontSize: 12 };
+    const refused = await runReplaceTextPdf(file, { regions: [{ ...region, replacementText: "\u4f60\u597d" }] }, ctx(), renderer([page], { masks: [], boxes: [] }));
+    if (!("error" in refused)) throw new Error("expected a refusal");
+    expect(refused.error.code).toBe("invalid_input");
+    expect(refused.error.message).toContain('"\u4f60"');
+    const written = await runReplaceTextPdf(file, { regions: [{ ...region, replacementText: "Caf\u00e9 \u20ac5" }] }, ctx(), renderer([page], { masks: [], boxes: [] }));
+    if ("error" in written) throw new Error(written.error.message);
+    expect((await readPageTexts(written.data)).join(" ")).toContain("Caf\u00e9 \u20ac5");
   });
 
   it("refuses empty or out-of-bounds regions", async () => {

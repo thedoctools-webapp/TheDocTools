@@ -47,9 +47,10 @@ async def main():
                 requests = []
                 page.on("request", lambda r: requests.append(r.url))
                 await page.get_by_role("textbox").first.fill('<h1>Title</h1><img src="http://localhost:8080/__probe.png" onerror="alert(4)"><script>alert(5)</script><p>Body</p>')
+                await page.get_by_role("button", name="Use this HTML", exact=True).click()
+                await page.get_by_role("button", name="Convert to PDF", exact=True).click()
                 async with page.expect_download() as info:
-                    await page.get_by_role("button", name=re.compile(r"convert|generate", re.I)).first.click()
-                    await page.get_by_role("button", name=re.compile(r"download", re.I)).first.click()
+                    await page.get_by_role("link", name=re.compile(r"^Download pasted\.pdf")).click()
                 await info.value
                 assert not dialogs, f"a script ran: {dialogs}"
                 assert not any("__probe.png" in url for url in requests), "pasted HTML requested an image"

@@ -452,7 +452,7 @@ export const TOOLS: Tool[] = [
     name: "Word to PDF",
     h1: "Convert Word to PDF online",
     answer:
-      "Word to PDF takes the text of a .docx document and lays it out on A4 pages as a PDF. Only the text is carried over: fonts, pictures, tables, headers and footers are not. Everything happens locally in your browser.",
+      "Word to PDF takes the text of a .docx document and lays it out on PDF pages with its headings, lists, bold and italic. Fonts, pictures, table grids, headers and footers are not carried over. Everything happens locally in your browser.",
     description: "Turn the text of a Word document into a PDF in your browser. Text only. No upload, no signup.",
     categoryId: "document",
     subcategoryId: "document-word",
@@ -464,12 +464,12 @@ export const TOOLS: Tool[] = [
     secondaryKeywords: ["docx to pdf", "convert word to pdf"],
     relatedIds: ["pdf-to-word", "excel-to-pdf", "ppt-to-pdf", "word-to-html"],
     faqs: [
-      { q: "Are fonts embedded?", a: "No. The text is set in one standard font at 11 point. Fonts chosen in the Word document are not carried over." },
+      { q: "Are fonts embedded?", a: "No. The text is set in one standard font at the size you choose. Fonts chosen in the Word document are not carried over." },
       { q: "Do headers and footers convert?", a: "No. Only the body text is carried over. Headers, footers and page numbers are left out." },
     ],
     howTo: [
       { name: "Add your Word document", text: "Drop your .docx file into the tool." },
-      { name: "Convert", text: "Run the conversion locally in your browser." },
+      { name: "Choose the settings", text: "Pick the paper, margins and text size, then press Convert to PDF." },
       { name: "Download the PDF", text: "Save the resulting PDF." },
     ],
     updatedAt: "2026-07-09",
@@ -479,8 +479,8 @@ export const TOOLS: Tool[] = [
       hero: {
         eyebrow: "Document | Convert",
         headline: "Turn the text of a Word document into a PDF",
-        subheadline: "Put the text of a .docx file on A4 pages as a PDF in your browser, without opening Word.",
-        valueProps: ["Text of the whole document", "A4 pages with even margins", "One document at a time", "Files never leave your device"],
+        subheadline: "Put the text of a .docx file on PDF pages in your browser, without opening Word.",
+        valueProps: ["Text of the whole document", "A4 or US Letter pages", "One document at a time", "Files never leave your device"],
       },
       benefits: [
         { title: "Consistent everywhere", body: "A PDF shows the same text on every device, unlike a Word file passed around a team." },
@@ -492,8 +492,8 @@ export const TOOLS: Tool[] = [
         { audience: "Legal", scenario: "Producing a signed-ready contract", outcome: "PDF format is universally accepted by e-sign platforms." },
         { audience: "Job seekers", scenario: "Sending the wording of a draft as a PDF", outcome: "A file anyone can open and read." },
       ],
-      bestPractices: ["Use Word or another editor to export the PDF when the layout, fonts or pictures matter.", "Check the PDF before sending: tables and lists arrive as plain lines of text."],
-      warnings: ["Only text is carried over. Fonts, pictures, tables, headers, footers and page numbers are left out."],
+      bestPractices: ["Use Word or another editor to export the PDF when the layout, fonts or pictures matter.", "Check the PDF before sending: table rows arrive as lines of text."],
+      warnings: ["Text, headings, lists, bold and italic are carried over. Fonts, pictures, table grids, headers, footers and page numbers are left out."],
       troubleshooting: [
         { symptom: "Fonts look wrong in the PDF", cause: "The tool sets all text in one standard font.", fix: "Export the PDF from Word itself when the fonts must match." },
       ],
@@ -501,7 +501,7 @@ export const TOOLS: Tool[] = [
       accessibilityNote: "Fully keyboard operable with screen-reader status announcements.",
       glossaryRefs: ["docx", "pdf"],
       expandedFaqs: [
-        { q: "Do formulas and equations render?", a: "No. Equations are not carried over. Only plain text reaches the PDF." },
+        { q: "Do formulas and equations render?", a: "No. Equations are not carried over. Only text reaches the PDF." },
         { q: "Are comments and tracked changes included?", a: "No. Comments are left out, and the text is taken as the document currently reads." },
         { q: "Is the output PDF/A compliant?", a: "No. This tool creates a standard PDF and does not create or certify an ISO PDF/A file." },
         { q: "Can I password protect the PDF?", a: "Not in this tool. Use Protect PDF after converting." },

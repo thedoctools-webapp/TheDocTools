@@ -113,9 +113,9 @@ export const converterPairs: ConverterPair[] = [
     useCases: [
       "Send the text of a letter or contract as a PDF",
       "Share the text of a manuscript in a format every device opens",
-      "Turn a text draft into A4 pages for printing",
+      "Turn a text draft into pages for printing",
     ],
-    faqs: [limitFaq("Is the layout of the document kept?", "No. Only the text is carried over, as plain lines on A4 pages. Fonts, pictures, tables and the page layout are not, and only .docx files are read."), ...commonFaq("Word", "PDF")],
+    faqs: [limitFaq("Is the layout of the document kept?", "No. The text is carried over with its headings, lists, bold and italic. Fonts, pictures, table grids and the page layout are not, and only .docx files are read."), ...commonFaq("Word", "PDF")],
   },
   {
     slug: "docx-to-pdf",
@@ -128,7 +128,7 @@ export const converterPairs: ConverterPair[] = [
       "Make a printable text copy of a Word draft",
       "Give readers without Word a copy they can open",
     ],
-    faqs: [limitFaq("Is the layout of the document kept?", "No. Only the text is carried over, as plain lines on A4 pages. Fonts, pictures, tables and the page layout are not, and only .docx files are read."), ...commonFaq("DOCX", "PDF")],
+    faqs: [limitFaq("Is the layout of the document kept?", "No. The text is carried over with its headings, lists, bold and italic. Fonts, pictures, table grids and the page layout are not, and only .docx files are read."), ...commonFaq("DOCX", "PDF")],
   },
   {
     slug: "excel-to-pdf",
@@ -196,7 +196,7 @@ export const converterPairs: ConverterPair[] = [
       "Save the text of a page you have the HTML for",
       "Keep the wording of terms of service on file",
     ],
-    faqs: [limitFaq("Is the page design kept?", "No. You paste the HTML and its text is written out as plain lines. Styles, pictures and layout are not carried over, and a web address cannot be fetched."), ...commonFaq("HTML", "PDF")],
+    faqs: [limitFaq("Is the page design kept?", "No. You paste the HTML or add an .html file, and its headings, paragraphs and lists are written onto pages. Styles, pictures and layout are not carried over, and a web address cannot be fetched."), ...commonFaq("HTML", "PDF")],
   },
   {
     slug: "pdf-to-word",
@@ -303,7 +303,7 @@ export const converterPairs: ConverterPair[] = [
       "Attach purchase confirmations to expense reports",
       "File the text of a newsletter as a PDF",
     ],
-    faqs: [limitFaq("Can I add an email file?", "No. You type or paste the sender, recipient, date, subject and message, and they are laid out as a PDF. Attachments and email files such as .eml are not read."), ...commonFaq("Email", "PDF")],
+    faqs: [limitFaq("Can I add an email file?", "Yes, an .eml file, or you can type the email in. Attachments are listed by name but not included, and Outlook .msg files are not read."), ...commonFaq("Email", "PDF")],
   },
 ];
 

@@ -2,6 +2,7 @@ import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 import { dataUrlToBytes } from "@/lib/dataUrl";
 import { hasExistingSignatureOrCertification } from "../shared/pdfSignatureSafety";
+import { PRINTABLE_HINT, nameCharacters, unprintable } from "../shared/pdfNotes";
 
 export const MAX_SIGNERS = 5;
 export const MAX_SIGNATURE_PAGES = 500;
@@ -104,7 +105,8 @@ function textRotationForPage(rotation: number) {
   return (((Math.round(rotation / 90) * 90) % 360) + 360) % 360;
 }
 
-const safeText = (value: string) => value.replace(/[\r\n\t\u0000-\u001f]/g, " ").replace(/[^\x20-\x7E\u00A0-\u00FF]/g, "?").trim();
+/** Line breaks and control characters become spaces. Letters are never swapped: a name the font cannot draw is refused before anything is added. */
+const safeText = (value: string) => value.replace(/[\r\n\t\u0000-\u001f\u007f]/g, " ").trim();
 
 async function sha256Hex(bytes: Uint8Array): Promise<string> {
   const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes as BufferSource);
@@ -163,6 +165,11 @@ export async function applyVisualSignatures(bytes: Uint8Array, signers: SignerIn
     const regular = await doc.embedFont(StandardFonts.Helvetica);
     const italic = await doc.embedFont(StandardFonts.HelveticaOblique);
     const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+    for (let index = 0; index < signers.length; index++) {
+      const typed = signers[index].style === "typed" ? signers[index].typedSignature ?? "" : "";
+      const missing = unprintable(regular, safeText(`${signers[index].name} ${typed}`));
+      if (missing.length) return { ok: false, error: { code: "invalid_input", message: `The name or typed signature of signer ${index + 1} holds characters the PDF font cannot draw: ${nameCharacters(missing)}. ${PRINTABLE_HINT} Use a drawn signature and a name in Latin letters.` } };
+    }
     const sourceFingerprint = await sha256Hex(bytes);
     const signedNames: { name: string; page: number; time: string }[] = [];
     const occupied = new Map<string, number>();
