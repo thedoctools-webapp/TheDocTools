@@ -298,6 +298,9 @@ import annotatePdf from "./annotate-pdf/tool.config";
 import pdfMarkupTool from "./pdf-markup-tool/tool.config";
 import fillPdfForms from "./fill-pdf-forms/tool.config";
 import createFillablePdf from "./create-fillable-pdf/tool.config";
+import pdfToWord from "./pdf-to-word/tool.config";
+import pdfToExcel from "./pdf-to-excel/tool.config";
+import pdfToPpt from "./pdf-to-ppt/tool.config";
 import wordToTxt from "./word-to-txt/tool.config";
 import wordToJpg from "./word-to-jpg/tool.config";
 import wordToPng from "./word-to-png/tool.config";
@@ -649,6 +652,9 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: pdfMarkupTool, load: () => import("./pdf-markup-tool/Tool") },
   { config: fillPdfForms, load: () => import("./fill-pdf-forms/Tool") },
   { config: createFillablePdf, load: () => import("./create-fillable-pdf/Tool") },
+  { config: pdfToWord, load: () => import("./pdf-to-word/Tool") },
+  { config: pdfToExcel, load: () => import("./pdf-to-excel/Tool") },
+  { config: pdfToPpt, load: () => import("./pdf-to-ppt/Tool") },
   { config: wordToTxt, load: () => import("./word-to-txt/Tool") },
   { config: wordToJpg, load: () => import("./word-to-jpg/Tool") },
   { config: wordToPng, load: () => import("./word-to-png/Tool") },

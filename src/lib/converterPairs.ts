@@ -210,7 +210,7 @@ export const converterPairs: ConverterPair[] = [
       "Reuse content from published reports in a new brief",
       "Take the text of a PDF handout into Word for translating",
     ],
-    faqs: [limitFaq("Is the layout kept?", "No. The text of the PDF is carried over; fonts, pictures, tables and layout are not. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "Word")],
+    faqs: [limitFaq("Is the layout kept?", "No. The text of the PDF is carried over in paragraphs with its sizes; fonts, pictures, drawn tables and layout are not. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "Word")],
   },
   {
     slug: "pdf-to-docx",
@@ -223,7 +223,7 @@ export const converterPairs: ConverterPair[] = [
       "Pull the text of typed meeting notes into a DOCX draft",
       "Rework PDF proposals into new pitches",
     ],
-    faqs: [limitFaq("Is the layout kept?", "No. The text of the PDF is carried over; fonts, pictures, tables and layout are not. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "DOCX")],
+    faqs: [limitFaq("Is the layout kept?", "No. The text of the PDF is carried over in paragraphs with its sizes; fonts, pictures, drawn tables and layout are not. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "DOCX")],
   },
   {
     slug: "pdf-to-jpg",
@@ -264,7 +264,7 @@ export const converterPairs: ConverterPair[] = [
       "Pull invoice line items into a working spreadsheet",
       "Turn PDF price lists into filterable Excel tables",
     ],
-    faqs: [limitFaq("How are tables found?", "Text that sits on the same line of a page becomes one row, and each piece of text one cell. Columns often need tidying afterwards, and a scanned PDF holds no text to take."), ...commonFaq("PDF", "Excel")],
+    faqs: [limitFaq("How are tables found?", "Text that sits on the same line of a page becomes one row, and a column border is placed where a clear gap runs down the page. Drawn table lines are not read, so check the columns afterwards. A scanned PDF holds no text to take."), ...commonFaq("PDF", "Excel")],
   },
   {
     slug: "pdf-to-ppt",

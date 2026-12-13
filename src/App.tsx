@@ -105,13 +105,10 @@ const StatusPage = lazy(() => import("./pages/Status"));
 // Merge PDF now comes from the src/tools registry (see registryToolRoutes below).
 import { toolRoutes } from "@/tools/registry";
 const registryToolRoutes = toolRoutes.map((r) => ({ path: r.path, Component: lazy(r.load) }));
-const PdfToWord = lazy(() => import("./pages/PdfToWord"));
 const WordToPdf = lazy(() => import("./pages/WordToPdf"));
 const PptToPdf = lazy(() => import("./pages/PptToPdf"));
 const ExcelToPdf = lazy(() => import("./pages/ExcelToPdf"));
 const HtmlToPdf = lazy(() => import("./pages/HtmlToPdf"));
-const PdfToPpt = lazy(() => import("./pages/PdfToPpt"));
-const PdfToExcel = lazy(() => import("./pages/PdfToExcel"));
 // Advanced PDF
 // New PDF tools
 const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
@@ -388,13 +385,10 @@ const App = () => (
               <Route path="/internal/design" element={<InternalDesign />} />
               {/* PDF Tools */}
               {registryToolRoutes.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
-              <Route path="/pdf-to-word" element={<PdfToWord />} />
               <Route path="/word-to-pdf" element={<WordToPdf />} />
               <Route path="/ppt-to-pdf" element={<PptToPdf />} />
               <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
               <Route path="/html-to-pdf" element={<HtmlToPdf />} />
-              <Route path="/pdf-to-ppt" element={<PdfToPpt />} />
-              <Route path="/pdf-to-excel" element={<PdfToExcel />} />
               {/* Advanced PDF */}
               {/* New PDF Tools */}
               <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />

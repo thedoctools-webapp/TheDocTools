@@ -161,12 +161,12 @@ const SPECS = [
   // -------- PDF conversions --------
   { slug: "pdf-to-jpg", files: [PDF], clicks: [/^save as jpg$/i],
     check: async (b) => { if (isZip(b)) { const z = await JSZip.loadAsync(b); const c = Object.keys(z.files).filter((k) => /\.(jpe?g|png)$/i.test(k)).length; assert(c === 3, `expected 3 images, got ${c}`); return `zip of ${c} images`; } assert(isJpg(b) || isPng(b), "not an image"); const s = imgSize(b); assert(s.w > 100, `tiny image ${s.w}x${s.h}`); return `${s.w}x${s.h}`; } },
-  { slug: "pdf-to-word", files: [PDF], waitForReady: /^Download \.DOC$/i, clicks: [/^Download \.DOC$/i],
-    check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "extracted text missing"); assert(/page 1/i.test(t) || /sample page/i.test(t), "page markers missing"); return `${t.length} chars, text found`; } },
-  { slug: "pdf-to-excel", files: [PDF], waitForReady: /^Download \.CSV$/i, clicks: [/^Download \.CSV$/i],
-    check: async (b) => { const t = b.toString("utf8"); assert(/quick brown fox/i.test(t), "row text missing"); return `${t.split("\n").length} rows`; } },
-  { slug: "pdf-to-ppt", files: [PDF], clicks: [/convert|download/i],
-    check: async (b) => { assert(b.length > 500, `suspiciously small: ${b.length}B`); return `${b.length}B`; } },
+  { slug: "pdf-to-word", files: [PDF], clicks: [/^convert to word$/i],
+    check: async (b) => { assert(isZip(b), "not a .docx"); const z = await JSZip.loadAsync(b); const x = await z.file("word/document.xml")?.async("string"); assert(x, "no document part"); assert(/quick brown fox/i.test(x), "text missing"); const breaks = (x.match(/<w:pageBreakBefore\/>/g) ?? []).length; assert(breaks === 2, `expected 2 page starts, got ${breaks}`); return `docx, ${(x.match(/<w:p>/g) ?? []).length} paragraphs`; } },
+  { slug: "pdf-to-excel", files: [PDF], clicks: [/^convert to excel$/i],
+    check: async (b) => { assert(isZip(b), "not an .xlsx"); const z = await JSZip.loadAsync(b); const sheets = Object.keys(z.files).filter((k) => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).length; assert(sheets === 3, `expected 3 sheets, got ${sheets}`); const book = XLSX.read(b); const rows = XLSX.utils.sheet_to_json(book.Sheets["Page 2"], { header: 1 }); assert(rows.length === 2 && /quick brown fox/i.test(String(rows[1][0])), `unexpected rows on Page 2: ${JSON.stringify(rows)}`); return `xlsx, ${sheets} sheets`; } },
+  { slug: "pdf-to-ppt", files: [PDF], clicks: [/^convert to powerpoint$/i],
+    check: async (b) => { assert(isZip(b), "not a .pptx"); const z = await JSZip.loadAsync(b); const slides = Object.keys(z.files).filter((k) => /^ppt\/slides\/slide\d+\.xml$/.test(k)).length; assert(slides === 3, `expected 3 slides, got ${slides}`); const pic = await z.file("ppt/media/image1.jpg")?.async("nodebuffer"); assert(pic && isJpg(pic), "slide picture is not a JPG"); const sz = imgSize(pic); assert(sz.w > 1000, `page picture only ${sz.w}px wide`); return `pptx, ${slides} slides, ${sz.w}x${sz.h}`; } },
 
   // -------- into PDF --------
   { slug: "jpg-to-pdf", files: [PNG, JPG], clicks: [/^convert \d+ (?:images?|pictures?) to pdf$/i],

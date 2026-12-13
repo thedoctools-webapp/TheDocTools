@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T02:35:01.962Z",
+  "generatedAt": "2026-12-13T13:38:26.959Z",
   "viewport": "mixed",
   "total": 400,
   "passed": 400,
@@ -1943,16 +1943,16 @@
     {
       "slug": "pdf-to-excel",
       "status": "pass",
-      "detail": "8 rows",
-      "file": "sample.csv (249B)",
+      "detail": "xlsx, 3 sheets",
+      "file": "sample.xlsx (9890B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "pdf-to-excel",
       "status": "pass",
-      "detail": "8 rows",
-      "file": "sample.csv (249B)",
+      "detail": "xlsx, 3 sheets",
+      "file": "sample.xlsx (9890B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1991,32 +1991,32 @@
     {
       "slug": "pdf-to-ppt",
       "status": "pass",
-      "detail": "262948B",
-      "file": "sample.ppt (262948B)",
+      "detail": "pptx, 3 slides, 1239x1754",
+      "file": "sample.pptx (58737B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "pdf-to-ppt",
       "status": "pass",
-      "detail": "262948B",
-      "file": "sample.ppt (262948B)",
+      "detail": "pptx, 3 slides, 1239x1754",
+      "file": "sample.pptx (58737B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
       "slug": "pdf-to-word",
       "status": "pass",
-      "detail": "678 chars, text found",
-      "file": "sample.doc (678B)",
+      "detail": "docx, 6 paragraphs",
+      "file": "sample.docx (1843B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "pdf-to-word",
       "status": "pass",
-      "detail": "678 chars, text found",
-      "file": "sample.doc (678B)",
+      "detail": "docx, 6 paragraphs",
+      "file": "sample.docx (1843B)",
       "errors": [],
       "viewport": "mobile"
     },
