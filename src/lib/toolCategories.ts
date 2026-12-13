@@ -71,7 +71,7 @@ export const categories: ToolCategory[] = [
       { title: "Word to PDF", description: "Turn a Word document into a PDF with its text, tables and pictures", icon: FileInput, colorClass: "bg-role-document", href: "/word-to-pdf", tags: ["word", "docx", "convert", "pdf"], isPopular: true },
       { title: "PowerPoint to PDF", description: "Turn a PowerPoint presentation into a PDF with one page per slide", icon: Presentation, colorClass: "bg-role-document", href: "/ppt-to-pdf", tags: ["powerpoint", "pptx", "presentation", "convert", "pdf"] },
       { title: "Excel to PDF", description: "Turn the sheets of a workbook into PDF pages with their widths, colours and borders", icon: Table, colorClass: "bg-role-document", href: "/excel-to-pdf", tags: ["excel", "xlsx", "spreadsheet", "convert", "pdf"] },
-      { title: "HTML to PDF", description: "Put the text and structure of HTML on PDF pages", icon: Globe, colorClass: "bg-role-document", href: "/html-to-pdf", tags: ["html", "web", "webpage", "convert", "pdf"] },
+      { title: "HTML to PDF", description: "Put the content of HTML on PDF pages, with its tables, colours and embedded pictures", icon: Globe, colorClass: "bg-role-document", href: "/html-to-pdf", tags: ["html", "web", "webpage", "convert", "pdf"] },
       { title: "Email to PDF", description: "Put a saved or typed email on PDF pages", icon: Mail, colorClass: "bg-role-document", href: "/email-to-pdf", tags: ["email", "eml", "convert", "pdf"], isNew: true },
     ],
   },
@@ -79,7 +79,7 @@ export const categories: ToolCategory[] = [
     label: "Convert from PDF",
     tools: [
       { title: "PDF to JPG", description: "Extract images from your PDF files", icon: ImageOff, colorClass: "bg-role-document", href: "/pdf-to-jpg", tags: ["pdf", "jpg", "image", "extract", "convert"] },
-      { title: "PDF to Word", description: "Turn the text of a PDF into an editable Word document", icon: FileOutput, colorClass: "bg-role-document", href: "/pdf-to-word", tags: ["pdf", "word", "docx", "convert"], isPopular: true },
+      { title: "PDF to Word", description: "Turn a PDF into an editable Word document with its text, tables and pictures", icon: FileOutput, colorClass: "bg-role-document", href: "/pdf-to-word", tags: ["pdf", "word", "docx", "convert"], isPopular: true },
       { title: "PDF to PowerPoint", description: "Turn each PDF page into a PowerPoint slide", icon: Presentation, colorClass: "bg-role-document", href: "/pdf-to-ppt", tags: ["pdf", "powerpoint", "pptx", "convert"] },
       { title: "PDF to Excel", description: "Put the text of PDF tables into spreadsheet rows and columns", icon: Table, colorClass: "bg-role-document", href: "/pdf-to-excel", tags: ["pdf", "excel", "xlsx", "table", "convert"] },
       { title: "PDF Archival Metadata Preparation", description: "Prepare basic metadata for archiving; does not create certified PDF/A", icon: FileCheck, colorClass: "bg-role-document", href: "/pdf-to-pdfa", tags: ["pdf", "pdfa", "archive", "metadata", "preparation"] },

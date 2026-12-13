@@ -196,7 +196,7 @@ export const converterPairs: ConverterPair[] = [
       "Save the text of a page you have the HTML for",
       "Keep the wording of terms of service on file",
     ],
-    faqs: [limitFaq("Is the page design kept?", "No. You paste the HTML or add an .html file, and its headings, paragraphs and lists are written onto pages. Styles, pictures and layout are not carried over, and a web address cannot be fetched."), ...commonFaq("HTML", "PDF")],
+    faqs: [limitFaq("Is the page design kept?", "Partly. You paste the HTML or add an .html file. Headings, lists, tables with borders, text and background colours and pictures stored inside the HTML are carried over in one column. Layout rules, web fonts and pictures on the web are not, and a web address cannot be fetched."), ...commonFaq("HTML", "PDF")],
   },
   {
     slug: "pdf-to-word",
@@ -210,7 +210,7 @@ export const converterPairs: ConverterPair[] = [
       "Reuse content from published reports in a new brief",
       "Take the text of a PDF handout into Word for translating",
     ],
-    faqs: [limitFaq("Is the layout kept?", "No. The text of the PDF is carried over in paragraphs with its sizes; fonts, pictures, drawn tables and layout are not. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "Word")],
+    faqs: [limitFaq("Is the layout kept?", "Partly. The text is carried over in paragraphs with its sizes, tables are rebuilt from text that lines up in columns, pictures are placed, and repeated page headers and footers move into the Word header and footer. Fonts, colours, columns and exact places are not kept. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "Word")],
   },
   {
     slug: "pdf-to-docx",
@@ -223,7 +223,7 @@ export const converterPairs: ConverterPair[] = [
       "Pull the text of typed meeting notes into a DOCX draft",
       "Rework PDF proposals into new pitches",
     ],
-    faqs: [limitFaq("Is the layout kept?", "No. The text of the PDF is carried over in paragraphs with its sizes; fonts, pictures, drawn tables and layout are not. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "DOCX")],
+    faqs: [limitFaq("Is the layout kept?", "Partly. The text is carried over in paragraphs with its sizes, tables are rebuilt from text that lines up in columns, pictures are placed, and repeated page headers and footers move into the Word header and footer. Fonts, colours, columns and exact places are not kept. A scanned PDF holds no text to take, so run OCR PDF on it first."), ...commonFaq("PDF", "DOCX")],
   },
   {
     slug: "pdf-to-jpg",
@@ -303,7 +303,7 @@ export const converterPairs: ConverterPair[] = [
       "Attach purchase confirmations to expense reports",
       "File the text of a newsletter as a PDF",
     ],
-    faqs: [limitFaq("Can I add an email file?", "Yes, an .eml file, or you can type the email in. Attachments are listed by name but not included, and Outlook .msg files are not read."), ...commonFaq("Email", "PDF")],
+    faqs: [limitFaq("Can I add an email file?", "Yes, an .eml file, or you can type the email in. Attachments are listed by name but not included, pictures on the web are never fetched, and Outlook .msg files are not read."), ...commonFaq("Email", "PDF")],
   },
 ];
 

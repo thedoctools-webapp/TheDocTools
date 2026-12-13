@@ -387,8 +387,8 @@ export const TOOLS: Tool[] = [
     name: "PDF to Word",
     h1: "Convert PDF to Word online",
     answer:
-      "PDF to Word pulls the text out of a PDF, page by page, and saves it as a .docx document in paragraphs with its text sizes. Pictures, drawn tables, columns and fonts are not carried over. Conversion runs in your browser with no upload.",
-    description: "Pull the text out of a PDF into an editable Word document in your browser. Text only. Private, no signup, no upload.",
+      "PDF to Word turns a PDF, page by page, into a .docx document: text in paragraphs with its sizes, tables rebuilt from text that lines up in columns, the pictures on the pages, and repeated page headers and footers in the Word header and footer. Fonts, colours and columns are not kept. Conversion runs in your browser with no upload.",
+    description: "Turn a PDF into an editable Word document in your browser, with its text, tables and pictures. Private, no signup, no upload.",
     categoryId: "pdf",
     subcategoryId: "pdf-convert",
     intent: "convert",
@@ -399,12 +399,12 @@ export const TOOLS: Tool[] = [
     secondaryKeywords: ["convert pdf to docx", "pdf to doc converter"],
     relatedIds: ["word-to-pdf", "pdf-to-excel", "pdf-to-ppt", "ocr-pdf"],
     faqs: [
-      { q: "Are tables preserved?", a: "No. Only the text is extracted, page by page. A table row arrives as one line with tabs between its cells, which you can turn back into a table in Word." },
+      { q: "Are tables preserved?", a: "PDF to Word rebuilds a table when two or more lines of text line up in columns. A PDF stores no tables, so this is a guess from the text positions: check the result, and switch the setting off if ordinary text was taken for a table." },
       { q: "Does it work on scanned PDFs?", a: "Scanned PDFs need OCR first; use the OCR PDF tool to make text selectable, then convert." },
     ],
     howTo: [
       { name: "Choose your PDF", text: "Drop or select the PDF you want to convert." },
-      { name: "Choose the settings", text: "Pick the pages, whether lines are joined into paragraphs, and the reading order, then press Convert to Word." },
+      { name: "Choose the settings", text: "Pick the pages, whether lines are joined into paragraphs, the reading order, and whether tables, pictures and page headers are carried over, then press Convert to Word." },
       { name: "Download the Word file", text: "Save the .docx file and open it in Word." },
     ],
     updatedAt: "2026-07-09",
