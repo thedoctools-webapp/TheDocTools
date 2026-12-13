@@ -35,7 +35,7 @@ const BREAKS = new Set(["p", "div", "section", "article", "aside", "header", "fo
 const LINK = /^(https?:|mailto:)/i;
 const MAX_PICTURE = 30 * 1024 * 1024;
 
-interface Entry { node: Node; hide: boolean; color?: string; bold: boolean; italic: boolean; mono: boolean; align?: Align; size: number; band?: string; sized: boolean }
+interface Entry { node: Node; hide: boolean; color?: string; bold: boolean; italic: boolean; mono: boolean; align?: Align; /** Set by a dir attribute or a direction rule; otherwise the first letter decides. */ rtl?: boolean; size: number; band?: string; sized: boolean }
 interface Table { rows: Cell[][]; row?: Cell[]; col: number; pending: number[]; cell?: { span: number; rowspan: number; shade?: string }; depth: number }
 
 /** The text inside a raw element such as <pre>: tags are dropped, entities decoded, line breaks kept. */
@@ -99,7 +99,7 @@ export function htmlToBlocks(html: string, options: HtmlOptions): HtmlBlocks {
       // The block is set at its largest text size; smaller runs keep their share of it.
       const scale = Math.min(4, Math.max(0.5, ...runs.filter((r) => r.text.trim() !== "").map((r) => r.scale ?? 1)));
       const set = runs.map((r): Run => ({ text: r.text, style: r.style, ...(readable(r.color, e.band) ? { color: r.color } : {}), ...((r.scale ?? 1) !== scale ? { scale: (r.scale ?? 1) / scale } : {}) }));
-      blocks.push({ kind: "text", runs: set, indent: indent(), marker, ...(heading ? { gap: HEADING[heading].gap } : {}), ...(scale !== 1 ? { scale } : {}), ...(e.align && e.align !== "left" ? { align: e.align } : {}), ...(e.band && e.band !== "FFFFFF" ? { shade: e.band } : {}) });
+      blocks.push({ kind: "text", runs: set, indent: indent(), marker, ...(heading ? { gap: HEADING[heading].gap } : {}), ...(scale !== 1 ? { scale } : {}), ...(e.align && e.align !== "left" ? { align: e.align } : {}), ...(e.rtl !== undefined ? { rtl: e.rtl } : {}), ...(e.band && e.band !== "FFFFFF" ? { shade: e.band } : {}) });
       marker = undefined;
     }
     runs = [];
@@ -192,6 +192,7 @@ export function htmlToBlocks(html: string, options: HtmlOptions): HtmlBlocks {
       const hide = HIDDEN.has(name) || css.hide === true || attrs.has("hidden");
       if (!HIDDEN.has(name) && hide) hiddenParts++;
       const alignAttr = attrs.get("align")?.toLowerCase();
+      const dirAttr = attrs.get("dir")?.toLowerCase();
       const band = name === "html" || name === "body" ? undefined : css.background ?? hexColor(attrs.get("bgcolor")) ?? parent.band;
       const entry: Entry = {
         node, hide,
@@ -200,6 +201,7 @@ export function htmlToBlocks(html: string, options: HtmlOptions): HtmlBlocks {
         italic: css.italic ?? (ITALIC.has(name) ? true : parent.italic),
         mono: parent.mono || MONO.has(name),
         align: css.align ?? (alignAttr === "center" || alignAttr === "right" || alignAttr === "left" ? alignAttr : name === "center" ? "center" : parent.align),
+        rtl: css.rtl ?? (dirAttr === "rtl" ? true : dirAttr === "ltr" ? false : parent.rtl),
         size: css.size !== undefined ? (css.relative ? parent.size * css.size : css.size) : name in HEADING ? HEADING[name].scale : name === "small" || name === "sub" || name === "sup" ? parent.size * 0.85 : parent.size,
         band, sized: css.size !== undefined,
       };

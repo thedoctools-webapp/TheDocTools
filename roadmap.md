@@ -262,3 +262,7 @@
 - [x] Base64 Encoder/Decoder and HTML Encoder/Decoder moved to shared local codecs (UTF-8, URL-safe Base64, no markup rendering); 4/4 desktop and mobile download checks pass.
 - [x] Pricing page: plans were hidden (no public read + empty hook); now loads Free/Pro/Business with yearly -20%
 - [x] Blog: 5 full articles (compress PDF, merge PDF, PDF to Word, OCR, image compression), article pages at /blog/<slug>, blog switched on, 3 placeholder posts hidden
+- [x] Production readiness audit of the six document converters (2026-12-13): report in `docs/audits/production-readiness-2026-12-13.md`. Added Arabic, Urdu, Persian, Hebrew, Hindi, Chinese, Japanese, Korean, symbols and emoji with right-to-left layout to the five "to PDF" tools; stopped file names and error wording reaching stored error reports. Chromium (desktop, tablet, phone sizes) and Firefox pass; shared download test 6/6 at both sizes.
+- [ ] Safari (Mac, iPhone, iPad), a real Android phone, Edge and Microsoft Office were not available: run the six converters there with the files in `tests/fixtures` before calling them production-ready on those.
+- [ ] PDF to Word reads Arabic, Urdu, Persian and Hindi PDFs partly out of order; improve or state the limit on its screen (owner decision).
+- [ ] Excel reader misreads emoji written as numeric codes by non-Excel software (SheetJS cuts them to 16 bits); needs a pre-pass over the sheet XML.

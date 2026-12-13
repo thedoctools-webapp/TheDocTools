@@ -1,8 +1,9 @@
-// The bundled fonts the PDF text writer switches to when a document holds letters the PDF built-in fonts lack
-// (Latin with every accent, Greek, Cyrillic). They are fetched from this site only when needed; nothing is sent.
+// The bundled fonts the PDF text writer uses when a document holds letters the PDF built-in fonts lack. They are
+// fetched from this site's own /fonts folder only when a document needs them; nothing is sent anywhere.
 export type FontStyle = "regular" | "bold" | "italic" | "boldItalic" | "mono";
 export type FontLoader = (file: string) => Promise<Uint8Array>;
 
+/** Latin with every accent, Greek and Cyrillic. */
 export const WIDE_FONT_FILES: Record<FontStyle, string> = {
   regular: "NotoSans-Regular.ttf",
   bold: "NotoSans-Bold.ttf",
@@ -11,9 +12,25 @@ export const WIDE_FONT_FILES: Record<FontStyle, string> = {
   mono: "NotoSansMono-Regular.ttf",
 };
 
-export const FONT_COVERAGE_HINT = "The PDF fonts hold Latin, Greek and Cyrillic letters, numbers and common symbols. Arabic, Hebrew, Indian, Chinese, Japanese and Korean writing and emoji cannot be drawn.";
+/** Fonts for other writing systems. One without a bold file is drawn bolder with an outline. */
+export type ScriptFont = "arabic" | "hebrew" | "devanagari" | "chinese" | "japanese" | "korean" | "symbols" | "math" | "emoji";
+export const SCRIPT_FONT_FILES: Record<ScriptFont, { regular: string; bold?: string; /** Letters are joined and placed by the shaper. */ shaped: boolean; /** Drawn larger by this factor, for a font whose letters are small beside Latin text. */ scale?: number }> = {
+  arabic: { regular: "NotoNaskhArabic-Regular.ttf", bold: "NotoNaskhArabic-Bold.ttf", shaped: true, scale: 1.2 },
+  hebrew: { regular: "NotoSansHebrew-Regular.ttf", bold: "NotoSansHebrew-Bold.ttf", shaped: true },
+  devanagari: { regular: "NotoSansDevanagari-Regular.ttf", bold: "NotoSansDevanagari-Bold.ttf", shaped: true },
+  chinese: { regular: "NotoSansSC-Regular.ttf", shaped: false },
+  japanese: { regular: "NotoSansJP-Regular.ttf", shaped: false },
+  korean: { regular: "NotoSansKR-Regular.ttf", shaped: false },
+  symbols: { regular: "NotoSansSymbols2-Regular.ttf", shaped: false },
+  math: { regular: "NotoSansMath-Regular.ttf", shaped: false },
+  emoji: { regular: "NotoEmoji-Regular.ttf", shaped: true },
+};
+export const SHAPER_FILE = "hb-shape.wasm";
+export const SUBSETTER_FILE = "hb-subset.wasm";
 
-export class FontUnavailable extends Error { constructor() { super("The font for accented and non-Latin letters could not be loaded. Check your connection and try again."); this.name = "FontUnavailable"; } }
+export const FONT_COVERAGE_HINT = "The PDF fonts hold Latin, Greek, Cyrillic, Arabic (with Urdu and Persian), Hebrew, Hindi (Devanagari), Chinese, Japanese and Korean writing, common symbols and one-colour emoji. Other writing, such as Thai, Bengali or Tamil, cannot be drawn.";
+
+export class FontUnavailable extends Error { constructor() { super("A font this document needs could not be loaded. Check your connection and try again."); this.name = "FontUnavailable"; } }
 
 /** Reads a font file from this site's own /fonts folder. */
 export const browserFontLoader: FontLoader = async (file) => {

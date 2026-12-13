@@ -2,9 +2,10 @@
 // converters that keep a source layout (slides, spreadsheet grids). Planning is a pure callback that gets the
 // font measure, so every place can be tested as plain numbers. Fonts and missing characters follow shared/textPdf.
 import type { EngineFailure } from "../types";
-import { nameCharacters, unprintable } from "./pdfNotes";
+import { nameCharacters } from "./pdfNotes";
 import { FONT_COVERAGE_HINT, type FontLoader } from "./pdfFonts";
-import { chooseFonts, tidyText, type Measure, type Style } from "./textPdf";
+import { tidyText, type Measure, type Style } from "./textPdf";
+import { makeTypesetter, startsRtl } from "./typeset";
 
 /** Places are in points from the top left corner of the page; a text's `y` is its baseline. Colours are six hex digits. */
 export type Op =
@@ -33,11 +34,11 @@ export async function writePlacedPdf(input: PlacedInput): Promise<PlacedPdf | En
   const invalid = (message: string): EngineFailure => ({ ok: false, error: { code: "invalid_input", message } });
   const lib = await import("pdf-lib");
   const doc = await lib.PDFDocument.create();
-  const chosen = await chooseFonts(doc, lib, input.texts, input.loadFont);
-  if ("ok" in chosen) return chosen;
-  const { fonts, wide } = chosen;
+  const ts = await makeTypesetter(doc, lib, input.texts.map(([text, style]): [string, Style] => [tidyText(text), style]), input.loadFont);
+  if ("ok" in ts) return ts;
+  const wide = ts.wide;
   const missing = new Set<string>();
-  for (const [text, style] of input.texts) for (const ch of unprintable(fonts[style], tidyText(text))) missing.add(ch);
+  for (const [text, style] of input.texts) for (const ch of ts.missing(tidyText(text), style)) missing.add(ch);
   if (missing.size && input.missing !== "mark") {
     return invalid(`The file holds characters the PDF font cannot draw: ${nameCharacters([...missing])}. ${FONT_COVERAGE_HINT} Remove them, or choose "Print a ? in their place" under Characters the font lacks.`);
   }
@@ -45,10 +46,10 @@ export async function writePlacedPdf(input: PlacedInput): Promise<PlacedPdf | En
   const clean = (text: string, style: Style, tally: boolean) => {
     let out = tidyText(text);
     if (!missing.size) return out;
-    for (const ch of unprintable(fonts[style], out)) { if (tally) replaced += out.split(ch).length - 1; out = out.split(ch).join("?"); }
+    for (const ch of ts.missing(out, style)) { if (tally) replaced += out.split(ch).length - 1; out = out.split(ch).join("?"); }
     return out;
   };
-  const measure: Measure = (text, style, size) => fonts[style].widthOfTextAtSize(clean(text, style, false), size);
+  const measure: Measure = (text, style, size) => ts.width(clean(text, style, false), style, size);
   const pages = input.plan(measure);
   if (pages.length > input.maxPages) return invalid(`This file needs ${pages.length.toLocaleString("en-US")} pages. Up to ${input.maxPages.toLocaleString("en-US")} pages are written at a time, so convert it in parts.`);
   const images = new Map<string, Awaited<ReturnType<typeof doc.embedPng>> | null>();
@@ -68,7 +69,7 @@ export async function writePlacedPdf(input: PlacedInput): Promise<PlacedPdf | En
         page.drawLine({ start: { x: op.x0, y: H - op.y0 }, end: { x: op.x1, y: H - op.y1 }, thickness: op.width ?? 0.75, color: tint(op.color) ?? ink });
       } else if (op.kind === "text") {
         const text = clean(op.text, op.style, true);
-        if (text.trim()) page.drawText(text, { x: op.x, y: H - op.y, size: op.size, font: fonts[op.style], color: tint(op.color) ?? ink });
+        if (text.trim()) ts.draw(page, [{ text, style: op.style, size: op.size, color: tint(op.color) ?? ink }], op.x, H - op.y, startsRtl(text) ? "rtl" : "ltr");
       } else {
         if (!images.has(op.key)) {
           const picture = input.pictures.get(op.key);
@@ -83,6 +84,7 @@ export async function writePlacedPdf(input: PlacedInput): Promise<PlacedPdf | En
       }
     }
   }
+  ts.finish();
   // The title is stored, not drawn, so it takes any language.
   doc.setTitle(input.title);
   doc.setCreator("DocTools");

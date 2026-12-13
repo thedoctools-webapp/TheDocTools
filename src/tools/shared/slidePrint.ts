@@ -159,7 +159,7 @@ function readText(txBody: El | undefined, ctx: TextCtx): SlideText | undefined {
     const spcPts = spc && child(spc, "a:spcPts"), spcPct = spc && child(spc, "a:spcPct");
     const before = spcPts ? (num(attr(spcPts, "val")) ?? 0) / 100 : spcPct ? ((num(attr(spcPct, "val")) ?? 0) / 100000) * first : 0;
     const left = pts(paraAttr("marL")) ?? 0, indent = pts(paraAttr("indent")) ?? 0;
-    paras.push({ runs, align: algn === "ctr" ? "center" : algn === "r" ? "right" : "left", marker, left, hang: marker ? Math.min(0, indent) : 0, before });
+    paras.push({ runs, align: algn === "ctr" ? "center" : algn === "r" || (!algn && paraAttr("rtl") === "1") ? "right" : "left", marker, left, hang: marker ? Math.min(0, indent) : 0, before });
   }
   if (!paras.some((p) => p.runs.some((r) => r.text.trim() !== ""))) return undefined;
   const ownBody = bodyPrs[0];

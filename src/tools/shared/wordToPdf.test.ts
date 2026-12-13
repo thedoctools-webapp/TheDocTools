@@ -189,7 +189,7 @@ describe("Word to PDF", () => {
   it("prints Polish, Greek and Russian as written, and names writing the fonts lack", async () => {
     const wide = good(await wordToPdf([{ name: "a.docx", bytes: await docx(p("Za\u017c\u00f3\u0142\u0107 g\u0119\u015bl\u0105 \u039a\u03b1\u03bb\u03b7\u03bc\u03ad\u03c1\u03b1 \u041f\u0440\u0438\u0432\u0435\u0442") + sect(11906, 16838), edges) }], SHEET, ctx(), fontFromDisk));
     expect((await pdfPages(wide.data))[0][1]).toBe("Za\u017c\u00f3\u0142\u0107 g\u0119\u015bl\u0105 \u039a\u03b1\u03bb\u03b7\u03bc\u03ad\u03c1\u03b1 \u041f\u0440\u0438\u0432\u0435\u0442");
-    // The fonts are stored whole. A subset made by the PDF library lost glyphs: the text could be selected but most letters were not drawn.
+    // Only the letters used are stored, cut down by HarfBuzz. A subset made by the PDF library lost glyphs: the text could be selected but most letters were not drawn.
     const fontkit = (await import("@pdf-lib/fontkit")).default;
     const { PDFDocument, PDFDict, PDFName, PDFRawStream, decodePDFRawStream } = await import("pdf-lib");
     const context = (await PDFDocument.load(wide.data)).context;
@@ -198,12 +198,12 @@ describe("Word to PDF", () => {
     const original = fontkit.create(Buffer.from(await fontFromDisk("NotoSans-Regular.ttf")));
     for (const stream of stored) {
       const font = fontkit.create(Buffer.from(decodePDFRawStream(stream).decode()));
-      expect(font.numGlyphs).toBe(original.numGlyphs);
+      expect(font.numGlyphs).toBeLessThan(original.numGlyphs / 10);
       for (const ch of "Za\u017c\u00f3\u0142\u0107\u039a\u041f") expect((font.glyphForCodePoint(ch.codePointAt(0)!).path as unknown as { commands: unknown[] }).commands.length).toBeGreaterThan(0);
     }
-    const refused = fail(await wordToPdf([{ name: "a.docx", bytes: await docx(p("\u65e5\u672c\u8a9e") + sect(11906, 16838), edges) }], SHEET, ctx(), fontFromDisk));
-    expect(refused.message).toContain('"\u65e5"');
-    expect(refused.message).toContain("Chinese, Japanese and Korean");
+    const refused = fail(await wordToPdf([{ name: "a.docx", bytes: await docx(p("\u0e44\u0e17\u0e22") + sect(11906, 16838), edges) }], SHEET, ctx(), fontFromDisk));
+    expect(refused.message).toContain('"\u0e44"');
+    expect(refused.message).toContain("Thai");
   });
   it("refuses a file that is not a Word document and one with nothing to print", async () => {
     expect(fail(await wordToPdf([{ name: "a.docx", bytes: enc("hello") }], SHEET, ctx())).code).toBe("invalid_input");

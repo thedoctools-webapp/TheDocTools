@@ -13,7 +13,7 @@ const config: ToolConfig = {
     { q: "Can I enter a web address?", a: "No. HTML to PDF reads HTML you paste or an .html file you add. It does not fetch pages from the web." },
     { q: "Does the HTML run?", a: "No. HTML to PDF only reads the source as text. Scripts do not run and no picture, font or other file is requested." },
     { q: "What happens to links and pictures?", a: "A link keeps its words, and its address is printed after them in brackets unless you switch that off. A PNG or JPG picture written into the HTML itself (a data: address) is placed. A picture that lives on the web is never fetched; if it has a description, that is printed in its place, and the result says how many were left out." },
-    { q: "Why was my text refused?", a: "The PDF fonts hold Latin, Greek and Cyrillic letters. HTML to PDF names any other character it finds, such as emoji or Chinese writing. Remove those characters, or choose to print a ? in their place." },
+    { q: "Why was my text refused?", a: "The PDF fonts hold Latin, Greek and Cyrillic letters with every accent, Arabic, Urdu, Persian, Hebrew, Hindi, Chinese, Japanese and Korean, common symbols and emoji in one colour. Arabic and Hebrew paragraphs are set from the right. Other writing, such as Thai, Bengali or Tamil, cannot be drawn yet: HTML to PDF names such characters, and you can choose to print a ? in their place. Urdu is set in a Naskh typeface, not Nastaliq." },
     { q: "Is my HTML uploaded?", a: "No. HTML to PDF works in your browser and your HTML never leaves your device." },
   ],
   howToSteps: ["Paste HTML or add an .html file", "Choose the paper, margins, text size and whether link addresses are printed", "Press Convert to PDF and download the file"],

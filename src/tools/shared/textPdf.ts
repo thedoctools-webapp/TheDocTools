@@ -1,18 +1,20 @@
 // Writes blocks (headings, paragraphs, list items, fixed-width lines, rules, tables, pictures) onto PDF pages.
 // Places are planned as plain numbers first (layoutBlocks), so wrapping and page turns are testable. The built-in
 // fonts are used while they can draw every character; otherwise the bundled fonts in shared/pdfFonts take over.
-import type { PDFDocument, PDFFont, PDFImage } from "pdf-lib";
+import type { PDFImage, PDFPage } from "pdf-lib";
 import type { EngineFailure } from "../types";
-import { nameCharacters, unprintable } from "./pdfNotes";
-import { FONT_COVERAGE_HINT, FontUnavailable, WIDE_FONT_FILES, browserFontLoader, type FontLoader } from "./pdfFonts";
+import { nameCharacters } from "./pdfNotes";
+import { FONT_COVERAGE_HINT, type FontLoader } from "./pdfFonts";
+import { makeTypesetter, startsRtl, type Typesetter } from "./typeset";
 
-export type Style = "regular" | "bold" | "italic" | "boldItalic" | "mono";
+export type { Style } from "./typeset";
+import type { Style } from "./typeset";
 export type Align = "left" | "center" | "right";
 /** `color` is six hex digits, for example "C00000". */
 export interface Run { text: string; style: Style; color?: string; /** Text height as a multiple of the size the block is set in. */ scale?: number }
 export interface Cell { runs: Run[]; /** Grid columns the cell covers. */ span?: number; /** Background, six hex digits. */ shade?: string }
 export type Block =
-  | { kind: "text"; runs: Run[]; /** Text height as a multiple of the body size. */ scale?: number; indent?: number; marker?: string; /** Keep spaces and line breaks exactly. */ pre?: boolean; /** Space above, in lines of body text. */ gap?: number; align?: Align; /** Background behind the lines, six hex digits. */ shade?: string }
+  | { kind: "text"; runs: Run[]; /** Text height as a multiple of the body size. */ scale?: number; indent?: number; marker?: string; /** Keep spaces and line breaks exactly. */ pre?: boolean; /** Space above, in lines of body text. */ gap?: number; align?: Align; /** Background behind the lines, six hex digits. */ shade?: string; /** Right to left (true) or left to right (false) when the source says so; otherwise the first letter decides. */ rtl?: boolean }
   | { kind: "rule" }
   | { kind: "pageBreak" }
   | { kind: "table"; rows: Cell[][]; /** Relative column widths; equal columns when left out. */ widths?: number[] }
@@ -47,11 +49,32 @@ export interface PlacedLine {
   box?: { x: number; w: number; h: number; shade?: string; /** A background band without an outline. */ plain?: boolean };
   /** `block` is the index of the picture block. */
   picture?: { block: number; x: number; w: number; h: number };
+  /** The line belongs to a paragraph written right to left. */
+  rtl?: boolean;
 }
 
 /** Characters that draw nothing; they are left out so they cannot count as missing from the font. */
-const INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF\u00AD]/g;
-export const tidyText = (text: string) => text.replace(/\r\n?/g, "\n").replace(/\t/g, "    ").replace(INVISIBLE, "");
+const INVISIBLE = /[\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF\u00AD\uFE00-\uFE0F]/g;
+/** The joiners change how Arabic and Indian letters connect, so they stay after such a letter and go everywhere else. */
+const STRAY_JOINER = /(^|[^\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\u0900-\u097F])[\u200C\u200D]+/g;
+export const tidyText = (text: string) => text.replace(/\r\n?/g, "\n").replace(/\t/g, "    ").replace(INVISIBLE, "").replace(STRAY_JOINER, "$1");
+
+const HAN = "\\u2E80-\\u2FDF\\u3040-\\u30FB\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF\\u{20000}-\\u{3134F}";
+const OPEN = "\\uFF08\\u300C\\u300E\\u3010\\u3008\\u300A\\u3014\\u201C\\u2018";
+const CLOSE = "\\u3001\\u3002\\uFF0C\\uFF0E\\uFF01\\uFF1F\\uFF1A\\uFF1B\\uFF09\\u300D\\u300F\\u3011\\u3009\\u300B\\u3015\\u30FC\\u3005\\u2026\\u2025\\u201D\\u2019,.!?:;)";
+const HAS_HAN = new RegExp(`[${HAN}]`, "u");
+const HAN_UNITS = new RegExp(`[${OPEN}]*(?:[${HAN}]|[^${HAN}${OPEN}]+)[${CLOSE}]*`, "gu");
+/** Pure: the places a word may be broken. Chinese and Japanese text is written without spaces and may break after any character, with punctuation kept beside its character. */
+export function breakUnits(word: string): string[] {
+  if (!HAS_HAN.test(word)) return [word];
+  const units = word.match(HAN_UNITS) ?? [];
+  return units.join("") === word ? units : [word];
+}
+/** Characters as a reader sees them, so an accent or a joined Indian syllable is never cut in two. */
+function graphemes(text: string): string[] {
+  const Segmenter = (Intl as any).Segmenter;
+  return Segmenter ? Array.from(new Segmenter(undefined, { granularity: "grapheme" }).segment(text), (s: any) => s.segment as string) : Array.from(text);
+}
 
 function addPart(line: Part[], text: string, run: Run, size: number, x: number) {
   const last = line[line.length - 1];
@@ -73,7 +96,7 @@ export function wrapRuns(runs: Run[], size: number, width: number, measure: Meas
     space = undefined;
     let rest = text;
     while (measure(rest, run.style, at(run)) > width - used + 1e-6) {
-      const chars = Array.from(rest);
+      const chars = graphemes(rest);
       let n = 0;
       while (n < chars.length && measure(chars.slice(0, n + 1).join(""), run.style, at(run)) <= width - used) n++;
       if (n === 0 && line.length) { flush(); continue; }
@@ -89,7 +112,7 @@ export function wrapRuns(runs: Run[], size: number, width: number, measure: Meas
       if (piece === "") continue;
       if (piece === "\n") flush();
       else if (!pre && piece.trim() === "") space = run;
-      else word(piece, run);
+      else for (const unit of breakUnits(piece)) word(unit, run);
     }
   }
   if (line.length || lines.length === 0) lines.push(line);
@@ -148,7 +171,7 @@ export function layoutBlocks(blocks: Block[], page: PageBox, measure: Measure): 
           const x = m.left + cols.slice(0, at).reduce((a, b) => a + b, 0);
           const w = cols.slice(at, at + span).reduce((a, b) => a + b, 0);
           at += span;
-          return { x, w, shade: cell.shade, lines: wrapRuns(cell.runs, size, Math.max(size, w - 2 * CELL_PAD), measure) };
+          return { x, w, shade: cell.shade, rtl: startsRtl(cell.runs.map((r) => r.text).join("")), lines: wrapRuns(cell.runs, size, Math.max(size, w - 2 * CELL_PAD), measure) };
         });
         const count = Math.max(1, ...cells.map((c) => c.lines.length));
         const whole = count * step + 2 * CELL_PAD;
@@ -161,7 +184,8 @@ export function layoutBlocks(blocks: Block[], page: PageBox, measure: Measure): 
           for (const cell of cells) {
             current().push({ y, parts: [], box: { x: cell.x, w: cell.w, h, shade: cell.shade } });
             cell.lines.slice(k, k + n).forEach((parts, i) => {
-              if (parts.length) current().push({ y: y + CELL_PAD + i * step + size, parts: parts.map((p) => ({ ...p, x: cell.x + CELL_PAD + p.x })) });
+              const shift = cell.rtl ? Math.max(0, cell.w - 2 * CELL_PAD - lineWidth(parts, measure)) : 0;
+              if (parts.length) current().push({ y: y + CELL_PAD + i * step + size, parts: parts.map((p) => ({ ...p, x: cell.x + CELL_PAD + shift + p.x })), ...(cell.rtl ? { rtl: true } : {}) });
             });
           }
           y += h;
@@ -171,26 +195,27 @@ export function layoutBlocks(blocks: Block[], page: PageBox, measure: Measure): 
       return;
     }
     const size = page.size * (block.scale ?? 1), step = size * 1.4;
-    const left = m.left + Math.min(block.indent ?? 0, full / 2);
-    const width = page.width - m.right - left;
+    // A paragraph whose first letter is Arabic or Hebrew runs right to left: it sits against the right margin and is indented from there.
+    const rtl = block.rtl ?? startsRtl(block.runs.map((r) => r.text).join(""));
+    const indent = Math.min(block.indent ?? 0, full / 2);
+    const left = m.left + (rtl ? 0 : indent);
+    const width = full - indent;
+    const align = block.align ?? (rtl ? "right" : "left");
     const lines = wrapRuns(block.runs, size, width, measure, block.pre);
     if (lines.every((l) => l.length === 0) && !block.pre) return;
     if (current().length) y += (block.gap ?? 0.6) * page.size;
     lines.forEach((parts, i) => {
       if (y + step > bottom) turn();
-      const shift = block.align === "center" || block.align === "right" ? (width - lineWidth(parts, measure)) * (block.align === "center" ? 0.5 : 1) : 0;
+      const shift = align === "center" || align === "right" ? (width - lineWidth(parts, measure)) * (align === "center" ? 0.5 : 1) : 0;
       const placed = parts.map((p) => ({ ...p, x: left + shift + p.x }));
       if (block.shade) current().push({ y, parts: [], box: { x: m.left, w: full, h: step + (i === lines.length - 1 ? 0.3 * size : 0), shade: block.shade, plain: true } });
-      if (i === 0 && block.marker) placed.unshift({ text: block.marker, style: "regular", size, x: left - measure(block.marker, "regular", size) - 5 });
-      current().push({ y: y + size, parts: placed });
+      if (i === 0 && block.marker) placed.unshift({ text: block.marker, style: "regular", size, x: rtl ? left + width + 5 : left - measure(block.marker, "regular", size) - 5 });
+      current().push(rtl ? { y: y + size, parts: placed, rtl: true } : { y: y + size, parts: placed });
       y += step;
     });
   });
   return pages;
 }
-
-const FONT_NAMES = { regular: "Helvetica", bold: "HelveticaBold", italic: "HelveticaOblique", boldItalic: "HelveticaBoldOblique", mono: "Courier" } as const;
-const STYLES = Object.keys(FONT_NAMES) as Style[];
 
 export interface TextPdf { data: Uint8Array; pages: number; replaced: number; /** True when the bundled fonts were used. */ wide: boolean }
 export interface PdfMeta {
@@ -216,27 +241,16 @@ function* textsOf(blocks: Block[]): Generator<[string, Style]> {
   }
 }
 
-/** The built-in fonts while they can draw every character of `all`; otherwise the bundled fonts, for the styles the text uses. */
-export async function chooseFonts(doc: PDFDocument, lib: typeof import("pdf-lib"), all: Array<[string, Style]>, loadFont?: FontLoader): Promise<{ fonts: Record<Style, PDFFont>; wide: boolean } | EngineFailure> {
-  let fonts = {} as Record<Style, PDFFont>;
-  for (const style of STYLES) fonts[style] = await doc.embedFont(lib.StandardFonts[FONT_NAMES[style]]);
-  const wide = all.some(([text, style]) => unprintable(fonts[style], tidyText(text)).length > 0);
-  if (wide) {
-    // Only the styles this text uses are fetched and stored in the file.
-    const used = new Set<Style>(["regular", ...all.map(([, style]) => style)]);
-    try {
-      const fontkit = (await import("@pdf-lib/fontkit")).default;
-      doc.registerFontkit(fontkit);
-      const load = loadFont ?? browserFontLoader;
-      const loaded = {} as Record<Style, PDFFont>;
-      for (const style of STYLES) if (used.has(style)) loaded[style] = await doc.embedFont(await load(WIDE_FONT_FILES[style])); // whole font: pdf-lib's subsetting drops glyphs of these fonts, so letters vanish on the page while still being selectable
-      for (const style of STYLES) loaded[style] ??= loaded.regular;
-      fonts = loaded;
-    } catch (e) {
-      return { ok: false, error: { code: "processing_failed", message: e instanceof FontUnavailable ? e.message : new FontUnavailable().message } };
-    }
+/** Parts that follow each other on a line are drawn together, so right-to-left text can be put in reading order across them. */
+export function drawParts(ts: Typesetter, page: PDFPage, parts: Part[], y: number, rtl: boolean, colorOf: (part: Part) => import("pdf-lib").Color) {
+  let group: Part[] = [], end = 0;
+  const flush = () => { if (group.length) ts.draw(page, group.map((p) => ({ text: p.text, style: p.style, size: p.size, color: colorOf(p) })), group[0].x, y, rtl ? "rtl" : "ltr"); group = []; };
+  for (const part of parts) {
+    if (group.length && Math.abs(part.x - end) > 0.5) flush();
+    group.push(part);
+    end = part.x + ts.width(part.text, part.style, part.size);
   }
-  return { fonts, wide };
+  flush();
 }
 
 /** Checks the settings, then writes the PDF. A character no font holds is refused by name, or printed as "?" when the user chose that. */
@@ -249,15 +263,15 @@ export async function writeTextPdf(blocks: Block[], sheet: SheetOptions, meta: P
   const lib = await import("pdf-lib");
   const doc = await lib.PDFDocument.create();
   const edge = [meta.header, meta.footer].filter((t): t is string => !!t);
-  const all: Array<[string, Style]> = [...textsOf(blocks), ...edge.map((t): [string, Style] => [t.replace(/\{pages?\}/g, "0"), "regular"])];
-  const chosen = await chooseFonts(doc, lib, all, meta.loadFont);
-  if ("ok" in chosen) return chosen;
-  const { fonts, wide } = chosen;
+  const all: Array<[string, Style]> = [...textsOf(blocks), ...edge.map((t): [string, Style] => [t + "0123456789", "regular"])];
+  const ts = await makeTypesetter(doc, lib, all.map(([text, style]): [string, Style] => [tidyText(text), style]), meta.loadFont);
+  if ("ok" in ts) return ts;
+  const wide = ts.wide;
   const missing = new Set<string>();
   let replaced = 0;
   const clean = (text: string, style: Style) => {
     let out = tidyText(text);
-    const bad = unprintable(fonts[style], out);
+    const bad = ts.missing(out, style);
     if (bad.length === 0) return out;
     for (const ch of bad) { missing.add(ch); const count = out.split(ch).length - 1; replaced += count; out = out.split(ch).join("?"); }
     return out;
@@ -272,7 +286,7 @@ export async function writeTextPdf(blocks: Block[], sheet: SheetOptions, meta: P
   if (missing.size && sheet.missing !== "mark") {
     return invalid(`The text holds characters the PDF font cannot draw: ${nameCharacters([...missing])}. ${FONT_COVERAGE_HINT} Remove them, or choose "Print a ? in their place" under Characters the font lacks.`);
   }
-  const measure: Measure = (text, style, size) => fonts[style].widthOfTextAtSize(text, size);
+  const measure: Measure = (text, style, size) => ts.width(text, style, size);
   const paper = fromFile ? meta.page! : { width: PAPER[sheet.paper as keyof typeof PAPER][0], height: PAPER[sheet.paper as keyof typeof PAPER][1], margins: { top: MARGINS[sheet.margin], right: MARGINS[sheet.margin], bottom: MARGINS[sheet.margin], left: MARGINS[sheet.margin] } };
   const { width, height } = paper;
   const margins = { ...paper.margins };
@@ -294,15 +308,20 @@ export async function writeTextPdf(blocks: Block[], sheet: SheetOptions, meta: P
       if (line.rule) page.drawLine({ start: { x: line.rule.x0, y: height - line.y }, end: { x: line.rule.x1, y: height - line.y }, thickness: 0.5, color: lib.rgb(0.7, 0.7, 0.7) });
       if (line.box) page.drawRectangle({ x: line.box.x, y: height - line.y - line.box.h, width: line.box.w, height: line.box.h, color: tint(line.box.shade), borderColor: line.box.plain ? undefined : lib.rgb(0.25, 0.25, 0.25), borderWidth: line.box.plain ? 0 : 0.5 });
       if (line.picture) page.drawImage(images.get(line.picture.block)!, { x: line.picture.x, y: height - line.y - line.picture.h, width: line.picture.w, height: line.picture.h });
-      for (const part of line.parts) if (part.text.trim()) page.drawText(part.text, { x: part.x, y: height - line.y, size: part.size, font: fonts[part.style], color: tint(part.color) ?? ink });
+      if (line.parts.length) drawParts(ts, page, line.parts, height - line.y, !!line.rtl, (part) => tint(part.color) ?? ink);
     }
     const drawEdge = (text: string, firstBaseline: (count: number) => number) => {
       const rows = edgeLines(text, pageIndex + 1, pages.length);
-      rows.forEach((parts, i) => { for (const part of parts) if (part.text.trim()) page.drawText(part.text, { x: margins.left + part.x, y: height - (firstBaseline(rows.length) + i * edgeStep), size: edgeSize, font: fonts.regular, color: grey }); });
+      const rtl = startsRtl(text);
+      rows.forEach((parts, i) => {
+        const shift = rtl ? Math.max(0, inner - parts.reduce((w, p) => Math.max(w, p.x + measure(p.text, p.style, p.size)), 0)) : 0;
+        drawParts(ts, page, parts.map((p) => ({ ...p, x: margins.left + shift + p.x })), height - (firstBaseline(rows.length) + i * edgeStep), rtl, () => grey);
+      });
     };
     if (header) drawEdge(header, (count) => margins.top - 14 - (count - 1) * edgeStep);
     if (footer) drawEdge(footer, () => height - margins.bottom + 14 + edgeSize);
   });
+  ts.finish();
   // The title is stored, not drawn, so it takes any language.
   doc.setTitle(meta.title);
   doc.setCreator("DocTools");

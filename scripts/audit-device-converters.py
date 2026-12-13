@@ -38,7 +38,8 @@ def check_ppt(path, note):
     assert not near(pic, (255, 255, 255), 8), "the picture is not drawn on slide 2"
     title = render(path, 1).crop((200, 140, 480, 190))
     assert sum(1 for p in title.getdata() if sum(p) < 300) > 150, "the title is barely drawn"
-    assert "3 slides drawn again" in note and "printed as ?" in note, note
+    assert "3 slides drawn again" in note and "printed as ?" not in note, note
+    assert "日本語" in pages[1], "the Japanese words on slide 2 are not in the PDF"
 def check_excel(path, note):
     pages = text_of(path)
     whole = " ".join(pages)

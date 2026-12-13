@@ -1,5 +1,6 @@
 // Pure reading of where text sits on a PDF page: pieces into lines, lines into paragraphs or table rows.
 // Positions are as the viewer shows the page: x from the left edge, y of the baseline from the top, in points.
+import { mostlyRtl } from "./textDirection";
 
 export interface Piece { str: string; x: number; y: number; width: number; size: number; /** Text that does not run left to right on the shown page. */ turned?: boolean }
 /** A picture drawn on the page, with its place as the viewer shows it (y is its top edge). */
@@ -17,19 +18,26 @@ const visible = (p: Piece) => typeof p.str === "string" && p.str.trim() !== "";
 const sameBaseline = (a: Piece, b: Piece) => !a.turned && !b.turned && Math.abs(a.y - b.y) <= 0.5 * Math.min(a.size, b.size);
 
 function lineOf(pieces: Piece[]): Line {
-  const cells: Cell[] = [];
+  const cells: Cell[] = [], held: Piece[][] = [];
   let prev: Piece | undefined;
   for (const p of pieces) {
-    const last = cells[cells.length - 1];
     const gap = prev ? p.x - (prev.x + prev.width) : 0;
-    if (!last || gap > CELL_GAP * Math.max(p.size, prev!.size)) cells.push({ text: p.str, x0: p.x, x1: p.x + p.width });
-    else {
-      const spaced = /\s$/.test(last.text) || /^\s/.test(p.str);
-      last.text += (gap > WORD_GAP * p.size && !spaced ? " " : "") + p.str;
-      last.x1 = Math.max(last.x1, p.x + p.width);
-    }
+    if (!prev || gap > CELL_GAP * Math.max(p.size, prev.size)) { cells.push({ text: "", x0: p.x, x1: p.x + p.width }); held.push([p]); }
+    else { const last = cells[cells.length - 1]; last.x1 = Math.max(last.x1, p.x + p.width); held[held.length - 1].push(p); }
     prev = p;
   }
+  cells.forEach((cell, i) => {
+    // Arabic and Hebrew are read from the right end, so the pieces of such a cell are joined right to left.
+    const rtl = mostlyRtl(held[i].map((p) => p.str).join(""));
+    const inOrder = rtl ? [...held[i]].reverse() : held[i];
+    let before: Piece | undefined;
+    for (const p of inOrder) {
+      const gap = !before ? 0 : rtl ? before.x - (p.x + p.width) : p.x - (before.x + before.width);
+      const spaced = /\s$/.test(cell.text) || /^\s/.test(p.str);
+      cell.text += (before && gap > WORD_GAP * p.size && !spaced ? " " : "") + p.str;
+      before = p;
+    }
+  });
   for (const c of cells) c.text = c.text.replace(/\s+/g, " ").trim();
   const longest = pieces.reduce((a, b) => (b.str.length > a.str.length ? b : a));
   return {

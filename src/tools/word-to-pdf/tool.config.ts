@@ -13,7 +13,7 @@ const config: ToolConfig = {
     { q: "Which pictures are placed?", a: "PNG and JPG pictures in the main text. Other picture types and pictures inside tables are left out, and the result says how many." },
     { q: "Which files can I add?", a: "Word to PDF reads .docx files. An old .doc file or a password-protected file is refused; save it as .docx without a password first." },
     { q: "Are tracked changes and comments included?", a: "No. Word to PDF takes the text as the document currently reads. Deleted text and comments are left out." },
-    { q: "Which languages can it print?", a: "Languages written in Latin, Greek or Cyrillic letters, including every accent. Arabic, Hebrew, Indian, Chinese, Japanese and Korean writing and emoji cannot be drawn yet: Word to PDF names such characters, and you can choose to print a ? in their place." },
+    { q: "Which languages can it print?", a: "Latin, Greek and Cyrillic letters with every accent, Arabic, Urdu, Persian, Hebrew, Hindi, Chinese, Japanese and Korean, common symbols and emoji in one colour. Arabic and Hebrew paragraphs are set from the right. Other writing, such as Thai, Bengali or Tamil, cannot be drawn yet: Word to PDF names such characters, and you can choose to print a ? in their place. Urdu is set in a Naskh typeface, not Nastaliq." },
     { q: "Is my document uploaded?", a: "No. Word to PDF works in your browser and the file never leaves your device. A font file is fetched from this site when the document needs accented or non-Latin letters; nothing is sent." },
   ],
   howToSteps: ["Add one .docx file", "Choose the paper and text size", "Press Convert to PDF and download the file"],

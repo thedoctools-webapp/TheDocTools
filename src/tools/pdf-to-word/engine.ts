@@ -2,6 +2,7 @@
 // from text that lines up in columns (a guess, since a PDF stores no tables), the pictures drawn on the page, and
 // repeated page headers and footers moved into the Word header and footer. Fonts, colours, columns and exact
 // places are not carried over, and the screen says so.
+import { startsRtl } from "../shared/textDirection";
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { WORD, baseName, packOffice, setPartText, type OfficePackage } from "../shared/officeParts";
 import { groupLines, repeatedEdges, segments, xmlSafe, type PagePicture, type PagePieces, type Paragraph } from "../shared/pageText";
@@ -61,12 +62,13 @@ const halfPoints = (size: number) => Math.min(3276, Math.max(2, Math.round(size 
 const textRuns = (text: string) => text.split("\t").map((part, i) => `${i ? "<w:tab/>" : ""}<w:t xml:space="preserve">${xmlSafe(part)}</w:t>`).join("");
 function paragraphXml(p: Paragraph, breakBefore: boolean): string {
   const half = halfPoints(p.size);
-  return `<w:p><w:pPr>${breakBefore ? "<w:pageBreakBefore/>" : ""}<w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:sz w:val="${half}"/><w:szCs w:val="${half}"/></w:rPr>${textRuns(p.text)}</w:r></w:p>`;
+  const rtl = startsRtl(p.text);
+  return `<w:p><w:pPr>${breakBefore ? "<w:pageBreakBefore/>" : ""}${rtl ? "<w:bidi/>" : ""}<w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:sz w:val="${half}"/><w:szCs w:val="${half}"/>${rtl ? "<w:rtl/>" : ""}</w:rPr>${textRuns(p.text)}</w:r></w:p>`;
 }
 const LINE = '<w:top w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:left w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:right w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="808080"/>';
 function tableXml(rows: string[][], size: number, breakBefore: boolean): string {
   const cols = Math.max(...rows.map((r) => r.length)), half = halfPoints(size);
-  const cell = (text: string, first: boolean) => `<w:tc><w:tcPr><w:tcW w:w="${Math.floor(5000 / cols)}" w:type="pct"/></w:tcPr><w:p><w:pPr>${first ? "<w:pageBreakBefore/>" : ""}<w:spacing w:after="0"/></w:pPr><w:r><w:rPr><w:sz w:val="${half}"/><w:szCs w:val="${half}"/></w:rPr>${textRuns(text)}</w:r></w:p></w:tc>`;
+  const cell = (text: string, first: boolean) => `<w:tc><w:tcPr><w:tcW w:w="${Math.floor(5000 / cols)}" w:type="pct"/></w:tcPr><w:p><w:pPr>${first ? "<w:pageBreakBefore/>" : ""}${startsRtl(text) ? "<w:bidi/>" : ""}<w:spacing w:after="0"/></w:pPr><w:r><w:rPr><w:sz w:val="${half}"/><w:szCs w:val="${half}"/>${startsRtl(text) ? "<w:rtl/>" : ""}</w:rPr>${textRuns(text)}</w:r></w:p></w:tc>`;
   const body = rows.map((row, r) => `<w:tr>${Array.from({ length: cols }, (_, c) => cell(row[c] ?? "", breakBefore && r === 0 && c === 0)).join("")}</w:tr>`).join("");
   // Word needs a paragraph after a table; a small empty one keeps the next text apart.
   return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${LINE}</w:tblBorders></w:tblPr><w:tblGrid>${"<w:gridCol/>".repeat(cols)}</w:tblGrid>${body}</w:tbl><w:p><w:pPr><w:spacing w:after="0"/></w:pPr></w:p>`;

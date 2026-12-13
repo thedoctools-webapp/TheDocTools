@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T13:58:26.030Z",
+  "generatedAt": "2026-12-13T16:18:08.638Z",
   "viewport": "mixed",
-  "total": 404,
-  "passed": 404,
+  "total": 406,
+  "passed": 406,
   "results": [
     {
       "slug": "add-header-footer",
@@ -664,7 +664,7 @@
       "slug": "email-to-pdf",
       "status": "pass",
       "detail": "1 page, headers and text read back",
-      "file": "sample.pdf (1499B)",
+      "file": "sample.pdf (1448B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -672,7 +672,7 @@
       "slug": "email-to-pdf",
       "status": "pass",
       "detail": "1 page, headers and text read back",
-      "file": "sample.pdf (1499B)",
+      "file": "sample.pdf (1446B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -759,16 +759,16 @@
     {
       "slug": "excel-to-pdf",
       "status": "pass",
-      "detail": "1 pages",
-      "file": "sample.pdf (3660B)",
+      "detail": "2 pages, cell text read back",
+      "file": "orders.pdf (1303B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "excel-to-pdf",
       "status": "pass",
-      "detail": "1 pages",
-      "file": "sample.pdf (3660B)",
+      "detail": "2 pages, cell text read back",
+      "file": "orders.pdf (1303B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1016,7 +1016,7 @@
       "slug": "html-to-pdf",
       "status": "pass",
       "detail": "1 page, text read back",
-      "file": "pasted.pdf (1057B)",
+      "file": "pasted.pdf (1010B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -1024,7 +1024,7 @@
       "slug": "html-to-pdf",
       "status": "pass",
       "detail": "1 page, text read back",
-      "file": "pasted.pdf (1057B)",
+      "file": "pasted.pdf (1011B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2023,16 +2023,16 @@
     {
       "slug": "pdf-to-word",
       "status": "pass",
-      "detail": "docx, 6 paragraphs",
-      "file": "sample.docx (1843B)",
+      "detail": "docx, 3 paragraphs",
+      "file": "sample.docx (2369B)",
       "errors": [],
       "viewport": "desktop"
     },
     {
       "slug": "pdf-to-word",
       "status": "pass",
-      "detail": "docx, 6 paragraphs",
-      "file": "sample.docx (1843B)",
+      "detail": "docx, 3 paragraphs",
+      "file": "sample.docx (2369B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2145,6 +2145,22 @@
       "status": "pass",
       "detail": "2 pictures, byte for byte as stored",
       "file": "ppt-to-images.zip (462B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "ppt-to-pdf",
+      "status": "pass",
+      "detail": "4 pages, slide text read back",
+      "file": "deck.pdf (2131B)",
+      "errors": [],
+      "viewport": "desktop"
+    },
+    {
+      "slug": "ppt-to-pdf",
+      "status": "pass",
+      "detail": "4 pages, slide text read back",
+      "file": "deck.pdf (2131B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -3192,7 +3208,7 @@
       "slug": "word-to-pdf",
       "status": "pass",
       "detail": "1 page, text read back",
-      "file": "pictures.pdf (901B)",
+      "file": "pictures.pdf (269867B)",
       "errors": [],
       "viewport": "desktop"
     },
@@ -3200,7 +3216,7 @@
       "slug": "word-to-pdf",
       "status": "pass",
       "detail": "1 page, text read back",
-      "file": "pictures.pdf (901B)",
+      "file": "pictures.pdf (269867B)",
       "errors": [],
       "viewport": "mobile"
     },

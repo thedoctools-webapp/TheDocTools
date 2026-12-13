@@ -46,11 +46,11 @@ describe("PowerPoint to PDF", () => {
     const pages = await pdfPages(r.data);
     expect(pages.map((p) => [p.width, p.height])).toEqual([[960, 540], [960, 540], [960, 540]]);
     expect(pages[0].lines).toEqual(["Launch Plan", "Spring campaign overview"]);
-    expect(pages[1].lines).toEqual(["Goals", "\u2022 Reach 10,000 visitors", "\u2022 Double the mailing list", "\u2022 \u017b\u00f3\u0142\u0107 and ??? line"]);
+    expect(pages[1].lines).toEqual(["Goals", "\u2022 Reach 10,000 visitors", "\u2022 Double the mailing list", "\u2022 \u017b\u00f3\u0142\u0107 and \u65e5\u672c\u8a9e line"]);
     expect(pages[2].lines.join(" ")).toMatch(/Budget.*Item Cost Owner.*Ads 2,000 Mira.*Print 850 Jon/);
     expect(pages[2].lines.join(" ")).toContain("Approved box");
     expect(r.files![0].name).toBe("slides.pdf");
-    expect(r.stats.note).toContain("3 characters the fonts lack printed as ?");
+    expect(r.stats.note).not.toContain("printed as ?");
   });
   it("takes a title's place, text size, alignment and bullets from the layout and master", async () => {
     const deck = readDeck(await openOffice(fixture("slides.pptx"), POWERPOINT));
@@ -92,7 +92,11 @@ describe("PowerPoint to PDF", () => {
     expect(on.stats.note).toContain("1 hidden slide included");
   });
   it("names characters the fonts cannot draw unless a ? is chosen, and refuses other kinds of file", async () => {
-    expect(fail(await pptToPdf([fixture("slides.pptx")], { hidden: false, missing: "refuse" }, ctx(), font)).message).toMatch(/cannot draw: .*\u65e5/);
+    const pkg = await openOffice(fixture("slides.pptx"), POWERPOINT);
+    setPartText(pkg, "ppt/slides/slide2.xml", partText(pkg, "ppt/slides/slide2.xml")!.replace("\u65e5\u672c\u8a9e", "\u0e44\u0e17\u0e22"));
+    const thai = { name: "thai.pptx", bytes: await packOffice(pkg) };
+    expect(fail(await pptToPdf([thai], { hidden: false, missing: "refuse" }, ctx(), font)).message).toMatch(/cannot draw: .*\u0e44.*Thai/);
+    expect(good(await pptToPdf([thai], SLIDE, ctx(), font)).stats.note).toContain("3 characters the fonts lack printed as ?");
     expect(fail(await pptToPdf([fixture("report.docx")], SLIDE, ctx(), font)).message).toMatch(/Word document, not a PowerPoint presentation/);
     expect(fail(await pptToPdf([{ name: "old.ppt", bytes: new Uint8Array([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1, 0, 0]) }], SLIDE, ctx(), font)).code).toBe("invalid_input");
   });

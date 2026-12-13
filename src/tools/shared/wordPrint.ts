@@ -205,7 +205,8 @@ export function wordPrintText(pkg: OfficePackage): PrintText {
       nested,
       block: {
         kind: "p", level, title: level === 0 && !!style?.title, list: list ? list.depth : -1, marker: list?.marker,
-        align: jc === "center" ? "center" : jc === "right" || jc === "end" ? "right" : "left", runs,
+        // In a right-to-left paragraph Word's "left" means the starting side, which is the right.
+        align: jc === "center" ? "center" : (jc === "right" || jc === "end") !== isOn(pPr && child(pPr, "w:bidi")) ? "right" : "left", runs,
         startsPage: isOn(pPr && child(pPr, "w:pageBreakBefore")) || (pageBreak && whole.startsWith("\n") && whole.trim() !== ""),
         endsPage: pageBreak && (whole.endsWith("\n") || whole.trim() === ""),
       },

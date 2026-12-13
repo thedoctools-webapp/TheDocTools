@@ -52,7 +52,7 @@ No new dependency was added for this change. Not used on purpose: a WebAssembly 
 
 ## Known limits
 
-All tools: text is drawn with the PDF fonts, not the document's own; Arabic, Hebrew, Indian, Chinese, Japanese and Korean writing and emoji cannot be drawn (named and refused, or printed as ? on request).
+All tools: text is drawn with the PDF fonts, not the document's own. Since 2026-12-13 the text writer (`shared/typeset`) draws Arabic, Urdu, Persian, Hebrew, Hindi, Chinese, Japanese, Korean, symbols and one-colour emoji with HarfBuzz shaping, Unicode bidi ordering and fonts cut down to the characters used; other writing (Thai, Bengali, Tamil) is named and refused or printed as ? on request. See `docs/audits/production-readiness-2026-12-13.md` for test results and limits.
 
 - Word to PDF: no charts, shapes, text boxes in place, columns, pictures inside tables; first section's page settings throughout; page ends differ from Word.
 - PowerPoint to PDF: no charts, SmartArt, shapes other than rectangles, ellipses and lines, effects, picture cropping; colour blends as one colour; turned items upright; rounded corners square; only PowerPoint's default table look is rebuilt; line breaks can differ.

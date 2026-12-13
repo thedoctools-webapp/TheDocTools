@@ -1,3 +1,4 @@
+import { FONT_COVERAGE_HINT } from "../shared/pdfFonts";
 import { Table } from "lucide-react";
 import ToolShell from "../shell/ToolShell";
 import { ConversionNotice } from "../shared/ConversionNotice";
@@ -29,7 +30,7 @@ const ExcelToPdfTool = () => (
         <CheckOption label="Print each sheet's name above it" checked={o.names} onChange={(names) => set({ ...o, names })} />
         <CheckOption label="Draw a light line around every cell" checked={o.grid} onChange={(grid) => set({ ...o, grid })} />
         <ChoiceRow label="Characters the font lacks" value={o.missing} choices={[["refuse", "Stop and name them"], ["mark", "Print a ? in their place"]]} onChange={(missing) => set({ ...o, missing })} />
-        <p className="text-sm text-muted-foreground">The PDF fonts hold Latin, Greek and Cyrillic letters, numbers and common symbols. Arabic, Hebrew, Indian, Chinese, Japanese and Korean writing and emoji cannot be drawn.</p>
+        <p className="text-sm text-muted-foreground">{FONT_COVERAGE_HINT} Arabic and Hebrew paragraphs are set from the right. A font is fetched from this site when a file needs it.</p>
       </div>
     )}
   />

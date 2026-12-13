@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { allTools } from "@/lib/toolCategories";
 import { logger as appLogger } from "@/lib/logger";
+import { safeError } from "../shared/safeLog";
 import type { EngineContext, EngineResult, EngineSuccess, FileInput, ToolConfig, ToolReport } from "../types";
 
 type Stage = "input" | "processing" | "done" | "error";
@@ -148,9 +149,11 @@ export default function ToolShell<O>({
         Promise.all(files.map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) }))),
       ]);
       const logger = {
-        info: (m: string, d?: unknown) => { appLogger.info(m, { data: d }); },
-        warn: (m: string, d?: unknown) => { appLogger.warn(m, { data: d }); },
-        error: (m: string, d?: unknown) => { appLogger.error(m, d); },
+        // Reports are stored on the backend, so only the fixed message and the place in the code go out: never a
+        // file name, the error's own words or other data from the engine.
+        info: (m: string) => { appLogger.info(m); },
+        warn: (m: string, d?: unknown) => { const e = safeError(d); appLogger.warn(m, e ? { stack: e.stack } : undefined); },
+        error: (m: string, d?: unknown) => { appLogger.error(m, safeError(d)); },
       };
       const perFile = config.input.batch === true;
       let res: EngineResult;

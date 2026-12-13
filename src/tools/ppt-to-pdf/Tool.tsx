@@ -1,3 +1,4 @@
+import { FONT_COVERAGE_HINT } from "../shared/pdfFonts";
 import { Presentation } from "lucide-react";
 import ToolShell from "../shell/ToolShell";
 import { ConversionNotice } from "../shared/ConversionNotice";
@@ -23,7 +24,7 @@ const PptToPdfTool = () => (
       <div className="space-y-4">
         <CheckOption label="Also print hidden slides" checked={o.hidden} onChange={(hidden) => set({ ...o, hidden })} />
         <ChoiceRow label="Characters the font lacks" value={o.missing} choices={[["refuse", "Stop and name them"], ["mark", "Print a ? in their place"]]} onChange={(missing) => set({ ...o, missing })} />
-        <p className="text-sm text-muted-foreground">The PDF fonts hold Latin, Greek and Cyrillic letters, numbers and common symbols. Arabic, Hebrew, Indian, Chinese, Japanese and Korean writing and emoji cannot be drawn.</p>
+        <p className="text-sm text-muted-foreground">{FONT_COVERAGE_HINT} Arabic and Hebrew paragraphs are set from the right. A font is fetched from this site when a file needs it.</p>
       </div>
     )}
   />

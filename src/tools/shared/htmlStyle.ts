@@ -4,7 +4,7 @@
 import { parseColor, toHex } from "./colorMath";
 import { scanCss } from "./cssScan";
 
-export interface Css { hide?: boolean; color?: string; background?: string; bold?: boolean; italic?: boolean; align?: "left" | "center" | "right"; /** Text size as a multiple of the body size, or of the parent when `relative`. */ size?: number; relative?: boolean; border?: boolean }
+export interface Css { hide?: boolean; color?: string; background?: string; bold?: boolean; italic?: boolean; align?: "left" | "center" | "right"; /** `direction: rtl` or `ltr`. */ rtl?: boolean; /** Text size as a multiple of the body size, or of the parent when `relative`. */ size?: number; relative?: boolean; border?: boolean }
 interface Compound { tag?: string; id?: string; classes: string[]; /** This element must be the direct parent of the next one. */ parent: boolean }
 export interface Rule { chain: Compound[]; weight: number; css: Css }
 export interface Node { name: string; id: string; classes: string[] }
@@ -36,6 +36,7 @@ export function readDeclarations(text: string): Css {
     else if (prop === "font-weight") css.bold = value === "bold" || value === "bolder" || Number(value) >= 600;
     else if (prop === "font-style") css.italic = value === "italic" || value.startsWith("oblique");
     else if (prop === "text-align") css.align = value === "center" ? "center" : value === "right" || value === "end" ? "right" : "left";
+    else if (prop === "direction") { if (value === "rtl" || value === "ltr") css.rtl = value === "rtl"; }
     else if (prop === "font-size") {
       const m = /^(\d*\.?\d+)(px|pt|em|rem|%)$/.exec(value);
       if (m) { const n = Number(m[1]); css.size = m[2] === "px" ? n / 16 : m[2] === "pt" ? n / 12 : m[2] === "%" ? n / 100 : n; css.relative = m[2] === "em" || m[2] === "%"; }

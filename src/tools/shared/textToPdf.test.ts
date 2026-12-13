@@ -107,10 +107,10 @@ describe("HTML to PDF", () => {
     const sheet = { ...DEFAULT_SHEET, links: true };
     const wide = good(await htmlToPdf([{ name: "a.html", bytes: enc("<p>Za\u017c\u00f3\u0142\u0107 <b>\u039a\u03b1\u03bb\u03b7\u03bc\u03ad\u03c1\u03b1</b> \u041f\u0440\u0438\u0432\u0435\u0442</p>") }], sheet, ctx(), fontFromDisk));
     expect(await pdfLines(wide.data)).toEqual([["Za\u017c\u00f3\u0142\u0107 \u039a\u03b1\u03bb\u03b7\u03bc\u03ad\u03c1\u03b1 \u041f\u0440\u0438\u0432\u0435\u0442"]]);
-    const bytes = enc("<p>Caf\u00e9 \u4f60\u597d \u{1F642} ok\u200b</p>");
+    const bytes = enc("<p>Caf\u00e9 \u0e44\u0e17 \u0e01 ok\u200b</p>");
     const refused = fail(await htmlToPdf([{ name: "a.html", bytes }], sheet, ctx(), fontFromDisk));
     expect(refused.code).toBe("invalid_input");
-    expect(refused.message).toContain('"\u4f60"');
+    expect(refused.message).toContain('"\u0e44"');
     const marked = good(await htmlToPdf([{ name: "a.html", bytes }], { ...sheet, missing: "mark" }, ctx(), fontFromDisk));
     expect(await pdfLines(marked.data)).toEqual([["Caf\u00e9 ?? ? ok"]]);
     expect(marked.stats.note).toContain("3 characters the fonts lack printed as ?");

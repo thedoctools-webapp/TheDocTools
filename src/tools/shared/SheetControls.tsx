@@ -1,5 +1,6 @@
 // Settings shared by the tools that write text onto PDF pages: paper, margins, text size and what to do with
 // characters the fonts cannot draw.
+import { FONT_COVERAGE_HINT } from "./pdfFonts";
 import { ChoiceRow, NumberField } from "./TextOptionControls";
 import type { SheetOptions } from "./textPdf";
 
@@ -14,7 +15,7 @@ export function SheetControls<O extends SheetOptions>({ o, set, id, documentPape
         : <ChoiceRow label="Margins" value={o.margin} choices={[["narrow", "Narrow"], ["normal", "Normal"], ["wide", "Wide"]]} onChange={(margin) => set({ ...o, margin })} />}
       <NumberField id={`${id}-size`} label="Text size in points (8 to 16)" value={o.size} min={8} max={16} onChange={(size) => set({ ...o, size })} />
       <ChoiceRow label="Characters the font lacks" value={o.missing} choices={[["refuse", "Stop and name them"], ["mark", "Print a ? in their place"]]} onChange={(missing) => set({ ...o, missing })} />
-      <p className="text-sm text-muted-foreground">The PDF fonts hold Latin, Greek and Cyrillic letters, numbers and common symbols. Arabic, Hebrew, Indian, Chinese, Japanese and Korean writing and emoji cannot be drawn.</p>
+      <p className="text-sm text-muted-foreground">{FONT_COVERAGE_HINT} Arabic and Hebrew paragraphs are set from the right. A font is fetched from this site when a file needs it.</p>
     </>
   );
 }
