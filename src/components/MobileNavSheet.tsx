@@ -1,3 +1,4 @@
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
 import { Link, useNavigate } from "react-router-dom";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -24,7 +25,7 @@ import BrandMark from "@/components/BrandMark";
 
 const PRIMARY_LINKS = [
   { label: "All Tools", href: "/tools" },
-  { label: "Pricing", href: "/pricing" },
+  ...(PAID_PLANS_VISIBLE ? [{ label: "Pricing", href: "/pricing" }] : []),
   { label: "Docs", href: "/docs" },
   { label: "Blog", href: "/blog" },
   { label: "Changelog", href: "/changelog" },

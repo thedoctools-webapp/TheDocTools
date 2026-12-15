@@ -1,3 +1,4 @@
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
 import { useCallback, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, Star, Wrench, X } from "lucide-react";
@@ -482,13 +483,15 @@ const AllTools = () => {
             </div>
           </div>
 
-          <div className="mb-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+          <div className={PAID_PLANS_VISIBLE ? "mb-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-3" : "mb-10"}>
             <div className="lg:col-span-1">
               <ToolRecommender query={query} onPick={(v) => setQuery(v)} />
             </div>
-            <div className="lg:col-span-2">
-              <TeamCostCalculator />
-            </div>
+            {PAID_PLANS_VISIBLE && (
+              <div className="lg:col-span-2">
+                <TeamCostCalculator />
+              </div>
+            )}
           </div>
 
           {matchCount === 0 ? (

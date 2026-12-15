@@ -34,7 +34,7 @@
 - [x] Home page content, top spacing and category links checked on phone, tablet and desktop; no horizontal overflow observed in both themes.
 - [x] Run the reproducible six-configuration, all-tool responsive audit (`bun scripts/audit-tools-responsive.mjs`) and fix confirmed shared layout findings.
 - [ ] Replace the heuristic mobile functional audit's 101 `no-result` classifications with tool-specific interaction coverage; these are not confirmed tool failures.
-- [ ] Reconcile the source catalog (355 hrefs) with the published database catalog (354 rows) and the 27 database-only slugs before changing published visibility.
+- [x] Catalogue reconciled (2026-12-15): Image Upscaler added, 7 names aligned; 355 published entries match the app one by one, 27 archived untouched.
 - [x] Migrate JSON Flatten, JSON Key Extractor, JSON to Query String, YAML to JSON, YAML Validator, and XML Minifier (2026-12-08); YAML to JSON now handles nested maps and lists, XML Minifier keeps text, CDATA and attribute values intact. Engine tests and desktop/mobile download checks pass 6/6.
 - [x] Rebuild the seven CSV tools (CSV to XML, Formatter, TSV converter, Column Filter, Column Sorter, Duplicate Remover, Row Counter) on a shared quote-aware parser (2026-12-08); Column Filter and Sorter now let the user choose columns. XML to CSV now quotes cells. Tests and desktop/mobile download checks pass 7/7; the XML to CSV edit was type-checked only.
 - [x] Rebuild XML Formatter, XML to JSON, .env to JSON, CSS Minifier and SQL Minifier on string-aware readers (2026-12-08): text, CDATA, comments, quoted values and url() are copied exactly; SQL Minifier has a Standard/MySQL choice. 27 engine tests and desktop/phone download checks pass 5/5.
@@ -294,3 +294,5 @@
 
 - [x] Stage 2C (2026-12-15): notification dispatch moved to a managed 5-minute schedule and is accepted (12 of 15 runs answered 200, 3 exceeded the 5-second wait, 0 refused); outbox fan-out runs every 5 minutes. Old notification task paused, not deleted.
 - [ ] Needs owner approval: repair the refused `execution-rollout-guard-5m` credential; delete the paused old notification task; delete scheduled-task history older than 7 days.
+- [x] Stage 2D (2026-12-15): Open-source Licences page at /licences with LGPL notice; paid-plan pages and links hidden behind one switch; checked on desktop and phone as a visitor.
+- [ ] Needs owner decision: AI Summarize stops at zero AI credits (a usage cap); three admin screens count archived tools; publish.

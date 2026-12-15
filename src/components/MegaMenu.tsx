@@ -1,3 +1,4 @@
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
 import { Link, useLocation } from "react-router-dom";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -391,9 +392,11 @@ const MegaMenu = () => {
                   100% browser-based · No uploads
                 </span>
                 <div className="flex items-center gap-3">
-                  <Link to="/pricing" onClick={() => setOpen(false)} className="hover:text-foreground">
-                    Pricing
-                  </Link>
+                  {PAID_PLANS_VISIBLE && (
+                    <Link to="/pricing" onClick={() => setOpen(false)} className="hover:text-foreground">
+                      Pricing
+                    </Link>
+                  )}
                   <Link to="/docs" onClick={() => setOpen(false)} className="hover:text-foreground">
                     Docs
                   </Link>

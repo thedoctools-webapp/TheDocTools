@@ -1,6 +1,7 @@
 // Phase 2 - Utility bar. Renders above the main header on md+ with trust
 // signals (SOC 2 / GDPR), status link, and a dismissible close button
 // persisted via localStorage so returning visitors don't re-see it.
+import { ENTERPRISE_CONTACT_PATH } from "@/lib/paidPlans";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, X, Activity } from "lucide-react";
@@ -50,7 +51,7 @@ const UtilityBar = () => {
         </div>
         <div className="flex items-center gap-3">
           <Link to="/trust" className="hover:text-foreground transition-colors">Trust</Link>
-          <Link to="/pricing/enterprise" className="hidden lg:inline hover:text-foreground transition-colors">
+          <Link to={ENTERPRISE_CONTACT_PATH} className="hidden lg:inline hover:text-foreground transition-colors">
             Enterprise
           </Link>
           <button

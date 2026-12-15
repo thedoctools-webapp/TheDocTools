@@ -1,5 +1,6 @@
 // Phase 2/4/5/7 | Role-aware Overview. The KPI set is chosen from the viewer's
 // permissions, so one page serves every role and is never blank.
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -133,7 +134,7 @@ const Overview = () => {
             <KpiCard label="Tools available" value={stats?.tools ?? "-"} icon={Wrench} />
             <KpiCard label="Your favourites" value={favs?.length ?? 0} icon={Star} />
             <KpiCard label="Saved sessions" value={stats?.sessions ?? 0} icon={Layers} />
-            <KpiCard label="Plan" value={can("canvas.save") ? "Pro" : "Free"} icon={CreditCard} />
+            {PAID_PLANS_VISIBLE && <KpiCard label="Plan" value={can("canvas.save") ? "Pro" : "Free"} icon={CreditCard} />}
           </>
         )}
       </div>
@@ -197,7 +198,7 @@ const Overview = () => {
               <Button asChild size="sm">
                 <Link to="/tools">Browse tools</Link>
               </Button>
-              {!can("canvas.save") && (
+              {PAID_PLANS_VISIBLE && !can("canvas.save") && (
                 <Button asChild size="sm" variant="outline">
                   <Link to="/dashboard/plans">Upgrade to Pro</Link>
                 </Button>

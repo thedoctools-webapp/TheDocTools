@@ -1,3 +1,4 @@
+import { ENTERPRISE_CONTACT_PATH } from "@/lib/paidPlans";
 import { Link } from "react-router-dom";
 import { FileText, Mail, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
@@ -81,7 +82,7 @@ export default function Dpa() {
           <ShieldCheck className="text-primary size-5" />
           <p className="text-sm">Need enterprise legal review, SSO, or an audit letter?</p>
           <Button asChild size="sm" className="ml-auto">
-            <Link to="/pricing/enterprise">
+            <Link to={ENTERPRISE_CONTACT_PATH}>
               <Mail className="mr-2 size-4" /> Request enterprise quote
             </Link>
           </Button>

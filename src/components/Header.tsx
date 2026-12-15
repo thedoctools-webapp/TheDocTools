@@ -1,3 +1,4 @@
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
 import { LogOut, User, LayoutDashboard, Shield, Search, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useNavigate, useLocation } from "react-router-dom";
@@ -24,7 +25,7 @@ import BrandMark from "./BrandMark";
 const NAV_LINKS: { label: string; to: string; match?: (p: string) => boolean }[] = [
   { label: "All Tools", to: "/tools", match: (p) => p === "/tools" || p.startsWith("/tools/") },
   { label: "Canvas", to: "/workspace", match: (p) => p.startsWith("/workspace") },
-  { label: "Pricing", to: "/pricing" },
+  ...(PAID_PLANS_VISIBLE ? [{ label: "Pricing", to: "/pricing" }] : []),
   { label: "Docs", to: "/docs", match: (p) => p.startsWith("/docs") },
   { label: "Blog", to: "/blog", match: (p) => p.startsWith("/blog") },
 ];

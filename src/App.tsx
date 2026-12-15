@@ -1,3 +1,4 @@
+import PaidPlansOnly from "@/components/billing/PaidPlansOnly";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -287,6 +288,7 @@ const Help = lazy(() => import("./pages/marketing/Help"));
 const Careers = lazy(() => import("./pages/marketing/Careers"));
 const Privacy = lazy(() => import("./pages/marketing/Privacy"));
 const Terms = lazy(() => import("./pages/marketing/Terms"));
+const Licences = lazy(() => import("./pages/marketing/Licences"));
 const Cookies = lazy(() => import("./pages/marketing/Cookies"));
 const Gdpr = lazy(() => import("./pages/marketing/Gdpr"));
 const Security = lazy(() => import("./pages/marketing/Security"));
@@ -442,10 +444,10 @@ const App = () => (
               <Route path="/settings/oauth-events" element={<ProtectedRoute><OAuthEvents /></ProtectedRoute>} />
               <Route path="/device" element={<OAuthDevice />} />
               <Route path="/admin/oauth-signing-keys" element={<ProtectedRoute><AdminOAuthSigningKeys /></ProtectedRoute>} />
-              <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
-              <Route path="/settings/portal" element={<ProtectedRoute><CustomerPortal /></ProtectedRoute>} />
+              <Route path="/checkout" element={<PaidPlansOnly><ProtectedRoute><Checkout /></ProtectedRoute></PaidPlansOnly>} />
+              <Route path="/settings/portal" element={<PaidPlansOnly><ProtectedRoute><CustomerPortal /></ProtectedRoute></PaidPlansOnly>} />
               <Route path="/docs" element={<Docs />} />
-              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/pricing" element={<PaidPlansOnly><Pricing /></PaidPlansOnly>} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/community" element={<Community />} />
@@ -467,6 +469,7 @@ const App = () => (
               <Route path="/careers" element={<Careers />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
+              <Route path="/licences" element={<Licences />} />
               <Route path="/cookies" element={<Cookies />} />
               <Route path="/gdpr" element={<Gdpr />} />
               <Route path="/security" element={<Security />} />
@@ -502,8 +505,8 @@ const App = () => (
 
               <Route path="/admin/content-health" element={<AdminRoute><ContentHealth /></AdminRoute>} />
               <Route path="/admin/performance" element={<AdminRoute><AdminPerformance /></AdminRoute>} />
-              <Route path="/credits" element={<Credits />} />
-              <Route path="/billing" element={<ProtectedRoute><Billing /></ProtectedRoute>} />
+              <Route path="/credits" element={<PaidPlansOnly><Credits /></PaidPlansOnly>} />
+              <Route path="/billing" element={<PaidPlansOnly><ProtectedRoute><Billing /></ProtectedRoute></PaidPlansOnly>} />
               <Route path="/settings/notifications" element={<ProtectedRoute><NotificationSettings /></ProtectedRoute>} />
               <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
               <Route path="/assistant" element={<Assistant />} />
@@ -518,7 +521,7 @@ const App = () => (
               <Route path="/my/api-keys" element={<ProtectedRoute><ApiKeys /></ProtectedRoute>} />
               <Route path="/settings/api-keys" element={<ProtectedRoute><ApiKeys /></ProtectedRoute>} />
               <Route path="/settings/ai-usage" element={<ProtectedRoute><AiUsage /></ProtectedRoute>} />
-              <Route path="/my/workspace-billing" element={<ProtectedRoute><WorkspaceBilling /></ProtectedRoute>} />
+              <Route path="/my/workspace-billing" element={<PaidPlansOnly><ProtectedRoute><WorkspaceBilling /></ProtectedRoute></PaidPlansOnly>} />
               <Route path="/my/listings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
               <Route path="/my/earnings" element={<ProtectedRoute><DeveloperEarnings /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
@@ -531,7 +534,7 @@ const App = () => (
               <Route path="/webhooks" element={<WebhookPlatform />} />
               <Route path="/admin/dlq" element={<AdminRoute><AdminDlq /></AdminRoute>} />
               <Route path="/admin/notifications" element={<AdminRoute><AdminNotifications /></AdminRoute>} />
-              <Route path="/pricing/enterprise" element={<EnterpriseQuote />} />
+              <Route path="/pricing/enterprise" element={<PaidPlansOnly><EnterpriseQuote /></PaidPlansOnly>} />
               <Route path="/admin/quotes" element={<AdminRoute><QuotesAdmin /></AdminRoute>} />
               <Route path="/admin/payouts" element={<AdminRoute><PayoutsAdmin /></AdminRoute>} />
               <Route path="/admin/categories" element={<AdminRoute><CategoriesAdmin /></AdminRoute>} />
@@ -567,7 +570,7 @@ const App = () => (
                 <Route index element={<DashOverview />} />
                 <Route path="favorites" element={<DashFavorites />} />
                 <Route path="recent" element={<DashRecent />} />
-                <Route path="plans" element={<DashPlans />} />
+                <Route path="plans" element={<PaidPlansOnly><DashPlans /></PaidPlansOnly>} />
                 <Route path="account" element={<DashAccount />} />
                 <Route path="canvas" element={<RequirePermission slug="canvas.save"><DashCanvas /></RequirePermission>} />
                 <Route path="team" element={<RequirePermission slug="team.manage"><TeamPage /></RequirePermission>} />

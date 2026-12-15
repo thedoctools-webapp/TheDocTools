@@ -41,7 +41,6 @@ const marketing: Entry[] = [
   { path: "/tools", changefreq: "weekly", priority: "0.9" },
   { path: "/workflows", changefreq: "weekly", priority: "0.8" },
   { path: "/workspace", changefreq: "weekly", priority: "0.7" },
-  { path: "/pricing", changefreq: "monthly", priority: "0.7" },
   { path: "/docs", changefreq: "weekly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.7" },
   ...["reduce-pdf-file-size", "merge-pdf-files-guide", "pdf-to-word-guide", "ocr-explained", "compress-images-for-web"]
@@ -54,6 +53,7 @@ const marketing: Entry[] = [
   { path: "/help", changefreq: "monthly", priority: "0.6" },
   { path: "/privacy", changefreq: "yearly", priority: "0.4" },
   { path: "/terms", changefreq: "yearly", priority: "0.4" },
+  { path: "/licences", changefreq: "monthly", priority: "0.3" },
   { path: "/cookies", changefreq: "yearly", priority: "0.3" },
   { path: "/gdpr", changefreq: "yearly", priority: "0.3" },
   { path: "/security", changefreq: "yearly", priority: "0.4" },

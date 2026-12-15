@@ -1,4 +1,5 @@
 // AI credits balance + low-balance upgrade CTA for tool pages.
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
 import { Link } from "react-router-dom";
 import { Sparkles, Zap } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -55,15 +56,17 @@ export default function AiCreditsBanner({ compact = false }: Props) {
       <AlertDescription className="flex items-center justify-between gap-3">
         <span className="text-sm">
           {empty
-            ? "Upgrade or top up to keep using AI-powered tools."
-            : "Top up now to avoid interruptions."}
+            ? PAID_PLANS_VISIBLE ? "Upgrade or top up to keep using AI-powered tools." : "AI-powered tools are paused for this account."
+            : PAID_PLANS_VISIBLE ? "Top up now to avoid interruptions." : "AI-powered tools pause when this reaches zero."}
         </span>
-        <Button asChild size="sm">
-          <Link to="/pricing">
-            <Sparkles className="mr-2 h-4 w-4" />
-            Upgrade
-          </Link>
-        </Button>
+        {PAID_PLANS_VISIBLE && (
+          <Button asChild size="sm">
+            <Link to="/pricing">
+              <Sparkles className="mr-2 h-4 w-4" />
+              Upgrade
+            </Link>
+          </Button>
+        )}
       </AlertDescription>
     </Alert>
   );

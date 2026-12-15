@@ -1,6 +1,7 @@
 // Steel footer: brand + privacy promise, three focused link columns, a compact
 // bottom bar. Placeholder links (careers, press, generic socials, dead language
 // switch) removed; tool links deep-link into the real /tools catalogue.
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ChevronDown, ArrowUpRight, Mail } from "lucide-react";
@@ -23,7 +24,7 @@ const columns = [
   {
     heading: "Product",
     links: [
-      { label: "Pricing", href: "/pricing" },
+      ...(PAID_PLANS_VISIBLE ? [{ label: "Pricing", href: "/pricing" }] : []),
       { label: "Changelog", href: "/changelog" },
       { label: "Roadmap", href: "/roadmap" },
       { label: "Docs and API", href: "/docs" },
@@ -126,6 +127,7 @@ const Footer = () => {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/privacy" className="py-2 hover:text-foreground">Privacy</Link>
             <Link to="/terms" className="py-2 hover:text-foreground">Terms</Link>
+            <Link to="/licences" className="py-2 hover:text-foreground">Open-source licences</Link>
             <Link to="/cookies" className="py-2 hover:text-foreground">Cookies</Link>
             <a href="mailto:hello@doctools.app" className="inline-flex items-center gap-1.5 py-2 hover:text-foreground">
               <Mail className="h-3.5 w-3.5" /> hello@doctools.app

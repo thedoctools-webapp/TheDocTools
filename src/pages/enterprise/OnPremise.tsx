@@ -1,4 +1,5 @@
 // D+365 | On-premise / private-cloud tier marketing page.
+import { ENTERPRISE_CONTACT_PATH } from "@/lib/paidPlans";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Shield, Server, Lock, Building2, Check, ArrowRight } from "lucide-react";
@@ -63,7 +64,7 @@ export default function OnPremise() {
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Button asChild size="lg">
-              <Link to="/pricing/enterprise">Request a quote <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              <Link to={ENTERPRISE_CONTACT_PATH}>Request a quote <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <Link to="/trust">Security & trust</Link>
@@ -109,7 +110,7 @@ export default function OnPremise() {
             Tell us about your environment. We reply within one business day with pricing and a rollout plan.
           </p>
           <Button asChild>
-            <Link to="/pricing/enterprise">Get a quote</Link>
+            <Link to={ENTERPRISE_CONTACT_PATH}>Get a quote</Link>
           </Button>
         </div>
       </main>

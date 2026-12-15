@@ -1,4 +1,5 @@
 // Team & workspace settings hub. Tabs for Members, Teams, and SSO.
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Users, Building2, Shield, Trash2, Plus, UserPlus, Sparkles } from "lucide-react";
@@ -109,8 +110,8 @@ function TeamSettingsInner() {
               <Sparkles className="h-4 w-4" />
               <AlertTitle>Seat cap reached</AlertTitle>
               <AlertDescription className="flex items-center justify-between gap-3">
-                <span>Your plan includes {seatLimit} seats. Upgrade to add more teammates.</span>
-                <Button asChild size="sm"><Link to="/pricing">Upgrade</Link></Button>
+                <span>{PAID_PLANS_VISIBLE ? `Your plan includes ${seatLimit} seats. Upgrade to add more teammates.` : `This team has reached its limit of ${seatLimit} seats.`}</span>
+                {PAID_PLANS_VISIBLE && <Button asChild size="sm"><Link to="/pricing">Upgrade</Link></Button>}
               </AlertDescription>
             </Alert>
           )}
@@ -243,10 +244,10 @@ function TeamSettingsInner() {
                   {!entitlements.sso ? (
                     <Alert>
                       <Shield className="h-4 w-4" />
-                      <AlertTitle>Upgrade to enable SSO</AlertTitle>
+                      <AlertTitle>{PAID_PLANS_VISIBLE ? "Upgrade to enable SSO" : "SSO is not available"}</AlertTitle>
                       <AlertDescription className="flex items-center justify-between gap-3">
-                        <span>SAML SSO is included on the Business plan and above.</span>
-                        <Button asChild size="sm"><Link to="/pricing">Upgrade</Link></Button>
+                        <span>{PAID_PLANS_VISIBLE ? "SAML SSO is included on the Business plan and above." : "SAML SSO is not switched on for this team."}</span>
+                        {PAID_PLANS_VISIBLE && <Button asChild size="sm"><Link to="/pricing">Upgrade</Link></Button>}
                       </AlertDescription>
                     </Alert>
                   ) : (

@@ -2,6 +2,7 @@
 // Every destination declares the permission key it needs. The shared shell
 // renders only what the signed-in user is allowed to reach, so a role change
 // reshapes the sidebar without touching component code.
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
 import {
   BarChart3,
   Building2,
@@ -52,7 +53,7 @@ export const dashboardNav: NavSection[] = [
       { title: "Favourites", url: "/dashboard/favorites", icon: Star, permission: null },
       { title: "Recently used", url: "/dashboard/recent", icon: ListOrdered, permission: null },
       { title: "Canvas sessions", url: "/dashboard/canvas", icon: Layers, permission: "canvas.save" },
-      { title: "Plans", url: "/dashboard/plans", icon: CreditCard, permission: null },
+      ...(PAID_PLANS_VISIBLE ? [{ title: "Plans", url: "/dashboard/plans", icon: CreditCard, permission: null }] : []),
       { title: "Account", url: "/dashboard/account", icon: Settings, permission: null },
       { title: "Team seats", url: "/dashboard/team", icon: Users, permission: "team.manage" },
     ],

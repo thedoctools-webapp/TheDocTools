@@ -252,6 +252,7 @@ export const seoConfig: Record<string, SEOMeta> = {
   
   "/help": { title: "Help Center | DocTools", description: "Answers to common questions about DocTools tools, accounts, privacy and troubleshooting." },
   "/privacy": { title: "Privacy Policy | DocTools", description: "How DocTools handles your data. All file processing happens in your browser; files never leave your device." },
+  "/licences": { title: "Open-source Licences | DocTools", description: "The open-source libraries DocTools ships, with each version, licence, licence text and source link." },
   "/terms": { title: "Terms of Service | DocTools", description: "The terms that govern your use of DocTools and the 350+ free browser-based utilities." },
 };
 

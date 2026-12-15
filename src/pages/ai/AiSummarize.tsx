@@ -78,7 +78,7 @@ const AiSummarize = () => {
       return;
     }
     if (!hasCredits) {
-      toast.error("You're out of AI credits. Upgrade or top up to continue.");
+      toast.error("You're out of AI credits.");
       return;
     }
 
