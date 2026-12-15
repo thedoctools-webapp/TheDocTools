@@ -270,3 +270,11 @@
 - [ ] Waiting for owner approval: HEIC reader (libheif-js, LGPL-3.0) keep with a licence notice, Safari-only, or remove; scheduled-task history clean-up (permanent, tasks unaffected). Do neither without approval.
 - [ ] Scheduled-task reader fails with "database unavailable" while the backend reports healthy (2026-12-15); re-read the live list before any clean-up.
 - [ ] 46 tools have unit tests but no saved-result browser check (listed in the final QA report); deep security scan of 10 December is incomplete with 27 open items and needs a fresh run.
+
+## Phase 2 production hardening (2026-12-15)
+- [x] Stage 1 audit written: `docs/audits/phase2-stage1-2026-12-15.md` (security recheck of 27 findings, Super Admin status, database and scheduled tasks, catalogue, licences). Nothing changed or deleted.
+- [ ] Deep security scan started 09:38 UTC; fold its result into the Stage 1 report when it ends.
+- [ ] Waiting for owner approval (A-F in the report): security fixes, task-history deletion, schedule credential repair, catalogue row for Image Upscaler and 7 names, hiding pricing/checkout/credit pages, second admin's two-factor.
+- [ ] Stage 2 (after approval): fix 3 serious findings first; restrict granting super_admin; Open-source Licences page with LGPL notice and footer link; HEVC patent note.
+- [ ] Stage 3: saved-result checks for the 46 remaining tools, nine rebuilt tools, Safari/Edge/real devices (not available in this environment), performance review.
+- [ ] Stage 4-5: final report; publish only after explicit approval, then check the live site.
