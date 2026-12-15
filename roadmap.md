@@ -291,3 +291,6 @@
 - [ ] Stage 2F licences: Open-source Licences page from the installed packages, LGPL-3.0 notice and footer link for libheif-js, HEVC patent note.
 - [ ] Stage 2G regression: full tests, typecheck, build, all 355 tool pages, three sizes, both themes, signed-out access, catalogue and sitemap counts, no server-side file processing.
 - [ ] Stage 2H: final deliverables 1-8 and a deployment plan; publish only after approval.
+
+- [x] Stage 2C (2026-12-15): notification dispatch moved to a managed 5-minute schedule and is accepted (12 of 15 runs answered 200, 3 exceeded the 5-second wait, 0 refused); outbox fan-out runs every 5 minutes. Old notification task paused, not deleted.
+- [ ] Needs owner approval: repair the refused `execution-rollout-guard-5m` credential; delete the paused old notification task; delete scheduled-task history older than 7 days.
