@@ -10,7 +10,7 @@ const SeoOverview = () => {
     queryKey: ["seo-overview"],
     queryFn: async () => {
       const [{ count: toolCount }, content] = await Promise.all([
-        supabase.from("tools").select("*", { count: "exact", head: true }).is("deleted_at", null),
+        supabase.from("tools").select("*", { count: "exact", head: true }).is("deleted_at", null).eq("status", "published"),
         supabase.from("tool_content").select("tool_id, seo_title, seo_meta"),
       ]);
       const rows = content.data ?? [];

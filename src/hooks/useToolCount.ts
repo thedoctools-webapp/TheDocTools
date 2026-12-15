@@ -11,7 +11,8 @@ export function useToolCount(fallback = 0) {
       const { count, error } = await supabase
         .from("tools")
         .select("*", { count: "exact", head: true })
-        .is("deleted_at", null);
+        .is("deleted_at", null)
+        .eq("status", "published");
       if (error) return fallback;
       return count ?? fallback;
     },

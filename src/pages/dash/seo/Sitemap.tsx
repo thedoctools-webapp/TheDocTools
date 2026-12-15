@@ -12,7 +12,7 @@ const Sitemap = () => {
     queryKey: ["sitemap-manager"],
     queryFn: async () => {
       const [tools, posts, overrides] = await Promise.all([
-        supabase.from("tools").select("slug").is("deleted_at", null).order("slug").limit(500),
+        supabase.from("tools").select("slug").is("deleted_at", null).eq("status", "published").order("slug").limit(500),
         supabase.from("blog_posts").select("slug").eq("status", "published").limit(200),
         supabase.from("sitemap_overrides").select("path, is_excluded"),
       ]);
