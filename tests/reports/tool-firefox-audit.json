@@ -1,0 +1,13 @@
+{
+ "desktop": {
+  "total": 355,
+  "clean": 355,
+  "issues": []
+ },
+ "phone": {
+  "total": 355,
+  "clean": 355,
+  "issues": []
+ },
+ "firefox": "161.0.1"
+}

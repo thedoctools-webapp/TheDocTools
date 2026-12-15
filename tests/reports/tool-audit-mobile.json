@@ -1,29 +1,21 @@
 {
-  "generatedAt": "2026-09-22T21:02:38.208Z",
+  "generatedAt": "2026-12-15T08:44:37.414Z",
   "viewport": "mobile",
-  "total": 381,
+  "theme": "light",
+  "total": 355,
   "byStatus": {
-    "ok": 379,
-    "ok-preset": 2
+    "no-result": 167,
+    "ok": 187,
+    "no-input": 1
   },
   "results": [
-    {
-      "slug": "acronym-generator",
-      "title": "Acronym Generator",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
     {
       "slug": "add-arrows-pdf",
       "title": "Add Arrows",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -32,8 +24,8 @@
       "title": "Add Background",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -42,8 +34,8 @@
       "title": "Add Header/Footer",
       "category": "Advanced PDF",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -52,8 +44,8 @@
       "title": "Add Image to PDF",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -62,8 +54,8 @@
       "title": "Add Page Numbers",
       "category": "Edit PDF",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -72,8 +64,8 @@
       "title": "Add PDF Permissions",
       "category": "PDF Security",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -82,8 +74,8 @@
       "title": "Add Shapes",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -102,8 +94,8 @@
       "title": "Add Watermark",
       "category": "Edit PDF",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -113,7 +105,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -123,7 +115,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -132,28 +124,18 @@
       "title": "Age Calculator",
       "category": "Calculators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "input"
-    },
-    {
-      "slug": "anagram-generator",
-      "title": "Anagram Generator",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
-      "errors": [],
-      "fed": "input"
+      "fed": "button"
     },
     {
       "slug": "annotate-pdf",
       "title": "Annotate PDF",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -162,20 +144,10 @@
       "title": "Area Converter",
       "category": "Converters",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "number"
-    },
-    {
-      "slug": "ascii-table-generator",
-      "title": "ASCII Table Generator",
-      "category": "Advanced Developer",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "average-calculator",
@@ -183,17 +155,17 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "barcode-generator",
       "title": "Barcode Generator",
       "category": "Generators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -203,7 +175,7 @@
       "category": "Advanced Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -213,7 +185,7 @@
       "category": "Advanced Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -223,7 +195,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -233,7 +205,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -242,8 +214,8 @@
       "title": "Batch PDF Converter",
       "category": "PDF Batch",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -252,8 +224,8 @@
       "title": "Batch PDF Renamer",
       "category": "PDF Batch",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -262,8 +234,8 @@
       "title": "Bezier Easing Visualizer",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "number"
     },
@@ -273,7 +245,7 @@
       "category": "Advanced Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -283,7 +255,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -293,7 +265,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -302,18 +274,18 @@
       "title": "BMP to PNG",
       "category": "Image Conversion",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
     {
       "slug": "border-radius-generator",
       "title": "Border Radius Generator",
-      "category": "Misc Utilities",
+      "category": "CSS Generators",
       "kind": "image",
       "status": "ok",
-      "detail": "download+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -322,8 +294,8 @@
       "title": "Break-even Calculator",
       "category": "Advanced Calculators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "number"
     },
@@ -332,8 +304,8 @@
       "title": "Bulk PDF Compression",
       "category": "PDF Batch",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -343,7 +315,7 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -353,7 +325,7 @@
       "category": "Text Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -363,7 +335,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -373,7 +345,7 @@
       "category": "Security Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -382,8 +354,8 @@
       "title": "Clean PDF",
       "category": "Optimize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -393,17 +365,17 @@
       "category": "CSS Playground",
       "kind": "text",
       "status": "ok",
-      "detail": "download+output",
+      "detail": "copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "color-blindness-simulator",
       "title": "Color Blindness Simulator",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -413,17 +385,17 @@
       "category": "Web Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy",
+      "detail": "copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "color-harmony-generator",
       "title": "Color Harmony Generator",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -432,8 +404,8 @@
       "title": "Color Palette Generator",
       "category": "Misc Utilities",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -442,8 +414,8 @@
       "title": "Compare PDF",
       "category": "PDF Security",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -453,7 +425,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -462,8 +434,8 @@
       "title": "Compress Images in PDF",
       "category": "Optimize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -472,8 +444,8 @@
       "title": "Compress PDF",
       "category": "Optimize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -482,10 +454,10 @@
       "title": "Create Fillable PDF",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "cron-expression-parser",
@@ -493,7 +465,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -502,8 +474,8 @@
       "title": "Crop PDF",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -513,7 +485,7 @@
       "category": "SEO Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -522,8 +494,8 @@
       "title": "CSS Animation Generator",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -533,7 +505,7 @@
       "category": "Code Formatters",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -542,38 +514,38 @@
       "title": "CSS Button Generator",
       "category": "CSS Generators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "css-card-generator",
       "title": "CSS Card Generator",
       "category": "CSS Generators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "css-clip-path-generator",
       "title": "CSS Clip Path Generator",
       "category": "UI / Design Tools",
       "kind": "text",
-      "status": "ok-preset",
-      "detail": "copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "none"
+      "fed": "textarea"
     },
     {
       "slug": "css-filter-generator",
       "title": "CSS Filter Generator",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -582,28 +554,28 @@
       "title": "CSS Gradient Animator",
       "category": "CSS Generators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "css-grid-generator",
       "title": "CSS Grid Generator",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "css-keyframe-timeline",
-      "title": "Keyframe Timeline",
+      "title": "CSS Keyframe Timeline",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -612,10 +584,10 @@
       "title": "CSS Loader Generator",
       "category": "CSS Generators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "css-minifier",
@@ -623,7 +595,7 @@
       "category": "Code Formatters",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -632,50 +604,30 @@
       "title": "CSS Reset Generator",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok-preset",
-      "detail": "output",
+      "status": "ok",
+      "detail": "download+copy",
       "errors": [],
-      "fed": "none"
+      "fed": "button"
     },
     {
       "slug": "css-scrollbar-styler",
-      "title": "Scrollbar Styler",
+      "title": "CSS Scrollbar Styler",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
-      "errors": [],
-      "fed": "slider"
-    },
-    {
-      "slug": "css-shadow-generator",
-      "title": "CSS Shadow Generator",
-      "category": "Misc Utilities",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
     {
-      "slug": "css-tooltip-generator",
-      "title": "CSS Tooltip Generator",
+      "slug": "css-shadow-generator",
+      "title": "CSS Shadow Generator",
       "category": "CSS Generators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "css-triangle-generator",
-      "title": "CSS Triangle Generator",
-      "category": "CSS Playground",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
-      "errors": [],
-      "fed": "slider"
+      "fed": "input"
     },
     {
       "slug": "css-unit-converter",
@@ -683,7 +635,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -693,7 +645,7 @@
       "category": "CSV & Data Tools",
       "kind": "csv",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -703,7 +655,7 @@
       "category": "CSV & Data Tools",
       "kind": "csv",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -713,7 +665,7 @@
       "category": "CSV & Data Tools",
       "kind": "csv",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -723,7 +675,7 @@
       "category": "Advanced Data",
       "kind": "csv",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -733,7 +685,7 @@
       "category": "CSV & Data Tools",
       "kind": "csv",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -742,8 +694,8 @@
       "title": "CSV to Excel",
       "category": "Excel Tools",
       "kind": "excel",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:excel"
     },
@@ -753,7 +705,7 @@
       "category": "Advanced Data",
       "kind": "csv",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -763,7 +715,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -772,20 +724,20 @@
       "title": "Currency Converter",
       "category": "Converters",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "number"
+      "fed": "input"
     },
     {
       "slug": "data-storage-converter",
       "title": "Data Storage Converter",
       "category": "Converters",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "number"
+      "fed": "input"
     },
     {
       "slug": "date-difference-calculator",
@@ -793,17 +745,17 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
-      "fed": "input"
+      "fed": "button"
     },
     {
       "slug": "digital-signature-validator",
       "title": "Digital Signature Validator",
       "category": "PDF Security",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -813,7 +765,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -823,7 +775,7 @@
       "category": "Edit PDF",
       "kind": "pdf",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "download",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -832,8 +784,8 @@
       "title": "Duplicate Pages",
       "category": "Organize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -842,8 +794,8 @@
       "title": "Edit PDF",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -852,10 +804,10 @@
       "title": "Email to PDF",
       "category": "Convert to PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "file:pdf"
     },
     {
       "slug": "emi-calculator",
@@ -863,7 +815,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -872,10 +824,10 @@
       "title": "Emoji Picker",
       "category": "Misc Utilities",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-input",
+      "detail": "no file, textarea or text field on the page",
       "errors": [],
-      "fed": "input"
+      "fed": "none"
     },
     {
       "slug": "env-file-formatter",
@@ -883,7 +835,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -893,7 +845,7 @@
       "category": "Advanced Developer",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -902,8 +854,8 @@
       "title": "Excel Formula Extractor",
       "category": "Excel Tools",
       "kind": "excel",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:excel"
     },
@@ -912,8 +864,8 @@
       "title": "Excel Sheet Merger",
       "category": "Excel Tools",
       "kind": "excel",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:excel"
     },
@@ -922,8 +874,8 @@
       "title": "Excel Sheet Splitter",
       "category": "Excel Tools",
       "kind": "excel",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:excel"
     },
@@ -932,8 +884,8 @@
       "title": "Excel to CSV",
       "category": "Excel Tools",
       "kind": "excel",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:excel"
     },
@@ -942,8 +894,8 @@
       "title": "Excel to JSON",
       "category": "Excel Tools",
       "kind": "excel",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:excel"
     },
@@ -952,8 +904,8 @@
       "title": "Excel to PDF",
       "category": "Convert to PDF",
       "kind": "excel",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:excel"
     },
@@ -972,8 +924,8 @@
       "title": "Extract Pages",
       "category": "Organize PDF",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -982,8 +934,8 @@
       "title": "Extract Form Data",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -992,8 +944,8 @@
       "title": "Favicon Preview",
       "category": "UI / Design Tools",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1012,8 +964,8 @@
       "title": "Fill PDF Forms",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -1023,7 +975,7 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1032,8 +984,8 @@
       "title": "Flatten PDF",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -1042,20 +994,20 @@
       "title": "Flexbox Playground",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "slider"
+      "fed": "input"
     },
     {
       "slug": "font-pairing-visualizer",
       "title": "Font Pairing Visualizer",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "slider"
+      "fed": "number"
     },
     {
       "slug": "fuel-cost-calculator",
@@ -1063,7 +1015,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -1072,8 +1024,8 @@
       "title": "GIF to JPG",
       "category": "Image Conversion",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -1082,18 +1034,18 @@
       "title": "Glassmorphism Generator",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "slider"
+      "fed": "input"
     },
     {
       "slug": "gradient-generator",
       "title": "Gradient Generator",
-      "category": "Misc Utilities",
+      "category": "CSS Generators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -1103,7 +1055,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1112,8 +1064,8 @@
       "title": "HEIC to JPG",
       "category": "Image Conversion",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -1122,8 +1074,8 @@
       "title": "HEIC to PNG",
       "category": "Image Conversion",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1133,7 +1085,7 @@
       "category": "Advanced Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1142,8 +1094,8 @@
       "title": "Highlight PDF",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -1153,7 +1105,7 @@
       "category": "Security Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1163,7 +1115,7 @@
       "category": "Code Formatters",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1173,7 +1125,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1183,17 +1135,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "html-entity-lookup",
-      "title": "HTML Entity Lookup",
-      "category": "Advanced Developer",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1203,7 +1145,7 @@
       "category": "Code Formatters",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1213,7 +1155,7 @@
       "category": "SEO Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1223,7 +1165,7 @@
       "category": "Misc Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1232,10 +1174,10 @@
       "title": "HTML to PDF",
       "category": "Convert to PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "file:pdf"
     },
     {
       "slug": "http-header-parser",
@@ -1243,7 +1185,7 @@
       "category": "Web Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1253,7 +1195,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "output",
       "errors": [],
       "fed": "textarea"
     },
@@ -1262,10 +1204,10 @@
       "title": "HTTP Status Lookup",
       "category": "Advanced Developer",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "image-background-blur",
@@ -1273,7 +1215,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1283,7 +1225,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1292,8 +1234,8 @@
       "title": "RGB Channel Splitter",
       "category": "Advanced Image",
       "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1303,7 +1245,7 @@
       "category": "Image Effects",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1312,8 +1254,8 @@
       "title": "Image Color Palette",
       "category": "Image Utilities",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1323,7 +1265,7 @@
       "category": "Advanced Image",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1332,8 +1274,8 @@
       "title": "Image Compressor",
       "category": "Image Optimization",
       "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1342,8 +1284,8 @@
       "title": "Image Converter",
       "category": "Image Conversion",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1352,8 +1294,8 @@
       "title": "Image Cropper",
       "category": "Image Editing",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1362,8 +1304,8 @@
       "title": "Image DPI Checker",
       "category": "Image Utilities",
       "kind": "image",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1373,7 +1315,7 @@
       "category": "Image Effects",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1383,7 +1325,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1393,7 +1335,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1402,8 +1344,8 @@
       "title": "Image Format Detector",
       "category": "Image Utilities",
       "kind": "image",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1413,7 +1355,7 @@
       "category": "Advanced Image",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1423,7 +1365,7 @@
       "category": "Advanced Image",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1432,48 +1374,18 @@
       "title": "Image Metadata Viewer",
       "category": "Image Optimization",
       "kind": "image",
-      "status": "ok",
-      "detail": "download+output",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-mosaic",
-      "title": "Image Mosaic",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-noise",
-      "title": "Image Noise",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
     {
       "slug": "image-orientation-fixer",
-      "title": "Orientation Fixer",
+      "title": "Image Orientation Fixer",
       "category": "Advanced Image",
       "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-perspective",
-      "title": "Image Perspective",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -1483,7 +1395,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1493,17 +1405,7 @@
       "category": "Advanced Image",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-reflection",
-      "title": "Image Reflection",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1513,7 +1415,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1523,7 +1425,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1533,7 +1435,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1543,27 +1445,7 @@
       "category": "Advanced Image",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-tiler",
-      "title": "Image Tiler",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:image"
-    },
-    {
-      "slug": "image-to-ascii",
-      "title": "Image to ASCII Art",
-      "category": "Image Effects",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1572,8 +1454,18 @@
       "title": "Image Transparency Checker",
       "category": "Image Effects",
       "kind": "image",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
+      "errors": [],
+      "fed": "file:image"
+    },
+    {
+      "slug": "image-upscaler",
+      "title": "Image Upscaler",
+      "category": "Image Editing",
+      "kind": "image",
       "status": "ok",
-      "detail": "download",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1583,7 +1475,7 @@
       "category": "Image Effects",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -1592,8 +1484,8 @@
       "title": "Insert Page",
       "category": "Organize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -1612,18 +1504,18 @@
       "title": "IP Address Inspector",
       "category": "Advanced Developer",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "jpg-compressor",
       "title": "JPG Compressor",
       "category": "Image Optimization",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -1632,8 +1524,8 @@
       "title": "JPG to PDF",
       "category": "Convert to PDF",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -1642,8 +1534,8 @@
       "title": "JPG to PNG",
       "category": "Image Conversion",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -1652,8 +1544,8 @@
       "title": "JPG to WebP",
       "category": "Image Conversion",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -1663,7 +1555,7 @@
       "category": "Code Formatters",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1673,7 +1565,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1683,7 +1575,7 @@
       "category": "SEO Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1693,7 +1585,7 @@
       "category": "Code Formatters",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1703,7 +1595,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1713,7 +1605,7 @@
       "category": "CSV & Data Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1723,7 +1615,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1733,7 +1625,7 @@
       "category": "CSV & Data Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1743,7 +1635,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1753,7 +1645,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1763,7 +1655,7 @@
       "category": "JSON Tools",
       "kind": "csv",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1772,8 +1664,8 @@
       "title": "JSON to Excel",
       "category": "Excel Tools",
       "kind": "excel",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:excel"
     },
@@ -1783,7 +1675,7 @@
       "category": "CSV & Data Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1793,7 +1685,7 @@
       "category": "Advanced Data",
       "kind": "json",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1803,7 +1695,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1813,7 +1705,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1823,7 +1715,7 @@
       "category": "JSON Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1833,7 +1725,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1843,7 +1735,7 @@
       "category": "Advanced Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1853,7 +1745,7 @@
       "category": "SEO Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1863,7 +1755,7 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1872,10 +1764,10 @@
       "title": "Length Converter",
       "category": "Converters",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "number"
+      "fed": "input"
     },
     {
       "slug": "line-sorter",
@@ -1883,17 +1775,7 @@
       "category": "Text Processing",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "lipogram-checker",
-      "title": "Lipogram Checker",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1903,7 +1785,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1913,7 +1795,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -1923,7 +1805,7 @@
       "category": "CSV & Data Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1943,7 +1825,7 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1953,7 +1835,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1963,7 +1845,7 @@
       "category": "Misc Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1973,7 +1855,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -1982,8 +1864,8 @@
       "title": "Merge PDF",
       "category": "Organize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -1993,7 +1875,7 @@
       "category": "SEO Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2002,10 +1884,10 @@
       "title": "MIME Type Finder",
       "category": "Advanced Developer",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "morse-to-text",
@@ -2013,7 +1895,7 @@
       "category": "Text Conversion",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2023,7 +1905,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2032,18 +1914,18 @@
       "title": "Neumorphism Generator",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "slider"
+      "fed": "input"
     },
     {
       "slug": "nth-child-visualizer",
       "title": "nth-child Visualizer",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -2052,8 +1934,8 @@
       "title": "OCR PDF",
       "category": "Optimize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2062,8 +1944,8 @@
       "title": "Optimize PDF",
       "category": "Optimize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2072,8 +1954,8 @@
       "title": "Optimize for Printing",
       "category": "Optimize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2082,18 +1964,18 @@
       "title": "Organize Pages",
       "category": "Organize PDF",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
     {
       "slug": "page-speed-estimator",
-      "title": "Page Speed Estimator",
+      "title": "Page Weight Checker",
       "category": "SEO Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2103,9 +1985,9 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "password-generator",
@@ -2113,7 +1995,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "slider"
     },
@@ -2123,7 +2005,7 @@
       "category": "Advanced Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2132,8 +2014,8 @@
       "title": "PDF Accessibility Checker",
       "category": "PDF Analysis",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2142,8 +2024,8 @@
       "title": "PDF Blank Page Remover",
       "category": "PDF Viewer",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2152,8 +2034,8 @@
       "title": "Booklet Creator",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2172,8 +2054,8 @@
       "title": "Bookmark Extractor",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2182,8 +2064,8 @@
       "title": "File Size Checker",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2202,8 +2084,8 @@
       "title": "PDF Link Extractor",
       "category": "PDF Analysis",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2212,8 +2094,8 @@
       "title": "PDF Markup",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2232,8 +2114,8 @@
       "title": "PDF Page Counter",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2242,8 +2124,8 @@
       "title": "PDF Page Shuffle",
       "category": "PDF Analysis",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2252,8 +2134,8 @@
       "title": "PDF Page Size Changer",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2262,28 +2144,8 @@
       "title": "Page Size Checker",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download+output",
-      "errors": [],
-      "fed": "file:pdf"
-    },
-    {
-      "slug": "pdf-page-zoom",
-      "title": "PDF Page Zoom",
-      "category": "PDF Viewer",
-      "kind": "pdf",
-      "status": "ok",
-      "detail": "download+canvas",
-      "errors": [],
-      "fed": "file:pdf"
-    },
-    {
-      "slug": "pdf-reading-mode",
-      "title": "PDF Reading Mode",
-      "category": "PDF Viewer",
-      "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2292,8 +2154,8 @@
       "title": "PDF Structure Viewer",
       "category": "PDF Analysis",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2302,8 +2164,8 @@
       "title": "PDF Thumbnails",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2312,8 +2174,8 @@
       "title": "PDF to Excel",
       "category": "Convert from PDF",
       "kind": "excel",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:excel"
     },
@@ -2322,18 +2184,18 @@
       "title": "PDF to JPG",
       "category": "Convert from PDF",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
     {
       "slug": "pdf-to-pdfa",
-      "title": "PDF to PDF/A",
+      "title": "PDF Archival Metadata Preparation",
       "category": "Convert from PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2352,8 +2214,8 @@
       "title": "PDF to PowerPoint",
       "category": "Convert from PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2362,8 +2224,8 @@
       "title": "PDF to Word",
       "category": "Convert from PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2372,8 +2234,8 @@
       "title": "PDF Word Counter",
       "category": "Advanced PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2383,7 +2245,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2398,22 +2260,12 @@
       "fed": "file:image"
     },
     {
-      "slug": "pig-latin-translator",
-      "title": "Pig Latin Translator",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
       "slug": "png-compressor",
       "title": "PNG Compressor",
       "category": "Image Optimization",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -2422,8 +2274,8 @@
       "title": "PNG to JPG",
       "category": "Image Conversion",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -2432,8 +2284,8 @@
       "title": "PNG to PDF",
       "category": "Convert to PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2442,8 +2294,8 @@
       "title": "PNG to WebP",
       "category": "Image Conversion",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -2452,8 +2304,8 @@
       "title": "PPT Compressor",
       "category": "PowerPoint Tools",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2462,8 +2314,8 @@
       "title": "PPT Splitter",
       "category": "PowerPoint Tools",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2472,8 +2324,8 @@
       "title": "PPT to Images",
       "category": "PowerPoint Tools",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -2482,8 +2334,8 @@
       "title": "PowerPoint to PDF",
       "category": "Convert to PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2493,7 +2345,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2503,7 +2355,7 @@
       "category": "PDF Security",
       "kind": "pdf",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2513,9 +2365,9 @@
       "category": "Generators",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "query-string-builder",
@@ -2523,7 +2375,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2533,17 +2385,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "random-case",
-      "title": "Random Case",
-      "category": "Text Conversion",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2553,27 +2395,7 @@
       "category": "Generators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+output",
-      "errors": [],
-      "fed": "number"
-    },
-    {
-      "slug": "random-date-generator",
-      "title": "Random Date Generator",
-      "category": "Generators",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "number"
-    },
-    {
-      "slug": "random-name-generator",
-      "title": "Random Name Generator",
-      "category": "Generators",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2582,10 +2404,10 @@
       "title": "Random Number Generator",
       "category": "Generators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "number"
+      "fed": "input"
     },
     {
       "slug": "random-password-list",
@@ -2593,7 +2415,7 @@
       "category": "Generators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2608,22 +2430,12 @@
       "fed": "number"
     },
     {
-      "slug": "random-text-generator",
-      "title": "Random Text Generator",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy",
-      "errors": [],
-      "fed": "slider"
-    },
-    {
       "slug": "reading-time-calculator",
       "title": "Reading Time Calculator",
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2632,8 +2444,8 @@
       "title": "Redact PDF",
       "category": "PDF Security",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2642,20 +2454,10 @@
       "title": "Reduce Resolution",
       "category": "Optimize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
-    },
-    {
-      "slug": "regex-cheatsheet",
-      "title": "Regex Cheatsheet",
-      "category": "Advanced Developer",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
     },
     {
       "slug": "regex-tester",
@@ -2663,7 +2465,7 @@
       "category": "Web Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2673,17 +2475,17 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+canvas",
       "errors": [],
       "fed": "file:image"
     },
     {
       "slug": "remove-background-pdf",
-      "title": "Remove Background",
+      "title": "Remove Background from PDF",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2693,7 +2495,7 @@
       "category": "Text Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2703,7 +2505,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2713,7 +2515,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2722,8 +2524,8 @@
       "title": "Remove Hidden Data",
       "category": "Optimize PDF",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -2732,8 +2534,8 @@
       "title": "Remove Image Metadata",
       "category": "Image Optimization",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -2742,8 +2544,8 @@
       "title": "Remove Pages",
       "category": "Organize PDF",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -2752,8 +2554,8 @@
       "title": "Remove Restrictions",
       "category": "PDF Security",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2763,7 +2565,7 @@
       "category": "Text Conversion",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2772,8 +2574,8 @@
       "title": "Remove Unused Objects",
       "category": "Optimize PDF",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:text"
     },
@@ -2782,8 +2584,8 @@
       "title": "Remove Watermark",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2792,8 +2594,8 @@
       "title": "Repair PDF",
       "category": "Optimize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2802,8 +2604,8 @@
       "title": "Replace Page",
       "category": "Organize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2812,8 +2614,8 @@
       "title": "Replace Text in PDF",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2823,7 +2625,7 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2833,7 +2635,7 @@
       "category": "SEO Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2843,7 +2645,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2852,8 +2654,8 @@
       "title": "Rotate PDF",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2863,7 +2665,7 @@
       "category": "Advanced Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -2873,17 +2675,17 @@
       "category": "Advanced Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
-      "fed": "textarea"
+      "fed": "number"
     },
     {
       "slug": "scan-to-pdf",
       "title": "Scan to PDF",
       "category": "Organize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2893,27 +2695,17 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
-      "fed": "input"
-    },
-    {
-      "slug": "screenshot-to-image",
-      "title": "Screenshot to Image",
-      "category": "Image Utilities",
-      "kind": "image",
-      "status": "ok",
-      "detail": "download",
-      "errors": [],
-      "fed": "file:image"
+      "fed": "textarea"
     },
     {
       "slug": "secure-pdf-sharing",
       "title": "Secure Sharing",
       "category": "PDF Security",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -2922,10 +2714,10 @@
       "title": "Secure Token Generator",
       "category": "Advanced Security",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "number"
     },
     {
       "slug": "sentence-complexity",
@@ -2933,7 +2725,7 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2943,7 +2735,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2952,8 +2744,8 @@
       "title": "SERP Preview",
       "category": "SEO Tools",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "textarea"
     },
@@ -2963,7 +2755,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2973,7 +2765,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2983,7 +2775,7 @@
       "category": "Hash & Security",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -2992,10 +2784,10 @@
       "title": "Shadow Layer Generator",
       "category": "CSS Generators",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "sharpen-image",
@@ -3003,7 +2795,7 @@
       "category": "Image Editing",
       "kind": "image",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:image"
     },
@@ -3013,7 +2805,7 @@
       "category": "PDF Security",
       "kind": "pdf",
       "status": "ok",
-      "detail": "download+canvas",
+      "detail": "canvas",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3023,7 +2815,7 @@
       "category": "Advanced Developer",
       "kind": "image",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3042,10 +2834,10 @@
       "title": "Speed Converter",
       "category": "Converters",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "number"
+      "fed": "input"
     },
     {
       "slug": "split-pdf",
@@ -3062,8 +2854,8 @@
       "title": "Split by Size",
       "category": "Organize PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3073,7 +2865,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3083,17 +2875,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "stop-words-highlighter",
-      "title": "Stop Words Highlighter",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3102,8 +2884,8 @@
       "title": "Strikethrough Text",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3113,7 +2895,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3123,7 +2905,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3132,10 +2914,10 @@
       "title": "SVG Blob Generator",
       "category": "CSS Generators",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "svg-path-editor",
@@ -3143,7 +2925,7 @@
       "category": "UI / Design Tools",
       "kind": "image",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download",
       "errors": [],
       "fed": "textarea"
     },
@@ -3152,28 +2934,28 @@
       "title": "SVG Pattern Generator",
       "category": "CSS Generators",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "textarea"
+      "fed": "input"
     },
     {
       "slug": "svg-polygon-generator",
       "title": "SVG Polygon Generator",
       "category": "CSS Playground",
       "kind": "image",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "slider"
+      "fed": "input"
     },
     {
       "slug": "svg-to-jpg",
       "title": "SVG to JPG",
       "category": "Image Conversion",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -3182,8 +2964,8 @@
       "title": "SVG to PNG",
       "category": "Image Conversion",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -3193,7 +2975,7 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3202,10 +2984,10 @@
       "title": "Temperature Converter",
       "category": "Converters",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "number"
+      "fed": "input"
     },
     {
       "slug": "text-column-formatter",
@@ -3213,7 +2995,7 @@
       "category": "Text Conversion",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3223,7 +3005,7 @@
       "category": "Text Processing",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "output",
       "errors": [],
       "fed": "textarea"
     },
@@ -3233,17 +3015,7 @@
       "category": "Text Conversion",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "text-mirror",
-      "title": "Text Mirror",
-      "category": "Text Conversion",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3253,7 +3025,7 @@
       "category": "Text Conversion",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3263,9 +3035,9 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "text-reverser",
@@ -3273,7 +3045,7 @@
       "category": "Text Processing",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3283,7 +3055,7 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download+output",
+      "detail": "output",
       "errors": [],
       "fed": "textarea"
     },
@@ -3293,7 +3065,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3303,19 +3075,9 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
-    },
-    {
-      "slug": "text-to-ascii-art",
-      "title": "Text to ASCII Art",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "input"
     },
     {
       "slug": "text-to-list",
@@ -3323,7 +3085,7 @@
       "category": "Text Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3333,7 +3095,7 @@
       "category": "Text Conversion",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3343,7 +3105,7 @@
       "category": "Text Conversion",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3358,22 +3120,12 @@
       "fed": "textarea"
     },
     {
-      "slug": "text-tone-analyzer",
-      "title": "Text Tone Analyzer",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
       "slug": "text-wrap",
       "title": "Text Wrap",
       "category": "Text Conversion",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3382,10 +3134,10 @@
       "title": "Time Converter",
       "category": "Converters",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "number"
+      "fed": "input"
     },
     {
       "slug": "time-duration-calculator",
@@ -3393,7 +3145,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -3402,8 +3154,8 @@
       "title": "Time Zone Converter",
       "category": "Misc Utilities",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -3412,8 +3164,8 @@
       "title": "Timestamp Converter",
       "category": "Web Utilities",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -3422,8 +3174,8 @@
       "title": "Tint and Shade Generator",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -3433,7 +3185,7 @@
       "category": "Calculators",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "download+copy",
       "errors": [],
       "fed": "number"
     },
@@ -3443,17 +3195,7 @@
       "category": "Advanced Text & Content",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
-      "errors": [],
-      "fed": "textarea"
-    },
-    {
-      "slug": "tongue-twister-analyzer",
-      "title": "Tongue Twister Analyzer",
-      "category": "Advanced Text & Content",
-      "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3463,7 +3205,7 @@
       "category": "Advanced Data",
       "kind": "csv",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3472,8 +3214,8 @@
       "title": "Underline Text",
       "category": "Edit PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3483,7 +3225,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3493,7 +3235,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3503,7 +3245,7 @@
       "category": "Advanced Developer",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3512,8 +3254,8 @@
       "title": "Unit Converter",
       "category": "Converters",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -3523,9 +3265,9 @@
       "category": "Web Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy",
+      "detail": "copy",
       "errors": [],
-      "fed": "button"
+      "fed": "input"
     },
     {
       "slug": "unlock-pdf",
@@ -3533,7 +3275,7 @@
       "category": "PDF Security",
       "kind": "pdf",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3543,7 +3285,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3553,7 +3295,7 @@
       "category": "Encoding Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3563,17 +3305,17 @@
       "category": "Web Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "user-agent-parser",
       "title": "User Agent Parser",
       "category": "Web Utilities",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "textarea"
     },
@@ -3593,17 +3335,17 @@
       "category": "Misc Utilities",
       "kind": "text",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
-      "fed": "input"
+      "fed": "textarea"
     },
     {
       "slug": "wcag-color-pair",
-      "title": "WCAG Color Pair",
+      "title": "WCAG Color Pair Checker",
       "category": "CSS Playground",
       "kind": "text",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "input"
     },
@@ -3612,8 +3354,8 @@
       "title": "WebP Compressor",
       "category": "Image Optimization",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -3622,8 +3364,8 @@
       "title": "WebP to JPG",
       "category": "Image Conversion",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -3632,8 +3374,8 @@
       "title": "WebP to PNG",
       "category": "Image Conversion",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -3642,18 +3384,18 @@
       "title": "Weight Converter",
       "category": "Converters",
       "kind": "text",
-      "status": "ok",
-      "detail": "download+copy+output",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
-      "fed": "number"
+      "fed": "input"
     },
     {
       "slug": "word-compressor",
       "title": "Word Compressor",
       "category": "Word Tools",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3663,7 +3405,7 @@
       "category": "Text Tools",
       "kind": "pdf",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3673,7 +3415,7 @@
       "category": "Advanced Text & Content",
       "kind": "pdf",
       "status": "ok",
-      "detail": "download",
+      "detail": "download+copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3682,8 +3424,8 @@
       "title": "Word Page Extractor",
       "category": "Word Tools",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3692,8 +3434,8 @@
       "title": "Word Splitter",
       "category": "Word Tools",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3702,8 +3444,8 @@
       "title": "Word to HTML",
       "category": "Word Tools",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3712,8 +3454,8 @@
       "title": "Word to JPG",
       "category": "Word Tools",
       "kind": "jpg",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:jpg"
     },
@@ -3722,8 +3464,8 @@
       "title": "Word to PDF",
       "category": "Convert to PDF",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3732,8 +3474,8 @@
       "title": "Word to PNG",
       "category": "Word Tools",
       "kind": "image",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:image"
     },
@@ -3742,8 +3484,8 @@
       "title": "Word to TXT",
       "category": "Word Tools",
       "kind": "pdf",
-      "status": "ok",
-      "detail": "download",
+      "status": "no-result",
+      "detail": "input accepted but no visible output",
       "errors": [],
       "fed": "file:pdf"
     },
@@ -3753,7 +3495,7 @@
       "category": "Advanced Data",
       "kind": "xml",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3763,7 +3505,7 @@
       "category": "Advanced Data",
       "kind": "xml",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3773,7 +3515,7 @@
       "category": "Advanced Data",
       "kind": "csv",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3783,7 +3525,7 @@
       "category": "CSV & Data Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3793,7 +3535,7 @@
       "category": "Security Tools",
       "kind": "text",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3803,7 +3545,7 @@
       "category": "CSV & Data Tools",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     },
@@ -3813,7 +3555,7 @@
       "category": "Advanced Data",
       "kind": "json",
       "status": "ok",
-      "detail": "download+copy+output",
+      "detail": "copy",
       "errors": [],
       "fed": "textarea"
     }

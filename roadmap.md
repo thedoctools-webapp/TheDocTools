@@ -266,3 +266,7 @@
 - [ ] Safari (Mac, iPhone, iPad), a real Android phone, Edge and Microsoft Office were not available: run the six converters there with the files in `tests/fixtures` before calling them production-ready on those.
 - [ ] PDF to Word reads Arabic, Urdu, Persian and Hindi PDFs partly out of order; improve or state the limit on its screen (owner decision).
 - [ ] Excel reader misreads emoji written as numeric codes by non-Excel software (SheetJS cuts them to 16 bits); needs a pre-pass over the sheet XML.
+- [x] Final QA of all 355 tools (2026-12-15): report in `docs/audits/final-qa-2026-12-15.md`; 1,661 tests, 355/355 open without crash at desktop and phone size, 300 tools saved-result checked at both sizes, 2,130 layout checks, Firefox 355/355 page loads. No tool changed.
+- [ ] Waiting for owner approval: HEIC reader (libheif-js, LGPL-3.0) keep with a licence notice, Safari-only, or remove; scheduled-task history clean-up (permanent, tasks unaffected). Do neither without approval.
+- [ ] Scheduled-task reader fails with "database unavailable" while the backend reports healthy (2026-12-15); re-read the live list before any clean-up.
+- [ ] 46 tools have unit tests but no saved-result browser check (listed in the final QA report); deep security scan of 10 December is incomplete with 27 open items and needs a fresh run.

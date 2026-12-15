@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T16:18:08.638Z",
-  "viewport": "mixed",
-  "total": 406,
-  "passed": 406,
+  "generatedAt": "2026-12-15T09:02:01.679Z",
+  "viewport": "mobile",
+  "total": 301,
+  "passed": 301,
   "results": [
     {
       "slug": "add-header-footer",
@@ -10,23 +10,7 @@
       "detail": "3 pages",
       "file": "header-footer_sample.pdf (2373B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "add-header-footer",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "header-footer_sample.pdf (2373B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "add-page-numbers",
-      "status": "pass",
-      "detail": "3 numbered pages",
-      "file": "numbered_sample.pdf (2254B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "add-page-numbers",
@@ -42,39 +26,15 @@
       "detail": "64x48 with text",
       "file": "sample-text.png (689B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "add-text-to-photo",
-      "status": "pass",
-      "detail": "64x48 with text",
-      "file": "sample-text.png (689B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
       "slug": "add-watermark",
       "status": "pass",
       "detail": "3 pages watermarked",
-      "file": "watermarked_sample.pdf (2502B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "add-watermark",
-      "status": "pass",
-      "detail": "3 pages watermarked",
-      "file": "watermarked_sample.pdf (2502B)",
+      "file": "watermarked_sample.pdf (2501B)",
       "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "adjust-brightness",
-      "status": "pass",
-      "detail": "64 -> 77",
-      "file": "grey64-brightness.png (107B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "adjust-brightness",
@@ -90,23 +50,15 @@
       "detail": "64 -> 51",
       "file": "grey64-contrast.png (107B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "adjust-contrast",
-      "status": "pass",
-      "detail": "64 -> 51",
-      "file": "grey64-contrast.png (107B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "area-converter",
+      "slug": "age-calculator",
       "status": "pass",
-      "detail": "exact acre verified",
-      "file": "area-conversion.txt (385B)",
+      "detail": "age and next birthday report verified",
+      "file": "age-results.txt (101B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "area-converter",
@@ -117,12 +69,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "barcode-generator",
+      "slug": "average-calculator",
       "status": "pass",
-      "detail": "EAN-13 scans back with its check digit added",
-      "file": "barcode.png (1846B)",
+      "detail": "count, sum, mean, median, mode, minimum, maximum, and range verified",
+      "file": "average-results.txt (77B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "barcode-generator",
@@ -133,12 +85,20 @@
       "viewport": "mobile"
     },
     {
-      "slug": "base64-decoder",
+      "slug": "base58-decoder",
       "status": "pass",
-      "detail": "UTF-8 Base64 round-trip verified",
-      "file": "base64-decoded.txt (18B)",
+      "detail": "known Base58 answer decoded",
+      "file": "decoded.txt (12B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "base58-encoder",
+      "status": "pass",
+      "detail": "known Base58 answer",
+      "file": "base58.txt (17B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "base64-decoder",
@@ -154,23 +114,7 @@
       "detail": "UTF-8 Base64 encoding verified",
       "file": "base64-encoded.txt (24B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "base64-encoder",
-      "status": "pass",
-      "detail": "UTF-8 Base64 encoding verified",
-      "file": "base64-encoded.txt (24B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "bezier-easing-visualizer",
-      "status": "pass",
-      "detail": "curve with overshoot note and progress list",
-      "file": "easing.css (393B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "bezier-easing-visualizer",
@@ -181,12 +125,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "blur-image",
+      "slug": "binary-text-converter",
       "status": "pass",
-      "detail": "edge 111/144",
-      "file": "half-blurred.png (128B)",
+      "detail": "binary-looking text encoded, not guessed",
+      "file": "binary-result.txt (35B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "blur-image",
@@ -197,12 +141,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "bmp-to-png",
+      "slug": "bmi-calculator",
       "status": "pass",
-      "detail": "exact, not upside down",
-      "file": "quad.png (123B)",
+      "detail": "BMI estimate, category, and result report verified",
+      "file": "bmi-results.txt (100B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "bmp-to-png",
@@ -218,13 +162,13 @@
       "detail": "shortest two-value form",
       "file": "border-radius.css (44B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "border-radius-generator",
+      "slug": "break-even-calculator",
       "status": "pass",
-      "detail": "shortest two-value form",
-      "file": "border-radius.css (44B)",
+      "detail": "contribution margin, break-even units, and revenue verified",
+      "file": "break-even-results.txt (136B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -232,25 +176,17 @@
       "slug": "bulk-pdf-compression",
       "status": "pass",
       "detail": "2 PDFs, none larger than its original",
-      "file": "bulk-pdf-compression.zip (1872596B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "bulk-pdf-compression",
-      "status": "pass",
-      "detail": "2 PDFs, none larger than its original",
-      "file": "bulk-pdf-compression.zip (1872596B)",
+      "file": "bulk-pdf-compression.zip (1872597B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "case-converter",
+      "slug": "caesar-cipher",
       "status": "pass",
-      "detail": "uppercase conversion preserves emoji",
-      "file": "converted-text.txt (10B)",
+      "detail": "ROT13 applied to letters only",
+      "file": "caesar-cipher.txt (17B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "case-converter",
@@ -266,23 +202,7 @@
       "detail": "character, word, line, paragraph, sentence, and reading counts verified",
       "file": "character-count.txt (107B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "character-counter",
-      "status": "pass",
-      "detail": "character, word, line, paragraph, sentence, and reading counts verified",
-      "file": "character-count.txt (107B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "checksum-validator",
-      "status": "pass",
-      "detail": "MD5, SHA-1, SHA-256 known answers and match verdict verified",
-      "file": "checksums.txt (350B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "checksum-validator",
@@ -298,23 +218,7 @@
       "detail": "pairs counted once",
       "file": "palette-contrast.txt (553B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "color-accessibility-checker",
-      "status": "pass",
-      "detail": "pairs counted once",
-      "file": "palette-contrast.txt (553B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "color-blindness-simulator",
-      "status": "pass",
-      "detail": "four colours match the published model",
-      "file": "quad-deuteranopia.png (133B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "color-blindness-simulator",
@@ -330,23 +234,7 @@
       "detail": "all forms verified",
       "file": "colors.txt (309B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "color-code-converter",
-      "status": "pass",
-      "detail": "all forms verified",
-      "file": "colors.txt (309B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "color-harmony-generator",
-      "status": "pass",
-      "detail": "triad verified",
-      "file": "color-scheme.txt (135B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "color-harmony-generator",
@@ -362,45 +250,37 @@
       "detail": "base colour kept in the palette",
       "file": "color-palette.txt (141B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "color-palette-generator",
+      "slug": "compound-interest-calculator",
       "status": "pass",
-      "detail": "base colour kept in the palette",
-      "file": "color-palette.txt (141B)",
+      "detail": "final amount verified",
+      "file": "compound-interest-results.txt (147B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
       "slug": "compress-images-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "compressed_images.pdf (1870782B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "compress-images-pdf",
-      "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "compressed_images.pdf (1870782B)",
+      "detail": "3 pages; reduced 6782848 bytes; page text flattened",
+      "file": "compressed_images.pdf (1870783B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
       "slug": "compress-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "compressed_compression-sample.pdf (1870782B)",
+      "detail": "3 pages; reduced 6782848 bytes; page text flattened",
+      "file": "compressed_compression-sample.pdf (1870783B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "compress-pdf",
+      "slug": "cron-expression-parser",
       "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "compressed_compression-sample.pdf (1870782B)",
+      "detail": "fields and next two runs verified",
+      "file": "cron-schedule.txt (158B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -408,25 +288,17 @@
       "slug": "crop-pdf",
       "status": "pass",
       "detail": "crop box 538x785pt",
-      "file": "cropped_sample.pdf (1586B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "crop-pdf",
-      "status": "pass",
-      "detail": "crop box 538x785pt",
-      "file": "cropped_sample.pdf (1586B)",
+      "file": "cropped_sample.pdf (1584B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "css-animation-generator",
+      "slug": "css-analyzer",
       "status": "pass",
-      "detail": "keyframes, shortest animation line, reduced-motion rule",
-      "file": "animation.css (254B)",
+      "detail": "counts verified by hand",
+      "file": "css-analysis.txt (359B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "css-animation-generator",
@@ -437,12 +309,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "css-button-generator",
+      "slug": "css-beautifier",
       "status": "pass",
-      "detail": "colour name read, label escaped",
-      "file": "button.css.txt (668B)",
+      "detail": "string and data url kept whole",
+      "file": "formatted.css (76B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "css-button-generator",
@@ -458,23 +330,7 @@
       "detail": "measured contrast and read colours",
       "file": "card.css (593B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "css-card-generator",
-      "status": "pass",
-      "detail": "measured contrast and read colours",
-      "file": "card.css (593B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "css-clip-path-generator",
-      "status": "pass",
-      "detail": "hexagon points",
-      "file": "clip-path.css (88B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "css-clip-path-generator",
@@ -490,23 +346,7 @@
       "detail": "only changed filters, fixed order",
       "file": "filter.css (75B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "css-filter-generator",
-      "status": "pass",
-      "detail": "only changed filters, fixed order",
-      "file": "filter.css (75B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "css-gradient-animator",
-      "status": "pass",
-      "detail": "rgb() colour with commas read",
-      "file": "animated-gradient.css (435B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "css-gradient-animator",
@@ -522,23 +362,7 @@
       "detail": "area map and one rule per area",
       "file": "grid.css (425B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "css-grid-generator",
-      "status": "pass",
-      "detail": "area map and one rule per area",
-      "file": "grid.css (425B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "css-keyframe-timeline",
-      "status": "pass",
-      "detail": "typed name and colour read",
-      "file": "keyframes.css (403B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "css-keyframe-timeline",
@@ -554,23 +378,15 @@
       "detail": "chosen loader type written",
       "file": "loader.css.txt (685B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "css-loader-generator",
-      "status": "pass",
-      "detail": "chosen loader type written",
-      "file": "loader.css.txt (685B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "css-reset-generator",
+      "slug": "css-minifier",
       "status": "pass",
-      "detail": "short form without the unticked section",
-      "file": "reset.css (747B)",
+      "detail": "string, url and meaningful spaces kept",
+      "file": "minified.css (93B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "css-reset-generator",
@@ -586,14 +402,6 @@
       "detail": "standard properties kept inside @supports",
       "file": "scrollbar.css (473B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "css-scrollbar-styler",
-      "status": "pass",
-      "detail": "standard properties kept inside @supports",
-      "file": "scrollbar.css (473B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
@@ -602,13 +410,53 @@
       "detail": "inner shadow with opacity applied",
       "file": "box-shadow.css (72B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "css-shadow-generator",
+      "slug": "css-unit-converter",
       "status": "pass",
-      "detail": "inner shadow with opacity applied",
-      "file": "box-shadow.css (72B)",
+      "detail": "typed font size used",
+      "file": "css-units.txt (215B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "csv-column-filter",
+      "status": "pass",
+      "detail": "chosen columns kept in the listed order",
+      "file": "filtered.csv (36B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "csv-column-sorter",
+      "status": "pass",
+      "detail": "alphabetical sort by first column, header first",
+      "file": "sorted.csv (36B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "csv-duplicate-remover",
+      "status": "pass",
+      "detail": "repeated row removed, quoting preserved",
+      "file": "deduplicated.csv (30B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "csv-formatter",
+      "status": "pass",
+      "detail": "columns aligned without splitting a quoted comma",
+      "file": "formatted-csv.txt (62B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "csv-row-counter",
+      "status": "pass",
+      "detail": "row, column and cell counts verified",
+      "file": "csv-count.txt (139B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -618,13 +466,29 @@
       "detail": "codes kept, numbers typed",
       "file": "codes.xlsx (8673B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "csv-to-excel",
+      "slug": "csv-to-xml",
       "status": "pass",
-      "detail": "codes kept, numbers typed",
-      "file": "codes.xlsx (8673B)",
+      "detail": "quoted comma kept in one cell, values escaped",
+      "file": "records.xml (142B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "curl-to-fetch",
+      "status": "pass",
+      "detail": "url, method and exact body carried over",
+      "file": "fetch.js (244B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "currency-converter",
+      "status": "pass",
+      "detail": "typed rate used, no built-in rate",
+      "file": "currency-conversion.txt (189B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -634,13 +498,21 @@
       "detail": "decimal gigabyte verified",
       "file": "data-storage-conversion.txt (478B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "data-storage-converter",
+      "slug": "date-difference-calculator",
       "status": "pass",
-      "detail": "decimal gigabyte verified",
-      "file": "data-storage-conversion.txt (478B)",
+      "detail": "day, week, month, and year differences verified",
+      "file": "date-difference-results.txt (58B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "discount-calculator",
+      "status": "pass",
+      "detail": "discount amount and final price verified",
+      "file": "discount-results.txt (66B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -650,23 +522,7 @@
       "detail": "annotation readable; source text preserved",
       "file": "edited_sample.pdf (1941B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "edit-pdf",
-      "status": "pass",
-      "detail": "annotation readable; source text preserved",
-      "file": "edited_sample.pdf (1941B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "email-to-pdf",
-      "status": "pass",
-      "detail": "1 page, headers and text read back",
-      "file": "sample.pdf (1448B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "email-to-pdf",
@@ -677,12 +533,28 @@
       "viewport": "mobile"
     },
     {
-      "slug": "excel-formula-extractor",
+      "slug": "emi-calculator",
       "status": "pass",
-      "detail": "3 formulas listed",
-      "file": "formulas.csv (156B)",
+      "detail": "monthly EMI, total payment, and interest verified",
+      "file": "emi-results.txt (73B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "env-file-formatter",
+      "status": "pass",
+      "detail": "spacing tidied, values and comment kept",
+      "file": "formatted.env (43B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "env-to-json",
+      "status": "pass",
+      "detail": "comments dropped, # inside values kept",
+      "file": "env.json (84B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "excel-formula-extractor",
@@ -698,23 +570,7 @@
       "detail": "6 sheets, hidden kept hidden",
       "file": "merged-workbook.xlsx (12109B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "excel-sheet-merger",
-      "status": "pass",
-      "detail": "6 sheets, hidden kept hidden",
-      "file": "merged-workbook.xlsx (12109B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "excel-sheet-splitter",
-      "status": "pass",
-      "detail": "each sheet alone, dates and formulas kept",
-      "file": "excel-sheet-splitter.zip (26419B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "excel-sheet-splitter",
@@ -730,23 +586,7 @@
       "detail": "3 sheets, dates and digits kept",
       "file": "excel-to-csv.zip (524B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "excel-to-csv",
-      "status": "pass",
-      "detail": "3 sheets, dates and digits kept",
-      "file": "excel-to-csv.zip (524B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "excel-to-json",
-      "status": "pass",
-      "detail": "dates as text, numbers exact",
-      "file": "orders.json (336B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "excel-to-json",
@@ -760,25 +600,9 @@
       "slug": "excel-to-pdf",
       "status": "pass",
       "detail": "2 pages, cell text read back",
-      "file": "orders.pdf (1303B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "excel-to-pdf",
-      "status": "pass",
-      "detail": "2 pages, cell text read back",
-      "file": "orders.pdf (1303B)",
+      "file": "orders.pdf (1307B)",
       "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "extract-pages",
-      "status": "pass",
-      "detail": "1 page",
-      "file": "extracted_sample.pdf (951B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "extract-pages",
@@ -794,23 +618,7 @@
       "detail": "type, size and shape reported",
       "file": "favicon-check.csv (353B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "favicon-preview",
-      "status": "pass",
-      "detail": "type, size and shape reported",
-      "file": "favicon-check.csv (353B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "file-integrity-checker",
-      "status": "pass",
-      "detail": "four checksums equal Node's, match verdict given",
-      "file": "checksums.csv (382B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "file-integrity-checker",
@@ -826,23 +634,7 @@
       "detail": "search and replacement taken literally",
       "file": "replaced.txt (10B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "find-and-replace",
-      "status": "pass",
-      "detail": "search and replacement taken literally",
-      "file": "replaced.txt (10B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "flatten-pdf",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "flattened_sample.pdf (1572B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "flatten-pdf",
@@ -858,23 +650,7 @@
       "detail": "container plus the one changed item",
       "file": "flexbox.css (194B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "flexbox-playground",
-      "status": "pass",
-      "detail": "container plus the one changed item",
-      "file": "flexbox.css (194B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "font-pairing-visualizer",
-      "status": "pass",
-      "detail": "font link answers with both fonts",
-      "file": "fonts.css (369B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "font-pairing-visualizer",
@@ -885,12 +661,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "gif-to-jpg",
+      "slug": "fuel-cost-calculator",
       "status": "pass",
-      "detail": "jpg 8x6",
-      "file": "quad-3frames.jpg (878B)",
+      "detail": "fuel quantity, trip cost, and cost per mile verified",
+      "file": "fuel-cost-results.txt (127B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "gif-to-jpg",
@@ -906,23 +682,7 @@
       "detail": "named tint read, prefixed line first",
       "file": "glass.css (216B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "glassmorphism-generator",
-      "status": "pass",
-      "detail": "named tint read, prefixed line first",
-      "file": "glass.css (216B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "gradient-generator",
-      "status": "pass",
-      "detail": "conic gradient with three read colours",
-      "file": "gradient.css (99B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "gradient-generator",
@@ -933,12 +693,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "heic-to-jpg",
+      "slug": "graphql-formatter",
       "status": "pass",
-      "detail": "jpg 64x48 from a real HEIC",
-      "file": "quad.jpg (857B)",
+      "detail": "selection indented, string kept",
+      "file": "formatted.graphql (56B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "heic-to-jpg",
@@ -954,23 +714,23 @@
       "detail": "png 64x48, red and white corners",
       "file": "quad.png (134B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "heic-to-png",
+      "slug": "hex-text-converter",
       "status": "pass",
-      "detail": "png 64x48, red and white corners",
-      "file": "quad.png (134B)",
+      "detail": "chosen direction decoded UTF-8",
+      "file": "hex-result.txt (2B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "html-decoder",
+      "slug": "html-beautifier",
       "status": "pass",
-      "detail": "named and hex entities decoded without rendering",
-      "file": "html-decoded.txt (23B)",
+      "detail": "block tags indented, inline text and pre kept",
+      "file": "formatted.html (74B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "html-decoder",
@@ -986,23 +746,23 @@
       "detail": "HTML special characters escaped",
       "file": "html-encoded.txt (41B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "html-encoder",
+      "slug": "html-minifier",
       "status": "pass",
-      "detail": "HTML special characters escaped",
-      "file": "html-encoded.txt (41B)",
+      "detail": "inline space and pre block kept",
+      "file": "minified.html (67B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "html-to-markdown",
+      "slug": "html-sitemap-generator",
       "status": "pass",
-      "detail": "nested list, escaped star, script and style left out",
-      "file": "converted.md (56B)",
+      "detail": "two escaped links",
+      "file": "sitemap.html (317B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "html-to-markdown",
@@ -1018,23 +778,15 @@
       "detail": "1 page, text read back",
       "file": "pasted.pdf (1010B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "html-to-pdf",
-      "status": "pass",
-      "detail": "1 page, text read back",
-      "file": "pasted.pdf (1011B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "http-request-builder",
+      "slug": "http-header-parser",
       "status": "pass",
-      "detail": "shell quoting and byte length verified",
-      "file": "http-request.txt (579B)",
+      "detail": "repeated headers kept, bad line reported",
+      "file": "http-headers.txt (144B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "http-request-builder",
@@ -1050,23 +802,7 @@
       "detail": "registry name verified",
       "file": "http-status.txt (141B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "http-status-lookup",
-      "status": "pass",
-      "detail": "registry name verified",
-      "file": "http-status.txt (141B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-background-blur",
-      "status": "pass",
-      "detail": "middle exact, corner blurred",
-      "file": "gradient-focus.png (1288B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-background-blur",
@@ -1082,23 +818,7 @@
       "detail": "48x44, picture untouched",
       "file": "half-bordered.png (250B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-border",
-      "status": "pass",
-      "detail": "48x44, picture untouched",
-      "file": "half-bordered.png (250B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-channel-splitter",
-      "status": "pass",
-      "detail": "half-blue.png,half-green.png,half-red.png",
-      "file": "image-channel-splitter.zip (658B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-channel-splitter",
@@ -1114,23 +834,7 @@
       "detail": "negative",
       "file": "half-inverted.png (109B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-color-inverter",
-      "status": "pass",
-      "detail": "negative",
-      "file": "half-inverted.png (109B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-color-palette",
-      "status": "pass",
-      "detail": "two colours at 50% each",
-      "file": "palette.csv (117B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-color-palette",
@@ -1146,23 +850,7 @@
       "detail": "8 colours",
       "file": "gradient-quantized.png (262B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-color-quantizer",
-      "status": "pass",
-      "detail": "8 colours",
-      "file": "gradient-quantized.png (262B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-compressor",
-      "status": "pass",
-      "detail": "alpha.png, compression-noise-compressed.jpg",
-      "file": "image-compressor.zip (755693B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-compressor",
@@ -1178,23 +866,7 @@
       "detail": "jpg 64x48",
       "file": "sample.jpg (780B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-converter",
-      "status": "pass",
-      "detail": "jpg 64x48",
-      "file": "sample.jpg (780B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-cropper",
-      "status": "pass",
-      "detail": "centred square 48x48",
-      "file": "sample-cropped.png (239B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-cropper",
@@ -1210,23 +882,7 @@
       "detail": "300 DPI read, print size worked out",
       "file": "dpi.csv (278B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-dpi-checker",
-      "status": "pass",
-      "detail": "300 DPI read, print size worked out",
-      "file": "dpi.csv (278B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-edge-detector",
-      "status": "pass",
-      "detail": "edge at the middle only",
-      "file": "half-edges.png (111B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-edge-detector",
@@ -1242,23 +898,7 @@
       "detail": "grey 67",
       "file": "gradient-filtered.png (628B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-filters",
-      "status": "pass",
-      "detail": "grey 67",
-      "file": "gradient-filtered.png (628B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-flipper",
-      "status": "pass",
-      "detail": "white now on the left",
-      "file": "half-flipped.png (109B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-flipper",
@@ -1274,23 +914,7 @@
       "detail": "PNG found behind a .jpg name",
       "file": "file-type.csv (371B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-format-detector",
-      "status": "pass",
-      "detail": "PNG found behind a .jpg name",
-      "file": "file-type.csv (371B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-gamma",
-      "status": "pass",
-      "detail": "64 -> 101",
-      "file": "grey64-gamma.png (107B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-gamma",
@@ -1306,23 +930,7 @@
       "detail": "bars at 0 and 255",
       "file": "half-histogram.png (3315B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-histogram",
-      "status": "pass",
-      "detail": "bars at 0 and 255",
-      "file": "half-histogram.png (3315B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-metadata-viewer",
-      "status": "pass",
-      "detail": "location, camera and date listed",
-      "file": "picture-information.csv (679B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-metadata-viewer",
@@ -1338,23 +946,7 @@
       "detail": "20x40 upright, no stored note",
       "file": "sideways-upright.jpg (850B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-orientation-fixer",
-      "status": "pass",
-      "detail": "20x40 upright, no stored note",
-      "file": "sideways-upright.jpg (850B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-pixelate",
-      "status": "pass",
-      "detail": "10-pixel blocks",
-      "file": "gradient-pixelated.png (284B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-pixelate",
@@ -1370,23 +962,7 @@
       "detail": "64 -> 85",
       "file": "grey64-posterized.png (107B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-posterize",
-      "status": "pass",
-      "detail": "64 -> 85",
-      "file": "grey64-posterized.png (107B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-resizer",
-      "status": "pass",
-      "detail": "filled 1080x1080",
-      "file": "sample-1080x1080.png (27136B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-resizer",
@@ -1402,23 +978,7 @@
       "detail": "4x8, black on top",
       "file": "half-rotated.png (115B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-rotator",
-      "status": "pass",
-      "detail": "4x8, black on top",
-      "file": "half-rotated.png (115B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-saturation",
-      "status": "pass",
-      "detail": "more vivid",
-      "file": "gradient-saturation.png (1255B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-saturation",
@@ -1434,23 +994,7 @@
       "detail": "black and white kept",
       "file": "half-threshold.png (110B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-threshold",
-      "status": "pass",
-      "detail": "black and white kept",
-      "file": "half-threshold.png (110B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-transparency-checker",
-      "status": "pass",
-      "detail": "2 clear, 2 partly, 4 solid",
-      "file": "transparency.csv (388B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-transparency-checker",
@@ -1466,23 +1010,7 @@
       "detail": "128x96",
       "file": "sample-2x.png (666B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "image-upscaler",
-      "status": "pass",
-      "detail": "128x96",
-      "file": "sample-2x.png (666B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "image-watermark-previewer",
-      "status": "pass",
-      "detail": "419 text pixels, 2269 untouched",
-      "file": "sample-watermarked.png (1519B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "image-watermark-previewer",
@@ -1498,14 +1026,6 @@
       "detail": "1080x1920",
       "file": "sample-story.png (87987B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "instagram-story-maker",
-      "status": "pass",
-      "detail": "1080x1920",
-      "file": "sample-story.png (87987B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
@@ -1514,31 +1034,7 @@
       "detail": "network range verified",
       "file": "ip-address.txt (485B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "ip-address-inspector",
-      "status": "pass",
-      "detail": "network range verified",
-      "file": "ip-address.txt (485B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "jpg-compressor",
-      "status": "pass",
-      "detail": "original returned unchanged",
-      "file": "sample.jpg (678B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "jpg-compressor",
-      "status": "pass",
-      "detail": "755354B, smaller",
-      "file": "compression-noise-compressed.jpg (755354B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "jpg-compressor",
@@ -1562,23 +1058,7 @@
       "detail": "2 pages",
       "file": "pictures.pdf (1959B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "jpg-to-pdf",
-      "status": "pass",
-      "detail": "2 pages",
-      "file": "pictures.pdf (1959B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "jpg-to-png",
-      "status": "pass",
-      "detail": "png 80x60, red corner",
-      "file": "quad.png (987B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "jpg-to-png",
@@ -1594,13 +1074,45 @@
       "detail": "webp",
       "file": "quad.webp (762B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "jpg-to-webp",
+      "slug": "js-beautifier",
       "status": "pass",
-      "detail": "webp",
-      "file": "quad.webp (762B)",
+      "detail": "indented, string kept whole",
+      "file": "formatted.js (56B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "js-deobfuscator",
+      "status": "pass",
+      "detail": "escape codes decoded",
+      "file": "deobfuscated.js (18B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "js-dependency-analyzer",
+      "status": "pass",
+      "detail": "comment ignored, three groups",
+      "file": "js-dependencies.txt (178B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "js-minifier",
+      "status": "pass",
+      "detail": "comment removed, url string kept",
+      "file": "minified.js (55B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "js-obfuscator",
+      "status": "pass",
+      "detail": "string hidden, directive kept",
+      "file": "obfuscated.js (59B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1610,15 +1122,7 @@
       "detail": "nested keys flattened, array kept as a value",
       "file": "flattened.json (98B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "json-formatter",
-      "status": "pass",
-      "detail": "long ID and 1.50 kept exactly",
-      "file": "formatted.json (94B)",
-      "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "json-formatter",
@@ -1629,18 +1133,26 @@
       "viewport": "mobile"
     },
     {
-      "slug": "json-to-excel",
+      "slug": "json-key-extractor",
       "status": "pass",
-      "detail": "long ID kept as text, numbers typed",
-      "file": "big-numbers.xlsx (8650B)",
+      "detail": "top-level and nested key paths verified",
+      "file": "json-keys.txt (25B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "json-to-excel",
       "status": "pass",
       "detail": "long ID kept as text, numbers typed",
       "file": "big-numbers.xlsx (8650B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "json-to-query-string",
+      "status": "pass",
+      "detail": "percent-encoding and nested bracket keys verified",
+      "file": "query-string.txt (39B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -1650,15 +1162,39 @@
       "detail": "all keys and every digit kept",
       "file": "table.txt (133B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "length-converter",
+      "slug": "jwt-decoder",
       "status": "pass",
-      "detail": "exact mile verified",
-      "file": "length-conversion.txt (347B)",
+      "detail": "header, payload, expiry and not-verified signature status verified",
+      "file": "decoded-jwt.json (239B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "jwt-expiry-checker",
+      "status": "pass",
+      "detail": "expired date read, signature disclaimer present",
+      "file": "jwt-expiry.txt (275B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "keyword-density-analyzer",
+      "status": "pass",
+      "detail": "density is count over all words, non-English word counted",
+      "file": "keyword-density.txt (83B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "keyword-extractor",
+      "status": "pass",
+      "detail": "typed count and length used, accented word kept",
+      "file": "keywords.txt (18B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "length-converter",
@@ -1674,23 +1210,7 @@
       "detail": "alphabetical sort preserves all lines",
       "file": "sorted-lines.txt (16B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "line-sorter",
-      "status": "pass",
-      "detail": "alphabetical sort preserves all lines",
-      "file": "sorted-lines.txt (16B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "list-to-text",
-      "status": "pass",
-      "detail": "bullets and numbering removed",
-      "file": "plain-text.txt (16B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "list-to-text",
@@ -1701,12 +1221,28 @@
       "viewport": "mobile"
     },
     {
-      "slug": "markdown-preview",
+      "slug": "loan-calculator",
       "status": "pass",
-      "detail": "complete page, title from first heading, script removed",
-      "file": "markdown-page.html (779B)",
+      "detail": "monthly payment, total cost, interest, and ratio verified",
+      "file": "loan-results.txt (111B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "log-file-formatter",
+      "status": "pass",
+      "detail": "level filter used, stack line kept, message exact",
+      "file": "formatted-log.txt (108B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "lorem-ipsum-generator",
+      "status": "pass",
+      "detail": "exactly 40 words, classic opening",
+      "file": "lorem-ipsum.txt (268B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "markdown-preview",
@@ -1722,23 +1258,7 @@
       "detail": "quoted comma kept in its cell, pipe escaped",
       "file": "table.md (79B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "markdown-table-generator",
-      "status": "pass",
-      "detail": "quoted comma kept in its cell, pipe escaped",
-      "file": "table.md (79B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "markdown-to-html",
-      "status": "pass",
-      "detail": "heading, bold and table converted; written script shown as text",
-      "file": "markdown.html (202B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "markdown-to-html",
@@ -1754,23 +1274,7 @@
       "detail": "32-character digest matches the abc known-answer vector",
       "file": "md5.txt (32B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "md5-generator",
-      "status": "pass",
-      "detail": "32-character digest matches the abc known-answer vector",
-      "file": "md5.txt (32B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "merge-pdf",
-      "status": "pass",
-      "detail": "6 pages",
-      "file": "merged.pdf (2371B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "merge-pdf",
@@ -1781,12 +1285,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "mime-type-finder",
+      "slug": "meta-tag-analyzer",
       "status": "pass",
-      "detail": "extension read from a file name",
-      "file": "mime-type.txt (18B)",
+      "detail": "title and description read, comment ignored",
+      "file": "meta-tags.txt (398B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "mime-type-finder",
@@ -1797,12 +1301,20 @@
       "viewport": "mobile"
     },
     {
-      "slug": "neumorphism-generator",
+      "slug": "morse-to-text",
       "status": "pass",
-      "detail": "pressed shape with two inner shadows",
-      "file": "neumorphism.css (253B)",
+      "detail": "decoded with word gap",
+      "file": "decoded-morse.txt (7B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "mortgage-calculator",
+      "status": "pass",
+      "detail": "down payment, loan, monthly payment, and interest verified",
+      "file": "mortgage-results.txt (147B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "neumorphism-generator",
@@ -1818,23 +1330,7 @@
       "detail": "formula described and matched",
       "file": "nth-child.css (115B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "nth-child-visualizer",
-      "status": "pass",
-      "detail": "formula described and matched",
-      "file": "nth-child.css (115B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "ocr-pdf",
-      "status": "pass",
-      "detail": "2 pages; upright and rotated scan text searchable",
-      "file": "searchable_ocr-scan.pdf (29936B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "ocr-pdf",
@@ -1847,26 +1343,10 @@
     {
       "slug": "optimize-pdf",
       "status": "pass",
-      "detail": "3 pages; reduced 8058506 bytes; page text flattened",
-      "file": "optimized_compression-sample.pdf (595125B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "optimize-pdf",
-      "status": "pass",
-      "detail": "3 pages; reduced 8058506 bytes; page text flattened",
-      "file": "optimized_compression-sample.pdf (595125B)",
+      "detail": "3 pages; reduced 8058505 bytes; page text flattened",
+      "file": "optimized_compression-sample.pdf (595126B)",
       "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "organize-pages",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "organized_sample.pdf (1531B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "organize-pages",
@@ -1877,12 +1357,20 @@
       "viewport": "mobile"
     },
     {
-      "slug": "password-generator",
+      "slug": "page-speed-estimator",
       "status": "pass",
-      "detail": "16-character download includes all four selected character sets",
-      "file": "passwords.txt (16B)",
+      "detail": "counts verified, no invented timings",
+      "file": "page-weight.txt (550B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "palindrome-checker",
+      "status": "pass",
+      "detail": "non-English palindrome recognised",
+      "file": "palindrome-check.txt (126B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "password-generator",
@@ -1893,28 +1381,20 @@
       "viewport": "mobile"
     },
     {
-      "slug": "pdf-blank-page-remover",
+      "slug": "password-strength-analyzer",
       "status": "pass",
-      "detail": "1 pages",
-      "file": "no-blanks_sample-blank.pdf (961B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "pdf-blank-page-remover",
-      "status": "pass",
-      "detail": "1 pages",
-      "file": "no-blanks_sample-blank.pdf (961B)",
+      "detail": "disguised common password rated very weak; report does not contain the password",
+      "file": "password-strength.txt (500B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "pdf-bookmark-editor",
+      "slug": "pdf-blank-page-remover",
       "status": "pass",
-      "detail": "3 pages",
-      "file": "bookmarked.pdf (1665B)",
+      "detail": "1 pages",
+      "file": "no-blanks_sample-blank.pdf (960B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "pdf-bookmark-editor",
@@ -1930,23 +1410,7 @@
       "detail": "3 pages",
       "file": "edited_sample.pdf (1568B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "pdf-metadata-editor",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "edited_sample.pdf (1568B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "pdf-page-size-changer",
-      "status": "pass",
-      "detail": "595x842pt",
-      "file": "resized_sample.pdf (2637B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "pdf-page-size-changer",
@@ -1962,23 +1426,7 @@
       "detail": "xlsx, 3 sheets",
       "file": "sample.xlsx (9890B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "pdf-to-excel",
-      "status": "pass",
-      "detail": "xlsx, 3 sheets",
-      "file": "sample.xlsx (9890B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "pdf-to-jpg",
-      "status": "pass",
-      "detail": "zip of 3 images",
-      "file": "pdf-to-jpg.zip (91422B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "pdf-to-jpg",
@@ -1994,23 +1442,7 @@
       "detail": "3 readable pages; metadata preparation only",
       "file": "prepared_sample.pdf (2518B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "pdf-to-pdfa",
-      "status": "pass",
-      "detail": "3 readable pages; metadata preparation only",
-      "file": "prepared_sample.pdf (2518B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "pdf-to-ppt",
-      "status": "pass",
-      "detail": "pptx, 3 slides, 1239x1754",
-      "file": "sample.pptx (58737B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "pdf-to-ppt",
@@ -2026,23 +1458,15 @@
       "detail": "docx, 3 paragraphs",
       "file": "sample.docx (2369B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "pdf-to-word",
-      "status": "pass",
-      "detail": "docx, 3 paragraphs",
-      "file": "sample.docx (2369B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "photo-collage",
+      "slug": "percentage-calculator",
       "status": "pass",
-      "detail": "two cells, 1224x616",
-      "file": "collage.png (39662B)",
+      "detail": "percentage, comparison, increase, and decrease values verified",
+      "file": "percentage-results.txt (97B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "photo-collage",
@@ -2058,23 +1482,7 @@
       "detail": "29562B to 13760B, pixels equal",
       "file": "ocr-scan-compressed.png (13760B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "png-compressor",
-      "status": "pass",
-      "detail": "29562B to 13760B, pixels equal",
-      "file": "ocr-scan-compressed.png (13760B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "png-to-jpg",
-      "status": "pass",
-      "detail": "jpg 4x2",
-      "file": "alpha.jpg (795B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "png-to-jpg",
@@ -2090,23 +1498,7 @@
       "detail": "webp",
       "file": "alpha.webp (610B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "png-to-webp",
-      "status": "pass",
-      "detail": "webp",
-      "file": "alpha.webp (610B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "ppt-compressor",
-      "status": "pass",
-      "detail": "294812B to 128511B, both pictures in place",
-      "file": "pictures-compressed.pptx (128511B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "ppt-compressor",
@@ -2122,23 +1514,7 @@
       "detail": "4 presentations of one slide, in shown order",
       "file": "ppt-splitter.zip (123140B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "ppt-splitter",
-      "status": "pass",
-      "detail": "4 presentations of one slide, in shown order",
-      "file": "ppt-splitter.zip (123140B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "ppt-to-images",
-      "status": "pass",
-      "detail": "2 pictures, byte for byte as stored",
-      "file": "ppt-to-images.zip (462B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "ppt-to-images",
@@ -2154,13 +1530,13 @@
       "detail": "4 pages, slide text read back",
       "file": "deck.pdf (2131B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "ppt-to-pdf",
+      "slug": "profit-margin-calculator",
       "status": "pass",
-      "detail": "4 pages, slide text read back",
-      "file": "deck.pdf (2131B)",
+      "detail": "margin and markup verified",
+      "file": "profit-margin-results.txt (77B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2170,23 +1546,7 @@
       "detail": "3376B protected PDF",
       "file": "protected_sample.pdf (3376B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "protect-pdf",
-      "status": "pass",
-      "detail": "3377B protected PDF",
-      "file": "protected_sample.pdf (3377B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "qr-code-generator",
-      "status": "pass",
-      "detail": "scans back exactly, 481px square",
-      "file": "qr-code.png (622B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "qr-code-generator",
@@ -2197,12 +1557,20 @@
       "viewport": "mobile"
     },
     {
-      "slug": "random-color-generator",
+      "slug": "query-string-builder",
       "status": "pass",
-      "detail": "six hex colours",
-      "file": "random-colors.txt (47B)",
+      "detail": "encoded values and repeated list keys verified",
+      "file": "query-string.txt (62B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "query-string-parser",
+      "status": "pass",
+      "detail": "decoded values, repeated keys and fragment removal verified",
+      "file": "query-parameters.json (80B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "random-color-generator",
@@ -2213,28 +1581,44 @@
       "viewport": "mobile"
     },
     {
-      "slug": "reduce-pdf-resolution",
+      "slug": "random-number-generator",
       "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "reduced_resolution.pdf (1870782B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "reduce-pdf-resolution",
-      "status": "pass",
-      "detail": "3 pages; reduced 6782849 bytes; page text flattened",
-      "file": "reduced_resolution.pdf (1870782B)",
+      "detail": "5 whole numbers from 1 to 100",
+      "file": "random-numbers.txt (14B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "regex-tester",
+      "slug": "random-password-list",
       "status": "pass",
-      "detail": "matches, positions and groups listed",
-      "file": "regex-result.txt (167B)",
+      "detail": "10 distinct 16-character passwords with all four character types",
+      "file": "password-list.txt (169B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "random-string-generator",
+      "status": "pass",
+      "detail": "5 distinct 32-character alphanumeric strings",
+      "file": "random-strings.txt (164B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "reading-time-calculator",
+      "status": "pass",
+      "detail": "time worked out from the typed speed",
+      "file": "reading-time.txt (110B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "reduce-pdf-resolution",
+      "status": "pass",
+      "detail": "3 pages; reduced 6782848 bytes; page text flattened",
+      "file": "reduced_resolution.pdf (1870783B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "regex-tester",
@@ -2250,23 +1634,7 @@
       "detail": "background see-through, subject and enclosed white kept",
       "file": "subject-no-background.png (798B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "remove-background",
-      "status": "pass",
-      "detail": "background see-through, subject and enclosed white kept",
-      "file": "subject-no-background.png (798B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "remove-background-pdf",
-      "status": "pass",
-      "detail": "3 pages flattened; no source text is searchable",
-      "file": "background-covered_sample.pdf (53239B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "remove-background-pdf",
@@ -2282,23 +1650,7 @@
       "detail": "first matching line and blank lines preserved",
       "file": "unique-lines.txt (14B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "remove-duplicate-lines",
-      "status": "pass",
-      "detail": "first matching line and blank lines preserved",
-      "file": "unique-lines.txt (14B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "remove-duplicate-words",
-      "status": "pass",
-      "detail": "case-insensitive duplicate words removed",
-      "file": "unique-words.txt (45B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "remove-duplicate-words",
@@ -2314,23 +1666,7 @@
       "detail": "whitespace cleanup and line-spacing limits verified",
       "file": "cleaned-text.txt (17B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "remove-extra-spaces",
-      "status": "pass",
-      "detail": "whitespace cleanup and line-spacing limits verified",
-      "file": "cleaned-text.txt (17B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "remove-image-metadata",
-      "status": "pass",
-      "detail": "hidden information gone, picture data identical",
-      "file": "meta-clean.jpg (794B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "remove-image-metadata",
@@ -2346,23 +1682,15 @@
       "detail": "2 pages left",
       "file": "trimmed_sample.pdf (1246B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "remove-pages",
-      "status": "pass",
-      "detail": "2 pages left",
-      "file": "trimmed_sample.pdf (1247B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "remove-watermark-pdf",
+      "slug": "remove-punctuation",
       "status": "pass",
-      "detail": "3 pages flattened; no source text is searchable",
-      "file": "watermark-covered_sample.pdf (53239B)",
+      "detail": "punctuation removed, non-English letters kept",
+      "file": "no-punctuation.txt (29B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "remove-watermark-pdf",
@@ -2378,14 +1706,6 @@
       "detail": "3 pages",
       "file": "repaired_sample.pdf (2438B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "repair-pdf",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "repaired_sample.pdf (2438B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
@@ -2394,13 +1714,29 @@
       "detail": "replacement readable; source page text flattened",
       "file": "replaced_sample.pdf (53676B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "replace-text-pdf",
+      "slug": "reverse-words",
       "status": "pass",
-      "detail": "replacement readable; source page text flattened",
-      "file": "replaced_sample.pdf (53676B)",
+      "detail": "words reversed, spacing kept",
+      "file": "reversed-words.txt (14B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "robots-txt-tester",
+      "status": "pass",
+      "detail": "longest rule decided",
+      "file": "robots-test.txt (313B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "roi-calculator",
+      "status": "pass",
+      "detail": "profit and return percentage verified",
+      "file": "roi-results.txt (73B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2408,25 +1744,25 @@
       "slug": "rotate-pdf",
       "status": "pass",
       "detail": "rotated 90deg, 3 pages",
-      "file": "rotated_sample.pdf (1545B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "rotate-pdf",
-      "status": "pass",
-      "detail": "rotated 90deg, 3 pages",
-      "file": "rotated_sample.pdf (1545B)",
+      "file": "rotated_sample.pdf (1544B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "scan-to-pdf",
+      "slug": "sales-tax-calculator",
       "status": "pass",
-      "detail": "1 pages",
-      "file": "scanned_document.pdf (961B)",
+      "detail": "subtotal, tax amount, and total verified",
+      "file": "sales-tax-results.txt (66B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "salt-generator",
+      "status": "pass",
+      "detail": "16-byte salt, hex and Base64 are the same bytes",
+      "file": "salt.txt (89B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "scan-to-pdf",
@@ -2442,13 +1778,21 @@
       "detail": "order of operations, power, root and degrees verified",
       "file": "calculation.txt (57B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "scientific-calculator",
+      "slug": "secure-token-generator",
       "status": "pass",
-      "detail": "order of operations, power, root and degrees verified",
-      "file": "calculation.txt (57B)",
+      "detail": "one 32-byte hex token",
+      "file": "tokens.txt (64B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "sentence-complexity",
+      "status": "pass",
+      "detail": "sentence counts and Flesch score verified",
+      "file": "sentence-complexity.txt (252B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2458,23 +1802,15 @@
       "detail": "sentence count and sentence-length statistics verified",
       "file": "sentence-count.txt (97B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "sentence-counter",
-      "status": "pass",
-      "detail": "sentence count and sentence-length statistics verified",
-      "file": "sentence-count.txt (97B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "sha1-generator",
+      "slug": "serp-preview",
       "status": "pass",
-      "detail": "40-character digest matches the abc known-answer vector",
-      "file": "sha1.txt (40B)",
+      "detail": "title with a | kept whole",
+      "file": "serp-preview.txt (307B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "sha1-generator",
@@ -2490,23 +1826,7 @@
       "detail": "64-character digest matches the abc known-answer vector",
       "file": "sha256.txt (64B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "sha256-generator",
-      "status": "pass",
-      "detail": "64-character digest matches the abc known-answer vector",
-      "file": "sha256.txt (64B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "sha512-generator",
-      "status": "pass",
-      "detail": "128-character digest matches the abc known-answer vector",
-      "file": "sha512.txt (128B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "sha512-generator",
@@ -2522,14 +1842,6 @@
       "detail": "layers verified",
       "file": "shadow.css (107B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "shadow-layer-generator",
-      "status": "pass",
-      "detail": "layers verified",
-      "file": "shadow.css (107B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
@@ -2538,23 +1850,7 @@
       "detail": "edge 63/237",
       "file": "step-sharpened.png (138B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "sharpen-image",
-      "status": "pass",
-      "detail": "edge 63/237",
-      "file": "step-sharpened.png (138B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "sign-pdf",
-      "status": "pass",
-      "detail": "4 pages | visible marks, not cryptographically signed",
-      "file": "signed_sample.pdf (2722B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "sign-pdf",
@@ -2570,23 +1866,7 @@
       "detail": "diacritics, punctuation, and multiple lines verified",
       "file": "slugs.txt (24B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "slugify-text",
-      "status": "pass",
-      "detail": "diacritics, punctuation, and multiple lines verified",
-      "file": "slugs.txt (24B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "speed-converter",
-      "status": "pass",
-      "detail": "exact speed verified",
-      "file": "speed-conversion.txt (197B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "speed-converter",
@@ -2602,23 +1882,23 @@
       "detail": "zip of 3 PDFs",
       "file": "split-pdf.zip (3162B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "split-pdf",
+      "slug": "sql-formatter",
       "status": "pass",
-      "detail": "zip of 3 PDFs",
-      "file": "split-pdf.zip (3162B)",
+      "detail": "clauses laid out, quoted text kept",
+      "file": "formatted.sql (62B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "string-escape",
+      "slug": "sql-minifier",
       "status": "pass",
-      "detail": "quotes, backslashes, newline, and tab escapes verified",
-      "file": "escaped-string.txt (27B)",
+      "detail": "comments removed, quoted text kept",
+      "file": "minified.sql (40B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "string-escape",
@@ -2634,39 +1914,15 @@
       "detail": "quotes, backslashes, newline, and tab round-trip verified",
       "file": "unescaped-string.txt (22B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "string-unescape",
-      "status": "pass",
-      "detail": "quotes, backslashes, newline, and tab round-trip verified",
-      "file": "unescaped-string.txt (22B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
       "slug": "svg-blob-generator",
       "status": "pass",
       "detail": "five-point closed shape",
-      "file": "blob.svg (238B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "svg-blob-generator",
-      "status": "pass",
-      "detail": "five-point closed shape",
-      "file": "blob.svg (237B)",
+      "file": "blob.svg (239B)",
       "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "svg-path-editor",
-      "status": "pass",
-      "detail": "path and parsed colour written",
-      "file": "path.svg (169B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "svg-path-editor",
@@ -2682,14 +1938,6 @@
       "detail": "grid pattern verified",
       "file": "pattern.svg (319B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "svg-pattern-generator",
-      "status": "pass",
-      "detail": "grid pattern verified",
-      "file": "pattern.svg (319B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
@@ -2698,31 +1946,7 @@
       "detail": "triangle clip-path",
       "file": "polygon-clip-path.css (47B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "svg-polygon-generator",
-      "status": "pass",
-      "detail": "triangle clip-path",
-      "file": "polygon-clip-path.css (47B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "svg-to-jpg",
-      "status": "pass",
-      "detail": "jpg",
-      "file": "sample.jpg (1126B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "svg-to-jpg",
-      "status": "pass",
-      "detail": "jpg 64x48",
-      "file": "sample.jpg (1126B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "svg-to-jpg",
@@ -2735,34 +1959,18 @@
     {
       "slug": "svg-to-png",
       "status": "pass",
-      "detail": "png",
-      "file": "sample.png (797B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "svg-to-png",
-      "status": "pass",
-      "detail": "128x96, drawn sharp at twice the size",
-      "file": "sample.png (1707B)",
-      "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "svg-to-png",
-      "status": "pass",
       "detail": "128x96, drawn sharp at twice the size",
       "file": "sample.png (1707B)",
       "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "temperature-converter",
+      "slug": "syllable-counter",
       "status": "pass",
-      "detail": "temperature formula verified",
-      "file": "temperature-conversion.txt (113B)",
+      "detail": "per-line counts, non-English word not counted",
+      "file": "syllables.txt (209B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "temperature-converter",
@@ -2773,12 +1981,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "text-diff-checker",
+      "slug": "text-column-formatter",
       "status": "pass",
-      "detail": "unified diff verified line by line",
-      "file": "comparison.diff (71B)",
+      "detail": "quoted comma kept in one column",
+      "file": "columns.txt (32B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "text-diff-checker",
@@ -2789,12 +1997,20 @@
       "viewport": "mobile"
     },
     {
-      "slug": "text-repeater",
+      "slug": "text-encoding-detector",
       "status": "pass",
-      "detail": "repeat count and comma separator verified",
-      "file": "repeated-text.txt (10B)",
+      "detail": "sizes, writing systems and no false warning",
+      "file": "encoding-report.txt (421B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "text-prefix-suffix",
+      "status": "pass",
+      "detail": "typed prefix and suffix added to each line",
+      "file": "prefixed-lines.txt (13B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "text-repeater",
@@ -2810,23 +2026,15 @@
       "detail": "character reversal preserves Unicode code points",
       "file": "reversed-text.txt (6B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "text-reverser",
-      "status": "pass",
-      "detail": "character reversal preserves Unicode code points",
-      "file": "reversed-text.txt (6B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "text-sorter",
+      "slug": "text-similarity-checker",
       "status": "pass",
-      "detail": "numeric text sorting verified",
-      "file": "sorted-text.txt (6B)",
+      "detail": "three scores verified against hand-worked values",
+      "file": "text-similarity.txt (341B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "text-sorter",
@@ -2837,12 +2045,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "text-to-list",
+      "slug": "text-statistics",
       "status": "pass",
-      "detail": "numbered lines verified",
-      "file": "text-list.txt (16B)",
+      "detail": "non-English letters and capitals counted, emoji is one character",
+      "file": "text-statistics.txt (241B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "text-to-list",
@@ -2853,12 +2061,28 @@
       "viewport": "mobile"
     },
     {
-      "slug": "time-converter",
+      "slug": "text-to-morse",
       "status": "pass",
-      "detail": "year assumption applied",
-      "file": "time-conversion.txt (297B)",
+      "detail": "letters and word gap verified",
+      "file": "morse.txt (43B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "text-to-slug",
+      "status": "pass",
+      "detail": "accents turned into plain letters",
+      "file": "slugs.txt (25B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "text-wrap",
+      "status": "pass",
+      "detail": "wrapped at the typed width, paragraph break kept",
+      "file": "wrapped-text.txt (26B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "time-converter",
@@ -2869,12 +2093,20 @@
       "viewport": "mobile"
     },
     {
-      "slug": "timestamp-converter",
+      "slug": "time-duration-calculator",
       "status": "pass",
-      "detail": "known timestamp verified",
-      "file": "timestamp.txt (172B)",
+      "detail": "combined duration and time-unit conversions verified",
+      "file": "time-duration-results.txt (62B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "time-zone-converter",
+      "status": "pass",
+      "detail": "summer time applied on both sides",
+      "file": "time-zone-conversion.txt (205B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "timestamp-converter",
@@ -2890,13 +2122,29 @@
       "detail": "typed colour is step 500",
       "file": "color-scale.txt (272B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "tint-shade-generator",
+      "slug": "tip-calculator",
       "status": "pass",
-      "detail": "typed colour is step 500",
-      "file": "color-scale.txt (272B)",
+      "detail": "tip, total, and per-person share verified",
+      "file": "tip-results.txt (64B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "title-case-converter",
+      "status": "pass",
+      "detail": "joining words lower case, iPhone kept",
+      "file": "title-case.txt (33B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "tsv-converter",
+      "status": "pass",
+      "detail": "CSV to TSV keeps the quoted cell whole",
+      "file": "converted.txt (34B)",
       "errors": [],
       "viewport": "mobile"
     },
@@ -2906,23 +2154,15 @@
       "detail": "accented, CJK, and emoji escapes verified",
       "file": "unicode-escaped.txt (38B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "unicode-escape",
-      "status": "pass",
-      "detail": "accented, CJK, and emoji escapes verified",
-      "file": "unicode-escaped.txt (38B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "unicode-unescape",
+      "slug": "unicode-inspector",
       "status": "pass",
-      "detail": "accented, CJK, and emoji round-trip verified",
-      "file": "unicode-decoded.txt (20B)",
+      "detail": "code points and UTF-8 bytes verified",
+      "file": "code-points.txt (163B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "unicode-unescape",
@@ -2938,23 +2178,7 @@
       "detail": "category switch and temperature formula verified",
       "file": "unit-conversion.txt (113B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "unit-converter",
-      "status": "pass",
-      "detail": "category switch and temperature formula verified",
-      "file": "unit-conversion.txt (113B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "unix-time-converter",
-      "status": "pass",
-      "detail": "known timestamp verified",
-      "file": "unix-time.txt (172B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "unix-time-converter",
@@ -2970,23 +2194,7 @@
       "detail": "3 pages",
       "file": "unlocked_sample.pdf (1532B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "unlock-pdf",
-      "status": "pass",
-      "detail": "3 pages",
-      "file": "unlocked_sample.pdf (1532B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "url-decoder",
-      "status": "pass",
-      "detail": "Unicode URL-component round-trip verified",
-      "file": "url-decoded.txt (32B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "url-decoder",
@@ -3002,23 +2210,15 @@
       "detail": "Unicode URL-component encoding verified",
       "file": "url-encoded.txt (76B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "url-encoder",
-      "status": "pass",
-      "detail": "Unicode URL-component encoding verified",
-      "file": "url-encoded.txt (76B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
-      "slug": "user-agent-parser",
+      "slug": "url-parser",
       "status": "pass",
-      "detail": "Edge not mistaken for Chrome",
-      "file": "user-agent.txt (370B)",
+      "detail": "parts verified, repeated parameter kept",
+      "file": "url-parts.txt (197B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "user-agent-parser",
@@ -3029,12 +2229,20 @@
       "viewport": "mobile"
     },
     {
-      "slug": "wcag-color-pair",
+      "slug": "uuid-generator",
       "status": "pass",
-      "detail": "ratio not rounded up, nearest passing colour given",
-      "file": "contrast.txt (774B)",
+      "detail": "downloaded value is a valid version 4 UUID",
+      "file": "uuids.txt (36B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
+    },
+    {
+      "slug": "uuid-validator",
+      "status": "pass",
+      "detail": "version 7, variant and embedded time verified",
+      "file": "uuid-check.txt (170B)",
+      "errors": [],
+      "viewport": "mobile"
     },
     {
       "slug": "wcag-color-pair",
@@ -3050,23 +2258,7 @@
       "detail": "831652B WebP",
       "file": "compression-noise-compressed.webp (831652B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "webp-compressor",
-      "status": "pass",
-      "detail": "831652B WebP",
-      "file": "compression-noise-compressed.webp (831652B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "webp-to-jpg",
-      "status": "pass",
-      "detail": "jpg 8x6",
-      "file": "quad.jpg (878B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "webp-to-jpg",
@@ -3082,23 +2274,7 @@
       "detail": "all four corners exact",
       "file": "quad.png (123B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "webp-to-png",
-      "status": "pass",
-      "detail": "all four corners exact",
-      "file": "quad.png (123B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "weight-converter",
-      "status": "pass",
-      "detail": "exact pound verified",
-      "file": "weight-conversion.txt (315B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "weight-converter",
@@ -3114,23 +2290,7 @@
       "detail": "303375B to 137078B, both pictures in place",
       "file": "pictures-compressed.docx (137078B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "word-compressor",
-      "status": "pass",
-      "detail": "303375B to 137078B, both pictures in place",
-      "file": "pictures-compressed.docx (137078B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "word-counter",
-      "status": "pass",
-      "detail": "word, character, sentence, paragraph, and duration counts verified",
-      "file": "word-count.txt (118B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "word-counter",
@@ -3141,12 +2301,12 @@
       "viewport": "mobile"
     },
     {
-      "slug": "word-page-extractor",
+      "slug": "word-frequency-analyzer",
       "status": "pass",
-      "detail": "ticked parts only, one picture",
-      "file": "chapters-extract.docx (35673B)",
+      "detail": "counts verified, including a word named like a built-in",
+      "file": "word-frequency.csv (70B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
       "slug": "word-page-extractor",
@@ -3162,23 +2322,7 @@
       "detail": "4 Word files, each with its own text, pictures and page shape",
       "file": "word-splitter.zip (141397B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "word-splitter",
-      "status": "pass",
-      "detail": "4 Word files, each with its own text, pictures and page shape",
-      "file": "word-splitter.zip (141397B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "word-to-html",
-      "status": "pass",
-      "detail": "headings, list, table, 2 pictures",
-      "file": "chapters.html (1250B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "word-to-html",
@@ -3194,23 +2338,7 @@
       "detail": "1600x1966 JPG",
       "file": "chapters.jpg (98731B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "word-to-jpg",
-      "status": "pass",
-      "detail": "1600x1966 JPG",
-      "file": "chapters.jpg (98731B)",
-      "errors": [],
       "viewport": "mobile"
-    },
-    {
-      "slug": "word-to-pdf",
-      "status": "pass",
-      "detail": "1 page, text read back",
-      "file": "pictures.pdf (269867B)",
-      "errors": [],
-      "viewport": "desktop"
     },
     {
       "slug": "word-to-pdf",
@@ -3226,14 +2354,6 @@
       "detail": "1600x1966, text and both pictures drawn",
       "file": "chapters.png (160773B)",
       "errors": [],
-      "viewport": "desktop"
-    },
-    {
-      "slug": "word-to-png",
-      "status": "pass",
-      "detail": "1600x1966, text and both pictures drawn",
-      "file": "chapters.png (160773B)",
-      "errors": [],
       "viewport": "mobile"
     },
     {
@@ -3242,13 +2362,53 @@
       "detail": "text, tabs, table rows and list items",
       "file": "chapters.txt (245B)",
       "errors": [],
-      "viewport": "desktop"
+      "viewport": "mobile"
     },
     {
-      "slug": "word-to-txt",
+      "slug": "xml-formatter",
       "status": "pass",
-      "detail": "text, tabs, table rows and list items",
-      "file": "chapters.txt (245B)",
+      "detail": "nested tags indented, text and comment kept",
+      "file": "formatted.xml (77B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "xml-minifier",
+      "status": "pass",
+      "detail": "inter-tag whitespace removed, text and comment kept",
+      "file": "minified.xml (49B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "xml-to-csv",
+      "status": "pass",
+      "detail": "rows without a <record> tag",
+      "file": "data.csv (35B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "xml-to-json",
+      "status": "pass",
+      "detail": "attributes, repeated tags, mixed text and CDATA verified",
+      "file": "converted.json (200B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "yaml-to-json",
+      "status": "pass",
+      "detail": "nested map and list converted, 20-digit number kept",
+      "file": "converted.json (122B)",
+      "errors": [],
+      "viewport": "mobile"
+    },
+    {
+      "slug": "yaml-validator",
+      "status": "pass",
+      "detail": "valid document reported with parsed form",
+      "file": "yaml-validation.txt (64B)",
       "errors": [],
       "viewport": "mobile"
     }

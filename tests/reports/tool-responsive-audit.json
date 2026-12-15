@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T12:07:38.811Z",
+  "generatedAt": "2026-12-15T09:14:29.356Z",
   "baseUrl": "http://localhost:8080",
   "catalogTotal": 355,
   "checkTotal": 2130,
@@ -38,9 +38,25 @@
     },
     "desktop-dark": {
       "total": 355,
-      "clean": 355,
-      "issues": 0
+      "clean": 354,
+      "issues": 1
     }
   },
-  "failures": []
+  "failures": [
+    {
+      "slug": "image-saturation",
+      "title": "Image Saturation",
+      "viewport": "desktop",
+      "theme": "dark",
+      "httpStatus": 200,
+      "issues": [
+        "missing-page-title"
+      ],
+      "pageTitle": "",
+      "overflow": 0,
+      "visibleControls": 0,
+      "errors": [],
+      "exception": ""
+    }
+  ]
 }
