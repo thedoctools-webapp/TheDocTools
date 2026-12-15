@@ -1,6 +1,7 @@
 // Provider abstraction + failover for every notification channel.
 // Credentials are ONLY read from edge function secrets, never from the DB.
 import { classifyHttp, type FailureClass } from "./retry.ts";
+import { safeFetch } from "../ssrf.ts";
 
 export type Channel = "email" | "sms" | "push" | "inapp" | "slack" | "discord" | "webhook";
 
@@ -39,7 +40,9 @@ function secret(row: ProviderRow): string | null {
 }
 
 async function post(url: string, init: RequestInit): Promise<SendOutput> {
-  const res = await fetch(url, init);
+  // Slack, Discord and generic webhook addresses are saved by people, so every
+  // send goes through the private-address guard.
+  const res = await safeFetch(url, init, { timeoutMs: 15000 });
   const body = await res.text();
   let parsed: Record<string, unknown> = {};
   try {

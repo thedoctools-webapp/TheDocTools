@@ -5,6 +5,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { redact, redactString } from "../_shared/monitoring/redact.ts";
+import { trustedScopeId, trustedUserId } from "../_shared/security-boundaries.ts";
+import { loadTrustedScopes } from "../_shared/trusted-scopes.ts";
 
 const MAX_PER_SIGNAL = 500;
 const SEVERITIES = new Set(["DEBUG", "INFO", "WARN", "ERROR", "FATAL"]);
@@ -73,6 +75,28 @@ Deno.serve(async (req) => {
     { auth: { persistSession: false } },
   );
 
+  // Who a record belongs to is never taken from the request body: a user label
+  // is kept only for the verified caller, an organisation or tenant label only
+  // when that caller belongs to it. Signed-out telemetry carries none.
+  let verifiedUserId: string | null = null;
+  const authHeader = req.headers.get("Authorization");
+  if (authHeader?.startsWith("Bearer ")) {
+    const asCaller = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      global: { headers: { Authorization: authHeader } },
+      auth: { persistSession: false },
+    });
+    const { data } = await asCaller.auth.getClaims(authHeader.slice(7));
+    const sub = data?.claims?.sub;
+    const role = data?.claims?.role;
+    if (typeof sub === "string" && role === "authenticated" && uuid(sub)) verifiedUserId = sub;
+  }
+  const trustedScopes = await loadTrustedScopes(supabase, verifiedUserId);
+  const owner = (record: Json) => ({
+    user_id: trustedUserId(record.user_id, verifiedUserId),
+    organization_id: trustedScopeId(record.organization_id, trustedScopes),
+    tenant_id: trustedScopeId(record.tenant_id, trustedScopes),
+  });
+
   const logRows = arr(body.logs).map((l) => ({
     log_id: str(l.log_id, 80) ?? crypto.randomUUID(),
     timestamp: iso(l.timestamp),
@@ -96,9 +120,7 @@ Deno.serve(async (req) => {
     parent_span_id: str(l.parent_span_id, 32),
     request_id: str(l.request_id, 120),
     correlation_id: str(l.correlation_id, 120),
-    user_id: uuid(l.user_id),
-    organization_id: uuid(l.organization_id),
-    tenant_id: uuid(l.tenant_id),
+    ...owner(l),
   }));
 
   const metricRows = arr(body.metrics)
@@ -135,9 +157,7 @@ Deno.serve(async (req) => {
       attributes: obj(s.attributes),
       request_id: str(s.request_id, 120),
       correlation_id: str(s.correlation_id, 120),
-      user_id: uuid(s.user_id),
-      organization_id: uuid(s.organization_id),
-      tenant_id: uuid(s.tenant_id),
+      ...owner(s),
     }));
 
   const eventRows = arr(body.events)
@@ -153,9 +173,7 @@ Deno.serve(async (req) => {
       span_id: str(e.span_id, 32),
       request_id: str(e.request_id, 120),
       correlation_id: str(e.correlation_id, 120),
-      user_id: uuid(e.user_id),
-      organization_id: uuid(e.organization_id),
-      tenant_id: uuid(e.tenant_id),
+      ...owner(e),
     }));
 
   const accepted: Record<string, number> = { logs: 0, metrics: 0, spans: 0, events: 0 };

@@ -7,6 +7,7 @@ import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
 import { getCaller } from "../_shared/authz.ts";
 import { authenticateCronRequest } from "../_shared/cron-auth.ts";
 import { canTriageLogs, trustedLogLevel } from "../_shared/log-drain-policy.ts";
+import { safeFetch } from "../_shared/ssrf.ts";
 
 interface LogEntry {
   level?: "debug" | "info" | "warn" | "error" | "critical";
@@ -202,7 +203,7 @@ Deno.serve(async (req) => {
                 let responseStatus: number | null = null;
                 let errorMsg: string | null = null;
                 try {
-                  const res = await fetch(h.url, {
+                  const res = await safeFetch(h.url, {
                     method: "POST",
                     headers: {
                       "content-type": "application/json",

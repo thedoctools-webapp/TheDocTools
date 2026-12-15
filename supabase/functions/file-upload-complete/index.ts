@@ -1,11 +1,12 @@
 // File Upload Complete: finalizes an upload session, creates file_asset + version, updates quota.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
-import { isOwnedByUser } from "../_shared/security-boundaries.ts";
+import { isOwnedByUser, uploadedObjectProblem } from "../_shared/security-boundaries.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
+const MAX_BYTES = 500 * 1024 * 1024; // same ceiling as file-upload-init
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -59,7 +60,22 @@ Deno.serve(async (req) => {
       .from(session.target_bucket)
       .list(dir, { search: base });
     if (headErr) throw headErr;
-    if (!head?.find((o) => o.name === base)) return json({ error: "upload not found in storage" }, 400);
+    const stored = head?.find((o) => o.name === base);
+    if (!stored) return json({ error: "upload not found in storage" }, 400);
+
+    // The upload link cannot limit what is sent through it, so the stored file
+    // is measured here. A file larger than declared (or than the ceiling) is
+    // removed and refused, and the measured size is what gets recorded.
+    const storedMeta = (stored.metadata ?? {}) as { size?: unknown; mimetype?: unknown };
+    const actualBytes = typeof storedMeta.size === "number" ? storedMeta.size : null;
+    const sizeProblem = uploadedObjectProblem(Number(session.total_bytes), actualBytes, MAX_BYTES);
+    if (sizeProblem) {
+      await admin.storage.from(session.target_bucket).remove([session.target_path]);
+      await admin.from("file_upload_sessions").update({ status: "failed" }).eq("id", session_id);
+      return json({ error: "upload_rejected", reason: sizeProblem }, 413);
+    }
+    session.total_bytes = actualBytes;
+    if (typeof storedMeta.mimetype === "string" && storedMeta.mimetype) session.mime_type = storedMeta.mimetype;
 
     const ext = (session.original_name.includes(".") ? session.original_name.split(".").pop() : "") || null;
 

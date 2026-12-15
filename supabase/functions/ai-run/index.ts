@@ -6,6 +6,8 @@ import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { problemResponse } from "../_shared/problem.ts";
 import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
+import { endsWithUserMessage } from "../_shared/security-boundaries.ts";
+import { recordAiRunBeforeCall } from "../_shared/ai-run-record.ts";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const DEFAULT_MODEL = "google/gemini-3-flash-preview";
@@ -72,7 +74,7 @@ Deno.serve(async (req) => {
       );
     }
     const body = parsed.data;
-    if (!hasOnlyUserAssistantRoles(body.messages)) {
+    if (!hasOnlyUserAssistantRoles(body.messages) || !endsWithUserMessage(body.messages)) {
       return problemResponse({ code: "bad_request", detail: "Only user and assistant messages are allowed." }, corsHeaders);
     }
     const model = body.model ?? DEFAULT_MODEL;
@@ -102,6 +104,19 @@ Deno.serve(async (req) => {
       );
     }
 
+    // The daily cap counts recorded runs, so a run that cannot be recorded is not sent.
+    const runId = await recordAiRunBeforeCall(supabase, {
+      user_id: user.id,
+      tool_id: body.tool_id ?? null,
+      prompt_id: body.prompt_id ?? null,
+      model,
+      input: body.messages,
+      cost_credits: 1,
+    });
+    if (!runId) {
+      return problemResponse({ code: "internal", detail: "The run could not be recorded" }, corsHeaders);
+    }
+
     const upstream = await fetch(GATEWAY, {
       method: "POST",
       headers: {
@@ -128,22 +143,12 @@ Deno.serve(async (req) => {
       );
     }
 
-    await supabase.rpc("increment_ai_credits", { _user_id: user.id, _delta: -1 }).catch(() => {});
+    await supabase.rpc("increment_ai_credits", { _user_id: user.id, _delta: -1 }).then(() => undefined, () => undefined);
     await supabase.from("ai_credit_ledger").insert({
       user_id: user.id,
       delta: -1,
       reason: "ai_run",
-    }).catch(() => {});
-
-    await supabase.from("ai_runs").insert({
-      user_id: user.id,
-      tool_id: body.tool_id ?? null,
-      prompt_id: body.prompt_id ?? null,
-      model,
-      input: body.messages,
-      status: "streaming",
-      cost_credits: 1,
-    }).catch(() => {});
+    }).then(() => undefined, () => undefined);
 
     return new Response(upstream.body, {
       headers: {

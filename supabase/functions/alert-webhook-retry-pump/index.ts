@@ -5,6 +5,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { authenticateCronRequest } from "../_shared/cron-auth.ts";
+import { safeFetch } from "../_shared/ssrf.ts";
 
 const BACKOFF_MS = [60_000, 5 * 60_000, 30 * 60_000, 2 * 60 * 60_000, 6 * 60 * 60_000];
 
@@ -55,7 +56,7 @@ Deno.serve(async (req) => {
     let responseStatus: number | null = null;
     let errorMsg: string | null = null;
     try {
-      const res = await fetch(hook.url, {
+      const res = await safeFetch(hook.url, {
         method: "POST",
         headers: {
           "content-type": "application/json",

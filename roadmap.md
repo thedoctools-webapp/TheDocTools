@@ -279,10 +279,12 @@
 ## Phase 2 Stage 2: controlled remediation (brief of 2026-12-15)
 - [x] Deep scan read: 47 findings (5 critical, 42 warnings).
 - [x] Stage 2A: 5 critical findings fixed and tested (33 allow/deny tests as simulated users, live refused requests as a visitor); Super Admin can only be granted, changed or removed by a Super Admin; same-rule sweep fixed signing keys, site settings, tool AI settings, tool feature switches and the file scanner (17 tests). Report: `docs/audits/phase2-stage2-security-2026-12-15.md`.
-- [ ] Stage 2B: the 41 remaining warnings (forged events, monitoring ingestion, upload validation, expired file grants, passkey enumeration, AI prompt access and message roles, rate limits, newsletter confirm, tracking sessions, category analytics, workspace invites, role-check functions). Each needs allow/deny tests.
+- [x] Stage 2B: 41 remaining warnings handled. 26 fixed and tested (48 allow/deny tests as simulated users, live refused requests as a visitor, 10 new server rule tests), 8 tightened, 1 partly fixed, 4 left as designed, 2 need a decision. Same-rule sweep put every outgoing request to a saved address behind the private-address guard. Report: `docs/audits/phase2-stage2b-warnings-2026-12-15.md`.
+- [ ] Owner decisions from Stage 2B: newsletter confirmation email; public leaderboard; missing system-events store (emit always fails); blog comments fail because post authors are not accounts; audit archive job has a crash pattern before its delete step (not changed, deletion needs approval).
+- [ ] Fresh deep scan after the owner decisions, before final sign-off.
 - [ ] Owner decision: 146 admin tables accept changes from an admin sign-in without two-factor when called directly (the screens already require it). Closing this everywhere means asifvy1@gmail.com can do nothing as admin until two-factor is set up; held because that account's requirements must not change without approval.
-- [ ] Owner decision: live tests with real test accounts (question asked); until then tests use simulated sign-ins inside the database.
-- [ ] Remove the visitor read grant on `security_test_runs` (returns nothing today) with the next database change.
+- [x] Owner decision: security tests use simulated sign-ins only.
+- [x] Visitor read grant on `security_test_runs` removed.
 - [ ] Stage 2C scheduled tasks: repair notification-dispatch credential and verify a run; check then move the two every-minute tasks to 5 minutes; add history retention for new history only. No existing history deleted until the owner approves after a backup and recovery assessment.
 - [ ] Stage 2D catalogue: add Image Upscaler row, align 7 names, fix dashboard SEO overview and sitemap preview counts, exclude archived from live counts, keep 27 archived rows.
 - [ ] Stage 2E free access: hide Pricing, Pro, Business, Checkout, Billing, Workspace Billing, Enterprise Quote, AI Credits pages and links; remove upgrade and plan wording from All Tools, AI Summarize, dashboard overview, team settings; keep billing code inactive.

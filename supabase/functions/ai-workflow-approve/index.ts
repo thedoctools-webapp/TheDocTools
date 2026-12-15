@@ -2,6 +2,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { canDecideWorkflowApproval } from "../_shared/authz.ts";
+import { canDecideOwnRunApproval } from "../_shared/security-boundaries.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -51,13 +52,21 @@ Deno.serve(async (req) => {
     return json({ error: "forbidden" }, 403);
   }
 
-  await admin.from("ai_workflow_approvals").update({
+  // Nobody approves a run they started themselves, whatever role they hold.
+  const { data: ownerRow } = await admin.from("ai_workflow_runs")
+    .select("user_id").eq("id", approval.run_id).maybeSingle();
+  if (!canDecideOwnRunApproval(ownerRow?.user_id ?? null, user.id, body.decision)) {
+    return json({ error: "cannot_approve_own_run" }, 403);
+  }
+
+  const { error: decideError } = await admin.from("ai_workflow_approvals").update({
     status: body.decision === "approve" ? "approved" : "rejected",
     decision: body.data ?? {},
     reason: body.reason ?? null,
     decided_at: new Date().toISOString(),
     decided_by: user.id,
   }).eq("id", approval.id);
+  if (decideError) return json({ error: "decision_not_saved" }, 403);
 
   await admin.from("ai_workflow_events").insert({
     run_id: approval.run_id, step_id: approval.step_id, type: `approval.${body.decision}`,

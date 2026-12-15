@@ -3,13 +3,20 @@
 // Invoked by pg_cron on a daily schedule or manually by admins.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
+import { requirePlatformAdminOrCronRequest } from "../_shared/authz.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
+  const denied = await requirePlatformAdminOrCronRequest(req);
+  if (denied) return denied;
+
   try {
     const url = new URL(req.url);
     const dayParam = url.searchParams.get("day");
+    if (dayParam && !/^\d{4}-\d{2}-\d{2}$/.test(dayParam)) {
+      return Response.json({ error: "day must be YYYY-MM-DD" }, { status: 400, headers: corsHeaders });
+    }
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,

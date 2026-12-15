@@ -12,31 +12,15 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
-  const body = await req.json().catch(() => ({}));
-  const email = (body?.email ?? "").toLowerCase();
 
-  let allowCredentials: { id: string; transports?: string[] }[] | undefined;
-  let userId: string | null = null;
-  if (email) {
-    const { data: list } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
-    const u = list?.users?.find((x) => x.email?.toLowerCase() === email);
-    if (u) {
-      userId = u.id;
-      const { data: creds } = await admin
-        .from("webauthn_credentials")
-        .select("credential_id, transports")
-        .eq("user_id", u.id);
-      allowCredentials = (creds ?? []).map((c) => ({
-        id: c.credential_id,
-        transports: (c.transports ?? []) as any,
-      }));
-    }
-  }
-
+  // No account lookup here: listing the passkeys of whatever email address is
+  // typed would tell anyone which accounts exist and which keys they hold.
+  // The browser offers the passkeys stored for this site, and the verify step
+  // finds the account from the passkey that answers.
+  const userId: string | null = null;
   const options = await generateAuthenticationOptions({
     rpID: RP_ID,
     userVerification: "preferred",
-    allowCredentials: allowCredentials as any,
   });
 
   await admin.from("webauthn_challenges").insert({

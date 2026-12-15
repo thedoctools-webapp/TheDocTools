@@ -1,11 +1,13 @@
 // File Download: verifies access and returns a signed download URL.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
-import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
+import { isGrantCurrent, isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
+// A link keeps working until it runs out, even if access is withdrawn meanwhile, so it is short.
+const LINK_SECONDS = 60;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -42,12 +44,12 @@ Deno.serve(async (req) => {
     if (!allowed) {
       const { data: perm } = await admin
         .from("file_permissions")
-        .select("id")
+        .select("id, expires_at")
         .eq("file_id", assetId)
         .eq("principal_type", "user")
         .eq("principal_id", userId)
-        .limit(1);
-      allowed = !!perm?.length;
+        .limit(50);
+      allowed = (perm ?? []).some((grant) => isGrantCurrent(grant.expires_at, Date.now()));
     }
     if (!allowed) return json({ error: "forbidden" }, 403);
     if (asset.virus_scan_status === "infected" || asset.status === "quarantined") {
@@ -56,7 +58,7 @@ Deno.serve(async (req) => {
 
     const { data: signed, error: signErr } = await admin.storage
       .from(asset.bucket)
-      .createSignedUrl(asset.storage_path, 300, { download: asset.display_name });
+      .createSignedUrl(asset.storage_path, LINK_SECONDS, { download: asset.display_name });
     if (signErr) throw signErr;
 
     await admin.from("file_events").insert({
@@ -70,7 +72,7 @@ Deno.serve(async (req) => {
       .update({ last_accessed_at: new Date().toISOString() })
       .eq("id", assetId);
 
-    return json({ download_url: signed.signedUrl, expires_in: 300 });
+    return json({ download_url: signed.signedUrl, expires_in: LINK_SECONDS });
   } catch (err) {
     console.error("file-download error", err);
     return json({ error: (err as Error).message }, 500);

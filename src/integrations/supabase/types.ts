@@ -19931,6 +19931,11 @@ export type Database = {
         Returns: number
       }
       authz_revoke_role: { Args: { _binding_id: string }; Returns: boolean }
+      can_inspect_org_user: {
+        Args: { _org: string; _target: string }
+        Returns: boolean
+      }
+      can_inspect_user: { Args: { _target: string }; Returns: boolean }
       check_and_consume_ai_budget: {
         Args: { _credits?: number; _tenant_id: string; _tool_slug: string }
         Returns: Json

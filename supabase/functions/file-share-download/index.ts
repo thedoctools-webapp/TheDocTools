@@ -7,6 +7,8 @@ import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+// A link keeps working until it runs out, even if the share is withdrawn meanwhile, so it is short.
+const LINK_SECONDS = 60;
 
 async function sha256(input: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
@@ -59,7 +61,7 @@ Deno.serve(async (req) => {
     const filename = asset.display_name || asset.original_name;
     const { data: signed, error: signErr } = await admin.storage
       .from(asset.bucket)
-      .createSignedUrl(asset.storage_path, 300, { download: filename });
+      .createSignedUrl(asset.storage_path, LINK_SECONDS, { download: filename });
     if (signErr) throw signErr;
 
     await admin.from("file_shares").update({ download_count: share.download_count + 1 }).eq("id", share.id);
@@ -72,7 +74,7 @@ Deno.serve(async (req) => {
 
     return json({
       download_url: signed.signedUrl,
-      expires_in: 300,
+      expires_in: LINK_SECONDS,
       filename,
       size_bytes: asset.size_bytes,
       mime_type: asset.mime_type,

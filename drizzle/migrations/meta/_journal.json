@@ -225,6 +225,13 @@
       "when": 1797329270262,
       "tag": "0031_stage2_same_rule_sweep_secrets_and_two_factor",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797330473530,
+      "tag": "0032_stage2b_remaining_warnings",
+      "breakpoints": true
     }
   ]
 }

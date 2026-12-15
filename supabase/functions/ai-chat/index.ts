@@ -10,6 +10,8 @@ import {
   LOVABLE_AIG_RUN_ID_HEADER,
 } from "../_shared/ai-gateway.ts";
 import { enforceRateLimit } from "../_shared/rate-limit.ts";
+import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
+import { endsWithUserMessage } from "../_shared/security-boundaries.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -89,6 +91,15 @@ Deno.serve(async (req) => {
 
   if (!Array.isArray(body.messages) || body.messages.length === 0) {
     return new Response(JSON.stringify({ error: "messages_required" }), {
+      status: 400,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  // The instructions come from this file only: a caller may send its own and
+  // the assistant's earlier turns, never a system or tool turn.
+  if (!hasOnlyUserAssistantRoles(body.messages) || !endsWithUserMessage(body.messages)) {
+    return new Response(JSON.stringify({ error: "only_user_and_assistant_messages_allowed" }), {
       status: 400,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

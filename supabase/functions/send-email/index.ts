@@ -6,6 +6,7 @@ import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { problemResponse } from "../_shared/problem.ts";
 import { withIdempotency } from "../_shared/idempotency.ts";
+import { tokenAssuranceLevel } from "../_shared/security-boundaries.ts";
 
 const emailAddr = z.string().trim().email().max(255);
 const TemplateBodySchema = z.object({
@@ -74,7 +75,9 @@ Deno.serve(async (req) => {
         _user_id: subject,
         _slug: "admin.access",
       });
-      if (permissionError || canSend !== true) {
+      // The permission lookup runs with the service credential, which carries no
+      // two-factor level, so the caller's own verified token is checked here.
+      if (permissionError || canSend !== true || tokenAssuranceLevel(auth) !== "aal2") {
         return problemResponse({ code: "forbidden", detail: "Administrative access required" }, corsHeaders);
       }
       authenticatedUserId = subject;

@@ -6,6 +6,8 @@ import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { z } from "npm:zod@3.23.8";
 import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
+import { endsWithUserMessage } from "../_shared/security-boundaries.ts";
+import { recordAiRunBeforeCall } from "../_shared/ai-run-record.ts";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const DEFAULT_MODEL = "google/gemini-3-pro-preview";
@@ -51,7 +53,7 @@ Deno.serve(async (req) => {
     const parsed = BodySchema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) return json({ error: "invalid_messages_or_request" }, 400);
     const body: Body = parsed.data;
-    if (!hasOnlyUserAssistantRoles(body.messages)) {
+    if (!hasOnlyUserAssistantRoles(body.messages) || !endsWithUserMessage(body.messages)) {
       return json({ error: "only_user_and_assistant_messages_allowed" }, 400);
     }
 
@@ -67,6 +69,16 @@ Deno.serve(async (req) => {
     if (!apiKey) return json({ error: "gateway_not_configured" }, 500);
 
     const model = body.model ?? DEFAULT_MODEL;
+    // A run that cannot be recorded is not sent to the model.
+    const runId = await recordAiRunBeforeCall(supabase, {
+      user_id: user.id,
+      tool_id: body.tool_id ?? null,
+      prompt_id: body.prompt_id ?? null,
+      model,
+      input: body.messages,
+      cost_credits: COST_CREDITS,
+    });
+    if (!runId) return json({ error: "run_not_recorded" }, 500);
     const upstream = await fetch(GATEWAY, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
@@ -82,21 +94,12 @@ Deno.serve(async (req) => {
     await supabase.rpc("increment_ai_credits", {
       _user_id: user.id,
       _delta: -COST_CREDITS,
-    }).catch(() => {});
+    }).then(() => undefined, () => undefined);
     await supabase.from("ai_credit_ledger").insert({
       user_id: user.id,
       delta: -COST_CREDITS,
       reason: "ai_run_heavy",
-    }).catch(() => {});
-    await supabase.from("ai_runs").insert({
-      user_id: user.id,
-      tool_id: body.tool_id ?? null,
-      prompt_id: body.prompt_id ?? null,
-      model,
-      input: body.messages,
-      status: "streaming",
-      cost_credits: COST_CREDITS,
-    }).catch(() => {});
+    }).then(() => undefined, () => undefined);
 
     return new Response(upstream.body, {
       headers: {

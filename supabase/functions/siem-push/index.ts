@@ -4,6 +4,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { serviceClient } from "../_shared/authz.ts";
 import { requireCronAuth } from "../_shared/cronAuth.ts";
+import { safeFetch } from "../_shared/ssrf.ts";
 
 type Kind = "splunk_hec" | "datadog" | "elastic";
 type Connector = {
@@ -65,7 +66,7 @@ async function pushOne(c: Connector, rows: any[]): Promise<void> {
       headers["Authorization"] = `ApiKey ${c.auth_token_encrypted}`;
       break;
   }
-  const res = await fetch(c.endpoint_url, { method: "POST", headers, body });
+  const res = await safeFetch(c.endpoint_url, { method: "POST", headers, body }, { timeoutMs: 15000 });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
     throw new Error(`[${res.status}] ${text.slice(0, 500)}`);

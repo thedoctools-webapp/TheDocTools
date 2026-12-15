@@ -13,3 +13,10 @@ export function isSafeOwnedStorageObject(
     parts.length >= 3 &&
     parts.every((part) => part.length > 0 && part !== "." && part !== "..");
 }
+/** A file grant counts only until its end date; no end date means it does not run out. */
+export function isGrantCurrent(expiresAt: unknown, nowMs: number): boolean {
+  if (expiresAt === null || expiresAt === undefined) return true;
+  if (typeof expiresAt !== "string") return false;
+  const end = Date.parse(expiresAt);
+  return Number.isFinite(end) && end > nowMs;
+}

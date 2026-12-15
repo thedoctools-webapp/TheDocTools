@@ -32,6 +32,9 @@ Deno.serve(async (req) => {
     } = body ?? {};
 
     if (!filename || typeof filename !== "string") return json({ error: "filename required" }, 400);
+    if (typeof content_type !== "string" || !/^[\w.+-]{1,100}\/[\w.+-]{1,100}$/.test(content_type)) {
+      return json({ error: "invalid content_type" }, 400);
+    }
     if (!ALLOWED_BUCKETS.has(bucket)) return json({ error: "invalid bucket" }, 400);
     if (typeof size_bytes !== "number" || size_bytes <= 0) return json({ error: "size_bytes required" }, 400);
     if (size_bytes > MAX_BYTES) return json({ error: "file too large", max: MAX_BYTES }, 413);

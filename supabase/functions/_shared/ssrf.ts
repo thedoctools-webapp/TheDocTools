@@ -117,6 +117,10 @@ export async function safeFetch(
   }
   const ctrl = new AbortController();
   const timeout = setTimeout(() => ctrl.abort(), opts.timeoutMs ?? 8000);
+  // A caller's own time limit still applies.
+  const callerSignal = init.signal;
+  if (callerSignal?.aborted) ctrl.abort();
+  else callerSignal?.addEventListener("abort", () => ctrl.abort(), { once: true });
   try {
     const res = await fetch(url, {
       ...init,

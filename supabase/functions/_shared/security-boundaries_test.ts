@@ -1,7 +1,15 @@
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   canDecideApprovalIndependently,
+  canDecideOwnRunApproval,
   canInitializeProvisionedProfile,
+  canUseTrackingSession,
+  endsWithUserMessage,
+  hasVerifiedAdminSession,
+  tokenAssuranceLevel,
+  trustedScopeId,
+  trustedUserId,
+  uploadedObjectProblem,
   isExecutionArtifactKeyOwnedByUser,
   isOwnedByUser,
   isSameTrackingUser,
@@ -43,4 +51,66 @@ Deno.test("approval decisions require a different person from the requester", ()
 
 Deno.test("marketplace payout generation stays disabled without verified purchases", () => {
   assertEquals(MARKETPLACE_PAYOUTS_ENABLED, false);
+});
+function tokenWith(payload: Record<string, unknown>): string {
+  const enc = (v: unknown) => btoa(JSON.stringify(v)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return `Bearer ${enc({ alg: "HS256" })}.${enc(payload)}.sig`;
+}
+
+Deno.test("admin powers in a handler need a two-factor session", () => {
+  assertEquals(tokenAssuranceLevel(tokenWith({ aal: "aal2" })), "aal2");
+  assertEquals(tokenAssuranceLevel(tokenWith({ aal: "aal1" })), "aal1");
+  assertEquals(tokenAssuranceLevel(tokenWith({})), null);
+  assertEquals(tokenAssuranceLevel("Bearer not-a-token"), null);
+  assertEquals(tokenAssuranceLevel(null), null);
+  assert(hasVerifiedAdminSession(true, tokenWith({ aal: "aal2" })));
+  assert(!hasVerifiedAdminSession(true, tokenWith({ aal: "aal1" })));
+  assert(!hasVerifiedAdminSession(false, tokenWith({ aal: "aal2" })));
+});
+
+Deno.test("a conversation must end with the caller's own turn", () => {
+  assert(endsWithUserMessage([{ role: "assistant", content: "a" }, { role: "user", content: "b" }]));
+  assert(!endsWithUserMessage([{ role: "user", content: "a" }, { role: "assistant", content: "b" }]));
+  assert(!endsWithUserMessage([{ role: "system", content: "a" }]));
+  assert(!endsWithUserMessage([]));
+  assert(!endsWithUserMessage("user"));
+});
+
+Deno.test("organisation and user labels are kept only for the verified caller", () => {
+  const scopes = new Set(["11111111-1111-1111-1111-111111111111"]);
+  assertEquals(trustedScopeId("11111111-1111-1111-1111-111111111111", scopes), "11111111-1111-1111-1111-111111111111");
+  assertEquals(trustedScopeId("22222222-2222-2222-2222-222222222222", scopes), null);
+  assertEquals(trustedScopeId("11111111-1111-1111-1111-111111111111", new Set()), null);
+  assertEquals(trustedScopeId(null, scopes), null);
+  assertEquals(trustedUserId("user-a", "user-a"), "user-a");
+  assertEquals(trustedUserId("user-b", "user-a"), null);
+  assertEquals(trustedUserId("user-a", null), null);
+});
+
+Deno.test("a visit session is continued only by whoever started it", () => {
+  const anon = { user_id: null, anonymous_id: "visitor-1" };
+  assert(canUseTrackingSession(anon, { userId: null, anonymousId: "visitor-1" }));
+  assert(!canUseTrackingSession(anon, { userId: null, anonymousId: "visitor-2" }));
+  assert(!canUseTrackingSession(anon, { userId: null, anonymousId: null }));
+  assert(!canUseTrackingSession({ user_id: null, anonymous_id: null }, { userId: null, anonymousId: null }));
+  assert(!canUseTrackingSession(anon, { userId: "user-a", anonymousId: "visitor-1" }));
+  const owned = { user_id: "user-a", anonymous_id: "visitor-1" };
+  assert(canUseTrackingSession(owned, { userId: "user-a", anonymousId: "other" }));
+  assert(!canUseTrackingSession(owned, { userId: "user-b", anonymousId: "visitor-1" }));
+  assert(!canUseTrackingSession(owned, { userId: null, anonymousId: "visitor-1" }));
+});
+
+Deno.test("the person who started a workflow run cannot approve it", () => {
+  assert(!canDecideOwnRunApproval("user-a", "user-a", "approve"));
+  assert(canDecideOwnRunApproval("user-a", "user-a", "reject"));
+  assert(canDecideOwnRunApproval("user-a", "user-b", "approve"));
+  assert(canDecideOwnRunApproval(null, "user-b", "approve"));
+});
+
+Deno.test("an upload is refused when the stored file is larger than declared", () => {
+  assertEquals(uploadedObjectProblem(1000, 1000, 5000), null);
+  assertEquals(uploadedObjectProblem(1000, 900, 5000), null);
+  assertEquals(uploadedObjectProblem(1000, 1001, 5000), "larger_than_declared");
+  assertEquals(uploadedObjectProblem(9000, 6000, 5000), "too_large");
+  assertEquals(uploadedObjectProblem(1000, null, 5000), "size_unknown");
 });

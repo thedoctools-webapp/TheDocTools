@@ -24,6 +24,7 @@ import { resolveExperiment, type ExperimentAssignment } from "../_shared/ai/expe
 import { retrieveContext, type RetrievedChunk } from "../_shared/ai/rag.ts";
 import { redactPii, type PiiFinding } from "../_shared/ai/redact.ts";
 import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
+import { endsWithUserMessage, hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -114,8 +115,11 @@ Deno.serve(async (req) => {
   if (authErr || !authData.user) return json({ error: "unauthorized" }, { status: 401 });
   const userId = authData.user.id;
   const { data: roleRows } = await admin.from("user_roles").select("role").eq("user_id", userId);
-  const isPlatformAdmin = (roleRows ?? []).some((row) =>
-    row.role === "admin" || row.role === "super_admin"
+  // Admin-only powers here (own instructions, tenant scope, draft prompts) need
+  // the admin role and a two-factor session, like the admin screens.
+  const isPlatformAdmin = hasVerifiedAdminSession(
+    (roleRows ?? []).some((row) => row.role === "admin" || row.role === "super_admin"),
+    authHeader,
   );
 
   // ── Parse body ────────────────────────────────────────────────────────
@@ -151,7 +155,10 @@ Deno.serve(async (req) => {
     const { data: promptRow, error: promptErr } = versionOverride
       ? await q.eq("version", versionOverride).maybeSingle()
       : await q.eq("is_active", true).order("version", { ascending: false }).limit(1).maybeSingle();
-    if (promptErr || !promptRow) {
+    // A switched-off prompt is a draft: only an admin, or a running experiment
+    // that selected it, may use it.
+    const draftRefused = promptRow && !promptRow.is_active && !isPlatformAdmin && !experiment;
+    if (promptErr || !promptRow || draftRefused) {
       return json({ error: "prompt_not_found", slug: body.prompt_slug }, { status: 404 });
     }
     const vars = body.variables ?? {};
@@ -161,7 +168,7 @@ Deno.serve(async (req) => {
     promptVersion = promptRow.version;
   }
 
-  if (operation === "chat" && !hasOnlyUserAssistantRoles(body.messages)) {
+  if (operation === "chat" && !(hasOnlyUserAssistantRoles(body.messages) && endsWithUserMessage(body.messages))) {
     return json({ error: "messages_required" }, { status: 400 });
   }
   if (operation === "generate" && !resolvedPrompt) {

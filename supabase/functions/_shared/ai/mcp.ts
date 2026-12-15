@@ -10,6 +10,7 @@
 
 import { tool } from "npm:ai@4.3.19";
 import { z } from "npm:zod@3.23.8";
+import { safeFetch } from "../ssrf.ts";
 
 export interface McpServerRow {
   id: string;
@@ -61,7 +62,7 @@ async function rpc(server: McpServerRow, method: string, params: unknown): Promi
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), 15000);
   try {
-    const res = await fetch(server.url, {
+    const res = await safeFetch(server.url, {
       method: "POST",
       headers: mcpHeaders(server),
       body: JSON.stringify({ jsonrpc: "2.0", id: crypto.randomUUID(), method, params }),

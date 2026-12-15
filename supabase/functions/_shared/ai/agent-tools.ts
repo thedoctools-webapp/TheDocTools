@@ -9,6 +9,7 @@ import { tool } from "npm:ai@4.3.19";
 import { z } from "npm:zod@3.23.8";
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { retrieveContext } from "./rag.ts";
+import { safeFetch } from "../ssrf.ts";
 
 export interface AgentToolContext {
   admin: SupabaseClient;
@@ -65,20 +66,9 @@ export function httpFetchTool(_ctx: AgentToolContext) {
       try {
         const u = new URL(url);
         if (u.protocol !== "https:") return { error: "https_required" };
-        // Block obvious internal targets.
-        const host = u.hostname.toLowerCase();
-        if (
-          host === "localhost" ||
-          host.endsWith(".internal") ||
-          host.endsWith(".local") ||
-          /^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/.test(host)
-        ) {
-          return { error: "blocked_host" };
-        }
-        const ac = new AbortController();
-        const t = setTimeout(() => ac.abort(), 8000);
-        const res = await fetch(u.toString(), { signal: ac.signal });
-        clearTimeout(t);
+        // Private, loopback and metadata addresses in every spelling are refused,
+        // and redirects are not followed (a public page could point inward).
+        const res = await safeFetch(u.toString(), { method: "GET" }, { timeoutMs: 8000, maxBytes: 2_000_000 });
         const text = (await res.text()).slice(0, 8000);
         return { status: res.status, url: u.toString(), text };
       } catch (err) {

@@ -6,3 +6,9 @@
 - File records and versions are bound to `<owner id>/...` by database triggers and by `_shared/file-ownership` before any link is signed; browser roles cannot write `file_versions` | a stored path is data and must never point at another user's file.
 - Access-rule migrations carry a self-test that acts as simulated users (role + JWT claims), rolls its data back, records to `security_test_runs` and aborts the migration on any failure | a rule read in code is not a rule proven to refuse.
 - SCIM runs only in `scim-v2` (every query scoped to the token's organisation); the legacy `scim` handler answers 410 | it kept one user list for all organisations.
+- Database helpers that answer "does person X hold a role, permission or membership" gate on `can_inspect_user` / `can_inspect_org_user`: browser roles may ask only about themselves or a group they belong to | definer helpers skip row policies and disclosed other people's roles.
+- Ingestion handlers never store a user, organisation or tenant label from the request body; they use `trustedUserId` / `trustedScopeId` with `loadTrustedScopes` | anyone could attribute records to another account.
+- Every request to a stored or user-supplied address goes through `safeFetch`, including webhooks, agent tools and workflow steps | a saved address can point at an internal service.
+- A paid model call is made only after its `ai_runs` row is written (`recordAiRunBeforeCall`), and caller conversations hold only user and assistant turns ending with a user turn | limits count recorded runs and instructions come from the server.
+- Tables whose writes need server-side verification (such as `wh_subscriptions`) carry no browser write grants | row policies cannot restrict which columns change.
+- Supabase query builders are awaited with `.then(ok, fail)` or an `error` check, never `.catch()` | builders have no `catch`, so the call throws at runtime.

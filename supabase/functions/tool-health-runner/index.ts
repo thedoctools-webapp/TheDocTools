@@ -3,6 +3,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { requireCronAuth } from "../_shared/cronAuth.ts";
+import { safeFetch } from "../_shared/ssrf.ts";
 
 interface Endpoint {
   id: string;
@@ -76,7 +77,7 @@ async function runCheck(ep: Endpoint) {
   const t = setTimeout(() => ac.abort(), timeout);
   const start = performance.now();
   try {
-    const resp = await fetch(url, {
+    const resp = await safeFetch(url, {
       method: ep.method === "GET" ? "GET" : "HEAD",
       signal: ac.signal,
     });

@@ -44,6 +44,7 @@ Deno.serve(async (req) => {
     .from("plans")
     .select("id, code, name, price_cents, currency, interval")
     .eq("code", plan_code)
+    .eq("is_active", true)
     .maybeSingle();
 
   if (!plan) {

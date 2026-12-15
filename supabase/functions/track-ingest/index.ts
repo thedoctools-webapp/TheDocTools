@@ -4,7 +4,8 @@
 // Rejected events are routed to the dead-letter table, never silently dropped.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
-import { isSameTrackingUser } from '../_shared/security-boundaries.ts'
+import { canUseTrackingSession, trustedScopeId } from '../_shared/security-boundaries.ts'
+import { loadTrustedScopes } from '../_shared/trusted-scopes.ts'
 import { deviceFromUa } from './ua-class.ts'
 
 type Json = Record<string, unknown>
@@ -112,14 +113,16 @@ Deno.serve(async (req) => {
     const submittedSessionIds = [...new Set(inbound
       .map((event) => typeof event.session_id === 'string' ? event.session_id.slice(0, 128) : '')
       .filter(Boolean))]
-    const sessionOwners = new Map<string, string | null>()
+    const sessionOwners = new Map<string, { user_id: string | null; anonymous_id: string | null }>()
     if (submittedSessionIds.length > 0) {
       const { data: knownSessions, error: sessionLookupError } = await service
         .from('track_sessions')
-        .select('session_id, user_id')
+        .select('session_id, user_id, anonymous_id')
         .in('session_id', submittedSessionIds)
       if (sessionLookupError) return json({ error: 'session_validation_unavailable' }, 503)
-      for (const session of knownSessions ?? []) sessionOwners.set(session.session_id, session.user_id)
+      for (const session of knownSessions ?? []) {
+        sessionOwners.set(session.session_id, { user_id: session.user_id, anonymous_id: session.anonymous_id })
+      }
     }
 
     // ---- Identity: attribute to a signed-in user when a valid bearer token is present
@@ -134,6 +137,10 @@ Deno.serve(async (req) => {
       const sub = data?.claims?.sub
       if (typeof sub === 'string' && UUID_RE.test(sub)) userId = sub
     }
+
+    // An organisation or tenant label is kept only when the verified caller
+    // belongs to it. A signed-out visitor's events carry neither.
+    const trustedScopes = await loadTrustedScopes(service, userId)
 
     // ---- Registry lookup (active + deprecated definitions accept traffic)
     const names = [...new Set(inbound.map((e) => String(e.name ?? '')).filter(Boolean))]
@@ -171,8 +178,9 @@ Deno.serve(async (req) => {
       const properties = (e.properties && typeof e.properties === 'object' && !Array.isArray(e.properties))
         ? e.properties as Json : {}
       const sessionId = typeof e.session_id === 'string' ? e.session_id.slice(0, 128) : null
-      if (sessionId && sessionOwners.has(sessionId) &&
-        !isSameTrackingUser(sessionOwners.get(sessionId) ?? null, userId)) {
+      const anonymousId = e.anonymous_id ? String(e.anonymous_id).slice(0, 128) : null
+      const knownSession = sessionId ? sessionOwners.get(sessionId) : undefined
+      if (knownSession && !canUseTrackingSession(knownSession, { userId, anonymousId })) {
         dlq.push({
           event_name: name || null,
           reason: 'session_identity_mismatch',
@@ -197,7 +205,7 @@ Deno.serve(async (req) => {
           reason: 'validation_failed',
           errors,
           payload: redact(e) as Json,
-          tenant_id: e.tenant_id && UUID_RE.test(String(e.tenant_id)) ? e.tenant_id : null,
+          tenant_id: trustedScopeId(e.tenant_id, trustedScopes),
         })
         continue
       }
@@ -209,10 +217,10 @@ Deno.serve(async (req) => {
         name,
         event_type: def.event_type,
         schema_version: def.version,
-        tenant_id: e.tenant_id ?? null,
-        org_id: e.org_id ?? null,
+        tenant_id: trustedScopeId(e.tenant_id, trustedScopes),
+        org_id: trustedScopeId(e.org_id, trustedScopes),
         user_id: userId,
-        anonymous_id: e.anonymous_id ? String(e.anonymous_id).slice(0, 128) : null,
+        anonymous_id: anonymousId,
         session_id: sessionId,
         request_id: e.request_id ? String(e.request_id).slice(0, 128) : null,
         trace_id: e.trace_id ? String(e.trace_id).slice(0, 128) : null,
@@ -256,10 +264,10 @@ Deno.serve(async (req) => {
       const campaign = (row.properties?.utm ?? row.context?.utm ?? {}) as Json
       const path = (row.properties?.path ?? null) as string | null
       const { data: existing, error: existingError } = await service
-        .from('track_sessions').select('id, event_count, user_id').eq('session_id', row.session_id).maybeSingle()
+        .from('track_sessions').select('id, event_count, user_id, anonymous_id').eq('session_id', row.session_id).maybeSingle()
       if (existingError) continue
       if (existing) {
-        if (!isSameTrackingUser(existing.user_id, row.user_id)) continue
+        if (!canUseTrackingSession(existing, { userId: row.user_id, anonymousId: row.anonymous_id })) continue
         let sessionUpdate = service.from('track_sessions').update({
           last_event_at: row.occurred_at,
           exit_path: path ?? undefined,

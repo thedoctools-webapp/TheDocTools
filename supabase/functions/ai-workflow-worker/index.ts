@@ -5,6 +5,7 @@ import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { requirePlatformAdminRequest } from "../_shared/authz.ts";
 import { BranchExpressionError, evaluateBranchExpression } from "../_shared/branch-expression.ts";
+import { safeFetch } from "../_shared/ssrf.ts";
 import { createOpenAICompatible } from "npm:@ai-sdk/openai-compatible";
 import { generateText } from "npm:ai";
 
@@ -181,7 +182,8 @@ async function executeNode(admin: SupabaseClient, node: GraphNode, ctx: { input:
       const method = (cfg.method as string) ?? "GET";
       const headers = (cfg.headers as Record<string, string>) ?? {};
       const body = cfg.body ? JSON.stringify(cfg.body) : undefined;
-      const res = await fetch(url, { method, headers, body });
+      // A workflow step may only call public addresses, never an internal one.
+      const res = await safeFetch(url, { method, headers, body }, { timeoutMs: 15000 });
       const contentType = res.headers.get("content-type") ?? "";
       const data = contentType.includes("application/json") ? await res.json() : await res.text();
       return { status: res.status, data };

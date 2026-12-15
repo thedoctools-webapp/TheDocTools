@@ -5,6 +5,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { requireCronAuth } from "../_shared/cronAuth.ts";
+import { safeFetch } from "../_shared/ssrf.ts";
 
 const BATCH_SIZE = 50;
 const MAX_ATTEMPTS = 5;
@@ -67,7 +68,7 @@ Deno.serve(async (req) => {
       await Promise.all(
         subscribed.map(async (h: { id: string; target_url: string }) => {
           try {
-            const res = await fetch(h.target_url, {
+            const res = await safeFetch(h.target_url, {
               method: "POST",
               headers: { "content-type": "application/json" },
               body: JSON.stringify({

@@ -6,12 +6,16 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { loggerFromRequest } from "../_shared/logger.ts";
+import { requirePlatformAdminRequest } from "../_shared/authz.ts";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  // Read by the admin console only; the figures come from users' private run records.
+  const denied = await requirePlatformAdminRequest(req);
+  if (denied) return denied;
   const log = loggerFromRequest(req, "execution-health");
   const start = performance.now();
   const sb = createClient(url, serviceKey);
