@@ -70,4 +70,5 @@
 - HTML is given styles only through `shared/htmlStyle` (plain tag, class and id rules); a text colour unreadable on its background is dropped; a table is a grid only with a border or heading cells; web pictures are never fetched | white-on-white text vanished and layout tables became grids.
 - Every converter screen passes `notice={<ConversionNotice keeps differs />}` to `ToolShell` | the local-processing statement and the list of what is not kept must be visible before a file is added.
 - A check of a drawn colour in an audit counts matching dots in an area, never one dot | a single probe lands on text.
-
+- Freehand lines are stored as shares of the page as shown (`draw-on-pdf/engine`), drawn on screen in an SVG layer whose units are the page's points, and written as one path per line; a pointer-only surface also gets a keyboard pen and a switch that gives touch back to scrolling | screen pixels put lines in the wrong place on a scaled preview, and a drawing area that swallows touch traps phone users.
+- A tool run once per file by `ToolShell` (`input.batch`) offers only settings that suit every file (all pages or first page, not a typed page list) and caps pages per file | every result is held in memory until the ZIP is packed.

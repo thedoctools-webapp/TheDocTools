@@ -107,7 +107,6 @@ import { toolRoutes } from "@/tools/registry";
 const registryToolRoutes = toolRoutes.map((r) => ({ path: r.path, Component: lazy(r.load) }));
 // Advanced PDF
 // New PDF tools
-const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 // Image Tools
 // Word Tools
 // Excel Tools
@@ -128,7 +127,6 @@ const BatchPdfConverter = lazy(() => import("./pages/BatchPdfConverter"));
 // Design Tools
 // PDF Viewer Tools
 // New PDF Tools (47-tool expansion)
-const DrawOnPdf = lazy(() => import("./pages/pdf/DrawOnPdf"));
 // Playground (Category 1: CSS & Design)
 // SaaS pages
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -382,7 +380,6 @@ const App = () => (
               {registryToolRoutes.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
               {/* Advanced PDF */}
               {/* New PDF Tools */}
-              <Route path="/batch-pdf-converter" element={<BatchPdfConverter />} />
               {/* Image Tools */}
               {/* Word Tools */}
               {/* Excel Tools */}
@@ -416,7 +413,6 @@ const App = () => (
                             <Route path="/pdf-page-zoom" element={<Navigate to="/tools" replace />} />
                             <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
               {/* New PDF Tools (47-tool expansion) */}
-              <Route path="/draw-on-pdf" element={<DrawOnPdf />} />
               {/* New expansion tools */}
                             <Route path="/css-tooltip-generator" element={<Navigate to="/tools" replace />} />
               {/* Playground - CSS & Design */}

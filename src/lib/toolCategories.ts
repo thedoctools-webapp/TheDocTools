@@ -103,7 +103,7 @@ export const categories: ToolCategory[] = [
       { title: "Add Shapes", description: "Draw shapes on PDF pages", icon: Pentagon, colorClass: "bg-role-document", href: "/add-shapes-pdf", tags: ["shapes", "rectangle", "circle", "draw", "pdf"], isNew: true },
       { title: "Underline Text", description: "Add underlined text to PDF", icon: Underline, colorClass: "bg-role-document", href: "/underline-pdf-text", tags: ["underline", "text", "pdf"], isNew: true },
       { title: "Strikethrough Text", description: "Add strikethrough text to PDF", icon: Strikethrough, colorClass: "bg-role-document", href: "/strikethrough-pdf-text", tags: ["strikethrough", "text", "pdf"], isNew: true },
-      { title: "Draw on PDF", description: "Freehand draw on PDF pages", icon: Pencil, colorClass: "bg-role-document", href: "/draw-on-pdf", tags: ["draw", "freehand", "pen", "pdf"], isNew: true },
+      { title: "Draw on PDF", description: "Draw freehand pen lines on any page of a PDF", icon: Pencil, colorClass: "bg-role-document", href: "/draw-on-pdf", tags: ["draw", "freehand", "pen", "pdf"], isNew: true },
       { title: "Add Arrows", description: "Draw arrow annotations on PDF", icon: ArrowRight, colorClass: "bg-role-document", href: "/add-arrows-pdf", tags: ["arrows", "annotate", "pdf"], isNew: true },
       { title: "PDF Markup", description: "Print a visible note box on PDF pages", icon: Highlighter, colorClass: "bg-role-document", href: "/pdf-markup-tool", tags: ["markup", "notes", "note box", "pdf"], isNew: true },
     ],
@@ -147,7 +147,7 @@ export const categories: ToolCategory[] = [
   {
     label: "PDF Batch",
     tools: [
-      { title: "Batch PDF Converter", description: "Convert multiple PDFs to images at once", icon: Files, colorClass: "bg-role-document", href: "/batch-pdf-converter", tags: ["batch", "convert", "multiple", "images", "pdf"], isNew: true },
+      { title: "Batch PDF Converter", description: "Save the pages of several PDFs as JPG or PNG pictures in one go", icon: Files, colorClass: "bg-role-document", href: "/batch-pdf-converter", tags: ["batch", "convert", "multiple", "images", "pdf"], isNew: true },
       { title: "Bulk PDF Compression", description: "Shrink up to 20 PDFs at once by rebuilding their pages as compressed images", icon: Minimize2, colorClass: "bg-role-document", href: "/bulk-pdf-compression", tags: ["bulk", "compress", "multiple", "batch", "pdf"], isNew: true },
       { title: "Batch PDF Renamer", description: "Rename multiple PDFs with a pattern", icon: Edit, colorClass: "bg-role-document", href: "/batch-pdf-renamer", tags: ["batch", "rename", "multiple", "pdf"], isNew: true },
     ],

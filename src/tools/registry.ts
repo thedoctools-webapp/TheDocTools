@@ -304,6 +304,8 @@ import pdfToPpt from "./pdf-to-ppt/tool.config";
 import htmlToPdf from "./html-to-pdf/tool.config";
 import wordToPdf from "./word-to-pdf/tool.config";
 import pptToPdf from "./ppt-to-pdf/tool.config";
+import drawOnPdf from "./draw-on-pdf/tool.config";
+import batchPdfConverter from "./batch-pdf-converter/tool.config";
 import excelToPdf from "./excel-to-pdf/tool.config";
 import emailToPdf from "./email-to-pdf/tool.config";
 import wordToTxt from "./word-to-txt/tool.config";
@@ -663,6 +665,8 @@ export const TOOL_REGISTRY: RegisteredTool[] = [
   { config: htmlToPdf, load: () => import("./html-to-pdf/Tool") },
   { config: wordToPdf, load: () => import("./word-to-pdf/Tool") },
   { config: pptToPdf, load: () => import("./ppt-to-pdf/Tool") },
+  { config: drawOnPdf, load: () => import("./draw-on-pdf/Tool") },
+  { config: batchPdfConverter, load: () => import("./batch-pdf-converter/Tool") },
   { config: excelToPdf, load: () => import("./excel-to-pdf/Tool") },
   { config: emailToPdf, load: () => import("./email-to-pdf/Tool") },
   { config: wordToTxt, load: () => import("./word-to-txt/Tool") },

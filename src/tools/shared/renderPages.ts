@@ -50,7 +50,7 @@ export function pageFileName(source: string, page: number, total: number, format
 
 export async function runRenderPages(
   input: FileInput[], options: RenderPagesOptions, ctx: EngineContext,
-  renderer?: Renderer, tag = "page",
+  renderer?: Renderer, tag = "page", maxPages = MAX_PAGES,
 ): Promise<EngineResult> {
   if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one PDF file." } };
   const [file] = input;
@@ -75,8 +75,11 @@ export async function runRenderPages(
       if (typeof g === "string") return { ok: false, error: { code: "invalid_input", message: g } };
       pages = [...new Set(g.flat().map((i) => i + 1))].sort((a, b) => a - b);
     } else pages = Array.from({ length: total }, (_, i) => i + 1);
-    if (pages.length > MAX_PAGES) {
-      return { ok: false, error: { code: "invalid_input", message: `That is ${pages.length} pages. Save up to ${MAX_PAGES} pages at a time by choosing Some pages.` } };
+    if (pages.length > maxPages) {
+      const message = maxPages === MAX_PAGES
+        ? `That is ${pages.length} pages. Save up to ${MAX_PAGES} pages at a time by choosing Some pages.`
+        : `"${file.name}" has ${pages.length} pages. Up to ${maxPages} pages per file can be saved here. Use PDF to JPG or PDF to PNG for that file, or choose First page only.`;
+      return { ok: false, error: { code: "invalid_input", message } };
     }
     const quality = Math.min(1, Math.max(0.5, options.quality || 0.9));
     const files: { name: string; data: Uint8Array; mime: string }[] = [];
