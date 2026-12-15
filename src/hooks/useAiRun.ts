@@ -58,7 +58,7 @@ export function useAiRun() {
       });
 
       if (res.status === 402) {
-        toast.error("Out of AI credits. Upgrade or wait for daily refill.");
+        toast.error("Out of AI credits. Wait for the daily refill.");
         return;
       }
       if (res.status === 429) {

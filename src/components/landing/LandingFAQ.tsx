@@ -3,7 +3,7 @@ import SEOHead from "@/components/SEOHead";
 
 // Exported so JSON-LD structured data on Index and this component stay in sync.
 export const landingFaqs = [
-  { q: "Is DocTools really free?", a: "Yes. Every tool is free with no usage limits. We may add optional paid plans in the future for advanced features, but the core toolset will always stay free." },
+  { q: "Is DocTools really free?", a: "Yes. Every tool is free with no usage limits." },
   { q: "Are my files safe?", a: "Files never leave your device. All processing happens locally in your browser, so your data stays private by default." },
   { q: "Do I need to create an account?", a: "No account is required to use any tool. An account just lets you save favorites, sync history and access dashboards across devices." },
   { q: "Does it work on mobile?", a: "Yes. Every tool is designed to be fully responsive and works on iOS Safari, Android Chrome and any modern mobile browser." },

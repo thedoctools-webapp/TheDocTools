@@ -7,7 +7,7 @@ import { outsideServicesSentence } from "@/tools/registry";
 
 const faqs = [
   { q: "Are my files uploaded to your servers?", a: "No. Every tool runs entirely in your browser using WebAssembly and the File System Access API. Your files never leave your device. " + outsideServicesSentence() },
-  { q: "Is DocTools really free?", a: "Yes. All 350+ tools are free with no signup. We may introduce optional paid features in the future, but the core toolkit will always be free." },
+  { q: "Is DocTools really free?", a: "Yes. All 350+ tools are free with no signup." },
   { q: "What is the maximum file size?", a: "There is no fixed limit. Performance depends on your device memory. Most tools handle files up to several GB on a modern laptop." },
   { q: "Do the tools work offline?", a: "Opening DocTools needs a connection. Once a tool is open, your files are processed on your device and are not sent anywhere, so a slow connection does not hold the work up." },
   { q: "Can I use DocTools at work?", a: "Yes. Because nothing leaves your browser, DocTools is safe for confidential and regulated work. See our security page for details." },

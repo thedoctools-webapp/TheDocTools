@@ -44,7 +44,7 @@ function TeamSettingsInner() {
   const handleInvite = async () => {
     if (!inviteEmail.trim()) return;
     if (atSeatCap) {
-      toast.error(`Seat cap reached (${seatsUsed}/${seatLimit}). Upgrade to add more.`);
+      toast.error(`Seat cap reached (${seatsUsed}/${seatLimit}).`);
       return;
     }
     try {

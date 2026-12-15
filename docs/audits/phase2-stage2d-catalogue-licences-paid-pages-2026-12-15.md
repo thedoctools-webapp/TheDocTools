@@ -51,3 +51,18 @@ Evidence (simulated browser, desktop and phone, not signed in): 7 paid addresses
 1. AI Summarize stops working when an account's AI credits reach zero. It is not one of the 355 tools, but it is a usage cap. Requires a decision.
 2. The search description stored for the hidden Pricing page still mentions plans; it is unreachable while the page is hidden.
 3. Published site still shows the old pages until the next publish (Requires Approval).
+
+## 5. Same-rule check: nothing may tell visitors that paid plans exist
+
+Searched every page, menu, message, public file and email template for pricing, plan, upgrade, credit and billing wording.
+
+| Place | Result |
+|---|---|
+| Header, phone menu, tools menu, footer, top bar, 404 page list, sitemap, robots file | Follows the rule (read and run) |
+| Home page FAQ and Help page FAQ ("we may add paid plans in the future") | Fixed: now says the tools are free |
+| "Out of AI credits. Upgrade..." messages (AI Summarize, shared AI runner) | Fixed: no upgrade wording |
+| Team settings "Upgrade to add more" message | Fixed |
+| Email templates, public text files, page titles of reachable pages | Follows the rule (read) |
+| Enterprise sales pages: On-premise ("pricing and a rollout plan"), Contact sales ("Custom pricing"), DPA page ("Enterprise plans include...") | Not changed: these sell paid enterprise offers and were not in the approved list. Requires a decision |
+| Text kept in the database (blog posts, docs, help articles, changelog) | Not Tested |
+| Admin billing and quotes screens | Left visible to administrators by design |
