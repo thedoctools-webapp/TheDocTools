@@ -2,6 +2,7 @@
 // Optional password (hashed with SHA-256), expiry, and max_downloads.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -53,11 +54,12 @@ Deno.serve(async (req) => {
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
     const { data: asset } = await admin
       .from("file_assets")
-      .select("id, owner_id, status")
+      .select("id, owner_id, status, bucket, storage_path")
       .eq("id", body.asset_id)
       .maybeSingle();
     if (!asset || asset.status === "deleted") return json({ error: "not found" }, 404);
     if (asset.owner_id !== userId) return json({ error: "forbidden" }, 403);
+    if (!isSafeOwnedStorageObject(asset, userId)) return json({ error: "forbidden" }, 403);
 
     const shareToken = randomToken(24);
     const password_hash = body.password ? await sha256(body.password) : null;

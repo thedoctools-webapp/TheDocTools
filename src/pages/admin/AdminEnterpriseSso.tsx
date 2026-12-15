@@ -69,7 +69,7 @@ export default function AdminEnterpriseSso() {
   };
 
   const origin = typeof window !== "undefined" ? window.location.origin : "https://thedoctools.lovable.app";
-  const scimBase = `${origin}/functions/v1/scim/v2`;
+  const scimBase = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/scim-v2`;
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">

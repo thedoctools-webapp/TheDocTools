@@ -237,7 +237,7 @@ export default function AdminDr() {
           <Card>
             <CardHeader>
               <CardTitle>SCIM v2 rollout</CardTitle>
-              <CardDescription>Enable for design-partner tenants first. SCIM base URL: <code>/functions/v1/scim/v2</code></CardDescription>
+              <CardDescription>Enable for design-partner tenants first. SCIM base URL: <code>/functions/v1/scim-v2</code></CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
               {tenants.map((t) => (

@@ -211,6 +211,20 @@
       "when": 1796916472547,
       "tag": "0029_hide_author_account_id_from_visitors",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797329069607,
+      "tag": "0030_stage2_critical_security_fixes",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1797329270262,
+      "tag": "0031_stage2_same_rule_sweep_secrets_and_two_factor",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,7 @@
 // virus_scan_status; this endpoint is the manual "kick" for admins.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -37,11 +38,15 @@ Deno.serve(async (req) => {
 
     const { data: asset, error: aErr } = await admin
       .from("file_assets")
-      .select("id, bucket, storage_path, mime_type, size_bytes, status")
+      .select("id, owner_id, bucket, storage_path, mime_type, size_bytes, status")
       .eq("id", body.asset_id)
       .maybeSingle();
     if (aErr) throw aErr;
     if (!asset) return json({ error: "not found" }, 404);
+    // Only hand the scanner a link to a path inside the file owner's own folder.
+    if (typeof asset.owner_id !== "string" || !isSafeOwnedStorageObject(asset, asset.owner_id)) {
+      return json({ error: "not found" }, 404);
+    }
 
     // Mark pending
     await admin

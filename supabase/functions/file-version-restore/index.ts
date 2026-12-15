@@ -1,6 +1,7 @@
 // Restore a previous file version as the current version.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -39,6 +40,12 @@ Deno.serve(async (req) => {
       .maybeSingle();
     if (aErr) throw aErr;
     if (!asset || asset.owner_id !== userId) return json({ error: "forbidden" }, 403);
+    // The version's stored path must sit in the caller's own folder: a version row
+    // is data, and a path pointing elsewhere would let the owner share someone else's file.
+    if (!isSafeOwnedStorageObject(
+      { owner_id: asset.owner_id, bucket: asset.bucket, storage_path: version.storage_path },
+      userId,
+    )) return json({ error: "forbidden" }, 403);
 
     // Flip is_current flags
     await admin.from("file_versions").update({ is_current: false }).eq("file_id", asset.id);

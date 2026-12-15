@@ -15575,6 +15575,34 @@ export type Database = {
         }
         Relationships: []
       }
+      security_test_runs: {
+        Row: {
+          failed: number
+          id: string
+          passed: number
+          ran_at: string
+          results: NonNullable<Json>
+          suite: string
+        }
+        ComputedFields: never
+        Insert: {
+          failed: number
+          id?: string
+          passed: number
+          ran_at?: string
+          results: NonNullable<Json>
+          suite: string
+        }
+        Update: {
+          failed?: number
+          id?: string
+          passed?: number
+          ran_at?: string
+          results?: NonNullable<Json>
+          suite?: string
+        }
+        Relationships: []
+      }
       seo_audits: {
         Row: {
           finished_at: string | null
@@ -20194,6 +20222,10 @@ export type Database = {
           _ttl_seconds?: number
         }
         Returns: undefined
+      }
+      file_storage_path_is_owned: {
+        Args: { _owner: string; _path: string }
+        Returns: boolean
       }
       finish_analytics_rollup_job: {
         Args: { _error?: string; _id: string; _rows?: number }

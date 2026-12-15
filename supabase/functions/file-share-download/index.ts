@@ -3,6 +3,7 @@
 // max_downloads. Does NOT require JWT (verify_jwt = false).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -43,10 +44,14 @@ Deno.serve(async (req) => {
 
     const { data: asset } = await admin
       .from("file_assets")
-      .select("bucket, storage_path, display_name, original_name, status, virus_scan_status, size_bytes, mime_type")
+      .select("owner_id, bucket, storage_path, display_name, original_name, status, virus_scan_status, size_bytes, mime_type")
       .eq("id", share.file_id)
       .maybeSingle();
     if (!asset || asset.status === "deleted") return json({ error: "not found" }, 404);
+    // Never sign a path outside the file owner's own folder.
+    if (typeof asset.owner_id !== "string" || !isSafeOwnedStorageObject(asset, asset.owner_id)) {
+      return json({ error: "not found" }, 404);
+    }
     if (asset.virus_scan_status === "infected" || asset.status === "quarantined") {
       return json({ error: "file quarantined" }, 423);
     }

@@ -273,8 +273,19 @@
 
 ## Phase 2 production hardening (2026-12-15)
 - [x] Stage 1 audit written: `docs/audits/phase2-stage1-2026-12-15.md` (security recheck of 27 findings, Super Admin status, database and scheduled tasks, catalogue, licences). Nothing changed or deleted.
-- [ ] Deep security scan started 09:38 UTC; fold its result into the Stage 1 report when it ends.
-- [ ] Waiting for owner approval (A-F in the report): security fixes, task-history deletion, schedule credential repair, catalogue row for Image Upscaler and 7 names, hiding pricing/checkout/credit pages, second admin's two-factor.
-- [ ] Stage 2 (after approval): fix 3 serious findings first; restrict granting super_admin; Open-source Licences page with LGPL notice and footer link; HEVC patent note.
 - [ ] Stage 3: saved-result checks for the 46 remaining tools, nine rebuilt tools, Safari/Edge/real devices (not available in this environment), performance review.
 - [ ] Stage 4-5: final report; publish only after explicit approval, then check the live site.
+
+## Phase 2 Stage 2: controlled remediation (brief of 2026-12-15)
+- [x] Deep scan read: 47 findings (5 critical, 42 warnings).
+- [x] Stage 2A: 5 critical findings fixed and tested (33 allow/deny tests as simulated users, live refused requests as a visitor); Super Admin can only be granted, changed or removed by a Super Admin; same-rule sweep fixed signing keys, site settings, tool AI settings, tool feature switches and the file scanner (17 tests). Report: `docs/audits/phase2-stage2-security-2026-12-15.md`.
+- [ ] Stage 2B: the 41 remaining warnings (forged events, monitoring ingestion, upload validation, expired file grants, passkey enumeration, AI prompt access and message roles, rate limits, newsletter confirm, tracking sessions, category analytics, workspace invites, role-check functions). Each needs allow/deny tests.
+- [ ] Owner decision: 146 admin tables accept changes from an admin sign-in without two-factor when called directly (the screens already require it). Closing this everywhere means asifvy1@gmail.com can do nothing as admin until two-factor is set up; held because that account's requirements must not change without approval.
+- [ ] Owner decision: live tests with real test accounts (question asked); until then tests use simulated sign-ins inside the database.
+- [ ] Remove the visitor read grant on `security_test_runs` (returns nothing today) with the next database change.
+- [ ] Stage 2C scheduled tasks: repair notification-dispatch credential and verify a run; check then move the two every-minute tasks to 5 minutes; add history retention for new history only. No existing history deleted until the owner approves after a backup and recovery assessment.
+- [ ] Stage 2D catalogue: add Image Upscaler row, align 7 names, fix dashboard SEO overview and sitemap preview counts, exclude archived from live counts, keep 27 archived rows.
+- [ ] Stage 2E free access: hide Pricing, Pro, Business, Checkout, Billing, Workspace Billing, Enterprise Quote, AI Credits pages and links; remove upgrade and plan wording from All Tools, AI Summarize, dashboard overview, team settings; keep billing code inactive.
+- [ ] Stage 2F licences: Open-source Licences page from the installed packages, LGPL-3.0 notice and footer link for libheif-js, HEVC patent note.
+- [ ] Stage 2G regression: full tests, typecheck, build, all 355 tool pages, three sizes, both themes, signed-out access, catalogue and sitemap counts, no server-side file processing.
+- [ ] Stage 2H: final deliverables 1-8 and a deployment plan; publish only after approval.

@@ -32,7 +32,7 @@ Supported IdPs (verified via Supabase Auth SAML support):
 
 ## SCIM 2.0 provisioning (Wave BL)
 
-Endpoint: `POST/GET/PATCH/DELETE https://thedoctools.lovable.app/functions/v1/scim/v2/Users`
+Endpoint: `POST/GET/PATCH/DELETE <backend URL>/functions/v1/scim-v2/Users`
 
 Auth: `Authorization: Bearer <scim_token>` — tokens are minted at
 `/admin/enterprise-sso` and stored SHA-256-hashed.
