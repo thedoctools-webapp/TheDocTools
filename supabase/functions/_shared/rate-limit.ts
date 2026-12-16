@@ -3,7 +3,7 @@
 // the Phase 6 audit). Uses the SECURITY DEFINER `check_rate_limit` DB function
 // so multiple function instances agree on state. Fails open on infra error.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { rateLimitAllows } from "./rate-limit-policy.ts";
+import { rateLimitAllows, visitorBucket, VISITOR_LIMITS, type VisitorScope } from "./rate-limit-policy.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -72,4 +72,25 @@ export async function enforceRateLimit(
       },
     },
   );
+}
+
+
+// For handlers open to visitors: one counter per sending address. Returns a 429
+// Response when the address is over its limit (or the counter cannot be read),
+// otherwise null. Call it after the body has been read, so the host can answer.
+export async function enforceVisitorLimit(
+  req: Request,
+  scope: VisitorScope,
+  corsHeaders: Record<string, string> = {},
+): Promise<Response | null> {
+  const { limit, windowSeconds } = VISITOR_LIMITS[scope];
+  if (await rateLimit(visitorBucket(scope, req.headers), limit, windowSeconds)) return null;
+  return tooManyRequests(windowSeconds, corsHeaders);
+}
+
+export function tooManyRequests(retryAfterSeconds: number, corsHeaders: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify({ error: "rate_limit_exceeded", retry_after_seconds: retryAfterSeconds }), {
+    status: 429,
+    headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(retryAfterSeconds) },
+  });
 }

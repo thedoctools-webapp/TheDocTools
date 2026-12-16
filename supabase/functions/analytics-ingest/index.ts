@@ -9,11 +9,14 @@ function requiredEnv(name: string): string {
 }
 
 import { readJsonCapped } from '../_shared/body-limit.ts'
+import { enforceVisitorLimit } from '../_shared/rate-limit.ts'
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   if (req.method !== 'POST') return new Response('method not allowed', { status: 405, headers: corsHeaders })
   try {
     const read = await readJsonCapped(req, 262_144)
+    const limited = await enforceVisitorLimit(req, 'analytics-ingest', corsHeaders)
+    if (limited) return limited
     if (!read.ok) {
       return new Response(JSON.stringify({ error: read.reason === 'too_large' ? 'payload too large' : 'invalid json' }), {
         status: read.reason === 'too_large' ? 413 : 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },

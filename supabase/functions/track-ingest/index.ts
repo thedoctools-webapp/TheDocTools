@@ -8,6 +8,7 @@ import { canUseTrackingSession, trustedScopeId } from '../_shared/security-bound
 import { loadTrustedScopes } from '../_shared/trusted-scopes.ts'
 import { deviceFromUa } from './ua-class.ts'
 import { readJsonCapped } from '../_shared/body-limit.ts'
+import { enforceVisitorLimit } from '../_shared/rate-limit.ts'
 
 type Json = Record<string, unknown>
 
@@ -101,6 +102,8 @@ Deno.serve(async (req) => {
     const url = new URL(req.url)
     // A batch from the app is at most 20 small events; anything over the limit is not read.
     const read = await readJsonCapped(req, 524_288)
+    const limited = await enforceVisitorLimit(req, 'track-ingest', corsHeaders)
+    if (limited) return limited
     if (!read.ok && read.reason === 'too_large') return json({ error: 'payload_too_large', max_bytes: 524_288 }, 413)
     // deno-lint-ignore no-explicit-any
     const raw = read.ok ? (read.value as any) : null

@@ -4,6 +4,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
+import { readJsonCapped } from "../_shared/body-limit.ts";
+import { enforceVisitorLimit, rateLimit, tooManyRequests } from "../_shared/rate-limit.ts";
+import { SHARE_PASSWORD_LIMIT } from "../_shared/rate-limit-policy.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -24,7 +27,16 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
     const url = new URL(req.url);
-    const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+    let body: Record<string, unknown> = {};
+    if (req.method === "POST") {
+      const read = await readJsonCapped(req, 4_096);
+      if (!read.ok && read.reason === "too_large") return json({ error: "payload too large" }, 413);
+      if (read.ok && read.value && typeof read.value === "object" && !Array.isArray(read.value)) {
+        body = read.value as Record<string, unknown>;
+      }
+    }
+    const limited = await enforceVisitorLimit(req, "file-share-download", corsHeaders);
+    if (limited) return limited;
     const token = (body.token as string | undefined) ?? url.searchParams.get("token") ?? "";
     const password = (body.password as string | undefined) ?? url.searchParams.get("password") ?? "";
     // "info" shows the file's name and size without creating a link or using up a download.
@@ -52,6 +64,12 @@ Deno.serve(async (req) => {
     }
     if (share.password_hash) {
       if (!password) return json({ error: "password required", password_required: true }, 401);
+      // Guesses are counted per shared file, not per sender, so spreading them
+      // over many addresses does not buy more tries.
+      const mayGuess = await rateLimit(
+        `share-password:${share.id}`, SHARE_PASSWORD_LIMIT.limit, SHARE_PASSWORD_LIMIT.windowSeconds,
+      );
+      if (!mayGuess) return tooManyRequests(SHARE_PASSWORD_LIMIT.windowSeconds, corsHeaders);
       const provided = await sha256(password);
       if (provided !== share.password_hash) return json({ error: "invalid password" }, 401);
     }

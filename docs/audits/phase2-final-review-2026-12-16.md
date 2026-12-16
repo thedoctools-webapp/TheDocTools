@@ -99,3 +99,12 @@ Required repair: replace the three rules with a helper that answers "is this per
 - High: (a) the scan results are marked not up to date, so a fresh deep scan is needed before sign-off; (b) about 146 admin tables accept changes from an admin sign-in without two-step verification when called directly (your decision of 15 December); (c) one admin account has no two-step verification.
 - Medium: no request limiting on visitor submissions or share passwords; Team page broken; shared-file page unreachable; rollout guard not running; database 93% scheduled-task history.
 - Not Tested anywhere in Phase 2: real signed-in sessions (simulated sign-ins only, by your choice), Safari, real phones, the published site.
+
+## Addendum: request limits (approved by the owner, 16 December 14:29 UTC)
+
+- Page-speed, monitoring, analytics and visit submissions: 120 requests per minute per sending address. Shared-file requests: 60 per minute per address.
+- Shared-file passwords: 10 attempts per 10 minutes per shared file, counted for all senders together.
+- The counter is the app's own (`check_rate_limit`), and refuses when it cannot be read.
+- Verified live as a visitor: 130 requests in a burst gave 429 after the limit (a few extra passed under simultaneous sending); a typed `X-Forwarded-For` did not open a new counter (6 of 6 refused).
+- Not tested: the password limit against a real shared file (no shared files exist).
+- Trade-offs: visitors behind one shared address share a limit; someone can use up a shared file's 10 password attempts and make its real recipient wait up to 10 minutes; each submission now costs one extra database call.

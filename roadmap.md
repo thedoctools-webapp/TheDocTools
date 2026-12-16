@@ -302,3 +302,4 @@
 - [ ] Needs owner approval: delete scheduled-task history older than 7 days; repair rollout guard; delete paused notification task; repair Team page (access rules, status, invite through handler, seat check, owner guard); fix shared-file address clash (`/s/` used by two pages); close direct writes to own storage folder; publish.
 - [ ] Needs owner answer: request limiting for visitor submissions and share passwords (app-made counter, not a platform feature).
 - [ ] Fresh deep scan before sign-off; full test suite re-run before publish.
+- [x] Request limits on public submissions and shared-file passwords (owner approved 16 Dec): added, verified live as a visitor; password limit not tested on a real share.

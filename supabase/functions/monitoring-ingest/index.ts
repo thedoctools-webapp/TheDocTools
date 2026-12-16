@@ -8,6 +8,7 @@ import { redact, redactString } from "../_shared/monitoring/redact.ts";
 import { trustedScopeId, trustedUserId } from "../_shared/security-boundaries.ts";
 import { loadTrustedScopes } from "../_shared/trusted-scopes.ts";
 import { readJsonCapped } from "../_shared/body-limit.ts";
+import { enforceVisitorLimit } from "../_shared/rate-limit.ts";
 
 const MAX_PER_SIGNAL = 500;
 // One batch from the app is far below this; anything larger is not read.
@@ -67,6 +68,8 @@ Deno.serve(async (req) => {
     });
   const read = await readJsonCapped(req, MAX_BODY_BYTES);
   if (!read.ok && read.reason === "too_large") return tooLarge();
+  const limited = await enforceVisitorLimit(req, "monitoring-ingest", corsHeaders);
+  if (limited) return limited;
   if (!read.ok || !read.value || typeof read.value !== "object" || Array.isArray(read.value)) {
     return new Response(JSON.stringify({ error: "invalid_json" }), {
       status: 400,
