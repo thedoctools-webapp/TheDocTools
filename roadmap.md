@@ -296,3 +296,5 @@
 - [ ] Needs owner approval: repair the refused `execution-rollout-guard-5m` credential; delete the paused old notification task; delete scheduled-task history older than 7 days.
 - [x] Stage 2D (2026-12-15): Open-source Licences page at /licences with LGPL notice; paid-plan pages and links hidden behind one switch; checked on desktop and phone as a visitor.
 - [ ] Needs owner decision: AI Summarize stops at zero AI credits (a usage cap); three admin screens count archived tools; publish.
+- [x] Stage 2E (2026-12-16): scan fixes. Organisation admins cannot give themselves roles or take ownership; agent schedules, AI agents and tool servers need an admin with two-step verification; upload ceiling matches storage (100 MB). 26 simulated sign-in tests and 14 handler tests pass; signed-in handler calls not exercised.
+- [ ] Needs owner decision: who sees the community leaderboard; repair the dashboard Team page (adding and removing workspace members is refused for everyone by a self-referring access rule, and the page saves an unsupported status).

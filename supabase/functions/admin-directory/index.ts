@@ -7,6 +7,7 @@
 
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
+import { orgMembershipChangeProblem } from '../_shared/security-boundaries.ts';
 import {
   getCaller,
   callerClient,
@@ -196,6 +197,31 @@ async function restoreOrg(caller: Awaited<ReturnType<typeof getCaller>>, req: Re
   return ok({ org: data });
 }
 
+/** The accepted organisation role of a user, read with the server credential. */
+async function orgRoleOf(userId: string, orgId: string): Promise<string | null> {
+  const { data } = await serviceClient().from('org_memberships')
+    .select('role').eq('org_id', orgId).eq('user_id', userId).not('accepted_at', 'is', null).maybeSingle();
+  return (data?.role as string | undefined) ?? null;
+}
+
+/** Refuses a membership change the caller's own role does not allow. */
+async function membershipChangeRefusal(
+  caller: Awaited<ReturnType<typeof getCaller>>,
+  orgId: string,
+  targetUserId: string,
+  newRole: string | null,
+): Promise<Response | null> {
+  const reason = orgMembershipChangeProblem({
+    actorRole: await orgRoleOf(caller!.userId, orgId),
+    isPlatformAdmin: caller!.isPlatformAdmin,
+    targetRole: await orgRoleOf(targetUserId, orgId),
+    newRole,
+  });
+  if (reason === 'owner_only') return problem(403, 'forbidden', 'only the organization owner can do this');
+  if (reason) return problem(403, 'forbidden', 'org admin required');
+  return null;
+}
+
 const transferSchema = z.object({ org_id: z.string().uuid(), new_owner_user_id: z.string().uuid() });
 
 async function transferOrg(caller: Awaited<ReturnType<typeof getCaller>>, req: Request, body: any): Promise<Response> {
@@ -204,6 +230,8 @@ async function transferOrg(caller: Awaited<ReturnType<typeof getCaller>>, req: R
   const sb = callerClient(req);
   const admin = await isOrgAdmin(sb, caller!.userId, parsed.data.org_id);
   if (!admin && !caller!.isPlatformAdmin) return problem(403, 'forbidden', 'org admin required');
+  const refused = await membershipChangeRefusal(caller, parsed.data.org_id, parsed.data.new_owner_user_id, 'owner');
+  if (refused) return refused;
 
   // Must be atomic: use service role.
   const svc = serviceClient();
@@ -250,6 +278,8 @@ async function setMemberRole(caller: Awaited<ReturnType<typeof getCaller>>, req:
   const sb = callerClient(req);
   const admin = await isOrgAdmin(sb, caller!.userId, parsed.data.org_id);
   if (!admin && !caller!.isPlatformAdmin) return problem(403, 'forbidden', 'org admin required');
+  const refused = await membershipChangeRefusal(caller, parsed.data.org_id, parsed.data.user_id, parsed.data.role);
+  if (refused) return refused;
 
   if (parsed.data.role === 'owner') {
     // Route through transfer for the owner slot to keep single-owner invariant.
@@ -275,6 +305,8 @@ async function removeMember(caller: Awaited<ReturnType<typeof getCaller>>, req: 
   const sb = callerClient(req);
   const admin = await isOrgAdmin(sb, caller!.userId, org_id);
   if (!admin && !caller!.isPlatformAdmin) return problem(403, 'forbidden', 'org admin required');
+  const refused = await membershipChangeRefusal(caller, org_id, user_id, null);
+  if (refused) return refused;
 
   // Prevent removing the last owner
   const svc = serviceClient();

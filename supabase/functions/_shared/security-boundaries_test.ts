@@ -6,6 +6,7 @@ import {
   canUseTrackingSession,
   endsWithUserMessage,
   hasVerifiedAdminSession,
+  orgMembershipChangeProblem,
   tokenAssuranceLevel,
   trustedScopeId,
   trustedUserId,
@@ -113,4 +114,20 @@ Deno.test("an upload is refused when the stored file is larger than declared", (
   assertEquals(uploadedObjectProblem(1000, 1001, 5000), "larger_than_declared");
   assertEquals(uploadedObjectProblem(9000, 6000, 5000), "too_large");
   assertEquals(uploadedObjectProblem(1000, null, 5000), "size_unknown");
+});
+
+Deno.test("an organisation admin cannot take ownership or change the owner", () => {
+  const admin = { actorRole: "admin", isPlatformAdmin: false };
+  assertEquals(orgMembershipChangeProblem({ ...admin, targetRole: "admin", newRole: "owner" }), "owner_only");
+  assertEquals(orgMembershipChangeProblem({ ...admin, targetRole: "member", newRole: "owner" }), "owner_only");
+  assertEquals(orgMembershipChangeProblem({ ...admin, targetRole: "owner", newRole: "viewer" }), "owner_only");
+  assertEquals(orgMembershipChangeProblem({ ...admin, targetRole: "owner", newRole: null }), "owner_only");
+  assertEquals(orgMembershipChangeProblem({ ...admin, targetRole: "member", newRole: "editor" }), null);
+  assertEquals(orgMembershipChangeProblem({ ...admin, targetRole: "viewer", newRole: null }), null);
+  const owner = { actorRole: "owner", isPlatformAdmin: false };
+  assertEquals(orgMembershipChangeProblem({ ...owner, targetRole: "admin", newRole: "owner" }), null);
+  assertEquals(orgMembershipChangeProblem({ ...owner, targetRole: "owner", newRole: null }), null);
+  assertEquals(orgMembershipChangeProblem({ actorRole: "member", isPlatformAdmin: false, targetRole: "viewer", newRole: "member" }), "not_allowed");
+  assertEquals(orgMembershipChangeProblem({ actorRole: null, isPlatformAdmin: false, targetRole: "viewer", newRole: "owner" }), "not_allowed");
+  assertEquals(orgMembershipChangeProblem({ actorRole: null, isPlatformAdmin: true, targetRole: "owner", newRole: "owner" }), null);
 });

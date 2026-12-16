@@ -12,3 +12,4 @@
 - A paid model call is made only after its `ai_runs` row is written (`recordAiRunBeforeCall`), and caller conversations hold only user and assistant turns ending with a user turn | limits count recorded runs and instructions come from the server.
 - Tables whose writes need server-side verification (such as `wh_subscriptions`) carry no browser write grants | row policies cannot restrict which columns change.
 - Supabase query builders are awaited with `.then(ok, fail)` or an `error` check, never `.catch()` | builders have no `catch`, so the call throws at runtime.
+- Organisation membership changes pass `orgMembershipChangeProblem`: only an owner or platform admin grants, changes or removes an owner, and no invitation grants ownership; role bindings refuse an organisation admin as their own principal | an administrator must not be able to raise their own access.

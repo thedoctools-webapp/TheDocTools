@@ -29,6 +29,11 @@ Deno.serve(async (req) => {
       return problem(403, 'email_mismatch', 'signed-in email does not match the invitation');
     }
 
+    // Ownership moves only through an owner's transfer, never through an invitation.
+    if (String(inv.role) === 'owner') {
+      return problem(409, 'owner_by_transfer_only', 'ownership cannot be granted by invitation');
+    }
+
     // Add membership + mark accepted (service role since caller is not yet a member).
     await svc.from('org_memberships').upsert({
       org_id: inv.org_id,

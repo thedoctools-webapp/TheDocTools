@@ -112,3 +112,20 @@ export function uploadedObjectProblem(
   if (actualBytes > declaredBytes) return "larger_than_declared";
   return null;
 }
+
+/**
+ * Who may change an organisation membership. Only an owner (or a platform admin)
+ * may hand out the owner role or touch an owner's membership; an organisation
+ * admin manages everyone else. `newRole` is null for a removal.
+ */
+export function orgMembershipChangeProblem(change: {
+  actorRole: string | null;
+  isPlatformAdmin: boolean;
+  targetRole: string | null;
+  newRole: string | null;
+}): "not_allowed" | "owner_only" | null {
+  if (change.isPlatformAdmin || change.actorRole === "owner") return null;
+  if (change.actorRole !== "admin") return "not_allowed";
+  if (change.newRole === "owner" || change.targetRole === "owner") return "owner_only";
+  return null;
+}

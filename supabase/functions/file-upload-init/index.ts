@@ -7,7 +7,7 @@ const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 
 const ALLOWED_BUCKETS = new Set(["user-files", "tool-outputs", "temp-uploads"]);
-const MAX_BYTES = 500 * 1024 * 1024; // 500MB per file
+const MAX_BYTES = 100 * 1024 * 1024; // matches the storage size limit of the upload buckets
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });

@@ -6,7 +6,7 @@ import { isOwnedByUser, uploadedObjectProblem } from "../_shared/security-bounda
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
-const MAX_BYTES = 500 * 1024 * 1024; // same ceiling as file-upload-init
+const MAX_BYTES = 100 * 1024 * 1024; // matches the storage size limit of the upload buckets
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });

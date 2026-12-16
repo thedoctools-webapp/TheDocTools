@@ -232,6 +232,20 @@
       "when": 1797330473530,
       "tag": "0032_stage2b_remaining_warnings",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797407022310,
+      "tag": "0033_stage2e_self_role_grants_and_agent_schedule_two_factor",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797407261483,
+      "tag": "0034_stage2e_agent_admin_two_factor",
+      "breakpoints": true
     }
   ]
 }
