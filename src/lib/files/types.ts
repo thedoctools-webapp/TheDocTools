@@ -33,6 +33,8 @@ export interface UploadInitResponse {
   upload_url: string;
   token: string;
   expires_in: number;
+  /** The content type the file must be stored under; storage refuses any other. */
+  content_type?: string;
 }
 
 export interface UploadResult {

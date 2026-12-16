@@ -14,6 +14,7 @@ import { z } from "https://esm.sh/zod@3.23.8";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
 import { assertPublicUrl } from "../_shared/ssrf.ts";
+import { hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
 import { newSecret, hmacHex, WEBHOOK_API_VERSION } from "../_shared/webhooks/signature.ts";
 import { publishWebhookEvent } from "../_shared/webhooks/publish.ts";
 
@@ -409,7 +410,9 @@ Deno.serve(async (req) => {
 
       case "events.publish": {
         // Manual publish, platform admins only | used for backfills and drills.
-        if (!(await isPlatformAdmin(userId))) return problem(403, "forbidden", "Platform admin required");
+        if (!hasVerifiedAdminSession(await isPlatformAdmin(userId), req.headers.get("Authorization"))) {
+          return problem(403, "forbidden", "Platform admin with two-step verification required");
+        }
         const schema = z.object({
           event_type: z.string().min(1).max(120),
           org_id: z.string().uuid().optional().nullable(),

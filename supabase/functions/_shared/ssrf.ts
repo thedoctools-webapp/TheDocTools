@@ -106,6 +106,58 @@ export function assertPublicUrl(raw: string): URL {
   return url;
 }
 
+type Resolver = (host: string, type: "A" | "AAAA") => Promise<string[]>;
+
+const systemResolver: Resolver = (host, type) => Deno.resolveDns(host, type);
+
+/**
+ * A public-looking name can be pointed at a private address. Looks the name up
+ * and reports the first private address it resolves to, or null. A name that
+ * cannot be looked up is left to the request itself, which then fails.
+ */
+export async function privateAddressBehind(
+  host: string,
+  resolve: Resolver = systemResolver,
+  waitMs = 2000,
+): Promise<string | null> {
+  const bare = host.startsWith("[") && host.endsWith("]") ? host.slice(1, -1) : host;
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(bare) || bare.includes(":")) return null; // literal: already judged
+  const lookup = async (type: "A" | "AAAA") => {
+    try { return await resolve(bare, type); } catch { return [] as string[]; }
+  };
+  const all = Promise.all([lookup("A"), lookup("AAAA")]).then(([a, b]) => [...a, ...b]);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const addresses = await Promise.race([
+    all,
+    new Promise<string[]>((done) => { timer = setTimeout(() => done([]), waitMs); }),
+  ]);
+  clearTimeout(timer);
+  for (const address of addresses) {
+    if (address.includes(":") ? isBlockedIPv6(address) : isBlockedIPv4(address)) return address;
+  }
+  return null;
+}
+
+/** Reads a response as text and stops at `maxBytes`, whatever length the server declared. */
+export async function readTextCapped(res: Response, maxBytes: number): Promise<string> {
+  if (!res.body) return "";
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (total < maxBytes) {
+    const { value, done } = await reader.read();
+    if (done || !value) break;
+    const room = maxBytes - total;
+    chunks.push(value.length > room ? value.slice(0, room) : value);
+    total += Math.min(value.length, room);
+  }
+  await reader.cancel().catch(() => {});
+  const joined = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) { joined.set(chunk, at); at += chunk.length; }
+  return new TextDecoder().decode(joined);
+}
+
 export async function safeFetch(
   raw: string,
   init: RequestInit = {},
@@ -115,6 +167,8 @@ export async function safeFetch(
   if (opts.allowHosts && !opts.allowHosts.includes(url.hostname)) {
     throw new Error(`ssrf_host_not_allowed:${url.hostname}`);
   }
+  const resolvedPrivate = await privateAddressBehind(url.hostname);
+  if (resolvedPrivate) throw new Error(`ssrf_blocked_resolved_address:${url.hostname}`);
   const ctrl = new AbortController();
   const timeout = setTimeout(() => ctrl.abort(), opts.timeoutMs ?? 8000);
   // A caller's own time limit still applies.

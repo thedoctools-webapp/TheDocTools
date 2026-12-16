@@ -2,6 +2,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { isOwnedByUser, uploadedObjectProblem } from "../_shared/security-boundaries.ts";
+import { allowedUploadType, SIGNATURE_BYTES, uploadSignatureMatches } from "../_shared/upload-types.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -75,7 +76,23 @@ Deno.serve(async (req) => {
       return json({ error: "upload_rejected", reason: sizeProblem }, 413);
     }
     session.total_bytes = actualBytes;
-    if (typeof storedMeta.mimetype === "string" && storedMeta.mimetype) session.mime_type = storedMeta.mimetype;
+
+    // The stored file must be an allowed type, stored under that type's one
+    // content type, and start like that kind of file. Otherwise it is removed.
+    const allowedType = allowedUploadType(session.original_name);
+    let typeProblem: string | null = null;
+    if (!allowedType) typeProblem = "file_type_not_allowed";
+    else if (storedMeta.mimetype !== allowedType.mime) typeProblem = "content_type_mismatch";
+    else {
+      const head = await readStoredHead(admin, session.target_bucket, session.target_path);
+      if (!head || !uploadSignatureMatches(session.original_name, head)) typeProblem = "content_does_not_match_type";
+    }
+    if (typeProblem) {
+      await admin.storage.from(session.target_bucket).remove([session.target_path]);
+      await admin.from("file_upload_sessions").update({ status: "failed" }).eq("id", session_id);
+      return json({ error: "upload_rejected", reason: typeProblem }, 415);
+    }
+    session.mime_type = allowedType!.mime;
 
     const ext = (session.original_name.includes(".") ? session.original_name.split(".").pop() : "") || null;
 
@@ -218,6 +235,24 @@ Deno.serve(async (req) => {
     return json({ error: (err as Error).message }, 500);
   }
 });
+
+/** First bytes of a stored object, read through a 30-second link to our own storage. */
+async function readStoredHead(
+  // deno-lint-ignore no-explicit-any
+  admin: { storage: { from(bucket: string): any } },
+  bucket: string,
+  path: string,
+): Promise<Uint8Array | null> {
+  const { data, error } = await admin.storage.from(bucket).createSignedUrl(path, 30);
+  if (error || !data?.signedUrl) return null;
+  const res = await fetch(data.signedUrl, { headers: { Range: `bytes=0-${SIGNATURE_BYTES - 1}` } });
+  if (!res.ok || !res.body) return null;
+  // Read only the first chunk, in case the range is not honoured.
+  const reader = res.body.getReader();
+  const { value } = await reader.read();
+  await reader.cancel().catch(() => {});
+  return value ? value.slice(0, SIGNATURE_BYTES) : new Uint8Array();
+}
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {

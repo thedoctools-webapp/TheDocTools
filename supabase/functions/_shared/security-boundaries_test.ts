@@ -7,6 +7,7 @@ import {
   endsWithUserMessage,
   hasVerifiedAdminSession,
   orgMembershipChangeProblem,
+  pendingInviteProblem,
   tokenAssuranceLevel,
   trustedScopeId,
   trustedUserId,
@@ -130,4 +131,11 @@ Deno.test("an organisation admin cannot take ownership or change the owner", () 
   assertEquals(orgMembershipChangeProblem({ actorRole: "member", isPlatformAdmin: false, targetRole: "viewer", newRole: "member" }), "not_allowed");
   assertEquals(orgMembershipChangeProblem({ actorRole: null, isPlatformAdmin: false, targetRole: "viewer", newRole: "owner" }), "not_allowed");
   assertEquals(orgMembershipChangeProblem({ actorRole: null, isPlatformAdmin: true, targetRole: "owner", newRole: "owner" }), null);
+});
+
+Deno.test("an address gets one unanswered invitation and a workspace has a ceiling", () => {
+  assertEquals(pendingInviteProblem([], "new@example.com", 20), null);
+  assertEquals(pendingInviteProblem(["A@Example.com"], " a@example.com ", 20), "already_invited");
+  assertEquals(pendingInviteProblem(Array.from({ length: 20 }, (_, i) => `p${i}@example.com`), "new@example.com", 20), "too_many_pending");
+  assertEquals(pendingInviteProblem(Array.from({ length: 19 }, (_, i) => `p${i}@example.com`), "new@example.com", 20), null);
 });

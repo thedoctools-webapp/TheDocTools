@@ -9,6 +9,12 @@ import { trustedScopeId, trustedUserId } from "../_shared/security-boundaries.ts
 import { loadTrustedScopes } from "../_shared/trusted-scopes.ts";
 
 const MAX_PER_SIGNAL = 500;
+// One batch from the app is far below this; anything larger is not read.
+const MAX_BODY_BYTES = 1024 * 1024;
+// Totals are kept per service, so only known names are counted; any other name is filed under "other".
+const SERVICES = new Set(["web"]);
+const knownService = (v: unknown): string | null =>
+  typeof v !== "string" || v.length === 0 ? null : SERVICES.has(v) ? v : "other";
 const SEVERITIES = new Set(["DEBUG", "INFO", "WARN", "ERROR", "FATAL"]);
 const ENVIRONMENTS = new Set(["development", "preview", "production"]);
 
@@ -53,9 +59,35 @@ Deno.serve(async (req) => {
     });
   }
 
+  const tooLarge = () =>
+    new Response(JSON.stringify({ error: "payload_too_large", max_bytes: MAX_BODY_BYTES }), {
+      status: 413,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  if (Number(req.headers.get("content-length") ?? "0") > MAX_BODY_BYTES) return tooLarge();
+
   let body: Json;
+  let bodyBytes = 0;
   try {
-    body = (await req.json()) as Json;
+    // The declared length can be missing or wrong, so the bytes are counted while reading.
+    const chunks: Uint8Array[] = [];
+    const reader = req.body?.getReader();
+    while (reader) {
+      const { value, done } = await reader.read();
+      if (done || !value) break;
+      bodyBytes += value.length;
+      if (bodyBytes > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => {});
+        return tooLarge();
+      }
+      chunks.push(value);
+    }
+    const joined = new Uint8Array(bodyBytes);
+    let at = 0;
+    for (const chunk of chunks) { joined.set(chunk, at); at += chunk.length; }
+    const parsed = JSON.parse(new TextDecoder().decode(joined));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("not an object");
+    body = parsed as Json;
   } catch {
     return new Response(JSON.stringify({ error: "invalid_json" }), {
       status: 400,
@@ -64,7 +96,7 @@ Deno.serve(async (req) => {
   }
 
   const resource = (obj(body.resource) ?? {}) as Json;
-  const service = str(resource.service, 120) ?? "web";
+  const service = knownService(resource.service) ?? "web";
   const envRaw = typeof resource.environment === "string" ? resource.environment : "production";
   const environment = ENVIRONMENTS.has(envRaw) ? envRaw : "production";
   const version = str(resource.version, 60);
@@ -101,7 +133,7 @@ Deno.serve(async (req) => {
     log_id: str(l.log_id, 80) ?? crypto.randomUUID(),
     timestamp: iso(l.timestamp),
     severity: SEVERITIES.has(String(l.severity)) ? String(l.severity) : "INFO",
-    service: str(l.service, 120) ?? service,
+    service: knownService(l.service) ?? service,
     module: str(l.module, 120),
     environment,
     version: str(l.version, 60) ?? version,
@@ -131,7 +163,7 @@ Deno.serve(async (req) => {
       value: num(m.value)!,
       unit: str(m.unit, 40),
       timestamp: iso(m.timestamp),
-      service: str(m.service, 120) ?? service,
+      service: knownService(m.service) ?? service,
       environment,
       route: str(m.route, 400),
       attributes: obj(m.attributes),
@@ -147,7 +179,7 @@ Deno.serve(async (req) => {
       kind: ["server", "client", "internal", "producer", "consumer"].includes(String(s.kind))
         ? String(s.kind)
         : "internal",
-      service: str(s.service, 120) ?? service,
+      service: knownService(s.service) ?? service,
       environment,
       start_time: iso(s.start_time),
       end_time: iso(s.end_time),
@@ -165,7 +197,7 @@ Deno.serve(async (req) => {
     .map((e) => ({
       name: str(e.name, 200)!,
       timestamp: iso(e.timestamp),
-      service: str(e.service, 120) ?? service,
+      service: knownService(e.service) ?? service,
       environment,
       severity: SEVERITIES.has(String(e.severity)) ? String(e.severity) : null,
       attributes: obj(e.attributes),
@@ -203,7 +235,7 @@ Deno.serve(async (req) => {
 
   // Volume + cost accounting per signal type.
   const day = new Date().toISOString().slice(0, 10);
-  const bytes = JSON.stringify(body).length;
+  const bytes = bodyBytes;
   const volumeRows = (Object.keys(accepted) as string[])
     .filter((k) => accepted[k] > 0)
     .map((signal) => ({

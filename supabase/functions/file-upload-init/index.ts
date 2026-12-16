@@ -1,6 +1,7 @@
 // File Upload Init: creates an upload session and returns a signed upload URL.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { allowedUploadType } from "../_shared/upload-types.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -35,6 +36,10 @@ Deno.serve(async (req) => {
     if (typeof content_type !== "string" || !/^[\w.+-]{1,100}\/[\w.+-]{1,100}$/.test(content_type)) {
       return json({ error: "invalid content_type" }, 400);
     }
+    // Only listed document and image types are stored, each under its one
+    // content type; the browser's own label for the file is not trusted.
+    const allowedType = allowedUploadType(filename);
+    if (!allowedType) return json({ error: "file_type_not_allowed" }, 415);
     if (!ALLOWED_BUCKETS.has(bucket)) return json({ error: "invalid bucket" }, 400);
     if (typeof size_bytes !== "number" || size_bytes <= 0) return json({ error: "size_bytes required" }, 400);
     if (size_bytes > MAX_BYTES) return json({ error: "file too large", max: MAX_BYTES }, 413);
@@ -65,7 +70,7 @@ Deno.serve(async (req) => {
         target_bucket: bucket,
         target_path: storage_path,
         original_name: safeName,
-        mime_type: content_type,
+        mime_type: allowedType.mime,
         total_bytes: size_bytes,
         status: "pending",
         expires_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
@@ -85,6 +90,7 @@ Deno.serve(async (req) => {
       bucket,
       storage_path,
       upload_url: signed.signedUrl,
+      content_type: allowedType.mime,
       token: signed.token,
       expires_in: 3600,
     });

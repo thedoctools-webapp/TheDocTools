@@ -6,6 +6,7 @@ import { z } from "https://esm.sh/zod@3.23.8";
 import { corsHeaders } from "../_shared/cors.ts";
 import { problemResponse } from "../_shared/problem.ts";
 import { withIdempotency } from "../_shared/idempotency.ts";
+import { pendingInviteProblem } from "../_shared/security-boundaries.ts";
 
 const BodySchema = z.object({
   workspace_id: z.string().uuid(),
@@ -13,6 +14,8 @@ const BodySchema = z.object({
   role: z.enum(["admin", "member"]).default("member"),
 });
 const APP_ORIGIN = "https://thedoctools.lovable.app";
+// Each invitation sends an email in the app's name, so a workspace can only hold this many unanswered ones.
+const MAX_PENDING_INVITES = 20;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -63,6 +66,29 @@ Deno.serve(async (req) => {
     if (!membership || !["owner", "admin"].includes(membership.role)) {
       return problemResponse(
         { code: "forbidden", detail: "Only workspace owners or admins may invite" },
+        corsHeaders,
+      );
+    }
+
+    // One unanswered invitation per address, and a ceiling per workspace.
+    const { data: pending, error: pendingErr } = await admin
+      .from("workspace_members")
+      .select("invited_email")
+      .eq("workspace_id", body.workspace_id)
+      .eq("status", "pending")
+      .limit(MAX_PENDING_INVITES + 1);
+    if (pendingErr) {
+      return problemResponse({ code: "internal", detail: "Could not check existing invitations" }, corsHeaders);
+    }
+    const problem = pendingInviteProblem((pending ?? []).map((r) => r.invited_email), body.email, MAX_PENDING_INVITES);
+    if (problem) {
+      return problemResponse(
+        {
+          code: "conflict",
+          detail: problem === "already_invited"
+            ? "This address already has an unanswered invitation"
+            : "Too many unanswered invitations; wait for replies or withdraw some",
+        },
         corsHeaders,
       );
     }

@@ -129,3 +129,15 @@ export function orgMembershipChangeProblem(change: {
   if (change.newRole === "owner" || change.targetRole === "owner") return "owner_only";
   return null;
 }
+
+/** An invitation emails a stranger in the app's name: one unanswered invitation per address, and a ceiling per workspace. */
+export function pendingInviteProblem(
+  pendingEmails: readonly unknown[],
+  email: string,
+  maxPending: number,
+): "already_invited" | "too_many_pending" | null {
+  const wanted = email.trim().toLowerCase();
+  if (pendingEmails.some((e) => typeof e === "string" && e.trim().toLowerCase() === wanted)) return "already_invited";
+  if (pendingEmails.length >= maxPending) return "too_many_pending";
+  return null;
+}

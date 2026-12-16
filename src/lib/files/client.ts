@@ -25,11 +25,11 @@ async function invoke<T>(fn: string, body: unknown): Promise<T> {
   return data as T;
 }
 
-function putWithProgress(url: string, file: File, onProgress?: (pct: number) => void, signal?: AbortSignal) {
+function putWithProgress(url: string, file: File, contentType: string, onProgress?: (pct: number) => void, signal?: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", url, true);
-    xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+    xhr.setRequestHeader("Content-Type", contentType);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
     };
@@ -53,7 +53,7 @@ export async function uploadFile(file: File, opts: UploadOptions = {}): Promise<
       content_type: file.type || "application/octet-stream",
       size_bytes: file.size,
     });
-    await putWithProgress(init.upload_url, file, opts.onProgress, opts.signal);
+    await putWithProgress(init.upload_url, file, init.content_type || file.type || "application/octet-stream", opts.onProgress, opts.signal);
     return await invoke<UploadResult>("file-upload-complete", {
       session_id: init.session_id,
       checksum_sha256: checksum,

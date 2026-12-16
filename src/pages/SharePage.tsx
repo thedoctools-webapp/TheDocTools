@@ -11,6 +11,7 @@ import { Download, Loader2, Lock, ShieldAlert } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
 interface FetchResult {
+  ready?: boolean;
   download_url?: string;
   filename?: string;
   size_bytes?: number;
@@ -27,12 +28,35 @@ export default function SharePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [starting, setStarting] = useState(false);
+
+  // The download link lives for seconds, so it is requested when Download is
+  // pressed. Opening the page only shows the file's name and size.
+  const startDownload = async () => {
+    setStarting(true);
+    setError(null);
+    try {
+      const { data, error } = await supabase.functions.invoke("file-share-download", {
+        body: { token, password, mode: "download" },
+      });
+      if (error) throw new Error(error.message);
+      const r = data as FetchResult;
+      if (!r.download_url) throw new Error(r.error ?? "The file is no longer available.");
+      window.location.assign(r.download_url);
+    } catch (e) {
+      setResult(null);
+      setError((e as Error).message);
+    } finally {
+      setStarting(false);
+    }
+  };
+
   const fetchLink = async (pwd?: string) => {
     setLoading(true);
     setError(null);
     try {
       const { data, error } = await supabase.functions.invoke("file-share-download", {
-        body: { token, password: pwd ?? password },
+        body: { token, password: pwd ?? password, mode: "info" },
       });
       if (error) throw new Error(error.message);
       const r = data as FetchResult;
@@ -98,7 +122,7 @@ export default function SharePage() {
           </form>
         )}
 
-        {!loading && result?.download_url && (
+        {!loading && result?.ready && (
           <div className="space-y-3">
             <div className="rounded-md border border-border bg-muted/30 p-3 text-sm">
               <div className="font-medium">{result.filename}</div>
@@ -106,10 +130,13 @@ export default function SharePage() {
                 {result.mime_type} | {((result.size_bytes ?? 0) / 1024 / 1024).toFixed(2)} MB
               </div>
             </div>
-            <Button asChild className="w-full">
-              <a href={result.download_url} download={result.filename}>
-                <Download className="mr-2 h-4 w-4" /> Download
-              </a>
+            <Button className="w-full" onClick={startDownload} disabled={starting}>
+              {starting ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+              )}
+              Download
             </Button>
           </div>
         )}

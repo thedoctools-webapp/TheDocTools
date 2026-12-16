@@ -9,7 +9,7 @@ import { tool } from "npm:ai@4.3.19";
 import { z } from "npm:zod@3.23.8";
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { retrieveContext } from "./rag.ts";
-import { safeFetch } from "../ssrf.ts";
+import { readTextCapped, safeFetch } from "../ssrf.ts";
 
 export interface AgentToolContext {
   admin: SupabaseClient;
@@ -66,10 +66,19 @@ export function httpFetchTool(_ctx: AgentToolContext) {
       try {
         const u = new URL(url);
         if (u.protocol !== "https:") return { error: "https_required" };
+        // Web pages only: the standard port, no sign-in details in the address.
+        if (u.port !== "" && u.port !== "443") return { error: "port_not_allowed" };
+        if (u.username || u.password) return { error: "credentials_in_url_not_allowed" };
         // Private, loopback and metadata addresses in every spelling are refused,
         // and redirects are not followed (a public page could point inward).
         const res = await safeFetch(u.toString(), { method: "GET" }, { timeoutMs: 8000, maxBytes: 2_000_000 });
-        const text = (await res.text()).slice(0, 8000);
+        const kind = (res.headers.get("content-type") ?? "").toLowerCase();
+        if (kind && !/^(text\/|application\/(json|xml|xhtml\+xml|[\w.-]+\+(json|xml)))/.test(kind)) {
+          await res.body?.cancel().catch(() => {});
+          return { error: "not_a_text_page", status: res.status };
+        }
+        // Stop reading at the limit even when the server declares no length.
+        const text = (await readTextCapped(res, 200_000)).slice(0, 8000);
         return { status: res.status, url: u.toString(), text };
       } catch (err) {
         return { error: err instanceof Error ? err.message : String(err) };

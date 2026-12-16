@@ -1,6 +1,7 @@
 // Org-scoped webhook management: list/create/update/delete subscriptions,
 // list deliveries, test-fire, and replay failed deliveries.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { assertPublicUrl } from '../_shared/ssrf.ts';
 import { getCaller, callerClient, isOrgAdmin, problem, ok, auditLog, serviceClient } from '../_shared/authz.ts';
 
 function randomSecret(): string {
@@ -8,6 +9,20 @@ function randomSecret(): string {
   crypto.getRandomValues(bytes);
   return 'whsec_' + Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
+
+/** A destination must be a public https address; private and internal ones are refused when saved, not only when sent. */
+function destinationProblem(raw: string): string | null {
+  if (raw.length > 2000 || !/^https:\/\//i.test(raw)) return 'https URL required';
+  try {
+    const parsed = assertPublicUrl(raw);
+    if (parsed.username || parsed.password) return 'URL must not contain sign-in details';
+  } catch {
+    return 'URL must be a public address';
+  }
+  return null;
+}
+const isEventList = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.length <= 100 && v.every((e) => typeof e === 'string' && e.length > 0 && e.length <= 120);
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -63,8 +78,9 @@ Deno.serve(async (req) => {
       const description = body?.description ?? null;
       const digestMode = ['immediate', 'hourly', 'daily'].includes(body?.digest_mode) ? body.digest_mode : 'immediate';
       const digestTopics: string[] = Array.isArray(body?.digest_topics) ? body.digest_topics : [];
-      if (!/^https:\/\//i.test(targetUrl)) return problem(400, 'bad_request', 'https URL required');
-      if (events.length === 0) return problem(400, 'bad_request', 'at least one event required');
+      const urlProblem = destinationProblem(targetUrl);
+      if (urlProblem) return problem(400, 'bad_request', urlProblem);
+      if (events.length === 0 || !isEventList(events)) return problem(400, 'bad_request', 'at least one event required');
       const svc = serviceClient();
       const secret = randomSecret();
       const { data, error } = await svc
@@ -92,10 +108,14 @@ Deno.serve(async (req) => {
       if (!id) return problem(400, 'bad_request', 'id required');
       const patch: Record<string, unknown> = {};
       if (typeof body?.url === 'string') {
-        if (!/^https:\/\//i.test(body.url)) return problem(400, 'bad_request', 'https URL required');
-        patch.url = body.url;
+        const urlProblem = destinationProblem(body.url.trim());
+        if (urlProblem) return problem(400, 'bad_request', urlProblem);
+        patch.url = body.url.trim();
       }
-      if (Array.isArray(body?.events)) patch.events = body.events;
+      if (body?.events !== undefined) {
+        if (!isEventList(body.events) || body.events.length === 0) return problem(400, 'bad_request', 'events must be a list of event names');
+        patch.events = body.events;
+      }
       if (typeof body?.description === 'string' || body?.description === null) patch.description = body.description;
       if (typeof body?.is_active === 'boolean') patch.is_active = body.is_active;
       if (['immediate', 'hourly', 'daily'].includes(body?.digest_mode)) patch.digest_mode = body.digest_mode;

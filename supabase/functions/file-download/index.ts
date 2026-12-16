@@ -6,8 +6,9 @@ import { isGrantCurrent, isSafeOwnedStorageObject } from "../_shared/file-owners
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
-// A link keeps working until it runs out, even if access is withdrawn meanwhile, so it is short.
-const LINK_SECONDS = 60;
+// A link keeps working until it runs out, even if access is withdrawn meanwhile.
+// The app opens it straight away, so it only needs to live long enough to start the download.
+const LINK_SECONDS = 15;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
