@@ -4,6 +4,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { createDeviceUserCode } from "../_shared/device-user-code.ts";
+import { enforceVisitorLimit } from "../_shared/rate-limit.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -29,6 +30,8 @@ Deno.serve(async (req) => {
     const params: Record<string, string> = ct.includes("form-urlencoded")
       ? Object.fromEntries(new URLSearchParams(await req.text()))
       : await req.json();
+    const limited = await enforceVisitorLimit(req, "oauth-device-authorize", corsHeaders);
+    if (limited) return limited;
     const { client_id, scope } = params;
     if (!client_id) {
       return new Response(JSON.stringify({ error: "invalid_request" }), {

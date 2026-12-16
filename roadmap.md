@@ -303,3 +303,5 @@
 - [ ] Needs owner answer: request limiting for visitor submissions and share passwords (app-made counter, not a platform feature).
 - [ ] Fresh deep scan before sign-off; full test suite re-run before publish.
 - [x] Request limits on public submissions and shared-file passwords (owner approved 16 Dec): added, verified live as a visitor; password limit not tested on a real share.
+- [x] Same request-limit rule applied to direct-to-database forms and counters and four more visitor-reachable handlers (16 Dec); forms not checked on screen.
+- [ ] Found: three-value search-log database function fails on every call (unknown columns) - waits on owner decision.

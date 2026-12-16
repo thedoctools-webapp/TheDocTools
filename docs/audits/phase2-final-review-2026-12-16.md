@@ -108,3 +108,20 @@ Required repair: replace the three rules with a helper that answers "is this per
 - Verified live as a visitor: 130 requests in a burst gave 429 after the limit (a few extra passed under simultaneous sending); a typed `X-Forwarded-For` did not open a new counter (6 of 6 refused).
 - Not tested: the password limit against a real shared file (no shared files exist).
 - Trade-offs: visitors behind one shared address share a limit; someone can use up a shared file's 10 password attempts and make its real recipient wait up to 10 minutes; each submission now costs one extra database call.
+
+### Same rule, other places (checked the same day)
+
+Rule: anything a visitor can send without signing in is limited per visitor, counted by an address the visitor cannot type.
+
+| Place | Before | Now |
+|---|---|---|
+| Quote form, newsletter sign-up, support chat (start and messages), help-article feedback (saved straight to the database) | no limit | refused over 5 / 5 / 10 / 60 / 30 per minute |
+| Crash reports, help-article views, search log, tool-run counter, redirect counter | no limit | quietly not counted over 30 / 120 / 60 / 120 / 120 per minute |
+| Passkey sign-in start, device sign-in start, pushed sign-in requests | no limit | 30 / 30 / 60 per minute |
+| API gateway requests without a working key (each was logged) | no limit | logged up to 60 per minute, then refused |
+| Log submissions, data requests, public API, tool suggestions, AI chat | already limited | unchanged; a typed address did not change the counter (tested on log submissions) |
+| Third-party app token, token check and token withdrawal handlers; both unsubscribe handlers; newsletter confirm and unsubscribe | no limit | unchanged: they act only on a long random secret and save nothing otherwise |
+
+- Database rules tested with 9 simulated-visitor checks (all passed, test data undone); handlers tested live as a visitor.
+- Not tested: the forms on screen, the refusal message a visitor sees, the shared-file password limit on a real share.
+- Found, not changed: the three-value search-log function writes to columns that do not exist and fails on every call.

@@ -21022,6 +21022,10 @@ export type Database = {
           user_id: string
         }[]
       }
+      visitor_request_allowed: {
+        Args: { _limit: number; _scope: string; _window_seconds?: number }
+        Returns: boolean
+      }
       wh_claim_deliveries: {
         Args: { _limit?: number; _worker?: string }
         Returns: {

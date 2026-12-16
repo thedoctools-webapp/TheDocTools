@@ -3,6 +3,7 @@
 // rate limits, and exposes a small read-only surface.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { enforceVisitorLimit } from "../_shared/rate-limit.ts";
 
 async function sha256Hex(input: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
@@ -45,16 +46,23 @@ Deno.serve(async (req) => {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
   const ua = req.headers.get("user-agent") ?? null;
 
+  // A request without a working key is logged, but only up to a per-address
+  // limit, so the log cannot be filled by someone holding no key at all.
+  const refused = async (message: string) => {
+    const limited = await enforceVisitorLimit(req, "api-gateway-refused", corsHeaders);
+    if (limited) return limited;
+    await log({ api_key_id: null, user_id: null, path, method: req.method, status: 401, latency_ms: Date.now() - started, ip, user_agent: ua });
+    return json({ error: message }, 401);
+  };
+
   const auth = req.headers.get("Authorization") ?? "";
   if (!auth.startsWith("Bearer dt_")) {
-    await log({ api_key_id: null, user_id: null, path, method: req.method, status: 401, latency_ms: Date.now() - started, ip, user_agent: ua });
-    return json({ error: "Missing or invalid API key" }, 401);
+    return await refused("Missing or invalid API key");
   }
   const raw = auth.replace("Bearer ", "");
   const parts = raw.split("_");
   if (parts.length !== 3) {
-    await log({ api_key_id: null, user_id: null, path, method: req.method, status: 401, latency_ms: Date.now() - started, ip, user_agent: ua });
-    return json({ error: "Malformed API key" }, 401);
+    return await refused("Malformed API key");
   }
   const prefix = parts[1];
   const hash = await sha256Hex(raw);
@@ -66,8 +74,7 @@ Deno.serve(async (req) => {
     .maybeSingle();
 
   if (!keyRow || keyRow.key_hash !== hash || keyRow.revoked_at) {
-    await log({ api_key_id: null, user_id: null, path, method: req.method, status: 401, latency_ms: Date.now() - started, ip, user_agent: ua });
-    return json({ error: "Invalid API key" }, 401);
+    return await refused("Invalid API key");
   }
 
   // Rate limit: count requests in the last 60s for this key

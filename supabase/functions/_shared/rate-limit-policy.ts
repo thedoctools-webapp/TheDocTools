@@ -26,6 +26,11 @@ export const VISITOR_LIMITS = {
   "analytics-ingest": { limit: 120, windowSeconds: 60 },
   "track-ingest": { limit: 120, windowSeconds: 60 },
   "file-share-download": { limit: 60, windowSeconds: 60 },
+  // Each of these saves a record for a request that proves nothing about the sender.
+  "webauthn-auth-options": { limit: 30, windowSeconds: 60 },
+  "oauth-device-authorize": { limit: 30, windowSeconds: 60 },
+  "oauth-par": { limit: 60, windowSeconds: 60 },
+  "api-gateway-refused": { limit: 60, windowSeconds: 60 },
 } as const;
 export type VisitorScope = keyof typeof VISITOR_LIMITS;
 

@@ -4,6 +4,7 @@
 // tampering and allows large/sensitive parameter sets.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { enforceVisitorLimit } from "../_shared/rate-limit.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -34,6 +35,8 @@ Deno.serve(async (req) => {
       ? Object.fromEntries(new URLSearchParams(await req.text()))
       : await req.json();
 
+    const limited = await enforceVisitorLimit(req, "oauth-par", corsHeaders);
+    if (limited) return limited;
     const { client_id, client_secret, ...rest } = params;
     if (!client_id) {
       return new Response(JSON.stringify({ error: "invalid_request" }), {
