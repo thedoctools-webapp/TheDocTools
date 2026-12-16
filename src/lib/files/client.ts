@@ -233,7 +233,7 @@ export async function revokeShare(shareId: string): Promise<void> {
 
 export function shareUrl(token: string): string {
   const base = typeof window !== "undefined" ? window.location.origin : "";
-  return `${base}/s/${token}`;
+  return `${base}/share/${encodeURIComponent(token)}`;
 }
 
 // ---------- Move ----------

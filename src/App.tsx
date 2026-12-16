@@ -653,7 +653,7 @@ const App = () => (
               <Route path="/inbox" element={<ProtectedRoute><WorkflowInbox /></ProtectedRoute>} />
               <Route path="/search" element={<SearchPage />} />
               <Route path="/system-status" element={<PublicStatusPage />} />
-              <Route path="/s/:token" element={<SharePage />} />
+              <Route path="/share/:token" element={<SharePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </RouteErrorBoundary>
