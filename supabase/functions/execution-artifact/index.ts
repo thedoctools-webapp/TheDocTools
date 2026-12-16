@@ -19,6 +19,8 @@ const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const BUCKET = "execution-artifacts";
 const MAX_TTL = 30 * 24 * 3600;
 const DEFAULT_SIGN_TTL = 300; // 5 min for downloads
+// A link works until it runs out whatever happens to the artifact meanwhile, so the caller cannot ask for a longer one.
+const MAX_SIGN_TTL = 300;
 
 const RegisterSchema = z.object({
   execution_id: z.string().uuid(),
@@ -111,7 +113,7 @@ Deno.serve(async (req) => {
     const m = path.match(/^\/([0-9a-f-]{36})\/url$/i);
     if (req.method === "GET" && m) {
       const artifactId = m[1];
-      const ttl = Math.min(MAX_TTL, Math.max(30, Number(url.searchParams.get("ttl") ?? DEFAULT_SIGN_TTL)));
+      const ttl = Math.min(MAX_SIGN_TTL, Math.max(30, Number(url.searchParams.get("ttl") ?? DEFAULT_SIGN_TTL) || DEFAULT_SIGN_TTL));
       const { data: art } = await service.from("execution_artifacts")
         .select("id, storage_bucket, storage_key, execution_id, expires_at")
         .eq("id", artifactId).maybeSingle();

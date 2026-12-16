@@ -7,6 +7,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 import { canUseTrackingSession, trustedScopeId } from '../_shared/security-boundaries.ts'
 import { loadTrustedScopes } from '../_shared/trusted-scopes.ts'
 import { deviceFromUa } from './ua-class.ts'
+import { readJsonCapped } from '../_shared/body-limit.ts'
 
 type Json = Record<string, unknown>
 
@@ -98,7 +99,11 @@ Deno.serve(async (req) => {
 
   try {
     const url = new URL(req.url)
-    const raw = await req.json().catch(() => null)
+    // A batch from the app is at most 20 small events; anything over the limit is not read.
+    const read = await readJsonCapped(req, 524_288)
+    if (!read.ok && read.reason === 'too_large') return json({ error: 'payload_too_large', max_bytes: 524_288 }, 413)
+    // deno-lint-ignore no-explicit-any
+    const raw = read.ok ? (read.value as any) : null
     if (!raw) return json({ error: 'invalid_json' }, 400)
 
     const inbound: InboundEvent[] = Array.isArray(raw?.events) ? raw.events : [raw]

@@ -13,3 +13,6 @@
 - Tables whose writes need server-side verification (such as `wh_subscriptions`) carry no browser write grants | row policies cannot restrict which columns change.
 - Supabase query builders are awaited with `.then(ok, fail)` or an `error` check, never `.catch()` | builders have no `catch`, so the call throws at runtime.
 - Organisation membership changes pass `orgMembershipChangeProblem`: only an owner or platform admin grants, changes or removes an owner, and no invitation grants ownership; role bindings refuse an organisation admin as their own principal | an administrator must not be able to raise their own access.
+- Uploads are allowed only for types in `_shared/upload-types` (name, stored content type and first bytes must agree); the storage type lists on the upload buckets mirror it | a signed upload link cannot restrict what is sent through it.
+- Handlers open to visitors read JSON with `_shared/body-limit.readJsonCapped`; never `req.json()` or a check of the declared length alone | an unread oversized body gets no answer from the host and a declared length can be false.
+- A download link is requested at the moment of the click and lives seconds, not minutes | a link keeps working after access is withdrawn until it runs out.

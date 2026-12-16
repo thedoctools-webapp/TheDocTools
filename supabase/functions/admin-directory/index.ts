@@ -7,7 +7,7 @@
 
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
-import { orgMembershipChangeProblem } from '../_shared/security-boundaries.ts';
+import { orgMembershipChangeProblem, pendingInviteProblem } from '../_shared/security-boundaries.ts';
 import {
   getCaller,
   callerClient,
@@ -552,6 +552,8 @@ async function listInvitations(caller: Awaited<ReturnType<typeof getCaller>>, re
   return ok({ items: data ?? [] });
 }
 
+// The existing ceiling of one request, now applied to everything still unanswered.
+const MAX_PENDING_ORG_INVITES = 500;
 const inviteSchema = z.object({
   org_id: z.string().uuid(),
   emails: z.array(z.string().trim().email().max(255)).min(1).max(500),
@@ -567,10 +569,28 @@ async function createInvitation(caller: Awaited<ReturnType<typeof getCaller>>, r
   const admin = await isOrgAdmin(sb, caller!.userId, parsed.data.org_id);
   if (!admin && !caller!.isPlatformAdmin) return problem(403, 'forbidden', 'org admin required');
 
+  // One unanswered invitation per address: repeats in the list are dropped and
+  // an address still waiting on an earlier invitation is refused.
+  const emails = [...new Set(parsed.data.emails.map((e) => e.toLowerCase()))];
+  const { data: waiting, error: waitingErr } = await serviceClient().from('invitations')
+    .select('email')
+    .eq('org_id', parsed.data.org_id)
+    .is('accepted_at', null)
+    .is('revoked_at', null)
+    .gt('expires_at', new Date().toISOString())
+    .limit(MAX_PENDING_ORG_INVITES + 1);
+  if (waitingErr) return problem(500, 'db_error', 'could not check existing invitations');
+  const waitingEmails = (waiting ?? []).map((r) => r.email);
+  const repeated = emails.filter((e) => pendingInviteProblem(waitingEmails, e, Number.MAX_SAFE_INTEGER) === 'already_invited');
+  if (repeated.length > 0) return problem(409, 'already_invited', `${repeated.length} address(es) already have an unanswered invitation`);
+  if (waitingEmails.length + emails.length > MAX_PENDING_ORG_INVITES) {
+    return problem(409, 'too_many_pending', `at most ${MAX_PENDING_ORG_INVITES} unanswered invitations per organisation`);
+  }
+
   const rows: Array<Record<string, unknown>> = [];
   const tokens: Array<{ email: string; token: string }> = [];
   const expires = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
-  for (const email of parsed.data.emails) {
+  for (const email of emails) {
     const token = randomToken(32);
     const hash = await sha256Hex(token);
     rows.push({

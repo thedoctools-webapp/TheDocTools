@@ -7,6 +7,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { redact, redactString } from "../_shared/monitoring/redact.ts";
 import { trustedScopeId, trustedUserId } from "../_shared/security-boundaries.ts";
 import { loadTrustedScopes } from "../_shared/trusted-scopes.ts";
+import { readJsonCapped } from "../_shared/body-limit.ts";
 
 const MAX_PER_SIGNAL = 500;
 // One batch from the app is far below this; anything larger is not read.
@@ -64,36 +65,16 @@ Deno.serve(async (req) => {
       status: 413,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
-  if (Number(req.headers.get("content-length") ?? "0") > MAX_BODY_BYTES) return tooLarge();
-
-  let body: Json;
-  let bodyBytes = 0;
-  try {
-    // The declared length can be missing or wrong, so the bytes are counted while reading.
-    const chunks: Uint8Array[] = [];
-    const reader = req.body?.getReader();
-    while (reader) {
-      const { value, done } = await reader.read();
-      if (done || !value) break;
-      bodyBytes += value.length;
-      if (bodyBytes > MAX_BODY_BYTES) {
-        await reader.cancel().catch(() => {});
-        return tooLarge();
-      }
-      chunks.push(value);
-    }
-    const joined = new Uint8Array(bodyBytes);
-    let at = 0;
-    for (const chunk of chunks) { joined.set(chunk, at); at += chunk.length; }
-    const parsed = JSON.parse(new TextDecoder().decode(joined));
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("not an object");
-    body = parsed as Json;
-  } catch {
+  const read = await readJsonCapped(req, MAX_BODY_BYTES);
+  if (!read.ok && read.reason === "too_large") return tooLarge();
+  if (!read.ok || !read.value || typeof read.value !== "object" || Array.isArray(read.value)) {
     return new Response(JSON.stringify({ error: "invalid_json" }), {
       status: 400,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
+  const body = read.value as Json;
+  const bodyBytes = read.bytes;
 
   const resource = (obj(body.resource) ?? {}) as Json;
   const service = knownService(resource.service) ?? "web";
