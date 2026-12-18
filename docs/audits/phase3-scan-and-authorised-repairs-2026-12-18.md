@@ -89,3 +89,9 @@ Two migrations (`0036`, `0037`). Access rules, three small database functions an
 ## 8. Requires Approval
 
 Delete scheduled-task history; pause or delete the replaced tasks and the paused notification task; replace the ten untested report tasks; hide the author account identifier; close direct storage writes; publish.
+
+## Update 19:41 UTC | old refused tasks paused (owner answer: "Pause them")
+
+- `execution-rollout-guard-5m` (id 32) and `finops-rollup-daily` (id 48) set to inactive with `cron.alter_job(..., active := false)`. Nothing deleted; reversible with `active := true`.
+- Replacements `execution-rollout-guard-15m` (id 57) and `finops-rollup-daily-managed` (id 58) keep the same timing and stay active.
+- Result: Verified for the pause (schedule list shows both inactive). Replacement acceptance stays Partially Verified until a reply arrives inside the scheduler's 5-second wait (guard) and after 02:15 UTC (cost summary).
