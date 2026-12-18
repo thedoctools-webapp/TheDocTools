@@ -1,5 +1,6 @@
-// Real team seats page: the workspaces you own or belong to, their members,
-// seat use against the subscription, and email invites.
+// Team page: the workspace you own or belong to, its members and email invites.
+// Invitations go through the workspace-invite handler (permission, repeat and
+// ceiling checks, email); the page never writes a membership itself.
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { UserPlus, Trash2, Users } from "lucide-react";
@@ -11,6 +12,20 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { PageHeading, Panel, EmptyState, prettySlug } from "./dashUi";
 import KpiCard from "@/components/app/KpiCard";
+
+/** The handler answers problems as JSON with a `detail` line; show that instead of a status code. */
+async function inviteErrorMessage(error: unknown): Promise<string> {
+  const response = (error as { context?: unknown })?.context;
+  if (response instanceof Response) {
+    try {
+      const body = await response.clone().json();
+      if (typeof body?.detail === "string" && body.detail) return body.detail;
+    } catch {
+      // fall through to the generic message
+    }
+  }
+  return "The invitation could not be sent. Please try again.";
+}
 
 const Team = () => {
   const { user } = useAuth();
@@ -58,43 +73,25 @@ const Team = () => {
     enabled: !!workspaceId,
   });
 
-  const { data: subscription } = useQuery({
-    queryKey: ["dash-team-subscription", workspaceId],
-    queryFn: async () => {
-      const { data } = await supabase
-        .from("subscriptions")
-        .select("seats, status, current_period_end, plan_id")
-        .eq("workspace_id", workspaceId!)
-        .maybeSingle();
-      return data;
-    },
-    enabled: !!workspaceId,
-  });
-
-  const seats = subscription?.seats ?? 1;
-  const used = useMemo(() => members.filter((m) => m.status !== "revoked").length, [members]);
+  const current = useMemo(() => members.filter((m) => m.status !== "removed"), [members]);
+  const pending = current.filter((m) => m.status === "pending").length;
+  const myRole = memberships[0]?.status === "active" ? memberships[0]?.role : null;
   const isOwner = !!workspace && workspace.owner_id === user?.id;
+  const canInvite = isOwner || myRole === "admin";
 
   const invite = useMutation({
     mutationFn: async () => {
       const value = email.trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) throw new Error("Enter a valid email address.");
-      if (used >= seats) throw new Error("All seats on your plan are in use.");
-      const { error } = await supabase.from("workspace_members").insert({
-        workspace_id: workspaceId,
-        invited_email: value,
-        role: "member",
-        status: "invited",
-        invited_by: user!.id,
-        invite_token: crypto.randomUUID(),
-        invite_expires_at: new Date(Date.now() + 7 * 864e5).toISOString(),
+      const { error } = await supabase.functions.invoke("workspace-invite", {
+        body: { workspace_id: workspaceId, email: value, role: "member" },
       });
-      if (error) throw error;
+      if (error) throw new Error(await inviteErrorMessage(error));
     },
     onSuccess: () => {
       setEmail("");
       qc.invalidateQueries({ queryKey: ["dash-team-members", workspaceId] });
-      toast({ title: "Invite created", description: "Share the workspace link with your colleague." });
+      toast({ title: "Invitation sent", description: "Your colleague will get an email with a link to join." });
     },
     onError: (e: Error) =>
       toast({ title: "Could not invite", description: e.message, variant: "destructive" }),
@@ -106,15 +103,17 @@ const Team = () => {
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["dash-team-members", workspaceId] }),
+    onError: (e: Error) =>
+      toast({ title: "Could not remove", description: e.message, variant: "destructive" }),
   });
 
   if (!workspaceId) {
     return (
       <>
-        <PageHeading title="Team seats" description="Invite colleagues and manage seat use." />
+        <PageHeading title="Team" description="Invite colleagues and manage members." />
         <EmptyState
           title="You are not part of a workspace yet"
-          hint="A team plan creates a workspace you can invite people into."
+          hint="Ask a workspace owner to invite you by email."
         />
       </>
     );
@@ -123,33 +122,24 @@ const Team = () => {
   return (
     <>
       <PageHeading
-        title={workspace?.name ? `${workspace.name} | team` : "Team seats"}
-        description="Members, invites and seat use on your plan."
+        title={workspace?.name ? `${workspace.name} | team` : "Team"}
+        description="Members and invitations."
       />
 
-      <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <KpiCard label="Seats in use" value={`${used} / ${seats}`} icon={Users} />
-        <KpiCard label="Plan status" value={prettySlug(subscription?.status ?? "free")} icon={Users} />
-        <KpiCard
-          label="Renews"
-          value={
-            subscription?.current_period_end
-              ? new Date(subscription.current_period_end).toLocaleDateString()
-              : "-"
-          }
-          icon={Users}
-        />
+      <div className="mb-6 grid gap-3 sm:grid-cols-2">
+        <KpiCard label="Members" value={String(current.length - pending)} icon={Users} />
+        <KpiCard label="Invitations waiting" value={String(pending)} icon={Users} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         <Panel title="Members">
           {isLoading ? (
             <p className="text-sm text-muted-foreground">Loading members…</p>
-          ) : members.length === 0 ? (
+          ) : current.length === 0 ? (
             <EmptyState title="No members yet" hint="Invite your first colleague on the right." />
           ) : (
             <ul className="divide-y">
-              {members.map((m) => (
+              {current.map((m) => (
                 <li key={m.id} className="flex flex-wrap items-center gap-3 py-3">
                   <div className="min-w-0 flex-1">
                     <span className="truncate font-medium text-foreground">
@@ -159,12 +149,14 @@ const Team = () => {
                       {prettySlug(m.role ?? "member")} · {prettySlug(m.status ?? "active")}
                     </p>
                   </div>
-                  {m.status === "invited" && <Badge variant="outline">Invite pending</Badge>}
-                  {isOwner && m.user_id !== user?.id && (
+                  {m.status === "pending" && <Badge variant="outline">Invite pending</Badge>}
+                  {isOwner && m.role !== "owner" && m.user_id !== user?.id && (
+
                     <Button
                       size="sm"
                       variant="ghost"
-                      aria-label="Remove member"
+                      aria-label={m.status === "pending" ? "Withdraw invitation" : "Remove member"}
+                      disabled={remove.isPending}
                       onClick={() => remove.mutate(m.id)}
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -177,27 +169,31 @@ const Team = () => {
         </Panel>
 
         <Panel title="Invite a colleague">
-          <label className="text-xs font-medium text-muted-foreground" htmlFor="invite-email">
-            Work email
-          </label>
-          <Input
-            id="invite-email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="colleague@company.com"
-            className="mt-1"
-          />
-          <Button
-            className="mt-3 w-full"
-            onClick={() => invite.mutate()}
-            disabled={invite.isPending || used >= seats}
-          >
-            <UserPlus className="mr-2 h-4 w-4" aria-hidden="true" /> Send invite
-          </Button>
-          {used >= seats && (
-            <p className="mt-3 text-xs text-muted-foreground">
-              Every seat on your plan is in use. Add seats to invite more people.
+          {canInvite ? (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                invite.mutate();
+              }}
+            >
+              <label className="text-xs font-medium text-muted-foreground" htmlFor="invite-email">
+                Work email
+              </label>
+              <Input
+                id="invite-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="colleague@company.com"
+                className="mt-1"
+              />
+              <Button type="submit" className="mt-3 w-full" disabled={invite.isPending}>
+                <UserPlus className="mr-2 h-4 w-4" aria-hidden="true" /> Send invite
+              </Button>
+            </form>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Only the workspace owner or an admin can invite people.
             </p>
           )}
         </Panel>

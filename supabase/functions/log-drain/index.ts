@@ -8,6 +8,7 @@ import { getCaller } from "../_shared/authz.ts";
 import { authenticateCronRequest } from "../_shared/cron-auth.ts";
 import { canTriageLogs, trustedLogLevel } from "../_shared/log-drain-policy.ts";
 import { safeFetch } from "../_shared/ssrf.ts";
+import { isUnsafeObjectKey } from "../_shared/security-boundaries.ts";
 
 interface LogEntry {
   level?: "debug" | "info" | "warn" | "error" | "critical";
@@ -23,6 +24,7 @@ function scrub(v: unknown, depth = 0): unknown {
   if (Array.isArray(v)) return v.slice(0, 50).map((x) => scrub(x, depth + 1));
   const out: Record<string, unknown> = {};
   for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
+    if (isUnsafeObjectKey(k)) continue;
     out[k] = SENSITIVE.test(k) ? "[redacted]" : scrub(val, depth + 1);
   }
   return out;

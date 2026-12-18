@@ -26,17 +26,15 @@ export default function InviteAccept() {
   useEffect(() => {
     if (!token) return;
     (async () => {
-      const { data, error } = await supabase
-        .from("workspace_members")
-        .select("invited_email, role, workspace_id")
-        .eq("invite_token", token)
-        .eq("status", "pending")
-        .maybeSingle();
+      // The invitee is not a member yet, so the invitation is looked up by its
+      // secret link through a narrow database function, never from the table.
+      const { data: found, error } = await supabase.rpc("get_workspace_invite", { _token: token });
+      const data = Array.isArray(found) ? found[0] : null;
       if (error || !data) {
         setStatus("invalid");
         return;
       }
-      setInvite(data as InviteRow);
+      setInvite({ invited_email: data.invited_email, role: data.role, workspace_id: data.workspace_id });
       setStatus("ready");
     })();
   }, [token]);
@@ -44,7 +42,7 @@ export default function InviteAccept() {
   const accept = async () => {
     if (!token) return;
     setStatus("accepting");
-    const { error } = await (supabase.rpc as any)("accept_workspace_invite", { _token: token });
+    const { error } = await supabase.rpc("accept_workspace_invite", { _token: token });
     if (error) {
       setError(error.message);
       setStatus("error");

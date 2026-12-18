@@ -141,3 +141,14 @@ export function pendingInviteProblem(
   if (pendingEmails.length >= maxPending) return "too_many_pending";
   return null;
 }
+
+/** Keys that change an object's behaviour when copied from request data; copied records skip them. */
+export function isUnsafeObjectKey(key: string): boolean {
+  return key === "__proto__" || key === "constructor" || key === "prototype";
+}
+
+const UUID_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+/** An identifier from a request is used in a database filter only when it is a plain UUID. */
+export function isUuid(value: unknown): value is string {
+  return typeof value === "string" && UUID_SHAPE.test(value);
+}

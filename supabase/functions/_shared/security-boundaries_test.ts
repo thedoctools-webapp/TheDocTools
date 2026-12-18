@@ -6,6 +6,8 @@ import {
   canUseTrackingSession,
   endsWithUserMessage,
   hasVerifiedAdminSession,
+  isUnsafeObjectKey,
+  isUuid,
   orgMembershipChangeProblem,
   pendingInviteProblem,
   tokenAssuranceLevel,
@@ -138,4 +140,21 @@ Deno.test("an address gets one unanswered invitation and a workspace has a ceili
   assertEquals(pendingInviteProblem(["A@Example.com"], " a@example.com ", 20), "already_invited");
   assertEquals(pendingInviteProblem(Array.from({ length: 20 }, (_, i) => `p${i}@example.com`), "new@example.com", 20), "too_many_pending");
   assertEquals(pendingInviteProblem(Array.from({ length: 19 }, (_, i) => `p${i}@example.com`), "new@example.com", 20), null);
+});
+
+Deno.test("copied request data skips keys that change an object's behaviour", () => {
+  assert(isUnsafeObjectKey("__proto__"));
+  assert(isUnsafeObjectKey("constructor"));
+  assert(isUnsafeObjectKey("prototype"));
+  assert(!isUnsafeObjectKey("proto"));
+  assert(!isUnsafeObjectKey("name"));
+});
+
+Deno.test("only a plain UUID is accepted as an identifier for a filter", () => {
+  assert(isUuid("cef8b227-cfd9-4dc6-9dcc-d2c45d2748a9"));
+  assert(!isUuid("cef8b227-cfd9-4dc6-9dcc-d2c45d2748a9,tenant_id.not.is.null"));
+  assert(!isUuid("x),or(tenant_id.not.is.null"));
+  assert(!isUuid(""));
+  assert(!isUuid(null));
+  assert(!isUuid(42));
 });

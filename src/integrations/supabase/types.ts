@@ -21197,6 +21197,10 @@ export type Database = {
         }
         Returns: string
       }
+      workspace_manager_role: {
+        Args: { _workspace_id: string }
+        Returns: string
+      }
       workspace_seat_limit: { Args: { _workspace_id: string }; Returns: number }
       workspace_seat_usage: { Args: { _workspace_id: string }; Returns: number }
     }

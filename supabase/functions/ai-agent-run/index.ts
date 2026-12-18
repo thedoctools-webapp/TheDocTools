@@ -16,6 +16,7 @@ import { buildAgentTools } from "../_shared/ai/agent-tools.ts";
 import { buildMcpAgentTools, type McpServerRow } from "../_shared/ai/mcp.ts";
 import { moderatePrompt } from "../_shared/ai/moderation.ts";
 import { redactPii } from "../_shared/ai/redact.ts";
+import { isUuid } from "../_shared/security-boundaries.ts";
 import { wrapToolWithApproval, isApprovalPending } from "../_shared/ai/approval.ts";
 
 const corsHeaders = {
@@ -86,6 +87,10 @@ Deno.serve(async (req) => {
   }
   if (!body.input || typeof body.input !== "string") {
     return json({ error: "input_required" }, { status: 400 });
+  }
+  // The tenant identifier is placed in a database filter, so it must be a plain UUID.
+  if (body.tenant_id != null && !isUuid(body.tenant_id)) {
+    return json({ error: "tenant_id_invalid" }, { status: 400 });
   }
 
   // ── Load agent definition ─────────────────────────────────────────────

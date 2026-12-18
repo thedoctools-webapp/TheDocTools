@@ -1,3 +1,4 @@
+import { isUnsafeObjectKey } from "../security-boundaries.ts";
 // Server-side mirror of src/lib/monitoring/otel/redact.ts.
 // Ingest re-runs redaction so a hand-rolled request cannot bypass the client SDK.
 
@@ -72,6 +73,7 @@ export function redact<T>(value: T, depth = 0, seen = new WeakSet<object>()): T 
     }
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (isUnsafeObjectKey(k)) continue;
       out[k] = isSensitiveKey(k) ? REDACTED : redact(v, depth + 1, seen);
     }
     return out as unknown as T;

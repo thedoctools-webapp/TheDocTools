@@ -4,7 +4,7 @@
 // Rejected events are routed to the dead-letter table, never silently dropped.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
-import { canUseTrackingSession, trustedScopeId } from '../_shared/security-boundaries.ts'
+import { canUseTrackingSession, isUnsafeObjectKey, trustedScopeId } from '../_shared/security-boundaries.ts'
 import { loadTrustedScopes } from '../_shared/trusted-scopes.ts'
 import { deviceFromUa } from './ua-class.ts'
 import { readJsonCapped } from '../_shared/body-limit.ts'
@@ -51,6 +51,7 @@ function redact(value: unknown, depth = 0): unknown {
   if (value && typeof value === 'object') {
     const out: Json = {}
     for (const [k, v] of Object.entries(value as Json)) {
+      if (isUnsafeObjectKey(k)) continue
       if (SENSITIVE_KEYS.some((s) => k.toLowerCase().includes(s))) { out[k] = '[redacted]'; continue }
       out[k] = redact(v, depth + 1)
     }
@@ -175,6 +176,9 @@ Deno.serve(async (req) => {
 
     const rows: Json[] = []
     const dlq: Json[] = []
+    // Events sent for someone else's session are dropped without a trace in the
+    // answer, so a sender cannot learn which session identifiers exist.
+    let droppedForSession = 0
 
     for (const e of inbound) {
       const name = String(e.name ?? '').trim()
@@ -190,12 +194,7 @@ Deno.serve(async (req) => {
       const anonymousId = e.anonymous_id ? String(e.anonymous_id).slice(0, 128) : null
       const knownSession = sessionId ? sessionOwners.get(sessionId) : undefined
       if (knownSession && !canUseTrackingSession(knownSession, { userId, anonymousId })) {
-        dlq.push({
-          event_name: name || null,
-          reason: 'session_identity_mismatch',
-          payload: redact(e) as Json,
-          tenant_id: null,
-        })
+        droppedForSession += 1
         continue
       }
       if (def?.json_schema) errors.push(...validateSchema(def.json_schema as Json, properties))
@@ -351,7 +350,7 @@ Deno.serve(async (req) => {
 
     return json({
       ok: true,
-      accepted: inserted.length,
+      accepted: inserted.length + droppedForSession,
       deduplicated: rows.length - inserted.length,
       rejected: dlq.length,
     })

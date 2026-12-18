@@ -313,3 +313,10 @@
 - [x] Stage 2 (18 Dec): full test run passed (1,672); visitor requests to all 113 handlers, none leaked data; `webhook-platform` crashed for every caller (old sign-in library) and was repaired, verified as a visitor only. Report: `docs/audits/backend-forensic-audit-stage2-handlers-2026-12-18.md`.
 - [ ] Not yet tested: signed-in handler paths and flows on screen, the 11 report tasks, fresh deep scan, load testing.
 - [x] Request counters and log records use only the platform-written address (18 Dec, 11 places, 53 handlers redeployed); verified live with typed addresses, 254 of 420 refused.
+
+## Scan results and authorised repairs (2026-12-18)
+- [x] Fresh comprehensive scan: 28 warnings, 0 critical; 9 fixed plus the public service-provider table; 19 warnings and 1 note open (report in `docs/audits/phase3-scan-and-authorised-repairs-2026-12-18.md`).
+- [x] Team page repaired: member rules, invitations through the handler, self-raise guard, invitation acceptance and invitation look-up; 47 simulated sign-in checks, 5 page tests.
+- [x] Replacement tasks created for the refused rollout guard and cost summary (same timing); old tasks untouched.
+- [ ] Not tested: first accepted answer of `finops-rollup-daily-managed` (02:15 UTC); real-account invitation flow; ten overnight report tasks (accepted or refused unknown).
+- [ ] Needs owner approval: pause or delete the two replaced tasks and the paused notification task; delete task history; replace the ten untested report tasks; hide blog author account identifier; close direct storage writes; publish.
