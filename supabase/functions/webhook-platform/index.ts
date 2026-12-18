@@ -9,7 +9,7 @@
 // Every action: JWT auth -> org authorization -> zod validation -> rate limit
 // -> idempotent write -> RFC 7807 style error envelope. Secrets are returned
 // exactly once, at creation and rotation, and never stored client-readable.
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
