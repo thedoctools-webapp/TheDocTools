@@ -306,3 +306,8 @@
 - [x] Request limits on public submissions and shared-file passwords (owner approved 16 Dec): added, verified live as a visitor; password limit not tested on a real share.
 - [x] Same request-limit rule applied to direct-to-database forms and counters and four more visitor-reachable handlers (16 Dec); forms not checked on screen.
 - [ ] Found: three-value search-log database function fails on every call (unknown columns) - waits on owner decision.
+
+## Backend forensic audit (brief of 2026-12-18)
+- [x] Stage 1 read-only discovery and audit: `docs/audits/backend-forensic-audit-stage1-2026-12-18.md`, table inventory in Files. Nothing changed.
+- [ ] Waits on owner approval: Phase 1 scheduled-task repair; Phase 2 task-history deletion (needs a confirmed data export first); Phase 3 access tightening; Phase 4 repairs; Phase 6 module review.
+- [ ] Not yet tested: per-handler request tests, signed-in flows on screen, the 11 report tasks, fresh deep scan, full test run.
