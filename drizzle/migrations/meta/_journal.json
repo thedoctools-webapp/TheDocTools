@@ -267,6 +267,13 @@
       "when": 1797621430567,
       "tag": "0037_stage3_invitation_lookup_by_link",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1797624319692,
+      "tag": "0038_stage4_approvals_two_step_and_seat_privacy",
+      "breakpoints": true
     }
   ]
 }

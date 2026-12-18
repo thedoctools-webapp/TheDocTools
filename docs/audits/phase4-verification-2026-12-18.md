@@ -1,0 +1,96 @@
+# Verification and remediation round | 18 December 2026
+
+Scope: verification and remediation only. Nothing deleted (no records, no task history, no tasks), no existing task rescheduled, app not published. Result labels: Verified, Passed, Failed, Partially Verified, Not Tested, Requires Approval.
+
+## 1. Replacement rollout guard
+
+| Check | Result |
+|---|---|
+| Accepted by the server at 19:45 UTC (answer 200 with the full check result, 4.1 s) | Verified |
+| Cause of the earlier missing answers | The scheduler waits 5 seconds for any answer. A cold start plus five database reads take about 4 seconds, more when several tasks fire in the same second (:00, :15, :30). The job itself still finished each time; only the answer was lost |
+| Safe acknowledgement added: the guard now answers "accepted" at once and finishes the check in the background, writing the outcome to its log. Timing unchanged | Verified at 20:00 UTC: answer 202 inside the wait; log line `guard_done` at 20:00:06 (status 200, 3 flags checked, 0 actions) |
+| Outside callers | Verified refused (401), with and without the full-answer switch |
+| Effect on tools | None: 3 roll-out flags, 0 tool runs, 0 changes made |
+
+## 2. Replacement daily cost summary
+
+First run is at 02:15 UTC on 19 December. Pending. Baseline to compare against: the cost table's last day is 16 November and the last forecast was written 17 November 02:15, which is when the old task stopped being accepted.
+
+## 3. The ten report tasks, one by one
+
+The definitions of tasks the platform did not create cannot be read (blocked for tasks and for their history), the scheduler keeps answers about 6 hours and request logs about 10 minutes. Evidence used: each job's code, its sign-in check, a visitor call, the secrets that exist, and what each job has actually written.
+
+| Task (timing, UTC) | Sign-in check in the job | Depends on | What it has produced | Finding |
+|---|---|---|---|---|
+| web-vitals-rollup-daily (03:15) | platform scheduler credential, or an admin | page-speed events | Daily table holds one day only (10 October). 164 events from December are waiting and events older than 7 days are still there, which the job would have removed | Failed: not completing since 10 October. Cause (refused or crashing) Not Tested until 03:15 |
+| analytics-rollup-daily (03:30) | older check: server key or the pump secret (exists) | analytics events | Daily table empty although events exist for October to December; last weekly marker 13 September | Failed: not completing since mid September. Cause Not Tested until 03:30 |
+| restore-drill-monthly (1st, 03:00) | platform scheduler credential, or an admin | none | Drill table empty; the 1 December run left nothing | Failed: has never completed. Next run 1 January |
+| content-stale-report-weekly (Mon 09:00) | platform scheduler credential, or an admin | a report file on the live site | Ticket table empty. The report file it downloads does not exist on the live site (404) | Failed on its dependency whatever the sign-in result: the job passes the 404 on and writes nothing |
+| archive-audit-logs-daily (03:45) | if it calls the archive job: platform scheduler credential. If it is the database-only version: none needed | audit log, archive table, archive storage | Archive table empty, archive storage empty, 5 audit records (23 September) untouched | Not completing, and harmless today. Both versions stop before removing anything: the job's save step uses a call that does not exist, and the database version copies into a table with different columns. Note: the database version starts to apply to the 5 records on 22 December (90 days); it will fail and remove nothing |
+| ai-agent-runs-digest-daily (03:00) | platform scheduler credential | AI runs; email key | No AI runs exist, so nothing to send. The email key (RESEND) is not set, so it can only write a log line, never an email | Not Tested (no data). A second copy could not double-send: no email key, and one digest per owner per day is enforced |
+| error-groups-weekly-digest (Mon 09:00) | older check: server key or pump secret | error groups | No error groups, so nothing to send | Not Tested (no data) |
+| webhook-health-digest-weekly (Mon 13:00) | older check | alert webhooks | No alert webhooks configured | Not Tested (no data) |
+| ai-cost-monthly-digest (1st, 09:00) | older check | AI runs | No AI runs | Not Tested (no data) |
+| marketplace-install-rollup-daily (01:15) | platform scheduler credential | listing installs | No installs | Not Tested (no data); answer visible after 01:15 |
+
+All ten refuse an outside visitor (401, checked live). None was replaced, changed or paused. Tonight's answers (01:15, 03:00, 03:15, 03:30, 03:45 UTC) will show for five of them whether the cause is a refused sign-in or a crash.
+
+## 4. All 26 scheduled tasks
+
+- 23 active, 3 paused. Paused and still saved, recoverable by switching them back on: `execution-rollout-guard-5m` (32), `notification-dispatch-every-minute` (33), `finops-rollup-daily` (48). Verified in the task list.
+- Each paused task has exactly one active replacement on the same timing (57, 56, 58). No other two active tasks share a name or target.
+- Duplicate executions: Verified for server calls. At 19:45, 19:50, 19:55 the scheduler made one call per active task (notification: 1; guard: 1); at 20:00 two calls. Before the pause, 19:15 showed three (old guard refused, new guard, notification).
+- Partially Verified for the 12 database-only tasks (self-test, purges, retention, metrics, outbox): their commands cannot be read, so the check is by name and timing only.
+- Notification task: accepted (200) on every 5-minute run; on quarter hours its answer sometimes arrives after the 5-second wait (it takes about 3.8 s with nothing to send). The job still runs. Same remedy as the guard is available; not applied (outside the approved scope). Requires Approval.
+
+## 5. Fresh security scan (finished 19:54 UTC)
+
+Quick check: 1 note (blog author profiles, unchanged, assessed earlier). Comprehensive scan: 28 findings, 2 critical, 26 warnings; 9 are new, 19 carried over.
+
+| New finding | Level | Result |
+|---|---|---|
+| Admin without two-step verification could read AI agent approvals directly | Critical | Fixed: viewing and deciding agent approvals, and viewing workflow approvals, now need two-step verification. Passed |
+| Signed-in user can use AI without credits | Critical | Assessed, not a weakness as built: a first-time user is given 100 starter credits on first use and each run is deducted; at zero the request is refused. Also limited to 30 a minute and 200 a day. Left open; dismissing a critical finding Requires Approval |
+| Signed-in user could learn the status of another person's agent run | Warning | Fixed: ownership is checked first; someone else's run answers exactly like a missing one. Visitor check Passed; signed-in path Not Tested (no runs exist) |
+| Signed-in user could read another workspace's member count | Warning | Fixed, with the seat limit figure: answered only for one's own workspace, a platform admin or the server. Passed; the 5-seat limit still stops a sixth member (Passed) |
+| Download link works 15 seconds after access is removed | Warning | Accepted: 15 seconds is the shortest practical life for a link (reduced from 60 on 16 December) |
+| Public tracking endpoint reads sessions / anyone can add tracking events (2) | Warning | Accepted: visitor analytics must work without sign-in; size-limited, rate-limited, session mismatch dropped silently |
+| Admin can email any address; workspace admin can invite any address (2) | Warning | Accepted: that is what sending and inviting are; admin two-step, repeat and ceiling checks already in place |
+
+Same-rule sweep: two other handlers that return a record's state were read (`execution-run` scopes by owner; device sign-in uses the code as the secret) and are fine. One database function, `has_permission`, lets anyone who knows an account's internal ID ask whether it holds a permission; access rules depend on it, so it was not changed. Requires Approval.
+
+## 6. Access checks with simulated sign-ins (19:49 UTC)
+
+42 checks, 40 passed, 2 flagged, all test changes undone.
+
+- Visitor: refused on 15 private tables and on 3 write attempts; reads the 355 published tools. Passed.
+- Ordinary signed-in user: sees nothing in 14 private tables, cannot grant themselves a role, cannot change a roll-out flag or a tool; reads the 355 tools. Passed. Flag 1: sees the 3 active AI Summarize instruction templates, which the existing rule allows for signed-in users; not changed.
+- Admin without two-step verification: cannot grant super admin, cannot change roll-out flags. Flag 2: can change tool records when calling the database directly. This is the known open decision (admin tables without the two-step condition); closing it stops asifvy1@gmail.com working as admin until two-step is set up. Requires Approval.
+- Super admin with two-step verification: reads the audit log. Passed.
+- Migration checks for this round: 9 of 9 passed.
+
+## 7. The 355 tools
+
+- Full test suite: 1,677 passed, 0 failed (194 files).
+- Browser run of every tool with a sample input (desktop): 353 produced a result. 2 flagged by the checker, the same two as on 15 December and not faults: Emoji Picker and Font Pairing Visualizer are click-driven and have no text box for the checker to type into.
+- 355 published tools readable by a visitor; no tool code was changed this round.
+- Not Tested this round: phone, tablet, dark theme and Firefox runs (last passed 15 December, tool code unchanged since); Safari; real devices; the live site.
+
+## 8. Changes made this round
+
+| Change | Reversible | Data |
+|---|---|---|
+| Rollout guard answers first, works in the background | Yes | none |
+| Agent resume step checks ownership before answering | Yes | none |
+| Migration 0038: two-step condition on three approval rules; private seat counters; member count and seat limit answered only to members, admins and the server | Yes | no table, column or record added, changed or removed; member records 4 before and after |
+| One result row added to the security test results table | n/a | added only |
+
+Server handlers and database rules are shared with the live site, so these are already in force there. The app itself was not published.
+
+## 9. Summary
+
+- Successful: guard accepted and acknowledged; paused tasks saved; no duplicate server calls; 3 scan findings fixed; access checks; 1,677 tests; 353 of 355 tools in the browser.
+- Failed (found, not repaired): web-vitals rollup, analytics rollup, restore drill, content stale report, audit archive (harmless).
+- Pending: cost summary first run 02:15 UTC; overnight answers of five report tasks.
+- Not Tested: four report tasks with no data; signed-in agent resume; phone/tablet/Firefox this round; live site.
+- Requires Approval: delete task history; delete the three paused tasks; replace or repair any report task; same quick reply for the notification task; dismiss the AI-credits finding; two-step condition on all admin tables; `has_permission` restriction; publish.

@@ -45,6 +45,40 @@ Deno.serve(async (req) => {
   const log = loggerFromRequest(req, "execution-rollout-guard");
   const sb = createClient(url, serviceKey);
 
+  // The scheduler stops waiting for an answer after 5 seconds, and a cold start
+  // plus the database reads take about 4. Scheduled calls are therefore
+  // acknowledged at once and the check runs to completion in the background;
+  // its outcome is written to the function log. `?wait=1` keeps the full answer.
+  if (new URL(req.url).searchParams.get("wait") !== "1") {
+    const work = runGuard(sb, log).then(async (res) => {
+      const body = await res.json().catch(() => ({}));
+      log.info("guard_done", {
+        status: res.status,
+        flags: Array.isArray(body.decisions) ? body.decisions.length : 0,
+        actions: Array.isArray(body.decisions)
+          ? body.decisions.filter((d: { action?: string }) => d.action !== "none").length
+          : 0,
+      });
+    }).catch((e) => log.error("guard_failed", { error: String(e) }));
+    const runtime = (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime;
+    if (runtime?.waitUntil) {
+      runtime.waitUntil(work);
+      return new Response(
+        JSON.stringify({ service: "execution-rollout-guard", accepted: true }),
+        { status: 202, headers: { ...corsHeaders, "content-type": "application/json", ...log.headers() } },
+      );
+    }
+    await work;
+    return new Response(
+      JSON.stringify({ service: "execution-rollout-guard", accepted: true, completed: true }),
+      { headers: { ...corsHeaders, "content-type": "application/json", ...log.headers() } },
+    );
+  }
+  return await runGuard(sb, log);
+});
+
+// deno-lint-ignore no-explicit-any
+async function runGuard(sb: any, log: ReturnType<typeof loggerFromRequest>): Promise<Response> {
   try {
     const rollbackSince = new Date(Date.now() - SLO.windowMinutes * 60_000).toISOString();
     const rampSince = new Date(Date.now() - RAMP.soakMinutes * 60_000).toISOString();
@@ -178,7 +212,7 @@ Deno.serve(async (req) => {
       { status: 500, headers: { ...corsHeaders, "content-type": "application/json", ...log.headers() } },
     );
   }
-});
+}
 
 async function metrics(sb: any, toolSlug: string, since: string) {
   const { data: rows } = await sb

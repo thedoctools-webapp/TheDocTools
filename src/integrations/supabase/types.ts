@@ -21201,6 +21201,8 @@ export type Database = {
         Args: { _workspace_id: string }
         Returns: string
       }
+      workspace_seat_cap: { Args: { _workspace_id: string }; Returns: number }
+      workspace_seat_count: { Args: { _workspace_id: string }; Returns: number }
       workspace_seat_limit: { Args: { _workspace_id: string }; Returns: number }
       workspace_seat_usage: { Args: { _workspace_id: string }; Returns: number }
     }

@@ -43,16 +43,18 @@ Deno.serve(async (req) => {
     .eq("id", run_id)
     .maybeSingle();
   if (runErr || !run) return json({ error: "run_not_found" }, { status: 404 });
-  if (run.status !== "awaiting_approval") {
-    return json({ error: "run_not_paused", status: run.status }, { status: 409 });
-  }
 
-  // Requester must be the run owner OR an admin.
+  // Requester must be the run owner OR an admin. This is checked before anything
+  // about the run is returned, and another person's run answers exactly like a
+  // missing one, so a run id cannot be probed for its existence or status.
   const { data: isAdminRow } = await admin.rpc("has_role", {
     _user_id: actorId, _role: "admin",
   }).then((r) => ({ data: r.data as boolean | null }), () => ({ data: null }));
   if (run.user_id !== actorId && !isAdminRow) {
-    return json({ error: "forbidden" }, { status: 403 });
+    return json({ error: "run_not_found" }, { status: 404 });
+  }
+  if (run.status !== "awaiting_approval") {
+    return json({ error: "run_not_paused", status: run.status }, { status: 409 });
   }
 
   // Fetch agent slug + all decisions for this run.

@@ -320,3 +320,10 @@
 - [x] Replacement tasks created for the refused rollout guard and cost summary (same timing); old tasks untouched.
 - [ ] Not tested: first accepted answer of `finops-rollup-daily-managed` (02:15 UTC); real-account invitation flow; ten overnight report tasks (accepted or refused unknown).
 - [ ] Needs owner approval: pause or delete the two replaced tasks and the paused notification task; delete task history; replace the ten untested report tasks; hide blog author account identifier; close direct storage writes; publish.
+
+## Verification round (2026-12-18 evening)
+- [x] Replacement rollout guard accepted (19:45) and answers the scheduler at once (20:00); paused tasks saved; no duplicate server calls. Report: `docs/audits/phase4-verification-2026-12-18.md`.
+- [x] Fresh scan: 3 new findings fixed (approvals two-step, agent run probing, workspace seat figures); 42 access checks; 1,677 tests; 353 of 355 tools in the browser (2 known checker limits).
+- [ ] Pending: verify `finops-rollup-daily-managed` after 02:15 UTC and the overnight answers of marketplace (01:15), agent digest (03:00), web vitals (03:15), analytics (03:30), audit archive (03:45).
+- [ ] Found failing, needs owner approval to repair: web-vitals rollup, analytics rollup, restore drill, content stale report (report file missing on live site), audit archive (stops before removing anything).
+- [ ] Needs owner approval: quick reply for the notification task; dismiss AI-credits finding; `has_permission` restriction; delete history; delete paused tasks; publish.

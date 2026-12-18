@@ -57,3 +57,4 @@
 - Password strength is rated only by `src/tools/shared/passwordStrength`; reports never echo the password | one honest estimate, no secrets in downloads.
 - Text tools match letters with `\p{L}\p{M}\p{N}`, never `\w` or `[a-z]`, and take their settings from options, never constants | ASCII patterns mangle non-English text.
 - Live text-analysis tools show current counts beside their input; word, sentence, character and syllable counts, PDF text included, come only from `shared/textStats`, tallies use a Map, and English-only measures return null for other text | one definition of a word, no invented scores.
+- Scheduler-called handlers whose work can exceed a few seconds acknowledge first and finish with `EdgeRuntime.waitUntil`, logging the outcome | the scheduler drops answers after 5 seconds.
