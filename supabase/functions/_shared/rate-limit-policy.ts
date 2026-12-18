@@ -13,6 +13,12 @@ export function visitorAddress(headers: Headers): string {
   return (forwarded[forwarded.length - 1] ?? "unknown").slice(0, 64);
 }
 
+// The same address for a log or audit record, or null when none is known.
+export function recordedAddress(headers: Headers): string | null {
+  const address = visitorAddress(headers);
+  return address === "unknown" ? null : address;
+}
+
 // Counter name for a visitor limit. It never uses anything the sender can
 // choose freely (an unverified sign-in token, a body field), only the address.
 export function visitorBucket(scope: string, headers: Headers): string {

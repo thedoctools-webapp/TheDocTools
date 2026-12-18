@@ -312,4 +312,4 @@
 - [ ] Waits on owner approval: Phase 1 scheduled-task repair; Phase 2 task-history deletion (needs a confirmed data export first); Phase 3 access tightening; Phase 4 repairs; Phase 6 module review.
 - [x] Stage 2 (18 Dec): full test run passed (1,672); visitor requests to all 113 handlers, none leaked data; `webhook-platform` crashed for every caller (old sign-in library) and was repaired, verified as a visitor only. Report: `docs/audits/backend-forensic-audit-stage2-handlers-2026-12-18.md`.
 - [ ] Not yet tested: signed-in handler paths and flows on screen, the 11 report tasks, fresh deep scan, load testing.
-- [ ] Found, not changed: four handlers key their request counter on a typed forwarded address (webhook-platform, webhook-dispatch, trust-api, log-drain, public API caller).
+- [x] Request counters and log records use only the platform-written address (18 Dec, 11 places, 53 handlers redeployed); verified live with typed addresses, 254 of 420 refused.

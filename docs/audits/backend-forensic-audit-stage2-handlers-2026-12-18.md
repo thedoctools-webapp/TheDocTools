@@ -30,8 +30,11 @@ Each handler received one POST with missing input and one GET, sent as a visitor
 - Fix: one line, load the current library like the 13 other handlers using the same check. Reversible.
 - Verification: visitor requests now get 401 "Authentication required" (3 of 3). The signed-in path is Not Tested (no real session used, per the simulated-sign-ins rule).
 
-## 4. Finding BA-2-02 (Low): four handlers count requests by a typed address - not changed
-- `webhook-platform`, `webhook-dispatch`, `trust-api`, `log-drain` and the public API caller key their request counter on the first forwarded address, which a sender can type. Each still requires sign-in or a key afterwards, so the effect is limited to skipping the early counter. Recommended: use `visitorAddress` as the other visitor handlers do.
+## 4. Finding BA-2-02 (Low): request counters and log records trusted a typed address - fixed, Verified as a visitor
+- Component: `webhook-platform`, `webhook-dispatch`, `trust-api`, `log-drain`, the public API caller (request counters); `track-ingest`, `security-center`, `auth-event`, `api-gateway`, admin audit records and sign-in audit records (address written to logs).
+- Root cause: the first forwarded address was used, which a sender can type. A sender could reset a counter on every request, or put a false address into an audit record.
+- Fix: all eleven places now read the platform-written address through one shared function. No record already saved was changed. Reversible.
+- Verification: 420 visitor requests in 9 seconds, each with a different typed address, against a 180-per-minute counter: 166 answered, 254 refused with 429. The same 113-handler visitor test repeated after the update: every answer identical except the repaired handler (500 to 401). One new rule test (7 of 7 pass). The address written to audit records is Not Tested with a signed-in account.
 
 ## 5. Not tested in this stage
 - Signed-in success paths, expired sign-ins, duplicate and concurrent submissions per handler (needs real sessions).

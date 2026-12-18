@@ -9,6 +9,7 @@ import { loadTrustedScopes } from '../_shared/trusted-scopes.ts'
 import { deviceFromUa } from './ua-class.ts'
 import { readJsonCapped } from '../_shared/body-limit.ts'
 import { enforceVisitorLimit } from '../_shared/rate-limit.ts'
+import { recordedAddress } from "../_shared/rate-limit-policy.ts";
 
 type Json = Record<string, unknown>
 
@@ -166,7 +167,7 @@ Deno.serve(async (req) => {
     const { device, browser, os } = deviceFromUa(ua)
     const country = req.headers.get('cf-ipgeo-country') ?? req.headers.get('x-country') ?? null
     const ipSalt = new Date().toISOString().slice(0, 10)
-    const ipRaw = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim()
+    const ipRaw = recordedAddress(req.headers) ?? ''
     const ipHash = ipRaw ? await sha256(`${ipSalt}:${ipRaw}`) : null
     const receivedAt = new Date().toISOString()
     const dnt = req.headers.get('dnt') === '1' || url.searchParams.get('dnt') === '1'

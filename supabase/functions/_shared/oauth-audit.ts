@@ -1,3 +1,4 @@
+import { recordedAddress } from "./rate-limit-policy.ts";
 // Shared helper: write an audit_logs row for OAuth-related actions.
 // Uses the service-role client passed in. Never throws.
 export async function logOAuthEvent(
@@ -29,10 +30,7 @@ export async function logOAuthEvent(
 
 export function reqMeta(req: Request) {
   return {
-    ip:
-      req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
-      req.headers.get("cf-connecting-ip") ||
-      null,
+    ip: recordedAddress(req.headers),
     ua: req.headers.get("user-agent"),
   };
 }

@@ -4,6 +4,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { authenticateCronRequest } from './cron-auth.ts';
+import { recordedAddress } from "./rate-limit-policy.ts";
 
 export type Caller = {
   userId: string;
@@ -86,7 +87,7 @@ export async function auditLog(
 ): Promise<void> {
   try {
     const svc = serviceClient();
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null;
+    const ip = recordedAddress(req.headers);
     const ua = req.headers.get('user-agent') ?? null;
     await svc.from('audit_logs').insert({
       actor_id: actorId,

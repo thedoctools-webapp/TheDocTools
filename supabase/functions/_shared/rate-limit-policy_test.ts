@@ -34,3 +34,12 @@ Deno.test("requests with no address share one counter instead of going uncounted
     throw new Error("missing address must still be counted");
   }
 });
+
+Deno.test("a log record uses the platform-written address, never a typed one", async () => {
+  const { recordedAddress } = await import("./rate-limit-policy.ts");
+  const typed = new Headers({ "x-forwarded-for": "1.2.3.4, 203.0.113.9" });
+  if (recordedAddress(typed) !== "203.0.113.9") throw new Error("a typed entry must not be recorded");
+  const direct = new Headers({ "x-forwarded-for": "1.2.3.4", "cf-connecting-ip": "198.51.100.7" });
+  if (recordedAddress(direct) !== "198.51.100.7") throw new Error("the platform header must win");
+  if (recordedAddress(new Headers()) !== null) throw new Error("no address means null, not a made-up value");
+});

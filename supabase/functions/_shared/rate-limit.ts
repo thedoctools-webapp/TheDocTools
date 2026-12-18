@@ -3,7 +3,7 @@
 // the Phase 6 audit). Uses the SECURITY DEFINER `check_rate_limit` DB function
 // so multiple function instances agree on state. Fails open on infra error.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { rateLimitAllows, visitorBucket, VISITOR_LIMITS, type VisitorScope } from "./rate-limit-policy.ts";
+import { rateLimitAllows, visitorAddress, visitorBucket, VISITOR_LIMITS, type VisitorScope } from "./rate-limit-policy.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -22,12 +22,10 @@ export async function rateLimit(bucket: string, limit = 60, windowSeconds = 60):
   return rateLimitAllows(data, Boolean(error));
 }
 
+// Only the platform-written address is used; a forwarded entry typed by the
+// sender is ignored.
 export function ipFromRequest(req: Request): string {
-  return (
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    req.headers.get("cf-connecting-ip") ??
-    "unknown"
-  );
+  return visitorAddress(req.headers);
 }
 
 // Compute a stable bucket key: prefer the JWT `sub`, then the client IP.

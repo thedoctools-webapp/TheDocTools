@@ -11,6 +11,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { emitSecurityEvent } from '../_shared/authz.ts';
+import { recordedAddress } from "../_shared/rate-limit-policy.ts";
 
 const ALLOWED = new Set([
   'login.succeeded',
@@ -58,7 +59,7 @@ Deno.serve(async (req) => {
     const { event, meta } = await req.json();
     if (!event || typeof event !== 'string') return json({ error: 'event required' }, 400);
     const topic = ALLOWED.has(event) ? event : ALIASES[event] ?? `auth.${event}`;
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null;
+    const ip = recordedAddress(req.headers);
     const ua = req.headers.get('user-agent') ?? null;
     const enrichedMeta = { ...(meta ?? {}), ip, user_agent: ua };
 

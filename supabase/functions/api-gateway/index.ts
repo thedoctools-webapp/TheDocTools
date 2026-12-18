@@ -4,6 +4,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { enforceVisitorLimit } from "../_shared/rate-limit.ts";
+import { recordedAddress } from "../_shared/rate-limit-policy.ts";
 
 async function sha256Hex(input: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
@@ -43,7 +44,7 @@ Deno.serve(async (req) => {
   const url = new URL(req.url);
   // strip the /api-gateway prefix so callers see /v1/... paths
   const path = url.pathname.replace(/^\/api-gateway/, "") || "/";
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+  const ip = recordedAddress(req.headers);
   const ua = req.headers.get("user-agent") ?? null;
 
   // A request without a working key is logged, but only up to a per-address
