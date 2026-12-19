@@ -94,3 +94,24 @@ Server handlers and database rules are shared with the live site, so these are a
 - Pending: cost summary first run 02:15 UTC; overnight answers of five report tasks.
 - Not Tested: four report tasks with no data; signed-in agent resume; phone/tablet/Firefox this round; live site.
 - Requires Approval: delete task history; delete the three paused tasks; replace or repair any report task; same quick reply for the notification task; dismiss the AI-credits finding; two-step condition on all admin tables; `has_permission` restriction; publish.
+
+## 10. Update | 19 December 2026, 18:15 UTC (overnight runs)
+
+Read-only checks. Nothing was changed, deleted, rescheduled, deployed or published in this update.
+
+| Item | Evidence | Result |
+|---|---|---|
+| Replacement daily cost summary (`finops-rollup-daily-managed`, 02:15 UTC) | A cost record for 18 December was written at 02:15:11 UTC. The previous record is dated 16 November (written 17 November), so the old task had been refused for a month | Verified |
+| Cost summary gap | No records for 17 November to 17 December. All would be zero (no AI runs, no tool runs through the server). Filling the gap adds records and Requires Approval | Not done |
+| Cost forecast | None written: the forecast needs three days inside the last 30 and only one exists. Expected | Verified as expected |
+| Replacement rollout guard, 12:15 to 18:10 UTC | 24 runs, 16 answered "accepted" (202), 8 got no answer inside the scheduler's 5-second wait, 0 refused. The 18:00 run got no answer yet its log shows the check finished at 18:00:09 (3 flags, 0 actions) | Verified: work completes every time |
+| Cause of the missing answers | The server starts the job about 4.5 to 6 seconds after the scheduler calls it (start-up recorded at 18:00:04.9 for a call made at 18:00:00.2). The delay is before the job's own code runs, so the quick reply cannot remove it. Runs that share a second with another task are affected most | Identified; no safe change available inside the job |
+| Notification task (`notification-dispatch-5m`), same window | 72 runs, 22 answered 200 with nothing to send, 50 no answer inside the wait, 0 refused. Left unchanged by owner decision | Verified accepted; answers often late |
+| Duplicate runs | 96 server calls in the window = 24 guard runs + 72 notification runs. No extra calls | Verified |
+| Paused tasks | `execution-rollout-guard-5m` (32), `notification-dispatch-every-minute` (33), `finops-rollup-daily` (48) are all still listed, inactive | Verified |
+| Task count | 26 listed: 23 active, 3 paused | Verified |
+| Page-speed summary (03:15 UTC) | 2 page-speed events existed for 18 December; the daily table still ends at 10 October and 70 events older than 7 days are still present | Failed again |
+| Analytics summary (03:30 UTC) | 3 analytics events existed for 18 December; the daily table is still empty and the weekly marker still reads 13 September. The job writes that marker on every successful run | Failed again |
+| Cause of those two failures | Not observed. The scheduler keeps its replies for about six hours and the overnight wait was stopped, so the 03:15 and 03:30 replies were gone by the time of this check. Both behave exactly like the old cost summary did (no output at all), which points to a refused sign-in, but that is an inference | Not Tested |
+| Marketplace summary (01:15), agent digest (03:00), audit archive (03:45) | No installs, no AI runs, no archive records. Nothing to tell an accepted run from a refused one | Not Tested (no data) |
+| Audit archive risk | 5 audit records, all still present. They reach 90 days on 22 December; the job stops before removing anything | Verified unchanged |

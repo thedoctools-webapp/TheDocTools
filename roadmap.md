@@ -324,6 +324,7 @@
 ## Verification round (2026-12-18 evening)
 - [x] Replacement rollout guard accepted (19:45) and answers the scheduler at once (20:00); paused tasks saved; no duplicate server calls. Report: `docs/audits/phase4-verification-2026-12-18.md`.
 - [x] Fresh scan: 3 new findings fixed (approvals two-step, agent run probing, workspace seat figures); 42 access checks; 1,677 tests; 353 of 355 tools in the browser (2 known checker limits).
-- [ ] Pending: verify `finops-rollup-daily-managed` after 02:15 UTC and the overnight answers of marketplace (01:15), agent digest (03:00), web vitals (03:15), analytics (03:30), audit archive (03:45).
+- [x] Replacement cost summary verified (record for 18 Dec written 02:15:11 UTC, 19 Dec). Web vitals and analytics summaries failed again overnight; their replies were not captured (scheduler keeps about six hours), so the cause is still unobserved.
+- [ ] Not tested: overnight replies of web vitals (03:15) and analytics (03:30) - must be read before 09:00 UTC the same morning; marketplace, agent digest and audit archive have no data.
 - [ ] Found failing, needs owner approval to repair: web-vitals rollup, analytics rollup, restore drill, content stale report (report file missing on live site), audit archive (stops before removing anything).
 - [ ] Needs owner approval: quick reply for the notification task; dismiss AI-credits finding; `has_permission` restriction; delete history; delete paused tasks; publish.
