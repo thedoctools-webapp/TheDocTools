@@ -5,6 +5,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
+import { activeRoles } from "../_shared/active-roles.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -42,7 +43,7 @@ async function requireAdmin(req: Request): Promise<{ user_id: string } | Respons
   const { data: userRes } = await admin.auth.getUser(jwt);
   const uid = userRes?.user?.id;
   if (!uid) return json({ error: "unauthorized" }, 401);
-  const { data: roles } = await admin.from("user_roles").select("role").eq("user_id", uid);
+  const roles = await activeRoles(admin, uid);
   const isAdmin = (roles ?? []).some((r: any) => r.role === "admin" || r.role === "super_admin");
   if (!isAdmin) return json({ error: "forbidden" }, 403);
   return { user_id: uid };

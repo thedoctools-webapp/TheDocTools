@@ -11,6 +11,11 @@ const admin = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
 );
 const PAR_TTL = 90; // seconds (RFC recommends short lifetime)
+const PAR_VALUE_MAX = 2048;
+const PAR_PARAMS = [
+  "response_type", "redirect_uri", "scope", "state", "nonce",
+  "code_challenge", "code_challenge_method", "prompt", "resource",
+] as const;
 
 async function sha256Hex(input: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
@@ -34,10 +39,23 @@ Deno.serve(async (req) => {
     const params: Record<string, string> = ct.includes("form-urlencoded")
       ? Object.fromEntries(new URLSearchParams(await req.text()))
       : await req.json();
+    if (!params || typeof params !== "object" || Array.isArray(params)
+      || typeof params.client_id !== "string"
+      || (params.client_secret !== undefined && typeof params.client_secret !== "string")) {
+      return new Response(JSON.stringify({ error: "invalid_request" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const limited = await enforceVisitorLimit(req, "oauth-par", corsHeaders);
     if (limited) return limited;
-    const { client_id, client_secret, ...rest } = params;
+    const { client_id, client_secret } = params;
+    // Keep only the standard authorization parameters, as short strings.
+    const rest: Record<string, string> = {};
+    for (const key of PAR_PARAMS) {
+      const value = (params as Record<string, unknown>)[key];
+      if (typeof value === "string" && value.length <= PAR_VALUE_MAX) rest[key] = value;
+    }
     if (!client_id) {
       return new Response(JSON.stringify({ error: "invalid_request" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },

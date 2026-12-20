@@ -25,6 +25,7 @@ import { retrieveContext, type RetrievedChunk } from "../_shared/ai/rag.ts";
 import { redactPii, type PiiFinding } from "../_shared/ai/redact.ts";
 import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
 import { endsWithUserMessage, hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
+import { activeRoles } from "../_shared/active-roles.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -114,7 +115,7 @@ Deno.serve(async (req) => {
   const { data: authData, error: authErr } = await admin.auth.getUser(authHeader.slice(7));
   if (authErr || !authData.user) return json({ error: "unauthorized" }, { status: 401 });
   const userId = authData.user.id;
-  const { data: roleRows } = await admin.from("user_roles").select("role").eq("user_id", userId);
+  const roleRows = await activeRoles(admin, userId);
   // Admin-only powers here (own instructions, tenant scope, draft prompts) need
   // the admin role and a two-factor session, like the admin screens.
   const isPlatformAdmin = hasVerifiedAdminSession(

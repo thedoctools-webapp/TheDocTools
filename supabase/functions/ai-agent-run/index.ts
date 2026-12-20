@@ -18,6 +18,7 @@ import { moderatePrompt } from "../_shared/ai/moderation.ts";
 import { redactPii } from "../_shared/ai/redact.ts";
 import { isUuid } from "../_shared/security-boundaries.ts";
 import { wrapToolWithApproval, isApprovalPending } from "../_shared/ai/approval.ts";
+import { activeRoles } from "../_shared/active-roles.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -104,7 +105,7 @@ Deno.serve(async (req) => {
   if (agent.tenant_id && body.tenant_id && agent.tenant_id !== body.tenant_id) {
     return json({ error: "agent_tenant_mismatch" }, { status: 403 });
   }
-  const { data: roleRows } = await admin.from("user_roles").select("role").eq("user_id", userId);
+  const roleRows = await activeRoles(admin, userId);
   const isPlatformAdmin = internalKey === SERVICE_ROLE || (roleRows ?? []).some((row) =>
     row.role === "admin" || row.role === "super_admin"
   );

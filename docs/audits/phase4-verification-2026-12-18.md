@@ -115,3 +115,14 @@ Read-only checks. Nothing was changed, deleted, rescheduled, deployed or publish
 | Cause of those two failures | Not observed. The scheduler keeps its replies for about six hours and the overnight wait was stopped, so the 03:15 and 03:30 replies were gone by the time of this check. Both behave exactly like the old cost summary did (no output at all), which points to a refused sign-in, but that is an inference | Not Tested |
 | Marketplace summary (01:15), agent digest (03:00), audit archive (03:45) | No installs, no AI runs, no archive records. Nothing to tell an accepted run from a refused one | Not Tested (no data) |
 | Audit archive risk | 5 audit records, all still present. They reach 90 days on 22 December; the job stops before removing anything | Verified unchanged |
+
+## Update 20 December 14:30 UTC | scan fixes
+
+Scan reloaded: 29 deep-scan findings (1 critical, by design: "AI without credits"), 1 note. No selection came with the request, so the two findings with a practical, reversible fix were repaired.
+
+| Finding | Before | After | Result |
+|---|---|---|---|
+| Suspended administrators can still see alert credentials | Suspension changed only the profile; every staff check still passed for a signed-in suspended admin | `has_role`, `has_permission`, `can_inspect_user` and `authz_has_permission` refuse a suspended account; five handlers that read roles directly (`trust-api`, `compliance-bundle`, `ai-gateway`, `ai-agent-run`, `ai-workflow-approve`) use `_shared/active-roles` | Verified: 9 simulated checks in the migrations (rolled back), 1 Deno test |
+| OAuth app can store arbitrary request fields | `oauth-par` stored every body field | Only nine standard parameters, as strings up to 2,048 characters; wrong shapes get 400 | Passed: type check, live 400/401 replies. Not Tested with a real OAuth app (none active) |
+
+No account is suspended today, so nobody's access changed. No record, task or schedule was deleted or changed. Not published.

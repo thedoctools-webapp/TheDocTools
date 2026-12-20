@@ -3,6 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { canDecideWorkflowApproval } from "../_shared/authz.ts";
 import { canDecideOwnRunApproval } from "../_shared/security-boundaries.ts";
+import { activeRoles } from "../_shared/active-roles.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -39,7 +40,7 @@ Deno.serve(async (req) => {
   if (aerr || !approval) return json({ error: "approval_not_found" }, 404);
   if (approval.status !== "pending") return json({ error: "already_decided" }, 409);
 
-  const { data: roleRows } = await admin.from("user_roles").select("role").eq("user_id", user.id);
+  const roleRows = await activeRoles(admin, user.id);
   const roles = new Set((roleRows ?? []).map((row) => String(row.role)));
   const isPlatformAdmin = roles.has("admin") || roles.has("super_admin");
   const matchesApproverRole = Boolean(approval.approver_role && roles.has(approval.approver_role));
