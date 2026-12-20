@@ -302,6 +302,20 @@
       "when": 1797776698277,
       "tag": "0042_stage5_category_statistics_need_sign_in",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1797778015737,
+      "tag": "0043_stage6_scan_fixes_upload_sessions_support_agents_directory_tokens",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1797778192746,
+      "tag": "0044_stage6_same_rule_sweep_self_editable_trust_fields",
+      "breakpoints": true
     }
   ]
 }

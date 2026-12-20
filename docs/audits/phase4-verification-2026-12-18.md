@@ -146,3 +146,28 @@ Not changed, with reason:
 - 3 extensions in the public schema: moving them breaks functions that call them.
 - `blog_authors` note: one record, no account linked.
 - Failing report tasks, cost-record gap, task history, paused tasks, publishing: still Requires Approval.
+
+## Update 20 December 14:55 UTC | scan of 14:40 UTC (34 findings, 5 critical)
+
+Fixed (Verified by simulated sign-ins inside the database changes, 17 checks, all rolled back; live visitor requests refused):
+
+| Finding | Before | After |
+|---|---|---|
+| Upload completion can delete another user's file (critical) | A user could create or edit their own upload session and point it at any stored path | Sessions are written by the server only; the handler also refuses any path that is not the caller's own |
+| Inactive support agents can reactivate (critical) | An agent could switch their own record back on | Only an administrator changes status, account or team |
+| Org admin can create directory tokens (critical) | Org admins could write tokens directly | Direct writes and the token handler need a platform administrator with two-step verification; org admins can still list |
+| AI models without second factor (critical) | Admin role only | Admin role and two-step verification |
+| Activity summary without second factor | Admin role only | Admin role and two-step verification |
+| Passkey check reveals registered IDs | 404 for unknown, 400 for known | One identical answer for every failure |
+| Sign-in requests for another app | Any access could be requested | Only access the app registered (Partially Verified: public apps still need no secret, as the device standard allows) |
+
+Same-rule sweep (a user editing a trusted field on their own record), 28 owner-editable tables read:
+
+- Profiles: a user could lift their own suspension or change their plan. Fixed.
+- Affiliate records: a user could approve themselves and set their commission. Fixed.
+- Connected apps: a user could widen or re-enable an app's access. Fixed; disconnecting still works.
+- Tool run records: owners can still edit their own run status. Left, because browser-side tools record their own results.
+
+Not changed: 276 admin rules on 134 tables that check the admin role without two-step verification (Requires Approval, blocks asifvy1@gmail.com until two-step is set up); "AI without credits" (by design); 15-second download links after revocation; ten-year screenshot links (no tool has a screenshot); legacy 60-second share link (needed by the published page until the next publish).
+
+Tests: 65 server rule tests pass, typecheck and build pass. Not run: full app suite (no app code changed).

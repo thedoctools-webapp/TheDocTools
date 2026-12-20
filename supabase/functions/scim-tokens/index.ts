@@ -2,6 +2,7 @@
 // Called by org admins from the admin dashboard.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { getCaller, callerClient, isOrgAdmin, problem, ok, auditLog, serviceClient } from '../_shared/authz.ts';
+import { hasVerifiedAdminSession } from '../_shared/security-boundaries.ts';
 
 async function sha256Hex(s: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -27,6 +28,11 @@ Deno.serve(async (req) => {
   if (!orgId) return problem(400, 'bad_request', 'org_id required');
   const admin = await isOrgAdmin(sb, caller.userId, orgId);
   if (!admin && !caller.isPlatformAdmin) return problem(403, 'forbidden', 'Org admin required');
+  // Creating or revoking a token is a platform decision: it needs a platform
+  // administrator signed in with two-step verification. Org admins can list.
+  if (req.method !== 'GET' && !hasVerifiedAdminSession(caller.isPlatformAdmin, req.headers.get('Authorization'))) {
+    return problem(403, 'forbidden', 'Platform administrator with two-step verification required');
+  }
 
   try {
     if (req.method === 'GET') {
@@ -70,7 +76,7 @@ Deno.serve(async (req) => {
     if (req.method === 'DELETE') {
       const id = url.searchParams.get('id');
       if (!id) return problem(400, 'bad_request', 'id required');
-      const { error } = await sb
+      const { error } = await serviceClient()
         .from('scim_tokens')
         .update({ revoked_at: new Date().toISOString() })
         .eq('id', id)

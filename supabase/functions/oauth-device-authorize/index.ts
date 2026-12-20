@@ -4,6 +4,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { createDeviceUserCode } from "../_shared/device-user-code.ts";
+import { outOfScopeIds } from "../_shared/security-boundaries.ts";
 import { enforceVisitorLimit } from "../_shared/rate-limit.ts";
 
 const admin = createClient(
@@ -39,7 +40,7 @@ Deno.serve(async (req) => {
       });
     }
     const { data: app } = await admin.from("oauth_apps")
-      .select("id, status").eq("client_id", client_id).maybeSingle();
+      .select("id, status, scopes").eq("client_id", client_id).maybeSingle();
     if (!app || app.status !== "active") {
       return new Response(JSON.stringify({ error: "invalid_client" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -49,6 +50,12 @@ Deno.serve(async (req) => {
     const device_code = "dev_" + randomHex(24);
     const user_code = createDeviceUserCode();
     const scopes = (scope ?? "").split(/\s+/).filter(Boolean);
+    // A request may only ask for access the app's owner registered for it.
+    if (outOfScopeIds(scopes, (app.scopes as string[] | null) ?? []).length > 0) {
+      return new Response(JSON.stringify({ error: "invalid_scope" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     const expires = new Date(Date.now() + DEVICE_TTL * 1000).toISOString();
 
     await admin.from("oauth_device_codes").insert({

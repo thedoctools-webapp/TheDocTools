@@ -2,6 +2,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { isOwnedByUser, uploadedObjectProblem } from "../_shared/security-boundaries.ts";
+import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 import { allowedUploadType, SIGNATURE_BYTES, uploadSignatureMatches } from "../_shared/upload-types.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -43,6 +44,12 @@ Deno.serve(async (req) => {
     if (sErr) throw sErr;
     if (!session) return json({ error: "session not found" }, 404);
     if (session.status === "completed") return json({ error: "already completed" }, 409);
+    // The session's target must be the caller's own upload path in an allowed
+    // bucket; nothing is read, removed or recorded for any other path.
+    if (!isSafeOwnedStorageObject(
+      { owner_id: session.user_id, bucket: session.target_bucket, storage_path: session.target_path },
+      userId,
+    )) return json({ error: "forbidden" }, 403);
 
     if (!existingFileId && selectedFolderId !== null) {
       const { data: folder, error: folderError } = await admin

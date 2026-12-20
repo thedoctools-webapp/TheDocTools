@@ -26,8 +26,10 @@ Deno.serve(async (req) => {
     .select("*, user:user_id (email)")
     .eq("credential_id", assertion.id)
     .maybeSingle();
-  if (!cred) return new Response(JSON.stringify({ error: "unknown credential" }),
-    { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  // Every failure gives the same answer, so a caller cannot learn whether a
+  // passkey ID is registered before proving they hold the passkey.
+  if (!cred) return new Response(JSON.stringify({ error: "verification failed" }),
+    { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
   const { data: challenge } = await admin
     .from("webauthn_challenges")
@@ -37,7 +39,7 @@ Deno.serve(async (req) => {
     .order("expires_at", { ascending: false })
     .limit(1)
     .maybeSingle();
-  if (!challenge) return new Response(JSON.stringify({ error: "no challenge" }),
+  if (!challenge) return new Response(JSON.stringify({ error: "verification failed" }),
     { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
   let result;
@@ -56,7 +58,8 @@ Deno.serve(async (req) => {
       requireUserVerification: false,
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: String((e as Error).message) }),
+    console.error("webauthn_verify_failed", (e as Error).message);
+    return new Response(JSON.stringify({ error: "verification failed" }),
       { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   }
   if (!result.verified) {
