@@ -3,11 +3,11 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.7.1";
 
 // src/lib/mcp/tools/list-tools.ts
-import { createClient } from "npm:@supabase/supabase-js@^2.119.2";
-import { defineTool } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
+import { defineTool } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z } from "npm:zod@^4.6.7";
 function anonClient() {
   return createClient(
@@ -47,8 +47,8 @@ var list_tools_default = defineTool({
 });
 
 // src/lib/mcp/tools/get-profile.ts
-import { createClient as createClient2 } from "npm:@supabase/supabase-js@^2.119.2";
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { createClient as createClient2 } from "npm:@supabase/supabase-js@2.120.1";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.7.1";
 function userClient(ctx) {
   return createClient2(
     process.env.SUPABASE_URL,
@@ -82,8 +82,8 @@ var get_profile_default = defineTool2({
 });
 
 // src/lib/mcp/tools/list-history.ts
-import { createClient as createClient3 } from "npm:@supabase/supabase-js@^2.119.2";
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.6.0";
+import { createClient as createClient3 } from "npm:@supabase/supabase-js@2.120.1";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.7.1";
 import { z as z2 } from "npm:zod@^4.6.7";
 function userClient2(ctx) {
   return createClient3(
@@ -134,5 +134,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.6.0/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.7.1/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));
