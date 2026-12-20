@@ -319,7 +319,8 @@
 - [x] Team page repaired: member rules, invitations through the handler, self-raise guard, invitation acceptance and invitation look-up; 47 simulated sign-in checks, 5 page tests.
 - [x] Replacement tasks created for the refused rollout guard and cost summary (same timing); old tasks untouched.
 - [ ] Not tested: first accepted answer of `finops-rollup-daily-managed` (02:15 UTC); real-account invitation flow; ten overnight report tasks (accepted or refused unknown).
-- [ ] Needs owner approval: pause or delete the two replaced tasks and the paused notification task; delete task history; replace the ten untested report tasks; hide blog author account identifier; close direct storage writes; publish.
+- [ ] Needs owner approval: pause or delete the two replaced tasks and the paused notification task; delete task history; replace the ten untested report tasks; close direct storage writes; publish.
+- [x] Blog author account identifier hidden from direct signed-in reads; public profile fields still readable. Checked app screens, handlers, jobs, database functions and views: none read the table directly (20 Dec).
 
 ## Verification round (2026-12-18 evening)
 - [x] Replacement rollout guard accepted (19:45) and answers the scheduler at once (20:00); paused tasks saved; no duplicate server calls. Report: `docs/audits/phase4-verification-2026-12-18.md`.

@@ -171,3 +171,25 @@ Same-rule sweep (a user editing a trusted field on their own record), 28 owner-e
 Not changed: 276 admin rules on 134 tables that check the admin role without two-step verification (Requires Approval, blocks asifvy1@gmail.com until two-step is set up); "AI without credits" (by design); 15-second download links after revocation; ten-year screenshot links (no tool has a screenshot); legacy 60-second share link (needed by the published page until the next publish).
 
 Tests: 65 server rule tests pass, typecheck and build pass. Not run: full app suite (no app code changed).
+
+## Update 20 December 15:00 UTC | continuation
+
+Scan reloaded: 28 deep-scan findings (1 critical by design) and 1 database note. The remaining author-profile note had a safe, reversible fix.
+
+| Finding | Before | After | Result |
+|---|---|---|---|
+| Signed-in users can read every author record and column | The direct table grant exposed the internal `user_id` alongside public profile fields | Whole-table read revoked for signed-in users; only id, slug, name, bio, picture and public social fields remain readable; `user_id` refused | Verified by migration privilege checks and a simulated signed-in read; visitor public fields 200 and visitor `user_id` 401 |
+
+Rule sweep: an author's internal account identifier must not appear in any public author-profile path.
+
+- App screens and flows: no source file outside generated types references `blog_authors`; no direct screen read exists. Checked by source search.
+- Server handlers and background jobs: no function references `blog_authors`. Checked by source search.
+- Database functions: none reference the table. Checked the routine definitions.
+- Database views: none reference the table. Checked the view definitions.
+- Direct database access: signed-in users and visitors can read public profile fields only; the account identifier has no read privilege. The single author record is unchanged.
+
+Not changed: newsletter confirmation still returns its token as an explicit temporary substitute for marketing email delivery. Removing it without configuring a sender would make new sign-ups impossible to confirm, so it still Requires Approval and an email-delivery decision. AI conversation roles and public telemetry remain as designed; removing those inputs would break normal conversations and visitor measurement.
+
+No record was changed or deleted, no task or schedule was changed, and the app was not published.
+
+Fresh quick check: the informational `blog_authors` all-rows rule is still reported because public author profiles are intentionally readable. It no longer exposes the internal account identifier. The note is left active rather than dismissed as a false positive.

@@ -316,6 +316,13 @@
       "when": 1797778192746,
       "tag": "0044_stage6_same_rule_sweep_self_editable_trust_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1797778499719,
+      "tag": "0045_stage7_blog_author_public_fields",
+      "breakpoints": true
     }
   ]
 }
