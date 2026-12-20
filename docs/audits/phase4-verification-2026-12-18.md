@@ -126,3 +126,23 @@ Scan reloaded: 29 deep-scan findings (1 critical, by design: "AI without credits
 | OAuth app can store arbitrary request fields | `oauth-par` stored every body field | Only nine standard parameters, as strings up to 2,048 characters; wrong shapes get 400 | Passed: type check, live 400/401 replies. Not Tested with a real OAuth app (none active) |
 
 No account is suspended today, so nobody's access changed. No record, task or schedule was deleted or changed. Not published.
+
+## Update 20 December 14:40 UTC | "fix all kinds of issues" sweep
+
+Inventory: no build, type or preview errors; 0 Project monitoring findings; database checker 641 security-related items and 1,026 performance items; quick security scan 1 note; deep scan 28 open (1 critical by design).
+
+| Item | Before | After | Result |
+|---|---|---|---|
+| Account-only database actions callable by visitors (11) | Executable by `anon`; each refused inside | `anon` and `PUBLIC` revoked, `authenticated` and `service_role` kept | Verified: in-migration privilege checks, live 401 for visitor |
+| Trigger-only definer helpers callable directly (11) | Executable by `anon` and `authenticated` | Revoked from all browser roles | Verified in migration |
+| Category statistics look-ups (2) | Callable by visitors; used only by the admin insights page | Sign-in required | Verified in migration |
+| Duplicate indexes (5 of 6) | Two identical indexes on four tables | One kept; duplicates dropped after an identity check | Passed. The sixth (`execution_result_cache`) backs a constraint and was left |
+
+Public look-ups still answer 200 for a visitor (status snapshot, leaderboard, feature flags, tool list).
+
+Not changed, with reason:
+- 491 GraphQL visibility items, 142 definer-function items for signed-in users: the remaining visitor-callable ones are public look-ups or helpers that access rules call; signed-in ones were not reviewed one by one.
+- 555 access rules flagged for per-row evaluation, 250 overlapping rules, 215 foreign keys without an index: speed advice on a database of about 2,000 rows; rewriting 800 access rules carries more risk than benefit today.
+- 3 extensions in the public schema: moving them breaks functions that call them.
+- `blog_authors` note: one record, no account linked.
+- Failing report tasks, cost-record gap, task history, paused tasks, publishing: still Requires Approval.
