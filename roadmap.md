@@ -336,3 +336,9 @@
 - [x] Tool screenshots are signed for 60 seconds only while referenced by a published tool, or for an administrator. Existing screenshot rows: zero. Storage rule corrected and verified to bind the exact object path.
 - [x] Checks: 1,677 app tests, three shared server tests, server type checks and live unsigned-request refusals passed. Report: `docs/audits/security-downloads-2026-12-22.md`.
 - [ ] Not tested: a real signed-in private download, a real published-tool screenshot, or browser playback of the repaired shared-file flow; the sandbox browser executable was unavailable. No new deep scan was run. Page changes await the next approved publish; server fixes are deployed.
+
+## Phase 1 complete audit (2026-12-22) | audit only, nothing changed
+
+- [x] All seven workstreams assessed; report in `docs/audits/phase1-complete-audit-2026-12-22.md`, per-tool results in `docs/audits/phase1-tool-matrix-2026-12-22.csv`, progress in `docs/audits/phase1-progress.md`.
+- [ ] Waiting on the owner: which findings from Report 9 to fix in Phase 2 (0 P0, 4 P1, 19 P2, 26 P3).
+- [ ] Waiting on a date: first run of `content-stale-report-weekly` (Monday 2026-12-28 09:00 UTC).
