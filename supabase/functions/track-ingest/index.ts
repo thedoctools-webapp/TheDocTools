@@ -298,6 +298,12 @@ Deno.serve(async (req) => {
         })
       }
       if (row.user_id && row.anonymous_id) {
+        // A visitor identifier already tied to another account is not handed to
+        // this one: the identifier is typed by the sender and proves nothing.
+        const { data: owners, error: ownersError } = await service
+          .from('track_identities').select('user_id')
+          .eq('anonymous_id', row.anonymous_id).neq('user_id', row.user_id).limit(1)
+        if (ownersError || (owners ?? []).length > 0) continue
         await service.from('track_identities').upsert({
           anonymous_id: row.anonymous_id,
           user_id: row.user_id,

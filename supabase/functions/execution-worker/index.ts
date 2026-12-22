@@ -6,6 +6,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { getToolSchema, buildCacheKey } from "../_shared/execution/registry.ts";
 import { emitStage, withStage } from "../_shared/execution/progress.ts";
+import { refundAiCredits, spendAiCredits } from "../_shared/ai-credits.ts";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -61,11 +62,29 @@ Deno.serve(async (req) => {
       });
 
       if (SERVER_ONLY.has(slug)) {
-        const out = await withStage(
-          sb,
-          { executionId: job.execution_id, stage: "process", pct: 60, message: `Running ${slug}` },
-          () => dispatchServerTool(slug, params),
-        );
+        // An AI tool's credits are taken before the paid call and handed back if it fails.
+        const cost = schema?.aiCredits?.cost ?? 0;
+        let charge: { userId: string; amount: number; reason: string; refId: string } | null = null;
+        if (cost > 0) {
+          const { data: owner } = await sb
+            .from("tool_executions").select("user_id").eq("id", job.execution_id).maybeSingle();
+          if (!owner?.user_id) throw new Error("credits_unavailable: run has no owner");
+          const wanted = { userId: owner.user_id as string, amount: cost, reason: `execution:${slug}`, refId: job.execution_id as string };
+          const spent = await spendAiCredits(sb, wanted);
+          if (spent !== "ok") throw new Error(spent === "insufficient" ? "insufficient_credits" : "credits_unavailable");
+          charge = wanted;
+        }
+        let out: { resultRef: string | null; data: unknown };
+        try {
+          out = await withStage(
+            sb,
+            { executionId: job.execution_id, stage: "process", pct: 60, message: `Running ${slug}` },
+            () => dispatchServerTool(slug, params),
+          );
+        } catch (runError) {
+          if (charge) await refundAiCredits(sb, { ...charge, reason: `execution_refund:${slug}` });
+          throw runError;
+        }
         resultRef = out.resultRef;
         resultData = out.data;
       } else {

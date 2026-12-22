@@ -8,6 +8,7 @@ import { problemResponse } from "../_shared/problem.ts";
 import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
 import { endsWithUserMessage } from "../_shared/security-boundaries.ts";
 import { recordAiRunBeforeCall } from "../_shared/ai-run-record.ts";
+import { refundAiCredits, spendAiCredits } from "../_shared/ai-credits.ts";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const DEFAULT_MODEL = "google/gemini-3-flash-preview";
@@ -17,7 +18,8 @@ const BodySchema = z.object({
   messages: z
     .array(
       z.object({
-        role: z.enum(["user", "assistant"]),
+        // The caller writes only their own side of the exchange.
+        role: z.enum(["user"]),
         content: z.string().min(1).max(64_000),
       }),
     )
@@ -79,23 +81,6 @@ Deno.serve(async (req) => {
     }
     const model = body.model ?? DEFAULT_MODEL;
 
-    const { data: credits } = await supabase
-      .from("ai_credits")
-      .select("balance")
-      .eq("user_id", user.id)
-      .maybeSingle();
-    const balance = credits?.balance ?? 0;
-    if (balance <= 0) {
-      if (!credits) {
-        await supabase.from("ai_credits").insert({ user_id: user.id, balance: 100, lifetime: 100 });
-      } else {
-        return problemResponse(
-          { code: "forbidden", title: "no credits", detail: "AI credit balance exhausted" },
-          corsHeaders,
-        );
-      }
-    }
-
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) {
       return problemResponse(
@@ -117,6 +102,21 @@ Deno.serve(async (req) => {
       return problemResponse({ code: "internal", detail: "The run could not be recorded" }, corsHeaders);
     }
 
+    // Credits are taken before the paid call. A first-time user gets the
+    // one-off starter balance; a charge that cannot be confirmed is refused.
+    const charge = { userId: user.id, amount: 1, reason: "ai_run", refId: runId };
+    const spent = await spendAiCredits(supabase, { ...charge, starter: true });
+    if (spent !== "ok") {
+      await supabase.from("ai_runs").update({ status: "failed" }).eq("id", runId).then(() => undefined, () => undefined);
+      return new Response(
+        JSON.stringify(spent === "insufficient"
+          ? { error: "credits_exhausted", detail: "AI credit balance exhausted" }
+          : { error: "credits_unavailable", detail: "AI credits could not be checked" }),
+        { status: spent === "insufficient" ? 402 : 503, headers: { ...corsHeaders, "content-type": "application/json" } },
+      );
+    }
+    const refund = () => refundAiCredits(supabase, { ...charge, reason: "ai_run_refund" });
+
     const upstream = await fetch(GATEWAY, {
       method: "POST",
       headers: {
@@ -126,6 +126,7 @@ Deno.serve(async (req) => {
       body: JSON.stringify({ model, messages: body.messages, stream: body.stream ?? true }),
     });
 
+    if (!upstream.ok) await refund();
     if (upstream.status === 429) {
       return problemResponse({ code: "rate_limited", detail: "Upstream rate limited" }, corsHeaders);
     }
@@ -142,13 +143,6 @@ Deno.serve(async (req) => {
         corsHeaders,
       );
     }
-
-    await supabase.rpc("increment_ai_credits", { _user_id: user.id, _delta: -1 }).then(() => undefined, () => undefined);
-    await supabase.from("ai_credit_ledger").insert({
-      user_id: user.id,
-      delta: -1,
-      reason: "ai_run",
-    }).then(() => undefined, () => undefined);
 
     return new Response(upstream.body, {
       headers: {

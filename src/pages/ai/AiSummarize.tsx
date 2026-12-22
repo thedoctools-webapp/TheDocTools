@@ -115,9 +115,10 @@ const AiSummarize = () => {
       userPrompt = trimmed;
     }
 
+    // The server accepts only the user's own message, so the instruction and
+    // the text travel together.
     const messages: AiMessage[] = [
-      { role: "system", content: systemPrompt },
-      { role: "user", content: userPrompt },
+      { role: "user", content: `${systemPrompt}\n\nText to summarize:\n${userPrompt}` },
     ];
     await legacy.run(messages, { model });
   };

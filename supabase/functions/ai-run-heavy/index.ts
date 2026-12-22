@@ -8,6 +8,7 @@ import { z } from "npm:zod@3.23.8";
 import { hasOnlyUserAssistantRoles } from "../_shared/ai-message-validation.ts";
 import { endsWithUserMessage } from "../_shared/security-boundaries.ts";
 import { recordAiRunBeforeCall } from "../_shared/ai-run-record.ts";
+import { refundAiCredits, spendAiCredits } from "../_shared/ai-credits.ts";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const DEFAULT_MODEL = "google/gemini-3-pro-preview";
@@ -23,7 +24,8 @@ interface Body {
 const BodySchema = z.object({
   model: z.string().min(1).max(200).optional(),
   messages: z.array(z.object({
-    role: z.enum(["user", "assistant"]),
+    // The caller writes only their own side of the exchange.
+    role: z.enum(["user"]),
     content: z.string().min(1).max(64_000),
   })).min(1).max(200),
   tool_id: z.string().uuid().optional(),
@@ -57,14 +59,6 @@ Deno.serve(async (req) => {
       return json({ error: "only_user_and_assistant_messages_allowed" }, 400);
     }
 
-    const { data: credits } = await supabase
-      .from("ai_credits")
-      .select("balance")
-      .eq("user_id", user.id)
-      .maybeSingle();
-    const balance = credits?.balance ?? 0;
-    if (balance < COST_CREDITS) return json({ error: "no_credits" }, 402);
-
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) return json({ error: "gateway_not_configured" }, 500);
 
@@ -79,27 +73,25 @@ Deno.serve(async (req) => {
       cost_credits: COST_CREDITS,
     });
     if (!runId) return json({ error: "run_not_recorded" }, 500);
+    // Credits are taken before the paid call; a charge that cannot be confirmed is refused.
+    const charge = { userId: user.id, amount: COST_CREDITS, reason: "ai_run_heavy", refId: runId };
+    const spent = await spendAiCredits(supabase, charge);
+    if (spent !== "ok") {
+      await supabase.from("ai_runs").update({ status: "failed" }).eq("id", runId).then(() => undefined, () => undefined);
+      return spent === "insufficient" ? json({ error: "no_credits" }, 402) : json({ error: "credits_unavailable" }, 503);
+    }
     const upstream = await fetch(GATEWAY, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
       body: JSON.stringify({ model, messages: body.messages, stream: true }),
     });
 
+    if (!upstream.ok) await refundAiCredits(supabase, { ...charge, reason: "ai_run_heavy_refund" });
     if (upstream.status === 429) return json({ error: "rate_limited" }, 429);
     if (upstream.status === 402) return json({ error: "payment_required" }, 402);
     if (!upstream.ok) {
       return json({ error: "gateway_error", detail: await upstream.text() }, 502);
     }
-
-    await supabase.rpc("increment_ai_credits", {
-      _user_id: user.id,
-      _delta: -COST_CREDITS,
-    }).then(() => undefined, () => undefined);
-    await supabase.from("ai_credit_ledger").insert({
-      user_id: user.id,
-      delta: -COST_CREDITS,
-      reason: "ai_run_heavy",
-    }).then(() => undefined, () => undefined);
 
     return new Response(upstream.body, {
       headers: {

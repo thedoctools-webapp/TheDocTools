@@ -193,3 +193,46 @@ Not changed: newsletter confirmation still returns its token as an explicit temp
 No record was changed or deleted, no task or schedule was changed, and the app was not published.
 
 Fresh quick check: the informational `blog_authors` all-rows rule is still reported because public author profiles are intentionally readable. It no longer exposes the internal account identifier. The note is left active rather than dismissed as a false positive.
+
+## Update 22 December 08:45 UTC | full findings audit
+
+Scan loaded: 28 deep-scan findings (1 critical) and 1 database note. Every finding was read against the code and the database.
+
+### Fixed this round (4 findings, including the critical one)
+
+| Finding | Before | After | Result |
+|---|---|---|---|
+| AI without credits (critical) | The starter-credit step and the charge step in the AI summary handler wrote to a field that does not exist, failed silently, and the request went ahead. No account has ever held credits, so the handler served every signed-in caller without counting. Earlier reports called this "by design"; that was wrong. | Credits are taken before the model call through `_shared/ai-credits`; a charge that cannot be confirmed refuses the request (402 or 503); a failed model call hands the credits back. New database actions `ensure_ai_starter_credits` and `refund_ai_credits` are server-only. | Verified: 8 database self-test cases, 4 server rule tests. Not Tested with a real signed-in request. |
+| AI summary message roles | Caller could send assistant turns | Only the user's own message is accepted | Verified by schema; page updated to send one message |
+| Long AI run message roles | Same | Same | Verified by schema; no screen calls this handler |
+| Claiming another visitor's activity | Any signed-in user could link any visitor identifier to their account | An identifier already linked to another account is not linked again | Partially Verified: read and deployed; not exercised with two accounts |
+
+Same-rule sweep, "AI is served only when credits are charged":
+
+- AI summary handler: fixed.
+- Long AI run handler: same broken charge step; fixed.
+- Queued AI summary (execution worker): checked for 5 credits but never charged them. Fixed: charges before the call, refunds on failure.
+- Assistant chat, AI gateway, AI agents: read. They refuse an account with no credits and charge after the answer with a working database action. Several requests sent at the same moment on the last credit can each be answered; per-minute limits bound this. Not changed.
+- Tool recommendations: signed-in, 10 per minute, no credits charged. A free helper by design. Not changed; listed for the owner.
+- Knowledge ingest and prompt evaluation: administrator only. Not changed.
+- AI summary page: blocks anyone with no credits before sending, so the 100 starter credits in the server code are never reached from the app. Left as is; owner decision requested.
+
+The legacy AI summary request had been failing since the role restriction of 15 December because the page sent an instruction turn the server refuses. The page now sends the instruction and text as one user message. Reaches the live site at the next publish.
+
+### Still open: 24 findings, 0 critical
+
+| Group | Findings | Controls read in code | Why still listed |
+|---|---|---|---|
+| Chat conversation roles (assistant chat, AI gateway x2) | 3 | Only user and assistant turns, last turn must be the user's, instructions set by the server | A chat needs the earlier replies sent back; a user can only mislead their own conversation |
+| Administrator-set AI instructions | 2 | Administrator role plus two-step verification | Used by the support and audit dashboards |
+| Download links after access is withdrawn | 3 | Link lives 15 seconds (legacy share page 60 until publish) | A link already handed out cannot be recalled |
+| Public measurement (monitoring x2, tracking x2) | 4 | Size cap, per-address limits, no trusted labels, other sessions dropped silently | Visitor measurement must accept visitors |
+| Webhooks (publish, verify, deliver, test) | 4 | Administrator plus two-step for publish; every address checked against private ranges | Sending to a customer's chosen address is the feature |
+| Email (admin send, invitations x2) | 3 | Role checks; one open invitation per address, 20 per workspace | Inviting by email is the feature |
+| Free-plan seats | 1 | 5-seat cap enforced in the database | Owner decision: all features free, cap stays 5 |
+| Newsletter confirmation | 1 | None effective | Needs an email sender; Requires Approval |
+| App sign-in requests | 1 | Only registered access can be requested | Public apps have no secret by the device standard |
+| AI agent web fetch | 1 | Private addresses refused, size and time caps | Fetching public pages is the tool's purpose |
+| Old screenshot links | 1 | No tool has a screenshot | Needs links issued at view time; no data affected today |
+
+No record was deleted, no task or schedule was changed, and the app was not published. Server changes are live; the page change is not.

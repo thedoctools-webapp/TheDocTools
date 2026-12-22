@@ -323,6 +323,13 @@
       "when": 1797778499719,
       "tag": "0045_stage7_blog_author_public_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1797928712998,
+      "tag": "0046_stage8_ai_credits_charged_before_use",
+      "breakpoints": true
     }
   ]
 }

@@ -20202,6 +20202,7 @@ export type Database = {
           processed: number
         }[]
       }
+      ensure_ai_starter_credits: { Args: { _user_id: string }; Returns: number }
       evaluate_flag: {
         Args: { _key: string; _user_id?: string; _workspace_id?: string }
         Returns: boolean
@@ -20810,6 +20811,15 @@ export type Database = {
       refresh_tool_metrics_daily: { Args: { _days?: number }; Returns: number }
       refresh_tool_metrics_daily_system: {
         Args: { _days?: number }
+        Returns: number
+      }
+      refund_ai_credits: {
+        Args: {
+          _amount: number
+          _reason: string
+          _ref_id?: string
+          _user_id: string
+        }
         Returns: number
       }
       reject_developer_application: {
