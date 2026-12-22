@@ -2052,6 +2052,7 @@ export type Database = {
           period_end: string
           period_start: string
           record_count: number
+          records: NonNullable<Json>
           size_bytes: number | null
           storage_path: string
         }
@@ -2062,6 +2063,7 @@ export type Database = {
           period_end: string
           period_start: string
           record_count?: number
+          records?: NonNullable<Json>
           size_bytes?: number | null
           storage_path: string
         }
@@ -2071,6 +2073,7 @@ export type Database = {
           period_end?: string
           period_start?: string
           record_count?: number
+          records?: NonNullable<Json>
           size_bytes?: number | null
           storage_path?: string
         }

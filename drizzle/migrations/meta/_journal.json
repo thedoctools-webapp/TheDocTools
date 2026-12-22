@@ -330,6 +330,20 @@
       "when": 1797928712998,
       "tag": "0046_stage8_ai_credits_charged_before_use",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1797929560601,
+      "tag": "0047_repair_audit_log_archive",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1797929641014,
+      "tag": "0048_approved_schedule_cleanup",
+      "breakpoints": true
     }
   ]
 }
