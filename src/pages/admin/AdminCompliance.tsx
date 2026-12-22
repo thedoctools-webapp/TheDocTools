@@ -4,6 +4,7 @@
 // / compliance-bundle edge functions and are audited server-side.
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { fetchDownloadObjectUrl, saveBrowserDownload } from "@/lib/files/download";
 import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -48,7 +49,6 @@ export default function AdminCompliance() {
 function BundleTab() {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState<Row | null>(null);
-  const [last, setLast] = useState<Row | null>(null);
   const [history, setHistory] = useState<Row[]>([]);
 
   const loadHistory = async () => {
@@ -71,9 +71,10 @@ function BundleTab() {
   const doExport = async () => {
     setBusy(true);
     try {
-      const { data, error } = await supabase.functions.invoke("compliance-bundle", { method: "POST" });
-      if (error) throw error;
-      setLast(data as Row);
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error || !session?.access_token) throw new Error("not_authenticated");
+      const url = await fetchDownloadObjectUrl("compliance-bundle", {}, session.access_token);
+      saveBrowserDownload(url, "soc2-evidence-bundle.json");
       toast.success("Bundle exported");
       await loadHistory();
     } catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
@@ -98,14 +99,7 @@ function BundleTab() {
             <Download className="mr-2 h-4 w-4" />Export & store
           </Button>
         </div>
-        {last?.signed_url && (
-          <div className="rounded-md border bg-muted/40 p-3 text-sm">
-            <div>Exported: <code>{last.path}</code></div>
-            <a className="text-primary underline" href={last.signed_url} target="_blank" rel="noreferrer">
-              Download signed URL (1h)
-            </a>
-          </div>
-        )}
+
         {preview && (
           <pre className="max-h-72 overflow-auto rounded-md border bg-muted/30 p-3 text-xs">
             {JSON.stringify({

@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { useFileAssets } from "@/hooks/useFileAssets";
 import { getDownloadUrl } from "@/lib/files";
+import { saveBrowserDownload } from "@/lib/files/download";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Download, Trash2, Loader2 } from "lucide-react";
@@ -46,8 +47,9 @@ export function FileBrowser({ folderId = null }: Props) {
   const handleDownload = async (id: string) => {
     try {
       setBusy(id);
+      const asset = assets.find((item) => item.id === id);
       const url = await getDownloadUrl(id);
-      window.open(url, "_blank", "noopener,noreferrer");
+      saveBrowserDownload(url, asset?.display_name || asset?.original_name || "download");
     } catch (e) {
       toast({ title: "Download failed", description: (e as Error).message, variant: "destructive" });
     } finally {

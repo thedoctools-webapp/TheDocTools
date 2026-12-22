@@ -11,6 +11,7 @@ import { z } from "npm:zod@3.23.8";
 import { corsHeaders } from "../_shared/cors.ts";
 import { problemResponse } from "../_shared/problem.ts";
 import { isExecutionArtifactKeyOwnedByUser } from "../_shared/security-boundaries.ts";
+import { privateDownloadResponse } from "../_shared/private-download.ts";
 
 const SUPA_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -115,7 +116,7 @@ Deno.serve(async (req) => {
       const artifactId = m[1];
       const ttl = Math.min(MAX_SIGN_TTL, Math.max(30, Number(url.searchParams.get("ttl") ?? DEFAULT_SIGN_TTL) || DEFAULT_SIGN_TTL));
       const { data: art } = await service.from("execution_artifacts")
-        .select("id, storage_bucket, storage_key, execution_id, expires_at")
+        .select("id, storage_bucket, storage_key, execution_id, expires_at, mime")
         .eq("id", artifactId).maybeSingle();
       if (!art) return problemResponse({ code: "not_found", title: "Artifact not found" }, corsHeaders);
       if (art.expires_at && new Date(art.expires_at) < new Date()) {
@@ -134,7 +135,12 @@ Deno.serve(async (req) => {
         .from(artifactBucket)
         .createSignedUrl(art.storage_key, ttl);
       if (error || !signed) return problemResponse({ code: "internal", title: error?.message ?? "Sign failed" }, corsHeaders);
-      return json({ url: signed.signedUrl, expires_in_seconds: ttl });
+      return privateDownloadResponse({
+        signedUrl: signed.signedUrl,
+        filename: art.storage_key.split("/").pop() || "execution-artifact",
+        mimeType: art.mime,
+        corsHeaders,
+      });
     }
 
     return problemResponse({ code: "not_found", title: "Route not found" }, corsHeaders);

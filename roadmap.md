@@ -329,3 +329,10 @@
 - [ ] Not tested: overnight replies of web vitals (03:15) and analytics (03:30) - must be read before 09:00 UTC the same morning; marketplace, agent digest and audit archive have no data.
 - [ ] Found failing, needs owner approval to repair: web-vitals rollup, analytics rollup, restore drill, content stale report (report file missing on live site), audit archive (stops before removing anything).
 - [ ] Needs owner approval: quick reply for the notification task; dismiss AI-credits finding; `has_permission` restriction; delete history; delete paused tasks; publish.
+
+## Download revocation and screenshot scan repairs (2026-12-22)
+- [x] Audited all 24 deep-scan warnings and the public-author information note; fixed four active download/screenshot findings and marked them fixed. Twenty warnings remain listed, with no critical finding.
+- [x] Private files, shared files, execution results, privacy exports and compliance bundles now stream bytes only after the current permission check; reusable storage download links are no longer returned to browsers.
+- [x] Tool screenshots are signed for 60 seconds only while referenced by a published tool, or for an administrator. Existing screenshot rows: zero. Storage rule corrected and verified to bind the exact object path.
+- [x] Checks: 1,677 app tests, three shared server tests, server type checks and live unsigned-request refusals passed. Report: `docs/audits/security-downloads-2026-12-22.md`.
+- [ ] Not tested: a real signed-in private download, a real published-tool screenshot, or browser playback of the repaired shared-file flow; the sandbox browser executable was unavailable. No new deep scan was run. Page changes await the next approved publish; server fixes are deployed.

@@ -344,6 +344,20 @@
       "when": 1797929641014,
       "tag": "0048_approved_schedule_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1797931786825,
+      "tag": "0049_short_lived_current_tool_screenshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1797932022831,
+      "tag": "0050_bind_tool_screenshots_to_storage_object_path",
+      "breakpoints": true
     }
   ]
 }

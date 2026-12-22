@@ -5,10 +5,14 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Mock the supabase client BEFORE importing SUT
 const invokeMock = vi.fn();
+const fetchMock = vi.fn();
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     functions: { invoke: (...args: unknown[]) => invokeMock(...args) },
-    auth: { getUser: async () => ({ data: { user: { id: "u1" } } }) },
+    auth: {
+      getUser: async () => ({ data: { user: { id: "u1" } } }),
+      getSession: async () => ({ data: { session: { access_token: "token-1" } }, error: null }),
+    },
     from: () => ({
       select: () => ({
         eq: () => ({ maybeSingle: async () => ({ data: { bytes_used: 100, bytes_limit: 1000, files_count: 2 } }) }),
@@ -41,6 +45,10 @@ class FakeXHR {
 
 beforeEach(() => {
   invokeMock.mockReset();
+  fetchMock.mockReset();
+  global.fetch = fetchMock;
+  Object.defineProperty(URL, "createObjectURL", { value: vi.fn(() => "blob:private-download"), configurable: true });
+  Object.defineProperty(URL, "revokeObjectURL", { value: vi.fn(), configurable: true });
   // @ts-expect-error jsdom
   global.XMLHttpRequest = FakeXHR;
 });
@@ -64,9 +72,16 @@ describe("file platform client", () => {
     await expect(uploadFile(file)).rejects.toThrow("quota_exceeded");
   });
 
-  it("returns download url", async () => {
-    invokeMock.mockResolvedValueOnce({ data: { download_url: "https://dl" }, error: null });
-    expect(await getDownloadUrl("a1")).toBe("https://dl");
+  it("downloads through the authorized handler and returns only a browser-local URL", async () => {
+    fetchMock.mockResolvedValueOnce(new Response(new Blob(["file"]), {
+      status: 200,
+      headers: { "Content-Type": "text/plain" },
+    }));
+    expect(await getDownloadUrl("a1")).toBe("blob:private-download");
+    expect(fetchMock.mock.calls[0][0]).toMatch(/\/functions\/v1\/file-download$/);
+    expect(fetchMock.mock.calls[0][1].headers.Authorization).toBe("Bearer token-1");
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ asset_id: "a1" });
+    expect(invokeMock).not.toHaveBeenCalled();
   });
 
   it("deletes soft by default", async () => {

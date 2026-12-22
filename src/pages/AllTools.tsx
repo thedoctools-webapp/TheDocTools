@@ -17,6 +17,7 @@ import ToolRecommender from "@/components/tool/ToolRecommender";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 import { useFavoriteTools } from "@/hooks/useFavoriteTools";
 import { useRecentTools } from "@/hooks/useRecentTools";
+import { useToolScreenshotUrl } from "@/hooks/useToolScreenshotUrl";
 
 // Facet definitions map user-friendly filters to the underlying tag/href
 // signals baked into toolCategories. Each predicate returns true when a
@@ -286,6 +287,7 @@ const AllTools = () => {
 
   const ToolCard = ({ t }: { t: CatalogTool }) => {
     const Icon = t.icon;
+    const screenshotUrl = useToolScreenshotUrl(t.screenshot);
     const fav = isFavorite(t.href);
     return (
       <div className="relative h-full">
@@ -303,9 +305,9 @@ const AllTools = () => {
         onClick={() => addRecent(t.href)}
         className="steel-bay steel-bay-interactive group flex h-full min-h-[92px] items-start gap-3 rounded-2xl p-4 pr-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        {t.screenshot ? (
+        {screenshotUrl ? (
           <img
-            src={t.screenshot}
+            src={screenshotUrl}
             alt=""
             loading="lazy"
             className="h-12 w-16 shrink-0 rounded-lg border border-border/60 object-cover"

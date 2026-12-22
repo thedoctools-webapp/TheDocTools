@@ -1,13 +1,13 @@
-// File Download: verifies access and returns a signed download URL.
+// File Download: verifies access and streams the file directly. No reusable
+// storage address is exposed, so withdrawing permission blocks later requests.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { isGrantCurrent, isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
+import { privateDownloadResponse } from "../_shared/private-download.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
-// A link keeps working until it runs out, even if access is withdrawn meanwhile.
-// The app opens it straight away, so it only needs to live long enough to start the download.
 const LINK_SECONDS = 15;
 
 Deno.serve(async (req) => {
@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
     const { data: asset, error } = await admin
       .from("file_assets")
-      .select("id, owner_id, bucket, storage_path, display_name, status, deleted_at, virus_scan_status")
+      .select("id, owner_id, bucket, storage_path, display_name, original_name, mime_type, status, deleted_at, virus_scan_status")
       .eq("id", assetId)
       .maybeSingle();
     if (error) throw error;
@@ -40,7 +40,6 @@ Deno.serve(async (req) => {
       return json({ error: "not found" }, 404);
     }
 
-    // Access: owner, or explicit permission
     let allowed = asset.owner_id === userId;
     if (!allowed) {
       const { data: perm } = await admin
@@ -61,6 +60,12 @@ Deno.serve(async (req) => {
       .from(asset.bucket)
       .createSignedUrl(asset.storage_path, LINK_SECONDS, { download: asset.display_name });
     if (signErr) throw signErr;
+    const download = await privateDownloadResponse({
+      signedUrl: signed.signedUrl,
+      filename: asset.display_name || asset.original_name,
+      mimeType: asset.mime_type,
+      corsHeaders,
+    });
 
     await admin.from("file_events").insert({
       file_id: assetId,
@@ -73,7 +78,7 @@ Deno.serve(async (req) => {
       .update({ last_accessed_at: new Date().toISOString() })
       .eq("id", assetId);
 
-    return json({ download_url: signed.signedUrl, expires_in: LINK_SECONDS });
+    return download;
   } catch (err) {
     console.error("file-download error", err);
     return json({ error: (err as Error).message }, 500);

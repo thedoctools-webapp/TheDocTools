@@ -6,6 +6,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { activeRoles } from "../_shared/active-roles.ts";
+import { privateDownloadResponse } from "../_shared/private-download.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -100,12 +101,12 @@ async function assembleBundle() {
   };
 }
 
-Deno.serve(async (req) => {
+Deno.serve(async (req): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
     const gate = await requireAdmin(req);
-    if ("error" in gate) return gate.error;
+    if (gate.error) return gate.error;
 
     if (req.method === "GET") {
       // Preview without persisting.
@@ -125,10 +126,6 @@ Deno.serve(async (req) => {
       .from("compliance-bundles")
       .upload(path, bytes, { contentType: "application/json", upsert: false });
     if (upErr) return json({ error: upErr.message }, 500);
-
-    const { data: signed } = await admin.storage
-      .from("compliance-bundles")
-      .createSignedUrl(path, 3600);
 
     const { data: ev } = await admin.from("evidence_artifacts").insert({
       control_id: "SOC2.bundle",
@@ -150,13 +147,16 @@ Deno.serve(async (req) => {
       _diff: { path, size_bytes: bytes.byteLength } as never,
     });
 
-    return json({
-      ok: true,
-      path,
-      size_bytes: bytes.byteLength,
-      signed_url: signed?.signedUrl ?? null,
-      evidence_artifact_id: (ev as any)?.id ?? null,
-      generated_at: bundle.generated_at,
+    const { data: signed, error: signError } = await admin.storage
+      .from("compliance-bundles")
+      .createSignedUrl(path, 15);
+    if (signError || !signed) return json({ error: "download_unavailable" }, 500);
+
+    return await privateDownloadResponse({
+      signedUrl: signed.signedUrl,
+      filename: `soc2-${stamp}.json`,
+      mimeType: "application/json",
+      corsHeaders,
     });
   } catch (e) {
     console.error("compliance-bundle", e);

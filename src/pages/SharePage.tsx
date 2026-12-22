@@ -9,10 +9,10 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Download, Loader2, Lock, ShieldAlert } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { fetchDownloadObjectUrl, saveBrowserDownload } from "@/lib/files/download";
 
 interface FetchResult {
   ready?: boolean;
-  download_url?: string;
   filename?: string;
   size_bytes?: number;
   mime_type?: string;
@@ -97,28 +97,17 @@ export default function SharePage() {
 
   const failure = error ? failureCopy(error) : null;
 
-  // The download link lives for seconds, so it is requested when Download is
-  // pressed. Opening the page only shows the file's name and size.
+  // Opening the page only shows the file's name and size. The file itself is
+  // requested when Download is pressed, after the share is checked again.
   const startDownload = async () => {
     setStarting(true);
     setError(null);
     try {
-      const r = await invokeShare({ token, password, mode: "download" });
-      if (r.password_required) {
-        setNeedsPassword(true);
-        setResult(null);
-      } else if (r.error) {
-        setError(r.error);
-        setResult(null);
-      } else if (r.download_url) {
-        window.location.assign(r.download_url);
-      } else {
-        setError("download unavailable");
-        setResult(null);
-      }
-    } catch {
+      const url = await fetchDownloadObjectUrl("file-share-download", { token, password, mode: "download" });
+      saveBrowserDownload(url, result?.filename || "download");
+    } catch (cause) {
       setResult(null);
-      setError("request failed");
+      setError(cause instanceof Error ? cause.message : "request failed");
     } finally {
       setStarting(false);
     }

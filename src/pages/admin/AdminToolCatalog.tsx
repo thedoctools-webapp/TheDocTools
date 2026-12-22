@@ -39,6 +39,7 @@ import {
   type LifecycleState,
 } from "@/hooks/admin/useToolLifecycle";
 import { toast } from "sonner";
+import { useToolScreenshotUrl } from "@/hooks/useToolScreenshotUrl";
 
 const LIFECYCLE_STATES: LifecycleState[] = [
   "draft",
@@ -70,6 +71,7 @@ function ScreenshotField({
   onChange: (url: string) => void;
 }) {
   const [busy, setBusy] = useState(false);
+  const screenshotUrl = useToolScreenshotUrl(value);
 
   const pick = async (file: File | undefined) => {
     if (!file) return;
@@ -89,15 +91,15 @@ function ScreenshotField({
     <div className="space-y-2">
       <Label>Screenshot</Label>
       <div className="flex items-center gap-3">
-        {value ? (
+        {value && screenshotUrl ? (
           <img
-            src={value}
+            src={screenshotUrl}
             alt="Tool screenshot preview"
             className="h-16 w-24 rounded border object-cover"
           />
         ) : (
           <div className="flex h-16 w-24 items-center justify-center rounded border border-dashed text-[10px] text-muted-foreground">
-            No image
+            {value ? "Loading…" : "No image"}
           </div>
         )}
         <div className="flex-1 space-y-2">

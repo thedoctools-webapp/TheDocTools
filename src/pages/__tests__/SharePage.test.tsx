@@ -32,11 +32,16 @@ function httpError(status: number, body: Record<string, unknown>) {
 }
 
 describe("shared file page", () => {
-  const assign = vi.fn();
+  const fetchMock = vi.fn();
+  const clickMock = vi.fn();
   beforeEach(() => {
     invokeMock.mockReset();
-    assign.mockReset();
-    Object.defineProperty(window, "location", { value: { ...window.location, assign }, writable: true });
+    fetchMock.mockReset();
+    clickMock.mockReset();
+    global.fetch = fetchMock;
+    Object.defineProperty(URL, "createObjectURL", { value: vi.fn(() => "blob:shared-file"), configurable: true });
+    Object.defineProperty(URL, "revokeObjectURL", { value: vi.fn(), configurable: true });
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(clickMock);
   });
 
   it("creates dedicated /share/ links without changing the short-link prefix", () => {
@@ -44,7 +49,7 @@ describe("shared file page", () => {
     expect(shareUrl("token/with slash")).toBe(`${window.location.origin}/share/token%2Fwith%20slash`);
   });
 
-  it("loads directly by token and asks for the download link only when Download is pressed", async () => {
+  it("loads directly by token and downloads the file only when Download is pressed", async () => {
     invokeMock.mockResolvedValueOnce({
       data: { ready: true, filename: "report.pdf", size_bytes: 2097152, mime_type: "application/pdf" },
       error: null,
@@ -53,12 +58,16 @@ describe("shared file page", () => {
     expect(await screen.findByText("report.pdf")).toBeInTheDocument();
     expect(invokeMock).toHaveBeenCalledTimes(1);
     expect(invokeMock.mock.calls[0][1].body).toEqual({ token: "abc123", password: "", mode: "info" });
-    expect(assign).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
 
-    invokeMock.mockResolvedValueOnce({ data: { download_url: "https://files.test/one-time", expires_in: 15 }, error: null });
+    fetchMock.mockResolvedValueOnce(new Response(new Blob(["pdf"]), {
+      status: 200,
+      headers: { "Content-Type": "application/pdf" },
+    }));
     fireEvent.click(screen.getByRole("button", { name: "Download" }));
-    await waitFor(() => expect(assign).toHaveBeenCalledWith("https://files.test/one-time"));
-    expect(invokeMock.mock.calls[1][1].body).toEqual({ token: "abc123", password: "", mode: "download" });
+    await waitFor(() => expect(clickMock).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ token: "abc123", password: "", mode: "download" });
+    expect(URL.createObjectURL).toHaveBeenCalled();
   });
 
   it("keeps the password gate closed until the correct password is supplied", async () => {

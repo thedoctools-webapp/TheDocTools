@@ -2,6 +2,7 @@
 // supabase.storage directly, so quotas, versioning, and audit events stay consistent.
 import { supabase } from "@/integrations/supabase/client";
 import { sha256Hex } from "./checksum";
+import { fetchDownloadObjectUrl } from "./download";
 import { withTiming } from "./telemetry";
 import type {
   CreateShareOptions,
@@ -95,8 +96,9 @@ export async function uploadNewVersion(
 
 export async function getDownloadUrl(assetId: string): Promise<string> {
   return withTiming("download", async () => {
-    const res = await invoke<{ download_url: string }>("file-download", { asset_id: assetId });
-    return res.download_url;
+    const { data: { session }, error } = await supabase.auth.getSession();
+    if (error || !session?.access_token) throw new Error("not_authenticated");
+    return fetchDownloadObjectUrl("file-download", { asset_id: assetId }, session.access_token);
   }, { asset_id: assetId });
 }
 

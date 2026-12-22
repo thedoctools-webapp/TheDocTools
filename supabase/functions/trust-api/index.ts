@@ -6,6 +6,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { rateLimit, ipFromRequest } from "../_shared/rate-limit.ts";
 import { activeRoles } from "../_shared/active-roles.ts";
+import { privateDownloadResponse } from "../_shared/private-download.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -186,10 +187,15 @@ Deno.serve(async (req) => {
       }
       if (!exp.storage_path) return json({ error: "not_ready" }, 409);
       const { data: signed, error } = await admin.storage
-        .from("dsr-exports").createSignedUrl(exp.storage_path, 300);
+        .from("dsr-exports").createSignedUrl(exp.storage_path, 15);
       if (error) return json({ error: error.message }, 500);
       await audit("compliance.dsr.export.download", "dsr_export", id, { by: uid });
-      return json({ url: signed?.signedUrl, expires_in: 300 });
+      return privateDownloadResponse({
+        signedUrl: signed.signedUrl,
+        filename: exp.storage_path.split("/").pop() || "privacy-export",
+        mimeType: "application/octet-stream",
+        corsHeaders,
+      });
     }
 
     // ---------------- Legal holds (admin) ----------------

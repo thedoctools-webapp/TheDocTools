@@ -1,22 +1,17 @@
-// file-share-download: public endpoint. Validates a share token and returns
-// a short-lived signed download URL. Supports optional password, expiry, and
-// max_downloads. Does NOT require JWT (verify_jwt = false).
+// file-share-download: public endpoint. Validates a share token and streams
+// the file directly. Supports optional password, expiry, and max_downloads.
+// Does NOT require JWT (verify_jwt = false).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
 import { readJsonCapped } from "../_shared/body-limit.ts";
 import { enforceVisitorLimit, rateLimit, tooManyRequests } from "../_shared/rate-limit.ts";
 import { SHARE_PASSWORD_LIMIT } from "../_shared/rate-limit-policy.ts";
+import { privateDownloadResponse } from "../_shared/private-download.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-// A link keeps working until it runs out, even if the share is withdrawn meanwhile.
-// The share page asks for it at the moment of the click, so it only needs to
-// live long enough to start the download.
 const LINK_SECONDS = 15;
-// Pages published before this change ask for the link when they open and show
-// it as a button, so a request without a mode keeps the earlier 60 seconds.
-const LEGACY_LINK_SECONDS = 60;
 
 async function sha256(input: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
@@ -39,10 +34,8 @@ Deno.serve(async (req) => {
     if (limited) return limited;
     const token = (body.token as string | undefined) ?? url.searchParams.get("token") ?? "";
     const password = (body.password as string | undefined) ?? url.searchParams.get("password") ?? "";
-    // "info" shows the file's name and size without creating a link or using up a download.
     const mode = (body.mode as string | undefined) ?? url.searchParams.get("mode");
     const infoOnly = mode === "info";
-    const linkSeconds = mode === "download" ? LINK_SECONDS : LEGACY_LINK_SECONDS;
     if (typeof token !== "string" || typeof password !== "string" || token.length > 200 || password.length > 200) {
       return json({ error: "invalid request" }, 400);
     }
@@ -64,8 +57,6 @@ Deno.serve(async (req) => {
     }
     if (share.password_hash) {
       if (!password) return json({ error: "password required", password_required: true }, 401);
-      // Guesses are counted per shared file, not per sender, so spreading them
-      // over many addresses does not buy more tries.
       const mayGuess = await rateLimit(
         `share-password:${share.id}`, SHARE_PASSWORD_LIMIT.limit, SHARE_PASSWORD_LIMIT.windowSeconds,
       );
@@ -80,7 +71,6 @@ Deno.serve(async (req) => {
       .eq("id", share.file_id)
       .maybeSingle();
     if (!asset || asset.status === "deleted") return json({ error: "not found" }, 404);
-    // Never sign a path outside the file owner's own folder.
     if (typeof asset.owner_id !== "string" || !isSafeOwnedStorageObject(asset, asset.owner_id)) {
       return json({ error: "not found" }, 404);
     }
@@ -93,9 +83,21 @@ Deno.serve(async (req) => {
       return json({ ready: true, filename, size_bytes: asset.size_bytes, mime_type: asset.mime_type });
     }
 
-    // The download is counted first, and only if the share is still live and
-    // still at the count just read: two requests at once cannot both take the
-    // last allowed download, and a share withdrawn a moment ago gets no link.
+    // The signed storage address is used only inside this handler. A visitor
+    // receives bytes, never a link that can be saved and reused after revocation.
+    const { data: signed, error: signErr } = await admin.storage
+      .from(asset.bucket)
+      .createSignedUrl(asset.storage_path, LINK_SECONDS, { download: filename });
+    if (signErr) throw signErr;
+    const download = await privateDownloadResponse({
+      signedUrl: signed.signedUrl,
+      filename,
+      mimeType: asset.mime_type,
+      corsHeaders,
+    });
+
+    // Count only while the share is still live and at the count just read. Two
+    // requests cannot both take the last download, and a revoked share fails.
     const { data: counted, error: countErr } = await admin
       .from("file_shares")
       .update({ download_count: share.download_count + 1 })
@@ -104,12 +106,10 @@ Deno.serve(async (req) => {
       .is("revoked_at", null)
       .select("id");
     if (countErr) throw countErr;
-    if (!counted || counted.length === 0) return json({ error: "try again" }, 409);
-
-    const { data: signed, error: signErr } = await admin.storage
-      .from(asset.bucket)
-      .createSignedUrl(asset.storage_path, linkSeconds, { download: filename });
-    if (signErr) throw signErr;
+    if (!counted || counted.length === 0) {
+      await download.body?.cancel();
+      return json({ error: "try again" }, 409);
+    }
 
     await admin.from("file_events").insert({
       file_id: share.file_id,
@@ -118,13 +118,7 @@ Deno.serve(async (req) => {
       payload: { share_id: share.id },
     });
 
-    return json({
-      download_url: signed.signedUrl,
-      expires_in: linkSeconds,
-      filename,
-      size_bytes: asset.size_bytes,
-      mime_type: asset.mime_type,
-    });
+    return download;
   } catch (err) {
     console.error("file-share-download error", err);
     return json({ error: (err as Error).message }, 500);

@@ -158,10 +158,8 @@ export function useImportBuiltInTools() {
 }
 
 /**
- * Uploads a screenshot for a tool into the private `tool-screenshots` bucket
- * and returns a long-lived signed URL to store on the tool row. The bucket is
- * private (public buckets are blocked by workspace policy), but a read policy
- * lets visitors load the signed URL.
+ * Stores only the private object path. A short-lived URL is issued when a
+ * published screenshot is rendered, so removing the tool stops future reads.
  */
 export async function uploadToolScreenshot(slug: string, file: File): Promise<string> {
   const ext = (file.name.split(".").pop() || "png").toLowerCase();
@@ -170,10 +168,5 @@ export async function uploadToolScreenshot(slug: string, file: File): Promise<st
     .from("tool-screenshots")
     .upload(path, file, { upsert: true, contentType: file.type || undefined });
   if (error) throw error;
-  const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
-  const { data, error: signError } = await supabase.storage
-    .from("tool-screenshots")
-    .createSignedUrl(path, TEN_YEARS);
-  if (signError) throw signError;
-  return data.signedUrl;
+  return path;
 }

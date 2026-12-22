@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { dsr as dsrSvc, evidence, legal_holds, trust } from "@/lib/compliance";
+import { fetchDownloadObjectUrl } from "@/lib/files/download";
 
 type DsrKind = "access" | "erasure" | "rectification" | "portability";
 
@@ -56,7 +57,11 @@ export function useDsr() {
   );
 
   const downloadExport = useCallback(
-    (id: string) => callTrust<{ url: string; expires_in: number }>(`export/${id}`),
+    async (id: string) => {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error || !session?.access_token) throw new Error("not_authenticated");
+      return fetchDownloadObjectUrl(`trust-api/export/${id}`, undefined, session.access_token, "GET");
+    },
     [],
   );
 
