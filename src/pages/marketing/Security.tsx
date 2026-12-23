@@ -1,4 +1,5 @@
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 import { Card, CardContent } from "@/components/ui/card";
 import { Lock, ShieldCheck, ServerOff, FileCheck } from "lucide-react";
 
@@ -12,10 +13,8 @@ const pillars = [
 export default function Security() {
   return (
     <MarketingPage
-      title="Security | DocTools"
-      description="How DocTools secures the web app and protects your files."
+      {...infoPageProps("/security")}
       eyebrow="Trust"
-      heading="Security at DocTools"
       subheading="The most secure file is one you never upload. Here is how we protect everything else."
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

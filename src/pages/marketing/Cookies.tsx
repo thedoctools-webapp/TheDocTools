@@ -1,12 +1,11 @@
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 
 export default function Cookies() {
   return (
     <MarketingPage
-      title="Cookie Policy | DocTools"
-      description="How DocTools uses cookies and similar technologies."
+      {...infoPageProps("/cookies")}
       eyebrow="Legal"
-      heading="Cookie policy"
       subheading="Last updated: June 1, 2026"
     >
       <article className="prose prose-neutral max-w-none dark:prose-invert">

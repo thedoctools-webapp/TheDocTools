@@ -4,6 +4,7 @@ import { FileText, Mail, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { INFO_PAGES } from "@/seo/infoPages";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -16,8 +17,8 @@ export default function Dpa() {
   return (
     <div className="bg-background min-h-dvh">
       <SEOHead
-        title="Data Processing Addendum (DPA) | DocTools"
-        description="Request the DocTools Data Processing Addendum for GDPR and UK GDPR compliance. Standard Contractual Clauses included; enterprise plans support execution and subprocessor notifications."
+        title={INFO_PAGES["/dpa"].title}
+        description={INFO_PAGES["/dpa"].description}
         canonical="https://thedoctools.lovable.app/dpa"
       />
       <Header />
@@ -27,7 +28,7 @@ export default function Dpa() {
             <FileText className="size-5" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold">Data Processing Addendum</h1>
+            <h1 className="text-3xl font-bold">{INFO_PAGES["/dpa"].h1}</h1>
             <p className="text-muted-foreground text-sm">
               For customers who need a signed DPA to satisfy GDPR, UK GDPR, or internal procurement.
             </p>

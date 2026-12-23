@@ -1,4 +1,5 @@
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -35,10 +36,8 @@ const lanes = [
 export default function Roadmap() {
   return (
     <MarketingPage
-      title="Roadmap | DocTools"
-      description="See what we are building next at DocTools. Public roadmap with now, next and later lanes."
+      {...infoPageProps("/roadmap")}
       eyebrow="Public roadmap"
-      heading="What we are building."
       subheading="A transparent look at where DocTools is going. Have a request? Open an issue or email us."
     >
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

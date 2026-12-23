@@ -1,4 +1,5 @@
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,10 +24,8 @@ const perks = [
 export default function Careers() {
   return (
     <MarketingPage
-      title="Careers | DocTools"
-      description="Help us build the world's most trusted browser-based toolkit. Open roles at DocTools."
+      {...infoPageProps("/careers")}
       eyebrow="Careers"
-      heading="Build the open web with us"
       subheading="We are a small remote team obsessed with privacy, performance and great craftsmanship."
     >
       <h2 className="font-display text-2xl font-semibold">Open roles</h2>

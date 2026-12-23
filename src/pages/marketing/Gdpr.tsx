@@ -1,12 +1,11 @@
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 
 export default function Gdpr() {
   return (
     <MarketingPage
-      title="GDPR | DocTools"
-      description="DocTools is GDPR-compliant by design. Learn how we handle EU and UK personal data."
+      {...infoPageProps("/gdpr")}
       eyebrow="Legal"
-      heading="GDPR compliance"
       subheading="DocTools is built so that your files stay on your device. That makes GDPR straightforward."
     >
       <article className="prose prose-neutral max-w-none dark:prose-invert">

@@ -1,4 +1,5 @@
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
@@ -23,10 +24,8 @@ const quick = [
 export default function Help() {
   return (
     <MarketingPage
-      title="Help Center | DocTools"
-      description="Answers to common DocTools questions, support resources and contact channels."
+      {...infoPageProps("/help")}
       eyebrow="Help center"
-      heading="How can we help?"
       subheading="Browse common questions or reach the team directly."
     >
       <div className="mb-12 grid grid-cols-1 gap-4 md:grid-cols-3">

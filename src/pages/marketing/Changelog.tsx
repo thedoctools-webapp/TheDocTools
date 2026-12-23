@@ -2,6 +2,7 @@
 // so the marketing page never shows an empty state during rollout.
 import { useMemo } from "react";
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePublishedChangelog, type ChangelogEntry } from "@/hooks/useChangelog";
@@ -75,10 +76,8 @@ export default function Changelog() {
 
   return (
     <MarketingPage
-      title="Changelog | DocTools"
-      description="New tools, improvements and fixes shipped to DocTools. Stay up to date with the latest releases."
+      {...infoPageProps("/changelog")}
       eyebrow="What's new"
-      heading="Changelog"
       subheading="Every meaningful change to DocTools, in one place."
     >
       <div className="space-y-10">

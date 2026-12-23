@@ -1,13 +1,12 @@
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 import { outsideServicesSentence } from "@/tools/registry";
 
 export default function Privacy() {
   return (
     <MarketingPage
-      title="Privacy Policy | DocTools"
-      description="How DocTools handles your data. Spoiler: your files never leave your device."
+      {...infoPageProps("/privacy")}
       eyebrow="Legal"
-      heading="Privacy policy"
       subheading="Last updated: June 1, 2026"
     >
       <article className="prose prose-neutral max-w-none dark:prose-invert">

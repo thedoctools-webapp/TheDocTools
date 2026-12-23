@@ -40,7 +40,6 @@ const marketing: Entry[] = [
   { path: "/", changefreq: "daily", priority: "1.0" },
   { path: "/tools", changefreq: "weekly", priority: "0.9" },
   { path: "/workflows", changefreq: "weekly", priority: "0.8" },
-  { path: "/workspace", changefreq: "weekly", priority: "0.7" },
   { path: "/docs", changefreq: "weekly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.7" },
   ...["reduce-pdf-file-size", "merge-pdf-files-guide", "pdf-to-word-guide", "ocr-explained", "compress-images-for-web"]

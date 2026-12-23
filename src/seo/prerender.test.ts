@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { allTools } from "@/lib/toolCategories";
-import { getToolPageSEO } from "@/lib/seoConfig";
+import { getPageSEO, getToolPageSEO, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seoConfig";
 import { RETIRED_TOOL_PATHS } from "@/lib/retiredRoutes";
 import { getToolContent } from "./toolContent";
 import { toolHead } from "./toolHead";
@@ -17,6 +17,20 @@ describe("fallback page", () => {
   it("does not claim to be the homepage", () => {
     expect(shell).not.toMatch(/rel="canonical"/);
     expect(shell).not.toMatch(/property="og:url"/);
+  });
+});
+
+describe("home page and pages with no text of their own", () => {
+  it("show the same title and description the fallback page serves", () => {
+    const esc = (v: string) => v.replace(/&/g, "&amp;");
+    expect(shell).toContain(`<title>${esc(HOME_TITLE)}</title>`);
+    expect(shell).toContain(`<meta name="description" content="${HOME_DESCRIPTION}">`);
+    expect(getPageSEO("/")).toEqual({ title: HOME_TITLE, description: HOME_DESCRIPTION });
+    expect(getPageSEO("/no-entry-for-this")).toEqual({ title: HOME_TITLE, description: HOME_DESCRIPTION });
+  });
+
+  it("do not list a page that is marked not for indexing", () => {
+    expect(readFileSync("scripts/generate-sitemap.ts", "utf8")).not.toContain('path: "/workspace"');
   });
 });
 

@@ -9,8 +9,13 @@ interface SEOMeta {
   description: string;
 }
 
+/** Same wording as index.html, which is what a reader sees before the page loads. */
+export const HOME_TITLE = "DocTools | Free Online PDF, Image & Developer Tools";
+export const HOME_DESCRIPTION =
+  "Free online tools for everyday PDF, image, document, data and developer tasks. Choose a tool and create your result in your browser.";
+
 export const seoConfig: Record<string, SEOMeta> = {
-  "/": { title: "DocTools – Free Online PDF & Image Tools", description: "Free online tools for everyday PDF, image, document, data, and developer tasks. Choose a tool and create your result in your browser." },
+  "/": { title: HOME_TITLE, description: HOME_DESCRIPTION },
   "/merge-pdf": { title: "Merge PDF – Combine PDF Files Online Free", description: "Merge multiple PDF files into one document. Fast, free, and no registration required." },
   "/split-pdf": { title: "Split PDF – Extract Pages from PDF Online", description: "Split a PDF file into separate pages or extract specific pages. Free online tool." },
   "/compress-pdf": { title: "Compress PDF – Reduce PDF File Size Online", description: "Compress PDF pages as JPEG images in your browser. Text and forms are flattened; larger outputs keep the original file." },
@@ -257,10 +262,7 @@ export const seoConfig: Record<string, SEOMeta> = {
 };
 
 export const getPageSEO = (path: string): SEOMeta => {
-  return seoConfig[path] || {
-    title: "DocTools | Free Online PDF, Image & Developer Tools",
-    description: "Edit, convert, compress, merge, and split PDFs, images and documents online for free. Fast, secure, and easy to use.",
-  };
+  return seoConfig[path] || { title: HOME_TITLE, description: HOME_DESCRIPTION };
 };
 
 /** Use the visible tool name and task description when no curated route entry exists. */

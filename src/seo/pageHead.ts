@@ -11,6 +11,7 @@ import { CATEGORIES, type Category, type Subcategory } from "./registry/categori
 import { TOOLS } from "./registry/tools";
 import { WORKFLOWS, type Workflow } from "./registry/workflows";
 import { url } from "./urls";
+import { INFO_PAGES } from "./infoPages";
 
 export interface PageHead {
   path: string;
@@ -133,6 +134,11 @@ export function listedPages(): ListedPage[] {
 
   const blog = getPageSEO("/blog");
   pages.push({ path: "/blog", title: blog.title, description: blog.description, h1: "Blog", links: [] });
+
+  const docs = getPageSEO("/docs");
+  pages.push({ path: "/docs", title: docs.title, description: docs.description, h1: "Documentation", links: [] });
+
+  for (const [path, head] of Object.entries(INFO_PAGES)) pages.push({ path, ...head, links: [] });
 
   return pages;
 }

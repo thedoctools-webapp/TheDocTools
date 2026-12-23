@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import SEOHead from "@/components/SEOHead";
+import { INFO_PAGES } from "@/seo/infoPages";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,10 +27,10 @@ export default function EmbedDocs() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-12">
       <SEOHead
-        title="Embed DocTools | Widget Documentation"
-        description="Drop any DocTools utility into your own site with a single script tag. Configure the tool, theme, and height."
+        title={INFO_PAGES["/embed"].title}
+        description={INFO_PAGES["/embed"].description}
       />
-      <h1 className="mb-2 text-3xl font-bold">Embed Widget</h1>
+      <h1 className="mb-2 text-3xl font-bold">{INFO_PAGES["/embed"].h1}</h1>
       <p className="text-muted-foreground mb-8">
         Add any DocTools utility to your website with a single script tag. Files stay in the visitor's browser.
       </p>

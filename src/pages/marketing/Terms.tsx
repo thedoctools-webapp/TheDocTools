@@ -1,12 +1,11 @@
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 
 export default function Terms() {
   return (
     <MarketingPage
-      title="Terms of Service | DocTools"
-      description="The terms governing your use of DocTools."
+      {...infoPageProps("/terms")}
       eyebrow="Legal"
-      heading="Terms of service"
       subheading="Last updated: June 1, 2026"
     >
       <article className="prose prose-neutral max-w-none dark:prose-invert">

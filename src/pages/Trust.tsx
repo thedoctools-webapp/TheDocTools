@@ -12,6 +12,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { INFO_PAGES } from "@/seo/infoPages";
 import { Button } from "@/components/ui/button";
 import { SITE_ORIGIN } from "@/lib/seoConfig";
 
@@ -82,8 +83,8 @@ const Trust = () => {
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead
-        title="Trust & Security | DocTools"
-        description="How DocTools handles your files and data: local-first processing, minimal account data, and transparent subprocessors."
+        title={INFO_PAGES["/trust"].title}
+        description={INFO_PAGES["/trust"].description}
         canonical={`${SITE_ORIGIN}/trust`}
       />
       <Header />
@@ -101,7 +102,7 @@ const Trust = () => {
               Local-first by design
             </p>
             <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-              Trust & Security
+              {INFO_PAGES["/trust"].h1}
             </h1>
             <p className="mt-3 text-lg text-muted-foreground">
               This page explains how DocTools handles your files and data. It is maintained by the DocTools team and reflects the product as it is today. Not an independent certification.

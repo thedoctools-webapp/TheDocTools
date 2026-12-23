@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 
 interface ThirdPartyPackage {
   name: string;
@@ -24,10 +25,8 @@ export default function Licences() {
 
   return (
     <MarketingPage
-      title="Open-source Licences | DocTools"
-      description="The open-source libraries DocTools ships, with each version, licence, licence text and source link."
+      {...infoPageProps("/licences")}
       eyebrow="Legal"
-      heading="Open-source licences"
       subheading="DocTools is built on the open-source libraries listed below."
     >
       <article className="prose prose-neutral max-w-none dark:prose-invert">

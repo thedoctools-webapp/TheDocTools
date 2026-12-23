@@ -1,5 +1,6 @@
 import { useState } from "react";
 import MarketingPage from "@/components/marketing/MarketingPage";
+import { infoPageProps } from "@/seo/infoPages";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -29,10 +30,8 @@ export default function Contact() {
 
   return (
     <MarketingPage
-      title="Contact | DocTools"
-      description="Get in touch with the DocTools team. Support, partnerships, press and feedback."
+      {...infoPageProps("/contact")}
       eyebrow="Contact"
-      heading="We would love to hear from you."
       subheading="Questions, ideas, bug reports or partnership requests | pick a channel below or send us a message."
     >
       <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
