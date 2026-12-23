@@ -61,4 +61,54 @@ describe("event tracking SDK", () => {
     await mod.flush();
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("discards queued events when consent is withdrawn before an authenticated flush", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const mod = await import("@/lib/tracking");
+    mod.setTrackingAuth("test-token");
+    try {
+      mod.track(mod.TRACK_EVENTS.tool_opened, { tool_slug: "merge-pdf" });
+      localStorage.setItem("dt_telemetry_consent", "denied");
+      await mod.flush();
+      expect(fetchMock).not.toHaveBeenCalled();
+      localStorage.setItem("dt_telemetry_consent", "granted");
+      await mod.flush();
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally {
+      mod.setTrackingAuth(null);
+    }
+  });
+
+  it("does not beacon queued guest events after consent is withdrawn", async () => {
+    const beaconMock = vi.fn().mockReturnValue(true);
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const original = Object.getOwnPropertyDescriptor(navigator, "sendBeacon");
+    Object.defineProperty(navigator, "sendBeacon", { configurable: true, value: beaconMock });
+    try {
+      const mod = await import("@/lib/tracking");
+      mod.setTrackingAuth(null);
+      mod.track(mod.TRACK_EVENTS.tool_run_started, { tool_slug: "merge-pdf" });
+      localStorage.removeItem("dt_telemetry_consent");
+      await mod.flush();
+      expect(beaconMock).not.toHaveBeenCalled();
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally {
+      if (original) Object.defineProperty(navigator, "sendBeacon", original);
+      else delete (navigator as unknown as Record<string, unknown>).sendBeacon;
+    }
+  });
+
+  it("isolates analytics network failure from tool callers", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    const mod = await import("@/lib/tracking");
+    mod.setTrackingAuth("test-token");
+    try {
+      mod.track(mod.TRACK_EVENTS.tool_run_succeeded, { tool_slug: "merge-pdf" });
+      await expect(mod.flush()).resolves.toBeUndefined();
+    } finally {
+      mod.setTrackingAuth(null);
+    }
+  });
 });

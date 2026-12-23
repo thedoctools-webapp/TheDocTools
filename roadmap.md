@@ -359,3 +359,13 @@
 - [x] Shared-system regression and audited page accessibility fixes completed; results and limits in `docs/audits/phase2-design-verification-2026-12-23.md`.
 - [ ] Full per-tool output, physical-device and every-page/custom-dialog visual audit remain outside the completed sample; publication waits for explicit owner approval.
 - [ ] Typography choice waits on the owner; retain existing Work Sans and JetBrains Mono in the meantime.
+
+## Phase 3 | backend foundation (23 December 2026)
+- [x] Read the Phase 3 brief; inspect existing live schemas, relationships, RLS, role helpers, private buckets, catalogue, tracking registry and 23 schedules.
+- [x] Document reuse architecture, permission matrix, verified gaps, indexing/retention strategy and migration/rollback gates in `docs/architecture/phase3-backend-foundation.md`.
+- [x] Harden queued analytics consent withdrawal in all three existing transports and validate saved interface preferences, with focused regression tests.
+- [x] Verify guest tool processing/download with Cloud unavailable and guest admin refusal in both themes; 1,702 regression tests pass.
+- [ ] Fresh deep security scan result awaits the running scan; do not mark the screenshot warning fixed without permitted/refused object evidence.
+- [ ] Profile scope, newest backup timestamp and administrative MFA decision await owner answers; hold migrations, authentication changes and other-account access changes.
+- [ ] Migrations and account preference synchronization await confirmed backup and isolated policy/rollback verification.
+- [ ] Remaining account/recovery/export/admin aggregate and instrumentation work waits on the safety gates above; no deployment or schedule/retention change authorized.

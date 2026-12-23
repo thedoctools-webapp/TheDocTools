@@ -10,18 +10,12 @@
 // `data-accent`, `data-density`, `data-motion` so CSS in index.css can
 // respond without every component subscribing.
 import * as React from "react";
-
-export type AccentKey = "blue" | "violet" | "emerald" | "rose" | "amber";
-export type DensityKey = "comfortable" | "cozy" | "compact";
-export type MotionKey = "system" | "reduced";
-
-export interface Preferences {
-  accent: AccentKey;
-  density: DensityKey;
-  motion: MotionKey;
-}
-
-const DEFAULTS: Preferences = { accent: "blue", density: "comfortable", motion: "system" };
+import {
+  DEFAULT_INTERFACE_PREFERENCES as DEFAULTS,
+  parseInterfacePreferences,
+  type Preferences, type AccentKey, type DensityKey, type MotionKey,
+} from "@/lib/interfacePreferences";
+export type { Preferences, AccentKey, DensityKey, MotionKey } from "@/lib/interfacePreferences";
 const STORAGE_KEY = "doctools:prefs";
 
 interface PrefsContextValue extends Preferences {
@@ -38,7 +32,7 @@ function read(): Preferences {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULTS;
-    return { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Preferences>) };
+    return parseInterfacePreferences(JSON.parse(raw));
   } catch {
     return DEFAULTS;
   }

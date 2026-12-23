@@ -29,6 +29,8 @@ function getSessionId(): string {
 }
 
 async function flush() {
+  if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+  if (!isTelemetryAllowed()) { queue = []; return; }
   if (queue.length === 0) return;
   const batch = queue;
   queue = [];
@@ -37,6 +39,7 @@ async function flush() {
   const body = JSON.stringify({ events: batch });
   try {
     const token = (await supabase.auth.getSession()).data.session?.access_token;
+    if (!isTelemetryAllowed()) return;
     const headers: Record<string, string> = {
       "content-type": "application/json",
       apikey: APIKEY,

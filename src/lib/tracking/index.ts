@@ -136,6 +136,9 @@ function enqueue(name: string, properties: Record<string, unknown>) {
 /** Flush the queue. Safe to call repeatedly. */
 export async function flush(): Promise<void> {
   if (timer) { clearTimeout(timer); timer = null; }
+  // Consent may have been withdrawn after enqueueing. Discard the pending
+  // batch rather than sending it now or replaying it on a later opt-in.
+  if (!isTelemetryAllowed()) { queue = []; return; }
   if (queue.length === 0) return;
   const batch = queue;
   queue = [];
