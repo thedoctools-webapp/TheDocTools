@@ -119,7 +119,7 @@ export function AutoBreadcrumbs({ className, overrides, jsonLd = false }: AutoBr
       >
         <Link
           to="/"
-          className="flex items-center gap-1 rounded-sm px-1 py-0.5 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-h-6 min-w-6 items-center gap-1 rounded-sm px-1 py-0.5 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Home className="h-3 w-3" aria-hidden="true" /> <span className="sr-only sm:not-sr-only">Home</span>
         </Link>
@@ -135,7 +135,7 @@ export function AutoBreadcrumbs({ className, overrides, jsonLd = false }: AutoBr
               ) : (
                 <Link
                   to={c.href}
-                  className="rounded-sm px-1 py-0.5 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-6 items-center rounded-sm px-1 py-0.5 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {c.label}
                 </Link>

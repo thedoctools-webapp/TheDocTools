@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Separator } from "@/components/ui/separator";
@@ -43,15 +43,13 @@ const Login = () => {
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <Header />
-      <main className="flex-1 flex items-center justify-center py-12 px-4">
+      <main id="main" className="flex-1 flex items-center justify-center py-12 px-4">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md"
         >
           <Card>
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-bold">Welcome back</CardTitle>
+              <h1 className="text-2xl font-bold">Welcome back</h1>
               <CardDescription>Sign in to your account to continue</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -136,7 +134,7 @@ const Login = () => {
 
               <p className="text-center text-sm text-muted-foreground">
                 Don't have an account?{" "}
-                <Link to="/register" className="text-primary hover:underline">
+                <Link to="/register" className="text-primary underline underline-offset-4 hover:no-underline">
                   Sign up
                 </Link>
               </p>

@@ -194,14 +194,11 @@ const ToolGrid = ({
         {/* Tool grid */}
         <div id="tool-results" className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           <AnimatePresence mode="popLayout">
-            {filteredTools.slice(0, visibleCount).map((tool, index) => (
+            {filteredTools.slice(0, visibleCount).map((tool) => (
               <motion.div
                 key={tool.href}
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.2, delay: Math.min(index, 20) * 0.01 }}
+                initial={false}
               >
                 <ToolCard {...tool} delay={0} />
               </motion.div>

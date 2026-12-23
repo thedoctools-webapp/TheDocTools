@@ -121,12 +121,12 @@
     --radius-sm: 0.5rem;
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
-    --radius-xl: 1.5rem;
-    --radius-2xl: 2rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
     --radius-full: 9999px;
 
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(221 83% 53%));
-    --gradient-hero: radial-gradient(1400px 460px at 50% -20%, hsl(217 91% 60% / 0.10), transparent 65%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-hover)));
+    --gradient-hero: radial-gradient(1400px 460px at 50% -20%, hsl(var(--primary) / 0.06), transparent 65%);
     --gradient-surface: linear-gradient(180deg, hsl(var(--surface)), hsl(var(--elevated)));
 
     /* Motion ladder */
@@ -171,7 +171,7 @@
     /* Fluid display headings */
     --text-display-sm: clamp(1.75rem, 1.4rem + 1.8vw, 2.5rem);
     --text-display-md: clamp(2.25rem, 1.7rem + 2.6vw, 3.5rem);
-    --text-display-lg: clamp(3rem, 2rem + 4vw, 5rem);
+    --text-display-lg: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
 
     /* Line-height ladder */
     --leading-tight: 1.15;
@@ -270,7 +270,7 @@
     --shadow-2xl: 0 40px 100px -20px hsl(0 0% 0% / 0.80), 0 16px 32px -10px hsl(0 0% 0% / 0.55);
     --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.30), 0 10px 36px -6px hsl(var(--primary) / 0.40);
     --shadow-inner: inset 0 1px 2px 0 hsl(0 0% 0% / 0.40);
-    --gradient-hero: radial-gradient(1400px 460px at 50% -20%, hsl(217 91% 60% / 0.14), transparent 65%);
+    --gradient-hero: radial-gradient(1400px 460px at 50% -20%, hsl(var(--primary) / 0.08), transparent 65%);
 
     /* Dark-theme status overrides | tuned for legibility on dark surfaces. */
     --success: 152 55% 55%;
@@ -525,7 +525,7 @@
   --secondary-foreground: 220 26% 14%;
   --muted: 214 18% 94%;
   --muted-foreground: 218 17% 40%;
-  --muted-foreground-2: 218 15% 52%;
+  --muted-foreground-2: 218 17% 40%;
   --accent: 214 18% 94%;
   --accent-foreground: 220 26% 14%;
   --border: 218 15% 84%;
@@ -576,10 +576,10 @@
 }
 
 .steel-bay {
-  border-radius: 2rem;
-  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius-xl);
+  border: 1px solid hsl(var(--border));
   background-color: hsl(var(--card));
-  box-shadow: var(--shadow-steel);
+  box-shadow: var(--shadow-xs);
   transition:
     border-color var(--duration-base) var(--ease-out-expo),
     transform var(--duration-base) var(--ease-out-expo),
@@ -593,8 +593,8 @@
 
 .steel-bay-interactive:hover {
   border-color: hsl(var(--ring) / 0.7);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-steel-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 .steel-chip {
@@ -646,4 +646,39 @@
 .tool-page-workbay svg[width] {
   max-width: 100%;
   height: auto;
+}
+
+/* Shared layout foundation. Existing Tailwind spacing remains compatible. */
+@layer base {
+  :root {
+    --container-page: 80rem;
+    --container-workspace: 64rem;
+    --container-reading: 48rem;
+    --page-gutter: clamp(1rem, 3vw, 2rem);
+    --section-space: clamp(2.5rem, 5vw, 4rem);
+    --overlay: 220 26% 14%;
+  }
+}
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+    min-width: 0;
+  }
+  .content-section { padding-block: var(--section-space); }
+  .tool-card {
+    display: flex;
+    height: 100%;
+    min-height: 11rem;
+    flex-direction: column;
+    gap: var(--space-4);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius-lg);
+    background: hsl(var(--card));
+    padding: var(--space-5);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+  .tool-card:hover { border-color: hsl(var(--ring)); background: hsl(var(--accent) / 0.35); }
 }

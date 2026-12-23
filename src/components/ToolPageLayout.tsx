@@ -52,7 +52,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
       <SEOHead title={head.title} description={head.description} canonical={head.canonical} jsonLd={head.jsonLd} />
       <Header />
       <main id="main" className="flex-1">
-        <div className="container min-w-0 max-w-5xl py-10">
+        <div className="container min-w-0 max-w-5xl py-6 sm:py-10">
           {/* Wave E: route-derived breadcrumbs (replaces hand-rolled trail). */}
           <AutoBreadcrumbs className="mb-6" />
 
@@ -70,9 +70,9 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
               className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border/60"
               style={{ background: `hsl(var(${cssVar}) / 0.12)` }}
             >
-              <Icon className="h-7 w-7" strokeWidth={1.8} style={{ color: `hsl(var(${cssVar}))` }} />
+              <Icon aria-hidden="true" className="h-7 w-7" strokeWidth={1.8} style={{ color: `hsl(var(${cssVar}))` }} />
             </div>
-            <div>
+            <div className="min-w-0">
               <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">{title}</h1>
               <p className="mt-1 text-muted-foreground">{description}</p>
               <p className="mt-2 text-xs uppercase tracking-wider text-muted-foreground">
@@ -82,7 +82,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
           </div>
 
           {/* Work area: the dominant element on every tool page */}
-          <div className="steel-bay tool-page-workbay min-w-0 overflow-x-clip p-5 sm:p-8">
+          <div className="steel-bay tool-page-workbay min-w-0 overflow-x-clip p-4 sm:p-8">
             <ToolModeSwitch />
             {children}
           </div>

@@ -21,10 +21,6 @@ const WhyDocTools = () => (
         {items.map((it, i) => (
           <motion.div
             key={it.title}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.04 }}
             className="rounded-2xl border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-md"
           >
             <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">

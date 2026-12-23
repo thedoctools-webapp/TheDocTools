@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, useEffect } from "react";
+import { useCallback, useRef, useState, useEffect, useId } from "react";
 import { Upload, FileText, Image, AlertCircle, Clipboard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,6 +29,7 @@ const FileUploadZone = ({
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const hintId = useId();
 
   const acceptTokens = accept
     .split(",")
@@ -152,7 +153,7 @@ const FileUploadZone = ({
         role="button"
         tabIndex={0}
         aria-label={label}
-        aria-describedby="file-upload-hint"
+        aria-describedby={hintId}
         onDragOver={(e) => {
           e.preventDefault();
           setIsDragging(true);
@@ -169,7 +170,7 @@ const FileUploadZone = ({
         whileHover={{ scale: 1.005 }}
         whileTap={{ scale: 0.995 }}
         className={cn(
-          "group relative flex cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-12 md:p-16 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          "group relative flex cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-4 py-8 sm:p-12 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           isDragging
             ? "border-primary bg-primary/5 scale-[1.01]"
             : "border-border hover:border-primary/50 hover:bg-muted/30"
@@ -204,7 +205,7 @@ const FileUploadZone = ({
 
         <div className="text-center">
           <p className="text-lg font-semibold text-foreground">{label}</p>
-          <p id="file-upload-hint" className="mt-1 text-sm text-muted-foreground">
+          <p id={hintId} className="mt-1 text-sm text-muted-foreground">
             {sublabel ??
               (multiple
                 ? `Up to ${maxFiles} files · Max ${maxSizeMB} MB each`
@@ -223,7 +224,8 @@ const FileUploadZone = ({
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            className="flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+            role="alert"
+            className="flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive-text"
           >
             <AlertCircle className="h-4 w-4 shrink-0" />
             {error}

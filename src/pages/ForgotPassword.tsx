@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -32,15 +32,13 @@ const ForgotPassword = () => {
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <Header />
-      <main className="flex-1 flex items-center justify-center py-12 px-4">
+      <main id="main" className="flex-1 flex items-center justify-center py-12 px-4">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md"
         >
           <Card>
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-bold">Reset your password</CardTitle>
+              <h1 className="text-2xl font-bold">Reset your password</h1>
               <CardDescription>
                 {sent
                   ? "Check your email for a reset link"
@@ -77,7 +75,7 @@ const ForgotPassword = () => {
                     {loading ? "Sending..." : "Send Reset Link"}
                   </Button>
                   <p className="text-center text-sm text-muted-foreground">
-                    <Link to="/login" className="text-primary hover:underline">
+                    <Link to="/login" className="text-primary underline underline-offset-4 hover:no-underline">
                       <ArrowLeft className="inline mr-1 h-3 w-3" />
                       Back to login
                     </Link>

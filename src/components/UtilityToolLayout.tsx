@@ -22,8 +22,8 @@ const UtilityToolLayout = ({ title, description, icon: Icon, colorClass, childre
     <div className="flex min-h-dvh flex-col bg-background">
       <SEOHead title={head.title} description={head.description} canonical={head.canonical} jsonLd={head.jsonLd} />
       <Header />
-      <main className="flex-1">
-        <div className="container max-w-4xl py-10">
+      <main id="main" className="flex-1">
+        <div className="container min-w-0 max-w-4xl py-6 sm:py-10">
           <Link
             to="/"
             className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"

@@ -13,9 +13,9 @@ const cardVariants = cva(
     variants: {
       elevation: {
         surface: "shadow-xs",
-        raised: "shadow-sm",
-        floating: "shadow-md",
-        interactive: "shadow-xs hover:shadow-md hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
+        raised: "shadow-soft",
+        floating: "shadow-elevated",
+        interactive: "shadow-xs transition-[box-shadow,border-color] hover:shadow-soft hover:border-ring/50",
         flat: "shadow-none",
       },
     },
@@ -45,7 +45,7 @@ CardHeader.displayName = "CardHeader";
 
 const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
-    <h3 ref={ref} className={cn("text-2xl font-semibold leading-none tracking-tight", className)} {...props} />
+    <h3 ref={ref} className={cn("text-lg font-semibold leading-snug tracking-tight", className)} {...props} />
   ),
 );
 CardTitle.displayName = "CardTitle";

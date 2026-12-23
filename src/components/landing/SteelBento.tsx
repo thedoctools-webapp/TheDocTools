@@ -79,7 +79,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
   };
 
   return (
-    <section className="px-4 py-12 md:px-8 md:py-16">
+    <section aria-label="Find a tool" className="px-4 py-8 md:px-8 md:py-12">
       <div className="mx-auto grid w-full max-w-7xl auto-rows-min grid-cols-1 gap-6 md:grid-cols-12">
         {/* Hero bay */}
         <motion.div
@@ -93,16 +93,16 @@ const SteelBento = ({ onFilterChange }: Props) => {
           />
           <div className="relative z-10">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/50 bg-background/50 px-3 py-1">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
               <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                All systems private
+                Free online tools
               </span>
             </div>
-            <h1 className="font-display text-4xl font-bold leading-tight text-foreground md:text-6xl">
+            <h1 className="font-display text-display-lg font-bold text-foreground">
               {toolCount} <span className="text-primary">private</span> tools. One spot.
             </h1>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">
-              Browser-based utilities for PDFs, images and code. Files never leave your device.
+              Convert, edit and manage PDFs, images and code with browser-based tools. No payment required.
             </p>
           </div>
 
@@ -112,6 +112,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
               <input
                 type="text"
                 aria-label="Search tools"
+                aria-controls={open && results.length > 0 ? "home-tool-suggestions" : undefined}
                 placeholder="Search for PDF, image, dev tools..."
                 value={query}
                 onChange={(e) => {
@@ -121,7 +122,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
                 }}
                 onFocus={() => setOpen(true)}
                 onKeyDown={handleKeyDown}
-                className="w-full rounded-2xl border border-border/40 bg-background/60 py-4 pl-12 pr-24 text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring"
+                className="w-full rounded-2xl border border-border/40 bg-background/60 py-4 pl-12 pr-24 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               />
               <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center rounded-lg border border-border bg-card px-2 py-1 text-xs font-semibold text-muted-foreground sm:inline-flex">
                 Ctrl K
@@ -129,7 +130,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
             </div>
 
             {open && results.length > 0 && (
-              <div className="steel-bay steel-bay-inset absolute left-0 right-0 top-full z-50 mt-2 rounded-2xl p-2 text-left">
+              <div id="home-tool-suggestions" className="steel-bay steel-bay-inset absolute left-0 right-0 top-full z-50 mt-2 rounded-2xl p-2 text-left">
                 {results.map((tool, i) => {
                   const Icon = tool.icon;
                   return (
@@ -167,7 +168,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
                     setOpen(true);
                     setIdx(-1);
                   }}
-                  className="steel-chip min-h-[40px] px-3 py-2 text-xs font-medium sm:min-h-0 sm:py-1.5"
+                  className="steel-chip min-h-11 px-3 py-2 text-xs font-medium"
                 >
                   {tag}
                 </button>
@@ -198,7 +199,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
           <div>
             <h2 className="font-display text-xl font-bold text-foreground">Client-side only</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              We never see your data. Tools run in your browser | no upload of your files, no signup, no watermark. The few that use a browser or web service say so on their page.
+              File conversion runs on your device. Features that need your microphone, browser services or a network connection explain this on their tool page.
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -209,7 +210,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
         {/* Popular tools bay */}
         <motion.div {...reveal()} className="steel-bay flex flex-col p-8 md:col-span-6">
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-foreground">Popular today</h2>
+            <h2 className="font-display text-lg font-bold text-foreground">Tool shortcuts</h2>
             <Link to="/tools" className="inline-flex min-h-[44px] items-center px-2 text-xs uppercase tracking-wide text-muted-foreground hover:text-foreground">
               View all
             </Link>
@@ -247,7 +248,7 @@ const SteelBento = ({ onFilterChange }: Props) => {
                   key={chip.label}
                   type="button"
                   onClick={() => handleCategory(chip.filter)}
-                  className="steel-chip px-4 py-2 text-sm"
+                  className="steel-chip min-h-11 px-4 py-2 text-sm"
                 >
                   {chip.label}
                   <span className="ml-2 text-xs">{countFor(chip.filter)}</span>

@@ -1,6 +1,6 @@
 import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
-import { Link, useNavigate } from "react-router-dom";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -35,6 +35,7 @@ const MobileNavSheet = () => {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { user, signOut } = useAuth();
   const { isAdmin } = useUserRole();
   const { recentHrefs } = useRecentTools();
@@ -59,16 +60,16 @@ const MobileNavSheet = () => {
       <SheetTrigger asChild>
         <button
           aria-label="Open navigation menu"
-          className="flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+          className="flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </SheetTrigger>
       <SheetContent side="right" className="z-[70] w-full max-w-sm p-0 sm:max-w-md">
         <SheetHeader className="border-b px-4 py-3">
-          <SheetTitle asChild>
-            <BrandMark size="sm" />
-          </SheetTitle>
+          <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+          <SheetDescription className="sr-only">Find tools, browse categories and choose your theme.</SheetDescription>
+          <BrandMark size="sm" />
         </SheetHeader>
 
         <div className="flex h-[calc(100dvh-57px)] flex-col overflow-y-auto">
@@ -132,7 +133,8 @@ const MobileNavSheet = () => {
                 key={l.href}
                 to={l.href}
                 onClick={close}
-                className="flex min-h-[48px] items-center justify-between rounded-lg px-3 text-sm font-medium text-foreground hover:bg-accent"
+                aria-current={pathname === l.href ? "page" : undefined}
+                className="flex min-h-[48px] items-center justify-between rounded-lg px-3 text-sm font-medium text-foreground hover:bg-accent aria-[current=page]:bg-accent"
               >
                 {l.label}
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
@@ -202,10 +204,10 @@ const MobileNavSheet = () => {
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
                 </span>
-                All systems operational
+                Free tools | no signup required
               </span>
               <ThemeSwitcher />
             </div>

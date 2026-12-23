@@ -250,7 +250,7 @@ export default function ToolShell<O>({
             <h2 id="ts-input" className="sr-only">Add files</h2>
             {renderInputHeader?.(files, addFiles)}
             <div
-              role="button" tabIndex={0} aria-describedby={hintId}
+              role="button" tabIndex={0} aria-label={`Choose files for ${config.name}`} aria-describedby={hintId}
               onClick={() => inputRef.current?.click()}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
               onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
@@ -263,10 +263,10 @@ export default function ToolShell<O>({
               <span id={hintId} className="text-sm text-muted-foreground">
                 {!multiple ? "One file" : minFiles === maxFiles ? `${maxFiles} files` : `${minFiles} to ${maxFiles} files`}, up to {maxSizeMb} MB each
               </span>
-              <input ref={inputRef} type="file" className="sr-only" tabIndex={-1} accept={accept === "*" ? undefined : accept} multiple={multiple}
-                aria-label={`Choose files for ${config.name}`}
-                onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
             </div>
+            <input ref={inputRef} type="file" className="sr-only" tabIndex={-1} accept={accept === "*" ? undefined : accept} multiple={multiple}
+              aria-label={`Choose files for ${config.name}`}
+              onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
             {inputNote && <p className="text-sm text-muted-foreground" role="status">{inputNote}</p>}
 
             {files.length > 0 && (

@@ -4,11 +4,11 @@ import SEOHead from "@/components/SEOHead";
 // Exported so JSON-LD structured data on Index and this component stay in sync.
 export const landingFaqs = [
   { q: "Is DocTools really free?", a: "Yes. Every tool is free with no usage limits." },
-  { q: "Are my files safe?", a: "Files never leave your device. All processing happens locally in your browser, so your data stays private by default." },
+  { q: "Are my files safe?", a: "File conversion happens locally in your browser. Features that require network access or browser services explain this on their page." },
   { q: "Do I need to create an account?", a: "No account is required to use any tool. An account just lets you save favorites, sync history and access dashboards across devices." },
   { q: "Does it work on mobile?", a: "Yes. Every tool is designed to be fully responsive and works on iOS Safari, Android Chrome and any modern mobile browser." },
   { q: "Can I use DocTools at work?", a: "Absolutely. Tools run on your device and are safe for sensitive documents because nothing is uploaded to a server." },
-  { q: "How many tools are available?", a: "The catalogue covers PDF, image, developer, productivity and data tools, and the live count is shown at the top of the home page. New tools are added every week." },
+  { q: "How many tools are available?", a: "The catalogue covers PDF, image, developer, productivity and data tools, and the live count is shown at the top of the home page. Browse the tool directory for the current inventory." },
 ];
 
 const LandingFAQ = () => (

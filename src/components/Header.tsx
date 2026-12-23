@@ -172,12 +172,7 @@ const Header = () => {
 
                 <div className="mx-1 hidden h-5 w-px bg-border/60 lg:block" aria-hidden="true" />
 
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <div><ThemeSwitcher /></div>
-                  </TooltipTrigger>
-                  <TooltipContent>Theme</TooltipContent>
-                </Tooltip>
+                <ThemeSwitcher />
 
                 {user && <NotificationsBell />}
 

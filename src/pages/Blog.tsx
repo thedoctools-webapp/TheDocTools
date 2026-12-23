@@ -41,8 +41,6 @@ const Blog = () => {
       <main className="flex-1 py-12">
         <div className="container max-w-6xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
           >
             <h1 className="font-display text-4xl font-bold text-foreground sm:text-5xl">Blog</h1>
@@ -90,9 +88,7 @@ const Blog = () => {
               {posts.map((post, index) => (
                 <motion.div
                   key={post.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: Math.min(index * 0.05, 0.4) }}
+
                 >
                   <Link to={`/blog/${post.slug}`}>
                     <Card className="h-full overflow-hidden hover:shadow-lg transition-all group">

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -29,10 +29,10 @@ export default function NewsletterSignup() {
   });
 
   return (
-    <main className="container mx-auto px-4 py-16 max-w-xl">
+    <main id="main" className="container mx-auto px-4 py-16 max-w-xl">
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Get product updates</CardTitle>
+          <h1 className="text-2xl">Get product updates</h1>
           <p className="text-muted-foreground text-sm mt-1">
             Monthly summary of new tools, features, and releases. Unsubscribe anytime.
           </p>
@@ -40,6 +40,7 @@ export default function NewsletterSignup() {
         <CardContent className="space-y-3">
           <Input
             type="email"
+            aria-label="Email address"
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}

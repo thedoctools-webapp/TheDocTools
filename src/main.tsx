@@ -87,7 +87,7 @@ const rootEl = document.getElementById("root")!;
 try {
   createRoot(rootEl).render(
     <HelmetProvider>
-      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
         <PreferencesProvider>
           <MotionConfig reducedMotion="user">
             <App />

@@ -79,7 +79,7 @@ const Footer = () => {
                 <ul className="space-y-2.5 text-sm">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link to={l.href} className="group inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground">
+                      <Link to={l.href} className="group inline-flex min-h-6 items-center gap-1 text-muted-foreground transition-colors hover:text-foreground">
                         {l.label}
                         <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
                       </Link>

@@ -18,16 +18,12 @@ const HowItWorks = () => (
         {steps.map((s, i) => (
           <motion.div
             key={s.title}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.08 }}
             className="relative rounded-2xl border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg"
           >
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
               <s.icon className="h-5 w-5 text-primary" />
             </div>
-            <div className="absolute right-5 top-5 font-display text-3xl font-bold text-muted-foreground/60">
+            <div className="absolute right-5 top-5 font-display text-3xl font-bold text-muted-foreground">
               {String(i + 1).padStart(2, "0")}
             </div>
             <h3 className="font-display text-lg font-semibold text-foreground">{s.title}</h3>

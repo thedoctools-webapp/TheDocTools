@@ -349,3 +349,13 @@
 - [x] SEO-02 (mitigated): 27 retired addresses get a forwarding page; missing articles and unknown addresses are marked not for indexing. The host still answers 200 for them; a real 301 or 404 status is not available on this stack.
 - [x] Same rule applied elsewhere: 16 information pages now read title, description and heading from `src/seo/infoPages.ts` and get build-time copies; home and pages with no text of their own use one wording (`HOME_TITLE`); `/workspace` (marked not for indexing) left out of the site map. 29 pages re-checked in a browser: all agree.
 - [ ] Not done: the 5 blog articles and `/developers/api` serve the general title until the page loads (article text lives in the database). Not published. DB-01 (task-history rebuild) still needs approval.
+
+## Phase 2 | design transformation (23 December 2026)
+- [x] Read the uploaded design brief, Phase 1 UI findings, current layouts and preservation requirements.
+- [x] Refine shared steel tokens, layout scale, cards, controls and accessible upload presentation without changing engines or validation.
+- [x] Support light, dark and system preference with existing theme infrastructure; preserve saved preferences.
+- [x] Refine homepage discovery and replace simulated activity figures with factual guidance.
+- [x] Verified navigation/theme behavior, 710 all-tool mobile checks, 162 representative responsive checks, 20 clean accessibility scans and six real download checks.
+- [x] Shared-system regression and audited page accessibility fixes completed; results and limits in `docs/audits/phase2-design-verification-2026-12-23.md`.
+- [ ] Full per-tool output, physical-device and every-page/custom-dialog visual audit remain outside the completed sample; publication waits for explicit owner approval.
+- [ ] Typography choice waits on the owner; retain existing Work Sans and JetBrains Mono in the meantime.
