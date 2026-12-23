@@ -10,6 +10,7 @@ import { CheckCircle2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { workflowHead } from "@/seo/pageHead";
 import { CATEGORIES, TOOL_MAP, WORKFLOWS } from "@/seo/registry";
 import { url, SITE_ORIGIN } from "@/seo/urls";
 
@@ -19,7 +20,7 @@ export default function WorkflowHub() {
   if (!workflow) return <Navigate to="/workflows" replace />;
 
   const canonical = url.absolute(url.workflow(workflow));
-  const title = `${workflow.name} | DocTools workflow`;
+  const { title } = workflowHead(workflow);
 
   const stepDetails = workflow.steps.map((step) => {
     const tool = TOOL_MAP[step.toolId];

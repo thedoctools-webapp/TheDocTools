@@ -4,18 +4,25 @@
  * Vite ships a single index.html. Crawlers and AI assistants that do not run
  * JavaScript therefore see an empty shell. This script writes one static HTML
  * file per tool route into `dist/<path>/index.html`, with:
- *   - route-specific <title>, meta description, canonical, og/twitter tags
- *   - the JSON-LD graph (SoftwareApplication + BreadcrumbList + FAQPage)
+ *   - the title, description, canonical and structured data that the live
+ *     page shows (src/seo/toolHead.ts), so both versions agree
  *   - the twelve content sections rendered as real HTML inside #root
+ * It also writes category, converter, workflow and catalogue pages
+ * (src/seo/pageHead.ts), gives every other site-map address its own
+ * canonical, and writes forwarding pages for retired tools.
  *
  * React's createRoot clears the container on mount, so hydration is unaffected.
  *
  * Run: `bun scripts/prerender-tools.ts` (wired to `postbuild`).
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { allTools } from "../src/lib/toolCategories";
+import { RETIRED_TOOL_PATHS, RETIRED_TOOL_TARGET } from "../src/lib/retiredRoutes";
 import { getToolContent, type GeneratedToolContent } from "../src/seo/toolContent";
+import { catalogToolHead, shownToolText } from "../src/seo/catalogToolHead";
+import { listedPages } from "../src/seo/pageHead";
+import { escapeHtml as esc, renderForwardingPage, renderPrerenderedPage } from "../src/seo/prerender";
 
 const DIST = resolve("dist");
 const ORIGIN = "https://thedoctools.lovable.app";
@@ -26,63 +33,18 @@ if (!existsSync(join(DIST, "index.html"))) {
 }
 const shell = readFileSync(join(DIST, "index.html"), "utf8");
 
-const esc = (s: string) =>
-  s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-
-function head(c: GeneratedToolContent, path: string): string {
-  const canonical = `${ORIGIN}${path}`;
-  const graph = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["SoftwareApplication", "WebApplication"],
-        name: c.title,
-        description: c.metaDescription,
-        url: canonical,
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any (browser-based)",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        isAccessibleForFree: true,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${ORIGIN}/` },
-          { "@type": "ListItem", position: 2, name: "Tools", item: `${ORIGIN}/tools` },
-          { "@type": "ListItem", position: 3, name: c.title, item: canonical },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: c.faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
-  };
-  return [
-    `<title>${esc(c.metaTitle)}</title>`,
-    `<meta name="description" content="${esc(c.metaDescription)}" />`,
-    `<link rel="canonical" href="${canonical}" />`,
-    `<meta property="og:title" content="${esc(c.metaTitle)}" />`,
-    `<meta property="og:description" content="${esc(c.metaDescription)}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:url" content="${canonical}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<script type="application/ld+json">${JSON.stringify(graph)}</script>`,
-  ].join("\n    ");
+const done = new Set<string>(["/"]);
+function write(path: string, html: string) {
+  const dir = join(DIST, path.replace(/^\//, ""));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html, "utf8");
+  done.add(path);
 }
 
-function body(c: GeneratedToolContent): string {
+function body(c: GeneratedToolContent, h1: string): string {
   return `<main>
   <p>${esc(c.eyebrow)}</p>
-  <h1>${esc(c.h1)}</h1>
+  <h1>${esc(h1)}</h1>
   <p>${esc(c.subhead)}</p>
   <p>${esc(c.answer)}</p>
   <ul>${c.trustPills.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
@@ -105,26 +67,65 @@ function body(c: GeneratedToolContent): string {
 </main>`;
 }
 
-let written = 0;
+// 1 | Tool pages: the same title, description, heading and structured data the live page shows.
+let tools = 0;
 for (const tool of allTools) {
-  const c = getToolContent(tool.href, tool.title, tool.description);
+  const shown = shownToolText(tool);
+  const c = getToolContent(tool.href, shown.title, shown.description);
   if (!c) continue;
-  let html = shell;
-  // Strip shell head tags we replace per route.
-  html = html
-    .replace(/<title>[\s\S]*?<\/title>/i, "")
-    .replace(/<meta\s+name="description"[^>]*>/i, "")
-    .replace(/<link\s+rel="canonical"[^>]*>/i, "")
-    .replace(/<meta\s+property="og:(title|description|type|url)"[^>]*>/gi, "");
-  html = html.replace("</head>", `    ${head(c, tool.href)}\n  </head>`);
-  html = html.replace(
-    /<div id="root">[\s\S]*?<\/div>/,
-    `<div id="root">${body(c)}</div>`,
+  const head = catalogToolHead(tool, c.faqs);
+  write(
+    tool.href,
+    renderPrerenderedPage(shell, {
+      canonical: head.canonical,
+      title: head.title,
+      description: head.description,
+      jsonLd: head.jsonLd,
+      body: body(c, head.h1),
+    }),
   );
-  const dir = join(DIST, tool.href.replace(/^\//, ""));
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), html, "utf8");
-  written++;
+  tools++;
 }
 
-console.log(`Prerendered ${written} tool pages into dist/.`);
+// 2 | Category, converter, workflow and catalogue pages.
+let listed = 0;
+for (const page of listedPages()) {
+  if (done.has(page.path)) continue;
+  const links = page.links.length
+    ? `\n  <ul>${page.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join("")}</ul>`
+    : "";
+  write(
+    page.path,
+    renderPrerenderedPage(shell, {
+      canonical: `${ORIGIN}${page.path}`,
+      title: page.title,
+      description: page.description,
+      body: `<main>\n  <h1>${esc(page.h1)}</h1>\n  <p>${esc(page.description)}</p>${links}\n</main>`,
+    }),
+  );
+  listed++;
+}
+
+// 3 | Every other address in the site map keeps the general title but names itself, not the homepage, as its address.
+let addressOnly = 0;
+for (const file of readdirSync(DIST).filter((f) => /^sitemap-.*\.xml$/.test(f))) {
+  const xml = readFileSync(join(DIST, file), "utf8");
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const path = m[1].replace(ORIGIN, "") || "/";
+    if (done.has(path)) continue;
+    write(path, renderPrerenderedPage(shell, { canonical: `${ORIGIN}${path}` }));
+    addressOnly++;
+  }
+}
+
+// 4 | Retired tools forward to the catalogue.
+let retired = 0;
+for (const path of RETIRED_TOOL_PATHS) {
+  if (done.has(path)) continue;
+  write(path, renderForwardingPage(shell, `${ORIGIN}${RETIRED_TOOL_TARGET}`));
+  retired++;
+}
+
+console.log(
+  `Prerendered ${tools} tool pages, ${listed} hub pages, ${addressOnly} address-only pages and ${retired} forwarding pages into dist/.`,
+);

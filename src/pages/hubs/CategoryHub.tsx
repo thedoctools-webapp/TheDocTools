@@ -12,6 +12,7 @@ import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { categoryHead } from "@/seo/pageHead";
 import { Card, CardContent } from "@/components/ui/card";
 import { CATEGORIES, TOOLS } from "@/seo/registry";
 import { url, SITE_ORIGIN } from "@/seo/urls";
@@ -23,7 +24,7 @@ export default function CategoryHub() {
 
   const tools = TOOLS.filter((t) => t.categoryId === category.id && t.indexable);
   const canonical = url.absolute(url.category(category));
-  const title = `${category.name} | DocTools`;
+  const { title } = categoryHead(category);
 
   const jsonLd = {
     "@context": "https://schema.org",

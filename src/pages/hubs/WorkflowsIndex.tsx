@@ -8,14 +8,13 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { workflowsIndexHead } from "@/seo/pageHead";
 import { WORKFLOWS } from "@/seo/registry";
 import { url, SITE_ORIGIN } from "@/seo/urls";
 
 export default function WorkflowsIndex() {
   const canonical = url.absolute(url.workflows());
-  const title = "Document workflows | DocTools";
-  const description =
-    "Multi-step recipes that combine DocTools tools to solve real jobs: prepare a PDF for email, turn a scan into a searchable PDF, and more.";
+  const { title, description, h1 } = workflowsIndexHead();
   const workflows = WORKFLOWS.filter((w) => w.indexable);
 
   const jsonLd = {
@@ -39,7 +38,7 @@ export default function WorkflowsIndex() {
         <section className="container max-w-4xl py-12">
           <header className="mb-8 max-w-2xl">
             <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">Workflows</p>
-            <h1 className="font-display text-4xl font-bold tracking-tight">Recipes that chain DocTools together</h1>
+            <h1 className="font-display text-4xl font-bold tracking-tight">{h1}</h1>
             <p className="mt-3 text-lg text-muted-foreground">{description}</p>
           </header>
           <ul className="grid gap-4 sm:grid-cols-2">

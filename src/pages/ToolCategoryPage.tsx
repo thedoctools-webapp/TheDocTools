@@ -3,13 +3,12 @@ import { Link, useParams, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { slugifyCategory as slugify, toolCategoryHead } from "@/seo/pageHead";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { categories } from "@/lib/toolCategories";
 import { SITE_ORIGIN } from "@/lib/seoConfig";
 
-const slugify = (s: string) =>
-  s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const ToolCategoryPage = () => {
   const { categorySlug = "" } = useParams<{ categorySlug: string }>();
@@ -22,8 +21,7 @@ const ToolCategoryPage = () => {
   if (!category) return <Navigate to="/tools" replace />;
 
   const canonical = `${SITE_ORIGIN}/tools/${categorySlug}`;
-  const title = `${category.label} tools | DocTools`;
-  const description = `Browse ${category.tools.length} free, browser-based ${category.label.toLowerCase()} tools. No signup, files processed on your device.`;
+  const { title, description } = toolCategoryHead(category);
 
   const jsonLd = {
     "@context": "https://schema.org",

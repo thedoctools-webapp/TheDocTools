@@ -8,6 +8,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { subcategoryHead } from "@/seo/pageHead";
 import { CATEGORIES, TOOLS } from "@/seo/registry";
 import { url, SITE_ORIGIN } from "@/seo/urls";
 
@@ -21,8 +22,7 @@ export default function SubcategoryHub() {
     (t) => t.categoryId === category.id && t.subcategoryId === subcategory.id && t.indexable,
   );
   const canonical = url.absolute(url.subcategory(category, subcategory));
-  const title = `${subcategory.name} tools | ${category.name} | DocTools`;
-  const description = `${subcategory.summary} The tools run in your browser with no signup; a tool that uses an outside service says so on its page.`;
+  const { title, description } = subcategoryHead(category, subcategory);
 
   const jsonLd = {
     "@context": "https://schema.org",

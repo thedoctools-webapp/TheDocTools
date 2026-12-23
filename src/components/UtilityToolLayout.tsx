@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import Header from "./Header";
 import Footer from "./Footer";
 import SEOHead from "./SEOHead";
-import { getToolPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
+import { toolHead } from "@/seo/toolHead";
 
 interface UtilityToolLayoutProps {
   title: string;
@@ -16,38 +16,11 @@ interface UtilityToolLayoutProps {
 
 const UtilityToolLayout = ({ title, description, icon: Icon, colorClass, children }: UtilityToolLayoutProps) => {
   const { pathname } = useLocation();
-  const seo = getToolPageSEO(pathname, title, description);
-  const url = `${SITE_ORIGIN}${pathname}`;
-  const seoTitle = seo.title || `${title} | DocTools`;
-  const seoDescription = seo.description || description;
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        name: title,
-        description: seoDescription,
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-        url,
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        publisher: { "@type": "Organization", name: "DocTools", url: SITE_ORIGIN },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
-          { "@type": "ListItem", position: 2, name: "All Tools", item: `${SITE_ORIGIN}/tools` },
-          { "@type": "ListItem", position: 3, name: title, item: url },
-        ],
-      },
-    ],
-  };
+  const head = toolHead(pathname, title, description);
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <SEOHead title={seoTitle} description={seoDescription} canonical={url} jsonLd={jsonLd} />
+      <SEOHead title={head.title} description={head.description} canonical={head.canonical} jsonLd={head.jsonLd} />
       <Header />
       <main className="flex-1">
         <div className="container max-w-4xl py-10">

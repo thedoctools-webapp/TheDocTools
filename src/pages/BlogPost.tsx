@@ -95,7 +95,7 @@ const BlogPost = () => {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <SEOHead title={post?.seo_title ?? post?.title ?? "Blog | DocTools"} description={post?.seo_description ?? post?.excerpt ?? "Guides for DocTools."} canonical={url} jsonLd={jsonLd} />
+      <SEOHead title={post?.seo_title ?? post?.title ?? "Blog | DocTools"} description={post?.seo_description ?? post?.excerpt ?? "Guides for DocTools."} canonical={url} jsonLd={jsonLd} noindex={!isLoading && !post} />
       <Header />
       <main className="flex-1">
         <article className="container max-w-3xl py-10 md:py-16">

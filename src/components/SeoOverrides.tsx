@@ -3,8 +3,15 @@ import { useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
-const INITIAL_TITLE = typeof document === "undefined" ? "" : document.title;
-const INITIAL_DESCRIPTION = readInitialMeta('meta[name="description"]');
+// The fallback page's title and description mean "this page set none of its
+// own". A page the build wrote with its own text starts with the right values
+// already, so on such a page nothing counts as the fallback.
+const STARTED_WITH_OWN_TEXT =
+  typeof document !== "undefined" &&
+  document.head.querySelector('meta[name="description"][data-prerender]') !== null;
+const NO_FALLBACK = "\u0000";
+const INITIAL_TITLE = typeof document === "undefined" ? "" : STARTED_WITH_OWN_TEXT ? NO_FALLBACK : document.title;
+const INITIAL_DESCRIPTION = STARTED_WITH_OWN_TEXT ? NO_FALLBACK : readInitialMeta('meta[name="description"]');
 const INITIAL_OG_IMAGE = readInitialMeta('meta[property="og:image"]');
 
 function readInitialMeta(selector: string): string {
@@ -19,6 +26,13 @@ function readInitialMeta(selector: string): string {
  */
 export default function SeoOverrides() {
   const { pathname } = useLocation();
+  // The build writes structured data into each page for readers that do not
+  // run scripts. The live page writes its own, so the build-time copy goes
+  // once the app starts; otherwise every block would appear twice and would
+  // follow the visitor to the next page.
+  useEffect(() => {
+    document.head.querySelectorAll("script[data-prerender]").forEach((el) => el.remove());
+  }, []);
   useEffect(() => {
     let cancelled = false;
     let frame: number | null = null;

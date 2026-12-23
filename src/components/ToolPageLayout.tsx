@@ -10,7 +10,7 @@ import AutoBreadcrumbs from "./navigation/AutoBreadcrumbs";
 import ToolPageContent from "./tool/ToolPageContent";
 import ToolPageSections from "./tool/ToolPageSections";
 import ToolModeSwitch from "./tool/ToolModeSwitch";
-import { getToolPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
+import { toolHead } from "@/seo/toolHead";
 import { trackToolUsage } from "@/lib/trackToolUsage";
 import { useTrackToolOpen } from "@/hooks/useTrackFunnel";
 import { TOOL_MAP } from "@/seo/registry";
@@ -34,9 +34,10 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
   const isMobile = useIsMobile();
   const { pathname } = useLocation();
   const content = getToolContent(pathname, title, description);
-  const seo = getToolPageSEO(pathname, title, description);
+  // Title, description and structured data come from the same builder the
+  // build-time copy of this page uses, so both always agree.
+  const head = toolHead(pathname, title, description, content?.faqs ?? []);
   const cssVar = cssVarFromClass(colorClass);
-  const url = `${SITE_ORIGIN}${pathname}`;
   const registryTool = toolId ? TOOL_MAP[toolId] : undefined;
 
   useEffect(() => {
@@ -46,50 +47,9 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
   // R8 | funnel tracking (auto-instruments every tool page)
   useTrackToolOpen(title, colorClass);
 
-  // Combined @graph: WebApplication + BreadcrumbList (+ FAQPage mirroring the
-  // visible accordion word for word) so one JSON-LD block feeds every
-  // rich-result and AI-answer surface for the page.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["SoftwareApplication", "WebApplication"],
-        name: title,
-        description: seo.description,
-        applicationCategory: "UtilitiesApplication",
-        browserRequirements: "Requires JavaScript. Runs in any modern browser.",
-        operatingSystem: "Any",
-        url,
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        publisher: { "@type": "Organization", name: "DocTools", url: SITE_ORIGIN },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
-          { "@type": "ListItem", position: 2, name: "All Tools", item: `${SITE_ORIGIN}/tools` },
-          { "@type": "ListItem", position: 3, name: title, item: url },
-        ],
-      },
-      ...(content && content.faqs.length > 0
-        ? [
-            {
-              "@type": "FAQPage",
-              mainEntity: content.faqs.map((f) => ({
-                "@type": "Question",
-                name: f.q,
-                acceptedAnswer: { "@type": "Answer", text: f.a },
-              })),
-            },
-          ]
-        : []),
-    ],
-  };
-
-
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <SEOHead title={seo.title} description={seo.description} canonical={url} jsonLd={jsonLd} />
+      <SEOHead title={head.title} description={head.description} canonical={head.canonical} jsonLd={head.jsonLd} />
       <Header />
       <main id="main" className="flex-1">
         <div className="container min-w-0 max-w-5xl py-10">

@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { RETIRED_TOOL_PATHS, RETIRED_TOOL_TARGET } from "@/lib/retiredRoutes";
 import { Suspense, lazy } from "react";
 import RouteSkeleton from "@/components/RouteSkeleton";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -391,47 +392,23 @@ const App = () => (
               {/* Image Editing */}
               {/* Image Optimization */}
               {/* Image Utilities */}
-                            <Route path="/screenshot-to-image" element={<Navigate to="/tools" replace />} />
+              {RETIRED_TOOL_PATHS.map((path) => (
+                <Route key={path} path={path} element={<Navigate to={RETIRED_TOOL_TARGET} replace />} />
+              ))}
               {/* Developer Tools */}
               {/* Productivity Tools */}
-                            <Route path="/random-name-generator" element={<Navigate to="/tools" replace />} />
-                            <Route path="/random-date-generator" element={<Navigate to="/tools" replace />} />
               {/* New Image Effects */}
-                            <Route path="/image-to-ascii" element={<Navigate to="/tools" replace />} />
-                            <Route path="/image-mosaic" element={<Navigate to="/tools" replace />} />
-                            <Route path="/image-tiler" element={<Navigate to="/tools" replace />} />
-                            <Route path="/image-reflection" element={<Navigate to="/tools" replace />} />
-                            <Route path="/image-noise" element={<Navigate to="/tools" replace />} />
-                            <Route path="/image-perspective" element={<Navigate to="/tools" replace />} />
               {/* CSV & Data */}
               {/* Text Conversion */}
-                            <Route path="/text-mirror" element={<Navigate to="/tools" replace />} />
-                            <Route path="/random-case" element={<Navigate to="/tools" replace />} />
               {/* Security */}
               {/* Developer */}
-                            <Route path="/html-entity-lookup" element={<Navigate to="/tools" replace />} />
               {/* Design */}
               {/* PDF Viewer */}
-                            <Route path="/pdf-page-zoom" element={<Navigate to="/tools" replace />} />
-                            <Route path="/pdf-reading-mode" element={<Navigate to="/tools" replace />} />
               {/* New PDF Tools (47-tool expansion) */}
               {/* New expansion tools */}
-                            <Route path="/css-tooltip-generator" element={<Navigate to="/tools" replace />} />
               {/* Playground - CSS & Design */}
-                            <Route path="/css-triangle-generator" element={<Navigate to="/tools" replace />} />
               {/* Advanced Developer (Category 2) */}
-                            <Route path="/regex-cheatsheet" element={<Navigate to="/tools" replace />} />
-                            <Route path="/ascii-table-generator" element={<Navigate to="/tools" replace />} />
               {/* Advanced Text & Content (Category 3) */}
-                            <Route path="/anagram-generator" element={<Navigate to="/tools" replace />} />
-                            <Route path="/stop-words-highlighter" element={<Navigate to="/tools" replace />} />
-                            <Route path="/random-text-generator" element={<Navigate to="/tools" replace />} />
-                            <Route path="/lipogram-checker" element={<Navigate to="/tools" replace />} />
-                            <Route path="/acronym-generator" element={<Navigate to="/tools" replace />} />
-                            <Route path="/pig-latin-translator" element={<Navigate to="/tools" replace />} />
-                            <Route path="/text-to-ascii-art" element={<Navigate to="/tools" replace />} />
-                            <Route path="/tongue-twister-analyzer" element={<Navigate to="/tools" replace />} />
-                            <Route path="/text-tone-analyzer" element={<Navigate to="/tools" replace />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />

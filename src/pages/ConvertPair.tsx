@@ -7,6 +7,7 @@ import { ArrowRight, ShieldCheck, Zap, Cloud, CheckCircle2 } from "lucide-react"
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { converterHead } from "@/seo/pageHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -19,8 +20,7 @@ export default function ConvertPair() {
   if (!entry) return <Navigate to="/404" replace />;
 
   const url = `${SITE_ORIGIN}/convert/${entry.slug}`;
-  const title = `${entry.from} to ${entry.to} Converter | Free, Private, In-Browser | DocTools`;
-  const description = `Convert ${entry.from} to ${entry.to} online, free, and without uploads. Files never leave your device.`;
+  const { title, description, h1 } = converterHead(entry);
 
   const related = converterPairs
     .filter((p) => p.slug !== entry.slug && (p.from === entry.from || p.to === entry.to))
@@ -69,7 +69,7 @@ export default function ConvertPair() {
               {entry.from} to {entry.to}
             </p>
             <h1 className="font-display text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-              Convert {entry.from} to {entry.to}, free and private
+              {h1}
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
               {entry.via

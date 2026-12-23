@@ -342,3 +342,9 @@
 - [x] All seven workstreams assessed; report in `docs/audits/phase1-complete-audit-2026-12-22.md`, per-tool results in `docs/audits/phase1-tool-matrix-2026-12-22.csv`, progress in `docs/audits/phase1-progress.md`.
 - [ ] Waiting on the owner: which findings from Report 9 to fix in Phase 2 (0 P0, 4 P1, 19 P2, 26 P3).
 - [ ] Waiting on a date: first run of `content-stale-report-weekly` (Monday 2026-12-28 09:00 UTC).
+
+## Phase 2 | search repairs (2026-12-23)
+- [x] SEO-01: the build now writes 95 category, converter, workflow and catalogue pages with their own title, description, heading and links; the other 23 site-map pages get their own address; the fallback page no longer names the homepage as its address.
+- [x] SEO-03: tool pages take title, description, heading and structured data from one builder (`src/seo/toolHead.ts`); build-time structured data is removed when the app starts. Browser comparison of all 474 site-map pages on a production build: 474 agree, 0 duplicated blocks.
+- [x] SEO-02 (mitigated): 27 retired addresses get a forwarding page; missing articles and unknown addresses are marked not for indexing. The host still answers 200 for them; a real 301 or 404 status is not available on this stack.
+- [ ] Not done: build-time title and text for 23 information and article pages (they still serve the general title until the page loads). Not published. DB-01 (task-history rebuild) still needs approval.
