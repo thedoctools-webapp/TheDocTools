@@ -11,6 +11,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { chunkText, embedText } from "../_shared/ai/rag.ts";
 import { createOtelLogger, parseTraceparent } from "../_shared/logger.ts";
+import { hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
 
 
 const corsHeaders = {
@@ -69,7 +70,9 @@ Deno.serve(async (req) => {
     _user_id: authData.user.id,
     _role: "admin",
   });
-  if (!isAdmin) return json({ error: "forbidden" }, { status: 403 });
+  if (!hasVerifiedAdminSession(Boolean(isAdmin), authHeader)) {
+    return json({ error: "forbidden" }, { status: 403 });
+  }
 
   let body: IngestBody;
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, { status: 400 }); }

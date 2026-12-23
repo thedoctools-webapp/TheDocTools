@@ -10,6 +10,7 @@ import { generateText } from "npm:ai@4.3.19";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createLovableAiGatewayProvider } from "../_shared/ai-gateway.ts";
 import { createOtelLogger } from "../_shared/logger.ts";
+import { hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -74,7 +75,9 @@ Deno.serve(async (req) => {
 
   // Admin gate
   const { data: isAdmin } = await admin.rpc("has_role", { _user_id: userId, _role: "admin" });
-  if (!isAdmin) return json({ error: "forbidden" }, { status: 403 });
+  if (!hasVerifiedAdminSession(Boolean(isAdmin), authHeader)) {
+    return json({ error: "forbidden" }, { status: 403 });
+  }
 
   let body: { prompt_id?: string; dataset_id?: string; model?: string };
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, { status: 400 }); }

@@ -5,6 +5,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { isSafeOwnedStorageObject } from "../_shared/file-ownership.ts";
+import { hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -31,7 +32,9 @@ Deno.serve(async (req) => {
       admin.rpc("has_role", { _user_id: userId, _role: "admin" }),
       admin.rpc("has_role", { _user_id: userId, _role: "moderator" }),
     ]);
-    if (!isAdmin && !isMod) return json({ error: "forbidden" }, 403);
+    if (!hasVerifiedAdminSession(Boolean(isAdmin || isMod), authHeader)) {
+      return json({ error: "forbidden" }, 403);
+    }
 
     const body = (await req.json().catch(() => ({}))) as { asset_id?: string; action?: string };
     if (!body.asset_id) return json({ error: "asset_id required" }, 400);

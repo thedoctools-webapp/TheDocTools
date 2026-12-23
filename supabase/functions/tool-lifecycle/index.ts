@@ -2,6 +2,7 @@
 // Handles state transitions for tools with validation, audit, and event emission
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
+import { hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
 
 const VALID_STATES = [
   "draft",
@@ -64,7 +65,7 @@ Deno.serve(async (req) => {
       _user_id: userId,
       _role: "moderator",
     });
-    if (!hasRole && !hasMod) {
+    if (!hasVerifiedAdminSession(Boolean(hasRole || hasMod), authHeader)) {
       return json({ error: "Forbidden" }, 403);
     }
 

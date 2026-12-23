@@ -3,17 +3,18 @@
 //   Resets a webhook_deliveries row back to `pending` so the delivery pump
 //   re-attempts it. Requires an admin (or super_admin) caller.
 import { admin, ServiceException } from "../service.ts";
+import { hasVerifiedAdminSession } from "../security-boundaries.ts";
 import type { Caller } from "./caller.ts";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-async function requireAdmin(userId: string): Promise<void> {
+async function requireAdmin(userId: string, authorization: string | null): Promise<void> {
   const [{ data: isAdmin }, { data: isSuper }] = await Promise.all([
     admin.rpc("has_role", { _user_id: userId, _role: "admin" }),
     admin.rpc("has_role", { _user_id: userId, _role: "super_admin" }),
   ]);
-  if (!isAdmin && !isSuper) {
-    throw new ServiceException({ code: "forbidden", message: "Admin role required" });
+  if (!hasVerifiedAdminSession(Boolean(isAdmin || isSuper), authorization)) {
+    throw new ServiceException({ code: "forbidden", message: "Admin role and two-factor verification required" });
   }
 }
 
@@ -25,6 +26,7 @@ export function matchReplayDeliveryPath(path: string): string | null {
 export async function handleReplayDelivery(
   deliveryId: string,
   caller: Caller,
+  authorization: string | null,
 ): Promise<{ delivery_id: string; status: string; webhook_id: string; event: string }> {
   if (!caller.userId) {
     throw new ServiceException({ code: "unauthorized", message: "Authentication required" });
@@ -32,7 +34,7 @@ export async function handleReplayDelivery(
   if (!UUID_RE.test(deliveryId)) {
     throw new ServiceException({ code: "bad_request", message: "delivery id must be a UUID" });
   }
-  await requireAdmin(caller.userId);
+  await requireAdmin(caller.userId, authorization);
 
   const { data, error } = await admin.rpc("replay_webhook_delivery", {
     _id: deliveryId,

@@ -6,6 +6,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { canIngestSecurityEvents, severityForSecurityEvent } from "../_shared/security-event-policy.ts";
 import { recordedAddress } from "../_shared/rate-limit-policy.ts";
+import { hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -45,7 +46,10 @@ async function getActor(req: Request): Promise<{ id: string | null; isAdmin: boo
     admin.rpc("has_role", { _user_id: id, _role: "admin" }),
     admin.rpc("has_role", { _user_id: id, _role: "super_admin" }),
   ]);
-  return { id, isAdmin: Boolean(isAdmin || isSuperAdmin) };
+  return {
+    id,
+    isAdmin: hasVerifiedAdminSession(isAdmin === true || isSuperAdmin === true, authHeader),
+  };
 }
 
 function clientIp(req: Request): string | null {

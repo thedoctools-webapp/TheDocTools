@@ -4,6 +4,7 @@
 // original input. The approval wrapper now finds an `approved` row and
 // lets the tool execute; rejected tools throw and the run fails cleanly.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -50,7 +51,7 @@ Deno.serve(async (req) => {
   const { data: isAdminRow } = await admin.rpc("has_role", {
     _user_id: actorId, _role: "admin",
   }).then((r) => ({ data: r.data as boolean | null }), () => ({ data: null }));
-  if (run.user_id !== actorId && !isAdminRow) {
+  if (run.user_id !== actorId && !hasVerifiedAdminSession(Boolean(isAdminRow), authHeader)) {
     return json({ error: "run_not_found" }, { status: 404 });
   }
   if (run.status !== "awaiting_approval") {

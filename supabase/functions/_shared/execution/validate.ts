@@ -93,7 +93,7 @@ export async function validate(opts: ValidateOptions): Promise<ValidationResult>
   if (!tool) return err("not_found", `Tool not registered: ${ctx.toolSlug}`);
 
   // Wave 8: feature-flag gate (master + per-tool). Admins bypass.
-  const { data: isAdmin } = await ctx.serviceClient.rpc("has_role", { _user_id: ctx.userId, _role: "admin" });
+  const { data: isAdmin } = await ctx.supabase.rpc("has_role", { _user_id: ctx.userId, _role: "admin" });
   if (!isAdmin) {
     const { data: flags } = await ctx.serviceClient
       .from("feature_flags")

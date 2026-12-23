@@ -358,6 +358,20 @@
       "when": 1797932022831,
       "tag": "0050_bind_tool_screenshots_to_storage_object_path",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798035926082,
+      "tag": "0051_require_aal2_for_all_administrative_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1798036041047,
+      "tag": "0052_record_admin_aal2_access_verification",
+      "breakpoints": true
     }
   ]
 }

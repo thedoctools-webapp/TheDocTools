@@ -60,21 +60,26 @@ async function auth(req: Request) {
   return String(data.claims.sub);
 }
 
-async function isPlatformAdmin(userId: string) {
+async function isPlatformAdmin(userId: string, authorization: string | null) {
   const [a, s] = await Promise.all([
     admin.rpc("has_role", { _user_id: userId, _role: "admin" }),
     admin.rpc("has_role", { _user_id: userId, _role: "super_admin" }),
   ]);
-  return Boolean(a.data || s.data);
+  return hasVerifiedAdminSession(Boolean(a.data || s.data), authorization);
 }
 
-/** Read access = org member. Write access = org owner/admin or platform admin. */
-async function authorize(userId: string, orgId: string, write: boolean) {
+/** Read access = org member. Write access = org owner/admin or platform admin with AAL2. */
+async function authorize(userId: string, orgId: string, write: boolean, authorization: string | null) {
   const { data: m } = await admin.from("org_memberships")
     .select("role").eq("org_id", orgId).eq("user_id", userId).maybeSingle();
-  if (await isPlatformAdmin(userId)) return { allowed: true, platformAdmin: true };
+  if (await isPlatformAdmin(userId, authorization)) return { allowed: true, platformAdmin: true };
   if (!m) return { allowed: false, platformAdmin: false };
-  if (write && !["owner", "admin"].includes(String(m.role))) return { allowed: false, platformAdmin: false };
+  if (write && (
+    !["owner", "admin"].includes(String(m.role)) ||
+    !hasVerifiedAdminSession(true, authorization)
+  )) {
+    return { allowed: false, platformAdmin: false };
+  }
   return { allowed: true, platformAdmin: false };
 }
 
@@ -103,7 +108,7 @@ Deno.serve(async (req) => {
       case "subscriptions.list": {
         const orgId = url.searchParams.get("org_id") ?? body.org_id;
         if (!orgId) return problem(400, "bad_request", "org_id required");
-        const az = await authorize(userId, orgId, false);
+        const az = await authorize(userId, orgId, false, req.headers.get("Authorization"));
         if (!az.allowed) return problem(403, "forbidden", "Not a member of this organization");
         const { data, error } = await admin.from("wh_subscriptions")
           .select("id,name,url,description,event_types,filters,environment,status,priority,max_attempts,timeout_ms,rate_limit_per_minute,concurrency_limit,verification_method,verified_at,paused_at,suspended_at,suspend_reason,created_at,updated_at")
@@ -121,7 +126,7 @@ Deno.serve(async (req) => {
         const parsed = SubscriptionInput.safeParse(body);
         if (!parsed.success) return problem(400, "validation_failed", JSON.stringify(parsed.error.flatten().fieldErrors));
         const input = parsed.data;
-        const az = await authorize(userId, input.org_id, true);
+        const az = await authorize(userId, input.org_id, true, req.headers.get("Authorization"));
         if (!az.allowed) return problem(403, "forbidden", "Organization admin required");
         try { assertPublicUrl(input.url); } catch (e) {
           return problem(422, "unsafe_url", `Endpoint rejected: ${String(e)}`);
@@ -172,7 +177,7 @@ Deno.serve(async (req) => {
         if (!id) return problem(400, "bad_request", "id required");
         const { data: existing } = await admin.from("wh_subscriptions").select("*").eq("id", id).maybeSingle();
         if (!existing) return problem(404, "not_found", "Subscription not found");
-        const az = await authorize(userId, existing.org_id, true);
+        const az = await authorize(userId, existing.org_id, true, req.headers.get("Authorization"));
         if (!az.allowed) return problem(403, "forbidden", "Organization admin required");
 
         const patch: Record<string, unknown> = {};
@@ -206,7 +211,7 @@ Deno.serve(async (req) => {
         if (!id) return problem(400, "bad_request", "id required");
         const { data: existing } = await admin.from("wh_subscriptions").select("*").eq("id", id).maybeSingle();
         if (!existing) return problem(404, "not_found", "Subscription not found");
-        const az = await authorize(userId, existing.org_id, true);
+        const az = await authorize(userId, existing.org_id, true, req.headers.get("Authorization"));
         if (!az.allowed) return problem(403, "forbidden", "Organization admin required");
 
         const patch = action === "subscriptions.pause"
@@ -239,7 +244,7 @@ Deno.serve(async (req) => {
         if (!id) return problem(400, "bad_request", "id required");
         const { data: existing } = await admin.from("wh_subscriptions").select("*").eq("id", id).maybeSingle();
         if (!existing) return problem(404, "not_found", "Subscription not found");
-        const az = await authorize(userId, existing.org_id, true);
+        const az = await authorize(userId, existing.org_id, true, req.headers.get("Authorization"));
         if (!az.allowed) return problem(403, "forbidden", "Organization admin required");
         const { data: current } = await admin.from("wh_subscription_secrets")
           .select("key_version").eq("subscription_id", id).order("key_version", { ascending: false }).limit(1);
@@ -260,7 +265,7 @@ Deno.serve(async (req) => {
         if (!id) return problem(400, "bad_request", "id required");
         const { data: sub } = await admin.from("wh_subscriptions").select("*").eq("id", id).maybeSingle();
         if (!sub) return problem(404, "not_found", "Subscription not found");
-        const az = await authorize(userId, sub.org_id, true);
+        const az = await authorize(userId, sub.org_id, true, req.headers.get("Authorization"));
         if (!az.allowed) return problem(403, "forbidden", "Organization admin required");
 
         // Challenge-response: GET ?wh_challenge=<token>, endpoint echoes token.
@@ -305,7 +310,7 @@ Deno.serve(async (req) => {
         if (!id) return problem(400, "bad_request", "id required");
         const { data: sub } = await admin.from("wh_subscriptions").select("*").eq("id", id).maybeSingle();
         if (!sub) return problem(404, "not_found", "Subscription not found");
-        const az = await authorize(userId, sub.org_id, true);
+        const az = await authorize(userId, sub.org_id, true, req.headers.get("Authorization"));
         if (!az.allowed) return problem(403, "forbidden", "Organization admin required");
 
         const { data: ev, error: evErr } = await admin.from("wh_events").insert({
@@ -330,7 +335,7 @@ Deno.serve(async (req) => {
       case "deliveries.list": {
         const orgId = url.searchParams.get("org_id") ?? body.org_id;
         if (!orgId) return problem(400, "bad_request", "org_id required");
-        if (!(await authorize(userId, orgId, false)).allowed) return problem(403, "forbidden");
+        if (!(await authorize(userId, orgId, false, req.headers.get("Authorization"))).allowed) return problem(403, "forbidden");
         const status = url.searchParams.get("status");
         const subId = url.searchParams.get("subscription_id");
         const eventType = url.searchParams.get("event_type");
@@ -351,7 +356,7 @@ Deno.serve(async (req) => {
         if (!id) return problem(400, "bad_request", "id required");
         const { data: d } = await admin.from("wh_deliveries").select("*").eq("id", id).maybeSingle();
         if (!d) return problem(404, "not_found", "Delivery not found");
-        if (!(await authorize(userId, d.org_id, false)).allowed) return problem(403, "forbidden");
+        if (!(await authorize(userId, d.org_id, false, req.headers.get("Authorization"))).allowed) return problem(403, "forbidden");
         const [{ data: attempts }, { data: event }] = await Promise.all([
           admin.from("wh_delivery_attempts").select("*").eq("delivery_id", id).order("attempt"),
           admin.from("wh_events").select("*").eq("id", d.event_id).maybeSingle(),
@@ -375,7 +380,7 @@ Deno.serve(async (req) => {
         const parsed = schema.safeParse(body);
         if (!parsed.success) return problem(400, "validation_failed", JSON.stringify(parsed.error.flatten().fieldErrors));
         const p = parsed.data;
-        if (!(await authorize(userId, p.org_id, true)).allowed) return problem(403, "forbidden", "Organization admin required");
+        if (!(await authorize(userId, p.org_id, true, req.headers.get("Authorization"))).allowed) return problem(403, "forbidden", "Organization admin required");
         const { data, error } = await admin.rpc("wh_replay", {
           _mode: p.mode, _org_id: p.org_id,
           _subscription_id: p.subscription_id ?? null,
@@ -392,7 +397,7 @@ Deno.serve(async (req) => {
       case "health": {
         const orgId = url.searchParams.get("org_id") ?? body.org_id;
         if (!orgId) return problem(400, "bad_request", "org_id required");
-        if (!(await authorize(userId, orgId, false)).allowed) return problem(403, "forbidden");
+        if (!(await authorize(userId, orgId, false, req.headers.get("Authorization"))).allowed) return problem(403, "forbidden");
         const { data, error } = await admin.from("wh_endpoint_health").select("*").eq("org_id", orgId);
         if (error) return problem(500, "internal", error.message);
         return ok({ health: data ?? [] });
@@ -402,7 +407,7 @@ Deno.serve(async (req) => {
         const orgId = url.searchParams.get("org_id") ?? body.org_id;
         const hours = Math.min(Number(url.searchParams.get("hours") ?? 24), 720);
         if (!orgId) return problem(400, "bad_request", "org_id required");
-        if (!(await authorize(userId, orgId, false)).allowed) return problem(403, "forbidden");
+        if (!(await authorize(userId, orgId, false, req.headers.get("Authorization"))).allowed) return problem(403, "forbidden");
         const { data, error } = await admin.rpc("wh_dashboard_metrics", { _org: orgId, _hours: hours });
         if (error) return problem(500, "internal", error.message);
         return ok({ metrics: data });
@@ -410,7 +415,7 @@ Deno.serve(async (req) => {
 
       case "events.publish": {
         // Manual publish, platform admins only | used for backfills and drills.
-        if (!hasVerifiedAdminSession(await isPlatformAdmin(userId), req.headers.get("Authorization"))) {
+        if (!(await isPlatformAdmin(userId, req.headers.get("Authorization")))) {
           return problem(403, "forbidden", "Platform admin with two-step verification required");
         }
         const schema = z.object({

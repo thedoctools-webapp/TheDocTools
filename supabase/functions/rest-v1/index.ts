@@ -142,9 +142,12 @@ const routes: Route[] = [
   {
     method: "POST",
     match: (p) => matchReplayDeliveryPath(p) !== null,
-    handle: async ({ path, caller }) => {
+    handle: async ({ path, caller, req }) => {
       const id = matchReplayDeliveryPath(path)!;
-      return { body: await handleReplayDelivery(id, caller), envelope: true };
+      return {
+        body: await handleReplayDelivery(id, caller, req.headers.get("Authorization")),
+        envelope: true,
+      };
     },
   },
   // -------- Wave 1 additions --------

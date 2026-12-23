@@ -3,6 +3,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 import { generateEs256KeyPair } from "../_shared/jwks.ts";
+import { hasVerifiedAdminSession } from "../_shared/security-boundaries.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -35,7 +36,7 @@ Deno.serve(async (req) => {
     });
   }
   const { data: isAdmin } = await admin.rpc("has_role", { _user_id: userId, _role: "admin" });
-  if (!isAdmin) {
+  if (!hasVerifiedAdminSession(Boolean(isAdmin), authHeader)) {
     return new Response(JSON.stringify({ error: "forbidden" }), {
       status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
