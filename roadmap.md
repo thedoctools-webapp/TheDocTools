@@ -382,3 +382,12 @@
 - [ ] Seen, not changed: `ai-agent-runs-digest` and `ai-cost-monthly-digest` ask the AI run table for fields it does not have (`agent_id`, `input_tokens`, `output_tokens`, `credits`, `tenant_id`), so they likely fail on every run; not run to confirm.
 - [ ] Not checked for this rule: about 40 older admin screens with a count in a heading only, `notification-digest`, `error-groups-digest`, `content-stale-report`, database summary functions (`rollup_category_analytics`, `page_vitals_daily`), Team, roadmap, content health and compliance region counts (unbounded reads of small lists).
 - [ ] Remaining Phase 3: tool-use event mapping to the existing registry, monitoring task outcome checks, final permission and all-tool regression. No schedule or retention change is authorized.
+
+## Phase 4 | CMS expansion (24 December 2026)
+- [x] Read owner brief and audit existing routes, article fields/rows, content policies, indexes, storage and active schedules. Report: `docs/audits/phase4a-cms-audit-2026-12-24.md`.
+- [x] Document reuse architecture, confirmed gaps, additive migration scope, permissions and rollback gates in `docs/architecture/phase4-cms-foundation.md`.
+- [x] Implement isolated portable draft JSON contract with stable block IDs, URL validation and bounded input; not connected to live content writes.
+- [x] Final application suite: 201 files, 1,733 tests passed, including 20 new document-contract checks; recorded build passed.
+- [x] Browser audit: all five published articles and canonical URLs pass; guest CMS access refused. No published content altered.
+- [ ] 4A acceptance blocked: owner approval for shared live Cloud changes, refreshed backup evidence and isolated migration testing; then ownership/status RLS, immutable revisions, draft/live separation and MFA access tests. Do not start 4B before acceptance.
+- [ ] 4B-4H wait on 4A: dashboard, block editor, media, workflow, SEO/public blog, scheduling/revisions, import and final all-tool QA. No production deployment, publishing, deletion or schedule activation authorized.
