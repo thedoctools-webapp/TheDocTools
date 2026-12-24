@@ -1,6 +1,7 @@
 // D+180 | Growth loops admin | K-factor, referral velocity, viral coefficient.
 import { Helmet } from "react-helmet-async";
 import { useQuery } from "@tanstack/react-query";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,20 +22,24 @@ function useGrowthMetrics() {
     queryKey: ["admin.growth"],
     queryFn: async () => {
       const since = new Date(Date.now() - 30 * 24 * 3600_000).toISOString();
-      const [codesRes, signupsRes, activeRes] = await Promise.all([
-        supabase.from("referral_codes").select("user_id, uses, credits_earned"),
-        supabase
-          .from("referral_signups")
-          .select("id, code, referrer_id, referee_id, credits_granted, created_at")
-          .gte("created_at", since)
-          .order("created_at", { ascending: false }),
+      // Codes and signups are read in pages so the sums cover every record.
+      const [codes, signups, activeRes] = await Promise.all([
+        readAllRows<{ user_id: string; uses: number | null; credits_earned: number | null }>("referral_codes", (lo, hi) =>
+          (supabase as any).from("referral_codes").select("user_id, uses, credits_earned")
+            .order("user_id", { ascending: true }).order("code", { ascending: true }).range(lo, hi)),
+        readAllRows<Signup>("referral_signups", (lo, hi) =>
+          (supabase as any)
+            .from("referral_signups")
+            .select("id, code, referrer_id, referee_id, credits_granted, created_at")
+            .gte("created_at", since)
+            .order("created_at", { ascending: false })
+            .order("id", { ascending: true })
+            .range(lo, hi)),
         supabase
           .from("profiles")
           .select("id", { count: "exact", head: true })
           .gte("created_at", since),
       ]);
-      const codes = codesRes.data ?? [];
-      const signups = (signupsRes.data ?? []) as Signup[];
       const activeUsers = activeRes.count ?? 0;
       const totalInvites = codes.reduce((n, c) => n + (c.uses || 0), 0);
       const invitesPerUser = codes.length ? totalInvites / codes.length : 0;

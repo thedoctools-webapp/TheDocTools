@@ -4,6 +4,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { authenticateCronRequest } from "../_shared/cron-auth.ts";
+import { readAllRows } from "../_shared/read-all.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -17,11 +18,20 @@ Deno.serve(async (req) => {
   const start = `${day}T00:00:00Z`;
   const end = `${day}T23:59:59Z`;
 
-  const { data: installs, error } = await admin
-    .from("listing_installs")
-    .select("listing_id, workspace_id")
-    .gte("installed_at", start)
-    .lte("installed_at", end);
+  // Every install of the day is read in pages; a failed read stops the rollup.
+  let installs: { listing_id: string; workspace_id: string | null }[] = [];
+  let error: Error | null = null;
+  try {
+    installs = await readAllRows("listing_installs", (lo, hi) => admin
+      .from("listing_installs")
+      .select("listing_id, workspace_id")
+      .gte("installed_at", start)
+      .lte("installed_at", end)
+      .order("installed_at", { ascending: true }).order("id", { ascending: true })
+      .range(lo, hi) as any);
+  } catch (e) {
+    error = e as Error;
+  }
   if (error) {
     return new Response(JSON.stringify({ error: error.message }), {
       status: 500,

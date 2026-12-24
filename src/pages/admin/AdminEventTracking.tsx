@@ -46,17 +46,23 @@ export default function AdminEventTracking() {
   const [sessions, setSessions] = useState<SessionRow[]>([]);
   const [filter, setFilter] = useState("");
   const [loading, setLoading] = useState(true);
+  const [dayCounts, setDayCounts] = useState<{ accepted: number; rejected: number } | null>(null);
 
   async function load() {
     setLoading(true);
-    const [d, e, q, g, m, s] = await Promise.all([
+    const dayAgo = new Date(Date.now() - 864e5).toISOString();
+    const [d, e, q, g, m, s, okCount, badCount] = await Promise.all([
       supabase.from("track_event_defs").select("*").order("name"),
       supabase.from("track_events").select("id,name,event_type,source,user_id,session_id,occurred_at,properties").order("occurred_at", { ascending: false }).limit(100),
       supabase.from("track_event_dlq").select("id,event_name,reason,errors,created_at").order("created_at", { ascending: false }).limit(50),
       supabase.from("track_goals").select("id,key,name,goal_type,trigger_event,status,conversion_window_hours").order("key"),
       supabase.from("track_metric_defs").select("id,key,name,aggregation,source_event,status,owner").order("key"),
       supabase.from("track_sessions").select("session_id,user_id,started_at,event_count,device,country,entry_path,exit_path").order("started_at", { ascending: false }).limit(50),
+      // Exact 24-hour counts for the rejection rate, not the two short lists above.
+      supabase.from("track_events").select("id", { count: "exact", head: true }).gte("occurred_at", dayAgo),
+      supabase.from("track_event_dlq").select("id", { count: "exact", head: true }).gte("created_at", dayAgo),
     ]);
+    setDayCounts(okCount.error || badCount.error ? null : { accepted: okCount.count ?? 0, rejected: badCount.count ?? 0 });
     setDefs((d.data as EventDef[]) ?? []);
     setEvents((e.data as EventRow[]) ?? []);
     setDlq((q.data as DlqRow[]) ?? []);
@@ -69,12 +75,12 @@ export default function AdminEventTracking() {
   useEffect(() => { void load(); }, []);
 
   const health = useMemo(() => {
-    const total = events.length + dlq.length;
-    const rejectRate = total > 0 ? (dlq.length / total) * 100 : 0;
+    const total = dayCounts ? dayCounts.accepted + dayCounts.rejected : 0;
+    const rejectRate = !dayCounts ? null : total > 0 ? (dayCounts.rejected / total) * 100 : 0;
     const freshest = events[0]?.occurred_at ? new Date(events[0].occurred_at) : null;
     const lagMinutes = freshest ? Math.max(0, Math.round((Date.now() - freshest.getTime()) / 60000)) : null;
     return { rejectRate, lagMinutes, active: defs.filter((d) => d.status === "active").length };
-  }, [events, dlq, defs]);
+  }, [events, dayCounts, defs]);
 
   async function setStatus(def: EventDef, status: string) {
     const { error } = await supabase.from("track_event_defs").update({ status }).eq("id", def.id);
@@ -102,8 +108,8 @@ export default function AdminEventTracking() {
           <CardContent className="text-2xl font-semibold">{health.active}</CardContent>
         </Card>
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Rejection rate (recent)</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{health.rejectRate.toFixed(1)}%</CardContent>
+          <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Rejection rate (24 hours)</CardTitle></CardHeader>
+          <CardContent className="text-2xl font-semibold">{health.rejectRate === null ? "Unavailable" : `${health.rejectRate.toFixed(1)}%`}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Data freshness</CardTitle></CardHeader>

@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { DollarSign, TrendingUp, AlertTriangle, RefreshCw } from "lucide-react";
@@ -52,6 +53,7 @@ interface Forecast {
 
 export default function AdminFinOps() {
   const [rows, setRows] = useState<CostRow[]>([]);
+  const [last30, setLast30] = useState<CostRow[] | null>([]);
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [forecasts, setForecasts] = useState<Forecast[]>([]);
@@ -66,6 +68,15 @@ export default function AdminFinOps() {
       (supabase as any).from("capacity_forecasts").select("*").order("computed_at", { ascending: false }).limit(20),
     ]);
     setRows(c.data ?? []);
+    // 30-day cards: every cost record dated in the last 30 days, not the first 30 rows.
+    const from30 = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10);
+    try {
+      setLast30(await readAllRows<CostRow>("tenant_cost_daily", (lo, hi) =>
+        (supabase as any).from("tenant_cost_daily").select("*").gte("date", from30)
+          .order("date", { ascending: false }).order("id", { ascending: true }).range(lo, hi)));
+    } catch {
+      setLast30(null);
+    }
     setBudgets(b.data ?? []);
     setAlerts(a.data ?? []);
     setForecasts(f.data ?? []);
@@ -73,11 +84,12 @@ export default function AdminFinOps() {
 
   useEffect(() => { load(); }, []);
 
-  const last30 = rows.slice(0, 30);
-  const mtdTotal = last30.reduce((s, r) => s + Number(r.total_usd), 0);
-  const aiTotal = last30.reduce((s, r) => s + Number(r.ai_cost_usd), 0);
-  const execTotal = last30.reduce((s, r) => s + Number(r.execution_cost_usd), 0);
-  const storageTotal = last30.reduce((s, r) => s + Number(r.storage_cost_usd), 0);
+  const sum30 = (key: keyof CostRow) =>
+    last30 ? `$${last30.reduce((s, r) => s + Number(r[key] ?? 0), 0).toFixed(2)}` : "Unavailable";
+  const mtdTotal = sum30("total_usd");
+  const aiTotal = sum30("ai_cost_usd");
+  const execTotal = sum30("execution_cost_usd");
+  const storageTotal = sum30("storage_cost_usd");
 
   async function runRollup() {
     setRunning(true);
@@ -134,19 +146,19 @@ export default function AdminFinOps() {
           <div className="grid gap-4 sm:grid-cols-4">
             <Card>
               <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">30d total</CardTitle></CardHeader>
-              <CardContent><div className="text-2xl font-bold">${mtdTotal.toFixed(2)}</div></CardContent>
+              <CardContent><div className="text-2xl font-bold">{mtdTotal}</div></CardContent>
             </Card>
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">AI</CardTitle></CardHeader>
-              <CardContent><div className="text-2xl font-bold">${aiTotal.toFixed(2)}</div></CardContent>
+              <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">AI (30d)</CardTitle></CardHeader>
+              <CardContent><div className="text-2xl font-bold">{aiTotal}</div></CardContent>
             </Card>
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Execution</CardTitle></CardHeader>
-              <CardContent><div className="text-2xl font-bold">${execTotal.toFixed(2)}</div></CardContent>
+              <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Execution (30d)</CardTitle></CardHeader>
+              <CardContent><div className="text-2xl font-bold">{execTotal}</div></CardContent>
             </Card>
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Storage</CardTitle></CardHeader>
-              <CardContent><div className="text-2xl font-bold">${storageTotal.toFixed(2)}</div></CardContent>
+              <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Storage (30d)</CardTitle></CardHeader>
+              <CardContent><div className="text-2xl font-bold">{storageTotal}</div></CardContent>
             </Card>
           </div>
 

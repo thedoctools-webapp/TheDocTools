@@ -2,6 +2,7 @@
 // "No results" queries are a direct list of tools people want but cannot find.
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { Panel, EmptyState } from "@/pages/dash/dashUi";
 
@@ -10,13 +11,16 @@ const GrowthSearches = () => {
   const { data = [] } = useQuery({
     queryKey: ["dash-growth-searches", since],
     queryFn: async () => {
-      const { data } = await supabase
-        .from("search_query_log")
-        .select("query_text, results_count")
-        .gte("created_at", since)
-        .order("created_at", { ascending: false })
-        .limit(5000);
-      return data ?? [];
+      // Every search of the 30 days is read in pages so the rankings are complete.
+      return readAllRows<{ query_text: string | null; results_count: number | null }>("search_query_log", (lo, hi) =>
+        (supabase as any)
+          .from("search_query_log")
+          .select("query_text, results_count")
+          .gte("created_at", since)
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: true })
+          .range(lo, hi),
+      );
     },
   });
 

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -113,14 +114,16 @@ export default function AdminExecutionEngine() {
     refetchInterval: 15_000,
     queryFn: async () => {
       const since = new Date(Date.now() - 24 * 3600_000).toISOString();
-      const { data, error } = await supabase
-        .from("tool_executions")
-        .select("id, tool_slug, status, attempt, duration_ms, correlation_id, created_at, started_at, finished_at, metadata")
-        .gte("created_at", since)
-        .order("created_at", { ascending: false })
-        .limit(200);
-      if (error) throw error;
-      return (data ?? []) as Exec[];
+      // Every execution of the 24 hours is read in pages so the gauges are complete.
+      return readAllRows<Exec>("tool_executions", (lo, hi) =>
+        (supabase as any)
+          .from("tool_executions")
+          .select("id, tool_slug, status, attempt, duration_ms, correlation_id, created_at, started_at, finished_at, metadata")
+          .gte("created_at", since)
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: true })
+          .range(lo, hi),
+      );
     },
   });
 

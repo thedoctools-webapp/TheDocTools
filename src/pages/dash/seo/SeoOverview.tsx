@@ -2,6 +2,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import KpiCard from "@/components/app/KpiCard";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeading, Panel } from "../dashUi";
 
@@ -9,11 +10,14 @@ const SeoOverview = () => {
   const { data } = useQuery({
     queryKey: ["seo-overview"],
     queryFn: async () => {
-      const [{ count: toolCount }, content] = await Promise.all([
+      const [{ count: toolCount, error: toolError }, rows] = await Promise.all([
         supabase.from("tools").select("*", { count: "exact", head: true }).is("deleted_at", null).eq("status", "published"),
-        supabase.from("tool_content").select("tool_id, seo_title, seo_meta"),
+        // Every content entry is read in pages so the three checks are complete.
+        readAllRows<{ tool_id: string; seo_title: string | null; seo_meta: string | null }>("tool_content", (lo, hi) =>
+          (supabase as any).from("tool_content").select("tool_id, seo_title, seo_meta")
+            .order("id", { ascending: true }).range(lo, hi)),
       ]);
-      const rows = content.data ?? [];
+      if (toolError) throw toolError;
       const missingMeta = rows.filter((r) => !r.seo_meta || r.seo_meta.trim() === "").length;
       const titles = new Map<string, number>();
       rows.forEach((r) => {

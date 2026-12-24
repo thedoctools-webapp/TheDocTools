@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Gauge, RefreshCw } from "lucide-react";
@@ -36,6 +37,7 @@ function ratingColor(pct: number): "default" | "secondary" | "destructive" {
 
 export default function AdminWebVitals() {
   const [daily, setDaily] = useState<DailyRow[]>([]);
+  const [windowRows, setWindowRows] = useState<DailyRow[] | null>([]);
   const [live, setLive] = useState<EventRow[]>([]);
   const [running, setRunning] = useState(false);
   const [tab, setTab] = useState("summary");
@@ -46,6 +48,15 @@ export default function AdminWebVitals() {
       (supabase as any).from("web_vitals_events").select("id, metric, value, rating, path, device, created_at").order("created_at", { ascending: false }).limit(50),
     ]);
     setDaily(d.data ?? []);
+    // Summary cards: every daily record of the last 30 days, read in pages.
+    const from30 = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10);
+    try {
+      setWindowRows(await readAllRows<DailyRow>("web_vitals_daily", (lo, hi) =>
+        (supabase as any).from("web_vitals_daily").select("metric, sample_count, p75, good_pct").gte("date", from30)
+          .order("date", { ascending: false }).order("id", { ascending: true }).range(lo, hi)));
+    } catch {
+      setWindowRows(null);
+    }
     setLive(l.data ?? []);
   }
 
@@ -63,9 +74,9 @@ export default function AdminWebVitals() {
     } finally { setRunning(false); }
   }
 
-  // Latest per-metric summary from most recent daily rows
+  // Per-metric summary over the last 30 days, weighted by sample count
   const summary = METRICS.map((m) => {
-    const rows = daily.filter((r) => r.metric === m);
+    const rows = (windowRows ?? []).filter((r) => r.metric === m);
     const totalSamples = rows.reduce((s, r) => s + r.sample_count, 0);
     const weighted = rows.reduce((s, r) => s + r.p75 * r.sample_count, 0);
     const p75 = totalSamples > 0 ? weighted / totalSamples : 0;
@@ -99,10 +110,10 @@ export default function AdminWebVitals() {
             {summary.map((s) => (
               <Card key={s.metric}>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm text-muted-foreground">{s.metric} p75</CardTitle>
+                  <CardTitle className="text-sm text-muted-foreground">{s.metric} p75 (30d)</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">{fmt(s.metric, s.p75)}</div>
+                  <div className="text-2xl font-bold">{windowRows === null ? "Unavailable" : fmt(s.metric, s.p75)}</div>
                   <Badge variant={ratingColor(s.goodPct)} className="mt-2 text-xs">
                     {s.goodPct.toFixed(0)}% good
                   </Badge>

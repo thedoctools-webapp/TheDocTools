@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -25,13 +26,14 @@ export default function AdminOAuthApps() {
   const { data, isLoading } = useQuery({
     queryKey: ["admin-oauth-apps", status],
     queryFn: async () => {
-      let q = supabase.from("oauth_apps")
-        .select("id, owner_id, name, description, homepage_url, redirect_uris, scopes, client_id, client_secret_prefix, status, created_at, last_used_at")
-        .order("created_at", { ascending: false }).limit(200);
-      if (status !== "all") q = q.eq("status", status);
-      const { data, error } = await q;
-      if (error) throw error;
-      return (data ?? []) as Row[];
+      // Every matching app is read in pages so the status counts are complete.
+      return readAllRows<Row>("oauth_apps", (lo, hi) => {
+        let q: any = supabase.from("oauth_apps")
+          .select("id, owner_id, name, description, homepage_url, redirect_uris, scopes, client_id, client_secret_prefix, status, created_at, last_used_at")
+          .order("created_at", { ascending: false }).order("id", { ascending: true });
+        if (status !== "all") q = q.eq("status", status);
+        return q.range(lo, hi);
+      });
     },
   });
 

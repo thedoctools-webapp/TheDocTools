@@ -1,6 +1,7 @@
 // Wave P | /admin/errors — Sentry-style error triage over `error_groups`.
 // Read-only list with filters (level, service, resolved) plus resolve/reopen actions.
 import { useEffect, useMemo, useState } from "react";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -32,17 +33,24 @@ export default function AdminErrorGroups() {
 
   const load = async () => {
     setLoading(true);
-    let query = supabase
-      .from("error_groups")
-      .select("id, fingerprint, message, level, service, event_count, first_seen_at, last_seen_at, resolved_at, sample")
-      .order("last_seen_at", { ascending: false })
-      .limit(200);
-    if (level !== "all") query = query.eq("level", level);
-    if (status === "open") query = query.is("resolved_at", null);
-    if (status === "resolved") query = query.not("resolved_at", "is", null);
-    const { data, error } = await query;
-    if (error) toast.error(error.message);
-    setRows((data ?? []) as Row[]);
+    // Every matching group is read in pages so the three totals are complete.
+    let data: Row[] = [];
+    try {
+      data = await readAllRows<Row>("error_groups", (lo, hi) => {
+        let query: any = supabase
+          .from("error_groups")
+          .select("id, fingerprint, message, level, service, event_count, first_seen_at, last_seen_at, resolved_at, sample")
+          .order("last_seen_at", { ascending: false })
+          .order("id", { ascending: true });
+        if (level !== "all") query = query.eq("level", level);
+        if (status === "open") query = query.is("resolved_at", null);
+        if (status === "resolved") query = query.not("resolved_at", "is", null);
+        return query.range(lo, hi);
+      });
+    } catch (e) {
+      toast.error(`Totals unavailable: ${(e as Error).message}`);
+    }
+    setRows(data);
     setLoading(false);
   };
 
@@ -119,7 +127,7 @@ export default function AdminErrorGroups() {
             <p className="text-sm text-muted-foreground">No error groups match the current filters.</p>
           ) : (
             <div className="divide-y">
-              {filtered.map((r) => (
+              {filtered.slice(0, 200).map((r) => (
                 <div key={r.id} className="py-3 flex items-start gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">

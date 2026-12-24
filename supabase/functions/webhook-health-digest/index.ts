@@ -5,6 +5,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { requireCronAuth } from "../_shared/cronAuth.ts";
+import { readAllRows } from "../_shared/read-all.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -25,10 +26,15 @@ Deno.serve(async (req) => {
       .from("admin_alert_webhooks")
       .select("id, name, enabled, disabled_reason, consecutive_dead");
 
-    const { data: deliveries } = await supabase
-      .from("admin_alert_webhook_deliveries")
-      .select("webhook_id, status")
-      .gte("created_at", since);
+    // Every delivery of the week is read in pages; a failed read stops the digest.
+    const deliveries = await readAllRows<{ webhook_id: string | null; status: string }>(
+      "admin_alert_webhook_deliveries",
+      (lo, hi) => supabase
+        .from("admin_alert_webhook_deliveries")
+        .select("webhook_id, status")
+        .gte("created_at", since)
+        .order("created_at", { ascending: true }).order("id", { ascending: true })
+        .range(lo, hi) as any);
 
     const stats = new Map<string, { ok: number; failed: number; dead: number; total: number }>();
     for (const d of deliveries ?? []) {

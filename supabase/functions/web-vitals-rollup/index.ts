@@ -2,6 +2,7 @@
 // per (path, metric, device). Also prunes raw events older than 7 days.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { requirePlatformAdminOrCronRequest } from "../_shared/authz.ts";
+import { readAllRows } from "../_shared/read-all.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -32,13 +33,14 @@ Deno.serve(async (req) => {
     const start = `${dayStr}T00:00:00Z`;
     const end = `${dayStr}T23:59:59Z`;
 
-    const { data: events, error } = await admin
+    // Every measurement of the day is read in pages; a failed read stops the rollup.
+    const events = await readAllRows<any>("web_vitals_events", (lo, hi) => admin
       .from("web_vitals_events")
       .select("metric, value, rating, path, device")
       .gte("created_at", start)
       .lte("created_at", end)
-      .limit(100000);
-    if (error) throw error;
+      .order("created_at", { ascending: true }).order("id", { ascending: true })
+      .range(lo, hi));
 
     const groups = new Map<string, { metric: string; path: string; device: string | null; values: number[]; good: number; poor: number }>();
     for (const e of events ?? []) {

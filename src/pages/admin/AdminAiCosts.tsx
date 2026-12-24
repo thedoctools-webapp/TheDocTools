@@ -2,6 +2,7 @@
 // Aggregates ai_runs by workspace over a selectable time window, showing
 // spend in credits, token totals, and per-model split.
 import { useEffect, useMemo, useState } from "react";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -46,17 +47,23 @@ export default function AdminAiCosts() {
   const load = async () => {
     setLoading(true);
     const since = new Date(Date.now() - WINDOWS[win] * 24 * 60 * 60 * 1000).toISOString();
-    const [{ data: runs, error }, { data: ws }] = await Promise.all([
-      supabase
-        .from("ai_runs")
-        .select("workspace_id, user_id, model, cost_credits, tokens_in, tokens_out, duration_ms, status, created_at")
-        .gte("created_at", since)
-        .order("created_at", { ascending: false })
-        .limit(5000),
-      supabase.from("workspaces").select("id, name"),
-    ]);
-    if (error) toast.error(error.message);
-    setRows((runs as Run[]) ?? []);
+    // Every run in the window is read in pages, so tenant totals are complete.
+    let runs: Run[] = [];
+    try {
+      runs = await readAllRows<Run>("ai_runs", (lo, hi) =>
+        (supabase as any)
+          .from("ai_runs")
+          .select("workspace_id, user_id, model, cost_credits, tokens_in, tokens_out, duration_ms, status, created_at")
+          .gte("created_at", since)
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: true })
+          .range(lo, hi),
+      );
+    } catch (e) {
+      toast.error(`Totals unavailable: ${(e as Error).message}`);
+    }
+    const { data: ws } = await supabase.from("workspaces").select("id, name");
+    setRows(runs);
     const map: Record<string, string> = {};
     for (const w of (ws as Workspace[]) ?? []) map[w.id] = w.name ?? w.id.slice(0, 8);
     setWorkspaces(map);

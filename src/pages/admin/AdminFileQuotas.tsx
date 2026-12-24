@@ -4,6 +4,7 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -47,21 +48,24 @@ export default function AdminFileQuotas() {
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "file-quotas"],
     queryFn: async () => {
-      const { data: quotas, error } = await supabase
-        .from("file_quota_usage")
-        .select("id,owner_id,bytes_used,bytes_limit,files_count,updated_at")
-        .order("bytes_used", { ascending: false })
-        .limit(500);
-      if (error) throw error;
-      const ids = Array.from(new Set((quotas ?? []).map((r) => r.owner_id)));
-      const profiles = ids.length
-        ? (
-            await supabase
-              .from("profiles")
-              .select("id,email,full_name")
-              .in("id", ids)
-          ).data ?? []
-        : [];
+      // Every quota record is read in pages so the four totals are complete.
+      const quotas = await readAllRows<any>("file_quota_usage", (lo, hi) =>
+        supabase
+          .from("file_quota_usage")
+          .select("id,owner_id,bytes_used,bytes_limit,files_count,updated_at")
+          .order("bytes_used", { ascending: false })
+          .order("id", { ascending: true })
+          .range(lo, hi),
+      );
+      const ids = Array.from(new Set(quotas.map((r) => r.owner_id)));
+      const profiles: any[] = [];
+      for (let i = 0; i < ids.length; i += 200) {
+        const { data: part } = await supabase
+          .from("profiles")
+          .select("id,email,full_name")
+          .in("id", ids.slice(i, i + 200));
+        profiles.push(...(part ?? []));
+      }
       const pmap = new Map(profiles.map((p: any) => [p.id, p]));
       return (quotas ?? []).map((r) => ({
         ...r,

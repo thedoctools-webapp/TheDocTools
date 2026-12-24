@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AlertTriangle, CheckCircle2, Activity, HardDrive } from "lucide-react";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { FILE_PLATFORM_SLOS, evaluateSlo, type FilePlatformSlo } from "@/lib/files/slo";
 
@@ -54,14 +55,16 @@ async function loadStats(): Promise<PlatformStats> {
     ops.push({ op: slo.op, total, errors: err, successRate: total === 0 ? 1 : ok / total });
   }
 
-  const [assetsRes, quarRes, pendRes, quotaRes] = await Promise.all([
+  const [assetsRes, quarRes, pendRes, quotaRows] = await Promise.all([
     supabase.from("file_assets").select("id", { count: "exact", head: true }).is("deleted_at", null),
     supabase.from("file_assets").select("id", { count: "exact", head: true }).eq("virus_scan_status", "infected"),
     supabase.from("file_assets").select("id", { count: "exact", head: true }).eq("virus_scan_status", "pending"),
-    supabase.from("file_quota_usage").select("bytes_used"),
+    // Every quota record is read in pages so the storage total is complete.
+    readAllRows<{ bytes_used: number | null }>("file_quota_usage", (lo, hi) =>
+      supabase.from("file_quota_usage").select("bytes_used").order("id", { ascending: true }).range(lo, hi)),
   ]);
 
-  const bytesUsed = (quotaRes.data ?? []).reduce((sum, r: { bytes_used: number | null }) => sum + Number(r.bytes_used ?? 0), 0);
+  const bytesUsed = quotaRows.reduce((sum, r: { bytes_used: number | null }) => sum + Number(r.bytes_used ?? 0), 0);
 
   return {
     ops,

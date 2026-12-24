@@ -5,6 +5,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { requireCronAuth } from "../_shared/cronAuth.ts";
+import { readAllRows } from "../_shared/read-all.ts";
 
 interface RunRow {
   tenant_id: string | null;
@@ -35,13 +36,14 @@ Deno.serve(async (req) => {
     const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
     const monthKey = start.toISOString().slice(0, 7);
 
-    const { data: runs, error } = await supabase
+    // Every run of the month is read in pages; a failed read stops the digest.
+    const runs = await readAllRows<RunRow>("ai_runs", (lo, hi) => supabase
       .from("ai_runs")
       .select("tenant_id, user_id, model, input_tokens, output_tokens, credits, status")
       .gte("created_at", start.toISOString())
       .lt("created_at", end.toISOString())
-      .limit(100000);
-    if (error) throw error;
+      .order("created_at", { ascending: true }).order("id", { ascending: true })
+      .range(lo, hi) as any);
 
     const rows = (runs ?? []) as RunRow[];
     const totalRuns = rows.length;

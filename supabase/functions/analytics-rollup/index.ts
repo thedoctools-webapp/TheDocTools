@@ -1,6 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { requirePlatformAdminOrCronRequest } from "../_shared/authz.ts";
+import { readAllRows } from "../_shared/read-all.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
@@ -14,11 +15,16 @@ Deno.serve(async (req) => {
     const from = `${day}T00:00:00Z`
     const to = `${day}T23:59:59Z`
 
-    const { data: events, error } = await sb
-      .from('analytics_events')
-      .select('event_name,user_id,session_id')
-      .gte('ts', from).lte('ts', to)
-    if (error) throw error
+    // Every event of the day is read in pages; a failed read stops the rollup.
+    const events = await readAllRows<{ event_name: string; user_id: string | null; session_id: string | null }>(
+      'analytics_events',
+      (lo, hi) => sb
+        .from('analytics_events')
+        .select('event_name,user_id,session_id')
+        .gte('ts', from).lte('ts', to)
+        .order('ts', { ascending: true }).order('id', { ascending: true })
+        .range(lo, hi),
+    )
 
     const groups = new Map<string, { count: number; users: Set<string>; sessions: Set<string> }>()
     for (const e of events ?? []) {

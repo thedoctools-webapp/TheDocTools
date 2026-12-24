@@ -4,6 +4,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { requirePlatformAdminOrCronRequest } from "../_shared/authz.ts";
+import { readAllRows } from "../_shared/read-all.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -24,11 +25,15 @@ async function rollupDay(dateISO: string) {
   const dayEnd = `${dateISO}T23:59:59.999Z`;
 
   // AI runs (no tenant_id column on ai_runs — bucket globally as null tenant).
-  const { data: aiRows } = await admin
+  // Each list is read in pages; a failed read stops the rollup instead of
+  // writing a cost record from part of the day.
+  const aiRows = await readAllRows<any>("ai_runs", (lo, hi) => admin
     .from("ai_runs")
     .select("cost_credits, tokens_in, tokens_out")
     .gte("created_at", dayStart)
-    .lte("created_at", dayEnd);
+    .lte("created_at", dayEnd)
+    .order("created_at", { ascending: true }).order("id", { ascending: true })
+    .range(lo, hi));
   const ai = (aiRows ?? []).reduce(
     (acc, r: any) => {
       acc.credits += Number(r.cost_credits ?? 0);
@@ -41,11 +46,13 @@ async function rollupDay(dateISO: string) {
   );
 
   // Tool executions by tenant
-  const { data: execRows } = await admin
+  const execRows = await readAllRows<any>("tool_executions", (lo, hi) => admin
     .from("tool_executions")
     .select("tenant_id, duration_ms")
     .gte("created_at", dayStart)
-    .lte("created_at", dayEnd);
+    .lte("created_at", dayEnd)
+    .order("created_at", { ascending: true }).order("id", { ascending: true })
+    .range(lo, hi));
   const execByTenant = new Map<string | null, { seconds: number; count: number }>();
   for (const r of execRows ?? []) {
     const k = (r as any).tenant_id ?? null;
@@ -56,11 +63,12 @@ async function rollupDay(dateISO: string) {
   }
 
   // Storage snapshot (current live size — approximate for the day).
-  const { data: storageAgg } = await admin
+  const storageAgg = await readAllRows<any>("file_assets", (lo, hi) => admin
     .from("file_assets")
     .select("size_bytes")
     .is("deleted_at", null)
-    .limit(50000);
+    .order("id", { ascending: true })
+    .range(lo, hi));
   const totalGb =
     (storageAgg ?? []).reduce((s, r: any) => s + Number(r.size_bytes ?? 0), 0) / 1024 ** 3;
   const storageDailyUsd = (totalGb * STORAGE_GB_MONTH_USD) / 30;

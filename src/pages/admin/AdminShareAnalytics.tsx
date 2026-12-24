@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -38,13 +39,15 @@ export default function AdminShareAnalytics() {
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "share-analytics"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("file_shares")
-        .select("id,file_id,permission,expires_at,max_downloads,download_count,revoked_at,created_at")
-        .order("created_at", { ascending: false })
-        .limit(1000);
-      if (error) throw error;
-      return (data ?? []) as Share[];
+      // Every share link is read in pages so counts and download totals are complete.
+      return readAllRows<Share>("file_shares", (lo, hi) =>
+        (supabase as any)
+          .from("file_shares")
+          .select("id,file_id,permission,expires_at,max_downloads,download_count,revoked_at,created_at")
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: true })
+          .range(lo, hi),
+      );
     },
     refetchInterval: 30_000,
   });
@@ -98,11 +101,13 @@ export default function AdminShareAnalytics() {
     setBulking(true);
     try {
       const ids = stats.cleanupable.map((s) => s.id);
-      const { error } = await supabase
-        .from("file_shares")
-        .update({ revoked_at: new Date().toISOString() })
-        .in("id", ids);
-      if (error) throw error;
+      for (let i = 0; i < ids.length; i += 200) {
+        const { error } = await supabase
+          .from("file_shares")
+          .update({ revoked_at: new Date().toISOString() })
+          .in("id", ids.slice(i, i + 200));
+        if (error) throw error;
+      }
       toast.success(`Revoked ${ids.length} share link(s)`);
       qc.invalidateQueries({ queryKey: ["admin", "share-analytics"] });
     } catch (e) {

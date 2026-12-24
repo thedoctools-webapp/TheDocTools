@@ -67,13 +67,26 @@ const Growth = () => {
   const topEvents = eventSums?.topEvents ?? [];
   const topTools = useMemo(() => topToolsByRuns(tools ?? []), [tools]);
   // A figure is shown only when its whole list was read.
+  const pending = (failed: boolean) => (failed ? "Unavailable" : "-");
   const totals = {
-    events: eventSums ? eventSums.events : "Unavailable",
-    people: eventSums ? eventSums.userDays : "Unavailable",
-    runs: tools ? tools.reduce((s, r) => s + Number(r.run_count ?? 0), 0) : "Unavailable",
+    events: eventSums ? eventSums.events : pending(dailyQuery.isError),
+    people: eventSums ? eventSums.userDays : pending(dailyQuery.isError),
+    runs: tools ? tools.reduce((s, r) => s + Number(r.run_count ?? 0), 0) : pending(toolsQuery.isError),
   };
 
-  const live = experiments.filter((e) => e.status === "running").length;
+  // Exact count of running experiments; the list below shows only the newest 25.
+  const liveQuery = useQuery({
+    queryKey: ["dash-growth-live-experiments"],
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from("experiments")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "running");
+      if (error) throw error;
+      return count ?? 0;
+    },
+  });
+  const live = liveQuery.data ?? pending(liveQuery.isError);
 
   return (
     <>

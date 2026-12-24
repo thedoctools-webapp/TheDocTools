@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -40,10 +41,14 @@ export default function AdminAiObservability() {
   async function load() {
     setLoading(true);
     const from = since(RANGES[range]);
+    // Figures are computed over every run and cache entry in the range, read in pages.
+    const allOrEmpty = async <T,>(list: string, page: (lo: number, hi: number) => any): Promise<{ data: T[] }> => {
+      try { return { data: await readAllRows<T>(list, page) }; } catch { return { data: [] }; }
+    };
     const [r1, r2, r3, r4, r5] = await Promise.all([
-      supabase.from("ai_runs").select("id,tool_id,model,status,tokens_in,tokens_out,cost_credits,duration_ms,error,input,created_at").gte("created_at", from).order("created_at", { ascending: false }).limit(1000),
+      allOrEmpty<Run>("ai_runs", (lo, hi) => supabase.from("ai_runs").select("id,tool_id,model,status,tokens_in,tokens_out,cost_credits,duration_ms,error,input,created_at").gte("created_at", from).order("created_at", { ascending: false }).order("id", { ascending: true }).range(lo, hi)),
       supabase.from("ai_agent_runs").select("id,agent_id,status,steps_used,tokens_in,tokens_out,cost_credits,duration_ms,error,created_at").gte("created_at", from).order("created_at", { ascending: false }).limit(500),
-      supabase.from("ai_response_cache").select("hit_count").gte("last_hit_at", from),
+      allOrEmpty<{ hit_count: number | null }>("ai_response_cache", (lo, hi) => supabase.from("ai_response_cache").select("hit_count").gte("last_hit_at", from).order("cache_key", { ascending: true }).range(lo, hi)),
       supabase.from("ai_moderation_events").select("id,tool_slug,reason,matched_rule,severity,created_at").gte("created_at", from).order("created_at", { ascending: false }).limit(200),
       supabase.from("ai_budget_usage").select("tenant_id,tool_slug,usage_date,credits_used,requests_count").gte("usage_date", from.slice(0, 10)).order("usage_date", { ascending: false }).limit(500),
     ]);

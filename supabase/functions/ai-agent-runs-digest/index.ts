@@ -11,6 +11,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { authenticateCronRequest } from "../_shared/cron-auth.ts";
+import { readAllRows } from "../_shared/read-all.ts";
 
 interface RunRow {
   agent_id: string | null;
@@ -43,14 +44,15 @@ Deno.serve(async (req) => {
   const dayKey = start.toISOString().slice(0, 10);
 
   try {
-    const { data: runs, error } = await admin
+    // Every agent run of the day is read in pages; a failed read stops the digest.
+    const runs = await readAllRows<RunRow>("ai_runs", (lo, hi) => admin
       .from("ai_runs")
       .select("agent_id, user_id, status, input_tokens, output_tokens, credits")
       .gte("created_at", start.toISOString())
       .lt("created_at", end.toISOString())
       .not("agent_id", "is", null)
-      .limit(10000);
-    if (error) throw error;
+      .order("created_at", { ascending: true }).order("id", { ascending: true })
+      .range(lo, hi) as any);
 
     // Load agent -> owner map.
     const agentIds = Array.from(new Set(((runs ?? []) as RunRow[]).map((r) => r.agent_id).filter(Boolean))) as string[];

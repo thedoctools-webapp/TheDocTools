@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -29,11 +30,13 @@ export default function AdminOAuthAnalytics() {
   const { data: apps, isLoading: appsLoading } = useQuery({
     queryKey: ["admin-oauth-apps-all"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("oauth_apps")
-        .select("id, name, client_id, status, owner_id");
-      if (error) throw error;
-      return (data ?? []) as App[];
+      return readAllRows<App>("oauth_apps", (lo, hi) =>
+        (supabase as any)
+          .from("oauth_apps")
+          .select("id, name, client_id, status, owner_id")
+          .order("id", { ascending: true })
+          .range(lo, hi),
+      );
     },
   });
 
@@ -42,13 +45,16 @@ export default function AdminOAuthAnalytics() {
     queryFn: async () => {
       const since = new Date();
       since.setDate(since.getDate() - 30);
-      const { data, error } = await supabase
-        .from("oauth_app_usage_daily")
-        .select("app_id, day, authorizations, token_exchanges, api_calls, errors")
-        .gte("day", since.toISOString().slice(0, 10))
-        .order("day", { ascending: true });
-      if (error) throw error;
-      return (data ?? []) as UsageRow[];
+      // Every usage record of the 30 days is read in pages.
+      return readAllRows<UsageRow>("oauth_app_usage_daily", (lo, hi) =>
+        (supabase as any)
+          .from("oauth_app_usage_daily")
+          .select("app_id, day, authorizations, token_exchanges, api_calls, errors")
+          .gte("day", since.toISOString().slice(0, 10))
+          .order("day", { ascending: true })
+          .order("app_id", { ascending: true })
+          .range(lo, hi),
+      );
     },
   });
 
