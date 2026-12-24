@@ -4,6 +4,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { getCaller, problem, serviceClient } from "../_shared/authz.ts";
 import { csvCell } from "../_shared/csv.ts";
+import { IncompleteReadError, readAllRows } from "../_shared/read-all.ts";
 
 const MAX_ROWS = 100_000;
 
@@ -25,17 +26,28 @@ Deno.serve(async (req) => {
   const entityType = body.entity_type as string | undefined;
 
   const svc = serviceClient();
-  let q = svc.from("audit_logs")
-    .select("id, created_at, actor_id, action, entity_type, entity_id, diff")
-    .gte("created_at", rangeStart)
-    .lte("created_at", rangeEnd)
-    .order("created_at", { ascending: false })
-    .limit(MAX_ROWS);
-  if (entityType) q = q.eq("entity_type", entityType);
-  const { data: rows, error } = await q;
-  if (error) return problem(500, "query_failed", error.message);
+  type AuditRow = {
+    id: string; created_at: string; actor_id: string | null; action: string;
+    entity_type: string | null; entity_id: string | null; diff: unknown;
+  };
+  let rows: AuditRow[];
+  try {
+    rows = await readAllRows<AuditRow>("audit_logs", (from, to) => {
+      let q = svc.from("audit_logs")
+        .select("id, created_at, actor_id, action, entity_type, entity_id, diff")
+        .gte("created_at", rangeStart)
+        .lte("created_at", rangeEnd);
+      if (entityType) q = q.eq("entity_type", entityType);
+      return q.order("created_at", { ascending: false }).order("id").range(from, to);
+    }, { maxRows: MAX_ROWS });
+  } catch (e) {
+    if (e instanceof IncompleteReadError && e.reason === "too_many_rows") {
+      return problem(413, "range_too_large", `More than ${MAX_ROWS} records match. Choose a shorter date range.`);
+    }
+    return problem(500, "query_failed", (e as Error).message);
+  }
 
-  const list = rows ?? [];
+  const list = rows;
   let payload: string;
   let contentType: string;
   if (format === "csv") {

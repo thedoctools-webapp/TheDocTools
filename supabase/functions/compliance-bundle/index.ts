@@ -7,6 +7,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { activeRoles } from "../_shared/active-roles.ts";
 import { privateDownloadResponse } from "../_shared/private-download.ts";
+import { readAllRows } from "../_shared/read-all.ts";
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -42,17 +43,27 @@ async function ensureBucket() {
 
 async function assembleBundle() {
   const nowIso = new Date().toISOString();
-  const [ev, subs, holds, dsr, tenants] = await Promise.all([
-    admin.from("evidence_artifacts")
-      .select("id, control_id, artifact_type, summary, is_public, collected_at, payload")
-      .order("collected_at", { ascending: false }).limit(500),
-    admin.from("subprocessors").select("*").order("name"),
-    admin.from("legal_holds").select("*").is("released_at", null).order("created_at"),
-    admin.from("dsr_requests")
-      .select("id, kind, status, region, requested_at, verified_at, completed_at")
-      .gte("requested_at", new Date(Date.now() - 90 * 86_400_000).toISOString()),
-    admin.from("tenants").select("id, slug, name, region, status"),
+  const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
+  // Every list is read in full; a failed read throws so no partial bundle is stored.
+  const [evData, subsData, holdsData, dsrData, tenantsData] = await Promise.all([
+    readAllRows<any>("evidence_artifacts", (from, to) =>
+      admin.from("evidence_artifacts")
+        .select("id, control_id, artifact_type, summary, is_public, collected_at, payload")
+        .order("collected_at", { ascending: false }).order("id").range(from, to)),
+    readAllRows<any>("subprocessors", (from, to) =>
+      admin.from("subprocessors").select("*").order("name").order("id").range(from, to)),
+    readAllRows<any>("legal_holds", (from, to) =>
+      admin.from("legal_holds").select("*").is("released_at", null)
+        .order("created_at").order("id").range(from, to)),
+    readAllRows<any>("dsr_requests", (from, to) =>
+      admin.from("dsr_requests")
+        .select("id, kind, status, region, requested_at, verified_at, completed_at")
+        .gte("requested_at", since).order("requested_at").order("id").range(from, to)),
+    readAllRows<any>("tenants", (from, to) =>
+      admin.from("tenants").select("id, slug, name, region, status").order("id").range(from, to)),
   ]);
+  const ev = { data: evData }, subs = { data: subsData }, holds = { data: holdsData },
+    dsr = { data: dsrData }, tenants = { data: tenantsData };
 
   const dsrRows = (dsr.data ?? []) as any[];
   const dsrByStatus = dsrRows.reduce<Record<string, number>>((acc, r) => {
