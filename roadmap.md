@@ -372,7 +372,7 @@
 - [x] Account controls (24 Dec): changing a password in account settings asks for the current password (checked on a separate sign-in so a two-factor session is kept); the reset page opens only after a verified reset link; the data export reads every row and gives no file if a read fails, and a deletion request stops if the export fails. Seven new tests; visitor reset-page check in the browser.
 - [ ] Not tested: a real reset email link, a signed-in password change and a signed-in export (no test account was created).
 - [x] Same export rule applied to the two administrator exports (24 Dec): the audit record export and the compliance bundle read every record in pages, stop on a failed read, and the audit export refuses a range over 100,000 records instead of cutting it short. Four server tests; both type-check. Full app suite 1,709 passed.
-- [ ] Waits on owner: deploying `audit-export` and `compliance-bundle` (saved, not live).
+- [x] Owner chose to leave `audit-export` and `compliance-bundle` undeployed (24 Dec); both fixes stay saved locally and are not live. Do not deploy them without new explicit approval.
 - [ ] Seen, not changed: `compliance-bundle` and `trust-api` check the administrator role with the service client and do not look at two-factor verification; other handlers using `activeRoles` this way are not yet counted.
 - [ ] Not doing: saving interface preferences to the account, because the owner chose to keep the existing profile fields; they stay on the device.
 - [ ] Remaining Phase 3: admin totals from full counts instead of capped lists, tool-use event mapping to the existing registry, monitoring task outcome checks, final permission and all-tool regression. No schedule or retention change is authorized.
