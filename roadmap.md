@@ -389,5 +389,5 @@
 - [x] Implement isolated portable draft JSON contract with stable block IDs, URL validation and bounded input; not connected to live content writes.
 - [x] Final application suite: 201 files, 1,733 tests passed, including 20 new document-contract checks; recorded build passed.
 - [x] Browser audit: all five published articles and canonical URLs pass; guest CMS access refused. No published content altered.
-- [ ] 4A acceptance blocked: owner approval for shared live Cloud changes, refreshed backup evidence and isolated migration testing; then ownership/status RLS, immutable revisions, draft/live separation and MFA access tests. Do not start 4B before acceptance.
+- [ ] 4A acceptance blocked: owner chose to keep all Phase 4A changes offline (24 Dec). No Cloud migrations, live permission or content changes, or related deployments; do not apply them without new explicit approval. Any future live work still needs refreshed backup evidence, isolated migration testing, ownership/status RLS, immutable revisions, draft/live separation and MFA access tests. Do not start 4B before acceptance.
 - [ ] 4B-4H wait on 4A: dashboard, block editor, media, workflow, SEO/public blog, scheduling/revisions, import and final all-tool QA. No production deployment, publishing, deletion or schedule activation authorized.
