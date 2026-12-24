@@ -391,3 +391,11 @@
 - [x] Browser audit: all five published articles and canonical URLs pass; guest CMS access refused. No published content altered.
 - [ ] 4A acceptance blocked: owner chose to keep all Phase 4A changes offline (24 Dec). No Cloud migrations, live permission or content changes, or related deployments; do not apply them without new explicit approval. Any future live work still needs refreshed backup evidence, isolated migration testing, ownership/status RLS, immutable revisions, draft/live separation and MFA access tests. Do not start 4B before acceptance.
 - [ ] 4B-4H wait on 4A: dashboard, block editor, media, workflow, SEO/public blog, scheduling/revisions, import and final all-tool QA. No production deployment, publishing, deletion or schedule activation authorized.
+
+## Phase 5-8 | SEO, analytics, monetization readiness and production QA (24 December 2026)
+- [x] Read the owner-supplied Google Doc containing Phases 5-8; inspect current rendering, metadata, sitemaps, robots, analytics, monetization, test and recovery infrastructure without changing live data.
+- [x] Create the detailed implementation plan in `docs/plans/phase5-8-implementation-plan-2026-12-24.md`, including current-state evidence, architecture, database reuse, provider requirements, security gates, QA and release sequence.
+- [ ] Phase 5 implementation waits for owner approval. Priority gaps: article and homepage content without JavaScript, fragmented metadata sources, build-date sitemap `lastmod` fallbacks, unconnected sitemap controls, duplicate `/developers/api` metadata, unknown-path HTTP 200, and oversized social image.
+- [ ] Phase 6 waits for Phase 5 and approval. Reuse `src/lib/tracking` and existing analytics storage; no second event transport. External providers remain not connected until real credentials and verified reads exist.
+- [ ] Phase 7 remains readiness only: no ads, AdSense submission, paid restrictions, payment processing, fake plans or revenue. All tools stay free.
+- [ ] Phase 8 requires actual per-tool output tests, security/privacy checks, cross-browser evidence, full SEO validation, fresh backup and isolated restoration. The existing row-count restore drill is not restoration proof. No production publish without explicit approval.
