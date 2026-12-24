@@ -32,7 +32,7 @@ The migration includes transaction-local simulations for AAL1, AAL2 and service-
 - Full application regression suite: **1,702 passed and 0 failed** across 197 test files.
 - Type checks passed for eight changed entrypoints: tool lifecycle, AI knowledge ingestion, AI agent resume, file virus scan, signing-key rotation, security center, webhook platform and execution run.
 - The full REST API typecheck still reaches an existing type error in `_shared/rest-v1/routes-tools.ts`. The prompt-evaluation typecheck still reaches an existing AI provider-settings type error in `_shared/ai-gateway.ts`. Those unrelated files were not changed.
-- The matching server fixes are saved for ten entrypoints: those eight plus REST API and prompt evaluation. Their deployment awaits explicit owner approval; they are not claimed as live.
+- The matching server fixes cover ten entrypoints: those eight plus REST API and prompt evaluation. The owner approved deploying only these fixes; all ten were deployed on 23 December 2026 and each answered HTTP 200 to a live start-up request afterwards. No other function was deployed and the website was not published.
 
 ## Deep security scan
 
@@ -42,6 +42,6 @@ The scan requested before this change completed with **31 warnings and no critic
 
 - A real sign-in as either administrator.
 - Authenticator enrollment by asifvy1@gmail.com.
-- Live signed-in requests against the ten changed server routes; deployment is pending.
+- Live signed-in requests against the ten deployed server routes (only unsigned start-up requests were made).
 - A production deployment or published-site check.
 - Backup restoration.

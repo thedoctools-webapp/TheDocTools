@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import "@/lib/security/recoveryListener";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { lovable } from "@/integrations/lovable/index";

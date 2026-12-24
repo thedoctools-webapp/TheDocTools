@@ -21,11 +21,16 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { PageHeading, Panel } from "./dashUi";
+import { downloadJson, readAllRows } from "@/lib/accountExport";
+import { hasPasswordSignIn, verifyCurrentPassword } from "@/lib/security/currentPassword";
 
 const Account = () => {
   const { user, signOut } = useAuth();
   const [fullName, setFullName] = useState("");
   const [password, setPassword] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [savingPassword, setSavingPassword] = useState(false);
+  const needsCurrentPassword = hasPasswordSignIn(user);
 
   const { data: profile } = useQuery({
     queryKey: ["dash-profile", user?.id],
@@ -58,46 +63,64 @@ const Account = () => {
       toast.error("Use at least 8 characters");
       return;
     }
-    const { error } = await supabase.auth.updateUser({ password });
-    if (error) toast.error(error.message);
-    else {
-      setPassword("");
-      toast.success("Password updated");
+    if (needsCurrentPassword && !currentPassword) {
+      toast.error("Enter your current password first");
+      return;
+    }
+    setSavingPassword(true);
+    try {
+      if (needsCurrentPassword) {
+        const ok = await verifyCurrentPassword(user!.email ?? "", currentPassword);
+        if (!ok) {
+          toast.error("Current password is not correct");
+          return;
+        }
+      }
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) toast.error(error.message);
+      else {
+        setPassword("");
+        setCurrentPassword("");
+        toast.success("Password updated");
+      }
+    } finally {
+      setSavingPassword(false);
     }
   };
 
-  const exportData = async () => {
-    const [favs, recent, sessions] = await Promise.all([
-      supabase.from("favorites").select("*").eq("user_id", user!.id),
-      supabase.from("recent_activity").select("*").eq("user_id", user!.id),
-      supabase.from("canvas_sessions").select("*").eq("user_id", user!.id),
-    ]);
-    const blob = new Blob(
-      [
-        JSON.stringify(
-          {
-            account: { email: user?.email, full_name: profile?.full_name, created_at: profile?.created_at },
-            favorites: favs.data ?? [],
-            recent_activity: recent.data ?? [],
-            canvas_sessions: sessions.data ?? [],
-            note: "DocTools never stores your files. This export contains account data only.",
-          },
-          null,
-          2,
+  /** Downloads the export and reports whether the file was complete. */
+  const exportData = async (): Promise<boolean> => {
+    const uid = user!.id;
+    try {
+      const [favorites, recent_activity, canvas_sessions] = await Promise.all([
+        readAllRows("favorites", (from, to) =>
+          supabase.from("favorites").select("*").eq("user_id", uid).order("tool_slug").range(from, to),
         ),
-      ],
-      { type: "application/json" },
-    );
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "doctools-account-export.json";
-    a.click();
-    URL.revokeObjectURL(url);
+        readAllRows("recent_activity", (from, to) =>
+          supabase.from("recent_activity").select("*").eq("user_id", uid).order("id").range(from, to),
+        ),
+        readAllRows("canvas_sessions", (from, to) =>
+          supabase.from("canvas_sessions").select("*").eq("user_id", uid).order("id").range(from, to),
+        ),
+      ]);
+      downloadJson("doctools-account-export.json", {
+        account: { email: user?.email, full_name: profile?.full_name, created_at: profile?.created_at },
+        favorites,
+        recent_activity,
+        canvas_sessions,
+        note: "DocTools never stores your files. This export contains account data only.",
+      });
+      return true;
+    } catch {
+      toast.error("Could not read all of your data", {
+        description: "No file was downloaded, so you do not get an incomplete copy. Please try again.",
+      });
+      return false;
+    }
   };
 
   const requestDeletion = async () => {
-    await exportData();
+    if (!(await exportData())) return;
     const { error } = await supabase.from("dsr_requests").insert({
       subject_email: user!.email ?? "",
       subject_user_id: user!.id,
@@ -132,6 +155,18 @@ const Account = () => {
 
         <Panel title="Password">
           <div className="space-y-3">
+            {needsCurrentPassword && (
+              <div>
+                <Label htmlFor="current-password">Current password</Label>
+                <Input
+                  id="current-password"
+                  type="password"
+                  autoComplete="current-password"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                />
+              </div>
+            )}
             <div>
               <Label htmlFor="new-password">New password</Label>
               <Input
@@ -142,7 +177,9 @@ const Account = () => {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
-            <Button onClick={changePassword}>Update password</Button>
+            <Button onClick={changePassword} disabled={savingPassword}>
+              {savingPassword ? "Checking..." : "Update password"}
+            </Button>
           </div>
         </Panel>
 

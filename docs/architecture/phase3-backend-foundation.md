@@ -140,6 +140,8 @@ Confirmed gaps to resolve incrementally:
 - Catalogue management exposes existing lifecycle/pricing/delete controls. Refine approved metadata actions without deleting archived tools, changing availability, or enabling paid features.
 - Interface preferences are device-local. No account synchronization was added while profile and migration choices are pending.
 
+Resolved on 24 December 2026: the first, second and fourth items above (current password on signed-in change via `lib/security/currentPassword`, recovery-only reset page via `lib/security/recoveryState` marked solely by the sign-in service's PASSWORD_RECOVERY event, complete paginated export via `lib/accountExport`). Preference synchronization is closed as not required by the owner's "keep existing profile fields" decision.
+
 These are code/schema observations, not outcomes from two real accounts. Authentication configuration and real email delivery were not verified.
 
 ## 8. Indexing strategy
