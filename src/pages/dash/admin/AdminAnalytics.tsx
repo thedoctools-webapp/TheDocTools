@@ -13,58 +13,61 @@ import {
   YAxis,
 } from "recharts";
 import { supabase } from "@/integrations/supabase/client";
+import { readAllRows } from "@/lib/accountExport";
+import { signupsByDay, topToolsByRuns } from "@/lib/adminTotals";
 import { PageHeading, Panel, EmptyState, prettySlug } from "../dashUi";
 
 const AdminAnalytics = () => {
-  const { data: usage = [] } = useQuery({
+  const usageQuery = useQuery({
     queryKey: ["admin-usage"],
-    queryFn: async () => {
+    queryFn: () => {
       const from = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-      const { data } = await supabase
-        .from("tool_usage_stats")
-        .select("tool_slug, day, run_count")
-        .gte("day", from);
-      return data ?? [];
+      return readAllRows<{ tool_slug: string; run_count: number }>("tool_usage_stats", (lo, hi) =>
+        supabase
+          .from("tool_usage_stats")
+          .select("tool_slug, run_count")
+          .gte("day", from)
+          .order("day", { ascending: true })
+          .order("tool_slug", { ascending: true })
+          .range(lo, hi),
+      );
     },
   });
 
-  const { data: signups = [] } = useQuery({
+  const signupQuery = useQuery({
     queryKey: ["admin-signups"],
-    queryFn: async () => {
-      const { data } = await supabase
-        .from("profiles")
-        .select("created_at")
-        .gte("created_at", new Date(Date.now() - 30 * 864e5).toISOString());
-      return data ?? [];
+    queryFn: () => {
+      const from = new Date(Date.now() - 30 * 864e5).toISOString();
+      return readAllRows<{ created_at: string }>("profiles", (lo, hi) =>
+        supabase
+          .from("profiles")
+          .select("created_at")
+          .gte("created_at", from)
+          .order("created_at", { ascending: true })
+          .order("id", { ascending: true })
+          .range(lo, hi),
+      );
     },
   });
 
-  const topTools = useMemo(() => {
-    const totals = new Map<string, number>();
-    usage.forEach((u) => totals.set(u.tool_slug, (totals.get(u.tool_slug) ?? 0) + Number(u.run_count)));
-    return Array.from(totals.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([slug, runs]) => ({ name: prettySlug(slug), runs }));
-  }, [usage]);
+  const topTools = useMemo(
+    () => topToolsByRuns(usageQuery.data ?? []).map(([slug, runs]) => ({ name: prettySlug(slug), runs })),
+    [usageQuery.data],
+  );
 
-  const signupSeries = useMemo(() => {
-    const byDay = new Map<string, number>();
-    signups.forEach((s) => {
-      const d = new Date(s.created_at).toISOString().slice(0, 10);
-      byDay.set(d, (byDay.get(d) ?? 0) + 1);
-    });
-    return Array.from(byDay.entries())
-      .sort()
-      .map(([day, signups]) => ({ day: day.slice(5), signups }));
-  }, [signups]);
+  const signupSeries = useMemo(
+    () => signupsByDay(signupQuery.data ?? []).map(([day, signups]) => ({ day: day.slice(5), signups })),
+    [signupQuery.data],
+  );
 
   return (
     <>
       <PageHeading title="Analytics" description="Last 30 days. Aggregate and anonymous." />
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Signups over time">
-          {signupSeries.length === 0 ? (
+          {signupQuery.isError ? (
+            <EmptyState title="Signups could not be loaded" hint="No figure is shown because the read was incomplete." />
+          ) : signupQuery.isLoading ? null : signupSeries.length === 0 ? (
             <EmptyState title="No signups in this period" />
           ) : (
             <div className="h-64">
@@ -82,7 +85,9 @@ const AdminAnalytics = () => {
         </Panel>
 
         <Panel title="Top 10 tools by runs">
-          {topTools.length === 0 ? (
+          {usageQuery.isError ? (
+            <EmptyState title="Run counters could not be loaded" hint="No figure is shown because the read was incomplete." />
+          ) : usageQuery.isLoading ? null : topTools.length === 0 ? (
             <EmptyState
               title="No run counters yet"
               hint="Counters fill in as people use the tools."

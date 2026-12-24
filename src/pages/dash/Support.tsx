@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { PageHeading, Panel, EmptyState, prettySlug } from "./dashUi";
+import { readAllRows } from "@/lib/accountExport";
 import KpiCard from "@/components/app/KpiCard";
 import { LifeBuoy, AlarmClock, UserCheck, CheckCircle2 } from "lucide-react";
 import SupportTriage from "@/components/dash/SupportTriage";
@@ -42,19 +43,21 @@ const Support = () => {
   const [search, setSearch] = useState("");
   const [openTicket, setOpenTicket] = useState<TicketSummary | null>(null);
 
-  const { data = [], isLoading } = useQuery({
+  const { data = [], isLoading, isError } = useQuery({
     queryKey: ["dash-support-tickets"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("cs_tickets")
-        .select(
-          "id, reference, subject, status_slug, priority_slug, assignee_id, requester_email, tool_slug, first_response_breached, resolution_breached, resolution_due_at, created_at",
-        )
-        .is("deleted_at", null)
-        .order("created_at", { ascending: false })
-        .limit(200);
-      if (error) throw error;
-      return (data ?? []) as Ticket[];
+      // Every ticket is read so the counters above the queue are exact.
+      return readAllRows<Ticket>("cs_tickets", (lo, hi) =>
+        supabase
+          .from("cs_tickets")
+          .select(
+            "id, reference, subject, status_slug, priority_slug, assignee_id, requester_email, tool_slug, first_response_breached, resolution_breached, resolution_due_at, created_at",
+          )
+          .is("deleted_at", null)
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: true })
+          .range(lo, hi),
+      );
     },
   });
 
@@ -100,10 +103,10 @@ const Support = () => {
       />
 
       <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard label="Open tickets" value={open.length} icon={LifeBuoy} />
-        <KpiCard label="Unassigned" value={unassigned.length} icon={UserCheck} />
-        <KpiCard label="Past target" value={breached.length} icon={AlarmClock} />
-        <KpiCard label="Assigned to me" value={mine.length} icon={CheckCircle2} />
+        <KpiCard label="Open tickets" value={isError ? "-" : open.length} icon={LifeBuoy} />
+        <KpiCard label="Unassigned" value={isError ? "-" : unassigned.length} icon={UserCheck} />
+        <KpiCard label="Past target" value={isError ? "-" : breached.length} icon={AlarmClock} />
+        <KpiCard label="Assigned to me" value={isError ? "-" : mine.length} icon={CheckCircle2} />
       </div>
 
       <div className="mb-6">
@@ -133,6 +136,8 @@ const Support = () => {
         <Input id="ticket-search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search subject, email, tool or number" className="mb-3 min-h-[44px]" />
         {isLoading ? (
           <p className="text-sm text-muted-foreground">Loading tickets…</p>
+        ) : isError ? (
+          <EmptyState title="Tickets could not be loaded" hint="No counts are shown because the read was incomplete." />
         ) : shown.length === 0 ? (
           <EmptyState
             title="Nothing waiting here"

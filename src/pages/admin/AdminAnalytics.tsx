@@ -9,6 +9,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { readAllRows } from "@/lib/accountExport";
+import { eventTotals } from "@/lib/adminTotals";
 import { BarChart3, RefreshCw, Play } from "lucide-react";
 
 interface DailyRow {
@@ -25,18 +27,29 @@ interface FunnelRow {
 
 export default function AdminAnalytics() {
   const [daily, setDaily] = useState<DailyRow[]>([]);
+  const [totalsFailed, setTotalsFailed] = useState(false);
   const [live, setLive] = useState<EventRow[]>([]);
   const [funnels, setFunnels] = useState<FunnelRow[]>([]);
   const [rolling, setRolling] = useState(false);
   const [newFunnel, setNewFunnel] = useState({ name: "", steps: "" });
 
   async function load() {
-    const [{ data: d }, { data: l }, { data: f }] = await Promise.all([
-      supabase.from("analytics_daily").select("*").order("day", { ascending: false }).limit(200),
+    const [{ data: l }, { data: f }] = await Promise.all([
       supabase.from("analytics_events").select("id,event_name,path,user_id,device,ts").order("ts", { ascending: false }).limit(50),
       supabase.from("analytics_funnels").select("*").order("created_at", { ascending: false }),
     ]);
-    setDaily((d as DailyRow[]) ?? []);
+    try {
+      // Totals are summed over every rollup row, not one capped response.
+      const all = await readAllRows<DailyRow>("analytics_daily", (lo, hi) =>
+        supabase.from("analytics_daily").select("day,event_name,count,unique_users,unique_sessions")
+          .order("day", { ascending: false }).order("event_name", { ascending: true }).range(lo, hi),
+      );
+      setDaily(all);
+      setTotalsFailed(false);
+    } catch {
+      setDaily([]);
+      setTotalsFailed(true);
+    }
     setLive((l as EventRow[]) ?? []);
     setFunnels(((f ?? []) as FunnelRow[]));
   }
@@ -71,14 +84,8 @@ export default function AdminAnalytics() {
     await load();
   }
 
-  const topEvents = useMemo(() => {
-    const totals = new Map<string, number>();
-    for (const r of daily) totals.set(r.event_name, (totals.get(r.event_name) ?? 0) + r.count);
-    return [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-  }, [daily]);
-
-  const totalEvents = daily.reduce((s, r) => s + r.count, 0);
-  const totalUsers = daily.reduce((s, r) => s + r.unique_users, 0);
+  const { events: totalEvents, userDays: totalUsers, topEvents } = useMemo(() => eventTotals(daily), [daily]);
+  const shown = (n: number) => (totalsFailed ? "Unavailable" : n.toLocaleString());
 
   return (
     <div className="min-h-dvh bg-background flex flex-col">
@@ -99,9 +106,9 @@ export default function AdminAnalytics() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card><CardHeader><CardTitle className="text-sm">Events (rolled up)</CardTitle></CardHeader>
-            <CardContent className="text-2xl font-semibold">{totalEvents.toLocaleString()}</CardContent></Card>
-          <Card><CardHeader><CardTitle className="text-sm">Unique users</CardTitle></CardHeader>
-            <CardContent className="text-2xl font-semibold">{totalUsers.toLocaleString()}</CardContent></Card>
+            <CardContent className="text-2xl font-semibold">{shown(totalEvents)}</CardContent></Card>
+          <Card><CardHeader><CardTitle className="text-sm">Daily unique users, summed</CardTitle></CardHeader>
+            <CardContent className="text-2xl font-semibold">{shown(totalUsers)}</CardContent></Card>
           <Card><CardHeader><CardTitle className="text-sm">Funnels defined</CardTitle></CardHeader>
             <CardContent className="text-2xl font-semibold">{funnels.length}</CardContent></Card>
         </div>
@@ -122,7 +129,7 @@ export default function AdminAnalytics() {
                   <TableHead>Count</TableHead><TableHead>Users</TableHead><TableHead>Sessions</TableHead>
                 </TableRow></TableHeader>
                 <TableBody>
-                  {daily.map(r => (
+                  {daily.slice(0, 200).map(r => (
                     <TableRow key={`${r.day}-${r.event_name}`}>
                       <TableCell>{r.day}</TableCell>
                       <TableCell><code className="text-xs">{r.event_name}</code></TableCell>
