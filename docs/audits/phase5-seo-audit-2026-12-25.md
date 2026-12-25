@@ -15,7 +15,9 @@ Companion plan: `docs/plans/phase5-8-implementation-plan-2026-12-24.md` (section
 | Source | Code search and file reads | Sitemap generator, prerender script, head builders, admin SEO pages |
 | Existing project checks | `audit-metadata`, `audit-link-graph`, `audit-seo-health` | Registry tools, categories, workflows |
 
-Not checked: Google indexing, rankings, clicks, crawl errors (Search Console is not connected), Core Web Vitals field data, the 354 other tool pages individually, the 68 other category pages individually, converter pages, and real browser behaviour in Safari or Firefox.
+| Served HTML of every listed page | Fetched each address without JavaScript and read title, description, canonical, heading and text length | All 473 live sitemap addresses: 355 tools, 69 categories, 26 marketing, 20 converters, 3 workflows |
+
+Not checked: Google indexing, rankings, clicks, crawl errors (Search Console is not connected), Core Web Vitals field data, the after-JavaScript view of pages outside the 30 read in a browser, and real browser behaviour in Safari or Firefox.
 
 ## 2. Findings, most important first
 
@@ -74,7 +76,8 @@ Every page uses the same image. Messaging apps can drop a preview image this lar
 - F15. `/compress-pdf/` with a trailing slash returns 200 rather than forwarding; the canonical tag points to the right address.
 - F16. Metadata check: 25 warnings for short descriptions or titles, 0 errors. Two workflows reference steps (`protect-pdf`, `scan-to-pdf`) missing from the older SEO registry.
 - F17. Link check: 33 warnings for related-tool references missing from the older SEO registry and 1 tool (`heic-to-jpg`) with no inbound related link. These cover the older registry only, not the full 355-tool catalogue.
-- F18. Category pages serve a short introduction (283 characters, 13 links on `/category/pdf`) without JavaScript, against 5,077 after.
+- F18. Hub pages serve only a heading and a short introduction without JavaScript: 60 of 69 category pages serve under 300 characters (median 219), all 20 converter pages serve about 157, and all 3 workflow pages about 141. Each has its own title, description, canonical and one heading.
+- F22. 96 of 355 tool descriptions are under 70 characters and 2 tool titles exceed 60 characters. Informational only; wording changes need owner approval.
 - F19. Nine published documentation records exist; only `/docs` is in the sitemap. Whether each has its own public address was not confirmed in this audit.
 - F20. The stored SEO review has one open item: Google Search Console is not connected. Its other scans date from July 2026 and are stale.
 - F21. FAQ structured data is emitted from five code paths. Existing valid FAQ data is kept; none will be added.
@@ -83,7 +86,8 @@ Every page uses the same image. Messaging apps can drop a preview image this lar
 
 - `robots.txt` returns 200, blocks no public content, and names the correct sitemap.
 - All five sitemap shards return 200 as XML, with 0 duplicates and only the production host.
-- `/compress-pdf` serves title, description, canonical, one heading, 3,233 characters and structured data without JavaScript.
+- All 355 tool pages return 200 and serve their own title, description, self-canonical, one heading and between 2,248 and 5,096 characters of text without JavaScript. No tool page shares a title or description with another page.
+- Across all 473 addresses: 0 non-200 answers, 0 wrong canonicals, 0 `noindex` pages. The only missing canonical is the homepage (F2) and the only duplicate title and description is the homepage value on the six pages in F1 and F5.
 - `/tools` serves 399 links and 6,469 characters without JavaScript.
 - `http://` forwards to `https://` with a 301.
 - Every SEO table has row-level security; write access requires an editor or higher role with a two-step-verified session (`seo_is_editor`) or the `seo.manage` permission.
@@ -112,7 +116,7 @@ Risk: low. Rollback: revert the commit.
 | --- | --- | --- |
 | 1 | F1, F9 | At build time, read published articles through the public, session-free key; prebuild each article with its own title, description, heading, body text and Article data; derive sitemap blog entries and their `lastmod` from the same records |
 | 2 | F2 | Prebuild the homepage body: heading, introduction and category links from the existing catalogue data |
-| 3 | F7, F18 | Prebuild the full text of static information pages and fuller category introductions from their existing source |
+| 3 | F7, F18 | Prebuild the full text of static information pages, and the tool lists of category, converter and workflow pages, from their existing source |
 | 4 | F19 | Confirm the public address of each documentation record, then prebuild and list those that are public |
 
 Safeguards: no service-role key in the build; if the content read fails, the build reports SEO as incomplete instead of shipping homepage metadata on article addresses; drafts and deleted records are excluded and tested.

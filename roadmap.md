@@ -395,7 +395,7 @@
 ## Phase 5-8 | SEO, analytics, monetization readiness and production QA (24 December 2026)
 - [x] Read the owner-supplied Google Doc containing Phases 5-8; inspect current rendering, metadata, sitemaps, robots, analytics, monetization, test and recovery infrastructure without changing live data.
 - [x] Create the detailed implementation plan in `docs/plans/phase5-8-implementation-plan-2026-12-24.md`, including current-state evidence, architecture, database reuse, provider requirements, security gates, QA and release sequence.
-- [x] Phase 5 audit done 25 December 2026: `docs/audits/phase5-seo-audit-2026-12-25.md` (21 findings, 5 stages, nothing live changed).
+- [x] Phase 5 audit done 25 December 2026: `docs/audits/phase5-seo-audit-2026-12-25.md` (22 findings from all 473 published pages, 5 stages, nothing live changed).
 - [ ] Phase 5 Stage 5.1 (sitemap dates, `/workspace` removal, `/developers/api` head, `llms.txt` addresses, share image, old-address forwarding pages) waits for owner approval.
 - [ ] Phase 5 Stage 5.2 (articles, homepage and information pages in served HTML) waits for approval of a build-time read of published articles.
 - [ ] Phase 5 Stages 5.3-5.5 wait on owner decisions: unused SEO systems, redirect approach, backend audit rows, Google Search Console connection.
