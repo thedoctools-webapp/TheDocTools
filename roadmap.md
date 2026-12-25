@@ -395,7 +395,10 @@
 ## Phase 5-8 | SEO, analytics, monetization readiness and production QA (24 December 2026)
 - [x] Read the owner-supplied Google Doc containing Phases 5-8; inspect current rendering, metadata, sitemaps, robots, analytics, monetization, test and recovery infrastructure without changing live data.
 - [x] Create the detailed implementation plan in `docs/plans/phase5-8-implementation-plan-2026-12-24.md`, including current-state evidence, architecture, database reuse, provider requirements, security gates, QA and release sequence.
-- [ ] Phase 5 implementation waits for owner approval. Priority gaps: article and homepage content without JavaScript, fragmented metadata sources, build-date sitemap `lastmod` fallbacks, unconnected sitemap controls, duplicate `/developers/api` metadata, unknown-path HTTP 200, and oversized social image.
+- [x] Phase 5 audit done 25 December 2026: `docs/audits/phase5-seo-audit-2026-12-25.md` (21 findings, 5 stages, nothing live changed).
+- [ ] Phase 5 Stage 5.1 (sitemap dates, `/workspace` removal, `/developers/api` head, `llms.txt` addresses, share image, old-address forwarding pages) waits for owner approval.
+- [ ] Phase 5 Stage 5.2 (articles, homepage and information pages in served HTML) waits for approval of a build-time read of published articles.
+- [ ] Phase 5 Stages 5.3-5.5 wait on owner decisions: unused SEO systems, redirect approach, backend audit rows, Google Search Console connection.
 - [ ] Phase 6 waits for Phase 5 and approval. Reuse `src/lib/tracking` and existing analytics storage; no second event transport. External providers remain not connected until real credentials and verified reads exist.
 - [ ] Phase 7 remains readiness only: no ads, AdSense submission, paid restrictions, payment processing, fake plans or revenue. All tools stay free.
 - [ ] Phase 8 requires actual per-tool output tests, security/privacy checks, cross-browser evidence, full SEO validation, fresh backup and isolated restoration. The existing row-count restore drill is not restoration proof. No production publish without explicit approval.
