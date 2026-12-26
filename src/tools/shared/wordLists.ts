@@ -51,21 +51,31 @@ export function formatCounter(n: number, format: string): string {
   }
 }
 
+/** What stands before a list paragraph; n is its count, absent for a bullet. */
+export interface ListMark { text: string; n?: number }
+
 /** Gives each list paragraph its bullet or number, counting as Word does: a deeper level starts again under each parent item. */
-export function listMarkers(numbering: Map<string, ListLevel[]>) {
+export function listCounter(numbering: Map<string, ListLevel[]>) {
   const counters = new Map<string, number[]>();
-  return (numId: string, depth: number): string => {
+  return (numId: string, depth: number): ListMark => {
     const levels = numbering.get(numId);
     const level = levels?.[depth];
-    if (!level || level.format === "bullet") return BULLET;
-    if (level.format === "none") return "";
+    if (!level || level.format === "bullet") return { text: BULLET };
+    if (level.format === "none") return { text: "" };
     const count = counters.get(numId) ?? [];
     counters.set(numId, count);
     count[depth] = (count[depth] ?? level.start - 1) + 1;
     count.length = depth + 1;
-    return level.text.replace(/%([1-9])/g, (_, d: string) => {
+    const text = level.text.replace(/%([1-9])/g, (_, d: string) => {
       const i = Number(d) - 1, at = levels[i];
       return formatCounter(count[i] ?? at?.start ?? 1, at?.format ?? "decimal");
     });
+    return { text, n: count[depth] };
   };
+}
+
+/** The same, as text only. */
+export function listMarkers(numbering: Map<string, ListLevel[]>) {
+  const next = listCounter(numbering);
+  return (numId: string, depth: number): string => next(numId, depth).text;
 }

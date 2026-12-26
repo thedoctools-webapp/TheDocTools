@@ -5,7 +5,7 @@ import {
   DamagedOfficeFile, InvalidOfficeInput, attr, child, childrenNamed, cut, dropRelationships, dropStaleSummaries, isElement,
   partRelationships, partText, pruneUnreachable, readXml, relKind, rootElement, setPartText, walk, type OfficePackage,
 } from "./officeParts";
-import { BULLET, listMarkers, readNumbering } from "./wordLists";
+import { BULLET, listCounter, listMarkers, readNumbering, type ListMark } from "./wordLists";
 import { decodeXmlEntities, type XmlElement, type XmlNode } from "./xmlText";
 
 export interface Span { start: number; end: number }
@@ -90,11 +90,12 @@ export function paragraphLines(p: XmlElement, hooks: TextHooks): string[] {
   return [c.text, ...c.nested];
 }
 
-/** One line per row, cells separated by tabs; paragraphs inside one cell are joined with a space. */
-export function tableLines(tbl: XmlElement, hooks: TextHooks): string[] {
+/** One line per row, cells separated by tabs; paragraphs inside one cell are joined with a space. With a list reader, numbered steps keep their number. */
+export function tableLines(tbl: XmlElement, hooks: TextHooks, lists?: ListReader): string[] {
+  const inCell = lists && { ...lists, cell: true };
   const lines: string[] = [];
   for (const row of walkRows(tbl)) {
-    lines.push(childrenNamed(row, "w:tc").map((cell) => blockLines(cell.children, hooks, undefined).map((l) => l.replace(/[\t\n]+/g, " ").trim()).filter(Boolean).join(" ")).join("\t"));
+    lines.push(childrenNamed(row, "w:tc").map((cell) => blockLines(cell.children, hooks, inCell).map((l) => l.replace(/[\t\n]+/g, " ").trim()).filter(Boolean).join(" ")).join("\t"));
   }
   return lines;
 }
@@ -117,7 +118,7 @@ export function listPlace(pPr: XmlElement | undefined, style: StyleFacts | undef
 }
 
 /** What it takes to mark list paragraphs: the styles and a counter that hands out each marker once, in reading order. */
-export interface ListReader { styles: Map<string, StyleFacts>; marker: (numId: string, depth: number) => string }
+export interface ListReader { styles: Map<string, StyleFacts>; marker: (numId: string, depth: number) => string; /** Inside a table cell, where bullets are left out because the lines are joined. */ cell?: boolean }
 
 function listPrefix(p: XmlElement, lists: ListReader | undefined): string {
   if (!lists) return "";
@@ -125,6 +126,7 @@ function listPrefix(p: XmlElement, lists: ListReader | undefined): string {
   const place = listPlace(pPr, lists.styles.get((pPr && val(child(pPr, "w:pStyle"))) ?? ""));
   if (!place) return "";
   const marker = lists.marker(place.numId, place.depth);
+  if (lists.cell) return marker && marker !== BULLET ? `${marker} ` : "";
   return `${"  ".repeat(place.depth)}${marker === BULLET ? "- " : marker ? `${marker} ` : ""}`;
 }
 
@@ -134,7 +136,7 @@ export function blockLines(nodes: XmlNode[], hooks: TextHooks, lists: ListReader
   for (const n of nodes) {
     if (!isElement(n) || SKIP.has(n.name)) continue;
     if (n.name === "w:p") { const [first, ...rest] = paragraphLines(n, hooks); lines.push(listPrefix(n, lists) + first, ...rest); }
-    else if (n.name === "w:tbl") lines.push(...tableLines(n, hooks));
+    else if (n.name === "w:tbl") lines.push(...tableLines(n, hooks, lists));
     else lines.push(...blockLines(n.children, hooks, lists));
   }
   return lines;
@@ -346,4 +348,33 @@ export function wordPlainText(pkg: OfficePackage, options: PlainTextOptions): { 
     text += `\n\n${order.map((o, i) => `[${i + 1}] ${(o.kind === "footnote" ? foot : end).get(o.id) ?? ""}`).join("\n")}`;
   }
   return { text: text ? `${text}\n` : "", paragraphs: lines.filter((l) => l.trim() !== "").length, notes: order.length };
+}
+
+export interface NumberedText { xml: string; marks: ListMark[] }
+/**
+ * The main text with token(i) written at the start of every numbered paragraph and the number each one shows, for readers
+ * that know lists but not Word's counting. Undefined when nothing is numbered.
+ */
+export function markNumbers(pkg: OfficePackage, token: (index: number) => string): NumberedText | undefined {
+  const xml = partText(pkg, DOCUMENT), root = rootElement(readXml(xml, "main text"));
+  const body = root && child(root, "w:body");
+  if (!xml || !body) return undefined;
+  const styles = readStyles(partText(pkg, "word/styles.xml")), next = listCounter(readNumbering(partText(pkg, "word/numbering.xml")));
+  const marks: ListMark[] = [];
+  let out = "", at = 0;
+  const visit = (nodes: XmlNode[]) => {
+    for (const n of nodes) {
+      if (!isElement(n) || SKIP.has(n.name)) continue;
+      if (n.name !== "w:p") { visit(n.children); continue; }
+      const pPr = child(n, "w:pPr"), place = listPlace(pPr, styles.get((pPr && val(child(pPr, "w:pStyle"))) ?? ""));
+      if (!pPr || !place) continue;
+      const mark = next(place.numId, place.depth), c = collect(n);
+      if (mark.text === BULLET || (!c.text.trim() && !c.picture)) continue;
+      out += `${xml.slice(at, pPr.end)}<w:r><w:t xml:space="preserve">${token(marks.length)}</w:t></w:r>`;
+      at = pPr.end;
+      marks.push(mark);
+    }
+  };
+  visit(body.children);
+  return marks.length ? { xml: out + xml.slice(at), marks } : undefined;
 }

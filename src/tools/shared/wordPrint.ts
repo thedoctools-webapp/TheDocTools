@@ -166,7 +166,7 @@ export function wordPrintText(pkg: OfficePackage): PrintText {
               const { block, nested } = paragraph(n, []);
               if (block.runs.some((r) => r.text.trim() !== "")) { newLine(); if (block.marker) runs.push(plain(`${block.marker} `)); runs.push(...block.runs.map((r) => ({ ...r, text: r.text.replace(/^\n+|\n+$/g, "") }))); }
               for (const line of nested) if (line.trim()) { newLine(); runs.push(plain(line)); }
-            } else if (n.name === "w:tbl") { for (const line of tableLines(n, hooks)) if (line.trim()) { newLine(); runs.push(plain(line.replace(/\t/g, " | "))); } }
+            } else if (n.name === "w:tbl") { for (const line of tableLines(n, hooks, { styles, marker })) if (line.trim()) { newLine(); runs.push(plain(line.replace(/\t/g, " | "))); } }
             else inside(n.children);
           }
         };

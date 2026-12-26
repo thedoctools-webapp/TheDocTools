@@ -7,6 +7,8 @@ import { DEFAULT_SHEET, columnWidths, layoutBlocks, type Block, type Measure } f
 import { groupLines } from "./pageText";
 import { readPieces } from "./pageTextRead";
 import { WORD, openOffice, packOffice, setPartText, type OfficePackage } from "./officeParts";
+import { wordPlainText } from "./wordDocument";
+import { cleanedHtml, mammothHtml } from "./wordHtml";
 import { edgeText, formatCounter, wordPrintText } from "./wordPrint";
 import { run as wordToPdf, wordBlocks, type Options } from "../word-to-pdf/engine";
 
@@ -63,6 +65,27 @@ describe("Word to TXT", () => {
     const r = await wordToTxt([{ name: "a.docx", bytes: await docx(body) }], { blankLines: false, notes: false }, { onProgress() {}, signal: new AbortController().signal, logger: silentLogger });
     if ("error" in r) throw new Error(r.error.message);
     expect(new TextDecoder().decode(r.data)).toBe("1. First\n  1.a) Detail\n2. Second\n- Point\n(IV) Clause\nHeading\n3. Third\nPlain\n");
+  });
+});
+
+describe("list numbers in every Word reader", () => {
+  const step = (text: string, id = 5, lvl = 0) => p(text, num(id, lvl));
+  const body = step("One") + step("Sub", 5, 1) + p("between") + step("Two") + step("Clause", 7)
+    + `<w:tbl><w:tr><w:tc>${step("In cell")}${step("Dot", 1)}</w:tc></w:tr></w:tbl>` + step("After") + p("Styled", '<w:pStyle w:val="ListNumber"/>');
+  it("counts steps inside a table, so the ones after it are right in text and PDF", async () => {
+    const { pkg, read } = await open(body);
+    expect(wordPlainText(pkg, { blankLines: false, notes: false }).text).toBe("1. One\n  1.a) Sub\nbetween\n2. Two\n(IV) Clause\n3. In cell Dot\n4. After\n5. Styled\n");
+    expect(read.blocks.flatMap((b) => (b.kind === "p" && b.marker ? [b.marker] : []))).toEqual(["1.", "1.a)", "2.", "(IV)", "4.", "5."]);
+  });
+  it("shows the same numbers in the web page", async () => {
+    const run = { onProgress() {}, signal: new AbortController().signal, logger: silentLogger };
+    const html = await cleanedHtml({ name: "a.docx", bytes: await docx(body) }, true, run, { toHtml: mammothHtml, clean: (h) => h });
+    expect(html).toContain('<ol><li>One<ol><li style="list-style-type:&quot;1.a) &quot;">Sub</li></ol></li></ol><p>between</p>');
+    expect(html).toContain('<ol><li value="2">Two</li><li value="4" style="list-style-type:&quot;(IV) &quot;">Clause</li></ol>');
+    expect(html).toContain('<li value="3">In cell</li>');
+    expect(html).toContain('<li value="4">After</li>');
+    expect(html).toMatch(/<li>Styled<\/li>|<p>5\. Styled<\/p>/);
+    expect(html).not.toMatch(/[\uE0F0\uE0F1]/);
   });
 });
 

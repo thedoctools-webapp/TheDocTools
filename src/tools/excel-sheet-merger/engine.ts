@@ -32,10 +32,12 @@ export const run = (input: FileInput[], _options: unknown, ctx: EngineContext): 
   if (firstSystem) merged.Workbook = { ...(merged.Workbook ?? {}), WBProps: { date1904: true } };
   // A workbook must show at least one sheet.
   const list = merged.Workbook?.Sheets ?? [];
-  if (list.length && list.every((s) => s?.Hidden)) { list[0].Hidden = 0; hiddenKept--; }
+  const shown = list.length > 0 && list.every((s) => s?.Hidden) ? merged.SheetNames[0] : "";
+  if (shown) { list[0].Hidden = 0; hiddenKept--; }
   const data = writeXlsx(XLSX, merged);
   const notes = [`${plural(sheets, "sheet")} from ${plural(input.length, "workbook")}`];
   if (hiddenKept > 0) notes.push(`${plural(hiddenKept, "hidden sheet")} kept hidden`);
+  if (shown) notes.push(`every sheet was hidden, so "${shown}" is now visible because a workbook must show one`);
   if (renamed.length) notes.push(`renamed because the name was already taken: ${renamed.join("; ")}. Formulas that named a renamed sheet now point at the sheet that kept the name`);
   ctx.onProgress(100, "Done");
   return { ok: true, data, files: [{ name: "merged-workbook.xlsx", data, mime: XLSX_MIME }], stats: { bytesIn: input.reduce((n, f) => n + f.bytes.byteLength, 0), bytesOut: data.byteLength, itemsIn: input.length, itemsOut: sheets, note: notes.join(", ") } };

@@ -2,7 +2,9 @@
 // (a Word file can carry script links) before it is saved or drawn.
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
-import { InvalidOfficeInput, WORD, baseName, officeFailure, openOffice } from "./officeParts";
+import { InvalidOfficeInput, WORD, baseName, officeFailure, openOffice, packOffice, setPartText } from "./officeParts";
+import { markNumbers } from "./wordDocument";
+import type { ListMark } from "./wordLists";
 import { encodeHtmlEntities } from "./htmlEntityCodec";
 
 export interface HtmlDeps {
@@ -26,14 +28,53 @@ const defaultDeps = async (): Promise<HtmlDeps> => {
   return { toHtml: mammothHtml, clean: (html, pictures) => sanitizeDocumentHtml(html, { pictures }) };
 };
 
+// Mammoth keeps lists but numbers every one from 1, so each numbered paragraph carries a token through it that is then
+// exchanged for the number Word shows. The two signs are private-use characters no document text should hold.
+const OPEN = "\uE0F0", CLOSE = "\uE0F1";
+const LIST_PART = /<(\/?)(ol|ul|li)>|\uE0F0(\d+)\uE0F1/g;
+
+/** Pure: puts the shown numbers on the list items of mammoth's HTML; a numbered paragraph outside a list gets its number as text. */
+export function placeNumbers(html: string, marks: ListMark[]): string {
+  const lists: { next: number }[] = [];
+  let out = "", at = 0, item = -1;
+  for (const m of html.matchAll(LIST_PART)) {
+    out += html.slice(at, m.index);
+    at = m.index + m[0].length;
+    if (m[3] === undefined) {
+      if (m[2] === "li") item = m[1] ? -1 : out.length;
+      else if (m[1]) lists.pop();
+      else lists.push({ next: 1 });
+      out += m[0];
+      continue;
+    }
+    const mark = marks[Number(m[3])], list = lists[lists.length - 1];
+    // The token opens its paragraph, so only the item's own tags (such as <p>) can stand between.
+    if (!mark) continue;
+    if (item < 0 || !list || !/^<li>(<p>)?$/.test(out.slice(item))) { out += mark.text ? `${encodeHtmlEntities(mark.text)} ` : ""; continue; }
+    const n = mark.n ?? list.next;
+    const value = n === list.next ? "" : ` value="${n}"`;
+    const css = mark.text === `${n}.` ? "" : mark.text ? `list-style-type:"${mark.text.replace(/["\\]/g, "\\$&").replace(/\s+/g, " ")} "` : "list-style-type:none";
+    out = `${out.slice(0, item)}<li${value}${css && ` style="${encodeHtmlEntities(css)}"`}>${out.slice(item + 4)}`;
+    list.next = n + 1;
+    item = -1;
+  }
+  return out + html.slice(at);
+}
+
 /** Opens the file, converts it and returns cleaned HTML; refuses a document that turns out empty. */
 export async function cleanedHtml(file: FileInput, pictures: boolean, ctx: EngineContext, deps?: HtmlDeps): Promise<string> {
   ctx.onProgress(10, `Opening ${file.name}`);
-  await openOffice(file, WORD);
+  const pkg = await openOffice(file, WORD);
   const d = deps ?? (await defaultDeps());
   throwIfAborted(ctx.signal);
   ctx.onProgress(35, "Reading the document");
-  const html = d.clean(await d.toHtml(file.bytes), pictures);
+  const numbered = markNumbers(pkg, (i) => `${OPEN}${i}${CLOSE}`);
+  let raw: string;
+  if (numbered) {
+    setPartText(pkg, WORD.main, numbered.xml);
+    raw = placeNumbers(await d.toHtml(await packOffice(pkg)), numbered.marks);
+  } else raw = await d.toHtml(file.bytes);
+  const html = d.clean(raw, pictures);
   if (!html.trim()) throw new InvalidOfficeInput(`${file.name} has nothing in its main text to convert.`);
   throwIfAborted(ctx.signal);
   return html;

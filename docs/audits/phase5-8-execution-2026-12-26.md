@@ -56,7 +56,9 @@ Not covered: PDFs locked to a certificate (refused with a message), Safari, real
 
 ## Office tool faults and production build | 26 December 2026, 17:55 UTC
 
-Three faults from the 13 December conversion audit are fixed: Word to TXT writes the numbers of numbered lists (it wrote dashes), Excel Formula Extractor names hidden sheets that hold formulas, and PPT Splitter and PPT to Images mark hidden slides. Checked on the real pages at 1280 x 1800 and 390 x 844; regression 1,792 tests.
+Three faults from the 13 December conversion audit are fixed: Word to TXT writes the numbers of numbered lists (it wrote dashes), Excel Formula Extractor names hidden sheets that hold formulas, and PPT Splitter and PPT to Images mark hidden slides. Checked on the real pages at 1280 x 1800 and 390 x 844; regression 1,795 tests.
+
+The same two rules were then checked in every tool that opens Word, Excel or PowerPoint files (18 tools, by reading the code and running the readers). Two more numbering faults were found and fixed: steps inside a table were not counted in Word to TXT, and Word to HTML, PNG and JPG started again at 1 after any ordinary paragraph and lost letters and Roman numerals. One document with all of these cases was run through Word to TXT, PDF, HTML, PNG and JPG on their pages and gave the same numbers each time. Excel Sheet Merger now says which sheet it shows when every sheet was hidden. Not changed: numbers on headings are left out, and hidden rows and columns are included in Excel to CSV and Excel to JSON without a note.
 
 The locked-PDF fix was run against a production bundle (`vite build` to a temporary folder): 5 of 5 tools passed. A full `bun run build` did not complete, because Lovable Cloud has been paused since 12:00 UTC and the build refuses to go out without the published articles. The prerender and build audit steps were therefore not rerun.
 

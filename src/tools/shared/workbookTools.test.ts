@@ -181,6 +181,16 @@ describe("Excel Sheet Merger", () => {
   });
 });
 
+describe("Excel Sheet Merger with only hidden sheets", () => {
+  it("says which sheet it had to show", async () => {
+    const wb = XLSX.read(orders(), { type: "array" });
+    wb.SheetNames.forEach((_, i) => { wb.Workbook!.Sheets![i].Hidden = 1; });
+    const bytes = new Uint8Array(XLSX.write(wb, { bookType: "xlsx", type: "array" }) as ArrayBuffer);
+    const res = good(await merge([file("a.xlsx", bytes), file("b.xlsx", bytes)], {}, ctx()));
+    expect(res.stats.note).toContain('5 hidden sheets kept hidden, every sheet was hidden, so "Orders" is now visible because a workbook must show one');
+  });
+});
+
 describe("Excel Formula Extractor", () => {
   it("lists each formula with its sheet, cell and saved result", async () => {
     const res = good(await formulas([file("orders.xlsx", orders())], {}, ctx()));
