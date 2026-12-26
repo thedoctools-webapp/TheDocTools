@@ -14,6 +14,15 @@ export function pdfText(lib: PdfLib, o: PDFObject | undefined): string {
   return "";
 }
 
+/** False when the page list is packed inside the locked part of the file, as in most PDFs since version 1.5. */
+function pagesReadable(doc: PDFDocument): boolean {
+  try { return doc.getPageCount() > 0; } catch { return false; }
+}
+
+/** Why a locked file could not be opened without a password; `reason` is Unlock PDF's own message. */
+export const lockedMessage = (name: string, reason: string) =>
+  /needs its password/.test(reason) ? `"${name}" needs a password to open. Remove it with Unlock PDF first, then try again.` : reason;
+
 /**
  * Runs a read-only report: opens the PDF, lets `build` collect rows, returns a CSV plus the on-screen table.
  * Locked files are unlocked first (empty password); files that need a password are refused with a pointer to Unlock PDF.
@@ -23,7 +32,7 @@ export async function runReport(
   ctx: EngineContext,
   build: (lib: PdfLib, doc: PDFDocument, file: FileInput) => Promise<{ report: ToolReport; note: string }> | { report: ToolReport; note: string },
   failMessage: string,
-  /** raw: report on the file as stored, without unlocking (only for structure that encryption leaves readable). */
+  /** raw: report on the file as stored, without unlocking, as long as the lock leaves its page list readable. */
   opts: { locked?: "decrypt" | "raw" } = {},
 ): Promise<EngineResult> {
   if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one PDF file." } };
@@ -38,7 +47,7 @@ export async function runReport(
     } catch {
       return { ok: false, error: { code: "invalid_input", message: `"${file.name}" could not be read. It may be damaged.` } };
     }
-    if (doc.isEncrypted && opts.locked !== "raw") {
+    if (doc.isEncrypted && (opts.locked !== "raw" || !pagesReadable(doc))) {
       // Locked text reads as scrambled bytes, so open a decrypted copy first. Files with only
       // print/copy limits open with an empty password; files that need a real password are refused.
       const { run: unlock } = await import("../unlock-pdf/engine");
@@ -46,7 +55,7 @@ export async function runReport(
       const res = await unlock([file], { password: "" }, quiet);
       if ("error" in res) {
         if (res.error.code === "cancelled") return res;
-        return { ok: false, error: { code: "invalid_input", message: `"${file.name}" needs a password to open. Remove it with Unlock PDF first, then try again.` } };
+        return { ok: false, error: { code: "invalid_input", message: lockedMessage(file.name, res.error.message) } };
       }
       doc = await lib.PDFDocument.load(res.data, { updateMetadata: false });
     }

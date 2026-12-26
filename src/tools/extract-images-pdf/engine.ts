@@ -5,7 +5,7 @@ import type { PDFDict, PDFDocument, PDFObject, PDFRawStream } from "pdf-lib";
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 import { parseRanges } from "../split-pdf/engine";
-import { plural } from "../shared/pdfRead";
+import { lockedMessage, plural } from "../shared/pdfRead";
 import { encodePng, unpredictPng, type PngColorType } from "./png";
 
 export interface ExtractImagesOptions {
@@ -306,7 +306,7 @@ export async function run(input: FileInput[], options: ExtractImagesOptions, ctx
       const res = await unlock([file], { password: "" }, { ...ctx, onProgress: () => {} });
       if ("error" in res) {
         if (res.error.code === "cancelled") return res;
-        return fail("invalid_input", `"${file.name}" needs a password to open. Remove it with Unlock PDF first, then try again.`);
+        return fail("invalid_input", lockedMessage(file.name, res.error.message));
       }
       doc = await lib.PDFDocument.load(res.data, { updateMetadata: false });
     }

@@ -1,0 +1,1350 @@
+{
+ "scope": "Running local app, Chromium. Saved files opened with pypdf, Poppler, qpdf, Pillow and the Python standard library. No production change.",
+ "repeat": "python3 scripts/audit-remaining-outputs.py [--mobile]",
+ "savedFileChecks": {
+  "desktop": {
+   "testedAt": "2026-12-26T17:44:00+00:00",
+   "layout": "desktop 1280x1800",
+   "passed": 47,
+   "total": 47,
+   "results": [
+    {
+     "tool": "add-arrows-pdf",
+     "status": "passed",
+     "evidence": "drawn on page 1 only, at (0.2, 0.29, 0.6, 0.31)",
+     "savedAs": "arrows_sample.pdf"
+    },
+    {
+     "tool": "add-background-pdf",
+     "status": "passed",
+     "evidence": "cream behind all 3 pages; text kept",
+     "savedAs": "background_sample.pdf"
+    },
+    {
+     "tool": "add-image-to-pdf",
+     "status": "passed",
+     "evidence": "picture at (0.7, 0.83, 0.95, 0.97) of page 1; pages 2 and 3 unchanged",
+     "savedAs": "image_added_sample.pdf"
+    },
+    {
+     "tool": "add-pdf-permissions",
+     "status": "passed",
+     "evidence": "opens without a password; printing and copying blocked, forms allowed",
+     "savedAs": "limited_sample.pdf"
+    },
+    {
+     "tool": "add-shapes-pdf",
+     "status": "passed",
+     "evidence": "drawn on page 1 only, at (0.2, 0.2, 0.8, 0.35)",
+     "savedAs": "shapes_sample.pdf"
+    },
+    {
+     "tool": "batch-pdf-renamer",
+     "status": "passed",
+     "evidence": "document-001 and document-002, contents byte for byte unchanged",
+     "savedAs": "batch-pdf-renamer.zip"
+    },
+    {
+     "tool": "clean-pdf",
+     "status": "passed",
+     "evidence": "kept: attachment, comment; 3 pages intact",
+     "savedAs": "clean_rich.pdf"
+    },
+    {
+     "tool": "compare-pdf",
+     "status": "passed",
+     "evidence": "one change found: 100 to 250",
+     "savedAs": "pdf-differences.csv"
+    },
+    {
+     "tool": "digital-signature-validator",
+     "status": "passed",
+     "evidence": "field and signer listed as signed, not verified",
+     "savedAs": "signature-report.csv"
+    },
+    {
+     "tool": "duplicate-pdf-pages",
+     "status": "passed",
+     "evidence": "page order 1, 1, 2, 3",
+     "savedAs": "duplicated_sample.pdf"
+    },
+    {
+     "tool": "emoji-picker",
+     "status": "passed",
+     "evidence": "rocket found and copied to the clipboard"
+    },
+    {
+     "tool": "extract-images-pdf",
+     "status": "passed",
+     "evidence": "3 pictures, byte for byte as stored",
+     "savedAs": "extract-images-pdf.zip"
+    },
+    {
+     "tool": "extract-pdf-form-data",
+     "status": "passed",
+     "evidence": "all 7 fields listed",
+     "savedAs": "form-data.csv"
+    },
+    {
+     "tool": "highlight-pdf",
+     "status": "passed",
+     "evidence": "mark drawn on page 2 only, at (0.4, 0.07, 0.51, 0.1)",
+     "savedAs": "highlighted_sample.pdf"
+    },
+    {
+     "tool": "hmac-generator",
+     "status": "passed",
+     "evidence": "equals Python's HMAC-SHA-256",
+     "savedAs": "hmac.txt"
+    },
+    {
+     "tool": "insert-page-pdf",
+     "status": "passed",
+     "evidence": "page order 1, Extra page A, Extra page B, 2, 3",
+     "savedAs": "inserted.pdf"
+    },
+    {
+     "tool": "json-minifier",
+     "status": "passed",
+     "evidence": "same data, no spaces",
+     "savedAs": "minified.json"
+    },
+    {
+     "tool": "json-to-base64",
+     "status": "passed",
+     "evidence": "decodes to the same data",
+     "savedAs": "encoded-json-base64.txt"
+    },
+    {
+     "tool": "json-to-csv",
+     "status": "passed",
+     "evidence": "values kept; formula made harmless",
+     "savedAs": "converted.csv"
+    },
+    {
+     "tool": "json-to-xml",
+     "status": "passed",
+     "evidence": "well formed; all 6 values kept",
+     "savedAs": "converted.xml"
+    },
+    {
+     "tool": "json-to-yaml",
+     "status": "passed",
+     "evidence": "PyYAML reads back the same data",
+     "savedAs": "converted.yaml"
+    },
+    {
+     "tool": "json-validator",
+     "status": "passed",
+     "evidence": "valid; long number kept",
+     "savedAs": "json-validation.txt"
+    },
+    {
+     "tool": "optimize-pdf-printing",
+     "status": "passed",
+     "evidence": "form fixed in place; actual size, one-sided, 1 copy stored",
+     "savedAs": "print_form.pdf"
+    },
+    {
+     "tool": "pdf-accessibility-checker",
+     "status": "passed",
+     "evidence": "untagged and no language reported; real text passes",
+     "savedAs": "accessibility-check.csv"
+    },
+    {
+     "tool": "pdf-booklet-creator",
+     "status": "passed",
+     "evidence": "front: blank | 1, back: 2 | 3",
+     "savedAs": "booklet_sample.pdf"
+    },
+    {
+     "tool": "pdf-bookmark-extractor",
+     "status": "passed",
+     "evidence": "2 bookmarks, same titles as pypdf reads",
+     "savedAs": "bookmarks.csv"
+    },
+    {
+     "tool": "pdf-file-size-checker",
+     "status": "passed",
+     "evidence": "3 parts listed; 3 pictures counted",
+     "savedAs": "file-size.csv"
+    },
+    {
+     "tool": "pdf-font-extractor",
+     "status": "passed",
+     "evidence": "Helvetica, a standard font that is not built in",
+     "savedAs": "fonts.csv"
+    },
+    {
+     "tool": "pdf-link-extractor",
+     "status": "passed",
+     "evidence": "the one link, on page 2",
+     "savedAs": "links.csv"
+    },
+    {
+     "tool": "pdf-page-counter",
+     "status": "passed",
+     "evidence": "sample.pdf 3, form.pdf 2",
+     "savedAs": "page-count.csv"
+    },
+    {
+     "tool": "pdf-page-shuffle",
+     "status": "passed",
+     "evidence": "new order 2, 3, 1, no page lost",
+     "savedAs": "shuffled_sample.pdf"
+    },
+    {
+     "tool": "pdf-page-size-checker",
+     "status": "passed",
+     "evidence": "A4 portrait",
+     "savedAs": "page-sizes.csv"
+    },
+    {
+     "tool": "pdf-structure-viewer",
+     "status": "passed",
+     "evidence": "3 pages and the author read",
+     "savedAs": "structure.csv"
+    },
+    {
+     "tool": "pdf-thumbnail-generator",
+     "status": "passed",
+     "evidence": "3 JPG previews, 256 px wide",
+     "savedAs": "pdf-thumbnail-generator.zip"
+    },
+    {
+     "tool": "pdf-to-png",
+     "status": "passed",
+     "evidence": "3 PNG pages at 150 dpi",
+     "savedAs": "pdf-to-png.zip"
+    },
+    {
+     "tool": "pdf-word-counter",
+     "status": "passed",
+     "evidence": "13 words a page, 39 in total",
+     "savedAs": "word-count.csv"
+    },
+    {
+     "tool": "redact-pdf",
+     "status": "passed",
+     "evidence": "no text left in the file; black box on page 2 only",
+     "savedAs": "redacted_sample.pdf"
+    },
+    {
+     "tool": "remove-hidden-data",
+     "status": "passed",
+     "evidence": "kept: none of the five planted items; 3 pages intact",
+     "savedAs": "no_hidden_data_rich.pdf"
+    },
+    {
+     "tool": "remove-pdf-restrictions",
+     "status": "passed",
+     "evidence": "no limits left; 3 pages intact",
+     "savedAs": "unrestricted_limited.pdf"
+    },
+    {
+     "tool": "remove-unused-objects",
+     "status": "passed",
+     "evidence": "kept: author, script, attachment, comment; 3 pages intact",
+     "savedAs": "optimized_rich.pdf"
+    },
+    {
+     "tool": "replace-pdf-page",
+     "status": "passed",
+     "evidence": "page order Extra page A, Extra page B, 2, 3",
+     "savedAs": "replaced.pdf"
+    },
+    {
+     "tool": "secure-pdf-sharing",
+     "status": "passed",
+     "evidence": "opens only with the password; author and script gone",
+     "savedAs": "secure_rich.pdf"
+    },
+    {
+     "tool": "split-pdf-by-size",
+     "status": "passed",
+     "evidence": "3 parts, each under 3 MB, every page kept in order",
+     "savedAs": "split-pdf-by-size.zip"
+    },
+    {
+     "tool": "strikethrough-pdf-text",
+     "status": "passed",
+     "evidence": "mark drawn on page 2 only, at (0.4, 0.09, 0.51, 0.09)",
+     "savedAs": "struck_sample.pdf"
+    },
+    {
+     "tool": "underline-pdf-text",
+     "status": "passed",
+     "evidence": "mark drawn on page 2 only, at (0.4, 0.1, 0.51, 0.1)",
+     "savedAs": "underlined_sample.pdf"
+    },
+    {
+     "tool": "unlock-pdf",
+     "status": "passed",
+     "evidence": "no limits left; 3 pages intact",
+     "savedAs": "unlocked_locked-aes-128.pdf"
+    },
+    {
+     "tool": "xor-encrypt",
+     "status": "passed",
+     "evidence": "reversed to the same text",
+     "savedAs": "xor-result.txt"
+    }
+   ]
+  },
+  "phone": {
+   "testedAt": "2026-12-26T17:45:33+00:00",
+   "layout": "phone 390x844",
+   "passed": 47,
+   "total": 47,
+   "results": [
+    {
+     "tool": "add-arrows-pdf",
+     "status": "passed",
+     "evidence": "drawn on page 1 only, at (0.2, 0.29, 0.6, 0.31)",
+     "savedAs": "arrows_sample.pdf"
+    },
+    {
+     "tool": "add-background-pdf",
+     "status": "passed",
+     "evidence": "cream behind all 3 pages; text kept",
+     "savedAs": "background_sample.pdf"
+    },
+    {
+     "tool": "add-image-to-pdf",
+     "status": "passed",
+     "evidence": "picture at (0.7, 0.83, 0.95, 0.97) of page 1; pages 2 and 3 unchanged",
+     "savedAs": "image_added_sample.pdf"
+    },
+    {
+     "tool": "add-pdf-permissions",
+     "status": "passed",
+     "evidence": "opens without a password; printing and copying blocked, forms allowed",
+     "savedAs": "limited_sample.pdf"
+    },
+    {
+     "tool": "add-shapes-pdf",
+     "status": "passed",
+     "evidence": "drawn on page 1 only, at (0.2, 0.2, 0.8, 0.35)",
+     "savedAs": "shapes_sample.pdf"
+    },
+    {
+     "tool": "batch-pdf-renamer",
+     "status": "passed",
+     "evidence": "document-001 and document-002, contents byte for byte unchanged",
+     "savedAs": "batch-pdf-renamer.zip"
+    },
+    {
+     "tool": "clean-pdf",
+     "status": "passed",
+     "evidence": "kept: attachment, comment; 3 pages intact",
+     "savedAs": "clean_rich.pdf"
+    },
+    {
+     "tool": "compare-pdf",
+     "status": "passed",
+     "evidence": "one change found: 100 to 250",
+     "savedAs": "pdf-differences.csv"
+    },
+    {
+     "tool": "digital-signature-validator",
+     "status": "passed",
+     "evidence": "field and signer listed as signed, not verified",
+     "savedAs": "signature-report.csv"
+    },
+    {
+     "tool": "duplicate-pdf-pages",
+     "status": "passed",
+     "evidence": "page order 1, 1, 2, 3",
+     "savedAs": "duplicated_sample.pdf"
+    },
+    {
+     "tool": "emoji-picker",
+     "status": "passed",
+     "evidence": "rocket found and copied to the clipboard"
+    },
+    {
+     "tool": "extract-images-pdf",
+     "status": "passed",
+     "evidence": "3 pictures, byte for byte as stored",
+     "savedAs": "extract-images-pdf.zip"
+    },
+    {
+     "tool": "extract-pdf-form-data",
+     "status": "passed",
+     "evidence": "all 7 fields listed",
+     "savedAs": "form-data.csv"
+    },
+    {
+     "tool": "highlight-pdf",
+     "status": "passed",
+     "evidence": "mark drawn on page 2 only, at (0.4, 0.07, 0.51, 0.1)",
+     "savedAs": "highlighted_sample.pdf"
+    },
+    {
+     "tool": "hmac-generator",
+     "status": "passed",
+     "evidence": "equals Python's HMAC-SHA-256",
+     "savedAs": "hmac.txt"
+    },
+    {
+     "tool": "insert-page-pdf",
+     "status": "passed",
+     "evidence": "page order 1, Extra page A, Extra page B, 2, 3",
+     "savedAs": "inserted.pdf"
+    },
+    {
+     "tool": "json-minifier",
+     "status": "passed",
+     "evidence": "same data, no spaces",
+     "savedAs": "minified.json"
+    },
+    {
+     "tool": "json-to-base64",
+     "status": "passed",
+     "evidence": "decodes to the same data",
+     "savedAs": "encoded-json-base64.txt"
+    },
+    {
+     "tool": "json-to-csv",
+     "status": "passed",
+     "evidence": "values kept; formula made harmless",
+     "savedAs": "converted.csv"
+    },
+    {
+     "tool": "json-to-xml",
+     "status": "passed",
+     "evidence": "well formed; all 6 values kept",
+     "savedAs": "converted.xml"
+    },
+    {
+     "tool": "json-to-yaml",
+     "status": "passed",
+     "evidence": "PyYAML reads back the same data",
+     "savedAs": "converted.yaml"
+    },
+    {
+     "tool": "json-validator",
+     "status": "passed",
+     "evidence": "valid; long number kept",
+     "savedAs": "json-validation.txt"
+    },
+    {
+     "tool": "optimize-pdf-printing",
+     "status": "passed",
+     "evidence": "form fixed in place; actual size, one-sided, 1 copy stored",
+     "savedAs": "print_form.pdf"
+    },
+    {
+     "tool": "pdf-accessibility-checker",
+     "status": "passed",
+     "evidence": "untagged and no language reported; real text passes",
+     "savedAs": "accessibility-check.csv"
+    },
+    {
+     "tool": "pdf-booklet-creator",
+     "status": "passed",
+     "evidence": "front: blank | 1, back: 2 | 3",
+     "savedAs": "booklet_sample.pdf"
+    },
+    {
+     "tool": "pdf-bookmark-extractor",
+     "status": "passed",
+     "evidence": "2 bookmarks, same titles as pypdf reads",
+     "savedAs": "bookmarks.csv"
+    },
+    {
+     "tool": "pdf-file-size-checker",
+     "status": "passed",
+     "evidence": "3 parts listed; 3 pictures counted",
+     "savedAs": "file-size.csv"
+    },
+    {
+     "tool": "pdf-font-extractor",
+     "status": "passed",
+     "evidence": "Helvetica, a standard font that is not built in",
+     "savedAs": "fonts.csv"
+    },
+    {
+     "tool": "pdf-link-extractor",
+     "status": "passed",
+     "evidence": "the one link, on page 2",
+     "savedAs": "links.csv"
+    },
+    {
+     "tool": "pdf-page-counter",
+     "status": "passed",
+     "evidence": "sample.pdf 3, form.pdf 2",
+     "savedAs": "page-count.csv"
+    },
+    {
+     "tool": "pdf-page-shuffle",
+     "status": "passed",
+     "evidence": "new order 2, 3, 1, no page lost",
+     "savedAs": "shuffled_sample.pdf"
+    },
+    {
+     "tool": "pdf-page-size-checker",
+     "status": "passed",
+     "evidence": "A4 portrait",
+     "savedAs": "page-sizes.csv"
+    },
+    {
+     "tool": "pdf-structure-viewer",
+     "status": "passed",
+     "evidence": "3 pages and the author read",
+     "savedAs": "structure.csv"
+    },
+    {
+     "tool": "pdf-thumbnail-generator",
+     "status": "passed",
+     "evidence": "3 JPG previews, 256 px wide",
+     "savedAs": "pdf-thumbnail-generator.zip"
+    },
+    {
+     "tool": "pdf-to-png",
+     "status": "passed",
+     "evidence": "3 PNG pages at 150 dpi",
+     "savedAs": "pdf-to-png.zip"
+    },
+    {
+     "tool": "pdf-word-counter",
+     "status": "passed",
+     "evidence": "13 words a page, 39 in total",
+     "savedAs": "word-count.csv"
+    },
+    {
+     "tool": "redact-pdf",
+     "status": "passed",
+     "evidence": "no text left in the file; black box on page 2 only",
+     "savedAs": "redacted_sample.pdf"
+    },
+    {
+     "tool": "remove-hidden-data",
+     "status": "passed",
+     "evidence": "kept: none of the five planted items; 3 pages intact",
+     "savedAs": "no_hidden_data_rich.pdf"
+    },
+    {
+     "tool": "remove-pdf-restrictions",
+     "status": "passed",
+     "evidence": "no limits left; 3 pages intact",
+     "savedAs": "unrestricted_limited.pdf"
+    },
+    {
+     "tool": "remove-unused-objects",
+     "status": "passed",
+     "evidence": "kept: author, script, attachment, comment; 3 pages intact",
+     "savedAs": "optimized_rich.pdf"
+    },
+    {
+     "tool": "replace-pdf-page",
+     "status": "passed",
+     "evidence": "page order Extra page A, Extra page B, 2, 3",
+     "savedAs": "replaced.pdf"
+    },
+    {
+     "tool": "secure-pdf-sharing",
+     "status": "passed",
+     "evidence": "opens only with the password; author and script gone",
+     "savedAs": "secure_rich.pdf"
+    },
+    {
+     "tool": "split-pdf-by-size",
+     "status": "passed",
+     "evidence": "3 parts, each under 3 MB, every page kept in order",
+     "savedAs": "split-pdf-by-size.zip"
+    },
+    {
+     "tool": "strikethrough-pdf-text",
+     "status": "passed",
+     "evidence": "mark drawn on page 2 only, at (0.4, 0.09, 0.51, 0.09)",
+     "savedAs": "struck_sample.pdf"
+    },
+    {
+     "tool": "underline-pdf-text",
+     "status": "passed",
+     "evidence": "mark drawn on page 2 only, at (0.4, 0.1, 0.51, 0.1)",
+     "savedAs": "underlined_sample.pdf"
+    },
+    {
+     "tool": "unlock-pdf",
+     "status": "passed",
+     "evidence": "no limits left; 3 pages intact",
+     "savedAs": "unlocked_locked-aes-128.pdf"
+    },
+    {
+     "tool": "xor-encrypt",
+     "status": "passed",
+     "evidence": "reversed to the same text",
+     "savedAs": "xor-result.txt"
+    }
+   ]
+  }
+ },
+ "lockedFileSurvey": {
+  "note": "Every tool that accepts a PDF was given two AES-256 files with grouped objects. Answers are from before the last three fixes; pdf-page-counter, pdf-file-size-checker and pdf-font-extractor were then fixed and rerun: they report on the limited file and ask for the password on the other.",
+  "tools": 76,
+  "answers": [
+   {
+    "tool": "add-arrows-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-arrows-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-background-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-background-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-header-footer",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-header-footer",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-image-to-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-image-to-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-page-numbers",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-page-numbers",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-pdf-permissions",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" already has a password or limits. Remove them first, then try again."
+   },
+   {
+    "tool": "add-pdf-permissions",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" already has a password or limits. Remove them first, then try again."
+   },
+   {
+    "tool": "add-shapes-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-shapes-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-watermark",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "add-watermark",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "annotate-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work Type the comment to add."
+   },
+   {
+    "tool": "annotate-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work Type the comment to add."
+   },
+   {
+    "tool": "batch-pdf-converter",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, 3 pictures, ZIP with 3 files, 89 KB Download batch-pdf-converter.zip Start over"
+   },
+   {
+    "tool": "batch-pdf-converter",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "batch-pdf-renamer",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, Renamed to document-001.pdf, 2 KB Download document-001.pdf Start over"
+   },
+   {
+    "tool": "batch-pdf-renamer",
+    "file": "needs a password",
+    "answer": "RESULT Your file is ready Before 1 file(s), 52 KB After 1 file, Renamed to document-001.pdf, 52 KB Download document-001.pdf Start over"
+   },
+   {
+    "tool": "bulk-pdf-compression",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "bulk-pdf-compression",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "clean-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "clean-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "compare-pdf",
+    "file": "print limit only",
+    "answer": "RESULT Differences No differences in the text. Both files have the same words in the same order. Check another file"
+   },
+   {
+    "tool": "compare-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "compress-images-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "compress-images-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "compress-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "compress-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "crop-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "crop-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "digital-signature-validator",
+    "file": "print limit only",
+    "answer": "RESULT No signature fields found No digital signature fields found Field Signer name Status Details - - No signature fields found This PDF has no digital signature fields"
+   },
+   {
+    "tool": "digital-signature-validator",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "draw-on-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "draw-on-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "duplicate-pdf-pages",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "duplicate-pdf-pages",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "edit-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be opened. If it is password-protected, unlock it first."
+   },
+   {
+    "tool": "edit-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be opened. If it is password-protected, unlock it first."
+   },
+   {
+    "tool": "extract-images-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work No pictures were found. Text, lines and charts made inside the PDF are not pictures. To save whole pages as pictures, use PDF to JPG."
+   },
+   {
+    "tool": "extract-images-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "extract-pages",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "extract-pages",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "extract-pdf-form-data",
+    "file": "print limit only",
+    "answer": "RESULT Form answers This PDF has no fillable form fields. Check another file"
+   },
+   {
+    "tool": "extract-pdf-form-data",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "fill-pdf-forms",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "fill-pdf-forms",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "flatten-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "flatten-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "highlight-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "highlight-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "insert-page-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "insert-page-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "merge-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "merge-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "ocr-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is password-protected. Unlock it before running OCR."
+   },
+   {
+    "tool": "ocr-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is password-protected. Unlock it before running OCR."
+   },
+   {
+    "tool": "optimize-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "optimize-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "optimize-pdf-printing",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Remove the limits first with Remove PDF Restrictions."
+   },
+   {
+    "tool": "optimize-pdf-printing",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Remove the limits first with Remove PDF Restrictions."
+   },
+   {
+    "tool": "organize-pages",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "organize-pages",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "pdf-accessibility-checker",
+    "file": "print limit only",
+    "answer": "RESULT 5 of 9 checks passed 5 of 9 checks passed | basic checks only, not a full PDF/UA test Check Result Details Document title Fail No title. Add one with PDF Metadata "
+   },
+   {
+    "tool": "pdf-accessibility-checker",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-blank-page-remover",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, No blank pages found in 3 pages, the file is unchanged, 2 KB Download no-blanks_lim256.pdf Start over"
+   },
+   {
+    "tool": "pdf-blank-page-remover",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-booklet-creator",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "pdf-booklet-creator",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "pdf-bookmark-editor",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "pdf-bookmark-editor",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "pdf-bookmark-extractor",
+    "file": "print limit only",
+    "answer": "RESULT Bookmarks This PDF has no bookmarks. Check another file"
+   },
+   {
+    "tool": "pdf-bookmark-extractor",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-file-size-checker",
+    "file": "print limit only",
+    "answer": "That didn't work The size of this PDF could not be checked. Please try again. Try again Change files"
+   },
+   {
+    "tool": "pdf-file-size-checker",
+    "file": "needs a password",
+    "answer": "That didn't work The size of this PDF could not be checked. Please try again. Try again Change files"
+   },
+   {
+    "tool": "pdf-font-extractor",
+    "file": "print limit only",
+    "answer": "That didn't work The fonts in this PDF could not be read. Please try again. Try again Change files"
+   },
+   {
+    "tool": "pdf-font-extractor",
+    "file": "needs a password",
+    "answer": "That didn't work The fonts in this PDF could not be read. Please try again. Try again Change files"
+   },
+   {
+    "tool": "pdf-link-extractor",
+    "file": "print limit only",
+    "answer": "RESULT Links found This PDF has no clickable web or email links. Check another file"
+   },
+   {
+    "tool": "pdf-link-extractor",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-markup-tool",
+    "file": "print limit only",
+    "answer": "That didn't work Type the note to print on the page."
+   },
+   {
+    "tool": "pdf-markup-tool",
+    "file": "needs a password",
+    "answer": "That didn't work Type the note to print on the page."
+   },
+   {
+    "tool": "pdf-metadata-editor",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" has a password. Unlock it first."
+   },
+   {
+    "tool": "pdf-metadata-editor",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" has a password. Unlock it first."
+   },
+   {
+    "tool": "pdf-page-counter",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged."
+   },
+   {
+    "tool": "pdf-page-counter",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged."
+   },
+   {
+    "tool": "pdf-page-shuffle",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "pdf-page-shuffle",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "pdf-page-size-changer",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "pdf-page-size-changer",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "pdf-page-size-checker",
+    "file": "print limit only",
+    "answer": "RESULT Page sizes 3 pages, all A4 portrait Page Paper Shape Millimetres Inches 1 A4 Portrait 210 x 297 mm 8.26 x 11.69 in 2 A4 Portrait 210 x 297 mm 8.26 x 11.69 in 3 A4 "
+   },
+   {
+    "tool": "pdf-page-size-checker",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-structure-viewer",
+    "file": "print limit only",
+    "answer": "RESULT PDF 1.7 | 3 pages 3 pages Section Item Value File PDF version 1.7 File Pages 3 File Objects 11 File Locked or limited Yes Details Title - Details Author - Details "
+   },
+   {
+    "tool": "pdf-structure-viewer",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-thumbnail-generator",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, 3 pictures, 9 KB Download pdf-thumbnail-generator.zip Start over"
+   },
+   {
+    "tool": "pdf-thumbnail-generator",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-to-excel",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, 6 rows in up to 1 column from 3 pages, columns are read from where the text sits, so check them, 0 number c"
+   },
+   {
+    "tool": "pdf-to-excel",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-to-jpg",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, 3 pictures, 89 KB Download pdf-to-jpg.zip Start over"
+   },
+   {
+    "tool": "pdf-to-jpg",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-to-pdfa",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be opened. If it is password-protected, unlock it first."
+   },
+   {
+    "tool": "pdf-to-pdfa",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be opened. If it is password-protected, unlock it first."
+   },
+   {
+    "tool": "pdf-to-png",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, 3 pictures, 204 KB Download pdf-to-png.zip Start over"
+   },
+   {
+    "tool": "pdf-to-png",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-to-ppt",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, 3 slides, each a picture of its page, 57 KB Download lim256.pptx Start over"
+   },
+   {
+    "tool": "pdf-to-ppt",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-to-word",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, 3 paragraphs from 3 pages, repeated page header moved into the Word header, fonts, colours, columns and dra"
+   },
+   {
+    "tool": "pdf-to-word",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "pdf-word-counter",
+    "file": "print limit only",
+    "answer": "RESULT 39 words 39 words | 201 characters (165 without spaces) | 3 pages | reading time about 10 sec Page Words Characters Note 1 13 67 - 2 13 67 - 3 13 67 - Total 39 201"
+   },
+   {
+    "tool": "pdf-word-counter",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Remove it with Unlock PDF first, then try again."
+   },
+   {
+    "tool": "protect-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" already has a password. Unlock it first, then protect it again."
+   },
+   {
+    "tool": "protect-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" already has a password. Unlock it first, then protect it again."
+   },
+   {
+    "tool": "redact-pdf",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, Removed 1 match on 1 page | up to 200 dpi raster copy, 84 KB Download redacted_lim256.pdf Start over"
+   },
+   {
+    "tool": "redact-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password. Unlock it first, then try again."
+   },
+   {
+    "tool": "reduce-pdf-resolution",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "reduce-pdf-resolution",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Remove its password with Unlock PDF before compressing."
+   },
+   {
+    "tool": "remove-background-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work Select between 1 and 100 page regions to cover."
+   },
+   {
+    "tool": "remove-background-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work Select between 1 and 100 page regions to cover."
+   },
+   {
+    "tool": "remove-hidden-data",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "remove-hidden-data",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "remove-pages",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "remove-pages",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "remove-pdf-restrictions",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, Limits removed | print, copy and edit freely, 2 KB Download unrestricted_lim256.pdf Start over"
+   },
+   {
+    "tool": "remove-pdf-restrictions",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs a password to open. Use Unlock PDF and type the password there."
+   },
+   {
+    "tool": "remove-unused-objects",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "remove-unused-objects",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "remove-watermark-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work Select between 1 and 100 page regions to cover."
+   },
+   {
+    "tool": "remove-watermark-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work Select between 1 and 100 page regions to cover."
+   },
+   {
+    "tool": "repair-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is password protected. Unlock it with Unlock PDF first, then repair it."
+   },
+   {
+    "tool": "repair-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is password protected. Unlock it with Unlock PDF first, then repair it."
+   },
+   {
+    "tool": "replace-pdf-page",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "replace-pdf-page",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "replace-text-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work Add between 1 and 100 replacement regions."
+   },
+   {
+    "tool": "replace-text-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work Add between 1 and 100 replacement regions."
+   },
+   {
+    "tool": "rotate-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "rotate-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "secure-pdf-sharing",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "secure-pdf-sharing",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "sign-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. If it is password-protected, unlock it first."
+   },
+   {
+    "tool": "sign-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. If it is password-protected, unlock it first."
+   },
+   {
+    "tool": "split-pdf",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "split-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "split-pdf-by-size",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "split-pdf-by-size",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" could not be read. It may be damaged or password protected."
+   },
+   {
+    "tool": "strikethrough-pdf-text",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "strikethrough-pdf-text",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "underline-pdf-text",
+    "file": "print limit only",
+    "answer": "That didn't work \"lim256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "underline-pdf-text",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" is locked. Unlock it first with Unlock PDF."
+   },
+   {
+    "tool": "unlock-pdf",
+    "file": "print limit only",
+    "answer": "RESULT Your file is ready Before 1 file(s), 2 KB After 1 file, Password removed, 2 KB Download unlocked_lim256.pdf Start over"
+   },
+   {
+    "tool": "unlock-pdf",
+    "file": "needs a password",
+    "answer": "That didn't work \"r256.pdf\" needs its password to unlock. Type it in and try again."
+   }
+  ]
+ }
+}

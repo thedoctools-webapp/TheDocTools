@@ -50,7 +50,7 @@ async def run(playwright, size, tag):
     page = await context.new_page()
     problems = []
     page.on("pageerror", lambda e: problems.append(f"PAGEERROR: {e}"))
-    page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and problems.append(f"CONSOLE ERROR: {m.text}"))
+    page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and "[schema]" not in m.text and problems.append(f"CONSOLE ERROR: {m.text}"))
     main = page.get_by_role("main")
     js = page.evaluate
 

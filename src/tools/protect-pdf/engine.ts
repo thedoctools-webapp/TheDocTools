@@ -26,13 +26,12 @@ export async function run(input: FileInput[], o: ProtectOptions, ctx: EngineCont
   if (problem) return { ok: false, error: { code: "invalid_input", message: problem } };
   const [file] = input;
   try {
-    const [{ PDFDocument }, { encryptPDF }, { isEncrypted }] = await Promise.all([
-      import("pdf-lib"), import("@pdfsmaller/pdf-encrypt"), import("@pdfsmaller/pdf-decrypt"),
+    const [{ PDFDocument }, { encryptPDF }, { isPdfLocked }] = await Promise.all([
+      import("pdf-lib"), import("@pdfsmaller/pdf-encrypt"), import("../shared/pdfDecrypt"),
     ]);
     throwIfAborted(ctx.signal);
     ctx.onProgress(15, `Reading ${file.name}`);
-    const info = await isEncrypted(file.bytes).catch(() => ({ encrypted: false }));
-    if (info.encrypted) {
+    if (await isPdfLocked(file.bytes).catch(() => false)) {
       return { ok: false, error: { code: "invalid_input", message: `"${file.name}" already has a password. Unlock it first, then protect it again.` } };
     }
     try {

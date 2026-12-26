@@ -15,7 +15,7 @@
  *                   section scrolls into view. Perfect for FAQ, related
  *                   tools, footer link graphs, embed CTAs.
  *   - "worker"    | heavy client-side work (pdf-lib, tesseract, canvas)
- *                   runs off the main thread via `useHeavyTaskWorker`.
+ *                   runs off the main thread in a web worker.
  *
  * Every tool route must declare its critical asset (LCP image or first
  * paint element) so `<PreloadCriticalAssets />` and the router-level

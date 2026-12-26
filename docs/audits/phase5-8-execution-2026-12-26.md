@@ -42,7 +42,17 @@ Evidence: `docs/audits/phase5-link-review-2026-12-26.json`. Administrator naviga
 
 A coverage review found 27 of 355 tools with no test file of their own or referencing them. Twelve re-export shared engines that are tested. Ten picture tools that need a browser canvas were run in the local app at 1280 x 1800 with default settings, and each download was opened independently with Pillow: Adjust Contrast (tonal spread rose), Background Blur and Image Edge Detector (same size, pixels changed), Posterize Image (at most four levels per channel), Image Saturation (mean saturation rose 178 to 215), JPG to WebP, SVG to JPG and SVG to PNG (64 x 48 with the drawing's two colours), WebP to JPG, and WebP to PNG (every pixel equal to the decoded source). All ten passed with no page errors. A first saturation run used an already fully saturated sample, so the expectation, not the tool, was wrong; it was repeated with a muted sample. Evidence: `docs/audits/phase8-image-output-2026-12-26.json`.
 
-Not checked: Bulk PDF Compression, Remove Background from PDF and Remove Watermark (areas must be drawn on the page), Speech to Text and Text to Speech (audio hardware). One sample and default settings per tool do not certify every option, browser or physical device.
+Correction, 17:45 UTC: this section first listed five tools as not checked. That was wrong: Bulk PDF Compression, Remove Background from PDF and Remove Watermark are in `scripts/audit-tools-output.mjs`, and the two voice tools have `scripts/audit-speech-tools.py` (rerun and passing on 26 December with stand-in voices and microphone). One sample and default settings per tool do not certify every option, browser or physical device.
+
+## Remaining saved-file checks and locked PDFs | 26 December 2026, 17:45 UTC
+
+The 46 tools the 15 December report listed without a saved-result check now have one in `scripts/audit-remaining-outputs.py`, plus Unlock PDF with a locked file: 47 of 47 pass at 1280 x 1800 and at 390 x 844. No tool sent a PDF anywhere.
+
+Fault found and fixed: Unlock PDF and Remove PDF Restrictions failed on locked PDFs that store grouped objects (most PDFs since version 1.5) and on every AES-128 lock. The earlier tests only used files locked by this app, which have neither. `src/tools/shared/pdfDecrypt.ts` now opens 40 and 128-bit RC4, AES-128 and both AES-256 locks; 15 files locked by qpdf were compared with their originals (text, drawn pages, details, form fields) and all matched.
+
+All 76 tools that accept a PDF were then run with a file that needs a password and one with only a print limit. Three misreported them and were fixed: PDF Page Counter (called them damaged), PDF File Size Checker and PDF Font Extractor (a general failure). The other tools use the file or name the lock; the five that need a setting before opening it (Annotate PDF, PDF Markup, Remove Background, Remove Watermark, Replace Text) were confirmed by reading their code. Regression: 1,789 tests. Evidence: `docs/audits/phase8-remaining-outputs-2026-12-26.json`.
+
+Not covered: PDFs locked to a certificate (refused with a message), Safari, real phones.
 
 ### Phase 5 | SEO
 

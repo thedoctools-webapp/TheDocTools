@@ -1,6 +1,7 @@
 import type { PDFObject, PDFRef } from "pdf-lib";
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { plural, runReport } from "../shared/pdfRead";
+import { isLockedFile } from "../shared/pdfStructure";
 
 export type FileSizeOptions = Record<string, never>;
 
@@ -65,7 +66,7 @@ export function run(input: FileInput[], _o: FileSizeOptions, ctx: EngineContext)
     const tip = sizes[biggest] / total < 0.4 ? "" : biggest === "Pictures" ? " | Compress PDF will help most" : biggest === "Fonts" ? " | mostly fonts" : "";
     return {
       report: { title: `${formatBytes(file.bytes.byteLength)} | ${plural(doc.getPageCount(), "page")}`, headers: ["Part", "Size", "Share", "Items"], rows },
-      note: `${formatBytes(file.bytes.byteLength)}${file.bytes.byteLength >= 1024 ? ` (${file.bytes.byteLength.toLocaleString("en-US")} bytes)` : ""}${doc.isEncrypted ? " | locked" : ""}${tip}`,
+      note: `${formatBytes(file.bytes.byteLength)}${file.bytes.byteLength >= 1024 ? ` (${file.bytes.byteLength.toLocaleString("en-US")} bytes)` : ""}${doc.isEncrypted || isLockedFile(file.bytes) ? " | locked" : ""}${tip}`,
     };
   }, "The size of this PDF could not be checked. Please try again.", { locked: "raw" });
 }

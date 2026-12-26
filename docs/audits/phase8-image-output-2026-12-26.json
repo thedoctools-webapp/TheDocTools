@@ -83,11 +83,6 @@
       "pageErrors": 0
     }
   ],
-  "notChecked": [
-    "bulk-pdf-compression",
-    "remove-background-pdf",
-    "remove-watermark-pdf (both need areas drawn on the page)",
-    "speech-to-text and text-to-speech (need microphone or audio hardware)"
-  ],
+  "correction": "This file first listed five tools as not checked. They are covered by scripts/audit-tools-output.mjs and scripts/audit-speech-tools.py.",
   "limitations": "One sample input and default settings per tool, one browser. No production deployment or data changes."
 }

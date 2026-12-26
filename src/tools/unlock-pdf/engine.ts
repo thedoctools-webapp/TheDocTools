@@ -1,5 +1,6 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
+import type { UnlockOutcome } from "../shared/pdfDecrypt";
 
 export interface UnlockOptions { password: string }
 
@@ -8,45 +9,41 @@ export async function run(input: FileInput[], o: UnlockOptions, ctx: EngineConte
   if (input.length !== 1) return { ok: false, error: { code: "invalid_input", message: "Add one PDF file." } };
   const [file] = input;
   try {
-    const { decryptPDF, isEncrypted } = await import("@pdfsmaller/pdf-decrypt");
     throwIfAborted(ctx.signal);
     ctx.onProgress(15, `Reading ${file.name}`);
-    let info: { encrypted: boolean };
+    const { unlockPdf } = await import("../shared/pdfDecrypt");
+    let outcome: UnlockOutcome;
     try {
-      info = await isEncrypted(file.bytes);
-    } catch {
+      outcome = await unlockPdf(file.bytes, o.password ?? "", {
+        signal: ctx.signal, onProgress: (percent) => ctx.onProgress(20 + Math.round(percent * 0.7), "Removing the password"),
+      });
+    } catch (e) {
+      if ((e as Error)?.name === "AbortError") throw e;
+      ctx.logger.error("unlock-pdf could not read the file", e);
       return { ok: false, error: { code: "invalid_input", message: `"${file.name}" could not be read. It may be damaged.` } };
     }
-    if (!info.encrypted) {
+    if (outcome.state === "open") {
       return {
         ok: true,
         data: file.bytes,
         stats: { bytesIn: file.bytes.byteLength, bytesOut: file.bytes.byteLength, itemsIn: 1, note: "This PDF had no password | saved unchanged" },
       };
     }
-    throwIfAborted(ctx.signal);
-    ctx.onProgress(40, "Removing the password");
-    let data: Uint8Array;
-    try {
-      data = await decryptPDF(file.bytes, o.password ?? "");
-    } catch (e) {
-      const msg = String((e as Error)?.message || "");
-      if (/incorrect password/i.test(msg)) {
-        return {
-          ok: false,
-          error: {
-            code: "invalid_input",
-            message: o.password
-              ? `That password doesn't open "${file.name}". Check it and try again.`
-              : `"${file.name}" needs its password to unlock. Type it in and try again.`,
-          },
-        };
-      }
-      if (/unsupported/i.test(msg)) {
-        return { ok: false, error: { code: "invalid_input", message: `"${file.name}" uses a kind of lock this tool can't open.` } };
-      }
-      throw e;
+    if (outcome.state === "wrong_password") {
+      return {
+        ok: false,
+        error: {
+          code: "invalid_input",
+          message: o.password
+            ? `That password doesn't open "${file.name}". Check it and try again.`
+            : `"${file.name}" needs its password to unlock. Type it in and try again.`,
+        },
+      };
     }
+    if (outcome.state === "unsupported") {
+      return { ok: false, error: { code: "invalid_input", message: `"${file.name}" uses a kind of lock this tool can't open.` } };
+    }
+    const { data } = outcome;
     ctx.onProgress(100, "Done");
     return {
       ok: true,

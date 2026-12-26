@@ -6,7 +6,7 @@
 - New and migrated tools live in src/tools/<slug>/ (tool.config.ts data, pure engine.ts with run(input, options, ctx), Tool.tsx on src/tools/shell/ToolShell, engine.test.ts) and are listed once in src/tools/registry.ts, which feeds routes, preload, menu, search, sitemap and QA data | one build pattern and Node-testable engines.
 - ToolShell can expose an optional tool-owned input header for capture or import controls | specialized intake stays in the shared accessible file, processing, and result flow.
 - Multi-file tools on src/tools set input.batch: the engine handles one file and ToolShell runs it per file and packs a ZIP | engines stay single-file and simple to test.
-- PDF encryption and decryption use @pdfsmaller/pdf-encrypt and @pdfsmaller/pdf-decrypt (AES-256/RC4 on pdf-lib), loaded only inside engines | real locking stays in the browser without a heavy WASM build.
+- PDFs are locked with `@pdfsmaller/pdf-encrypt` and opened or tested for a lock only through `src/tools/shared/pdfDecrypt`, loaded inside engines | the decrypt package alone cannot read grouped objects or AES-128.
 - Page-placement tools take user input as the viewer sees the page and convert via src/tools/shared/pageGeometry (crop box + /Rotate) | turned and pre-cropped pages behave the same as plain ones.
 - Read-only report tools return a report table plus a CSV via src/tools/shared/pdfRead runReport; CSV cells go through shared/csv (formula-safe) | one on-screen table and safe spreadsheet export for every checker/extractor.
 - ToolShell sends invalid_input errors back to the options panel instead of re-running | wrong passwords or ranges need the user to change a setting first.
