@@ -13,6 +13,11 @@ describe("entitlements", () => {
     expect(canUse(FREE_ENTITLEMENTS, "basic")).toBe(true);
   });
 
+  it("gives no starter AI credits when an account has no plan", () => {
+    expect(FREE_ENTITLEMENTS.aiCredits).toBe(0);
+    expect(entitlementsFromPlan(undefined, undefined, null, undefined).aiCredits).toBe(0);
+  });
+
   it("derives premium + ai from Pro plan features", () => {
     const ent = entitlementsFromPlan(
       "pro",

@@ -35,7 +35,7 @@ export const url = {
 /** Enforce canonical form for a given path. Used by canonical-normalizer middleware. */
 export function canonicalize(path: string): string {
   if (!path.startsWith("/")) return path;
-  const [pathname, hash] = path.split("#");
+  const [pathname] = path.split(/[?#]/);
   const trimmed = clean(pathname.toLowerCase()) || "/";
-  return hash ? `${trimmed}#${hash}` : trimmed;
+  return trimmed;
 }

@@ -15,4 +15,10 @@
   <sitemap>
     <loc>https://thedoctools.lovable.app/sitemap-workflows.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://thedoctools.lovable.app/sitemap-blog.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://thedoctools.lovable.app/sitemap-docs.xml</loc>
+  </sitemap>
 </sitemapindex>

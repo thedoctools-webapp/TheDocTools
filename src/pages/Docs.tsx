@@ -11,13 +11,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { docVersions, getDocVersion } from "@/lib/docVersions";
+import SEOHead from "@/components/SEOHead";
+import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
 
 const Docs = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [params, setParams] = useSearchParams();
   const version = getDocVersion(params.get("v"));
   const isArchived = version.status === "archived";
-  const { sections, loading } = useDocSpace("help");
+  const { sections, loading, error } = useDocSpace("help");
+  const seo = getPageSEO("/docs");
   const q = searchQuery.toLowerCase().trim();
 
   const filtered = useMemo(() => {
@@ -37,6 +40,7 @@ const Docs = () => {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
+      <SEOHead title={seo.title} description={seo.description} canonical={`${SITE_ORIGIN}/docs`} noindex={isArchived} />
       <Header />
       <main className="flex-1 py-12">
         <div className="container max-w-5xl">
@@ -94,6 +98,8 @@ const Docs = () => {
               <p className="text-center text-sm text-muted-foreground">
                 Archived documentation for {version.label} is not indexed. Please refer to the current release for up-to-date guidance.
               </p>
+            ) : error ? (
+              <p role="alert" className="text-center text-sm text-destructive">Documentation could not be loaded. Please try again.</p>
             ) : loading ? (
               Array.from({ length: 3 }).map((_, i) => (
                 <Skeleton key={i} className="h-56 w-full" />

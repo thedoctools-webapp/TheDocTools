@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { getPageSEO, SITE_ORIGIN } from "@/lib/seoConfig";
+import { validateMetadataOverride } from "@/seo/metadataValidation";
 
 // The fallback page's title and description mean "this page set none of its
 // own". A page the build wrote with its own text starts with the right values
@@ -74,11 +75,11 @@ export default function SeoOverrides() {
       try {
         const { data, error } = await supabase
           .from("seo_metadata")
-          .select("title, description, canonical_url, robots, og_image")
+          .select("path, title, description, canonical_url, robots, og_image, is_active")
           .eq("path", pathname)
           .eq("is_active", true)
           .maybeSingle();
-        if (cancelled || error || !data) return;
+        if (cancelled || error || !data || validateMetadataOverride(data).length) return;
         if (data.title) {
           previousTitle = document.title;
           appliedTitle = data.title;
@@ -139,7 +140,7 @@ function normalizeDocumentHead(pathname: string) {
   setUniqueMeta("property", "og:site_name", "DocTools");
   setUniqueMeta("property", "og:title", title);
   setUniqueMeta("property", "og:description", description);
-  setUniqueMeta("property", "og:type", "website");
+  setUniqueMeta("property", "og:type", /^\/blog\/[^/]+$/.test(path) ? "article" : "website");
   setUniqueMeta("property", "og:url", canonical);
   setUniqueMeta("name", "twitter:card", "summary_large_image");
   setUniqueMeta("name", "twitter:title", title);

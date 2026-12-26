@@ -1,0 +1,22 @@
+[
+  {
+    "browser": "firefox",
+    "path": "/blog/reduce-pdf-file-size",
+    "status": "passed"
+  },
+  {
+    "browser": "firefox",
+    "path": "/docs/getting-started/pick-a-tool",
+    "status": "passed"
+  },
+  {
+    "browser": "firefox",
+    "path": "/json-formatter",
+    "status": "passed"
+  },
+  {
+    "browser": "webkit",
+    "status": "failed",
+    "reason": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" get_by_role(\"heading\", name=\"How to Compress a PDF Without Losing Quality\", exact=True, level=1) with timeout 15000ms\n  - waiting for get_by_role(\"heading\", name=\"How to Compress a PDF Without Losing Quality\", exact=True, level=1)\n"
+  }
+]

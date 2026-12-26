@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { TOOLS } from "./registry/tools";
 import { WORKFLOWS } from "./registry/workflows";
 import { sitemapIndexXml, sitemapShards, urlXml, urlsetXml } from "./sitemap";
+import type { PublishedContent } from "./publishedContent";
 
 const shards = sitemapShards();
 const all = shards.flatMap(([, entries]) => entries);
@@ -30,6 +31,15 @@ describe("sitemap dates", () => {
 });
 
 describe("sitemap addresses", () => {
+  it("derives article and documentation addresses and dates from published content and excludes active noindex overrides", () => {
+    const p = { slug: "actual-guide", title: "Actual guide", excerpt: null, body_mdx: "Actual text", published_at: null, updated_at: "2026-12-20T00:00:00Z", reading_time_min: null, seo_title: null, seo_description: null };
+    const content: PublishedContent = { articles: [p], docs: [{ ...p, section: { slug: "getting-started", name: "Getting started" } }], overrides: [{ path: "/compress-pdf", title: null, description: null, canonical_url: null, robots: "noindex,follow", og_image: null, is_active: true }] };
+    const entries = sitemapShards(content).flatMap(([, rows]) => rows);
+    expect(entries).toContainEqual(expect.objectContaining({ path: "/blog/actual-guide", lastmod: "2026-12-20" }));
+    expect(entries).toContainEqual(expect.objectContaining({ path: "/docs/getting-started/actual-guide", lastmod: "2026-12-20" }));
+    expect(entries.some((e) => e.path === "/compress-pdf")).toBe(false);
+    expect(entries.some((e) => e.path === "/blog/reduce-pdf-file-size")).toBe(false);
+  });
   it("list each page once, in canonical form", () => {
     const paths = all.map((e) => e.path);
     expect(new Set(paths).size).toBe(paths.length);

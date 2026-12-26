@@ -82,7 +82,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
           </div>
 
           {/* Work area: the dominant element on every tool page */}
-          <div className="steel-bay tool-page-workbay min-w-0 overflow-x-clip p-4 sm:p-8">
+          <div data-clarity-mask="true" className="steel-bay tool-page-workbay min-w-0 overflow-x-clip p-4 sm:p-8">
             <ToolModeSwitch />
             {children}
           </div>

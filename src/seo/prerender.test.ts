@@ -96,6 +96,13 @@ describe("category, converter and workflow pages", () => {
 });
 
 describe("pages without their own build-time text", () => {
+  it("writes one article social image and escapes script-closing text", () => {
+    const html = renderPrerenderedPage(shell, { canonical: `${ORIGIN}/blog/guide`, title: "Guide", description: "A real guide", ogType: "article", ogImage: `${ORIGIN}/picture.jpg`, jsonLd: { "@type": "Article", headline: "</script><script>bad</script>" } });
+    expect(count(html, /property="og:image"/g)).toBe(1);
+    expect(count(html, /name="twitter:image"/g)).toBe(1);
+    expect(html).toContain('property="og:type" content="article"');
+    expect(html).not.toContain("</script><script>bad");
+  });
   it("keep the general title but name their own address", () => {
     const html = renderPrerenderedPage(shell, { canonical: `${ORIGIN}/about` });
     expect(count(html, /<title>/g)).toBe(1);

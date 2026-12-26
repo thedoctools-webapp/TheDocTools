@@ -1,0 +1,20 @@
+[
+  {
+    "browser": "webkit",
+    "path": "/blog/reduce-pdf-file-size/",
+    "status": "passed",
+    "scope": "production HTML without JavaScript, not hydrated application"
+  },
+  {
+    "browser": "webkit",
+    "path": "/docs/getting-started/pick-a-tool/",
+    "status": "passed",
+    "scope": "production HTML without JavaScript, not hydrated application"
+  },
+  {
+    "browser": "webkit",
+    "path": "/json-formatter/",
+    "status": "passed",
+    "scope": "production HTML without JavaScript, not hydrated application"
+  }
+]

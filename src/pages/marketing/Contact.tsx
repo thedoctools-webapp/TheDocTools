@@ -1,4 +1,3 @@
-import { useState } from "react";
 import MarketingPage from "@/components/marketing/MarketingPage";
 import { infoPageProps } from "@/seo/infoPages";
 import { Input } from "@/components/ui/input";
@@ -7,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, MessageCircle, LifeBuoy } from "lucide-react";
-import { toast } from "sonner";
 
 const channels = [
   { icon: Mail, title: "Email", desc: "We reply within one business day.", value: "hello@doctools.app" },
@@ -16,17 +14,6 @@ const channels = [
 ];
 
 export default function Contact() {
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      toast.success("Message sent. We will get back to you soon.");
-      (e.target as HTMLFormElement).reset();
-    }, 600);
-  };
 
   return (
     <MarketingPage
@@ -53,8 +40,9 @@ export default function Contact() {
             </Card>
           ))}
         </div>
-        <form onSubmit={handleSubmit} className="rounded-2xl border bg-card p-6 md:p-8">
+        <form onSubmit={(e) => e.preventDefault()} className="rounded-2xl border bg-card p-6 md:p-8">
           <h2 className="font-display text-xl font-semibold">Send us a message</h2>
+          <p role="status" className="mt-3 text-sm text-muted-foreground">This form is not connected yet. No message will be sent.</p>
           <div className="mt-5 grid grid-cols-1 gap-4">
             <div>
               <Label htmlFor="name">Name</Label>
@@ -68,8 +56,8 @@ export default function Contact() {
               <Label htmlFor="message">Message</Label>
               <Textarea id="message" rows={5} required className="mt-1.5" />
             </div>
-            <Button type="submit" disabled={loading} className="w-full">
-              {loading ? "Sending..." : "Send message"}
+            <Button type="submit" disabled className="w-full">
+              Message delivery unavailable
             </Button>
           </div>
         </form>

@@ -26,31 +26,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://thedoctools.lovable.app/blog/reduce-pdf-file-size</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/blog/merge-pdf-files-guide</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/blog/pdf-to-word-guide</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/blog/ocr-explained</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://thedoctools.lovable.app/blog/compress-images-for-web</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://thedoctools.lovable.app/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

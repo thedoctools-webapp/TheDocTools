@@ -1,0 +1,13 @@
+import { DEFAULT_AD_SETTINGS } from "@/lib/editorialAdvertising";
+import { PAID_PLANS_VISIBLE } from "@/lib/paidPlans";
+import { Panel, PageHeading } from "../dashUi";
+
+export default function MonetizationReadiness() {
+  return <>
+    <PageHeading title="Monetization readiness" description="Readiness only. All current tools remain free. Advertising, paid plans and payment activation are not enabled here." />
+    <div className="grid gap-4 lg:grid-cols-2"><Panel title="Editorial advertising"><p className="text-sm">Global advertising: {DEFAULT_AD_SETTINGS.enabled ? "Enabled" : "Disabled"}</p><p className="mt-3 text-sm text-muted-foreground">Only explicitly reviewed published blog pages can be considered. All tool, upload, processing, result, download and private surfaces are excluded. Publisher approval, advertising consent and a separately approved release are required.</p></Panel>
+    <Panel title="Subscription foundation"><p className="text-sm">Public paid-plan pages: {PAID_PLANS_VISIBLE ? "Visible" : "Hidden"}</p><p className="mt-3 text-sm text-muted-foreground">Existing plans, subscriptions and entitlement helpers are retained. No prices, payment records, paying-customer counts or revenue are generated. Server-side payment deployment and configuration have not been verified in this review.</p></Panel></div>
+    <div className="mt-6"><Panel title="Placement preparation"><div className="grid gap-4 md:grid-cols-3">{["Article top", "Article middle", "Article bottom"].map((name) => <div key={name} className="rounded-lg border border-dashed p-5"><h2 className="text-sm font-medium">{name}</h2><p className="mt-2 text-xs text-muted-foreground">Development outline only | no ad request or public placeholder</p></div>)}</div><p className="mt-4 text-sm text-muted-foreground">Persistent placement controls, provider loading, a verified publisher declaration for ads.txt and advertising reports are not implemented. No publisher ID is invented.</p></Panel></div>
+    <div className="mt-6"><Panel title="Readiness blockers"><ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground"><li>Existing editorial content and short documentation pages need human review.</li><li>The contact form has no delivery service; operator details and contact channels need confirmation.</li><li>Advertising consent is separate from existing analytics consent. A suitable certified CMP and audience assessment are required before activation.</li><li>AdSense approval and reporting access are not verified. No earnings or approval status is shown.</li><li>Feature flags retain their existing values; proposed monetization flags have not been created or activated.</li></ul></Panel></div>
+  </>;
+}

@@ -13,6 +13,7 @@
  * (`updatedAt` in the SEO registry). The build date is never used: a date
  * that changes on every build tells search engines nothing about the page.
  */
+import { articlePath, docPath, emptyPublishedContent, type PublishedContent } from "./publishedContent";
 import { categories as legacyCategories } from "../lib/toolCategories";
 import { converterPairs } from "../lib/converterPairs";
 import { toolSitemapEntries } from "../tools/registry";
@@ -21,6 +22,7 @@ import { TOOLS } from "./registry/tools";
 import { WORKFLOWS } from "./registry/workflows";
 import { slugifyCategory } from "./pageHead";
 import { SITE_ORIGIN, url } from "./urls";
+import { validateMetadataOverride } from "./metadataValidation";
 
 export interface SitemapEntry {
   path: string;
@@ -41,9 +43,6 @@ function marketingEntries(): SitemapEntry[] {
     { path: "/workflows", changefreq: "weekly", priority: "0.8" },
     { path: "/docs", changefreq: "weekly", priority: "0.7" },
     { path: "/blog", changefreq: "weekly", priority: "0.7" },
-    ...["reduce-pdf-file-size", "merge-pdf-files-guide", "pdf-to-word-guide", "ocr-explained", "compress-images-for-web"].map(
-      (s) => ({ path: `/blog/${s}`, changefreq: "monthly" as const, priority: "0.6" }),
-    ),
     { path: "/about", changefreq: "monthly", priority: "0.6" },
     { path: "/contact", changefreq: "monthly", priority: "0.5" },
     { path: "/careers", changefreq: "monthly", priority: "0.5" },
@@ -115,14 +114,18 @@ const workflowEntries = (): SitemapEntry[] =>
     lastmod: pageDate(w.updatedAt),
   }));
 
-export function sitemapShards(): SitemapShard[] {
-  return [
+export function sitemapShards(content: PublishedContent = emptyPublishedContent()): SitemapShard[] {
+  const excluded = new Set((content.overrides ?? []).filter((r) => r.is_active && validateMetadataOverride(r).length === 0 && /\bnoindex\b/i.test(r.robots)).map((r) => r.path));
+  const shards: SitemapShard[] = [
     ["sitemap-marketing.xml", marketingEntries()],
     ["sitemap-categories.xml", categoryEntries()],
     ["sitemap-tools.xml", toolEntries()],
     ["sitemap-converters.xml", converterEntries()],
     ["sitemap-workflows.xml", workflowEntries()],
+    ["sitemap-blog.xml", content.articles.map((p) => ({ path: articlePath(p), lastmod: pageDate(p.updated_at?.slice(0, 10)), changefreq: "monthly", priority: "0.6" }))],
+    ["sitemap-docs.xml", content.docs.map((p) => ({ path: docPath(p), lastmod: pageDate(p.updated_at?.slice(0, 10)), changefreq: "monthly", priority: "0.6" }))],
   ];
+  return shards.map(([file, entries]) => [file, entries.filter((e) => !excluded.has(e.path))]);
 }
 
 export function urlXml(e: SitemapEntry): string {

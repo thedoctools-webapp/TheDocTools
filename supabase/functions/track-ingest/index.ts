@@ -9,6 +9,7 @@ import { loadTrustedScopes } from '../_shared/trusted-scopes.ts'
 import { deviceFromUa } from './ua-class.ts'
 import { readJsonCapped } from '../_shared/body-limit.ts'
 import { enforceVisitorLimit } from '../_shared/rate-limit.ts'
+import { safeTrackingProperties } from '../_shared/tracking-privacy.ts'
 import { recordedAddress } from "../_shared/rate-limit-policy.ts";
 
 type Json = Record<string, unknown>
@@ -212,7 +213,7 @@ Deno.serve(async (req) => {
           event_name: name || null,
           reason: 'validation_failed',
           errors,
-          payload: redact(e) as Json,
+          payload: { event_name: name, properties: safeTrackingProperties(name, properties, String(properties.path ?? "/unknown")) },
           tenant_id: trustedScopeId(e.tenant_id, trustedScopes),
         })
         continue
@@ -235,9 +236,8 @@ Deno.serve(async (req) => {
         source: e.source ? String(e.source).slice(0, 32) : 'web',
         platform: e.platform ? String(e.platform).slice(0, 32) : 'browser',
         sdk_version: e.sdk_version ? String(e.sdk_version).slice(0, 32) : null,
-        properties: redact(properties) as Json,
+        properties: safeTrackingProperties(name, properties, String(properties.path ?? "/unknown")),
         context: {
-          ...(redact(e.context ?? {}) as Json),
           device, browser, os, country,
           ip_hash: ipHash,
           user_agent_class: device,

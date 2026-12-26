@@ -16,6 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { readAllRows } from "@/lib/accountExport";
 import { signupsByDay, topToolsByRuns } from "@/lib/adminTotals";
 import { PageHeading, Panel, EmptyState, prettySlug } from "../dashUi";
+import ProductAnalyticsSummary from "@/components/ProductAnalyticsSummary";
 
 const AdminAnalytics = () => {
   const usageQuery = useQuery({
@@ -107,6 +108,7 @@ const AdminAnalytics = () => {
           )}
         </Panel>
       </div>
+      <ProductAnalyticsSummary />
     </>
   );
 };

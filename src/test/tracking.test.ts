@@ -62,6 +62,37 @@ describe("event tracking SDK", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("never sends private tool input even after analytics consent", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const mod = await import("@/lib/tracking");
+    mod.setTrackingAuth("test-token");
+    try {
+      mod.track(mod.TRACK_EVENTS.tool_run_failed, { tool_slug: "merge-pdf", filename: "private.pdf", content: "private text", password: "private-password", error_code: "Cannot read private.pdf" });
+      await mod.flush();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+      expect(body.events[0].properties).toEqual({ path: "/", tool_slug: "merge-pdf", error_code: "unknown" });
+      expect(fetchMock.mock.calls[0][1].body).not.toContain("private");
+    } finally { mod.setTrackingAuth(null); }
+  });
+
+  it("honors the browser's privacy signal even after consent was granted", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const descriptor = Object.getOwnPropertyDescriptor(navigator, "globalPrivacyControl");
+    Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: true });
+    try {
+      const mod = await import("@/lib/tracking");
+      mod.track(mod.TRACK_EVENTS.tool_opened, { tool_slug: "merge-pdf" });
+      await mod.flush();
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally {
+      if (descriptor) Object.defineProperty(navigator, "globalPrivacyControl", descriptor);
+      else delete (navigator as unknown as Record<string, unknown>).globalPrivacyControl;
+    }
+  });
+
   it("discards queued events when consent is withdrawn before an authenticated flush", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);

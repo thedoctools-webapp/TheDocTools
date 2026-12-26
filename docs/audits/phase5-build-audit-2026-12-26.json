@@ -1,0 +1,841 @@
+{
+  "source": "Local production build HTML, not live indexing data",
+  "testedAt": "2026-12-26T06:17:04.673545+00:00",
+  "urlsChecked": 482,
+  "sitemapUrls": 482,
+  "internalLinks": 2021,
+  "counts": {
+    "short_content": 103,
+    "orphan": 35
+  },
+  "issues": [
+    {
+      "path": "/workflows",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/changelog",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/help",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/licences",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/dpa",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/trust",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/embed",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/developers/api",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/pdf/convert",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/pdf/organize",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/pdf/optimize",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/pdf/edit",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/pdf/secure",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/image",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/image/convert",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/image/compress",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/image/edit",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/image/analyze",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/document",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/document/word",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/document/excel",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/document/powerpoint",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/data",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/data/convert",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/developer",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/developer/encode",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/developer/hash",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/developer/format",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/text",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/text/transform",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/design",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/design/svg",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/category/design/social",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/organize-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/optimize-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/convert-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/convert-from-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/pdf-security",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/pdf-batch",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/image-conversion",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/word-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/excel-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/text-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/powerpoint-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/image-optimization",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/image-utilities",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/json-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/encoding-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/code-formatters",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/hash-and-security",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/text-processing",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/web-utilities",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/generators",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/converters",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/calculators",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/text-utilities",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/misc-utilities",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/image-effects",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/csv-and-data-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/text-conversion",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/security-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/ui-design-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/pdf-viewer",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/pdf-analysis",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/advanced-image",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/seo-tools",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/advanced-security",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/advanced-data",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/tools/advanced-calculators",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/jpg-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/jpeg-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/png-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/webp-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/heic-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/word-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/docx-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/excel-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/xlsx-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/ppt-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pptx-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/html-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-word",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-docx",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-jpg",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-png",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-excel",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-ppt",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-pdfa",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/email-to-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/workflows/prepare-pdf-for-email",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/workflows/scan-to-searchable-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/workflows/images-to-web-ready",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs/getting-started/download-the-result",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs/getting-started/process-instantly",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs/popular-guides/compress-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs/popular-guides/split-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs/getting-started/pick-a-tool",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs/security-privacy/privacy-policy",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs/getting-started/upload-your-file",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs/popular-guides/merge-pdf",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/docs/security-privacy/security-overview",
+      "code": "short_content",
+      "details": "Less than 300 visible text characters; editorial review, not a ranking score",
+      "severity": "P3"
+    },
+    {
+      "path": "/about",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/contact",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/careers",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/changelog",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/roadmap",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/help",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/privacy",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/terms",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/licences",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/gdpr",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/security",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/dpa",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/trust",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/embed",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/developers/api",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/jpg-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/jpeg-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/png-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/webp-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/heic-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/word-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/docx-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/excel-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/xlsx-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/ppt-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pptx-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/html-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-word",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-docx",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-jpg",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-png",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-excel",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-ppt",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/pdf-to-pdfa",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    },
+    {
+      "path": "/convert/email-to-pdf",
+      "code": "orphan",
+      "details": "No incoming link from the generated sitemap pages",
+      "severity": "P3"
+    }
+  ]
+}

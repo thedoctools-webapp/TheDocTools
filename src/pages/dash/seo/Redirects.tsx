@@ -1,7 +1,6 @@
 // Phase 6 | Redirect map (301/302) from old paths to new ones.
 import { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,10 +12,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
+import { readAllRows } from "@/lib/accountExport";
 import { PageHeading, Panel, EmptyState } from "../dashUi";
 
 const Redirects = () => {
-  const qc = useQueryClient();
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [code, setCode] = useState("301");
@@ -24,46 +23,17 @@ const Redirects = () => {
   const { data = [] } = useQuery({
     queryKey: ["seo-redirects"],
     queryFn: async () => {
-      const { data } = await supabase
-        .from("seo_redirects")
-        .select("id, source_path, target_path, status_code, is_active")
-        .order("created_at", { ascending: false });
-      return data ?? [];
+      return readAllRows<any>("stored redirects", (lo, hi) => supabase
+        .from("seo_redirects").select("id, source_path, target_path, status_code, is_active")
+        .order("created_at", { ascending: false }).order("id").range(lo, hi));
     },
   });
 
-  const add = async () => {
-    if (!from.trim() || !to.trim()) return;
-    const { error } = await supabase.from("seo_redirects").insert({
-      source_path: from.trim(),
-      target_path: to.trim(),
-      status_code: Number(code),
-    });
-    if (error) {
-      toast.error("Could not add the redirect", { description: error.message });
-      return;
-    }
-    await supabase.rpc("log_audit", {
-      _action: "seo.redirect.create",
-      _entity_type: "seo_redirect",
-      _entity_id: from.trim(),
-      _diff: { from: from.trim(), to: to.trim(), code } as never,
-    });
-    setFrom("");
-    setTo("");
-    toast.success("Redirect added");
-    qc.invalidateQueries({ queryKey: ["seo-redirects"] });
-  };
-
-  const remove = async (id: string) => {
-    await supabase.from("seo_redirects").delete().eq("id", id);
-    qc.invalidateQueries({ queryKey: ["seo-redirects"] });
-  };
-
   return (
     <>
-      <PageHeading title="Redirects" description="Keep old links working after a rename." />
-      <Panel title="Add a redirect">
+      <PageHeading title="Redirects" description="Stored redirect proposals are not connected to the public site. Existing code-defined forwarding remains active." />
+      <Panel title="Stored redirect proposals">
+        <p className="mb-4 text-sm text-muted-foreground">Editing is disabled until a reviewed forwarding path is connected. The current host does not return real 301 or 302 responses.</p>
         <div className="flex flex-wrap items-end gap-2">
           <Input value={from} onChange={(e) => setFrom(e.target.value)} placeholder="/old-path" aria-label="From path" className="max-w-xs" />
           <Input value={to} onChange={(e) => setTo(e.target.value)} placeholder="/new-path" aria-label="To path" className="max-w-xs" />
@@ -76,7 +46,7 @@ const Redirects = () => {
               <SelectItem value="302">302</SelectItem>
             </SelectContent>
           </Select>
-          <Button onClick={add}>Add</Button>
+          <Button disabled>Add (not connected)</Button>
         </div>
       </Panel>
 
@@ -98,7 +68,7 @@ const Redirects = () => {
                   size="icon"
                   className="min-h-11 min-w-11"
                   aria-label={`Delete redirect from ${r.source_path}`}
-                  onClick={() => remove(r.id)}
+                  disabled
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </Button>

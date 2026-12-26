@@ -25,6 +25,7 @@ export function setTelemetryConsent(state: "granted" | "denied") {
 
 export function isTelemetryAllowed(): boolean {
   // Default-allow only if user granted. Undecided or denied = no network.
+  if (typeof navigator !== "undefined" && (navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true)) return false;
   return getTelemetryConsent() === "granted";
 }
 

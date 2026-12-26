@@ -1,153 +1,44 @@
-// Phase 6 | Spreadsheet-style meta and schema editor with find-and-replace.
-// This role edits SEO fields only, never the description body.
 import { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import { readAllRows } from "@/lib/accountExport";
+import { validateMetadataOverride, type MetadataOverride } from "@/seo/metadataValidation";
 import { PageHeading, Panel, EmptyState } from "../dashUi";
 
-interface Row {
-  id: string;
-  tool_id: string;
-  seo_title: string | null;
-  seo_meta: string | null;
-}
-
-const MetaEditor = () => {
+interface Row extends MetadataOverride { id: string }
+export default function MetaEditor() {
   const qc = useQueryClient();
-  const [find, setFind] = useState("");
-  const [replace, setReplace] = useState("");
-  const [edits, setEdits] = useState<Record<string, Partial<Row>>>({});
-
-  const { data: rows = [] } = useQuery({
-    queryKey: ["seo-meta-rows"],
-    queryFn: async () => {
-      const { data } = await supabase
-        .from("tool_content")
-        .select("id, tool_id, seo_title, seo_meta")
-        .order("updated_at", { ascending: false })
-        .limit(200);
-      return (data ?? []) as Row[];
-    },
-  });
-
-  const saveRow = async (id: string) => {
-    const patch = edits[id];
-    if (!patch) return;
-    const { error } = await supabase.from("tool_content").update(patch as never).eq("id", id);
-    if (error) {
-      toast.error("Could not save", { description: error.message });
-      return;
-    }
-    await supabase.rpc("log_audit", {
-      _action: "seo.meta.update",
-      _entity_type: "tool_content",
-      _entity_id: id,
-      _diff: patch as never,
-    });
-    toast.success("Saved");
-    qc.invalidateQueries({ queryKey: ["seo-meta-rows"] });
-  };
-
-  const bulkReplace = async () => {
-    if (!find) return;
-    const targets = rows.filter(
-      (r) => r.seo_title?.includes(find) || r.seo_meta?.includes(find),
-    );
-    for (const r of targets) {
-      await supabase
-        .from("tool_content")
-        .update({
-          seo_title: r.seo_title?.split(find).join(replace) ?? null,
-          seo_meta: r.seo_meta?.split(find).join(replace) ?? null,
-        })
-        .eq("id", r.id);
-    }
-    await supabase.rpc("log_audit", {
-      _action: "seo.meta.bulk_replace",
-      _entity_type: "tool_content",
-      _entity_id: "bulk",
-      _diff: { find, replace, rows: targets.length } as never,
-    });
-    toast.success(`Replaced in ${targets.length} rows`);
-    qc.invalidateQueries({ queryKey: ["seo-meta-rows"] });
-  };
-
-  return (
-    <>
-      <PageHeading title="Meta & schema" description="Edit titles and descriptions in bulk." />
-
-      <Panel title="Find and replace">
-        <div className="flex flex-wrap items-end gap-2">
-          <Input value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find" aria-label="Find text" className="max-w-xs" />
-          <Input value={replace} onChange={(e) => setReplace(e.target.value)} placeholder="Replace with" aria-label="Replace with" className="max-w-xs" />
-          <Button onClick={bulkReplace} disabled={!find}>
-            Replace across rows
-          </Button>
-        </div>
-      </Panel>
-
-      <div className="mt-4">
-        {rows.length === 0 ? (
-          <EmptyState
-            title="No content rows yet"
-            hint="Content appears here once an editor saves a tool description."
-          />
-        ) : (
-          <div className="overflow-x-auto rounded-xl border bg-card">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>SEO title</TableHead>
-                  <TableHead>Meta description</TableHead>
-                  <TableHead className="text-right">Save</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {rows.map((r) => (
-                  <TableRow key={r.id}>
-                    <TableCell>
-                      <Input
-                        aria-label="SEO title"
-                        defaultValue={r.seo_title ?? ""}
-                        onChange={(e) =>
-                          setEdits((d) => ({ ...d, [r.id]: { ...d[r.id], seo_title: e.target.value } }))
-                        }
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Input
-                        aria-label="Meta description"
-                        defaultValue={r.seo_meta ?? ""}
-                        onChange={(e) =>
-                          setEdits((d) => ({ ...d, [r.id]: { ...d[r.id], seo_meta: e.target.value } }))
-                        }
-                      />
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button size="sm" variant="outline" onClick={() => saveRow(r.id)}>
-                        Save
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        )}
-      </div>
-    </>
-  );
-};
-
-export default MetaEditor;
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(0);
+  const [edits, setEdits] = useState<Record<string, Row>>({});
+  const query = useQuery({ queryKey: ["seo.metadata.active-source"], queryFn: () => readAllRows<Row>("metadata overrides", (lo, hi) =>
+    supabase.from("seo_metadata").select("id,path,title,description,canonical_url,robots,og_image,is_active").order("id").range(lo, hi)) });
+  const save = useMutation({ mutationFn: async (row: Row) => {
+    const errors = validateMetadataOverride(row);
+    if (errors.length) throw new Error(errors.join(" "));
+    const { id, ...patch } = row;
+    const { error } = await supabase.from("seo_metadata").update(patch).eq("id", id);
+    if (error) throw error;
+    const audit = await supabase.rpc("log_audit", { _action: "seo.meta.update", _entity_type: "seo_metadata", _entity_id: id, _diff: patch as never });
+    if (audit.error) throw new Error("The metadata was saved, but its audit entry failed. Review the audit log before publishing.");
+  }, onSuccess: () => { toast.success("Metadata saved"); qc.invalidateQueries({ queryKey: ["seo.metadata.active-source"] }); },
+    onError: (e) => toast.error(e.message) });
+  const rows = (query.data ?? []).filter((r) => r.path.includes(search.toLowerCase()));
+  return <>
+    <PageHeading title="Meta & schema" description="Public pages use code-defined metadata with active seo_metadata overrides. Structured-data overrides are not connected." />
+    <Panel title="Metadata overrides">
+      <p className="mb-4 text-sm text-muted-foreground">Changes here affect the published app's client metadata. Static HTML needs a new approved publish. No bulk replacements or automatic content changes.</p>
+      <Input aria-label="Search metadata paths" placeholder="Search paths" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} />
+      {query.isLoading ? <p role="status" className="mt-4">Loading metadata...</p> : query.error ? <p role="alert" className="mt-4 text-destructive">Metadata could not be loaded.</p> : !rows.length ? <div className="mt-4"><EmptyState title="No metadata overrides" hint="Code-defined page titles and descriptions remain in use." /></div> :
+        <div className="mt-4 space-y-6">{rows.slice(page * 25, (page + 1) * 25).map((original) => {
+          const row = edits[original.id] ?? original;
+          const field = (key: "title" | "description" | "canonical_url" | "og_image" | "robots", label: string) => <label className="block text-sm">{label}<Input value={row[key] ?? ""} onChange={(e) => setEdits((v) => ({ ...v, [row.id]: { ...row, [key]: e.target.value || (key === "robots" ? "index,follow" : null) } }))} aria-label={`${label} for ${row.path}`} />{(key === "title" || key === "description") && <span className="text-xs text-muted-foreground">{row[key]?.length ?? 0} characters | informational only</span>}</label>;
+          return <section key={row.id} className="rounded-xl border p-4"><h2 className="mb-3 break-all font-mono text-sm">{row.path}</h2><div className="grid gap-3 md:grid-cols-2">{field("title", "SEO title")}{field("description", "Meta description")}{field("canonical_url", "Canonical URL")}{field("og_image", "Social image")}{field("robots", "Robots directives")}</div><div className="my-4 rounded-lg bg-muted p-3"><p className="font-medium">{row.title ?? "Page title"}</p><p className="break-all text-xs">{row.canonical_url ?? row.path}</p><p className="mt-1 text-sm">{row.description ?? "Page description"}</p></div><Button disabled={save.isPending || !edits[row.id]} onClick={() => save.mutate(row)}>Save {row.path}</Button></section>;
+        })}</div>}
+      {rows.length > 25 && <div className="mt-4 flex flex-wrap items-center gap-3"><Button variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}>Previous metadata page</Button><span className="text-sm">Page {page + 1} of {Math.ceil(rows.length / 25)}</span><Button variant="outline" disabled={(page + 1) * 25 >= rows.length} onClick={() => setPage(page + 1)}>Next metadata page</Button></div>}
+    </Panel>
+  </>;
+}

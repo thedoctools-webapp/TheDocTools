@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { readAllRows } from "@/lib/accountExport";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface DocSection {
@@ -20,28 +21,22 @@ export interface DocPage {
 }
 
 export function useDocSpace(spaceSlug = "help") {
-  const [sections, setSections] = useState<DocSection[]>([]);
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const { data: space } = await supabase
-        .from("doc_spaces")
-        .select("id")
-        .eq("slug", spaceSlug)
-        .maybeSingle();
-      if (!space) { if (!cancelled) { setSections([]); setLoading(false); } return; }
-      const [{ data: secs }, { data: pgs }] = await Promise.all([
-        supabase.from("doc_sections").select("id, slug, name, description, sort_order").eq("space_id", space.id).order("sort_order"),
-        supabase.from("doc_pages").select("id, slug, title, excerpt, section_id, sort_order").eq("space_id", space.id).eq("status", "published").order("sort_order"),
+  // Read the already-public published pages directly. The existing space row
+  // has status "active" and cannot be read anonymously; do not broaden RLS.
+  const query = useQuery({
+    queryKey: ["docs.public", spaceSlug],
+    queryFn: async () => {
+      const [secs, pgs] = await Promise.all([
+        readAllRows<Omit<DocSection, "pages">>("documentation sections", (lo, hi) => supabase.from("doc_sections")
+          .select("id, slug, name, description, sort_order").order("sort_order").order("id").range(lo, hi)),
+        readAllRows<DocPage>("documentation pages", (lo, hi) => supabase.from("doc_pages")
+          .select("id, slug, title, excerpt, section_id, sort_order").eq("status", "published").is("deleted_at", null)
+          .or(`published_at.is.null,published_at.lte.${new Date().toISOString()}`)
+          .order("sort_order").order("id").range(lo, hi)),
       ]);
-      const grouped = (secs ?? []).map((s) => ({
-        ...s,
-        pages: (pgs ?? []).filter((p) => p.section_id === s.id),
-      })) as DocSection[];
-      if (!cancelled) { setSections(grouped); setLoading(false); }
-    })();
-    return () => { cancelled = true; };
-  }, [spaceSlug]);
-  return { sections, loading };
+      return secs.map((s) => ({ ...s, pages: pgs.filter((p) => p.section_id === s.id) })).filter((s) => s.pages.length > 0);
+    },
+    staleTime: 5 * 60_000,
+  });
+  return { sections: query.data ?? [], loading: query.isLoading, error: query.error };
 }

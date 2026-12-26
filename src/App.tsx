@@ -47,9 +47,12 @@ const MetaEditor = lazy(() => import("./pages/dash/seo/MetaEditor"));
 const SitemapManager = lazy(() => import("./pages/dash/seo/Sitemap"));
 const SeoRedirects = lazy(() => import("./pages/dash/seo/Redirects"));
 const SeoKeywords = lazy(() => import("./pages/dash/seo/Keywords"));
+const SeoTechnicalAudit = lazy(() => import("./pages/dash/seo/TechnicalAudit"));
 const DashAdminUsers = lazy(() => import("./pages/dash/admin/AdminUsers"));
 const DashAdminBilling = lazy(() => import("./pages/dash/admin/AdminBilling"));
 const DashAdminAnalytics = lazy(() => import("./pages/dash/admin/AdminAnalytics"));
+const AnalyticsIntegrationReadiness = lazy(() => import("./pages/dash/admin/IntegrationReadiness"));
+const MonetizationReadiness = lazy(() => import("./pages/dash/admin/MonetizationReadiness"));
 const DashAdminAudit = lazy(() => import("./pages/dash/admin/AdminAudit"));
 const DashAdminRoadmap = lazy(() => import("./pages/dash/admin/AdminRoadmap"));
 const AccountRecovery = lazy(() => import("./pages/settings/AccountRecovery"));
@@ -156,6 +159,7 @@ const ApiKeys = lazy(() => import("./pages/ApiKeys"));
 const AiUsage = lazy(() => import("./pages/settings/AiUsage"));
 const WorkspaceBilling = lazy(() => import("./pages/WorkspaceBilling"));
 const Docs = lazy(() => import("./pages/Docs"));
+const DocPage = lazy(() => import("./pages/DocPage"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 
@@ -424,6 +428,7 @@ const App = () => (
               <Route path="/checkout" element={<PaidPlansOnly><ProtectedRoute><Checkout /></ProtectedRoute></PaidPlansOnly>} />
               <Route path="/settings/portal" element={<PaidPlansOnly><ProtectedRoute><CustomerPortal /></ProtectedRoute></PaidPlansOnly>} />
               <Route path="/docs" element={<Docs />} />
+              <Route path="/docs/:section/:slug" element={<DocPage />} />
               <Route path="/pricing" element={<PaidPlansOnly><Pricing /></PaidPlansOnly>} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
@@ -561,10 +566,13 @@ const App = () => (
                 <Route path="seo/sitemap" element={<RequirePermission slug="seo.manage"><SitemapManager /></RequirePermission>} />
                 <Route path="seo/redirects" element={<RequirePermission slug="seo.manage"><SeoRedirects /></RequirePermission>} />
                 <Route path="seo/keywords" element={<RequirePermission slug="seo.manage"><SeoKeywords /></RequirePermission>} />
+                <Route path="seo/audits" element={<RequirePermission slug="seo.manage"><SeoTechnicalAudit /></RequirePermission>} />
                 <Route path="admin/users" element={<RequirePermission slug="users.manage"><DashAdminUsers /></RequirePermission>} />
                 <Route path="admin/tools" element={<RequirePermission slug="tools.manage"><ToolCatalogueLink /></RequirePermission>} />
                 <Route path="admin/billing" element={<RequirePermission slug="billing.manage"><DashAdminBilling /></RequirePermission>} />
                 <Route path="admin/analytics" element={<RequirePermission slug="analytics.view"><DashAdminAnalytics /></RequirePermission>} />
+                <Route path="admin/integrations" element={<RequirePermission slug="analytics.view"><AnalyticsIntegrationReadiness /></RequirePermission>} />
+                <Route path="admin/monetization" element={<RequirePermission slug="billing.manage"><MonetizationReadiness /></RequirePermission>} />
                 <Route path="admin/audit" element={<RequirePermission slug="audit.view"><DashAdminAudit /></RequirePermission>} />
                 <Route path="admin/roadmap" element={<RequirePermission slug="admin.access"><DashAdminRoadmap /></RequirePermission>} />
                 <Route path="admin/flags" element={<RequirePermission slug="flags.manage"><DashAdminFlags /></RequirePermission>} />

@@ -1,0 +1,152 @@
+# Continuous execution | Phases 5 through 8 | 26 December 2026
+
+## Release state
+
+Workspace implementation, not a production release. The uploaded master directive authorizes continuous safe workspace development, not publishing, privileged deployments, production data changes, paid restrictions or advertising activation. No such action was taken in this execution. The original Phase 1-4 acceptance specifications and a fresh backup timestamp have been requested; unanswered requirements are not assumed complete.
+
+The text pasted after `TS2686` is an instruction, not a TypeScript compiler diagnostic. The actual build log is used to identify compilation failures. Actual temporary type errors in new code were corrected and rechecked.
+
+## Requirement checklist
+
+Legend: V = implemented and checked locally; I = implemented, broader runtime acceptance unverified; A = awaiting access, credentials or owner facts; P = needs explicit production approval; B = blocked by a prerequisite or environment. Earlier verified phases are not retrospectively declared complete.
+
+### Phase 5 | SEO
+
+| Requirement | State | Evidence or remaining dependency |
+| --- | --- | --- |
+| Audit before changes | V | Phase 5 audit has 22 findings over the previous 473 published sitemap URLs |
+| Existing static-generation architecture retained | V | Vite build, pure sitemap builder and existing prerender writer; no SSR migration or new server |
+| Published article build-time reads | V | Anonymous public key, complete ordered paging, excluded drafts/deleted/future rows, five published articles |
+| Public documentation addresses and full text | V | Nine published pages at /docs/:section/:slug; public section reads; no widening of doc_spaces policies |
+| Homepage and static marketing body text in served HTML | V | Existing homepage catalogue copy and nine existing marketing React pages rendered at build time |
+| Dynamic blog/docs sitemap entries | V | Same published content records used by page generation and sitemap |
+| Page-specific lastmod only | V | No current-date fallback; authoritative existing content dates retained |
+| Central head metadata and valid overrides | V | Shared contentHead, validation, canonical self-reference, article og:type and one social image |
+| Safe article rendering | V | Shared escaped Markdown renderer, unsafe link protocols refused; HTML not executed |
+| Metadata editor operates on actual seo_metadata | I | Complete read, 25-item display pages, validated overrides; real administrator write not exercised because MFA is required |
+| SEO overview uses the same validated metadata | I | Code catalogue plus active overrides; no indexing claim |
+| Sitemap screen shows generated output | I | Actual generated sitemap, not unused sitemap_overrides; MFA blocks screen acceptance |
+| Redirect management truthful | V | Existing code-defined forwarding strategy retained; editor disabled rather than writing unused data |
+| Existing unused SEO systems | V | Remain unused; no table dropped or policy changed; robots.txt remains authoritative |
+| Whole-build technical audit | V | Every sitemap page audited; build emits its own report and rejects P1 technical failures |
+| Structured data | V | JSON parsed; article headline/mainEntityOfPage and breadcrumb order checked; no new FAQ markup |
+| Link graph and content quality | I | 2,021 internal links, 35 pages without inlinks and 103 pages under 300 text characters reported; no invented expansion of owner content |
+| SEO audit history in Cloud | P | No inserts to seo_audits/seo_issues; build JSON is the current local report |
+| GSC verified connection and sitemap submission | A/P | No verified connection or property claimed; needs account selection, verification and approved release |
+| Real HTTP 301/404 handling | B | Current forwarding and not-found mitigations do not change hosting status codes |
+| New output published | P | Explicit owner publish approval required |
+
+### Phase 6 | Analytics
+
+| Requirement | State | Evidence or remaining dependency |
+| --- | --- | --- |
+| Reuse existing event transport | V | src/lib/tracking and existing track_events; no parallel tracking system |
+| Exclude file text, names and secrets from product events | V | Shared allowlist in browser and handler; fixed error categories; unit tests and intercepted browser request |
+| Consent withdrawal, DNT/GPC | V | Queued request discarded after refusal; private URL tokens masked; browser check does not send synthetic events to Cloud |
+| Provider connection states truthful | V | Configuration is not connectivity; verification and successful sync timestamps required; failure not green |
+| Product reports and CSV | I | Existing track_events queried with ordered full paging; aggregate tools only; success / finished operations, measured duration only; no raw personal data; component tests cover export/refusal. MFA blocks live screen acceptance |
+| GSC provider reads | I/A | Pure tested adapter lists exact verified properties, requires selection on ambiguity, revalidates and stops on 403; no live account call or deployed endpoint |
+| Bing provider reads | I/A | Tested exact verified GetUserSites selection; no live sync |
+| GA4 reporting | I/A | Tested numeric property and real provider row handling; no live sync |
+| Provider settings, durable sync history and daily cache jobs | A/P | Requires approved connector setup and additive schema/deployment review; no runtime credentials, new schedules or fake reports |
+| Clarity | A/P | Tool workbay marked for masking; no script installed, no recording enabled, no verified account |
+| PageSpeed/Lighthouse lab reports | A | Not implemented as fabricated data; operator can use pagespeed.web.dev for a lab run |
+| Real-user web vitals | V | Published native analytics read; values below; no per-page ranking without sufficient readings |
+| First-party retention and monitoring tasks | P | Existing values/schedules preserved; new retention or jobs need approval |
+| Server-side privacy enforcement live | P | track-ingest change is saved but not deployed |
+
+### Phase 7 | Monetization readiness only
+
+| Requirement | State | Evidence or remaining dependency |
+| --- | --- | --- |
+| Every current tool remains free | V | No paywall, payment, quota or sign-in requirement added |
+| Editorial-only placement policy | V | Pure tested policy; disabled global release; rejects tool/private/result/download surfaces |
+| Ad component preparation | V | Silent disabled component; no public empty ad box or provider request |
+| Readiness screen | I | States existing plans/subscriptions and blockers honestly; administrator UI requires MFA |
+| Existing billing foundation retained | V | Paid-plan visibility remains off; no fake plans, prices, revenue or paying-user numbers |
+| No starter AI credits | V | Default entitlement corrected to zero and tested; no credit grants performed |
+| Persistent placement controls and ad reports | A/P | Await publisher identity, approved controls/data model and activation scope |
+| ads.txt | A | No guessed publisher declaration; needs verified publisher ID |
+| Advertising consent / certified CMP | A/P | Separate purpose and publisher/audience assessment required before activation; analytics consent is not reused for ads |
+| AdSense policy acceptance | A | Not represented as approved; short docs, article instructions, contact delivery and operator information need human review |
+| Contact form honesty | V | Disabled with explicit not-connected message; no simulated successful send |
+| Contact delivery | A/P | Needs real owner recipient and approved submission storage/notification setup; contact_submissions does not exist |
+| Payments, prices or ads activation | P | Not authorized or activated |
+
+### Phase 8 | Production QA
+
+| Requirement | State | Evidence or remaining dependency |
+| --- | --- | --- |
+| Full app regression suite | V | Final test totals are recorded in the verification section below |
+| Shared server policies | V | Provider and privacy Deno tests pass; no deployment implied |
+| All tool page layouts | V | 355 tools x desktop light/mobile dark = 710 checks, no failures |
+| Actual output checks | V/sample | JSON Formatter preserves long integer, Merge PDF joins six pages, Image Compressor emits readable 64x48 PNG |
+| Every tool/output combination | I | Not inferred from layout checks; remaining output combinations need dedicated supported fixtures and engine assertions |
+| Articles/docs browser acceptance | V | All five published articles and nine docs; draft article not exposed; mobile article width checked |
+| Accessibility sample | V/sample | Ten axe runs on homepage/article/docs/contact/JSON tool, desktop light and mobile dark; zero WCAG-tagged violations |
+| Full accessibility/physical-device coverage | I | Sample is not every dialog, tool, device or assistive technology |
+| Chromium | V/sample | Public-page, file-output, privacy and layout checks |
+| Firefox | V/sample | Article, doc and JSON tool headings load in isolated pages |
+| Safari engine | B/sample | Hydrated preview blocked by TLS-handshake failures in environment; production HTML without JavaScript passes three pages, not full application QA |
+| Administrator access | V/boundary | Signed-in primary administrator still sees required two-factor verification; not bypassed |
+| Live administrator controls | A | Requires owner's valid MFA session; no claims about successful writes or exports on the actual admin page |
+| Security inspection | V/limited | Read-only existing SEO/tracking/billing policy inspection; 2,319 build text assets checked for service-role JWT/PEM private key, zero findings; not an exhaustive security audit |
+| Fresh full security scan | I | No new deep scan is claimed in this run |
+| Performance | V/limited | Real published aggregate p75 below; insufficient page data for a page-specific pass |
+| Build-output limits | V | Roughly 103 MiB build, far below 3 GiB; final count recorded with release checks; maximum generated-page guard 5,000 |
+| Backup evidence | A | Prior owner timestamp is 22 December 2026 21:33:41 UTC; no new inventory available; fresh timestamp requested |
+| Isolated restore | A/P | No production restore attempted; existing count/checksum drill is not recovery proof; needs a separate user-owned recovery destination and export |
+| Staging migration/deployment | A/P | No isolated backend assumed; no auth/provider/schema deployment performed |
+| Release and rollback | V/checklist | Plan below; production exercise needs explicit approval |
+| First stale-content scheduled run | B/time | 28 December 2026 09:00 UTC; cannot verify a future run on 26 December |
+| All eight phases complete | B | Earlier CMS acceptance, access/credentials, real recovery and full output coverage remain open; no completion certification |
+
+## Verification
+
+- Production build succeeds and audits all 482 sitemap URLs: zero P1 technical metadata/canonical/JSON-LD failures; 103 short-content warnings and 35 orphan warnings remain visible. The report distinguishes local output from Google's index.
+- The build generates 355 tool pages, 112 hub/content pages, zero address-only fallback pages, 27 retired-tool forwards and 726 old-address forwards. Generated forwarding pages are not added to the sitemap.
+- Initial full suite after this implementation: 208 files / 1,765 tests passed; final suite after product reports: 210 files / 1,771 tests passed.
+- Shared provider/privacy test run: eight tests passed.
+- Browser input uses synthetic fixtures. JSON outbound-request check contains no pasted document text; the analytics privacy check intercepts the request locally instead of writing a synthetic event to Cloud.
+- All 710 tool-page layout checks passed. These are page checks, not 710 output tests.
+- Accessibility sample: ten runs, zero WCAG-tagged findings. Administrator screens are explicitly outside this sample because MFA is required.
+- Firefox sample passes; hydrated WebKit is unverified because the environment reports repeated external TLS-handshake failures. Static no-JavaScript WebKit production HTML passes article/docs/JSON-tool checks.
+
+### Published web vitals | 19-26 December 2026
+
+| Metric | Readings | p75 | Interpretation |
+| --- | --- | --- | --- |
+| LCP | 32 | 1,115 ms | Aggregate value below 2,500 ms; no qualifying page-specific result |
+| FCP | 32 | 506 ms | Aggregate value below 1,800 ms |
+| CLS | 44 | 0.0067 | Aggregate value below 0.1 |
+| INP | 19 | 176 ms | Too few readings to rate; do not claim a pass |
+| TTFB | 56 | 335.775 ms | Reported as observed, not an application launch guarantee |
+
+These measurements are from the published app, before this unapproved release. They do not certify this workspace build or every page. No PageSpeed API score was invented.
+
+## Technical architecture
+
+Published content is read anonymously during build, validated, snapshotted, and passed to the existing pure sitemap/prerender mechanisms. The browser article/doc pages use the same head/Markdown contracts. A failed public content read refuses the SEO build rather than broadening access or silently shipping empty articles. Metadata controls use existing seo_metadata; redirect and robots systems stay code-defined. The build report is generated from actual output into dist/seo/build-audit.json and the technical-audit screen reads that exact file.
+
+Product reports use existing permission-gated track_events and complete ordered paging, aggregate only registered tool events, and never add these totals to legacy analytics totals. Shared privacy allowlists prevent arbitrary properties reaching the event table. Provider helpers are testable server-side building blocks, not deployed integrations or credential storage. The ad policy and component are default-off; no ad provider is installed. Existing billing helpers are preserved without activating plans.
+
+## Safe release and recovery checklist
+
+1. Resolve owner-reviewed article/docs claims, real contact delivery, access-dependent administrator acceptance and any remaining P1s. Keep short-content/orphan warnings explicit rather than silently rewriting published content.
+2. Obtain the newest backup UTC timestamp from More > Database > Manage > Backups. The agent cannot inspect that inventory. A restore reverts both schema and data and permanently loses newer writes; export current data first. Daily snapshots/export exclude storage files.
+3. For a recovery exercise without touching production, export through More > Database > Manage > Settings and restore into a separate user-owned recovery project; reconfigure its keys/providers and test sign-in and app/schema compatibility. No database dump or privileged storage copier is supplied.
+4. Approve any required migrations/server deployments separately. The saved track-ingest fix and older explicitly undeployed export/rollup fixes remain undeployed until specifically approved.
+5. Run the complete production build, regression tests, output audit and fixture/browser checks again against the exact release candidate. Record the commit and unresolved scope.
+6. Request normal publishing approval only when the owner asks to release. Then verify actual article/doc heads, robots, sitemap, public tool output, permission boundaries and no unauthorized ads/payment requests on the published origin.
+7. Set up GSC/Bing/GA4/Clarity only with approved connections and real provider verification. For GSC, list verified properties before any per-site call; add a required verification tag and publish once only with approval. Never label a stored key as a successful connection.
+8. If a frontend regression appears, select a previously accepted release for an explicitly approved rollback. Database rollback is a separate permanent restore, not a source-code rollback. Preserve incident evidence without file contents.
+
+## Immediate blockers, not completed tasks
+
+- Original Phase 1-4 acceptance details and Phase 4A live acceptance remain unresolved; the earlier keep-offline instruction still applies.
+- Actual provider credentials/account choices, certified advertising consent setup and publisher declaration are unavailable.
+- Contact recipient/operator facts and approved durable submission/notification service are unavailable.
+- Real MFA administrator runtime acceptance is unavailable.
+- Fresh backup inventory and a separate recovery destination are unavailable.
+- Full every-tool output combinations, physical Safari/device acceptance and a fresh broad security scan are not represented as passed by the narrower checks.
+- Production publishing, migrations, server deployment, schedules, ads and payments remain explicit approval gates.

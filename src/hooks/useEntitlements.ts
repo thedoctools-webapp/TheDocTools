@@ -2,6 +2,7 @@
 // Falls back to Free tier when unauthenticated or no active subscription.
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   entitlementsFromPlan,
   FREE_ENTITLEMENTS,
@@ -11,8 +12,9 @@ import {
 } from "@/lib/billing/entitlements";
 
 export function useEntitlements() {
+  const { user } = useAuth();
   const query = useQuery<Entitlements>({
-    queryKey: ["entitlements", "mine"],
+    queryKey: ["entitlements", user?.id ?? "guest"],
     staleTime: 60_000,
     queryFn: async () => {
       const { data: sess } = await supabase.auth.getSession();

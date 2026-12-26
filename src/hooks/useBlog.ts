@@ -2,6 +2,7 @@
 // list pages navigate instantly. Guarded by `cms.blog.readFromDb` — when the
 // flag is off the queries are disabled and consumers can render an empty state
 // or fall back to a static list.
+import { readAllRows } from "@/lib/accountExport";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useFeatureFlags } from "@/hooks/useFeatureFlags";
@@ -53,15 +54,10 @@ export function useBlogPosts(categorySlug?: string) {
   const q = useQuery({
     queryKey: ["cms.blog.posts", categorySlug ?? "all"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("blog_posts")
-        .select(
-          "id, slug, title, excerpt, cover_image, published_at, reading_time_min, category_id, is_featured, category:blog_categories(slug, name)",
-        )
-        .eq("status", "published")
-        .order("published_at", { ascending: false });
-      if (error) throw error;
-      let list = (data ?? []) as any as BlogPost[];
+      let list = await readAllRows<BlogPost>("published blog posts", (lo, hi) => supabase.from("blog_posts")
+        .select("id, slug, title, excerpt, cover_image, published_at, reading_time_min, category_id, is_featured, category:blog_categories(slug, name)")
+        .eq("status", "published").is("deleted_at", null).or(`published_at.is.null,published_at.lte.${new Date().toISOString()}`)
+        .order("published_at", { ascending: false }).order("id").range(lo, hi));
       if (categorySlug && categorySlug !== "all") {
         list = list.filter((p) => p.category?.slug === categorySlug);
       }

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/",
+    "theme": "light",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "path": "/blog/reduce-pdf-file-size",
+    "theme": "light",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "path": "/docs/getting-started/pick-a-tool",
+    "theme": "light",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "path": "/contact",
+    "theme": "light",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "path": "/json-formatter",
+    "theme": "light",
+    "device": "desktop",
+    "violations": []
+  },
+  {
+    "path": "/",
+    "theme": "dark",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "path": "/blog/reduce-pdf-file-size",
+    "theme": "dark",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "path": "/docs/getting-started/pick-a-tool",
+    "theme": "dark",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "path": "/contact",
+    "theme": "dark",
+    "device": "mobile",
+    "violations": []
+  },
+  {
+    "path": "/json-formatter",
+    "theme": "dark",
+    "device": "mobile",
+    "violations": []
+  }
+]

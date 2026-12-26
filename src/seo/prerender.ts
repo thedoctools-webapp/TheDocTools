@@ -15,6 +15,8 @@ export interface PrerenderInput {
   title?: string;
   description?: string;
   jsonLd?: unknown;
+  ogType?: "website" | "article";
+  ogImage?: string;
   /** Extra head tags, already escaped. */
   extraHead?: string[];
   /** HTML placed inside #root; React replaces it when the app starts. */
@@ -53,17 +55,21 @@ export function renderPrerenderedPage(shell: string, input: PrerenderInput): str
   }
   tags.push(
     `<link rel="canonical" href="${escapeHtml(input.canonical)}" data-prerender="true" />`,
-    `<meta property="og:type" content="website" data-prerender="true" />`,
+    `<meta property="og:type" content="${input.ogType ?? "website"}" data-prerender="true" />`,
     `<meta property="og:url" content="${escapeHtml(input.canonical)}" data-prerender="true" />`,
     ...(input.extraHead ?? []),
   );
+  if (input.ogImage) {
+    tags.push(`<meta property="og:image" content="${escapeHtml(input.ogImage)}" data-prerender="true" />`, `<meta name="twitter:image" content="${escapeHtml(input.ogImage)}" data-prerender="true" />`);
+  }
   if (input.jsonLd) {
     // "<" is escaped so text inside the data can never close the script tag.
     const json = JSON.stringify(input.jsonLd).replace(/</g, "\\u003c");
     tags.push(`<script type="application/ld+json" data-prerender="true">${json}</script>`);
   }
 
-  let html = stripShellHead(shell, withText).replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
+  const stripped = input.ogImage ? shell.replace(/[ \t]*<meta\s+(?:property="og:image"|name="twitter:image")[^>]*>\n?/gi, "") : shell;
+  let html = stripShellHead(stripped, withText).replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
   if (input.body) {
     html = html.replace(/<div id="root">[\s\S]*?<\/div>/, () => `<div id="root">${input.body}</div>`);
   }

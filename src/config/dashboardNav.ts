@@ -76,6 +76,7 @@ export const dashboardNav: NavSection[] = [
       { title: "Sitemap", url: "/dashboard/seo/sitemap", icon: CalendarClock, permission: "seo.manage" },
       { title: "Redirects", url: "/dashboard/seo/redirects", icon: Link2, permission: "seo.manage" },
       { title: "Keywords", url: "/dashboard/seo/keywords", icon: Megaphone, permission: "seo.manage" },
+      { title: "Technical audit", url: "/dashboard/seo/audits", icon: FileSearch, permission: "seo.manage" },
     ],
   },
   {
@@ -84,7 +85,9 @@ export const dashboardNav: NavSection[] = [
       { title: "Users & roles", url: "/dashboard/admin/users", icon: Users, permission: "users.manage" },
       { title: "Tool catalogue", url: "/dashboard/admin/tools", icon: Wrench, permission: "tools.manage" },
       { title: "Billing & plans", url: "/dashboard/admin/billing", icon: CreditCard, permission: "billing.manage" },
+      { title: "Monetization readiness", url: "/dashboard/admin/monetization", icon: CreditCard, permission: "billing.manage" },
       { title: "Analytics", url: "/dashboard/admin/analytics", icon: BarChart3, permission: "analytics.view" },
+      { title: "Analytics integrations", url: "/dashboard/admin/integrations", icon: BarChart3, permission: "analytics.view" },
       { title: "Audit log", url: "/dashboard/admin/audit", icon: ScrollText, permission: "audit.view" },
       { title: "Roadmap", url: "/dashboard/admin/roadmap", icon: CalendarClock, permission: "admin.access" },
       { title: "Feature flags", url: "/dashboard/admin/flags", icon: Flag, permission: "flags.manage" },

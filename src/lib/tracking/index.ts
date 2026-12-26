@@ -13,6 +13,7 @@
 import { isTelemetryAllowed } from "@/hooks/useTelemetryConsent";
 import { getCorrelationId, getSessionId as getTraceSession } from "@/lib/correlation";
 import { TRACK_EVENTS, type TrackEventName } from "./registry";
+import { safeTrackingProperties } from "./privacy";
 
 export { TRACK_EVENTS, TRACK_PROPERTIES, EVENT_TYPES } from "./registry";
 export type { TrackEventName, EventType } from "./registry";
@@ -115,7 +116,7 @@ function enqueue(name: string, properties: Record<string, unknown>) {
   queue.push({
     event_id: uuid(),
     name,
-    properties: { path: window.location.pathname, utm: utm(), ...properties },
+    properties: safeTrackingProperties(name, properties, window.location.pathname),
     context: { locale: navigator.language, viewport: `${window.innerWidth}x${window.innerHeight}` },
     anonymous_id: getAnonymousId(),
     session_id: getTrackingSessionId(),

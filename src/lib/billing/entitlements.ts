@@ -18,7 +18,7 @@ export const FREE_ENTITLEMENTS: Entitlements = {
   planName: "Free",
   tools: ["basic"],
   fileStorageGb: 1,
-  aiCredits: 50,
+  aiCredits: 0,
   teamSeats: 1,
   prioritySupport: false,
   sso: false,
