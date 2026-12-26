@@ -1,0 +1,93 @@
+{
+  "scope": "Running local app with Chromium, 1280x1800 viewport; synthetic tests/fixtures pictures; each downloaded file opened independently with Pillow",
+  "selection": "Of 355 tools, 27 had no test file of their own or referencing them. 12 of those re-export shared engines that are tested; these 10 picture tools need a browser canvas and are checked here.",
+  "results": [
+    {
+      "tool": "adjust-contrast",
+      "input": "gradient.png",
+      "savedAs": "gradient-contrast.png",
+      "status": "passed",
+      "evidence": "PNG (64, 48), tonal spread rose 189.3 to 221.2",
+      "pageErrors": 0
+    },
+    {
+      "tool": "image-background-blur",
+      "input": "gradient.png",
+      "savedAs": "gradient-focus.png",
+      "status": "passed",
+      "evidence": "PNG (64, 48), pixels changed from the source",
+      "pageErrors": 0
+    },
+    {
+      "tool": "image-edge-detector",
+      "input": "quad.jpg",
+      "savedAs": "quad-edges.png",
+      "status": "passed",
+      "evidence": "PNG (80, 60), pixels changed from the source",
+      "pageErrors": 0
+    },
+    {
+      "tool": "image-posterize",
+      "input": "gradient.png",
+      "savedAs": "gradient-posterized.png",
+      "status": "passed",
+      "evidence": "PNG (64, 48), at most 4 levels per colour channel",
+      "pageErrors": 0
+    },
+    {
+      "tool": "image-saturation",
+      "input": "sample.jpg",
+      "savedAs": "sample-saturation.jpg",
+      "status": "passed",
+      "evidence": "JPEG (64, 48), mean saturation rose 178.0 to 215.0",
+      "pageErrors": 0
+    },
+    {
+      "tool": "jpg-to-webp",
+      "input": "quad.jpg",
+      "savedAs": "quad.webp",
+      "status": "passed",
+      "evidence": "WEBP (80, 60)",
+      "pageErrors": 0
+    },
+    {
+      "tool": "svg-to-jpg",
+      "input": "sample.svg",
+      "savedAs": "sample.jpg",
+      "status": "passed",
+      "evidence": "JPEG 64x48 with the drawing's background and circle colours",
+      "pageErrors": 0
+    },
+    {
+      "tool": "svg-to-png",
+      "input": "sample.svg",
+      "savedAs": "sample.png",
+      "status": "passed",
+      "evidence": "PNG 64x48 with the drawing's background and circle colours",
+      "pageErrors": 0
+    },
+    {
+      "tool": "webp-to-jpg",
+      "input": "quad.webp",
+      "savedAs": "quad.jpg",
+      "status": "passed",
+      "evidence": "JPEG (8, 6)",
+      "pageErrors": 0
+    },
+    {
+      "tool": "webp-to-png",
+      "input": "quad.webp",
+      "savedAs": "quad.png",
+      "status": "passed",
+      "evidence": "PNG (8, 6), every pixel equals the decoded source",
+      "pageErrors": 0
+    }
+  ],
+  "notChecked": [
+    "bulk-pdf-compression",
+    "remove-background-pdf",
+    "remove-watermark-pdf (both need areas drawn on the page)",
+    "speech-to-text and text-to-speech (need microphone or audio hardware)"
+  ],
+  "limitations": "One sample input and default settings per tool, one browser. No production deployment or data changes."
+}

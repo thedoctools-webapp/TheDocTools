@@ -38,6 +38,12 @@ Verification for this continuation:
 
 Evidence: `docs/audits/phase5-link-review-2026-12-26.json`. Administrator navigation, authenticated access and full dashboard presentation remain separate acceptance checks requiring a valid MFA session. The unchanged recovery, external-provider, earlier CMS and production-approval blockers below still apply; all eight phases are not certified complete.
 
+## Picture tool output checks | 26 December 2026, 06:35 UTC
+
+A coverage review found 27 of 355 tools with no test file of their own or referencing them. Twelve re-export shared engines that are tested. Ten picture tools that need a browser canvas were run in the local app at 1280 x 1800 with default settings, and each download was opened independently with Pillow: Adjust Contrast (tonal spread rose), Background Blur and Image Edge Detector (same size, pixels changed), Posterize Image (at most four levels per channel), Image Saturation (mean saturation rose 178 to 215), JPG to WebP, SVG to JPG and SVG to PNG (64 x 48 with the drawing's two colours), WebP to JPG, and WebP to PNG (every pixel equal to the decoded source). All ten passed with no page errors. A first saturation run used an already fully saturated sample, so the expectation, not the tool, was wrong; it was repeated with a muted sample. Evidence: `docs/audits/phase8-image-output-2026-12-26.json`.
+
+Not checked: Bulk PDF Compression, Remove Background from PDF and Remove Watermark (areas must be drawn on the page), Speech to Text and Text to Speech (audio hardware). One sample and default settings per tool do not certify every option, browser or physical device.
+
 ### Phase 5 | SEO
 
 | Requirement | State | Evidence or remaining dependency |
