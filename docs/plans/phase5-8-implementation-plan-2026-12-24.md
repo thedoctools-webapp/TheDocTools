@@ -132,7 +132,7 @@ The seven corrected scheduled summary jobs remain undeployed by owner decision. 
 - A previous 355-tool browser audit was heuristic and is not proof that every tool produces correct output.
 - `restore-drill-run` records row counts and a checksum. It does not restore a database into an isolated environment.
 - The latest recorded drill is a manual `passed` row from 22 December 2026 with `row-count checksum captured`. This is not restoration evidence.
-- The newest owner-confirmed backup timestamp remains 22 December 2026 at 21:33:41 UTC. Fresh backup evidence is required before any risky migration.
+- The newest owner-reported backup timestamp is 25 December 2026 at 21:33:25 UTC (reported 26 December 2026; earlier report: 22 December 2026 at 21:33:41 UTC). Fresh backup evidence is required before any risky migration.
 
 ## 3. Target architecture
 

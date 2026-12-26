@@ -67,7 +67,7 @@ Publication transaction -> existing outbox -> notification/search/feed invalidat
 
 No live changes while the approval card is unanswered. Lovable Cloud serves preview and production with one database. A migration is therefore a live change even if the website is not published.
 
-Before applying: refresh backup evidence (the last owner-provided timestamp is 22 December 2026 21:33:41 UTC), enumerate dependencies/grants and existing rows, capture current policy/function definitions, review complete SQL and test it in an isolated environment. Use the migration tool only; do not hand-write platform migration history. Avoid destructive SQL and automatic article conversion. Do not revoke valid access accidentally, remove MFA, or broaden anonymous reads.
+Before applying: refresh backup evidence (the last owner-provided timestamp is 25 December 2026 21:33:25 UTC, reported 26 December 2026), enumerate dependencies/grants and existing rows, capture current policy/function definitions, review complete SQL and test it in an isolated environment. Use the migration tool only; do not hand-write platform migration history. Avoid destructive SQL and automatic article conversion. Do not revoke valid access accidentally, remove MFA, or broaden anonymous reads.
 
 Acceptance: no article data changed, all five public articles still readable at the same URLs; guest and ordinary-user draft read denied; AAL1 staff denied; AAL2 staff permitted; authors restricted to own drafts; direct status/published-body edits refused; snapshots immutable; publication idempotent and transactional. Tests must exercise database policies, not only browser predicates. Signed-in cross-user tests and isolated migration tests remain outstanding.
 
