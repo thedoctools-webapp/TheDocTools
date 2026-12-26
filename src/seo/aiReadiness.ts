@@ -19,8 +19,12 @@ import { CATEGORIES, TOOLS, WORKFLOWS, ENTITIES, type Tool, type Category } from
 import { entity } from "./registry/entities";
 import { url } from "./urls";
 import { outsideServicesSentence } from "@/tools/registry";
+import { allTools } from "@/lib/toolCategories";
 
 const abs = (p: string) => `${SITE_ORIGIN}${p}`;
+
+/** "350+" style figure taken from the catalogue, rounded down so it never overstates. */
+export const toolCountLabel = () => `${Math.floor(allTools.length / 50) * 50}+`;
 
 /** Compact `llms.txt` (spec-compliant). Curated, not exhaustive. */
 export function buildLlmsTxt(): string {
@@ -28,7 +32,7 @@ export function buildLlmsTxt(): string {
   lines.push("# DocTools");
   lines.push("");
   lines.push(
-    "> Privacy-first suite of 350+ browser-based tools for PDFs, images, documents, developer utilities, and design. All processing runs client-side. Files never leave the device.",
+    `> Privacy-first suite of ${toolCountLabel()} browser-based tools for PDFs, images, documents, developer utilities, and design. All processing runs client-side. Files never leave the device.`,
   );
   lines.push("");
   lines.push(
@@ -38,10 +42,10 @@ export function buildLlmsTxt(): string {
 
   for (const cat of CATEGORIES) {
     lines.push(`## ${cat.name}`);
-    lines.push(`- [${cat.name} hub](${url.category(cat)}): ${cat.description}`);
+    lines.push(`- [${cat.name} hub](${abs(url.category(cat))}): ${cat.description}`);
     const catTools = TOOLS.filter((t) => t.categoryId === cat.id && t.indexable).slice(0, 12);
     for (const t of catTools) {
-      lines.push(`- [${t.name}](${url.tool(cat, t)}): ${t.description}`);
+      lines.push(`- [${t.name}](${abs(url.tool(cat, t))}): ${t.description}`);
     }
     lines.push("");
   }
@@ -49,16 +53,16 @@ export function buildLlmsTxt(): string {
   if (WORKFLOWS.length) {
     lines.push("## Workflows");
     for (const w of WORKFLOWS.filter((w) => w.indexable)) {
-      lines.push(`- [${w.name}](${url.workflow(w)}): ${w.description}`);
+      lines.push(`- [${w.name}](${abs(url.workflow(w))}): ${w.description}`);
     }
     lines.push("");
   }
 
   lines.push("## Optional");
-  lines.push("- [Privacy](/privacy): We do not upload or store user files.");
-  lines.push("- [About](/about): Company and mission.");
-  lines.push("- [Sitemap index](/sitemap.xml): Machine-readable URL inventory.");
-  lines.push("- [Full corpus](/llms-full.txt): Long-form answers for every tool.");
+  lines.push(`- [Privacy](${abs("/privacy")}): We do not upload or store user files.`);
+  lines.push(`- [About](${abs("/about")}): Company and mission.`);
+  lines.push(`- [Sitemap index](${abs("/sitemap.xml")}): Machine-readable URL inventory.`);
+  lines.push(`- [Full corpus](${abs("/llms-full.txt")}): Long-form answers for every tool.`);
   return lines.join("\n") + "\n";
 }
 

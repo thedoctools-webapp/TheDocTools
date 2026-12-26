@@ -110,6 +110,19 @@ Every stage below is workspace-only until its own approval. Nothing reaches visi
 Checks: unit tests for the sitemap generator (no build-date values, no `noindex` page, no duplicates), the existing prerender tests, and a site check of the dev build compared with the published site.
 Risk: low. Rollback: revert the commit.
 
+Status, 26 December 2026: done in the workspace, not published.
+
+| Step | Result | How it was checked |
+| --- | --- | --- |
+| 1 | 21 of 473 sitemap entries carry a date (18 tools, 3 workflows, each from its own registry record); the other 452 and the index carry none | `src/seo/sitemap.test.ts`; regenerated files counted |
+| 2 | `/workspace` is not listed; marketing shard has 26 addresses | same test; regenerated file |
+| 3 | `/developers/api` serves "Developer portal | DocTools", its own description, canonical and heading, in the built HTML and after the app loads | built file read; browser check |
+| 4 | `llms.txt` and `llms-full.txt` regenerated: 0 `/tools/` links, absolute addresses, tool figure derived from the catalogue ("350+"); the install manifest said "380+" and now says "350+" | regenerated files read |
+| 5 | Share image is 1200x630, 28 KB, cropped from the existing artwork; icon link tag added | file inspected; address answers 200 on the published host |
+| 6 | 726 forwarding pages for `/tools/{tool}` and `/tools/{category}/{tool}`, each with a canonical and an immediate forward to the flat address; `/tools/{tool}` now opens the tool in the browser instead of the catalogue | `src/seo/oldToolAddresses.test.ts`; built files read; browser check |
+
+Still open from F3: an address that matches nothing answers 200 with the fallback page. The hosting setup returns the same file for every unknown address, so a 404 status cannot be produced from this project; the page stays `noindex` once the app loads.
+
 ### Stage 5.2 | Content in the served HTML (build-time read of published content)
 
 | Step | Fixes | Change |

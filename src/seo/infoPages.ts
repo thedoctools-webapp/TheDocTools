@@ -25,6 +25,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   "/security": { title: "Security | DocTools", description: "How DocTools secures the web app and protects your files.", h1: "Security at DocTools" },
   "/dpa": { title: "Data Processing Addendum (DPA) | DocTools", description: "Request the DocTools Data Processing Addendum for GDPR and UK GDPR compliance. Standard Contractual Clauses included; enterprise plans support execution and subprocessor notifications.", h1: "Data Processing Addendum" },
   "/trust": { title: "Trust & Security | DocTools", description: "How DocTools handles your files and data: local-first processing, minimal account data, and transparent subprocessors.", h1: "Trust & Security" },
+  "/developers/api": { title: "Developer portal | DocTools", description: "Automate DocTools with our REST API. API key issuance is being rebuilt as part of the new enterprise platform.", h1: "Developer portal" },
   "/embed": { title: "Embed DocTools | Widget Documentation", description: "Drop any DocTools utility into your own site with a single script tag. Configure the tool, theme, and height.", h1: "Embed Widget" },
 };
 

@@ -9,7 +9,8 @@
  *   - the twelve content sections rendered as real HTML inside #root
  * It also writes category, converter, workflow and catalogue pages
  * (src/seo/pageHead.ts), gives every other site-map address its own
- * canonical, and writes forwarding pages for retired tools.
+ * canonical, and writes forwarding pages for retired tools and for old-style
+ * tool addresses (src/seo/oldToolAddresses.ts).
  *
  * React's createRoot clears the container on mount, so hydration is unaffected.
  *
@@ -22,6 +23,7 @@ import { RETIRED_TOOL_PATHS, RETIRED_TOOL_TARGET } from "../src/lib/retiredRoute
 import { getToolContent, type GeneratedToolContent } from "../src/seo/toolContent";
 import { catalogToolHead, shownToolText } from "../src/seo/catalogToolHead";
 import { listedPages } from "../src/seo/pageHead";
+import { oldToolAddresses } from "../src/seo/oldToolAddresses";
 import { escapeHtml as esc, renderForwardingPage, renderPrerenderedPage } from "../src/seo/prerender";
 
 const DIST = resolve("dist");
@@ -126,6 +128,14 @@ for (const path of RETIRED_TOOL_PATHS) {
   retired++;
 }
 
+// 5 | Old-style tool addresses forward to the tool's flat address.
+let oldStyle = 0;
+for (const o of oldToolAddresses()) {
+  if (done.has(o.from)) continue;
+  write(o.from, renderForwardingPage(shell, `${ORIGIN}${o.to}`, o.label));
+  oldStyle++;
+}
+
 console.log(
-  `Prerendered ${tools} tool pages, ${listed} hub pages, ${addressOnly} address-only pages and ${retired} forwarding pages into dist/.`,
+  `Prerendered ${tools} tool pages, ${listed} hub pages, ${addressOnly} address-only pages, ${retired} retired-tool and ${oldStyle} old-address forwarding pages into dist/.`,
 );

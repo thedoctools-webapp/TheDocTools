@@ -1,7 +1,7 @@
 {
   "name": "DocTools | Online PDF, Image & Developer Tools",
   "short_name": "DocTools",
-  "description": "380+ free, browser-based productivity tools. No signup, files processed privately on-device.",
+  "description": "350+ free, browser-based productivity tools. No signup, files processed privately on-device.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

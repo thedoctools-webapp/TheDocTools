@@ -71,10 +71,10 @@ export function renderPrerenderedPage(shell: string, input: PrerenderInput): str
 }
 
 /** A retired address: forwards at once, for readers that do not run the app. */
-export function renderForwardingPage(shell: string, targetUrl: string): string {
+export function renderForwardingPage(shell: string, targetUrl: string, label = "all tools"): string {
   return renderPrerenderedPage(shell, {
     canonical: targetUrl,
     extraHead: [`<meta http-equiv="refresh" content="0; url=${escapeHtml(targetUrl)}" data-prerender="true" />`],
-    body: `<main><p>This page has moved. <a href="${escapeHtml(targetUrl)}">Continue to all tools</a>.</p></main>`,
+    body: `<main><p>This page has moved. <a href="${escapeHtml(targetUrl)}">Continue to ${escapeHtml(label)}</a>.</p></main>`,
   });
 }

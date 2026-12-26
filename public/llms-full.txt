@@ -1,7 +1,7 @@
 # DocTools | Long-form AI corpus
 
 Site: https://thedoctools.lovable.app
-Privacy: All tools run in the browser. No file upload, no signup.
+Privacy: All tools run in the browser. No file upload, no signup. Text to Speech, Speech to Text and Font Pairing Visualizer use services of your browser or the web, and their pages say what is sent and to whom.
 
 ## Glossary
 ### PDF
@@ -134,84 +134,84 @@ Design tools help you work with SVG assets, colors, collages, and social-media f
 
 ## Tools
 ### Compress PDF
-URL: https://thedoctools.lovable.app/tools/pdf/compress-pdf
-Compress PDF reduces the file size of a PDF by re-encoding images and streams while preserving readable quality. DocTools runs the entire compression in your browser, so the file never uploads to a server.
+URL: https://thedoctools.lovable.app/compress-pdf
+Compress PDF reduces file size by rebuilding each page as a compressed JPEG image. Page count and visible appearance are retained, but text is no longer searchable and forms, links, bookmarks, metadata, and vector detail are not preserved. Processing happens in the browser.
 
 FAQ:
 - Q: Does the PDF get uploaded to your servers?
-  A: No. Compression runs entirely in your browser using WebAssembly. The file never leaves your device.
-- Q: How much can I compress a PDF?
-  A: PDFs with large images typically shrink 40-80%. Text-only PDFs are already small and shrink less.
-- Q: Will image quality drop?
-  A: You choose the compression profile. Higher compression re-encodes embedded images at a lower quality; text remains crisp.
-- Q: Is there a file size limit?
-  A: The practical limit is your device's memory. Modern laptops handle PDFs up to a few hundred megabytes.
+  A: No. Compression runs entirely in your browser. The file never leaves your device.
+- Q: How does compression change my PDF?
+  A: Every page becomes a JPEG image. Text is no longer searchable, and forms, links, bookmarks, metadata, and vector detail are not retained.
+- Q: What if the compressed version is larger?
+  A: The original PDF is kept unchanged when the rebuilt file is not smaller.
+- Q: Can I compress a password-protected or signed PDF?
+  A: Unlock a password-protected PDF first. PDFs with saved signature or certification data are refused because rebuilding pages would invalidate them.
 
 ### Merge PDF
-URL: https://thedoctools.lovable.app/tools/pdf/merge-pdf
-Merge PDF combines two or more PDFs into a single document, preserving page order, bookmarks, and formatting. DocTools performs the merge in your browser so nothing uploads.
+URL: https://thedoctools.lovable.app/merge-pdf
+Merge PDF combines two or more PDFs into a single document in the order you set. Pages keep their content and size; bookmarks and signatures of the source files are not carried over. DocTools performs the merge in your browser so nothing uploads.
 
 FAQ:
 - Q: How many PDFs can I merge at once?
-  A: You can merge dozens of PDFs; the limit depends on your device's memory.
+  A: Up to 20 files of up to 100 MB each. Very large files can still run out of memory on some devices.
 - Q: Can I reorder pages before merging?
-  A: Yes. Drag and drop the file tiles to change order before you export.
+  A: You can reorder the files with the Move up and Move down buttons before merging. To reorder single pages, use Organize PDF afterwards.
 - Q: Are bookmarks preserved?
-  A: Yes. Existing outlines are carried into the merged document where possible.
+  A: No. The merged file contains the pages of every input, but their bookmark lists are not carried over.
 
 ### Split PDF
-URL: https://thedoctools.lovable.app/tools/pdf/split-pdf
-Split PDF divides a document into multiple smaller PDFs by page range, single pages, or bookmark. Splitting happens locally in your browser without any upload.
+URL: https://thedoctools.lovable.app/split-pdf
+Split PDF divides a document into smaller PDFs: one per page, by the page ranges you type, every N pages, or only the pages you pick. Splitting happens locally in your browser without any upload.
 
 FAQ:
 - Q: Can I split by bookmarks?
-  A: Yes. If the PDF has an outline, you can split at each bookmark automatically.
+  A: No. You can split into single pages, typed page ranges, every N pages, or picked pages. Splitting at bookmarks is not available.
 - Q: Do I download a ZIP?
   A: Multi-file splits download as a ZIP; single-range splits download as one PDF.
 
 ### PDF to Word
-URL: https://thedoctools.lovable.app/tools/pdf/pdf-to-word
-PDF to Word converts a PDF into an editable Word (DOCX) document, extracting text, tables, and images with layout preserved where possible. Conversion runs in your browser with no upload.
+URL: https://thedoctools.lovable.app/pdf-to-word
+PDF to Word turns a PDF, page by page, into a .docx document: text in paragraphs with its sizes, tables rebuilt from text that lines up in columns, the pictures on the pages, and repeated page headers and footers in the Word header and footer. Fonts, colours and columns are not kept. Conversion runs in your browser with no upload.
 
 FAQ:
 - Q: Are tables preserved?
-  A: Simple tables convert cleanly. Complex nested layouts may need light manual cleanup in Word.
+  A: PDF to Word rebuilds a table when two or more lines of text line up in columns. A PDF stores no tables, so this is a guess from the text positions: check the result, and switch the setting off if ordinary text was taken for a table.
 - Q: Does it work on scanned PDFs?
   A: Scanned PDFs need OCR first; use the OCR PDF tool to make text selectable, then convert.
 
 ### Word to PDF
-URL: https://thedoctools.lovable.app/tools/document/word-to-pdf
-Word to PDF converts a DOCX or DOC file into a PDF suitable for sharing and printing, preserving fonts, images, and layout. Everything happens locally in your browser.
+URL: https://thedoctools.lovable.app/word-to-pdf
+Word to PDF sets the content of a .docx document on PDF pages: text, headings, numbered and bulleted lists, tables, PNG and JPG pictures, header and footer. Fonts, spacing and the places where pages end differ from Word. Everything happens locally in your browser.
 
 FAQ:
-- Q: Are fonts embedded?
-  A: Yes. Standard system fonts embed automatically; custom fonts embed when the DOCX includes them.
+- Q: Are the document's fonts used?
+  A: No. The text is set in the tool's own font at the size you choose. Fonts chosen in the Word document are not carried over.
 - Q: Do headers and footers convert?
-  A: Yes. Headers, footers, and page numbers carry over into the PDF.
+  A: Yes. The header and footer of the first section are printed on every page, and page-number fields show the real page numbers. You can switch them off.
 
 ### PDF to JPG
-URL: https://thedoctools.lovable.app/tools/pdf/pdf-to-jpg
+URL: https://thedoctools.lovable.app/pdf-to-jpg
 PDF to JPG renders each PDF page as a JPEG image at your chosen resolution. Rendering runs in your browser and never uploads the source PDF.
 
 FAQ:
 - Q: What resolution do I get?
-  A: You choose between 72, 150, 300, or 600 DPI depending on print or screen use.
+  A: You choose 72, 150 or 300 DPI, depending on screen or print use.
 - Q: Do I get one JPG or many?
   A: One JPG per page. Multi-page PDFs download as a ZIP.
 
 ### JPG to PDF
-URL: https://thedoctools.lovable.app/tools/pdf/jpg-to-pdf
-JPG to PDF combines one or more JPG images into a single PDF document with configurable page size and margins. The tool runs in your browser with no upload.
+URL: https://thedoctools.lovable.app/jpg-to-pdf
+JPG to PDF combines one or more JPG or PNG pictures into a single PDF, one picture per page, with a page size, direction and border you choose. The tool runs in your browser with no upload.
 
 FAQ:
 - Q: Can I set page size?
-  A: Yes. Choose A4, Letter, or fit-to-image.
+  A: Yes. Choose the same size as each picture, A4 or Letter.
 - Q: Can I reorder images?
-  A: Drag image tiles to set final page order before exporting.
+  A: Yes. Use the Move up and Move down buttons to set the page order before converting.
 
 ### PNG to JPG
-URL: https://thedoctools.lovable.app/tools/image/png-to-jpg
-PNG to JPG converts a lossless PNG image into a compressed JPEG, reducing file size for the web. Conversion runs locally in your browser.
+URL: https://thedoctools.lovable.app/png-to-jpg
+PNG to JPG saves a PNG picture as a JPG with the quality you choose. Photos usually come out much smaller; see-through areas are laid over a colour you pick. Conversion runs locally in your browser.
 
 FAQ:
 - Q: What happens to transparency?
@@ -220,8 +220,8 @@ FAQ:
   A: Yes. JPEG uses lossy compression; pick your quality level in the tool.
 
 ### JPG to PNG
-URL: https://thedoctools.lovable.app/tools/image/jpg-to-png
-JPG to PNG converts a compressed JPEG into a lossless PNG image, ideal when you need a transparency-capable format. All processing runs in your browser.
+URL: https://thedoctools.lovable.app/jpg-to-png
+JPG to PNG saves a JPG picture as a PNG, which stores every pixel exactly as it looks now. It does not bring back detail the JPG lost and the file is usually larger. All processing runs in your browser.
 
 FAQ:
 - Q: Will the PNG be higher quality than the JPG?
@@ -230,8 +230,8 @@ FAQ:
   A: PNG uses lossless compression, which is typically larger than lossy JPEG.
 
 ### PNG to WebP
-URL: https://thedoctools.lovable.app/tools/image/png-to-webp
-PNG to WebP converts PNG images to Google's WebP format, typically 25-35% smaller at the same visual quality, ideal for the web. The tool runs locally in your browser.
+URL: https://thedoctools.lovable.app/png-to-webp
+PNG to WebP saves PNG pictures in the WebP format with the quality you choose, keeping see-through areas. Photos usually come out smaller; the result shows both sizes. The tool runs locally in your browser.
 
 FAQ:
 - Q: Is WebP supported everywhere?
@@ -240,7 +240,7 @@ FAQ:
   A: Yes. WebP supports alpha transparency just like PNG.
 
 ### WebP to PNG
-URL: https://thedoctools.lovable.app/tools/image/webp-to-png
+URL: https://thedoctools.lovable.app/webp-to-png
 WebP to PNG converts WebP images into PNGs, useful when a downstream tool requires the older PNG format. Conversion runs in your browser.
 
 FAQ:
@@ -248,70 +248,74 @@ FAQ:
   A: PNG is lossless, so no additional quality loss is introduced by this conversion.
 
 ### HEIC to JPG
-URL: https://thedoctools.lovable.app/tools/image/heic-to-jpg
-HEIC to JPG converts Apple's HEIC photos into universally compatible JPG images. Everything runs in your browser, so photos never leave your device.
+URL: https://thedoctools.lovable.app/heic-to-jpg
+HEIC to JPG saves Apple's HEIC photos as JPG pictures that open everywhere. It brings its own HEIC reader, so it works in Chrome, Edge, Firefox and Safari alike. You set the JPG quality, and photos never leave your device.
 
 FAQ:
 - Q: Do I keep EXIF metadata?
-  A: Yes. Camera EXIF (date, camera model, GPS) carries over unless you strip it.
+  A: No. Camera details such as date, camera model and place are not copied to the JPG.
 - Q: Can I batch convert?
-  A: Yes. Drop multiple HEIC files and download the JPGs as a ZIP.
+  A: Yes. Add up to 20 HEIC files and download the JPGs as one ZIP.
 
 ### Image resizer
-URL: https://thedoctools.lovable.app/tools/image/image-resizer
-Image resizer changes the pixel dimensions of an image while keeping aspect ratio and quality under control. It runs entirely in your browser without uploading the file.
+URL: https://thedoctools.lovable.app/image-resizer
+Image resizer changes the pixel size of pictures to the width and height you type or by percent. Fit inside keeps the shape, Fill and trim gives the exact size without distortion, and Stretch forces it. It runs entirely in your browser without uploading the file.
 
 FAQ:
 - Q: Can I keep aspect ratio?
-  A: Yes. Lock the aspect ratio to prevent distortion when resizing.
+  A: Yes. Fit inside and Fill and trim both keep the shape; only Stretch distorts the picture.
 - Q: Which formats are supported?
-  A: JPG, PNG, and WebP inputs; you can export to any of the three.
+  A: PNG, JPG, WebP, GIF and BMP can be added. A JPG is saved as JPG and every other type as PNG, unless you choose PNG or JPG yourself.
 
 ### Image compressor
-URL: https://thedoctools.lovable.app/tools/image/image-compressor
-Image compressor reduces the byte size of JPG, PNG, and WebP images while preserving visual quality. Compression runs locally in your browser with no upload.
+URL: https://thedoctools.lovable.app/image-compressor
+Image compressor makes JPG, PNG and WebP pictures smaller, keeping their type or changing it. JPG and WebP use the quality you type; PNG is repacked without losing a pixel. A file that cannot be made smaller is returned unchanged. Everything runs in your browser with no upload.
 
 FAQ:
 - Q: Lossy or lossless?
-  A: You choose. Lossy gives the smallest files; lossless preserves every pixel.
+  A: JPG and WebP give up some detail for a smaller file, at the quality you set. PNG stores every pixel exactly and has no quality setting, so a photo saved as PNG can come out larger; the result line shows both sizes.
 - Q: Is a ZIP available for batches?
-  A: Yes. Multi-file compressions download as a ZIP archive.
+  A: Yes. Up to 20 pictures can be added at once and they download together as a ZIP archive.
 
 ### CSV to Excel
-URL: https://thedoctools.lovable.app/tools/data/csv-to-excel
-CSV to Excel converts a CSV file into an XLSX workbook with correct data types, delimiters, and encoding. Conversion runs in your browser and never uploads your data.
+URL: https://thedoctools.lovable.app/csv-to-excel
+CSV to Excel turns a CSV file into an XLSX workbook with one sheet. Plain numbers become number cells; codes with leading zeros, long ID numbers and dates stay exactly as written. Conversion runs in your browser and never uploads your data.
 
 FAQ:
 - Q: Are delimiters detected automatically?
-  A: Yes. Common delimiters (comma, semicolon, tab, pipe) are auto-detected; you can override.
+  A: Yes. Comma, semicolon, tab or pipe is picked from the first line of the file, and the result line names the one used. You can also choose the separator yourself.
 - Q: Does UTF-8 with BOM work?
-  A: Yes. Non-ASCII characters and BOM markers are handled correctly.
+  A: Yes. UTF-8 is read with or without a byte order mark, and UTF-16 when the file is marked as such. Any other file is read as Windows-1252 and the result line says so.
 
 ### Excel to CSV
-URL: https://thedoctools.lovable.app/tools/data/excel-to-csv
-Excel to CSV exports an XLSX worksheet as a CSV file with configurable delimiter and encoding. Everything runs locally in your browser.
+URL: https://thedoctools.lovable.app/excel-to-csv
+Excel to CSV saves each sheet of an XLSX, XLS or ODS workbook as a CSV file in UTF-8, with dates written out and every stored digit kept. Several sheets are downloaded together as a ZIP. Everything runs locally in your browser.
 
 FAQ:
 - Q: Which sheet is exported?
-  A: The active sheet by default; choose another sheet in the tool.
+  A: Every sheet, each as its own CSV file in one ZIP, or the first sheet only if you choose that. Empty sheets are skipped and hidden sheets are included.
 
 ### JSON to Excel
-URL: https://thedoctools.lovable.app/tools/data/json-to-excel
-JSON to Excel converts JSON arrays or objects into an XLSX workbook with rows, columns, and correct data types. Conversion happens locally in the tab, so no data leaves your device.
+URL: https://thedoctools.lovable.app/json-to-excel
+JSON to Excel turns a JSON list or object into an XLSX workbook: one row per item, with nested objects as dot-named columns and lists kept as JSON text. Conversion happens locally in the tab, so no data leaves your device.
 
 FAQ:
 - Q: Are nested objects flattened?
-  A: Yes. Nested objects flatten to dot-notation columns unless you export as raw.
+  A: Yes. A nested object becomes dot-named columns, such as address.city. A list inside an item is written into one cell as JSON text.
 
 ### OCR PDF
-URL: https://thedoctools.lovable.app/tools/pdf/ocr-pdf
-OCR PDF applies optical character recognition to a scanned PDF, making the text searchable and selectable. Recognition runs in your browser using WebAssembly.
+URL: https://thedoctools.lovable.app/ocr-pdf
+OCR PDF recognizes text in selected scanned PDF pages and adds an invisible searchable text layer over each original page, retaining the source page artwork. Ten selectable language models run locally in the browser; PDF files are never uploaded.
 
 FAQ:
 - Q: Which languages are supported?
-  A: The default English model covers Latin-script languages; more languages can be added on demand.
+  A: English, French, German, Spanish, Italian, Portuguese, Arabic, Chinese (Simplified), Japanese, and Korean. Select more than one for mixed-language scans.
 - Q: Does OCR change the visual layout?
-  A: No. The tool overlays a text layer beneath the original image so appearance is preserved.
+  A: No. It adds Tesseract's text-only OCR layer to the original PDF pages rather than rebuilding the pages from OCR text.
+- Q: Are the OCR files loaded from a third-party service?
+  A: No. The OCR worker and selected language models are served by DocTools from the same site. Your PDF stays in your browser.
+- Q: Can I OCR only some pages?
+  A: Yes. Enter page numbers or ranges such as 1-3, 5. Pages that already contain text are skipped unless you turn that option off.
 
 ## Workflows
 ### Prepare a PDF for email
@@ -320,7 +324,7 @@ To prepare a PDF for email, first merge related files into one document, then co
 
 ### Turn a scan into a searchable PDF
 URL: https://thedoctools.lovable.app/workflows/scan-to-searchable-pdf
-To turn a scan into a searchable PDF, run OCR on the scanned document to add a hidden text layer, then compress the result so it stays lightweight while remaining searchable in any PDF viewer.
+Capture document pages or choose photos to create a PDF, then run OCR to add a hidden text layer. Avoid image-based compression afterward because it removes searchable text.
 
 ### Prepare images for the web
 URL: https://thedoctools.lovable.app/workflows/images-to-web-ready

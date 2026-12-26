@@ -7,6 +7,7 @@ import { getToolContent } from "./toolContent";
 import { toolHead } from "./toolHead";
 import { catalogToolHead, shownToolText } from "./catalogToolHead";
 import { listedPages } from "./pageHead";
+import { sitemapShards } from "./sitemap";
 import { renderForwardingPage, renderPrerenderedPage } from "./prerender";
 
 const shell = readFileSync("index.html", "utf8");
@@ -30,7 +31,8 @@ describe("home page and pages with no text of their own", () => {
   });
 
   it("do not list a page that is marked not for indexing", () => {
-    expect(readFileSync("scripts/generate-sitemap.ts", "utf8")).not.toContain('path: "/workspace"');
+    const listed = sitemapShards().flatMap(([, entries]) => entries.map((e) => e.path));
+    expect(listed).not.toContain("/workspace");
   });
 });
 

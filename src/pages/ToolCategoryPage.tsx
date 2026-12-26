@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { categories } from "@/lib/toolCategories";
 import { SITE_ORIGIN } from "@/lib/seoConfig";
+import { flatToolAddress } from "@/seo/oldToolAddresses";
 
 
 const ToolCategoryPage = () => {
@@ -18,7 +19,8 @@ const ToolCategoryPage = () => {
     [categorySlug]
   );
 
-  if (!category) return <Navigate to="/tools" replace />;
+  // An old-style /tools/{tool} address goes to the tool, anything else to the catalogue.
+  if (!category) return <Navigate to={flatToolAddress(categorySlug) ?? "/tools"} replace />;
 
   const canonical = `${SITE_ORIGIN}/tools/${categorySlug}`;
   const { title, description } = toolCategoryHead(category);

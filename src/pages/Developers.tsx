@@ -7,6 +7,9 @@ import { motion } from "framer-motion";
 import { ChevronDown, Code2, Copy, Download, ExternalLink, Lock } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
+import { INFO_PAGES } from "@/seo/infoPages";
+import { SITE_ORIGIN } from "@/lib/seoConfig";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -38,6 +41,11 @@ const METHOD_COLORS: Record<string, string> = {
   patch: "bg-warning-subtle text-warning border border-warning-border",
   delete: "bg-danger-subtle text-danger border border-danger-border",
 };
+
+const PAGE = INFO_PAGES["/developers/api"];
+const pageHead = (
+  <SEOHead title={PAGE.title} description={PAGE.description} canonical={`${SITE_ORIGIN}/developers/api`} />
+);
 
 const copyText = async (text: string, label = "Copied") => {
   try {
@@ -228,21 +236,21 @@ export default function Developers() {
     URL.revokeObjectURL(url);
   };
 
-  if (isLoading) return <PageSkeleton />;
+  if (isLoading) return <>{pageHead}<PageSkeleton /></>;
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
+      {pageHead}
       <Header />
       <main className="flex-1 py-12">
         <div className="container max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <div className="mb-8">
               <h1 className="font-display text-4xl font-bold flex items-center gap-3">
-                <Code2 className="h-9 w-9 text-primary" /> Developer portal
+                <Code2 className="h-9 w-9 text-primary" /> {PAGE.h1}
               </h1>
               <p className="text-muted-foreground mt-2 max-w-2xl">
-                Automate DocTools with our REST API. API key issuance is being rebuilt as
-                part of the new enterprise platform.
+                {PAGE.description}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {current && (
