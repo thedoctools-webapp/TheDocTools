@@ -13,7 +13,7 @@ class Page(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
         self.titles=[]; self.descriptions=[]; self.canonicals=[]; self.robots=[]
-        self.links=[]; self.h1=0; self.jsonld=[]; self.text=[]; self.current=None; self.buffer=[]; self.skip=0
+        self.links=[]; self.h1=0; self.jsonld=[]; self.text=[]; self.current=None; self.buffer=[]; self.skip=0; self.forwards=False
         self.feed(source)
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
@@ -21,7 +21,8 @@ class Page(HTMLParser):
             self.current=tag; self.buffer=[]
         if tag in ('script','style'): self.skip+=1
         if tag == 'h1': self.h1+=1
-        if tag == 'a' and a.get('href'): self.links.append(a['href'])
+        if tag == 'a' and a.get('href'): self.links.append((a['href'], 'nofollow' in a.get('rel','').lower().split()))
+        if tag == 'meta' and a.get('http-equiv','').lower() == 'refresh': self.forwards=True
         if tag == 'meta' and a.get('name') == 'description': self.descriptions.append(a.get('content',''))
         if tag == 'meta' and a.get('name') == 'robots': self.robots.append(a.get('content',''))
         if tag == 'link' and a.get('rel') == 'canonical': self.canonicals.append(a.get('href',''))
@@ -38,7 +39,7 @@ def audit(root):
     ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
     files=[urlsplit(n.text).path.lstrip('/') for n in ET.parse(root/'sitemap.xml').findall('s:sitemap/s:loc',ns)]
     urls=[n.text for f in files for n in ET.parse(root/f).findall('s:url/s:loc',ns)]
-    issues=[]; pages={}; incoming=Counter(); links=0
+    issues=[]; pages={}; incoming=defaultdict(set); links=0; coverage=[]; other_pages={}
     def issue(path,code,details,severity='P2'): issues.append(dict(path=path,code=code,details=details,severity=severity))
     for u,count in Counter(urls).items():
         if count>1: issue(urlsplit(u).path,'duplicate_sitemap',f'{count} entries')
@@ -77,21 +78,32 @@ def audit(root):
             if len(paths)>1:
                 for path in paths: issue(path,'duplicate_'+label,'Shared by '+', '.join(x for x in paths if x!=path))
     for path,p in pages.items():
-        for href in p.links:
+        outgoing=set(); unverified=0; forwarding=0
+        page_nofollow=any('nofollow' in r.lower().replace(',', ' ').split() for r in p.robots)
+        for href,link_nofollow in p.links:
             target=urlsplit(urljoin(ORIGIN+path,href))
             if target.scheme not in ('http','https') or target.netloc != urlsplit(ORIGIN).netloc: continue
             target_path=target.path.rstrip('/') or '/';links+=1
-            if target_path != path: incoming[target_path]+=1
+            if target_path != path:
+                outgoing.add(target_path)
+                if not link_nofollow and not page_nofollow: incoming[target_path].add(path)
             file=root/target_path.lstrip('/')/'index.html'
-            if not file.exists(): issue(path,'unverified_link',f'{href} has no generated HTML; runtime route needs review')
+            if not file.exists():
+                unverified+=1
+                issue(path,'unverified_link',f'{target_path} has no generated HTML; runtime route needs review')
             elif target_path not in pages:
-                other=Page(file.read_text())
-                if other.canonicals and other.canonicals[0] != ORIGIN+target_path: issue(path,'redirect_link',f'{href} forwards to {other.canonicals[0]}')
+                if target_path not in other_pages: other_pages[target_path]=Page(file.read_text())
+                other=other_pages[target_path]
+                if other.forwards and other.canonicals and other.canonicals[0] != ORIGIN+target_path:
+                    forwarding+=1
+                    issue(path,'redirect_link',f'{target_path} forwards to {other.canonicals[0]}')
+        coverage.append(dict(path=path,incomingPages=0,outgoingPages=len(outgoing),unverifiedLinks=unverified,forwardingLinks=forwarding))
+    for row in coverage: row['incomingPages']=len(incoming[row['path']])
     for path in pages:
         if path != '/' and not incoming[path]: issue(path,'orphan','No incoming link from the generated sitemap pages','P3')
-    return dict(source='Local production build HTML, not live indexing data',testedAt=datetime.now(timezone.utc).isoformat(),urlsChecked=len(pages),sitemapUrls=len(urls),internalLinks=links,counts=dict(Counter(i['code'] for i in issues)),issues=issues)
+    return dict(source='Local production build HTML, not live indexing data',testedAt=datetime.now(timezone.utc).isoformat(),urlsChecked=len(pages),sitemapUrls=len(urls),internalLinks=links,counts=dict(Counter(i['code'] for i in issues)),issues=issues,linkCoverage=coverage)
 
 if __name__ == '__main__':
     args=argparse.ArgumentParser();args.add_argument('--root',default='dist');args.add_argument('--output',required=True);a=args.parse_args()
     result=audit(Path(a.root));out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2))
-    print(json.dumps({k:v for k,v in result.items() if k!='issues'},indent=2))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('issues','linkCoverage')},indent=2))

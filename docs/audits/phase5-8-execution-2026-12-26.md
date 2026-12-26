@@ -18,6 +18,26 @@ The reported `use-mobile.tsx` source already imports React explicitly; the curre
 
 Independent QA continued at a 390 x 844 mobile viewport with the existing synthetic three-page PDF. Split PDF downloaded a ZIP of three one-page PDFs with all original page text. Rotate PDF retained three pages and their text with a 180-degree rotation. Remove Pages removed only page two and retained original pages one and three with text. All three completed with no page errors or horizontal overflow. Evidence: `docs/audits/phase8-mobile-pdf-output-2026-12-26.json`. These additional samples do not certify every tool/output combination or physical-device behavior.
 
+## Markdown continuation | 26 December 2026, 06:23 UTC
+
+The complete 3,319-line Markdown upload was read in consecutive sections. It contains Phases 5-8 again, not the original Phases 1-4 acceptance specifications, and grants no production release, provider setup, migration, advertising or payment activation. Previous verified work was retained rather than repeated.
+
+The remaining internal-link monitoring work now extends the existing Technical SEO audit screen, without adding another route, metadata engine, table or transport. The build audit records distinct incoming source pages and outgoing target pages per sitemap page. Self-links and nofollow links do not establish incoming coverage. Forwarding findings require actual HTML refresh forwarding, not merely a different canonical. Unverified destinations stay explicitly unverified rather than being reported as broken. Query parameters from link destinations are omitted from diagnostic evidence.
+
+The existing screen validates reports before displaying metrics, supports URL-backed search, priority and link filters, sorts findings by priority and path, displays 25 rows per page, and exports all matching rows with source and timestamp. Older snapshots without per-page coverage show unavailable, never zero. Failed or malformed reads disable exports and offer retry. No article content or internal links were automatically rewritten.
+
+Verification for this continuation:
+
+- Eleven new app tests pass: malformed evidence, priority/search behavior, older snapshots, orphan and forwarding filters, complete formula-safe CSV exports, screen pagination and missing-data states.
+- One Python fixture test passes: repeated links count as one incoming source page; self, nofollow and external links do not falsely establish coverage; canonical-only pages are not classified as forwards; query tokens are absent from diagnostic evidence.
+- Full app regression: 212 files / 1,782 tests passed. This supersedes the earlier 210 / 1,771 total; earlier Deno and output checks were not re-run or re-certified here.
+- Existing generated HTML audited again: 482 URLs, 2,021 internal link occurrences, 103 short-content findings, 35 pages without incoming links. No P1 finding. This audits the existing build HTML; it is not a new published crawl or Google index inventory.
+- Four browser checks passed using the real component isolated from authentication, with the measured report intercepted locally: pagination/search and CSV download, 482 coverage rows and complete 35-row filtered export, 390 x 844 layout without page-wide overflow, malformed-report refusal and successful retry. Downloaded CSV bytes were parsed and checked.
+- The initial browser reload was blocked after dependency optimization changed dev-module URLs. The fixture was rebuilt from the current served imports before repeating successfully. Preview WebSocket local-network errors persisted; no component page errors occurred and no download request failed.
+- Platform build entries after code changes report `build OK`. No new production build, release, Cloud write or administrator MFA bypass occurred.
+
+Evidence: `docs/audits/phase5-link-review-2026-12-26.json`. Administrator navigation, authenticated access and full dashboard presentation remain separate acceptance checks requiring a valid MFA session. The unchanged recovery, external-provider, earlier CMS and production-approval blockers below still apply; all eight phases are not certified complete.
+
 ### Phase 5 | SEO
 
 | Requirement | State | Evidence or remaining dependency |

@@ -1,0 +1,31 @@
+{
+  "source": "Local production build HTML, not live indexing data",
+  "testedAt": "2026-12-26T06:26:37.353178+00:00",
+  "urlsChecked": 482,
+  "sitemapUrls": 482,
+  "internalLinks": 2021,
+  "counts": {
+    "short_content": 103,
+    "orphan": 35
+  },
+  "browser": {
+    "mode": "Isolated real component, no administrator bypass or Cloud writes",
+    "checks": 4,
+    "urlsChecked": 482,
+    "findings": 138,
+    "orphanPages": 35,
+    "pageErrors": []
+  },
+  "regression": {
+    "files": 212,
+    "passed": 1782,
+    "failed": 0
+  },
+  "pythonTests": {
+    "passed": 1
+  },
+  "coverageRows": 482,
+  "productionChanged": false,
+  "administratorMfaAcceptance": "Not verified",
+  "coverageScope": "Existing generated HTML only; no live indexing claim"
+}
