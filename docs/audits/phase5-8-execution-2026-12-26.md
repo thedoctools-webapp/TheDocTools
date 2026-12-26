@@ -54,6 +54,12 @@ All 76 tools that accept a PDF were then run with a file that needs a password a
 
 Not covered: PDFs locked to a certificate (refused with a message), Safari, real phones.
 
+## Office tool faults and production build | 26 December 2026, 17:55 UTC
+
+Three faults from the 13 December conversion audit are fixed: Word to TXT writes the numbers of numbered lists (it wrote dashes), Excel Formula Extractor names hidden sheets that hold formulas, and PPT Splitter and PPT to Images mark hidden slides. Checked on the real pages at 1280 x 1800 and 390 x 844; regression 1,792 tests.
+
+The locked-PDF fix was run against a production bundle (`vite build` to a temporary folder): 5 of 5 tools passed. A full `bun run build` did not complete, because Lovable Cloud has been paused since 12:00 UTC and the build refuses to go out without the published articles. The prerender and build audit steps were therefore not rerun.
+
 ### Phase 5 | SEO
 
 | Requirement | State | Evidence or remaining dependency |

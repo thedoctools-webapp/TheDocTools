@@ -16,7 +16,7 @@ import { run as wordToTxt } from "../word-to-txt/engine";
 import { run as wordToHtml } from "../word-to-html/engine";
 import { run as wordToPng } from "../word-to-png/engine";
 import { run as wordToJpg } from "../word-to-jpg/engine";
-import { run as splitPpt } from "../ppt-splitter/engine";
+import { run as splitPpt, slideTitles } from "../ppt-splitter/engine";
 import { run as pptPictures } from "../ppt-to-images/engine";
 
 const ctx = (): EngineContext => ({ onProgress() {}, signal: new AbortController().signal, logger: silentLogger });
@@ -251,6 +251,22 @@ describe("PPT Splitter", () => {
     expect(failure(await splitPpt([pptx()], { mode: "groups", groups: "a" }, ctx())).message).toContain("not a slide number");
     expect(failure(await splitPpt([pptx()], { mode: "groups", groups: " " }, ctx())).code).toBe("invalid_input");
     expect(failure(await splitPpt([{ name: "r.pptx", bytes: fixture("chapters.docx") }], { mode: "each", groups: "" }, ctx())).message).toBe("r.pptx is a Word document, not a PowerPoint presentation.");
+  });
+
+  it("marks hidden slides in the list and both PowerPoint results", async () => {
+    const zip = await JSZip.loadAsync(fixture("deck.pptx"));
+    for (const n of [2, 4]) { // shown third and second
+      const path = `ppt/slides/slide${n}.xml`;
+      zip.file(path, (await zip.file(path)!.async("string")).replace("<p:sld ", '<p:sld show="0" '));
+    }
+    const deck = { name: "Deck.pptx", bytes: await zip.generateAsync({ type: "uint8array" }) };
+    expect(await slideTitles(deck)).toEqual(["Alpha <one>", "Delta (hidden)", "Beta & two (hidden)", "Gamma"]);
+    const split = good(await splitPpt([deck], { mode: "each", groups: "" }, ctx()));
+    expect(split.stats.note).toBe("ZIP with 4 PowerPoint files from 4 slides; 2 hidden slides (2, 3) included and still hidden");
+    expect(await read(split.files![1].data, "ppt/slides/slide4.xml")).toContain('show="0"');
+    expect(good(await splitPpt([deck], { mode: "groups", groups: "4" }, ctx())).stats.note).toBe("1 of 4 slides kept");
+    const pictures = good(await pptPictures([deck], { where: "slides", saveAs: "original" }, ctx()));
+    expect(pictures.stats.note).toContain("some come from 1 hidden slide (3)");
   });
 
   it("removes section and custom show entries of slides that are gone", async () => {

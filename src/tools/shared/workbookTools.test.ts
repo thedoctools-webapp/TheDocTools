@@ -197,6 +197,12 @@ describe("Excel Formula Extractor", () => {
     expect(lines[3]).toBe('Sum 2024,B1,"\'=IF(Orders!A2=""007"",""a,b"",""no!"")",Formula,"a,b"');
     expect(lines[2]).toBe("Sum 2024,A1,'=Orders!D4*2,Formula,'-2469");
   });
+  it("names hidden sheets that hold formulas", async () => {
+    const wb = XLSX.read(orders(), { type: "array" });
+    wb.Workbook!.Sheets![1].Hidden = 1;
+    const bytes = new Uint8Array(XLSX.write(wb, { bookType: "xlsx", type: "array" }) as ArrayBuffer);
+    expect(good(await formulas([file("orders.xlsx", bytes)], {}, ctx())).stats.note).toBe('4 formulas on 2 of 3 sheets. Some are on a hidden sheet: "Sum 2024".');
+  });
   it("says so when there are none", async () => {
     const plain = good(await fromCsv([file("a.csv", enc("a,b\n1,2\n"))], { delimiter: "auto", numbers: "numbers" }, ctx()));
     const res = good(await formulas([file("a.xlsx", plain.data)], {}, ctx()));

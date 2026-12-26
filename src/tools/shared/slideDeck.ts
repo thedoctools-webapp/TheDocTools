@@ -2,11 +2,11 @@
 // not the numbers in the part names) and builds a copy that holds only chosen slides.
 import {
   DamagedOfficeFile, POWERPOINT, attr, child, cut, dropRelationships, dropStaleSummaries, partRelationships, partText,
-  pruneUnreachable, readXml, relKind, resolveTarget, setPartText, walk, type OfficePackage,
+  pruneUnreachable, readXml, relKind, resolveTarget, rootElement, setPartText, walk, type OfficePackage,
 } from "./officeParts";
 import { decodeXmlEntities, type XmlElement } from "./xmlText";
 
-export interface Slide { part: string; relId: string; id: string; title: string; start: number; end: number }
+export interface Slide { part: string; relId: string; id: string; title: string; /** Left out when the slide show runs. */ hidden: boolean; start: number; end: number }
 
 const MAIN = POWERPOINT.main;
 
@@ -33,6 +33,14 @@ export function slideTitle(xml: string | undefined): string {
   return "";
 }
 
+export function slideHidden(xml: string | undefined): boolean {
+  if (!xml) return false;
+  try { const root = rootElement(readXml(xml, "slide")); return !!root && ["0", "false"].includes(attr(root, "show") ?? "1"); } catch { return false; }
+}
+
+/** "1 hidden slide (2)" or "2 hidden slides (2, 5)", from positions counted from 1. */
+export const hiddenSlides = (at: number[]) => `${at.length} hidden ${at.length === 1 ? "slide" : "slides"} (${at.join(", ")})`;
+
 export function readSlides(pkg: OfficePackage): Slide[] {
   const xml = partText(pkg, MAIN);
   const rels = new Map(partRelationships(pkg, MAIN).map((r) => [r.id, r] as const));
@@ -43,7 +51,7 @@ export function readSlides(pkg: OfficePackage): Slide[] {
     if (!rel) throw new DamagedOfficeFile("The presentation lists a slide that is not in the file. The file may be damaged.");
     const part = resolveTarget(MAIN, rel.target);
     if (!pkg.has(part)) throw new DamagedOfficeFile("The presentation lists a slide that is not in the file. The file may be damaged.");
-    slides.push({ part, relId, id: attr(el, "id") ?? "", title: slideTitle(partText(pkg, part)), start: el.start, end: el.end });
+    slides.push({ part, relId, id: attr(el, "id") ?? "", title: slideTitle(partText(pkg, part)), hidden: slideHidden(partText(pkg, part)), start: el.start, end: el.end });
   }
   return slides;
 }

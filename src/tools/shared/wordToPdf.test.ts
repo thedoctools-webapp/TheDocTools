@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { run as wordToTxt } from "../word-to-txt/engine";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { silentLogger, type EngineContext, type EngineResult } from "../types";
@@ -55,6 +56,15 @@ async function docx(body: string, extra: Record<string, string | Uint8Array> = {
   return packOffice(pkg);
 }
 const open = async (body: string, extra: Record<string, string | Uint8Array> = {}) => { const pkg = await openOffice({ name: "a.docx", bytes: await docx(body, extra) }, WORD); return { pkg, read: wordPrintText(pkg) }; };
+
+describe("Word to TXT", () => {
+  it("writes numbered steps with their number and bullets with a dash", async () => {
+    const body = p("First", '<w:pStyle w:val="ListNumber"/>') + p("Detail", num(5, 1)) + p("Second", num(5)) + p("Point", '<w:pStyle w:val="ListBullet"/>') + p("Clause", num(7)) + p("Heading", `<w:pStyle w:val="H1"/>${num(5)}`) + p("Third", num(5)) + p("Plain", num(0));
+    const r = await wordToTxt([{ name: "a.docx", bytes: await docx(body) }], { blankLines: false, notes: false }, { onProgress() {}, signal: new AbortController().signal, logger: silentLogger });
+    if ("error" in r) throw new Error(r.error.message);
+    expect(new TextDecoder().decode(r.data)).toBe("1. First\n  1.a) Detail\n2. Second\n- Point\n(IV) Clause\nHeading\n3. Third\nPlain\n");
+  });
+});
 
 describe("Word reader for printing", () => {
   it("numbers list items the way the document defines them", async () => {

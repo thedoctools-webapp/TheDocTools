@@ -2,7 +2,7 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 import { InvalidOfficeInput, POWERPOINT, officeFailure, openOffice, partRelationships, relKind, resolveTarget } from "../shared/officeParts";
-import { readSlides } from "../shared/slideDeck";
+import { hiddenSlides, readSlides } from "../shared/slideDeck";
 import { flatten, type PixelCodec } from "../shared/pixelImage";
 import { nameEnding, sniffPicture, type PictureType } from "../shared/pictureSniff";
 import { encodePng } from "../shared/pngWrite";
@@ -24,12 +24,14 @@ export async function run(input: FileInput[], options: Options, ctx: EngineConte
     const digits = String(slides.length).length;
     const found: { part: string; stem: string }[] = [];
     const taken = new Set<string>();
+    const fromHidden = new Set<number>();
     slides.forEach((slide, i) => {
       let k = 0;
       for (const r of partRelationships(pkg, slide.part)) {
         if (r.external || relKind(r) !== "image") continue;
         const part = resolveTarget(slide.part, r.target);
         if (!pkg.has(part) || taken.has(part)) continue;
+        if (slide.hidden) fromHidden.add(i + 1);
         taken.add(part); found.push({ part, stem: `slide-${String(i + 1).padStart(digits, "0")}-picture-${++k}` });
       }
     });
@@ -72,6 +74,7 @@ export async function run(input: FileInput[], options: Options, ctx: EngineConte
     ctx.onProgress(100, "Done");
     const others = found.length - onSlides;
     const parts = [`${found.length} ${found.length === 1 ? "picture" : "pictures"}`, `${onSlides} on slides${others ? `, ${others} from the slide design or notes` : ""}`];
+    if (fromHidden.size) parts.push(`some come from ${hiddenSlides([...fromHidden])}`);
     if (options.saveAs === "original") parts.push("saved exactly as stored");
     else parts.push(`${converted} converted to ${options.saveAs.toUpperCase()}${asStored ? `, ${asStored} kept as stored because this browser cannot read that type` : ""}`);
     const bytesOut = files.reduce((n, f) => n + f.data.byteLength, 0);

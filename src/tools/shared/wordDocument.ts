@@ -5,6 +5,7 @@ import {
   DamagedOfficeFile, InvalidOfficeInput, attr, child, childrenNamed, cut, dropRelationships, dropStaleSummaries, isElement,
   partRelationships, partText, pruneUnreachable, readXml, relKind, rootElement, setPartText, walk, type OfficePackage,
 } from "./officeParts";
+import { BULLET, listMarkers, readNumbering } from "./wordLists";
 import { decodeXmlEntities, type XmlElement, type XmlNode } from "./xmlText";
 
 export interface Span { start: number; end: number }
@@ -105,27 +106,36 @@ export function* walkRows(el: XmlElement): Generator<XmlElement> {
   }
 }
 
-function listPrefix(p: XmlElement, styles: Map<string, StyleFacts> | undefined): string {
-  if (!styles) return "";
-  const pPr = child(p, "w:pPr");
+/** The list a paragraph belongs to and its depth: its own setting first, then its style's. A heading keeps no marker. */
+export function listPlace(pPr: XmlElement | undefined, style: StyleFacts | undefined): { numId: string; depth: number } | undefined {
+  if (style && style.level > 0) return undefined;
   const numPr = pPr && child(pPr, "w:numPr");
-  const style = styles.get((pPr && val(child(pPr, "w:pStyle"))) ?? "");
-  if (style && style.level > 0) return "";
-  const numId = numPr ? val(child(numPr, "w:numId")) : undefined;
-  if (numId === "0") return "";
-  if (numId === undefined && !style?.list) return "";
-  const depth = Number(numPr ? val(child(numPr, "w:ilvl")) ?? 0 : 0);
-  return `${"  ".repeat(Number.isFinite(depth) ? Math.min(Math.max(depth, 0), 8) : 0)}- `;
+  const numId = (numPr ? val(child(numPr, "w:numId")) : undefined) ?? style?.numId;
+  if (numId === undefined || numId === "0") return undefined;
+  const raw = Number((numPr ? val(child(numPr, "w:ilvl")) : undefined) ?? style?.ilvl ?? 0);
+  return { numId, depth: Number.isFinite(raw) ? Math.min(Math.max(raw, 0), 8) : 0 };
 }
 
-/** The text lines of any run of blocks. With a style list, list paragraphs start with a dash. */
-export function blockLines(nodes: XmlNode[], hooks: TextHooks, styles: Map<string, StyleFacts> | undefined): string[] {
+/** What it takes to mark list paragraphs: the styles and a counter that hands out each marker once, in reading order. */
+export interface ListReader { styles: Map<string, StyleFacts>; marker: (numId: string, depth: number) => string }
+
+function listPrefix(p: XmlElement, lists: ListReader | undefined): string {
+  if (!lists) return "";
+  const pPr = child(p, "w:pPr");
+  const place = listPlace(pPr, lists.styles.get((pPr && val(child(pPr, "w:pStyle"))) ?? ""));
+  if (!place) return "";
+  const marker = lists.marker(place.numId, place.depth);
+  return `${"  ".repeat(place.depth)}${marker === BULLET ? "- " : marker ? `${marker} ` : ""}`;
+}
+
+/** The text lines of any run of blocks. With a list reader, list paragraphs start with a dash or their number. */
+export function blockLines(nodes: XmlNode[], hooks: TextHooks, lists: ListReader | undefined): string[] {
   const lines: string[] = [];
   for (const n of nodes) {
     if (!isElement(n) || SKIP.has(n.name)) continue;
-    if (n.name === "w:p") { const [first, ...rest] = paragraphLines(n, hooks); lines.push(listPrefix(n, styles) + first, ...rest); }
+    if (n.name === "w:p") { const [first, ...rest] = paragraphLines(n, hooks); lines.push(listPrefix(n, lists) + first, ...rest); }
     else if (n.name === "w:tbl") lines.push(...tableLines(n, hooks));
-    else lines.push(...blockLines(n.children, hooks, styles));
+    else lines.push(...blockLines(n.children, hooks, lists));
   }
   return lines;
 }
@@ -321,7 +331,7 @@ export function wordPlainText(pkg: OfficePackage, options: PlainTextOptions): { 
   const styles = readStyles(partText(pkg, "word/styles.xml"));
   const order: Array<{ kind: "footnote" | "endnote"; id: string }> = [];
   const hooks: TextHooks = options.notes ? { note: (kind, id) => { order.push({ kind, id }); return `[${order.length}]`; } } : {};
-  const lines = blockLines(body.children, hooks, styles);
+  const lines = blockLines(body.children, hooks, { styles, marker: listMarkers(readNumbering(partText(pkg, "word/numbering.xml"))) });
   while (lines.length && lines[lines.length - 1].trim() === "") lines.pop();
   let text = lines.join(options.blankLines ? "\n\n" : "\n");
   if (order.length) {

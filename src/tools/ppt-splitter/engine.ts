@@ -1,15 +1,15 @@
 import type { EngineContext, EngineResult, FileInput } from "../types";
 import { throwIfAborted } from "../types";
 import { InvalidOfficeInput, POWERPOINT, baseName, nameFromTitle, officeFailure, openOffice, packOffice } from "../shared/officeParts";
-import { presentationWithSlides, readSlides, slideGroups } from "../shared/slideDeck";
+import { hiddenSlides, presentationWithSlides, readSlides, slideGroups } from "../shared/slideDeck";
 
 /** each: one file per slide. groups: one file per comma-separated piece of "groups", such as "1-3, 4-10". */
 export interface Options { mode: "each" | "groups"; groups: string }
 export const MAX_FILES = 300;
 
-/** Slide titles in shown order, for the list beside the options. */
+/** Slide titles in shown order, hidden slides marked, for the list beside the options. */
 export async function slideTitles(file: FileInput): Promise<string[]> {
-  return readSlides(await openOffice(file, POWERPOINT)).map((s) => s.title);
+  return readSlides(await openOffice(file, POWERPOINT)).map((s) => (s.hidden ? `${s.title || "Slide without a title"} (hidden)` : s.title));
 }
 
 export async function run(input: FileInput[], options: Options, ctx: EngineContext): Promise<EngineResult> {
@@ -42,7 +42,9 @@ export async function run(input: FileInput[], options: Options, ctx: EngineConte
     }
     ctx.onProgress(100, "Done");
     const bytesOut = files.reduce((n, f) => n + f.data.byteLength, 0);
-    const note = files.length === 1 ? `${groups[0].length} of ${slides.length} slides kept` : `ZIP with ${files.length} PowerPoint files from ${slides.length} slides`;
+    const hidden = [...new Set(groups.flat())].filter((i) => slides[i].hidden).map((i) => i + 1).sort((a, b) => a - b);
+    const note = (files.length === 1 ? `${groups[0].length} of ${slides.length} slides kept` : `ZIP with ${files.length} PowerPoint files from ${slides.length} slides`)
+      + (hidden.length ? `; ${hiddenSlides(hidden)} included and still hidden` : "");
     return { ok: true, data: files[0].data, files, stats: { bytesIn: file.bytes.byteLength, bytesOut, itemsIn: 1, itemsOut: files.length, note } };
   } catch (e) { return officeFailure(e, ctx, "The presentation could not be split. Please try again."); }
 }
