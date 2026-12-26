@@ -2,7 +2,7 @@
 
 ## Release state
 
-Workspace implementation, not a production release. The uploaded master directive authorizes continuous safe workspace development, not publishing, privileged deployments, production data changes, paid restrictions or advertising activation. No such action was taken in this execution. The original Phase 1-4 acceptance specifications and a fresh backup timestamp have been requested; unanswered requirements are not assumed complete.
+Workspace implementation, not a production release. The uploaded master directive authorizes continuous safe workspace development, not publishing, privileged deployments, production data changes, paid restrictions or advertising activation. No such action was taken in this execution. The owner reported the newest backup shown as 25 December 2026 21:33:25 UTC (answered 26 December 2026 06:22 UTC). The original Phase 1-4 acceptance specifications were requested and not supplied; unanswered requirements are not assumed complete.
 
 The text pasted after `TS2686` is an instruction, not a TypeScript compiler diagnostic. The actual build log is used to identify compilation failures. Actual temporary type errors in new code were corrected and rechecked.
 
@@ -102,7 +102,7 @@ Independent QA continued at a 390 x 844 mobile viewport with the existing synthe
 | Fresh full security scan | I | No new deep scan is claimed in this run |
 | Performance | V/limited | Real published aggregate p75 below; insufficient page data for a page-specific pass |
 | Build-output limits | V | Roughly 103 MiB build, far below 3 GiB; final count recorded with release checks; maximum generated-page guard 5,000 |
-| Backup evidence | A | Prior owner timestamp is 22 December 2026 21:33:41 UTC; no new inventory available; fresh timestamp requested |
+| Backup evidence | P | Owner-reported newest backup: 25 December 2026 21:33:25 UTC (previous report: 22 December 2026 21:33:41 UTC). Owner-reported, not agent-inspected; it shows a backup exists, not that it restores. Writes after that time are not covered by it |
 | Isolated restore | A/P | No production restore attempted; existing count/checksum drill is not recovery proof; needs a separate user-owned recovery destination and export |
 | Staging migration/deployment | A/P | No isolated backend assumed; no auth/provider/schema deployment performed |
 | Release and rollback | V/checklist | Plan below; production exercise needs explicit approval |
@@ -141,7 +141,7 @@ Product reports use existing permission-gated track_events and complete ordered 
 ## Safe release and recovery checklist
 
 1. Resolve owner-reviewed article/docs claims, real contact delivery, access-dependent administrator acceptance and any remaining P1s. Keep short-content/orphan warnings explicit rather than silently rewriting published content.
-2. Obtain the newest backup UTC timestamp from More > Database > Manage > Backups. The agent cannot inspect that inventory. A restore reverts both schema and data and permanently loses newer writes; export current data first. Daily snapshots/export exclude storage files.
+2. Newest backup reported by the owner: 25 December 2026 21:33:25 UTC. Re-read More > Database > Manage > Backups immediately before any approved live change, because this value ages daily; the agent cannot inspect that inventory. A restore reverts both schema and data and permanently loses newer writes; export current data first. Daily snapshots/export exclude storage files.
 3. For a recovery exercise without touching production, export through More > Database > Manage > Settings and restore into a separate user-owned recovery project; reconfigure its keys/providers and test sign-in and app/schema compatibility. No database dump or privileged storage copier is supplied.
 4. Approve any required migrations/server deployments separately. The saved track-ingest fix and older explicitly undeployed export/rollup fixes remain undeployed until specifically approved.
 5. Run the complete production build, regression tests, output audit and fixture/browser checks again against the exact release candidate. Record the commit and unresolved scope.
@@ -155,6 +155,6 @@ Product reports use existing permission-gated track_events and complete ordered 
 - Actual provider credentials/account choices, certified advertising consent setup and publisher declaration are unavailable.
 - Contact recipient/operator facts and approved durable submission/notification service are unavailable.
 - Real MFA administrator runtime acceptance is unavailable.
-- Fresh backup inventory and a separate recovery destination are unavailable.
+- A separate recovery destination is unavailable, so no restore has been proven; the backup timestamp (25 December 2026 21:33:25 UTC) is owner-reported only.
 - Full every-tool output combinations, physical Safari/device acceptance and a fresh broad security scan are not represented as passed by the narrower checks.
 - Production publishing, migrations, server deployment, schedules, ads and payments remain explicit approval gates.
