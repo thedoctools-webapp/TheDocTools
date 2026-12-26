@@ -62,6 +62,8 @@ The same two rules were then checked in every tool that opens Word, Excel or Pow
 
 The locked-PDF fix was run against a production bundle (`vite build` to a temporary folder): 5 of 5 tools passed. A full `bun run build` did not complete, because Lovable Cloud has been paused since 12:00 UTC and the build refuses to go out without the published articles. The prerender and build audit steps were therefore not rerun.
 
+Owner decision at 17:57 UTC: leave Lovable Cloud paused. Do not resume it unless the owner explicitly asks. The full build and any publication remain blocked while published articles cannot be read; no resume, publish or live data action was taken.
+
 ### Phase 5 | SEO
 
 | Requirement | State | Evidence or remaining dependency |
