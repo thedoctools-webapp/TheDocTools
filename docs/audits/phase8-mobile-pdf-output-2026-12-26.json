@@ -1,0 +1,9 @@
+{
+  "scope": "Running local app with Chromium, 390x844 mobile viewport; synthetic tests/fixtures/sample.pdf; downloaded bytes independently read with pypdf",
+  "results": [
+    { "tool": "split-pdf", "status": "passed", "evidence": "ZIP contains three single-page PDFs with all original page text", "pageErrors": 0, "horizontalOverflow": false },
+    { "tool": "rotate-pdf", "status": "passed", "evidence": "All three pages rotated 180 degrees with text retained", "pageErrors": 0, "horizontalOverflow": false },
+    { "tool": "remove-pages", "status": "passed", "evidence": "Removed only page two; pages one and three retained with text", "pageErrors": 0, "horizontalOverflow": false }
+  ],
+  "limitations": "Sample checks, not every tool/output combination, browser, or physical device. No production deployment or data changes."
+}

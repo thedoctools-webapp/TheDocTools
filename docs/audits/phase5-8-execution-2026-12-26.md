@@ -10,6 +10,14 @@ The text pasted after `TS2686` is an instruction, not a TypeScript compiler diag
 
 Legend: V = implemented and checked locally; I = implemented, broader runtime acceptance unverified; A = awaiting access, credentials or owner facts; P = needs explicit production approval; B = blocked by a prerequisite or environment. Earlier verified phases are not retrospectively declared complete.
 
+## Word upload confirmation | 26 December 2026, 06:19 UTC
+
+The additional Word upload was parsed, then its complete 3,315-paragraph document XML was read beyond the parser's 50-page limit. Comparison with the previously read specification found only formatting differences: the example robots.txt lines were joined in Word and a trailing blank line differed. Requirements remain Phases 5-8; the upload contains no original Phase 1-4 specification, fresh backup timestamp or production approval. The original working robots.txt was not replaced with the document's illustrative domain.
+
+The reported `use-mobile.tsx` source already imports React explicitly; the current build entry says `build OK`. No compiler fix was inferred from the filename text supplied by the app.
+
+Independent QA continued at a 390 x 844 mobile viewport with the existing synthetic three-page PDF. Split PDF downloaded a ZIP of three one-page PDFs with all original page text. Rotate PDF retained three pages and their text with a 180-degree rotation. Remove Pages removed only page two and retained original pages one and three with text. All three completed with no page errors or horizontal overflow. Evidence: `docs/audits/phase8-mobile-pdf-output-2026-12-26.json`. These additional samples do not certify every tool/output combination or physical-device behavior.
+
 ### Phase 5 | SEO
 
 | Requirement | State | Evidence or remaining dependency |
@@ -80,7 +88,7 @@ Legend: V = implemented and checked locally; I = implemented, broader runtime ac
 | Full app regression suite | V | Final test totals are recorded in the verification section below |
 | Shared server policies | V | Provider and privacy Deno tests pass; no deployment implied |
 | All tool page layouts | V | 355 tools x desktop light/mobile dark = 710 checks, no failures |
-| Actual output checks | V/sample | JSON Formatter preserves long integer, Merge PDF joins six pages, Image Compressor emits readable 64x48 PNG |
+| Actual output checks | V/sample | JSON Formatter preserves long integer, Merge PDF joins six pages, Image Compressor emits readable 64x48 PNG; mobile Split PDF, Rotate PDF and Remove Pages preserve expected pages/text |
 | Every tool/output combination | I | Not inferred from layout checks; remaining output combinations need dedicated supported fixtures and engine assertions |
 | Articles/docs browser acceptance | V | All five published articles and nine docs; draft article not exposed; mobile article width checked |
 | Accessibility sample | V/sample | Ten axe runs on homepage/article/docs/contact/JSON tool, desktop light and mobile dark; zero WCAG-tagged violations |
