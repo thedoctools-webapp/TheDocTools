@@ -122,7 +122,7 @@ for (const t of TOOLS) {
   if (r.indexable && !r.privacyOk) failures.push(`${r.id}: indexable without privacy marker`);
   if (r.indexable && r.status === "seed") warnings.push(`${r.id}: indexable while status=seed (roadmap promotion pending)`);
   const ageDays = Math.floor((NOW - new Date(t.updatedAt).getTime()) / DAY);
-  const url = `/tools/${t.categoryId}/${t.slug}`;
+  const url = `/${t.slug}`; // flat canonical tool address
   if (t.indexable && r.status === "gold" && ageDays >= STALE_FAIL_DAYS) {
     failures.push(`${t.id}: gold content stale (${ageDays}d old, cap ${STALE_FAIL_DAYS}d)`);
     staleJson.push({ id: t.id, ageDays, updatedAt: t.updatedAt, status: r.status, categoryId: t.categoryId, level: "fail", url });

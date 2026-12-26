@@ -10,7 +10,7 @@
       "status": "gold",
       "categoryId": "pdf",
       "level": "warn",
-      "url": "/tools/pdf/compress-pdf"
+      "url": "/compress-pdf"
     },
     {
       "id": "merge-pdf",
@@ -19,7 +19,7 @@
       "status": "gold",
       "categoryId": "pdf",
       "level": "warn",
-      "url": "/tools/pdf/merge-pdf"
+      "url": "/merge-pdf"
     },
     {
       "id": "split-pdf",
@@ -28,7 +28,7 @@
       "status": "gold",
       "categoryId": "pdf",
       "level": "warn",
-      "url": "/tools/pdf/split-pdf"
+      "url": "/split-pdf"
     },
     {
       "id": "pdf-to-word",
@@ -37,7 +37,7 @@
       "status": "gold",
       "categoryId": "pdf",
       "level": "warn",
-      "url": "/tools/pdf/pdf-to-word"
+      "url": "/pdf-to-word"
     },
     {
       "id": "word-to-pdf",
@@ -46,7 +46,7 @@
       "status": "gold",
       "categoryId": "document",
       "level": "warn",
-      "url": "/tools/document/word-to-pdf"
+      "url": "/word-to-pdf"
     },
     {
       "id": "pdf-to-jpg",
@@ -55,7 +55,7 @@
       "status": "gold",
       "categoryId": "pdf",
       "level": "warn",
-      "url": "/tools/pdf/pdf-to-jpg"
+      "url": "/pdf-to-jpg"
     },
     {
       "id": "jpg-to-pdf",
@@ -64,7 +64,7 @@
       "status": "gold",
       "categoryId": "pdf",
       "level": "warn",
-      "url": "/tools/pdf/jpg-to-pdf"
+      "url": "/jpg-to-pdf"
     },
     {
       "id": "png-to-jpg",
@@ -73,7 +73,7 @@
       "status": "gold",
       "categoryId": "image",
       "level": "warn",
-      "url": "/tools/image/png-to-jpg"
+      "url": "/png-to-jpg"
     },
     {
       "id": "jpg-to-png",
@@ -82,7 +82,7 @@
       "status": "gold",
       "categoryId": "image",
       "level": "warn",
-      "url": "/tools/image/jpg-to-png"
+      "url": "/jpg-to-png"
     },
     {
       "id": "png-to-webp",
@@ -91,7 +91,7 @@
       "status": "gold",
       "categoryId": "image",
       "level": "warn",
-      "url": "/tools/image/png-to-webp"
+      "url": "/png-to-webp"
     },
     {
       "id": "webp-to-png",
@@ -100,7 +100,7 @@
       "status": "gold",
       "categoryId": "image",
       "level": "warn",
-      "url": "/tools/image/webp-to-png"
+      "url": "/webp-to-png"
     },
     {
       "id": "heic-to-jpg",
@@ -109,7 +109,7 @@
       "status": "gold",
       "categoryId": "image",
       "level": "warn",
-      "url": "/tools/image/heic-to-jpg"
+      "url": "/heic-to-jpg"
     },
     {
       "id": "image-resizer",
@@ -118,7 +118,7 @@
       "status": "gold",
       "categoryId": "image",
       "level": "warn",
-      "url": "/tools/image/image-resizer"
+      "url": "/image-resizer"
     },
     {
       "id": "json-to-excel",
@@ -127,7 +127,7 @@
       "status": "gold",
       "categoryId": "data",
       "level": "warn",
-      "url": "/tools/data/json-to-excel"
+      "url": "/json-to-excel"
     }
   ]
 }
