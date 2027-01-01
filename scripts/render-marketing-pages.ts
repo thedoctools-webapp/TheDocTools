@@ -1,9 +1,10 @@
 // Bun is already the project's package/runtime tool; this needs no dependency.
 import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { outsideServicesSentence } from "../src/tools/registry";
-const dir = mkdtempSync(join(tmpdir(), "doctools-static-"));
+// Keep the bundle beneath the project root so Bun can resolve external packages
+// such as React from the generated entry point at runtime.
+const dir = mkdtempSync(join(process.cwd(), ".doctools-static-"));
 try {
   const result = await Bun.build({
     entrypoints: ["scripts/static-marketing-entry.tsx"], outdir: dir, target: "bun", format: "esm",
