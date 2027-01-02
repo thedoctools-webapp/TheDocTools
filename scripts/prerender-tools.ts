@@ -22,6 +22,7 @@ import { execFileSync } from "node:child_process";
 import { allTools } from "../src/lib/toolCategories";
 import { RETIRED_TOOL_PATHS, RETIRED_TOOL_TARGET } from "../src/lib/retiredRoutes";
 import { getToolContent, type GeneratedToolContent } from "../src/seo/toolContent";
+import { getToolConfig } from "../src/tools/registry";
 import { catalogToolHead, shownToolText } from "../src/seo/catalogToolHead";
 import { listedPages } from "../src/seo/pageHead";
 import { contentHead, articlePath, docPath, type PublishedContent } from "../src/seo/publishedContent";
@@ -64,6 +65,21 @@ function write(path: string, html: string) {
 }
 
 function body(c: GeneratedToolContent, h1: string): string {
+  const config = getToolConfig(c.slug);
+  if (config?.compactPage) {
+    const related = config.related
+      .map((slug) => allTools.find((tool) => tool.href === `/${slug}`))
+      .filter((tool): tool is (typeof allTools)[number] => Boolean(tool));
+    return `<main>
+  <h1>${esc(h1)}</h1>
+  <p>${esc(c.subhead)}</p>
+  <p>${esc(c.privacyNote)}</p>
+  <nav aria-label="Related tools">
+    <h2>Related tools</h2>
+    <ul>${related.map((tool) => `<li><a href="${esc(tool.href)}">${esc(tool.title)}</a></li>`).join("")}</ul>
+  </nav>
+</main>`;
+  }
   return `<main>
   <p>${esc(c.eyebrow)}</p>
   <h1>${esc(h1)}</h1>

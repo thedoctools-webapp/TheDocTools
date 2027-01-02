@@ -17,6 +17,8 @@ export interface ToolConfig {
   faq: ToolFaq[];
   howToSteps: string[];
   related: string[];         // slugs of related tools
+  /** Omit long guide, feedback and next-step sections while keeping the tool's own related links. */
+  compactPage?: boolean;
   privacy: PrivacyMode;
   /** For a tool that is not fully local: one plain sentence saying what leaves the device and where it goes. Pages show it instead of the "no upload" wording. */
   outside?: string;

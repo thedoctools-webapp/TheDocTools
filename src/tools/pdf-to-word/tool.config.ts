@@ -18,6 +18,7 @@ const config: ToolConfig = {
   ],
   howToSteps: ["Add one PDF", "Choose the pages, how lines are joined and the reading order", "Press Convert to Word and download the .docx file"],
   related: ["word-to-pdf", "pdf-to-excel", "pdf-to-ppt", "ocr-pdf"],
+  compactPage: true,
   privacy: "local",
   input: { accept: ".pdf,application/pdf", multiple: false, minFiles: 1, maxFiles: 1, maxSizeMb: 200 },
   output: { mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", fileName: "document.docx" },

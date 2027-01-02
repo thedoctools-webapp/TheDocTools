@@ -25,12 +25,14 @@ interface ToolPageLayoutProps {
   children: React.ReactNode;
   /** Phase 4 | Registry tool id; renders the canonical content block when present. */
   toolId?: string;
+  /** Hides supplemental copy on focused converter pages. */
+  compactPage?: boolean;
 }
 
 const cssVarFromClass = (colorClass: string) =>
   `--${colorClass.replace("bg-", "")}`;
 
-const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, toolId }: ToolPageLayoutProps) => {
+const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, toolId, compactPage = false }: ToolPageLayoutProps) => {
   const isMobile = useIsMobile();
   const { pathname } = useLocation();
   const content = getToolContent(pathname, title, description);
@@ -87,7 +89,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
             {children}
           </div>
 
-          {content && (
+          {!compactPage && content && (
             <details key={isMobile ? "m" : "d"} className="steel-bay steel-bay-inset group mt-8 p-5 sm:p-6" open={!isMobile}>
               <summary className="flex min-h-[44px] cursor-pointer list-none items-center font-display text-sm font-bold uppercase tracking-wide text-foreground">
                 Guide, tips and FAQ
@@ -95,7 +97,7 @@ const ToolPageLayout = ({ title, description, icon: Icon, colorClass, children, 
               <ToolPageSections content={content} />
             </details>
           )}
-          {registryTool && <ToolPageContent tool={registryTool} />}
+          {!compactPage && registryTool && <ToolPageContent tool={registryTool} />}
 
           <ToolAnnouncer />
         </div>

@@ -232,7 +232,7 @@ export default function ToolShell<O>({
   const related = config.related.map((s) => allTools.find((t) => t.href === `/${s}`)).filter(Boolean) as typeof allTools;
 
   return (
-    <ToolPageShell title={config.name} description={config.description} icon={icon} colorClass={colorClass}
+    <ToolPageShell title={config.name} description={config.description} icon={icon} colorClass={colorClass} compactPage={config.compactPage}
       specs={{ input: inputTypes(accept), output: config.output.label ?? config.output.fileName.split(".").pop()?.toUpperCase(), maxSize: `${maxSizeMb} MB`, batch: maxFiles > 1 && minFiles < maxFiles ? `${maxFiles} files` : undefined }}>
       <div className="space-y-6">
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground">

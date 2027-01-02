@@ -18,6 +18,7 @@ const config: ToolConfig = {
   ],
   howToSteps: ["Add one .docx file", "Choose the paper and text size", "Press Convert to PDF and download the file"],
   related: ["pdf-to-word", "word-to-txt", "word-to-html", "html-to-pdf"],
+  compactPage: true,
   privacy: "local",
   input: { accept: ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document", multiple: false, minFiles: 1, maxFiles: 1, maxSizeMb: 100 },
   output: { mime: "application/pdf", fileName: "document.pdf" },

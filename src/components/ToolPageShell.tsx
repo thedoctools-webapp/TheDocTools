@@ -28,6 +28,8 @@ interface ToolPageShellProps {
   specs?: ToolSpecs;
   /** Explicit next-step tool slugs; falls back to same-category siblings. */
   nextTools?: string[];
+  /** Keeps focused converters short while retaining their single related-tools list. */
+  compactPage?: boolean;
   children: ReactNode;
 }
 
@@ -46,6 +48,7 @@ const ToolPageShell = ({
   colorClass,
   specs,
   nextTools,
+  compactPage = false,
   children,
 }: ToolPageShellProps) => {
   const suggestions = useMemo(() => resolveNextTools(title, nextTools), [title, nextTools]);
@@ -58,7 +61,7 @@ const ToolPageShell = ({
 
   const isMobile = useIsMobile();
   return (
-    <ToolPageLayout title={title} description={description} icon={icon} colorClass={colorClass}>
+    <ToolPageLayout title={title} description={description} icon={icon} colorClass={colorClass} compactPage={compactPage}>
       {specItems.length > 0 && (
         <dl className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border bg-muted/30 px-4 py-3 text-xs">
           {specItems.map((s) => (
@@ -72,11 +75,11 @@ const ToolPageShell = ({
 
       <ToolAvailabilityGate>{children}</ToolAvailabilityGate>
 
-      <ToolFeedback />
+      {!compactPage && <ToolFeedback />}
 
 
 
-      {suggestions.length > 0 && (
+      {!compactPage && suggestions.length > 0 && (
         <details key={isMobile ? "m" : "d"} open={!isMobile} aria-labelledby="next-tools" className="group mt-12 border-t pt-8">
           <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between">
             <h2 id="next-tools" className="font-display text-sm font-semibold uppercase tracking-wide text-muted-foreground">
